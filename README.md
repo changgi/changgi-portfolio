@@ -11,13 +11,19 @@
 ## 구성
 
 ```
-index.html                 한 페이지 사이트 (히어로 · 쇼케이스 3 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
-assets/styles.css          다크 에디토리얼 / 한지 라이트 테마
-assets/app.js              테마 전환 · 의뢰 초안 생성/복사 · 스크롤 등장
+index.html                 한 페이지 사이트 (히어로 · 쇼케이스 3 · 메이킹 필름 · 맞춤 커리큘럼 제안기 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
+assets/styles.css          다크 에디토리얼 / 한지 라이트 테마 · KO/EN 표시 전환
+assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생 · 스크롤 등장
+assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/portfolio_onepage_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
-assets/img/                WebP 스크린샷 · OG 카드
+assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp)
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 언어
+
+같은 문서 안에 한국어·영어 문장을 함께 두고(`.i-ko` / `.i-en`), `html[data-lang]`에 따라 CSS로 표시만 바꿉니다.
+헤더의 `KO | EN` 버튼과 `?lang=en` 딥링크가 같은 상태를 만들며, 전환할 때 네트워크 요청은 없습니다.
 
 ## 배포
 
