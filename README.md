@@ -12,8 +12,11 @@
 
 ```
 index.html                 한 페이지 사이트 (히어로 · 쇼케이스 3 · 메이킹 필름 · 맞춤 커리큘럼 제안기 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
+public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR
 assets/styles.css          다크 에디토리얼 / 한지 라이트 테마 · KO/EN 표시 전환
 assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생 · 스크롤 등장
+assets/public-ax.css       발제 허브 전용 스타일 (같은 팔레트 · 발표 모드 · 인쇄)
+assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · 현장 메모 · 순수 JS QR
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/portfolio_onepage_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
 assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp)
@@ -24,6 +27,13 @@ CNAME                      changgi.archives.ai.kr
 
 같은 문서 안에 한국어·영어 문장을 함께 두고(`.i-ko` / `.i-en`), `html[data-lang]`에 따라 CSS로 표시만 바꿉니다.
 헤더의 `KO | EN` 버튼과 `?lang=en` 딥링크가 같은 상태를 만들며, 전환할 때 네트워크 요청은 없습니다.
+
+## 발제 허브 (`public-ax.html`)
+
+2026-12-18 공공AX 언컨퍼런스(참가번호 UC137, `#t/56`·`#t/58`) 현장 발제용 페이지입니다.
+세 기록관리 MCP의 실측 비교표, 저작권·정확성·망분리 토론 카드(현장 메모는 localStorage에만 저장),
+행사장 QR 3종을 담았습니다. 발표 모드에서는 `←` `→`로 섹션을 넘기고 `P`/`Esc`로 켜고 끕니다.
+QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수치는 2026-12-04 실호출 기준입니다.
 
 ## 배포
 

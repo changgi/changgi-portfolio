@@ -214,6 +214,8 @@ b,strong{font-weight:700}
 .now-list li{display:flex;align-items:baseline;gap:9px}
 .now-list time{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.02em}
 .now-list span{color:var(--muted-2);font-size:12px}
+.now-list a{color:var(--text-2);border-bottom:1px solid var(--line-soft);padding-bottom:1px;transition:.2s}
+.now-list a:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
 /* ── sections ─────────────────────────────────────────── */
 .section{padding:104px 0;position:relative}
