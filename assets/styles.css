@@ -477,6 +477,45 @@ b,strong{font-weight:700}
 .socials a{border-bottom:1px solid var(--line-soft);padding-bottom:2px;transition:.2s}
 .socials a:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
+/* ── channels · accounts ──────────────────────────────── */
+.channels{margin-top:78px;padding-top:42px;border-top:1px solid var(--line)}
+.channels-head{max-width:46em;margin-bottom:26px}
+.channels-kicker{
+  margin:0 0 14px;font-size:11px;letter-spacing:.2em;color:var(--gold);
+  display:flex;align-items:center;gap:12px;
+}
+.channels-kicker::after{content:"";height:1px;flex:1;max-width:88px;background:var(--line)}
+.channels-title{
+  margin:0 0 12px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.45;letter-spacing:-.02em;
+}
+.channels-desc{margin:0;font-size:13px;line-height:1.85;color:var(--muted);max-width:34em}
+.channels-grid{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.channel a{
+  display:flex;flex-direction:column;gap:7px;height:100%;
+  padding:17px 18px 15px;border:1px solid var(--line-soft);background:var(--surface);
+  transition:border-color .22s,background .22s,transform .22s;
+}
+.channel a:hover{border-color:var(--gold);background:var(--surface-2);transform:translateY(-2px)}
+.ch-mark{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ch-net{font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;font-weight:500}
+.ch-badge{
+  margin-left:auto;font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;
+  border:1px solid var(--line-soft);color:var(--muted-2);white-space:nowrap;
+}
+.ch-badge.is-public{color:var(--gold);border-color:var(--line)}
+.ch-handle{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.ch-desc{margin:0;font-size:11.8px;line-height:1.72;color:var(--muted)}
+.ch-go{
+  margin-top:auto;padding-top:11px;display:inline-flex;align-items:center;gap:5px;
+  font-size:10.5px;letter-spacing:.03em;color:var(--text-2);transition:color .2s;
+}
+.ch-go svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.channel a:hover .ch-go{color:var(--gold-2)}
+
 /* ── docs / gallery ───────────────────────────────────── */
 .doc-card{
   display:flex;align-items:center;gap:20px;padding:22px 26px;
@@ -914,4 +953,16 @@ html[data-lang="en"] .brand-text{letter-spacing:0}
   .sg-lb{display:none !important}
   .sg-card{break-inside:avoid}
   .sg-filters{display:none}
+}
+
+/* ── channels · accounts responsive ───────────────────── */
+@media (max-width:1080px){
+  .channels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .channels{margin-top:56px;padding-top:34px}
+}
+@media (max-width:560px){
+  .channels-grid{grid-template-columns:minmax(0,1fr)}
+  .channel a:hover{transform:none}
 }
