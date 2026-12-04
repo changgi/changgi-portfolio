@@ -6,6 +6,7 @@
 - **사이트**: https://changgi.archives.ai.kr/
 - **저장소**: https://github.com/changgi/changgi-portfolio
 - **문의**: warpies@gmail.com
+- **채널**: [GitHub](https://github.com/changgi) · [Instagram @changgisong](https://www.instagram.com/changgisong/) · [Threads @changgisong](https://www.threads.net/@changgisong)
 
 ## 구성
 
