@@ -202,6 +202,43 @@ b,strong{font-weight:700}
 .fact dd b{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--gold);letter-spacing:-.02em;line-height:1}
 .fact dd span{font-size:12.5px;color:var(--muted)}
 
+/* ecosystem live strip — 5대 프로젝트 원클릭 런처 */
+.eco{margin-top:34px;padding:26px 0 46px;border-top:1px solid var(--line-soft)}
+.eco-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:16px}
+.eco-title{
+  margin:0;font-family:var(--serif);font-weight:600;font-size:1.02rem;letter-spacing:-.015em;
+  display:flex;align-items:center;gap:10px;color:var(--text);
+}
+.eco-note{margin:0;font-size:11.5px;color:var(--muted-2);letter-spacing:.005em;line-height:1.6}
+.eco-grid{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.eco-card{background:var(--bg-2);min-width:0;display:flex}
+.eco-card>a{display:flex;flex-direction:column;gap:8px;width:100%;padding:17px 15px 14px;transition:background .25s}
+.eco-card>a:hover{background:var(--surface)}
+.eco-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.eco-top b{
+  font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--text);letter-spacing:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.eco-top i{
+  font-style:normal;font-size:9.5px;letter-spacing:.12em;color:var(--gold);
+  border:1px solid var(--line);border-radius:2px;padding:0 4px;line-height:1.7;flex-shrink:0;
+}
+.eco-name{display:block;font-size:12px;line-height:1.55;color:var(--muted);min-height:2.7em}
+.eco-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin-top:auto;font-size:11px;color:var(--muted-2);line-height:1.5}
+.eco-figs>span{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+.eco-figs b{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--gold);letter-spacing:-.01em}
+.eco-figs i{font-style:normal;font-size:10px}
+.eco-go{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:8px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--gold);letter-spacing:.01em;
+}
+.eco-go .ar{font-size:12px;transition:transform .2s}
+.eco-card>a:hover .eco-go{color:var(--gold-2)}
+.eco-card>a:hover .ar{transform:translate(1px,-1px)}
+
 /* ── now strip ────────────────────────────────────────── */
 .now{border-bottom:1px solid var(--line-soft);background:var(--bg-2)}
 .now-inner{display:flex;gap:26px;align-items:baseline;padding:16px 0;overflow:hidden}
@@ -372,6 +409,8 @@ b,strong{font-weight:700}
 .talks time{font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .talks b{display:block;font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
 .talks span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
+.talks span a{display:inline-block;margin-top:6px;font-size:11.5px;color:var(--gold);border-bottom:1px solid var(--line-soft);transition:.2s}
+.talks span a:hover{color:var(--gold-2);border-bottom-color:var(--gold)}
 
 /* ── repos ────────────────────────────────────────────── */
 .repos{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
@@ -418,6 +457,8 @@ b,strong{font-weight:700}
   font-style:normal;font-size:11px;letter-spacing:.08em;color:var(--gold);
   border:1px solid var(--line);padding:0 5px;border-radius:2px;line-height:1.5;
 }
+.arch-live a{font-size:12.5px;font-weight:400;color:var(--gold)}
+.arch-live a:hover{color:var(--gold-2)}
 .arch-note{border:1px dashed var(--line);padding:15px 16px}
 .arch-note b{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--gold);margin-bottom:7px;font-weight:500}
 
@@ -690,7 +731,7 @@ html[data-theme="light"] .bopt[aria-checked="true"]{color:#fdf9ef}
 /* ── print ────────────────────────────────────────────── */
 @media print{
   body{background:#fff;color:#111}
-  .site-head,.now,.hero-visual,.theme-toggle,.lang-toggle,.composer-actions,.builder,.film,.skip,.site-foot{display:none}
+  .site-head,.now,.hero-visual,.theme-toggle,.lang-toggle,.composer-actions,.builder,.film,.skip,.site-foot,.eco{display:none}
   .i-en{display:none !important}
   .section{padding:18px 0;break-inside:avoid}
   .case{grid-template-columns:1fr;break-inside:avoid}
@@ -722,4 +763,22 @@ html[data-lang="en"] .brand-text{letter-spacing:0}
   .head-actions .btn-sm{padding:7px 11px;font-size:11.5px}
   .brand-text{font-size:13px}
   .brand-mark{width:26px;height:26px;font-size:13px}
+}
+
+/* ── ecosystem strip responsive ───────────────────────── */
+@media (max-width:1080px){
+  .eco-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eco-grid li:last-child{grid-column:1/-1}
+  .eco-title{font-size:.98rem}
+}
+@media (max-width:560px){
+  .eco{margin-top:26px;padding-top:22px}
+  .eco-grid{grid-template-columns:minmax(0,1fr)}
+  .eco-grid li:last-child{grid-column:auto}
+  .eco-name{min-height:0}
+  .eco-head{gap:4px 12px}
+  .eco-card>a{padding:15px 14px 13px}
 }
