@@ -11,14 +11,14 @@
 ## 구성
 
 ```
-index.html                 한 페이지 사이트 (히어로 · 쇼케이스 3 · 메이킹 필름 · 맞춤 커리큘럼 제안기 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
+index.html                 한 페이지 사이트 (히어로 · 오늘의 실측(12.04) · 쇼케이스 3 · 메이킹 필름 · 맞춤 커리큘럼 제안기 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR
 assets/styles.css          다크 에디토리얼 / 한지 라이트 테마 · KO/EN 표시 전환
 assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생 · 스크롤 등장
 assets/public-ax.css       발제 허브 전용 스타일 (같은 팔레트 · 발표 모드 · 인쇄)
 assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · 현장 메모 · 순수 JS QR
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
-assets/portfolio_onepage_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
+assets/송창기_포트폴리오_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
 assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp)
 CNAME                      changgi.archives.ai.kr
 ```
@@ -53,7 +53,9 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 
 ## 출처
 
-- 0바이트 하네스: `github.com/changgi/kofiu-ai-lecture-2026` — `run_all_tests.sh --fast` 362 통과/0 실패, 0B 모니터(6파일·52행·외부 전송 0B)
+- 0바이트 하네스: `github.com/changgi/kofiu-ai-lecture-2026` — `run_all_tests.sh --fast` 362 통과/0 실패, 0B 모니터(6파일·52행·외부 전송 0B), v27 스탠드얼론 ZIP 40.9MB·2,107파일, 3기관 프리셋(금융정보분석원 52·23 / 관세청 9·3 / 공정위 10·3)
 - 고문서 한 장: `github.com/changgi/archive-tools` — MCP 13도구, 문서 726건·200편·소장처 131곳, 빈칸 후보 373자리(규칙 86종), 라이브 39/39·골든 20/20·엣지 84/84
 - korea-archive-mcp: 문서고 30곳·9개국(공개 페이지 기준), 도구 20종
 - 공공AX 언컨퍼런스 2026: 참가번호 UC137, 발제 주제 2건 등록(세션 편성은 12-11 발표 예정)
+- Be My Agent Builder v1.0: 2026-12-04 18:05 KST 배포·운영 중 — `archive-tools-7cf830.agent.be-myagent.ai`(`/health` 무인증 200), MCP 도구 13종(읽기 전용), 대표 질의 10건 실호출 모두 성공·평균 16.7초, 공식 시연 영상 4분 14초(Google Drive 공개 링크)
+- 바이브 코딩 페스타 2026: 2작품 접수(접수증 16:06·16:10) — ① `fe_1c36641e…` ② `fe_402744d1…`. 2026 비 마이 에이전트 MCP 공모전 접수번호 0381

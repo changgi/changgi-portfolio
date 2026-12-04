@@ -698,7 +698,7 @@
 
   /* ── 스크롤 등장 ─────────────────────── */
   var targets = document.querySelectorAll(
-    '.sec-head, .case, .offer, .steps li, .timeline li, .talks li, .repo, .doc-card, .gallery figure, .composer, .builder, .film-grid'
+    '.sec-head, .case, .today-card, .offer, .steps li, .timeline li, .talks li, .repo, .doc-card, .gallery figure, .composer, .builder, .film-grid'
   );
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     targets.forEach(function (el) { el.classList.add('reveal'); });
