@@ -18,6 +18,7 @@
       presentOff: '발표 모드 끄기',
       saved: '저장됨',
       copied: '질문을 복사했습니다',
+      copiedShort: '복사됨',
       copyFail: '직접 복사해 주세요',
       qrFail: 'QR을 그리지 못했습니다 — 주소를 직접 입력해 주세요.'
     },
@@ -30,6 +31,7 @@
       presentOff: 'Turn off presentation mode',
       saved: 'Saved',
       copied: 'Questions copied',
+      copiedShort: 'Copied',
       copyFail: 'Please copy manually',
       qrFail: 'Could not draw the QR code — please type the address.'
     }
@@ -251,6 +253,19 @@
       return ok;
     } catch (e) { return false; }
   }
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy-url]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-copy-url');
+      copyText(url, function (ok) {
+        if (!ok) return;
+        if (!btn.getAttribute('data-label-html')) btn.setAttribute('data-label-html', btn.innerHTML);
+        btn.textContent = S().copiedShort;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () { btn.innerHTML = btn.getAttribute('data-label-html'); }, 1600);
+      });
+    });
+  });
+
   Array.prototype.slice.call(document.querySelectorAll('[data-copy-questions]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       var panel = document.getElementById(btn.getAttribute('data-copy-questions'));
