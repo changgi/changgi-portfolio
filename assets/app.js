@@ -834,6 +834,43 @@
     });
   }
 
+  /* ── 프로젝트 카탈로그 필터 ─────────── */
+  var catGrid = document.getElementById('catGrid');
+  if (catGrid) {
+    var catCards = Array.prototype.slice.call(catGrid.querySelectorAll('.cat-card'));
+    var catFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-filter'));
+    var catNone = document.getElementById('catNone');
+
+    /* 분류별 개수는 화면의 카드에서 센다 */
+    catFilters.forEach(function (b) {
+      var key = b.getAttribute('data-cat-filter');
+      var n = key === 'all' ? catCards.length : catCards.filter(function (c) {
+        return c.getAttribute('data-cat') === key;
+      }).length;
+      var slot = b.querySelector('.cat-count');
+      if (slot) slot.textContent = n;
+    });
+
+    catFilters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-cat-filter');
+        var shown = 0;
+        catCards.forEach(function (c) {
+          var on = key === 'all' || c.getAttribute('data-cat') === key;
+          if (on) { c.removeAttribute('hidden'); shown++; }
+          else { c.setAttribute('hidden', ''); }
+        });
+        catFilters.forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        if (catNone) {
+          if (shown) catNone.setAttribute('hidden', '');
+          else catNone.removeAttribute('hidden');
+        }
+      });
+    });
+  }
+
   /* ── 스크롤 등장 ─────────────────────── */
   var targets = document.querySelectorAll(
     '.sec-head, .case, .today-card, .offer, .steps li, .timeline li, .talks li, .repo, .doc-card, .gallery figure, .sg-card, .composer, .builder, .film-grid'

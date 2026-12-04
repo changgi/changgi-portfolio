@@ -966,3 +966,77 @@ html[data-lang="en"] .brand-text{letter-spacing:0}
   .channels-grid{grid-template-columns:minmax(0,1fr)}
   .channel a:hover{transform:none}
 }
+
+/* ── project catalog · 12 live services ───────────────── */
+.eco-more{margin:14px 0 0;text-align:right}
+.cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.cat-filter{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:-.005em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 15px;border:1px solid var(--line);background:transparent;color:var(--text-2);
+  border-radius:999px;transition:.2s ease;white-space:nowrap;
+}
+.cat-filter:hover{border-color:var(--gold);color:var(--gold-2)}
+.cat-filter[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14110f}
+html[data-theme="light"] .cat-filter[aria-pressed="true"]{color:#fdf9ef}
+.cat-count{font-size:10.5px;opacity:.72;font-variant-numeric:tabular-nums}
+
+.cat-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.cat-card{
+  display:flex;flex-direction:column;min-width:0;
+  background:var(--bg-2);padding:22px 20px 18px;transition:background .25s;
+}
+.cat-card[hidden]{display:none}
+.cat-card:hover{background:var(--surface)}
+.cat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cat-tag{
+  font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line);
+  padding:1px 7px;line-height:1.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.cat-state{font-size:9.5px;letter-spacing:.14em;color:var(--muted-2);white-space:nowrap;flex-shrink:0}
+.cat-name{
+  margin:0 0 5px;font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:-.012em;
+  line-height:1.4;color:var(--text);word-break:break-word;
+}
+.cat-title{margin:0 0 10px;font-family:var(--serif);font-size:13px;line-height:1.55;color:var(--gold-2);letter-spacing:-.01em}
+.cat-desc{margin:0 0 16px;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.cat-figs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;
+  margin:auto 0 14px;padding:12px 0 0;border-top:1px solid var(--line-soft);
+}
+.cat-figs div{min-width:0}
+.cat-figs dt{
+  font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);
+  line-height:1.2;letter-spacing:-.02em;white-space:nowrap;
+}
+.cat-figs dt i{font-style:normal;font-size:10px;letter-spacing:0;margin-left:1px}
+.cat-figs dd{margin:3px 0 0;font-size:10.5px;color:var(--muted-2);line-height:1.45}
+.cat-role{display:flex;gap:7px;margin:0 0 14px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.cat-role b{flex-shrink:0;font-weight:500;color:var(--text-2)}
+.cat-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.cat-link{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-2);
+  border:1px solid var(--line-soft);padding:4px 9px;transition:.2s;white-space:nowrap;
+}
+.cat-link:hover{border-color:var(--gold);color:var(--gold-2)}
+.cat-link.primary{color:var(--gold);border-color:var(--line)}
+.cat-link svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.cat-none{margin:26px 0 0;font-size:13px;color:var(--muted)}
+.cat-foot{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted-2);line-height:1.75}
+
+@media (max-width:1080px){
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .cat-grid{grid-template-columns:minmax(0,1fr)}
+  .cat-filter{font-size:12px;padding:7px 12px}
+  .cat-card{padding:20px 18px 16px}
+  .eco-more{text-align:left}
+  .cat-figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

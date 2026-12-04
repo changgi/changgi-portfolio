@@ -72,6 +72,7 @@
     </a>
     <nav class="nav" id="siteNav" aria-label="주요 섹션">
       <a href="#showcase"><span class="i-ko">쇼케이스</span><span class="i-en">Showcase</span></a>
+      <a href="#catalog"><span class="i-ko">카탈로그</span><span class="i-en">Catalog</span></a>
       <a href="#film"><span class="i-ko">필름</span><span class="i-en">Film</span></a>
       <a href="#offer"><span class="i-ko">의뢰 분야</span><span class="i-en">Services</span></a>
       <a href="#career"><span class="i-ko">이력</span><span class="i-en">Career</span></a>
@@ -219,6 +220,7 @@
             </a>
           </li>
         </ul>
+        <p class="eco-more"><a class="link-arrow" href="#catalog"><span class="i-ko">열두 개 전체 서비스 카탈로그</span><span class="i-en">Catalog of all twelve services</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a></p>
       </section>
     </div>
   </section>
@@ -660,11 +662,286 @@
     </div>
   </section>
 
+  <!-- ───────────── PROJECT CATALOG · 12 LIVE SERVICES (2026.12.05 확인) ───────────── -->
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span class="i-ko">06 — 전체 프로젝트 카탈로그</span><span class="i-en">06 — Project catalog</span></p>
+        <h2 class="sec-title"><span class="i-ko">지금 열리는 열두 개의<br>라이브 서비스</span><span class="i-en">Twelve live services,<br>open right now</span></h2>
+        <p class="sec-desc">
+          <span class="i-ko">다섯 개 주력 서비스와 새로 공개한 GitHub Pages 프로젝트 일곱을 한자리에 모았습니다.
+          같은 서비스가 GitHub Pages와 Vercel 양쪽에 있으면 둘 다 적었고, 수치는 각 저장소의 테스트와 공개 화면에 적힌 값 그대로입니다.
+          카드의 링크는 2026.12.05에 모두 HTTP 200으로 확인했습니다.</span>
+          <span class="i-en">The five flagship services plus seven projects just published on GitHub Pages, in one place.
+          Where a service runs on both GitHub Pages and Vercel, both are listed; every figure is the one written in that repository's own tests and public screens.
+          All card links were checked and returned HTTP 200 on 5 December 2026.</span>
+        </p>
+      </header>
+
+      <div class="cat-filters" role="group" aria-label="프로젝트 분류 필터">
+        <button class="cat-filter" type="button" data-cat-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="cat-count" data-cat-count="all">12</span></button>
+        <button class="cat-filter" type="button" data-cat-filter="mcp" aria-pressed="false"><span class="i-ko">MCP · 에이전트</span><span class="i-en">MCP · agents</span><span class="cat-count" data-cat-count="mcp">4</span></button>
+        <button class="cat-filter" type="button" data-cat-filter="auto" aria-pressed="false"><span class="i-ko">AI · 업무자동화</span><span class="i-en">AI · workflow</span><span class="cat-count" data-cat-count="auto">4</span></button>
+        <button class="cat-filter" type="button" data-cat-filter="web" aria-pressed="false"><span class="i-ko">기록 · 아카이브 웹</span><span class="i-en">Records · archive web</span><span class="cat-count" data-cat-count="web">4</span></button>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+
+        <article class="cat-card" data-cat="mcp">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">MCP · 에이전트</span><span class="i-en">MCP · agents</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">archive-tools</h3>
+          <p class="cat-title"><span class="i-ko">고문서 한 장 — 판독·빈칸 추정</span><span class="i-en">“One Old Document” — reading and gap inference</span></p>
+          <p class="cat-desc"><span class="i-ko">726건(200편) 고문서를 원격 MCP 13개 도구로 열고, 훼손된 빈칸 756자리 가운데 373자리에 근거와 신뢰도를 붙여 후보를 냅니다. 원문의 □는 한 글자도 덮지 않습니다.</span><span class="i-en">726 documents (200 volumes) open through 13 remote MCP tools. Of 756 damaged gaps, 373 are offered as candidates with their evidence and confidence — and not one □ in the source is overwritten.</span></p>
+          <dl class="cat-figs">
+            <div><dt>13</dt><dd><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></dd></div>
+            <div><dt>726</dt><dd><span class="i-ko">고문서</span><span class="i-en">documents</span></dd></div>
+            <div><dt>939<i>ms</i></dt><dd><span class="i-ko">첫 응답</span><span class="i-en">1st reply</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">코퍼스 구축 · 빈칸 추정 엔진 · MCP 서버 설계·운영</span><span class="i-en">Corpus, gap-inference engine, MCP server — design and operation</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1" target="_blank" rel="noopener"><span class="i-ko">1분 체험실</span><span class="i-en">One-minute studio</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/archive-tools" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="auto">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">AI · 업무자동화</span><span class="i-en">AI · workflow</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">kofiu-harness</h3>
+          <p class="cat-title"><span class="i-ko">0바이트 업무 하네스 — 망분리 분석</span><span class="i-en">Zero-byte work harness — air-gapped analysis</span></p>
+          <p class="cat-desc"><span class="i-ko">엑셀·CSV를 서버로 올리지 않고 브라우저 안에서만 R1~R13 이상거래 탐지 규칙과 자금 생애주기를 계산합니다. 위험도·경보·STR 심사분석서 초안까지 한 화면에서 나옵니다.</span><span class="i-en">Excel and CSV files never leave the browser: thirteen suspicious-transaction rules (R1–R13) and the fund's life cycle are computed locally, and risk score, alerts and a draft STR review memo come out on one screen.</span></p>
+          <dl class="cat-figs">
+            <div><dt>417/417</dt><dd><span class="i-ko">회귀 시험</span><span class="i-en">tests</span></dd></div>
+            <div><dt>0<i>B</i></dt><dd><span class="i-ko">외부 전송</span><span class="i-en">sent out</span></dd></div>
+            <div><dt>46<i>ms</i></dt><dd><span class="i-ko">분석</span><span class="i-en">analysis</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">특강 기획 · 하네스 구현 · 배포 (KoFIU 12.21)</span><span class="i-en">Lecture design, harness build and deployment (KoFIU, 21 Dec)</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://kofiu.archives.ai.kr/harness/#analyzer" target="_blank" rel="noopener"><span class="i-ko">무전송 분석기</span><span class="i-en">Zero-byte analyser</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="mcp">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">MCP · 에이전트</span><span class="i-en">MCP · agents</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">archive-bm-tools</h3>
+          <p class="cat-title"><span class="i-ko">기록물관리기준표 · 보존기간 MCP</span><span class="i-en">Retention schedules — records MCP</span></p>
+          <p class="cat-desc"><span class="i-ko">법정 보존기간 10,084행과 위임 추적·이관 계산을 읽기 전용 도구로 제공해, 에이전트가 기준표를 근거로 답하게 합니다. 쓰기·삭제 도구는 없습니다.</span><span class="i-en">10,084 rows of statutory retention periods, delegation tracking and transfer calculations as read-only tools, so an agent answers from the schedule itself. Nothing writes or deletes.</span></p>
+          <dl class="cat-figs">
+            <div><dt>176/176</dt><dd><span class="i-ko">시험</span><span class="i-en">tests</span></dd></div>
+            <div><dt>10,084</dt><dd><span class="i-ko">기준표 행</span><span class="i-en">schedule rows</span></dd></div>
+            <div><dt>16/16</dt><dd><span class="i-ko">실호출</span><span class="i-en">live calls</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">기준표 데이터 구축 · MCP 도구 설계 · 시험</span><span class="i-en">Schedule data, MCP tool design, tests</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://archive-bm-tools-web.archives.ai.kr/promo/#demo" target="_blank" rel="noopener"><span class="i-ko">1클릭 체험 3종</span><span class="i-en">Three one-click demos</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/archive-bm-tools" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="mcp">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">MCP · 에이전트</span><span class="i-en">MCP · agents</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">korea-archive-mcp</h3>
+          <p class="cat-title"><span class="i-ko">43채널 통합검색 원격 MCP</span><span class="i-en">43-channel archive search MCP</span></p>
+          <p class="cat-desc"><span class="i-ko">한국·미국·영국·프랑스·일본·호주·뉴질랜드·네덜란드와 유럽연합 집계·국제기구까지 43개 채널을 한국어 한 문장으로 찾고, 원문·출처·이용 권리를 정리합니다.</span><span class="i-en">43 channels — Korea, the US, the UK, France, Japan, Australia, New Zealand, the Netherlands, plus Europeana and international bodies — searched from one Korean sentence, with sources and rights.</span></p>
+          <dl class="cat-figs">
+            <div><dt>43</dt><dd><span class="i-ko">채널</span><span class="i-en">channels</span></dd></div>
+            <div><dt>8</dt><dd><span class="i-ko">개국</span><span class="i-en">countries</span></dd></div>
+            <div><dt>20</dt><dd><span class="i-ko">검색 도구</span><span class="i-en">tools</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">43채널 연동 · 검색 도구 20종 · 원격 서버 운영</span><span class="i-en">43 channel integrations, 20 search tools, remote server operation</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://korea-archive-mcp.vercel.app/channels" target="_blank" rel="noopener"><span class="i-ko">43채널 상태판</span><span class="i-en">43-channel board</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/korea-archive-mcp" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="web">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">기록 · 아카이브 웹</span><span class="i-en">Records · archive web</span></span>
+            <span class="cat-state">12.18</span>
+          </div>
+          <h3 class="cat-name">UC137 — public-ax</h3>
+          <p class="cat-title"><span class="i-ko">공공AX 언컨퍼런스 발제 허브</span><span class="i-en">Public AX Unconference talk hub</span></p>
+          <p class="cat-desc"><span class="i-ko">12월 18일 발제(#t/56 경험 나눔 30분 · #t/58 고민 상담 30분)의 현장 자료 허브입니다. 공개 MCP 3종 44개 도구와 접속 주소, 시연 순서를 한 화면에 모았습니다.</span><span class="i-en">The on-site hub for two sessions on 18 December (#t/56, 30 minutes of experience sharing; #t/58, 30 minutes of open questions): three public MCP servers, 44 tools, their endpoints and the demo order on one screen.</span></p>
+          <dl class="cat-figs">
+            <div><dt>3</dt><dd><span class="i-ko">MCP 서버</span><span class="i-en">MCP servers</span></dd></div>
+            <div><dt>44</dt><dd><span class="i-ko">도구</span><span class="i-en">tools</span></dd></div>
+            <div><dt>12.18</dt><dd><span class="i-ko">발제</span><span class="i-en">talk</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">발제 기획 · 허브 제작 · 현장 자료 정리</span><span class="i-en">Session design, hub build, on-site material</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="public-ax.html"><span class="i-ko">발제 허브 열기</span><span class="i-en">Open the talk hub</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/changgi-portfolio" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="web">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">기록 · 아카이브 웹</span><span class="i-en">Records · archive web</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">global-archive-research-monitor</h3>
+          <p class="cat-title"><span class="i-ko">Europeana 47개국 연구 동향 모니터</span><span class="i-en">Europeana research monitor, 47 countries</span></p>
+          <p class="cat-desc"><span class="i-ko">Europeana Search API를 71회 호출해 6,336만 건을 국가·시대·유형·주제로 집계했습니다. 19세기 393만 건이 정점이고, 연도가 채워진 레코드는 23.5%입니다.</span><span class="i-en">71 Search API calls aggregate 63,361,775 Europeana records by country, period, type and subject: the 19th century peaks at 3.93 million, and 23.5% of records carry a year.</span></p>
+          <dl class="cat-figs">
+            <div><dt><span class="i-ko">6,336만</span><span class="i-en">63.4M</span></dt><dd><span class="i-ko">건</span><span class="i-en">records</span></dd></div>
+            <div><dt>47</dt><dd><span class="i-ko">개국</span><span class="i-en">countries</span></dd></div>
+            <div><dt>71</dt><dd><span class="i-ko">API 요청</span><span class="i-en">API calls</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">수집기 · 집계 보고서 · 인터랙티브 대시보드 구현</span><span class="i-en">Collector, aggregate report, interactive dashboard</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://changgi.github.io/global-archive-research-monitor/" target="_blank" rel="noopener"><span class="i-ko">대시보드 · Pages</span><span class="i-en">Dashboard · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="auto">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">AI · 업무자동화</span><span class="i-en">AI · workflow</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">open-go-kr-archive</h3>
+          <p class="cat-title"><span class="i-ko">open.go.kr 원문정보 수집 파이프라인</span><span class="i-en">open.go.kr document collection pipeline</span></p>
+          <p class="cat-desc"><span class="i-ko">정보공개포털 원문정보 112만 건을 목록·상세·파일 3단계로 따라가 구조화하고 Supabase에 적재합니다. 대시보드와 MCP 서버가 같은 데이터로 질의합니다.</span><span class="i-en">Follows 1.12 million open.go.kr documents through list, detail and a three-step file API into structured rows in Supabase, so a dashboard and an MCP server query the same data.</span></p>
+          <dl class="cat-figs">
+            <div><dt><span class="i-ko">112만</span><span class="i-en">1.12M</span></dt><dd><span class="i-ko">건</span><span class="i-en">documents</span></dd></div>
+            <div><dt>12</dt><dd><span class="i-ko">메타데이터 필드</span><span class="i-en">metadata fields</span></dd></div>
+            <div><dt>4</dt><dd><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">수집기 · 적재 스키마 · 대시보드 · MCP 서버 구축</span><span class="i-en">Collector, loading schema, dashboard, MCP server</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://open-go-kr-archive.vercel.app" target="_blank" rel="noopener"><span class="i-ko">대시보드 · Vercel</span><span class="i-en">Dashboard · Vercel</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://changgi.github.io/open-go-kr-archive/" target="_blank" rel="noopener"><span class="i-ko">쇼케이스 · Pages</span><span class="i-en">Showcase · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/open-go-kr-archive" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="web">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">기록 · 아카이브 웹</span><span class="i-en">Records · archive web</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">project-eun</h3>
+          <p class="cat-title"><span class="i-ko">은평구시설관리공단 20년 기관변천사</span><span class="i-en">Eunpyeong facilities corporation — 20 years</span></p>
+          <p class="cat-desc"><span class="i-ko">2005–2025 공개 자료의 연혁 24건을 설립·확장·인증·고도화·현재 5단계로 묶어, 스크롤 서사와 타임라인으로 읽는 인터랙티브 사이트로 만들었습니다.</span><span class="i-en">Twenty-four milestones from 2005 to 2025, grouped into five phases and rebuilt as an interactive site read through scroll narrative and timeline.</span></p>
+          <dl class="cat-figs">
+            <div><dt>24</dt><dd><span class="i-ko">연혁</span><span class="i-en">milestones</span></dd></div>
+            <div><dt>5</dt><dd><span class="i-ko">단계</span><span class="i-en">phases</span></dd></div>
+            <div><dt>1,271</dt><dd><span class="i-ko">주차면</span><span class="i-en">parking bays</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">자료 조사 · 서사 구성 · Next.js 16 구현</span><span class="i-en">Research, narrative structure, Next.js 16 build</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://project-eun.vercel.app" target="_blank" rel="noopener"><span class="i-ko">라이브 · Vercel</span><span class="i-en">Live · Vercel</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://changgi.github.io/project-eun/" target="_blank" rel="noopener"><span class="i-ko">쇼케이스 · Pages</span><span class="i-en">Showcase · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="auto">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">AI · 업무자동화</span><span class="i-en">AI · workflow</span></span>
+            <span class="cat-state">PROTOTYPE</span>
+          </div>
+          <h3 class="cat-name">nara-ai-project</h3>
+          <p class="cat-title"><span class="i-ko">국가기록물 AI 11단계 파이프라인</span><span class="i-en">National records AI — eleven-stage pipeline</span></p>
+          <p class="cat-desc"><span class="i-ko">판독·분류·기술·심사·검색을 잇는 11단계 파이프라인 프로토타입입니다. 5개 MCP 서버 47개 도구, BRM 17,634노드, HITL 게이트 4개. 브라우저 체험판은 배포된 API를 그대로 호출합니다.</span><span class="i-en">A prototype that joins reading, classification, description, review and search in eleven stages: five MCP servers with 47 tools, a 17,634-node BRM classification and four human-in-the-loop gates. The browser demo calls the deployed API.</span></p>
+          <dl class="cat-figs">
+            <div><dt>11</dt><dd><span class="i-ko">단계</span><span class="i-en">stages</span></dd></div>
+            <div><dt>47</dt><dd><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></dd></div>
+            <div><dt>17,634</dt><dd><span class="i-ko">BRM 노드</span><span class="i-en">BRM nodes</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">아키텍처 설계 · 파이프라인 프로토타입 구현</span><span class="i-en">Architecture, pipeline prototype</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://changgi.github.io/nara-ai-project/" target="_blank" rel="noopener"><span class="i-ko">쇼케이스 · Pages</span><span class="i-en">Showcase · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://nara-ai-project.vercel.app" target="_blank" rel="noopener"><span class="i-ko">데모 앱 · Vercel</span><span class="i-en">Demo app · Vercel</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/nara-ai-project" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="web">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">기록 · 아카이브 웹</span><span class="i-en">Records · archive web</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">archives-restore-kr</h3>
+          <p class="cat-title"><span class="i-ko">기록유산 복원 아카이브 — 전후 비교</span><span class="i-en">Archives restoration — before and after</span></p>
+          <p class="cat-desc"><span class="i-ko">국가기록원이 공개한 복원 사업 45건(타임라인은 상세 공개 44건)을 전후 비교 슬라이더와 2009–2025 타임라인, 기획전시 4편, 13개 언어 UI로 다시 엮은 비영리 아카이브입니다.</span><span class="i-en">45 restoration cases published by the National Archives — 44 with detail pages — rebuilt as a non-profit archive with a before/after slider, a 2009–2025 timeline, four curated exhibitions and a 13-language UI.</span></p>
+          <dl class="cat-figs">
+            <div><dt>45</dt><dd><span class="i-ko">복원 사례</span><span class="i-en">cases</span></dd></div>
+            <div><dt>13</dt><dd><span class="i-ko">언어</span><span class="i-en">languages</span></dd></div>
+            <div><dt>8</dt><dd><span class="i-ko">교육 영상</span><span class="i-en">films</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">공개자료 재구성 · 비교 슬라이더 · 다국어 UI 구현</span><span class="i-en">Data reconstruction, comparison slider, multilingual UI</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://projectrestore.vercel.app" target="_blank" rel="noopener"><span class="i-ko">라이브 · Vercel</span><span class="i-en">Live · Vercel</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://changgi.github.io/archives-restore-kr/" target="_blank" rel="noopener"><span class="i-ko">쇼케이스 · Pages</span><span class="i-en">Showcase · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="mcp">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">MCP · 에이전트</span><span class="i-en">MCP · agents</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">korea-archive-marketplace</h3>
+          <p class="cat-title"><span class="i-ko">기록관리 AI 마켓플레이스</span><span class="i-en">Records AI marketplace</span></p>
+          <p class="cat-desc"><span class="i-ko">Claude 플러그인 한 번(검색 도구 20종·전문 스킬 11종) 또는 커넥터 주소 하나로 43채널 검색을 붙입니다. 원격 MCP 3종의 설치 명령을 한곳에 모았습니다.</span><span class="i-en">One Claude plugin (20 search tools, 11 skills) or a single connector address attaches 43-channel search; the install commands for the three remote MCPs sit in one place.</span></p>
+          <dl class="cat-figs">
+            <div><dt>1</dt><dd><span class="i-ko">플러그인</span><span class="i-en">plugin</span></dd></div>
+            <div><dt>3</dt><dd><span class="i-ko">원격 MCP</span><span class="i-en">remote MCPs</span></dd></div>
+            <div><dt>11</dt><dd><span class="i-ko">전문 스킬</span><span class="i-en">skills</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">플러그인 패키징 · 설치 문서 · 카탈로그 운영</span><span class="i-en">Plugin packaging, install docs, catalog</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://changgi.github.io/korea-archive-marketplace/" target="_blank" rel="noopener"><span class="i-ko">카탈로그 · Pages</span><span class="i-en">Catalog · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/korea-archive-marketplace" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="cat-card" data-cat="auto">
+          <div class="cat-top">
+            <span class="cat-tag"><span class="i-ko">AI · 업무자동화</span><span class="i-en">AI · workflow</span></span>
+            <span class="cat-state">LIVE</span>
+          </div>
+          <h3 class="cat-name">insta-carousel-skill</h3>
+          <p class="cat-title"><span class="i-ko">발굴조사 → 인스타 카드뉴스 스킬</span><span class="i-en">From research to Instagram card news</span></p>
+          <p class="cat-desc"><span class="i-ko">한 문장으로 발굴조사·라이선스 판정·서사 설계·1080×1080 PNG 렌더·규격 검증까지 수행하는 Claude Agent Skill입니다. 카드 HTML을 손으로 쓰지 않고 JSON 스펙 하나로 8장을 조립합니다.</span><span class="i-en">A Claude Agent Skill that turns one sentence into research, licence checks, narrative design, 1080×1080 PNG rendering and spec verification — eight cards assembled from one JSON spec, no hand-written HTML.</span></p>
+          <dl class="cat-figs">
+            <div><dt>1080<i>px</i></dt><dd><span class="i-ko">정사각 카드</span><span class="i-en">square cards</span></dd></div>
+            <div><dt>6–10</dt><dd><span class="i-ko">장 캐러셀</span><span class="i-en">cards</span></dd></div>
+            <div><dt>MIT</dt><dd><span class="i-ko">라이선스</span><span class="i-en">license</span></dd></div>
+          </dl>
+          <p class="cat-role"><b><span class="i-ko">역할</span><span class="i-en">Role</span></b><span><span class="i-ko">스킬 설계 · 렌더러 · 규격 검증기 구현</span><span class="i-en">Skill design, renderer, spec checker</span></span></p>
+          <div class="cat-links">
+            <a class="cat-link primary" href="https://changgi.github.io/insta-carousel-skill/" target="_blank" rel="noopener"><span class="i-ko">실제 출력 8장 · Pages</span><span class="i-en">Eight real cards · Pages</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="cat-link" href="https://github.com/changgi/insta-carousel-skill" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+      <p class="cat-none" id="catNone" hidden><span class="i-ko">이 분류에는 아직 등록된 서비스가 없습니다.</span><span class="i-en">No service in this category yet.</span></p>
+      <p class="cat-foot"><span class="i-ko">수상·선정은 확정된 것만 적습니다. nara-ai-project는 운영 시스템이 아니라 프로토타입(v1.0)이며, 각 데모의 샘플 규모는 해당 페이지에 적혀 있습니다.</span><span class="i-en">Awards are listed only once confirmed. nara-ai-project is a prototype (v1.0), not an operating system; each demo's sample size is stated on its own page.</span></p>
+    </div>
+  </section>
+
   <!-- ───────────── ARCHIVE ───────────── -->
   <section class="section sec-alt" id="archive">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">06 — 전체 아카이브</span><span class="i-en">06 — Archive</span></p>
+        <p class="sec-no"><span class="i-ko">07 — 전체 아카이브</span><span class="i-en">07 — Archive</span></p>
         <h2 class="sec-title"><span class="i-ko">공개 저장소 21개,<br>지금 배포 중인 서비스</span><span class="i-en">21 public repositories,<br>services running today</span></h2>
         <p class="sec-desc">
           <span class="i-ko">기록·고문서, 공공 AI·업무, 웹·3D로 나눠 정리했습니다.
@@ -794,7 +1071,7 @@
   <section class="section" id="gallery">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">07 — 자료</span><span class="i-en">07 — Documents</span></p>
+        <p class="sec-no"><span class="i-ko">08 — 자료</span><span class="i-en">08 — Documents</span></p>
         <h2 class="sec-title"><span class="i-ko">한 장으로 보는 이력서</span><span class="i-en">The résumé on one page</span></h2>
         <p class="sec-desc"><span class="i-ko">의뢰 검토용 A4 1쪽 요약과, 실제 운영 화면 기록입니다.</span><span class="i-en">A one-page A4 summary for review, and records of screens actually in use.</span></p>
       </header>
@@ -837,7 +1114,7 @@
   <section class="section sec-alt" id="submissions">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">08 — 증빙</span><span class="i-en">08 — Evidence</span></p>
+        <p class="sec-no"><span class="i-ko">09 — 증빙</span><span class="i-en">09 — Evidence</span></p>
         <h2 class="sec-title"><span class="i-ko">접수증과 운영 화면 —<br>말 대신 캡처로 남긴 오늘</span><span class="i-en">Receipts and live screens —<br>today, kept as captures rather than claims</span></h2>
         <p class="sec-desc"><span class="i-ko">공모전 접수증, 빌더 제출 화면, 발제 허브까지. 민감한 값은 가린 채로 모았고, 카드를 누르면 원본 크기로 열립니다. 좌우 화살표와 ESC로 넘길 수 있습니다.</span><span class="i-en">Competition receipts, the submission screen on the builder, the talk hub. Sensitive values are masked; press a card to open it at full size. Arrow keys and ESC move through them.</span></p>
       </header>
@@ -1005,7 +1282,7 @@
   <section class="section contact" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-copy">
-        <p class="sec-no"><span class="i-ko">09 — 의뢰</span><span class="i-en">09 — Enquiry</span></p>
+        <p class="sec-no"><span class="i-ko">10 — 의뢰</span><span class="i-en">10 — Enquiry</span></p>
         <h2 class="sec-title"><span class="i-ko">의뢰는<br>메일 한 통으로<br>시작합니다</span><span class="i-en">An enquiry starts<br>with one email</span></h2>
         <p class="sec-desc">
           <span class="i-ko">아래에서 분야를 고르면 초안이 만들어집니다. 그대로 보내주셔도 되고, 고쳐 보내주셔도 됩니다.
