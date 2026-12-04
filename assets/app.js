@@ -696,9 +696,147 @@
     }
   }
 
+  /* ── 지원이력·증빙 갤러리 ──────────────── */
+  var sgGrid = document.getElementById('sgGrid');
+  if (sgGrid) {
+    var sgLb = document.getElementById('sgLb');
+    var sgLbImg = document.getElementById('sgLbImg');
+    var sgLbBody = document.getElementById('sgLbBody');
+    var sgLbCount = document.getElementById('sgLbCount');
+    var sgLbStage = document.getElementById('sgLbStage');
+    var sgLbClose = document.getElementById('sgLbClose');
+    var sgLbPrev = document.getElementById('sgLbPrev');
+    var sgLbNext = document.getElementById('sgLbNext');
+    var sgNone = document.getElementById('sgNone');
+    var sgCards = Array.prototype.slice.call(sgGrid.querySelectorAll('.sg-card'));
+    var sgFilters = Array.prototype.slice.call(document.querySelectorAll('.sg-filter'));
+    var sgVisible = sgCards.slice();
+    var sgIndex = 0;
+    var sgLastFocus = null;
+
+    /* 분류별 개수는 화면의 카드에서 센다(손으로 적은 숫자와 어긋나지 않도록) */
+    sgFilters.forEach(function (b) {
+      var key = b.getAttribute('data-filter');
+      var n = key === 'all' ? sgCards.length : sgCards.filter(function (c) {
+        return c.getAttribute('data-cat') === key;
+      }).length;
+      var slot = b.querySelector('.sg-count');
+      if (slot) slot.textContent = n;
+    });
+
+    function sgApply(key) {
+      sgVisible = [];
+      sgCards.forEach(function (c) {
+        var on = key === 'all' || c.getAttribute('data-cat') === key;
+        if (on) { c.removeAttribute('hidden'); sgVisible.push(c); }
+        else { c.setAttribute('hidden', ''); }
+      });
+      sgFilters.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === key));
+      });
+      if (sgNone) {
+        if (sgVisible.length) sgNone.setAttribute('hidden', '');
+        else sgNone.removeAttribute('hidden');
+      }
+    }
+
+    sgFilters.forEach(function (b) {
+      b.addEventListener('click', function () { sgApply(b.getAttribute('data-filter')); });
+    });
+
+    function sgRender() {
+      var card = sgVisible[sgIndex];
+      if (!card) return;
+      var btn = card.querySelector('.sg-open');
+      var thumb = btn.querySelector('img');
+      var w = btn.getAttribute('data-w');
+      var h = btn.getAttribute('data-h');
+      sgLbImg.setAttribute('src', btn.getAttribute('data-full'));
+      sgLbImg.setAttribute('alt', thumb ? thumb.getAttribute('alt') : '');
+      if (w) sgLbImg.setAttribute('width', w); else sgLbImg.removeAttribute('width');
+      if (h) sgLbImg.setAttribute('height', h); else sgLbImg.removeAttribute('height');
+      sgLbBody.innerHTML = card.querySelector('.sg-body').innerHTML;
+      sgLbCount.textContent = (sgIndex + 1) + ' / ' + sgVisible.length;
+      sgLbStage.scrollTop = 0;
+      sgLbStage.scrollLeft = 0;
+      sgLb.setAttribute('data-len', String(sgVisible.length));
+      var solo = sgVisible.length < 2;
+      sgLbPrev.disabled = solo;
+      sgLbNext.disabled = solo;
+    }
+
+    function sgOpen(card) {
+      var i = sgVisible.indexOf(card);
+      if (i < 0) { sgVisible = sgCards.slice(); i = sgCards.indexOf(card); }
+      sgIndex = i < 0 ? 0 : i;
+      sgLastFocus = document.activeElement;
+      sgRender();
+      sgLb.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      sgLbClose.focus();
+    }
+
+    function sgClose() {
+      sgLb.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      if (sgLastFocus && sgLastFocus.focus) sgLastFocus.focus();
+    }
+
+    function sgStep(step) {
+      if (sgVisible.length < 2) return;
+      sgIndex = (sgIndex + step + sgVisible.length) % sgVisible.length;
+      sgRender();
+    }
+
+    sgCards.forEach(function (card) {
+      var btn = card.querySelector('.sg-open');
+      if (btn) btn.addEventListener('click', function () { sgOpen(card); });
+    });
+
+    sgLbClose.addEventListener('click', sgClose);
+    sgLbPrev.addEventListener('click', function () { sgStep(-1); });
+    sgLbNext.addEventListener('click', function () { sgStep(1); });
+    sgLb.addEventListener('click', function (e) {
+      if (e.target === sgLb) sgClose();
+    });
+
+    sgLbBody.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (a && (a.getAttribute('href') || '').charAt(0) === '#') sgClose();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (sgLb.hasAttribute('hidden')) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault();
+        sgClose();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        sgStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        sgStep(-1);
+      } else if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(
+          sgLb.querySelectorAll('button:not([disabled]):not([hidden]), a[href]')
+        ).filter(function (n) { return n.offsetParent !== null; });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   /* ── 스크롤 등장 ─────────────────────── */
   var targets = document.querySelectorAll(
-    '.sec-head, .case, .today-card, .offer, .steps li, .timeline li, .talks li, .repo, .doc-card, .gallery figure, .composer, .builder, .film-grid'
+    '.sec-head, .case, .today-card, .offer, .steps li, .timeline li, .talks li, .repo, .doc-card, .gallery figure, .sg-card, .composer, .builder, .film-grid'
   );
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     targets.forEach(function (el) { el.classList.add('reveal'); });
