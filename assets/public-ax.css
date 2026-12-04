@@ -15,7 +15,7 @@
   --text:#f2ece2;
   --text-2:#d8cfc1;
   --muted:#a2988a;
-  --muted-2:#7d7466;
+  --muted-2:#8b8273;
   --shadow:0 30px 70px -34px rgba(0,0,0,.85);
   --serif:"Noto Serif KR","Nanum Myeongjo",ui-serif,Georgia,serif;
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -34,7 +34,7 @@ html[data-theme="light"]{
   --text:#191510;
   --text-2:#2c261e;
   --muted:#5d5546;
-  --muted-2:#7b7161;
+  --muted-2:#746a5b;
   --shadow:0 24px 50px -30px rgba(60,45,20,.35);
 }
 
