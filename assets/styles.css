@@ -612,9 +612,9 @@ html[data-theme="light"] .sg-lb{background:rgba(28,22,14,.88)}
   border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);
   overflow:hidden;
 }
-.sg-lb-stage{overflow:auto;background:#0a0806;display:block;overscroll-behavior:contain}
+.sg-lb-stage{overflow:auto;background:#0a0806;display:flex;overscroll-behavior:contain}
 html[data-theme="light"] .sg-lb-stage{background:#20190f}
-.sg-lb-stage img{display:block;max-width:100%;height:auto;margin:0 auto}
+.sg-lb-stage img{display:block;max-width:100%;height:auto;margin:auto}
 .sg-lb-view{position:relative;display:flex;min-width:0;min-height:0;overflow:hidden}
 .sg-lb-side{
   display:flex;flex-direction:column;gap:16px;padding:26px 26px 22px;
