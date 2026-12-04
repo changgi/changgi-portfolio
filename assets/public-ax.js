@@ -80,7 +80,7 @@
     var lt = document.getElementById('langToggle');
     if (lt) lt.setAttribute('aria-label', lang === 'en' ? 'Language' : '언어 선택');
     try { localStorage.setItem('song-lang', lang); } catch (e) {}
-    if (opts && opts.history !== false && window.history && history.replaceState) {
+    if ((!opts || opts.history !== false) && window.history && history.replaceState) {
       try {
         history.replaceState(null, '', location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash);
       } catch (e) {}
