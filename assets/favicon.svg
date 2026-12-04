@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#14110f"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="3" fill="none" stroke="#c9a05a" stroke-width="1.6"/>
+  <text x="32" y="45" text-anchor="middle" font-family="'Noto Serif KR','Apple SD Gothic Neo',serif" font-size="34" fill="#e0c48f">송</text>
+</svg>

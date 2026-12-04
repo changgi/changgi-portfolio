@@ -1,0 +1,42 @@
+# 송창기 — 공식 포트폴리오 · 이력서
+
+국가기록원 공업연구사 **송창기**의 공식 이력서·포트폴리오 웹사이트입니다.
+강의 · 자문 · 개발 의뢰를 받기 위한 한 페이지 사이트이며, GitHub Pages로 배포됩니다.
+
+- **사이트**: https://changgi.archives.ai.kr/
+- **저장소**: https://github.com/changgi/changgi-portfolio
+- **문의**: warpies@gmail.com
+
+## 구성
+
+```
+index.html                 한 페이지 사이트 (히어로 · 쇼케이스 3 · 의뢰 분야 4 · 경력 · 공개 작업 · 자료 · 의뢰 폼)
+assets/styles.css          다크 에디토리얼 / 한지 라이트 테마
+assets/app.js              테마 전환 · 의뢰 초안 생성/복사 · 스크롤 등장
+assets/portfolio_onepage_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
+assets/img/                WebP 스크린샷 · OG 카드
+CNAME                      changgi.archives.ai.kr
+```
+
+## 배포
+
+`main` 브랜치 루트를 그대로 GitHub Pages로 올립니다(빌드 없음, 정적 파일).
+`CNAME`이 커스텀 도메인을 지정하고, DNS는 `archives.ai.kr`(호스팅케이알)에서
+`CNAME changgi → changgi.github.io`로 연결되어 있습니다.
+
+수정은 `index.html`·`assets/styles.css`를 고쳐 `main`에 푸시하면 1분 안에 반영됩니다.
+
+## 수치 표기 원칙
+
+이 사이트의 모든 수치는 각 저장소의 테스트·측정 결과이며, 다음을 지킵니다.
+
+- 수상·선정은 **확정된 것만** 표기하고, 접수·등록 단계는 "출품/접수"로 적습니다.
+- 확인하지 못한 항목(빌더 운영 엔드포인트 발급, 언컨퍼런스 세션 편성 등)은 성과로 쓰지 않습니다.
+- 개인 연락처는 이메일만 공개합니다.
+
+## 출처
+
+- 0바이트 하네스: `github.com/changgi/kofiu-ai-lecture-2026` — `run_all_tests.sh --fast` 362 통과/0 실패, 0B 모니터(6파일·52행·외부 전송 0B)
+- 고문서 한 장: `github.com/changgi/archive-tools` — MCP 13도구, 문서 726건·200편·소장처 131곳, 빈칸 후보 373자리(규칙 86종), 라이브 39/39·골든 20/20·엣지 84/84
+- korea-archive-mcp: 문서고 30곳·9개국(공개 페이지 기준), 도구 20종
+- 공공AX 언컨퍼런스 2026: 참가번호 UC137, 발제 주제 2건 등록(세션 편성은 12-11 발표 예정)

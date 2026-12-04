@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송창기 — 기록관리 × AI · 강의·자문·개발</title>
+<meta name="description" content="국가기록원 공업연구사 송창기. 공공기관의 망분리·기록관리·AI 에이전트를 실제 작동하는 시스템으로 만듭니다. 생성형 AI 특강, 0바이트 업무 하네스, MCP 서버·기관 데이터 연동 자문, 고문서 디지털 큐레이션.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="송창기 — 기록관리 × AI">
+<meta property="og:title" content="송창기 — 공공의 기록과 규정을, 실제로 돌아가는 AI 시스템으로">
+<meta property="og:description" content="국가기록원 공업연구사. 생성형 AI 특강 · 망분리 0바이트 업무 하네스 · MCP 서버·기관 데이터 연동 · 고문서 디지털 큐레이션.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/">
+<meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "송창기",
+  "alternateName": "Song Chang-gi",
+  "jobTitle": "공업연구사 · 인공지능 담당",
+  "worksFor": {"@type": "GovernmentOrganization", "name": "국가기록원 기록관리교육센터"},
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "고려대학교 임베디드소프트웨어 석사"},
+    {"@type": "CollegeOrUniversity", "name": "군산대학교 컴퓨터정보공학·영어영문학"}
+  ],
+  "email": "warpies@gmail.com",
+  "url": "https://changgi.archives.ai.kr/",
+  "sameAs": ["https://github.com/changgi"],
+  "knowsAbout": ["기록관리", "생성형 AI 활용 교육", "MCP(Model Context Protocol)", "망분리 환경 업무 자동화", "고문서 디지털 큐레이션"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="송창기 포트폴리오 처음으로">
+      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-text">송창기<em>기록관리 × AI</em></span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#showcase">쇼케이스</a>
+      <a href="#offer">의뢰 분야</a>
+      <a href="#career">이력</a>
+      <a href="#archive">아카이브</a>
+      <a href="#gallery">자료</a>
+    </nav>
+    <div class="head-actions">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="밝은 화면으로 전환" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      </button>
+      <a class="btn btn-line btn-sm" href="#contact">의뢰하기</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eb-text">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="eb-rank">공업연구사</span></p>
+        <h1 class="hero-name">송창기</h1>
+        <p class="hero-roman">SONG CHANGGI</p>
+        <h2 class="hero-title">공공의 기록과 규정을,<br>실제로 <span class="gold">돌아가는</span> AI 시스템으로.</h2>
+        <p class="hero-lead">
+          망분리된 공공기관 PC에서도 파일이 밖으로 나가지 않는 업무 하네스,
+          한문을 모르는 사람도 1분 만에 읽는 고문서 체험실,
+          기관 데이터를 AI 에이전트에 잇는 MCP 서버.
+          기획서가 아니라 <strong>지금 접속되는 주소</strong>로 증명합니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#contact">
+            강의·자문 의뢰하기
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg>
+          </a>
+          <a class="btn btn-line" href="assets/portfolio_onepage_20261204.pdf" download>
+            A4 1쪽 이력서 · PDF
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>기록관리 공무원</li>
+          <li>前 한국저작권위원회 5급</li>
+          <li>고려대 임베디드SW 석사</li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="plate">
+          <div class="plate-head"><span class="live-dot" aria-hidden="true"></span>지금 열려 있는 화면 — 고문서 한 장 · 1분 체험실</div>
+          <img src="assets/img/studio.webp" alt="고문서 한 장 1분 체험실 — 원문·현대어·빈칸 후보·A4 해설 카드를 한 화면에서" width="1600" height="828" loading="eager" decoding="async">
+          <div class="plate-foot">
+            <span><b>13</b>MCP 도구</span>
+            <span><b>373</b>빈칸 후보</span>
+            <span><b>726</b>고문서</span>
+            <span><b>939<i>ms</i></b>첫 응답</span>
+          </div>
+        </div>
+        <figcaption class="shot-cap">archive-tools.archives.ai.kr · 2026.12 실운영</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts">
+        <div class="fact"><dt>회귀 테스트</dt><dd><b>362</b><span>/362 통과</span></dd></div>
+        <div class="fact"><dt>외부 전송</dt><dd><b>0</b><span>바이트</span></dd></div>
+        <div class="fact"><dt>원격 MCP 도구</dt><dd><b>13</b><span>종</span></dd></div>
+        <div class="fact"><dt>고문서 코퍼스</dt><dd><b>726</b><span>건 · 200편</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────────── NOW ───────────── -->
+  <section class="now" aria-label="지금 진행 중인 일">
+    <div class="wrap now-inner">
+      <span class="now-label">지금 진행 중</span>
+      <ul class="now-list">
+        <li><time datetime="2026-12-18">12.18</time> 공공AX 언컨퍼런스 발제 <span>UC137</span></li>
+        <li><time datetime="2026-12-21">12.21</time> KoFIU 전 직원 특강</li>
+        <li>비 마이 에이전트 출품 <span>0381</span></li>
+        <li>바이브 코딩 페스타 2작품 접수</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── SHOWCASE ───────────── -->
+  <section class="section" id="showcase">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no">01 — 쇼케이스</p>
+        <h2 class="sec-title">말로 설명하는 대신,<br>접속해서 확인할 수 있는 세 가지</h2>
+        <p class="sec-desc">모든 수치는 저장소의 테스트·측정 결과입니다. 수상이나 선정은 확정된 것만 적습니다.</p>
+      </header>
+
+      <article class="case">
+        <div class="case-text">
+          <p class="case-kicker">망분리 · 개인정보</p>
+          <h3>파일이 PC를 떠나지 않는<br>AI 업무 하네스</h3>
+          <p>
+            엑셀·CSV를 서버로 올리지 않고 <strong>브라우저 안에서</strong> R1~R13 이상거래 탐지 규칙과
+            자금 생애주기를 계산합니다. 위험도·의심거래·STR 심사분석서 초안까지 한 화면에서 나옵니다.
+            망분리 PC에서도 그대로 동작하고, 외부 전송은 0바이트입니다.
+          </p>
+          <ul class="case-metrics">
+            <li><b>362/362</b> 테스트 통과</li>
+            <li><b>0 B</b> 외부 전송</li>
+            <li><b>52건 → 23경보</b> 46ms</li>
+            <li><b>7대</b> 금융법 63조문</li>
+          </ul>
+          <div class="case-links">
+            <a class="link-arrow" href="https://kofiu.archives.ai.kr/" target="_blank" rel="noopener">라이브 데모<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://kofiu.archives.ai.kr/harness/" target="_blank" rel="noopener">하네스 전용관<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <figure class="case-media">
+          <img src="assets/img/harness-monitor.webp" alt="KoFIU 하네스 0B 무전송 모니터 — 6개 파일 52행 0바이트, 46ms" width="1600" height="828" decoding="async">
+          <figcaption>0B 무전송 모니터 — 처리 파일 6개 · 52행 · 외부 전송 0B · 46ms</figcaption>
+        </figure>
+      </article>
+
+      <article class="case case-rev">
+        <div class="case-text">
+          <p class="case-kicker">기록관리 · MCP</p>
+          <h3>한문을 모르는 사람도<br>1분 만에 읽는 고문서</h3>
+          <p>
+            옛 문서 726건(200편)을 13개 도구의 원격 MCP 서버로 풀었습니다.
+            원문·현대어·해설과 함께, 훼손된 빈칸(□) 756자리에 대해 근거와 신뢰도가 붙은
+            <strong>미확정 가설 373자리</strong>를 제시합니다. 원문의 □는 한 글자도 덮지 않습니다.
+          </p>
+          <ul class="case-metrics">
+            <li><b>13</b> MCP 도구</li>
+            <li><b>373</b> 빈칸 후보 · 규칙 86종</li>
+            <li><b>131곳</b> 소장처</li>
+            <li><b>939ms</b> 첫 응답</li>
+          </ul>
+          <div class="case-links">
+            <a class="link-arrow" href="https://changgi.github.io/archive-tools/presentation/studio.html" target="_blank" rel="noopener">1분 체험실<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://changgi.github.io/archive-tools/presentation/gallery-3d.html" target="_blank" rel="noopener">203편 3D 전시관<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://archive-tools.archives.ai.kr/api/mcp" target="_blank" rel="noopener">MCP 엔드포인트<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <figure class="case-media">
+          <img src="assets/img/studio.webp" alt="고문서 한 장 1분 실전 체험실 — 문서 고르기·읽기·빈칸 복원·해설 카드" width="1600" height="828" decoding="async">
+          <figcaption>1분 실전 체험실 — 문서 고르기 · 읽기 · 빈칸 복원 · 해설 카드</figcaption>
+        </figure>
+      </article>
+
+      <article class="case">
+        <div class="case-text">
+          <p class="case-kicker">오픈소스 · 발제</p>
+          <h3>기관 데이터를 AI 에이전트에<br>잇는 공개 도구들</h3>
+          <p>
+            미국·영국·프랑스·일본 등 9개국 30곳 문서고를 한국어 한 문장으로 찾는 <strong>korea-archive-mcp</strong>(도구 20종)를 비롯해,
+            기록물관리기준표·법령·고문서를 에이전트에 연결하는 MCP 서버를 공개 저장소로 운영합니다.
+            12월 18일 공공AX 언컨퍼런스에서 「공무원이 만든 기록관리 MCP 3종 실전 운영기」로 발제합니다.
+          </p>
+          <ul class="case-metrics">
+            <li><b>30곳</b> 문서고 · 9개국</li>
+            <li><b>20종</b> MCP 도구</li>
+            <li><b>21개</b> 공개 저장소</li>
+            <li><b>UC137</b> 공공AX 발제</li>
+          </ul>
+          <div class="case-links">
+            <a class="link-arrow" href="https://github.com/changgi/korea-archive-mcp" target="_blank" rel="noopener">korea-archive-mcp<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://korea.archives.ai.kr/api/mcp" target="_blank" rel="noopener">실서비스 API<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="link-arrow" href="https://uc261218.pubax.org" target="_blank" rel="noopener">공공AX 언컨퍼런스<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <figure class="case-media">
+          <img src="assets/img/kam-live.webp" alt="KOREA ARCHIVE 통합검색 소개 페이지 — 한국어 한 문장으로 문서고 30곳을 동시 검색" width="1440" height="700" decoding="async">
+          <figcaption>KOREA ARCHIVE 통합검색 — 9개국 30곳 문서고를 한국어 한 문장으로</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────── OFFER ───────────── -->
+  <section class="section sec-alt" id="offer">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no">02 — 의뢰 분야</p>
+        <h2 class="sec-title">이런 일로 부르십니다</h2>
+        <p class="sec-desc">기관의 규정과 현장을 아는 사람이 만들고 가르칩니다. 발표용 데모가 아니라 남아서 쓰는 물건을 납품합니다.</p>
+      </header>
+
+      <div class="offers">
+        <article class="offer">
+          <p class="offer-no">①</p>
+          <h3>전 직원 생성형 AI 실무 특강</h3>
+          <p class="offer-when">기관 전체가 AI를 써야 하는데, 어디서부터 무엇을 가르칠지 막막할 때.</p>
+          <ul>
+            <li>24장 마스터 덱 · 모듈 5 · 실습·퀴즈·하네스</li>
+            <li>상시학습 인정 과정 설계 (120분)</li>
+            <li>개발자 용어 대신 실무 화면으로</li>
+          </ul>
+          <button type="button" class="offer-cta" data-topic="전 직원 생성형 AI 실무 특강">이 분야로 의뢰하기 <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="offer">
+          <p class="offer-no">②</p>
+          <h3>망분리·개인정보 0바이트 업무 하네스</h3>
+          <p class="offer-when">“외부 AI에 자료를 올릴 수 없다”는 규정 때문에 자동화가 멈춰 있을 때.</p>
+          <ul>
+            <li>브라우저 내 분석기 · 룰 엔진</li>
+            <li>보고서·심사 양식 자동 생성</li>
+            <li>외부 전송 0바이트 실증 모니터</li>
+          </ul>
+          <button type="button" class="offer-cta" data-topic="망분리·개인정보 0바이트 업무 하네스 구축">이 분야로 의뢰하기 <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="offer">
+          <p class="offer-no">③</p>
+          <h3>MCP 서버 · 기관 데이터 연동 자문</h3>
+          <p class="offer-when">보유한 데이터를 Claude·Cursor·사내 에이전트에서 쓰고 싶을 때.</p>
+          <ul>
+            <li>도구 설계와 스키마 정리</li>
+            <li>원격 MCP 서버 구축·배포</li>
+            <li>연결 가이드와 운영 문서</li>
+          </ul>
+          <button type="button" class="offer-cta" data-topic="MCP 서버·기관 데이터 AI 에이전트 연동 자문">이 분야로 의뢰하기 <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="offer">
+          <p class="offer-no">④</p>
+          <h3>기록관리·고문서 디지털 큐레이션</h3>
+          <p class="offer-when">소장 기록을 전시·교육·민원 안내에 다시 쓰고 싶을 때.</p>
+          <ul>
+            <li>코퍼스 구축 · 판독·번역·해제</li>
+            <li>3D 전시관 · A4 해설 카드</li>
+            <li>수업 활동지 · 카드뉴스 · QR</li>
+          </ul>
+          <button type="button" class="offer-cta" data-topic="기록관리·고문서 디지털 큐레이션">이 분야로 의뢰하기 <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+
+      <div class="process">
+        <h3 class="process-title">진행 방식</h3>
+        <ol class="steps">
+          <li><span>01</span><b>상담</b><p>메일 한 통이면 시작합니다. 목표·대상·일정을 30분 안에 정리합니다.</p></li>
+          <li><span>02</span><b>설계안</b><p>범위·산출물·일정·견적을 문서로 드립니다. 그 문서가 계약의 기준이 됩니다.</p></li>
+          <li><span>03</span><b>납품</b><p>라이브 배포, 담당자 교육, 운영 문서까지. 납품 후 2주는 보완 기간입니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── CAREER ───────────── -->
+  <section class="section" id="career">
+    <div class="wrap career-grid">
+      <header class="sec-head sec-head-left">
+        <p class="sec-no">03 — 경력·학력</p>
+        <h2 class="sec-title">기록을 다루는 공무원이<br>AI를 만드는 이유</h2>
+        <p class="sec-desc">
+          기록관리는 “무엇을 남길지”를 정하는 일이고, AI는 “누가 다시 읽을 수 있는지”를 바꾸는 일입니다.
+          두 일을 같은 사람이 하면, 규정을 지키면서도 실제로 쓰이는 시스템이 나옵니다.
+        </p>
+      </header>
+
+      <div class="career-body">
+        <ul class="timeline">
+          <li>
+            <p class="tl-date">현재</p>
+            <h3>국가기록원 기록관리교육센터 · 인공지능 담당</h3>
+            <p class="tl-sub">공업연구사 · 경기 성남(성남분원)</p>
+          </li>
+          <li>
+            <p class="tl-date">이전</p>
+            <h3>한국저작권위원회</h3>
+            <p class="tl-sub">5급</p>
+          </li>
+          <li>
+            <p class="tl-date">학력</p>
+            <h3>고려대학교 임베디드소프트웨어 석사</h3>
+            <p class="tl-sub">군산대학교 컴퓨터정보공학 · 영어영문학</p>
+          </li>
+        </ul>
+
+        <div class="talks">
+          <h3 class="talks-title">강의 · 발제</h3>
+          <ul>
+            <li>
+              <time datetime="2026-12-21">2026.12.21</time>
+              <div><b>금융정보분석원(KoFIU) 전 직원</b><span>「생성형 인공지능(AI) 활용 역량 강화」 · 120분 · 상시학습 2시간</span></div>
+            </li>
+            <li>
+              <time datetime="2026-12-18">2026.12.18</time>
+              <div><b>공공AX 언컨퍼런스 2026 · UC137</b><span>「고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기」</span></div>
+            </li>
+            <li>
+              <time datetime="2026-12-18">2026.12.18</time>
+              <div><b>공공AX 언컨퍼런스 2026 · 고민 상담</b><span>「공공 기록·규정 데이터를 AI 에이전트에 연결할 때 — 저작권·정확성·망분리 고민」</span></div>
+            </li>
+            <li>
+              <time datetime="2026-03-31">2026.03</time>
+              <div><b>기록관리전문가 신규자 과정</b><span>강의 의뢰·출강 — 기록관리 전문교육 기획·운영</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── WRITING / AI PRODUCTION ───────────── -->
+  <section class="section sec-alt" id="writing">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no">04 — 저술 · AI 프로덕션</p>
+        <h2 class="sec-title">쓰고, 만들고, 출품합니다</h2>
+        <p class="sec-desc">
+          기록을 읽는 일과 AI로 만드는 일이 같은 사람에게서 나옵니다.
+          원문을 직접 읽고 쓰는 교양서, 실제 화면만으로 엮은 메이킹 필름, 국제 AI 영화제 출품까지.
+        </p>
+      </header>
+
+      <div class="two-col">
+        <article class="panel">
+          <p class="panel-kicker">저술</p>
+          <h3>『서랍 속의 고문서』<span>(가제)</span></h3>
+          <p class="panel-lead">옛 문서 원문으로 읽는 역사 교양서. 판독·국역·해제를 직접 붙여, 한문을 모르는 독자도 문서 한 장을 따라 읽을 수 있게 썼습니다.</p>
+          <ul class="panel-list">
+            <li><b>2026.11</b> 전체 초고 완료</li>
+            <li><b>42곳 · 181건</b> 수록 이미지 게재 허락 문의 (소장처 · 문서)</li>
+            <li><b>6곳</b> 출판사 투고서 작성</li>
+            <li><b>200편 · 726건</b> 코퍼스에서 골라 쓴 원문</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <p class="panel-kicker">AI 프로덕션</p>
+          <h3>단편 「Before the Last Note」</h3>
+          <p class="panel-lead">기획·연출·편집·사운드를 직접 맡아 만든 AI 단편. 국제 AI 영화제 두 곳에 출품했습니다.</p>
+          <ul class="panel-list">
+            <li><b>2026.12.03</b> OMNI TOKYO — AI Film Festival 출품</li>
+            <li><b>2026.12.03</b> Runway AI Film Festival (AIF) 출품</li>
+            <li><b>51.6초 · 15컷</b> 메이킹 필름 「하루의 기록」 — 실제 화면만으로 제작</li>
+            <li><b>200부작 · 100부작</b> 웹툰 《그 빛나는 기록》 · 실사 연출 라인 운영</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ARCHIVE ───────────── -->
+  <section class="section" id="archive">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no">05 — 전체 아카이브</p>
+        <h2 class="sec-title">공개 저장소 21개,<br>지금 배포 중인 서비스</h2>
+        <p class="sec-desc">
+          기록·고문서, 공공 AI·업무, 웹·3D로 나눠 정리했습니다.
+          이름을 누르면 저장소나 운영 주소로 바로 이동합니다.
+        </p>
+      </header>
+
+      <div class="archive">
+        <div class="arch-col">
+          <h3 class="arch-title">기록 · 고문서</h3>
+          <ul>
+            <li>
+              <a href="https://github.com/changgi/archive-tools" target="_blank" rel="noopener"><b>archive-tools</b><i>LIVE</i></a>
+              <p>「고문서 한 장」 코퍼스·빈칸 추정 엔진·203편 3D 전시관 · Claude 플러그인</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/korea-archive-mcp" target="_blank" rel="noopener"><b>korea-archive-mcp</b><i>LIVE</i></a>
+              <p>9개국 30곳 문서고 통합검색 원격 MCP · 도구 20종 · 원문·출처·이용 권리</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/korea-archive-marketplace" target="_blank" rel="noopener"><b>korea-archive-marketplace</b></a>
+              <p>Claude 플러그인 마켓플레이스 형태로 배포하는 기록 조사 도구 모음</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/archive-bm-tools" target="_blank" rel="noopener"><b>archive-bm-tools</b></a>
+              <p>기록물관리기준표·records-skills — 에이전트가 기준표를 읽고 답하게 하는 도구</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener"><b>archives-restore-kr</b><i>LIVE</i></a>
+              <p>국가기록원 복원 사례 인터랙티브 탐색 · Next.js 15 + Supabase + Framer Motion</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/insta-carousel-skill" target="_blank" rel="noopener"><b>insta-carousel-skill</b></a>
+              <p>발굴조사 → 인스타 카드뉴스 제작 에이전트 스킬 (1080×1080 자동 렌더)</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener"><b>global-archive-research-monitor</b></a>
+              <p>Europeana 메타데이터로 해외 기록 연구 동향을 추적하는 모니터</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="arch-col">
+          <h3 class="arch-title">공공 AI · 업무</h3>
+          <ul>
+            <li>
+              <a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener"><b>kofiu-ai-lecture-2026</b><i>LIVE</i></a>
+              <p>금융정보분석원 특강 포털 · 브라우저 무전송 업무 하네스 · 24장 웹 덱 · 교육계획서</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/nara-ai-project" target="_blank" rel="noopener"><b>nara-ai-project</b><i>LIVE</i></a>
+              <p>AI 기반 국가기록물 지능형 검색·분류·활용 체계</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/open-go-kr-archive" target="_blank" rel="noopener"><b>open-go-kr-archive</b><i>LIVE</i></a>
+              <p>open.go.kr 원문정보 자동 수집기 + Next.js 대시보드 + MCP 서버 + Supabase</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/archive-tools-next" target="_blank" rel="noopener"><b>archive-tools-next</b></a>
+              <p>기록 조사 도구의 차기 구조 — 수집·검증·큐레이션 파이프라인 정리</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/archive-news" target="_blank" rel="noopener"><b>archive-news</b></a>
+              <p>기록·아카이브 관련 소식 수집·정리 봇</p>
+            </li>
+            <li class="arch-note">
+              <b>비공개 운영</b>
+              <p>국립대학 통합기록관리시스템 시제품(논리 이관·무결성·평가폐기·감사추적), 기록 AI 워크스페이스, 반도체 공정 대시보드 등은 비공개로 운영합니다. 상담 시 구조와 화면을 설명드립니다.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="arch-col">
+          <h3 class="arch-title">웹 · 3D · 콘텐츠</h3>
+          <ul>
+            <li>
+              <a href="https://github.com/changgi/project-eun" target="_blank" rel="noopener"><b>project-eun</b><i>LIVE</i></a>
+              <p>은평구시설관리공단 기관변천사 — Next.js 16 + GSAP 인터랙티브 웹</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/powerlingo" target="_blank" rel="noopener"><b>powerlingo</b><i>LIVE</i></a>
+              <p>학습 콘텐츠 웹 서비스</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/champion_green" target="_blank" rel="noopener"><b>champion_green</b><i>LIVE</i></a>
+              <p>웹 기반 인터랙티브 콘텐츠</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi/prayer-checklist-app" target="_blank" rel="noopener"><b>prayer-checklist-app</b></a>
+              <p>습관·기도 체크리스트 앱 (100일 과정)</p>
+            </li>
+            <li>
+              <a href="https://github.com/changgi?tab=repositories" target="_blank" rel="noopener"><b>전체 저장소</b><i>↗</i></a>
+              <p>공개 저장소 21개 — 위 목록 밖의 실험·도구 포함</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h3 class="stack-title">운영 스택</h3>
+        <ul class="stack-chips">
+          <li>MCP · Streamable HTTP</li>
+          <li>Next.js · React · TypeScript</li>
+          <li>Python</li>
+          <li>Supabase · Postgres</li>
+          <li>Vercel · GitHub Actions</li>
+          <li>three.js · 3D 웹</li>
+          <li>Playwright 웹 검수</li>
+          <li>ReportLab 자동 조판</li>
+        </ul>
+        <ul class="stack-facts">
+          <li><b>19개</b> Vercel 프로젝트 점검</li>
+          <li><b>7개</b> GitHub Actions prebuilt 배포 전환 (빌드 CPU 0)</li>
+          <li><b>10개</b> Supabase 프로젝트 운영</li>
+          <li><b>4종</b> CI — mcp · deploy · pages · selftest</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── GALLERY / DOCS ───────────── -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no">06 — 자료</p>
+        <h2 class="sec-title">한 장으로 보는 이력서</h2>
+        <p class="sec-desc">의뢰 검토용 A4 1쪽 요약과, 실제 운영 화면 기록입니다.</p>
+      </header>
+
+      <a class="doc-card" href="assets/portfolio_onepage_20261204.pdf" download>
+        <span class="doc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg>
+        </span>
+        <span class="doc-text">
+          <b>송창기 — 포트폴리오 · 이력서 (A4 1쪽)</b>
+          <span>2026.12.04 · PDF · 인쇄용</span>
+        </span>
+        <span class="doc-action">내려받기
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+        </span>
+      </a>
+
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/poster.webp" alt="「하루의 기록 — 두 개의 무대, 하나의 목표」 제작 포스터. 2026 비 마이 에이전트 MCP 공모전·바이브 코딩 페스타 2026" width="1280" height="720" decoding="async">
+          <figcaption>제작 기록 포스터 — 2026.12.04</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/gallery-mobile.webp" alt="203편 3D 전시관 모바일 화면" width="560" height="1212" decoding="async">
+          <figcaption>203편 3D 전시관 · 모바일</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/builder-mcp.webp" alt="Be My Agent Builder에 연결된 archive-tools MCP — 13개 도구가 읽기 권한으로 로드된 화면" width="1500" height="776" decoding="async">
+          <figcaption>MCP 13도구 연결 화면 · 빌더</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/harness-integrated.webp" alt="6개 기관 통합 분석 — 52건 · 23경보 · 위험도 100" width="1400" height="724" decoding="async">
+          <figcaption>6개 기관 통합 분석 · 46ms</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── CONTACT ───────────── -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="sec-no">07 — 의뢰</p>
+        <h2 class="sec-title">의뢰는<br>메일 한 통으로<br>시작합니다</h2>
+        <p class="sec-desc">
+          아래에서 분야를 고르면 초안이 만들어집니다. 그대로 보내주셔도 되고, 고쳐 보내주셔도 됩니다.
+          영업일 기준 2일 안에 회신드립니다.
+        </p>
+        <a class="contact-mail" href="mailto:warpies@gmail.com">
+          <span>warpies@gmail.com</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <p class="contact-note">공공기관·금융기관·교육기관·박물관·지자체 모두 가능합니다. 개인정보·망분리 요건은 상담에서 먼저 확인합니다.</p>
+        <ul class="socials">
+          <li><a href="https://github.com/changgi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/changgisong/" target="_blank" rel="noopener">Instagram @changgisong</a></li>
+          <li><a href="https://www.threads.net/@changgisong" target="_blank" rel="noopener">Threads</a></li>
+        </ul>
+      </div>
+
+      <form class="composer" id="composer" novalidate>
+        <p class="composer-label">의뢰 분야 선택</p>
+        <div class="chips" role="group" aria-label="의뢰 분야 선택">
+          <button type="button" class="chip" data-topic="전 직원 생성형 AI 실무 특강">전 직원 AI 특강</button>
+          <button type="button" class="chip" data-topic="망분리·개인정보 0바이트 업무 하네스 구축">0바이트 업무 하네스</button>
+          <button type="button" class="chip" data-topic="MCP 서버·기관 데이터 AI 에이전트 연동 자문">MCP·에이전트 연동</button>
+          <button type="button" class="chip" data-topic="기록관리·고문서 디지털 큐레이션">고문서 큐레이션</button>
+          <button type="button" class="chip" data-topic="그 밖의 문의">그 밖의 문의</button>
+        </div>
+
+        <label class="sr-only" for="draft">메일 초안</label>
+        <textarea id="draft" rows="11" spellcheck="false"></textarea>
+
+        <div class="composer-actions">
+          <button type="button" class="btn btn-gold" id="sendMail">
+            메일로 보내기
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          </button>
+          <button type="button" class="btn btn-line" id="copyDraft">
+            초안 복사
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 9h10v11H9z"/><path d="M5 15V4h10"/></svg>
+          </button>
+          <span class="copy-note" id="copyNote" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">송</span>
+      <div>
+        <b>송창기</b>
+        <p>국가기록원 기록관리교육센터 · 인공지능 담당</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:warpies@gmail.com">warpies@gmail.com</a>
+      <a href="https://github.com/changgi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/changgisong/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.net/@changgisong" target="_blank" rel="noopener">Threads</a>
+      <a href="assets/portfolio_onepage_20261204.pdf" download>이력서 PDF</a>
+    </div>
+    <p class="foot-legal">© 2026 송창기 · changgi.archives.ai.kr — 이 페이지의 수치는 각 저장소의 테스트·측정 결과입니다.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
