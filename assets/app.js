@@ -139,6 +139,7 @@
 
   /* ── 한/영 전환 ──────────────────────── */
   var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang-set]'));
+  var applyCatFilter = null; /* 카탈로그 필터 — 아래에서 정의하고 언어 전환 때 다시 그린다 */
 
   function setLang(next, opts) {
     lang = next === 'en' ? 'en' : 'ko';
@@ -175,6 +176,7 @@
     renderMute();
     syncFilmLabel();
     renderLive();
+    if (applyCatFilter) applyCatFilter();
     if (!dirty) renderDraft();
   }
 
@@ -835,15 +837,55 @@
     });
   }
 
-  /* ── 프로젝트 카탈로그 필터 ─────────── */
+  /* ── 프로젝트 카탈로그 필터 — 기술 유형 × 서비스 분야 × 키워드 ─────────── */
   var catGrid = document.getElementById('catGrid');
   if (catGrid) {
     var catCards = Array.prototype.slice.call(catGrid.querySelectorAll('.cat-card'));
-    var catFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-filter'));
+    var catTypeFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-filter'));
+    var catFieldFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-field'));
     var catNone = document.getElementById('catNone');
+    var catStatus = document.getElementById('catStatus');
+    var catSearch = document.getElementById('catSearch');
+    var catClear = document.getElementById('catSearchClear');
+    var catState = { type: 'all', field: 'all', q: '', raw: '' };
+    var catComposing = false;
+    var catTimer = 0;
 
-    /* 분류별 개수는 화면의 카드에서 센다 */
-    catFilters.forEach(function (b) {
+    var CAT_FIELD = {
+      all: { ko: '전체', en: 'All' },
+      doc: { ko: '고문서', en: 'Old documents' },
+      public: { ko: '공공·법령', en: 'Public & law' },
+      global: { ko: '해외', en: 'Overseas' },
+      harness: { ko: 'AI하네스', en: 'AI harness' },
+      edu: { ko: '교육·출판', en: 'Education & publishing' }
+    };
+    var CAT_TYPE = {
+      mcp: { ko: 'MCP·에이전트', en: 'MCP · agents' },
+      auto: { ko: 'AI·업무자동화', en: 'AI · workflow' },
+      web: { ko: '기록·아카이브 웹', en: 'Records · archive web' }
+    };
+
+    /* 언어별 검색 글자 — 지금 보이는 언어의 문장만 남긴 사본에서 뽑는다(숨은 반대 언어 제외) */
+    var catHay = { ko: [], en: [] };
+    catCards.forEach(function (c) {
+      ['ko', 'en'].forEach(function (lg) {
+        var copy = c.cloneNode(true);
+        var other = copy.querySelectorAll('.i-' + (lg === 'ko' ? 'en' : 'ko'));
+        Array.prototype.forEach.call(other, function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+        catHay[lg].push(copy.textContent.replace(/\s+/g, ' ').toLowerCase());
+      });
+    });
+
+    /* 개수는 화면의 카드에서 센다 */
+    catFieldFilters.forEach(function (b) {
+      var key = b.getAttribute('data-cat-field');
+      var n = key === 'all' ? catCards.length : catCards.filter(function (c) {
+        return c.getAttribute('data-field') === key;
+      }).length;
+      var slot = b.querySelector('[data-field-count]');
+      if (slot) slot.textContent = n;
+    });
+    catTypeFilters.forEach(function (b) {
       var key = b.getAttribute('data-cat-filter');
       var n = key === 'all' ? catCards.length : catCards.filter(function (c) {
         return c.getAttribute('data-cat') === key;
@@ -852,24 +894,141 @@
       if (slot) slot.textContent = n;
     });
 
-    catFilters.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var key = b.getAttribute('data-cat-filter');
-        var shown = 0;
-        catCards.forEach(function (c) {
-          var on = key === 'all' || c.getAttribute('data-cat') === key;
-          if (on) { c.removeAttribute('hidden'); shown++; }
-          else { c.setAttribute('hidden', ''); }
-        });
-        catFilters.forEach(function (x) {
-          x.setAttribute('aria-pressed', String(x === b));
-        });
-        if (catNone) {
-          if (shown) catNone.setAttribute('hidden', '');
-          else catNone.removeAttribute('hidden');
+    function applyCat() {
+      var lg = root.getAttribute('data-lang') === 'en' ? 'en' : 'ko';
+      var q = catState.q;
+      var shown = 0;
+      catCards.forEach(function (c, i) {
+        var on = (catState.field === 'all' || c.getAttribute('data-field') === catState.field) &&
+                 (catState.type === 'all' || c.getAttribute('data-cat') === catState.type) &&
+                 (!q || (catHay[lg][i] || '').indexOf(q) >= 0);
+        if (on) { c.removeAttribute('hidden'); shown++; }
+        else { c.setAttribute('hidden', ''); }
+      });
+
+      catFieldFilters.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-field') === catState.field));
+      });
+      catTypeFilters.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-filter') === catState.type));
+      });
+
+      if (catClear) catClear.hidden = !q;
+      if (catSearch) {
+        var ph = catSearch.getAttribute(lg === 'en' ? 'data-ph-en' : 'data-ph-ko');
+        if (ph) catSearch.setAttribute('placeholder', ph);
+      }
+
+      var active = catState.field !== 'all' || catState.type !== 'all' || !!q;
+      if (catNone) {
+        var noneType = catNone.querySelector('[data-none="type"]');
+        var noneFilter = catNone.querySelector('[data-none="filter"]');
+        if (shown) {
+          catNone.setAttribute('hidden', '');
+        } else {
+          catNone.removeAttribute('hidden');
+          if (noneType) noneType.hidden = active;
+          if (noneFilter) noneFilter.hidden = !active;
         }
+      }
+
+      if (catStatus) {
+        if (!active) {
+          catStatus.hidden = true;
+          catStatus.textContent = '';
+        } else {
+          catStatus.hidden = false;
+          catStatus.textContent = '';
+          var lead = document.createElement('span');
+          lead.appendChild(document.createTextNode(lg === 'en'
+            ? ''
+            : catCards.length + '개 서비스 가운데 '));
+          var num = document.createElement('b');
+          num.textContent = lg === 'en' ? shown + '' : shown + '개';
+          lead.appendChild(num);
+          lead.appendChild(document.createTextNode(lg === 'en'
+            ? ' of ' + catCards.length + ' services shown'
+            : ' 표시'));
+          catStatus.appendChild(lead);
+
+          var parts = [];
+          if (catState.field !== 'all') parts.push(CAT_FIELD[catState.field][lg]);
+          if (catState.type !== 'all') parts.push((CAT_TYPE[catState.type] || {})[lg] || catState.type);
+          if (q) parts.push('‘' + catState.raw + '’');
+          if (parts.length) {
+            var cond = document.createElement('span');
+            cond.textContent = '· ' + parts.join(' · ');
+            catStatus.appendChild(cond);
+          }
+
+          var reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'cs-reset';
+          reset.textContent = lg === 'en' ? 'Clear filters' : '필터 초기화';
+          reset.addEventListener('click', function () {
+            catState.field = 'all';
+            catState.type = 'all';
+            catState.q = '';
+            catState.raw = '';
+            if (catSearch) catSearch.value = '';
+            applyCat();
+            if (catSearch) catSearch.focus();
+          });
+          catStatus.appendChild(reset);
+        }
+      }
+    }
+
+    function setKeyword(v) {
+      var raw = String(v || '').trim();
+      var q = raw.toLowerCase();
+      if (q === catState.q && raw === catState.raw) return;
+      catState.q = q;
+      catState.raw = raw;
+      applyCat();
+    }
+
+    catFieldFilters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        catState.field = b.getAttribute('data-cat-field');
+        applyCat();
       });
     });
+    catTypeFilters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        catState.type = b.getAttribute('data-cat-filter');
+        applyCat();
+      });
+    });
+
+    if (catSearch) {
+      catSearch.addEventListener('compositionstart', function () { catComposing = true; });
+      catSearch.addEventListener('compositionend', function () {
+        catComposing = false;
+        setKeyword(catSearch.value);
+      });
+      catSearch.addEventListener('input', function () {
+        if (catComposing) return;
+        window.clearTimeout(catTimer);
+        var v = catSearch.value;
+        catTimer = window.setTimeout(function () { setKeyword(v); }, 90);
+      });
+      catSearch.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          catSearch.value = '';
+          setKeyword('');
+        }
+      });
+    }
+    if (catClear) {
+      catClear.addEventListener('click', function () {
+        if (catSearch) { catSearch.value = ''; catSearch.focus(); }
+        setKeyword('');
+      });
+    }
+
+    applyCatFilter = applyCat;
+    applyCat();
   }
 
   /* ── 라이브 서비스 상태 점검 ───────────

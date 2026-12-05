@@ -324,6 +324,11 @@ b,strong{font-weight:700}
 .eve-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}
 .eve-facts li{font-size:10.5px;color:var(--muted);border:1px solid var(--line-soft);padding:3px 7px;line-height:1.5}
 .eve-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;font-size:12px}
+
+/* ── 2026.12.05 밤 — 네 서비스의 마지막 네 가지 ── */
+.night .eve-head::before{content:"";display:block;width:44px;height:2px;background:var(--gold);margin:0 0 15px}
+.night .eve-kicker{color:var(--gold-2)}
+.night .eve-card h4{font-size:1rem}
 .doc-stack{display:grid;gap:14px;margin-bottom:44px}
 .doc-stack .doc-card{margin-bottom:0}
 button.doc-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -1009,6 +1014,60 @@ html[data-lang="en"] .brand-text{letter-spacing:0}
 
 /* ── project catalog · 12 live services ───────────────── */
 .eco-more{margin:14px 0 0;text-align:right}
+
+/* 🏷️ 서비스 분야 1클릭 필터 + 키워드 상자 (2026.12.05 밤) */
+.cat-fieldbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  padding:12px 14px;margin:0 0 10px;
+  border:1px solid var(--line-soft);background:var(--surface);min-width:0;
+}
+.cf-label{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin-right:2px;
+  font-size:10.5px;letter-spacing:.14em;color:var(--gold);white-space:nowrap;
+}
+.cat-field{
+  font-family:var(--sans);font-size:12px;letter-spacing:-.005em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;min-width:0;
+  padding:6px 12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text-2);
+  border-radius:999px;transition:.2s ease;white-space:nowrap;
+}
+.cat-field:hover{border-color:var(--gold);color:var(--gold-2)}
+.cat-field:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cat-field[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14110f}
+html[data-theme="light"] .cat-field[aria-pressed="true"]{color:#fdf9ef}
+.cat-field .cf-count{font-size:10px;opacity:.75;font-variant-numeric:tabular-nums}
+.cat-search{
+  position:relative;display:flex;align-items:center;gap:6px;min-width:0;
+  flex:1 1 210px;max-width:330px;margin-left:auto;
+}
+.cs-icon{position:absolute;left:11px;fill:none;stroke:var(--muted-2);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.cat-search input{
+  width:100%;min-width:0;font-family:var(--sans);font-size:12.5px;color:var(--text);
+  background:var(--bg-2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 30px 8px 31px;line-height:1.3;transition:border-color .2s,box-shadow .2s;
+}
+.cat-search input::placeholder{color:var(--muted-2)}
+.cat-search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,163,90,.18)}
+.cat-search input::-webkit-search-cancel-button{display:none}
+.cs-clear{
+  position:absolute;right:6px;width:22px;height:22px;border-radius:50%;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:10.5px;line-height:1;color:var(--muted);background:var(--line-soft);border:0;
+}
+.cs-clear:hover{color:var(--text);background:var(--line)}
+.cs-clear[hidden]{display:none}
+.cat-status{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;
+  font-size:11.5px;color:var(--muted);line-height:1.6;
+}
+.cat-status b{color:var(--gold-2);font-weight:600;font-variant-numeric:tabular-nums}
+.cat-status .cs-reset{
+  font-family:var(--sans);font-size:11px;cursor:pointer;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+}
+.cat-status .cs-reset:hover{border-color:var(--gold);color:var(--gold-2)}
+.cat-status[hidden]{display:none}
+
 .cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 .cat-filter{
   font-family:var(--sans);font-size:12.5px;letter-spacing:-.005em;cursor:pointer;
@@ -1072,10 +1131,15 @@ html[data-theme="light"] .cat-filter[aria-pressed="true"]{color:#fdf9ef}
 }
 @media (max-width:900px){
   .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-search{flex:1 1 100%;max-width:none;margin-left:0}
 }
 @media (max-width:560px){
   .cat-grid{grid-template-columns:minmax(0,1fr)}
   .cat-filter{font-size:12px;padding:7px 12px}
+  .cat-fieldbar{padding:11px 12px;gap:6px}
+  .cf-label{flex:1 1 100%;margin-bottom:2px}
+  .cat-field{font-size:11.5px;padding:5px 10px;gap:5px}
+  .cat-search{flex:1 1 100%;max-width:none;margin-top:4px}
   .cat-card{padding:20px 18px 16px}
   .eco-more{text-align:left}
   .cat-figs{grid-template-columns:repeat(3,minmax(0,1fr))}

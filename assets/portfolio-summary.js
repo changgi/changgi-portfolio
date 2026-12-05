@@ -38,8 +38,8 @@
       n: 'korea-archive-mcp',
       ko: '8개국 43채널 통합검색 원격 MCP',
       en: '43-channel archive search MCP',
-      kf: '43채널 · 20도구 · 3종 각주',
-      ef: '43 channels · 20 tools · 3 citation styles',
+      kf: '43채널 · 20도구 · 소장기관·유형 분포·비교 CSV',
+      ef: '43 channels · 20 tools · holder/type bars, comparison CSV',
       u: 'https://korea-archive-mcp.vercel.app/channels'
     },
     {
@@ -54,16 +54,16 @@
       n: 'global-archive-research-monitor',
       ko: 'Europeana 47개국 연구 동향 모니터',
       en: 'Europeana research monitor, 47 countries',
-      kf: '6,336만 건 · 71회 API · 4축 분포·비교 보고서',
-      ef: '63.4M records · 71 API calls · 4-axis bars',
+      kf: '6,336만 건 · 71회 API · 비교 CSV·KCI·RIS 인용',
+      ef: '63.4M records · 71 API calls · comparison CSV, KCI/RIS citations',
       u: 'https://changgi.github.io/global-archive-research-monitor/'
     },
     {
       n: 'open-go-kr-archive',
       ko: 'open.go.kr 원문정보 수집·판정',
       en: 'open.go.kr collection and disclosure review',
-      kf: '112만 건 · 판정 5프리셋 · 분포 바·청구서(.doc)',
-      ef: '1.12M documents · 5 presets · request form (.doc)',
+      kf: '112만 건 · 판정 5프리셋 · 청구서·이의신청서(.doc)',
+      ef: '1.12M documents · 5 presets · request and objection (.doc)',
       u: 'https://changgi.github.io/open-go-kr-archive/'
     },
     {
@@ -86,8 +86,8 @@
       n: 'archives-restore-kr',
       ko: '기록유산 복원 아카이브 — 전후 비교·예산',
       en: 'Archives restoration — before/after and budget',
-      kf: '45사례 · 13개 언어 · 공정 5종·예산 내역서(.doc)',
-      ef: '45 cases · 13 languages · 5 treatments, budget (.doc)',
+      kf: '45사례 · 13개 언어 · 3축 분포·사례 보고서(.doc)',
+      ef: '45 cases · 13 languages · three-axis bars, case report (.doc)',
       u: 'https://changgi.github.io/archives-restore-kr/'
     },
     {
@@ -105,6 +105,50 @@
       kf: '1080px 정사각 카드 · 6–10장 · MIT',
       ef: '1080 px square cards · 6–10 cards · MIT',
       u: 'https://changgi.github.io/insta-carousel-skill/'
+    }
+  ];
+
+  /* 2026-12-05 밤 20:10–20:29 — 네 서비스에 추가된 기능 */
+  var NIGHT = [
+    {
+      n: 'korea-archive-mcp',
+      at: '20:10–20:14',
+      c: 'd71d77f · bd945c9',
+      ko: '검색 결과에 소장기관·자료유형 100% 분포 요약 바, 다중 키워드 비교표 CSV',
+      en: 'Holding-institution and material-type 100% bars, multi-keyword comparison CSV',
+      ko2: '소장기관 상위 6곳+기타, 자료유형 7종(근거 없으면 ‘미상’ 유지), 상위 칩과 판정 근거 문구. 비교표는 화면 정렬 그대로 UTF-8 BOM·CRLF·RFC4180, 키워드별 병합·실호출·응답 상태 머리. 단위 시험 8건 추가(ci-web-exports-unit 34건).',
+      en2: 'Top six holders plus the rest; seven material types with “unknown” kept where there is no evidence; leader chips and the rule on screen. The comparison follows the screen order as UTF-8 BOM, CRLF, RFC4180, with each keyword\u2019s merge, live-call and response state in the header. Eight unit tests added (34 in ci-web-exports-unit).',
+      u: 'https://korea-archive-mcp.vercel.app/channels#search'
+    },
+    {
+      n: 'archives-restore-kr',
+      at: '20:23–20:26',
+      c: '20923d5 · 4cf528b · 70fe5ae',
+      ko: '복원 사례 44건 시대·재질·기법 3축 분포 요약 바와 사례 요약 보고서(.doc)',
+      en: 'Period, material and treatment bars for the 44 restoration cases, plus a case summary report (.doc)',
+      ko2: '일제강점기 17건(38.6%)·조선시대 12건(27.3%)·연대 미상 5건, 종이(지류) 38건(86.4%)·시청각 6건, 복원 22건(50.0%)·복원·복제 15건(34.1%) 등 7종. 검색·필터·연도 변경 시 분포와 보고서가 즉시 재계산되어 목록 건수와 일치. A4 .doc은 사례 목록·분포·핵심 기법·보존 의의, UTF-8 BOM, 브라우저 로컬 생성.',
+      en2: 'Japanese colonial period 17 (38.6%), Joseon 12 (27.3%), five undated; paper 38 (86.4%), six audiovisual; seven treatments led by restoration 22 (50.0%) and restoration with duplication 15 (34.1%). Search, filters and year recalculate the bars and the report at once, matching the list. The A4 .doc carries the case list, the distribution, key treatments and preservation significance — UTF-8 BOM, made in the browser.',
+      u: 'https://changgi.github.io/archives-restore-kr/#timeline'
+    },
+    {
+      n: 'global-archive-research-monitor',
+      at: '20:26',
+      c: 'e7e5f08',
+      ko: '두 검색어 비교표 CSV(UTF-8 BOM)와 대표 자료 KCI·BibTeX·RIS 1클릭 인용 복사',
+      en: 'Two-query comparison CSV (UTF-8 BOM), one-click KCI, BibTeX and RIS citation on each record',
+      ko2: '비교 요약 7행(총 건수·이미지 보유·소장국 수·최대 소장국·주 언어·핵심 연대·주 자료유형, 배수 포함)과 소장국·언어·연대·유형 네 표를 1~5구역 CSV로. 인용은 소장국·연도·데이터 제공기관·Europeana 레코드 URL을 담고, 카드의 120자 제목 대신 원제를 쓰며, 복사 시 버튼이 ✓로 바뀐다(클립보드 차단 시 폴백).',
+      en2: 'A seven-row summary (total, records with images, number of holders, largest holder, main language, core period, main type, ratios included) and four tables for holders, languages, periods and types, as a five-section CSV. Citations carry the holder, year, data provider and Europeana record URL, use the full original title rather than the 120-character card title, and turn the button to ✓ on copy (with a fallback when the clipboard is blocked).',
+      u: 'https://changgi.github.io/global-archive-research-monitor/#live'
+    },
+    {
+      n: 'open-go-kr-archive',
+      at: '20:25–20:29',
+      c: 'aacafe3 · 71a5d79',
+      ko: '법 제18조 정보공개 이의신청서(.doc) 생성기와 기관 유형 빠른 프리셋',
+      en: 'An Article 18 objection generator (.doc) and quick institution presets',
+      ko2: '판정 목록의 부분공개·비공개·열람제한 문서를 골라 제9조 제1항 각 호 불복 사유와 제14조 분리공개, 제18조 제2항 심의회 요지를 자동 작성. 결정 통지일로부터 제18조 제1항 30일 기한을 D-day로 계산하고 경과 시 경고. 시행규칙 별지 제9호서식 구성의 A4 .doc(처리기간 7일·연장 규정 포함). 중앙부처·교육청·지자체 프리셋은 누를 때마다 다른 기관 예시를 채운다.',
+      en2: 'Choose a partial, closed or access-restricted document from the review list and the objection fills in the ground for that Article 9(1) exemption, the Article 14 severability wording and the Article 18(2) committee request. The notification date is counted against the 30-day limit in Article 18(1) as a D-day, with a warning once passed, and the A4 .doc follows the form in the enforcement rules (seven-day decision period and its extension). Ministry, education office and local government presets each fill a different example.',
+      u: 'https://changgi.github.io/open-go-kr-archive/#verdict'
     }
   ];
 
@@ -248,13 +292,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 12대 라이브 서비스 · 신간 4종 · 공모전·특강·발제',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 live services · 4 books · competition, lectures and talks')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 12대 라이브 서비스 · 신간 4종 · 공모전·특강·발제 · 12.05 밤 4종',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 live services · 4 books · competition, lectures and talks · four additions on the night of 5 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-05</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-05 20:29</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -318,20 +362,33 @@
     });
     g.push('</table>');
 
-    /* 6. 확인 기준과 한계 */
-    g.push('<h2 class="sec">6. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 6. 12.05 밤 — 네 서비스의 마지막 네 가지 */
+    g.push('<h2 class="sec">6. ' + esc(L('2026-12-05 밤 — 네 서비스의 마지막 네 가지', 'Night of 5 December — four last additions')) + '</h2>');
+    g.push('<p class="body">' + esc(L('같은 날 20:10–20:29 KST에 네 서비스가 화면에서 세고, 내보내고, 인용하고, 다투는 기능을 하나씩 더했습니다. 분포와 비교표·인용은 라이브 화면에서 확인한 값이고, 문서와 CSV는 모두 브라우저 안에서 계산·생성되어 문서 생성 순간 외부 전송은 0건입니다.',
+      'Between 20:10 and 20:29 KST the same day, four services gained one ability each: to count, to export, to cite and to contest. The distributions and comparison figures are those on the live screens, and every document and CSV is computed and generated in the browser, with nothing leaving the page as it is made.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:17%"><col style="width:29%"><col style="width:40%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('추가한 기능', 'Added')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    NIGHT.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    /* 7. 확인 기준과 한계 */
+    g.push('<h2 class="sec">7. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All figures were checked on 5 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
       g.push('<li>“Live” means the public address answered and the described screen was present at that time. Availability can change without notice.</li>');
       g.push('<li>The 2,268 calls and 555,745 KRW spent are the builder’s measured balance and call logs; the remaining 44,255 KRW is held for review calls until 11 December 15:00 KST.</li>');
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
+      g.push('<li>The four night features (20:10–20:29 KST) are in commits d71d77f/bd945c9, 20923d5/4cf528b/70fe5ae, e7e5f08 and aacafe3/71a5d79; the distributions quoted are those the live panels drew for the unfiltered case list.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
     } else {
       g.push('<li>모든 수치는 2026-12-05에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
       g.push('<li>‘라이브’는 확인 시점에 공개 주소가 응답하고 설명한 화면이 실제로 있었음을 뜻합니다. 이후 가용성은 달라질 수 있습니다.</li>');
       g.push('<li>2,268회와 집행 555,745원은 빌더의 실잔액·호출 기록 기준이고, 남은 44,255원은 12-11 15:00까지 심사용 호출로 남겨 두었습니다.</li>');
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
+      g.push('<li>밤의 네 기능(20:10–20:29 KST)은 커밋 d71d77f·bd945c9, 20923d5·4cf528b·70fe5ae, e7e5f08, aacafe3·71a5d79에 있으며, 적은 분포는 라이브 패널이 필터 없는 사례 전체로 그린 값입니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
     }
     g.push('</ul>');
@@ -392,5 +449,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, books: BOOKS, talks: TALKS } };
+  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, books: BOOKS, talks: TALKS, night: NIGHT } };
 })();
