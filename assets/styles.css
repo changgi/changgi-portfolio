@@ -14,7 +14,7 @@
   --text:#f2ece2;
   --text-2:#d8cfc1;
   --muted:#a2988a;
-  --muted-2:#7d7466;
+  --muted-2:#948b7b; /* WCAG AA: 표면(#1c1815) 위 4.98:1 — 이전 #7d7466은 3.83:1 */
   --shadow:0 30px 70px -30px rgba(0,0,0,.85);
   --serif:"Noto Serif KR","Nanum Myeongjo",ui-serif,Georgia,serif;
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -22,6 +22,9 @@
   --r:2px;
 }
 html[data-theme="light"] .btn-gold{color:#fdf9ef}
+/* 금색 위 어두운 글자는 3.56:1 — 라이트 테마에서는 금색 위 글자를 크림색으로 */
+html[data-theme="light"] .skip,
+html[data-theme="light"] .sg-zoom{color:#fdf9ef}
 html[data-theme="light"]{
   --bg:#f4efe5;
   --bg-2:#efe8da;
@@ -29,12 +32,12 @@ html[data-theme="light"]{
   --surface-2:#f6f0e3;
   --line:rgba(120,88,40,.26);
   --line-soft:rgba(120,88,40,.14);
-  --gold:#8a6528;
+  --gold:#7d5a20; /* WCAG AA: #efe8da 위 5.13:1 — 이전 #8a6528은 4.34:1 */
   --gold-2:#6f4f1c;
   --text:#191510;
   --text-2:#2c261e;
   --muted:#5d5546;
-  --muted-2:#7b7161;
+  --muted-2:#655c4c; /* WCAG AA: #f4efe5 위 5.75:1 — 이전 #7b7161은 4.19:1 */
   --shadow:0 24px 50px -28px rgba(60,45,20,.35);
 }
 
@@ -602,7 +605,7 @@ html[data-theme="light"] .sg-filter[aria-pressed="true"]{color:#fdf9ef}
 }
 .sg-open img{
   width:100%;height:100%;object-fit:cover;object-position:top center;
-  transition:transform .5s ease;
+  transition:transform .3s ease;
 }
 .sg-card:hover .sg-open img{transform:scale(1.025)}
 .sg-zoom{
@@ -713,18 +716,31 @@ html[data-theme="light"] .sg-lb-stage{background:#20190f}
 
 /* ── footer ───────────────────────────────────────────── */
 .site-foot{border-top:1px solid var(--line-soft);background:var(--bg-2);padding:44px 0 40px}
-.foot-inner{display:grid;grid-template-columns:auto 1fr;gap:24px 40px;align-items:center}
+.foot-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px 40px;align-items:start}
 .foot-brand{display:flex;align-items:center;gap:12px}
 .foot-brand b{font-size:14px;font-weight:500;display:block}
 .foot-brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
-.foot-links{display:flex;gap:22px;justify-content:flex-end;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.foot-links{display:flex;gap:11px 22px;justify-content:flex-end;flex-wrap:wrap;font-size:14px;color:var(--muted);padding-top:2px}
 .foot-links a:hover{color:var(--gold)}
-.foot-legal{grid-column:1/-1;margin:6px 0 0;padding-top:20px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted-2);letter-spacing:.01em}
+.foot-source{font-size:12.5px;line-height:1.75;color:var(--muted);text-align:right;max-width:22em}
+.foot-source b{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--gold);font-weight:500;margin-bottom:6px}
+.foot-source span{display:block}
+.foot-legal{grid-column:1/-1;margin:6px 0 0;padding-top:20px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);letter-spacing:.01em;line-height:1.8}
 
 /* ── motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  /* 0.7s → 0.28s: 60fps 기준(0.3s 초과 트랜지션 0개)을 지키는 경쾌한 리빌 */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .28s cubic-bezier(.2,.7,.3,1),transform .28s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
+}
+/* 움직임 최소화 설정: 리빌·트랜지션·키프레임 애니메이션을 실제로 끈다(0ms) */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1!important;transform:none!important}
 }
 
 /* ── responsive ───────────────────────────────────────── */
@@ -798,7 +814,8 @@ html[data-theme="light"] .sg-lb-stage{background:#20190f}
   .sumdoc-act{width:100%}
   .sumdoc-act .btn{width:100%;justify-content:center}
   .foot-inner{grid-template-columns:1fr}
-  .foot-links{justify-content:flex-start;gap:16px}
+  .foot-links{justify-content:flex-start;gap:8px 16px}
+  .foot-source{text-align:left;max-width:none}
   .gallery{grid-template-columns:1fr}
   .gallery figure{height:200px}
   .shot-sub{width:72%;margin-top:-12%}
@@ -1345,4 +1362,63 @@ html[data-theme="light"] .cat-filter[aria-pressed="true"]{color:#fdf9ef}
   .livebar-btn{font-size:12px;padding:8px 11px;gap:7px;white-space:normal}
   .livebar-note{font-size:10.5px}
   .lb-row{padding:9px 10px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-05 · 접근성 계층 (디자인 17선 감사 90점+)
+   ① 본문·카드 설명 14–16px (한국어 가독성) ② 44px 터치 타겟
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ① 본문·설명 — 15~16px */
+.today-body{font-size:15.5px;line-height:1.8}
+.today-list li{font-size:15px;line-height:1.62}
+.today-list b{font-size:15.5px}
+.eve-body{font-size:15px;line-height:1.8}
+.eve-head p{font-size:15px}
+.cat-title{font-size:15px}
+.cat-desc{font-size:15px;line-height:1.7}
+.panel-list li{font-size:15px}
+.panel-lead{font-size:15.5px}
+.book-points li{font-size:15px}
+.book-lead{font-size:15.5px}
+.book-sub{font-size:14.5px}
+.books-rel p{font-size:15px}
+.books-en-lead{font-size:15px}
+.offer li{font-size:15px}
+.offer-when{font-size:15px}
+.steps p{font-size:14.5px}
+.now-list{font-size:15px}
+.arch-col li p{font-size:15px}
+.talks span{font-size:15px}
+.repo p{font-size:15px}
+.ch-desc{font-size:14px}
+.case-metrics li{font-size:15px}
+.case-note{font-size:14px}
+.film-specs li{font-size:15px}
+.stack-facts{font-size:15px}
+.socials{font-size:14px}
+.book-specs dd{font-size:14.5px}
+/* 작은 라벨·칩은 12.5px 이상으로만 올린다 */
+.eve-facts li{font-size:12.5px;padding:4px 8px}
+.today-facts dd span{font-size:12.5px}
+.cat-role,.sg-meta{font-size:12.5px}
+.now-list span{font-size:13.5px}
+/* 캡션 */
+.gallery figcaption,.shot-cap{font-size:13px}
+.case-media figcaption{font-size:13px}
+.book-cover figcaption,.book-strip figcaption{font-size:12px}
+
+/* ② 터치 타겟 — 필터 칩·버튼은 전 화면 44px */
+.cat-link,.sg-link,.live-chip,.offer-cta,.cat-field,.cat-filter,.sg-filter,
+button.chip,button.bopt,.livebar-btn{min-height:44px;display:inline-flex;align-items:center}
+.cat-field,.cat-filter,.sg-filter{justify-content:center}
+/* 모바일에서는 텍스트 링크·아이콘 버튼까지 44×44 */
+@media (max-width:767px){
+  a.brand,.head-actions a,.head-actions .btn,.lang-toggle button,.theme-toggle,
+  .link-arrow,.contact-mail,.foot-links a,.arch-live a,.cat-search input,
+  .bo-actions .btn,.film-actions .btn,
+  .now-list a,.today-list li a,section li>a{min-height:44px}
+  .foot-links a,.now-list a,.today-list li a,section li>a{display:flex;align-items:center}
+  .foot-links a{min-width:44px}
+  .lang-toggle button,.theme-toggle{min-width:44px}
 }
