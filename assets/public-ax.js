@@ -106,6 +106,8 @@
   function setPresent(on) {
     present = !!on;
     document.body.classList.toggle('present', present);
+    // 발표 모드에서는 헤더 높이만큼만 비워 두어 슬라이드가 화면에 정확히 들어오게 합니다
+    root.style.scrollPaddingTop = present ? '66px' : '';
     syncPresent();
     if (present) {
       // 현재 위치한 섹션으로 맞춰 시작

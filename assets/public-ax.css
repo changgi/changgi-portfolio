@@ -493,6 +493,44 @@ body.present .live-measure{margin-top:16px}
 body.present .doc-sheet{box-shadow:var(--shadow)}
 body.present .ds-body{font-size:12.2px}
 
+/* 발표 모드 — 16:9 한 화면에 한 슬라이드가 들어오게 높이에 따라 압축 */
+@media (max-height:1120px){
+  body.present .table-note,body.present .lm-note,body.present .debate-note,body.present .ds-note,body.present .ds-list{display:none}
+  body.present .slide{padding:26px 0}
+  body.present .slide-head{margin-bottom:22px}
+  body.present .slug-desc{font-size:13px}
+  body.present .doc-sheet{grid-template-columns:minmax(0,1fr);margin-bottom:18px}
+  body.present .ds-copy{border-right:0;padding:18px 22px 16px}
+  body.present .ds-copy h3{font-size:1.06rem;margin-bottom:6px}
+  body.present .ds-body{margin-bottom:12px;max-width:64em}
+  body.present .live-measure{margin-top:8px}
+  body.present .lm-head{padding:16px 20px 12px}
+  body.present .lm-head h3{font-size:1.04rem;margin-bottom:6px}
+  body.present .lm-body{font-size:11.8px;line-height:1.62}
+  body.present .lm-facts li{padding:9px 14px}
+  body.present .lm-facts b{font-size:19px}
+  body.present .lm-links{padding:8px 20px}
+  body.present .cmp th,body.present .cmp td{padding:9px 12px}
+  body.present .cmp td{font-size:11.8px;line-height:1.6}
+  body.present .cmp .sname{font-size:15px}
+  body.present .dpanel{padding:20px 26px 20px}
+  body.present .dp-head{margin-bottom:14px;padding-bottom:12px}
+  body.present .dp-q{margin-bottom:14px;padding:10px 14px}
+  body.present .dp-cols{margin-bottom:16px}
+  body.present .dp-cases{padding:14px 14px 4px;margin-bottom:16px}
+  body.present .dp-questions{margin-bottom:0;padding-top:12px}
+  body.present .builder{margin-top:18px}
+  body.present .builder-copy{padding:18px 22px 16px}
+  body.present .pr{padding:18px 22px 16px}
+  body.present .qrcard{padding:20px 18px 18px}
+  body.present .qrcard .qc-box{max-width:132px;margin-bottom:10px}
+  body.present .sessions>article{padding:26px 26px 24px}
+}
+/* 낮은 화면(노트북·구형 프로젝터) — 한 슬라이드가 화면에 들어오도록 전체를 같은 비율로 줄인다 */
+@media (max-height:830px){
+  body.present .slide > .wrap,body.present .hero > .wrap{zoom:.84}
+}
+
 /* ── responsive ───────────────────────────────────────── */
 @media (max-width:1120px){
   .rail,body.present .slide-count{display:none}
