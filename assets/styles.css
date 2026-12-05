@@ -720,7 +720,7 @@ html[data-theme="light"] .sg-lb-stage{background:#20190f}
 
 /* ── 협업 제안 브리핑(.doc) 생성기 ─────────────────── */
 .collab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);background:linear-gradient(135deg,var(--surface),var(--bg-2));margin:0 0 34px}
-.collab-head{padding:28px 30px;border-right:1px solid var(--line-soft);min-width:0}
+.collab-head{padding:28px 30px;border-right:1px solid var(--line-soft);min-width:0;display:flex;flex-direction:column;justify-content:center}
 .collab-head .sec-no{margin:0 0 12px}
 .collab-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.5;letter-spacing:-.02em;margin:0 0 12px}
 .collab-desc{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);max-width:34em}
