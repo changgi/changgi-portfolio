@@ -254,7 +254,7 @@ b,strong{font-weight:700}
 .now-list a{color:var(--text-2);border-bottom:1px solid var(--line-soft);padding-bottom:1px;transition:.2s}
 .now-list a:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
-/* ── today · 2026.12.04 ───────────────────────────────── */
+/* ── today · 2026.12.05 ───────────────────────────────── */
 .today{background:var(--bg-2);border-block:1px solid var(--line-soft)}
 .today-grid{
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:1px;
