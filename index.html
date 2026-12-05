@@ -231,6 +231,7 @@
     <div class="wrap now-inner">
       <span class="now-label"><span class="i-ko">지금 진행 중</span><span class="i-en">In progress</span></span>
       <ul class="now-list">
+        <li><time datetime="2026-12-05">12.05</time> <a href="#today"><span class="i-ko">저녁 — 예산·비교·도입 검토·정보공개 청구서 4종</span><span class="i-en">Evening — a budget, a comparison, an adoption review and a disclosure request</span></a> <span>17:56</span></li>
         <li><time datetime="2026-12-05">12.05</time> <a href="#books"><span class="i-ko">신간 2종 완고 — 65·47쪽, 영문판 84·54쪽</span><span class="i-en">Two books finished — 65 and 47 pages; English editions 84 and 54</span></a> <span>16:37</span></li>
         <li><time datetime="2026-12-05">12.05</time> <a href="#today"><span class="i-ko">Opus 5.5 누적 2,268회 실호출 · 실패 0</span><span class="i-en">2,268 live Opus 5.5 calls · no failures</span></a> <span>12:38</span></li>
         <li><time datetime="2026-12-05">12.05</time> <a href="#today"><span class="i-ko">오후 — 복원 사전 진단 · 4축 분포 요약 · 워크플로 번들</span><span class="i-en">Afternoon — restoration diagnosis, distribution bar, workflow bundle</span></a> <span>14:22</span></li>
@@ -250,8 +251,89 @@
       <header class="sec-head">
         <p class="sec-no"><span class="i-ko">2026.12.05 — 오늘 마감한 실측</span><span class="i-en">5 Dec 2026 — closed and measured today</span></p>
         <h2 class="sec-title"><span class="i-ko">호출 2,268번이 남긴 것 —<br>열한 서비스의 오늘</span><span class="i-en">What 2,268 calls left behind:<br>eleven services in one day</span></h2>
-        <p class="sec-desc"><span class="i-ko">어제 배포한 에이전트를 오늘 네 차례에 나눠 2,268번 실제로 불러 2,167건의 산출물을 남겼고, 오후 후반까지 열한 서비스에 심사·수업·실무용 화면과 내보내기가 붙었습니다. 신간 두 권을 완고해 영문판까지 조판한 것도 오늘입니다. 수치는 라이브 화면과 각 저장소의 커밋에서 확인했습니다.</span><span class="i-en">The agent deployed yesterday was called 2,268 times in four rounds today, leaving 2,167 outputs; by late afternoon, eleven services had gained review-, teaching- and practice-ready screens and exports. Both new books were finished and their English editions typeset the same day. Every figure was checked on the live screen and in each repository's commits.</span></p>
+        <p class="sec-desc"><span class="i-ko">어제 배포한 에이전트를 오늘 네 차례에 나눠 2,268번 실제로 불러 2,167건의 산출물을 남겼고, 오후 후반까지 열한 서비스에 심사·수업·실무용 화면과 내보내기가 붙었습니다. 신간 두 권을 완고해 영문판까지 조판한 것도 오늘입니다. 저녁 17:36–17:56에는 같은 네 서비스가 발주 예산·비교 조사·도입 검토·정보공개 청구서를 공문서로 내놓았습니다. 수치는 라이브 화면과 각 저장소의 커밋에서 확인했습니다.</span><span class="i-en">The agent deployed yesterday was called 2,268 times in four rounds today, leaving 2,167 outputs; by late afternoon, eleven services had gained review-, teaching- and practice-ready screens and exports. Both new books were finished and their English editions typeset the same day. Between 17:36 and 17:56 the same four services turned their screens into official documents — a procurement budget, a comparison report, an adoption review and a disclosure request. Every figure was checked on the live screen and in each repository's commits.</span></p>
       </header>
+
+      <!-- ── 포트폴리오·성과 요약서 (.doc) — 브라우저 로컬 생성 ── -->
+      <div class="sumdoc" id="summaryDoc">
+        <span class="sumdoc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg>
+        </span>
+        <div class="sumdoc-text">
+          <b><span class="i-ko">📄 포트폴리오·성과 요약서 (.doc)</span><span class="i-en">📄 Portfolio and results summary (.doc)</span></b>
+          <span><span class="i-ko">12대 라이브 서비스, 한·영 신간 4종, 공모전·KoFIU 특강·공공AX 발제의 핵심 지표를 A4 공문서 한 부로 정리했습니다. 누르면 이 브라우저가 바로 만들고 서버로 보내는 값은 없으며, 지금 화면 언어(한국어/영어)에 맞춰 나옵니다 — UTF-8 BOM이라 한글도 깨지지 않습니다.</span><span class="i-en">Twelve live services, four Korean and English books, and the key figures of the competition, the KoFIU lecture and the Public AX talk, in one A4 official document. It is generated in this browser with nothing sent to a server, follows the language of this page, and carries a UTF-8 BOM so Korean text stays intact.</span></span>
+        </div>
+        <div class="sumdoc-act">
+          <button class="btn btn-gold" type="button" data-summary-doc="auto" data-status-target="sumdocStatus">
+            <span class="i-ko">요약서 내려받기 (.doc)</span><span class="i-en">Download the summary (.doc)</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+          </button>
+          <p class="sumdoc-status" id="sumdocStatus" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <!-- ── 저녁 17:36–17:56 — 화면이 공문서가 된 네 가지 ── -->
+      <div class="eve" id="evening">
+        <div class="eve-head">
+          <p class="sec-no"><span class="i-ko">오늘 저녁 — 실무 문서 4종 · 17:36–17:56 KST</span><span class="i-en">This evening — four practitioner documents · 17:36–17:56 KST</span></p>
+          <h3><span class="i-ko">화면이 공문서가 되다 — 발주·비교·도입·청구</span><span class="i-en">The screen becomes the document — procurement, comparison, adoption, request</span></h3>
+          <p><span class="i-ko">오후까지 화면에서 확인하던 판정과 진단을, 저녁에는 결재에 올릴 수 있는 문서로 닫았습니다. 네 서비스가 각각 예산 산출 내역서·비교 조사 보고서·도입 검토서·정보공개 청구서를 브라우저 안에서 만들고, UTF-8 BOM으로 한글 깨짐 없이 내려받습니다. 문서 생성 순간 외부로 나가는 값은 0건입니다.</span><span class="i-en">What the afternoon screens showed as a diagnosis or a verdict now closes as a document that can go up for approval. Four services each write a budget sheet, a comparison report, an adoption review and a disclosure request inside the browser, and download them with a UTF-8 BOM and no broken Korean. Nothing leaves the page at the moment the document is made.</span></p>
+        </div>
+        <div class="eve-grid">
+          <article class="eve-card">
+            <p class="eve-kicker">archives-restore-kr · <span class="i-ko">17:36–17:43 커밋 · 라이브</span><span class="i-en">commits 17:36–17:43 · live</span></p>
+            <h4><span class="i-ko">복원 공수·예산 산출<br>발주용 예산 산출 내역서(.doc)</span><span class="i-en">Restoration effort and cost<br>a procurement budget sheet (.doc)</span></h4>
+            <p class="eve-body"><span class="i-ko">진단 결과에 공정별 예상 인일과 소요 물량, 참고 단가 구간을 붙여 인건비·재료비·부대비·합계를 바로 계산합니다. <strong>1인일 노임(기본 230,000원)</strong>과 <strong>재료 단가(%)</strong>를 직접 바꾸면 표와 합계가 그 자리에서 다시 계산되고, 문서번호·공수표·품목별 산출표·산출 근거와 한계·담당자 확인란을 갖춘 A4 「발주용 예산 산출 내역서(.doc)」로 내려받습니다. 2025년 조사인력 등급별 기준단가(167,758–281,642원/일)는 참고 범위이고 공식 원가계산이 아니라고 화면과 문서에 적었습니다.</span><span class="i-en">The diagnosis now carries man-days per treatment, material quantities and reference unit prices, so labour, materials, overheads and the total are calculated at once. Type your own <strong>daily wage (230,000 KRW default)</strong> or a <strong>material price index (%)</strong> and the table and total recalculate in place. The A4 <strong>procurement budget sheet (.doc)</strong> records the document number, effort table, itemised costs, basis and limits, and a sign-off block; the 2025 surveyor rates (167,758–281,642 KRW/day) are shown as a reference range, not an official cost calculation.</span></p>
+            <ul class="eve-facts">
+              <li><span class="i-ko">공정 5종 · 인일 배분</span><span class="i-en">5 treatments, man-days</span></li>
+              <li><span class="i-ko">1인일 230,000원</span><span class="i-en">230,000 KRW/day</span></li>
+              <li><span class="i-ko">부가세 별도 합계</span><span class="i-en">total before VAT</span></li>
+            </ul>
+            <div class="eve-links">
+              <a class="link-arrow" href="https://changgi.github.io/archives-restore-kr/#diagnose" target="_blank" rel="noopener"><span class="i-ko">예산 산출 열기</span><span class="i-en">Open the cost estimate</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+          <article class="eve-card">
+            <p class="eve-kicker">global-archive-research-monitor · <span class="i-ko">17:38 커밋 · 라이브</span><span class="i-en">commit 17:38 · live</span></p>
+            <h4><span class="i-ko">두 검색어 나란히 비교<br>비교 조사 보고서(.doc)</span><span class="i-en">Two queries, side by side<br>a comparison report (.doc)</span></h4>
+            <p class="eve-body"><span class="i-ko"><strong>Joseon</strong>과 <strong>Corea</strong>를 한 화면에 세워 총 건수·최대 소장국·주 언어·핵심 연대·자료 유형을 A/B 열로 비교합니다. 실측에서 Joseon <strong>846건</strong> 대 Corea <strong>6,168건</strong>(B ×7.3), 최대 소장국은 스웨덴 62.1% 대 영국 28.4%, 핵심 연대는 1800–1899년 대 1950–1999년으로 갈렸습니다. 네 축 분포를 금색·청록 막대로 겹쳐 읽고, 결과는 조사 개요·비교 요약·7열 대조표·대표 자료 12건·이용 안내를 담은 A4 5쪽 「비교 조사 보고서(.doc)」로 내려받습니다(문서번호 GAR-CMP-…).</span><span class="i-en"><strong>Joseon</strong> and <strong>Corea</strong> sit in one screen, compared column by column: total records, largest holder, main language, core period and material type. Measured, Joseon’s <strong>846 records</strong> meet Corea’s <strong>6,168</strong> (B ×7.3); Sweden at 62.1% meets the United Kingdom at 28.4%; 1800–1899 meets 1950–1999. Four distributions are laid over each other in gold and teal, and the result downloads as a five-page A4 <strong>comparison report (.doc)</strong> — overview, summary, seven-column tables, twelve representative records and a use note (document no. GAR-CMP-…).</span></p>
+            <ul class="eve-facts">
+              <li><span class="i-ko">846 vs 6,168건</span><span class="i-en">846 vs 6,168 records</span></li>
+              <li><span class="i-ko">7개 항목 A/B 대조</span><span class="i-en">7 measures, A/B</span></li>
+              <li><span class="i-ko">A4 5쪽 보고서</span><span class="i-en">5-page A4 report</span></li>
+            </ul>
+            <div class="eve-links">
+              <a class="link-arrow" href="https://changgi.github.io/global-archive-research-monitor/#live" target="_blank" rel="noopener"><span class="i-ko">비교 패널 열기</span><span class="i-en">Open the comparison</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+          <article class="eve-card">
+            <p class="eve-kicker">korea-archive-marketplace · <span class="i-ko">17:54 커밋 · 라이브</span><span class="i-en">commit 17:54 · live</span></p>
+            <h4><span class="i-ko">기관 도입 검토서·보안 점검표(.doc)</span><span class="i-en">Institutional adoption review and security checklist (.doc)</span></h4>
+            <p class="eve-body"><span class="i-ko">기관·역할 프리셋을 고르고 기관명과 담당자를 적으면, 서버 3종·도구 45종 표, <strong>읽기 전용·로컬 처리 9원칙</strong>, 프롬프트 체인 3종 요약, ☐ 체크리스트 14~15개, 담당·팀장·부서장 결재란까지 담은 A4 3쪽 문서를 만듭니다. 페이지가 쓰는 프리셋 데이터에서 그대로 생성해 주소와 도구 수가 어긋나지 않고, 문서 생성 순간 외부 요청은 0건입니다.</span><span class="i-en">Pick an institution preset, enter the institution and a contact, and it writes a three-page A4 document: the server and tool table (three servers, 45 tools), <strong>nine read-only and local-processing principles</strong>, three prompt chains, a 14–15 item checklist, and sign-off blocks for the officer, team leader and division head. It is built from the same preset data the page uses, so addresses and tool counts agree, and no request leaves the browser while the document is made.</span></p>
+            <ul class="eve-facts">
+              <li><span class="i-ko">프리셋 4종</span><span class="i-en">4 presets</span></li>
+              <li><span class="i-ko">보안 원칙 9개</span><span class="i-en">9 security principles</span></li>
+              <li><span class="i-ko">A4 3쪽 · 결재란</span><span class="i-en">3 A4 pages, sign-off</span></li>
+            </ul>
+            <div class="eve-links">
+              <a class="link-arrow" href="https://changgi.github.io/korea-archive-marketplace/#presets" target="_blank" rel="noopener"><span class="i-ko">도입 검토서 만들기</span><span class="i-en">Make the review</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+          <article class="eve-card">
+            <p class="eve-kicker">open-go-kr-archive · <span class="i-ko">17:53–17:56 커밋 · 라이브</span><span class="i-en">commits 17:53–17:56 · live</span></p>
+            <h4><span class="i-ko">다건 판정 분포 요약 바<br>정보공개 청구서(.doc)</span><span class="i-en">Batch verdict distribution<br>a disclosure request (.doc)</span></h4>
+            <p class="eve-body"><span class="i-ko">일괄 판정 결과를 완전공개·부분공개·비공개·보류 <strong>100% 누적 막대</strong>와 제9조 제1항 제1~8호 사유 분포로 한눈에 보여줍니다(프리셋 1/3/1 = 20/60/20%, 최대잔차법으로 합 100%). 판정 목록에서 문서를 고르면 대상 기관·담당부서·제목·내용이 채워진 <strong>제10조 형식 정보공개 청구서(.doc)</strong>가 나오고, 부분공개·열람제한 문서에는 제14조 분리 공개 문구까지 붙습니다.</span><span class="i-en">Batch verdicts become one <strong>100% stacked bar</strong> — open, partial, closed, held — with the Article 9(1) reason breakdown beneath (preset 1/3/1 = 20/60/20%, rounded to exactly 100%). Choose a document from the review list and the <strong>disclosure request (.doc)</strong> in the Article 10 format is filled with the institution, department, title and request text; for a partial or access-restricted document it adds the Article 14 severability wording.</span></p>
+            <ul class="eve-facts">
+              <li><span class="i-ko">4구간 누적 100%</span><span class="i-en">4 segments, 100%</span></li>
+              <li><span class="i-ko">제9조 8호 사유</span><span class="i-en">8 exemptions</span></li>
+              <li><span class="i-ko">청구서 제10조 형식</span><span class="i-en">Art. 10 request form</span></li>
+            </ul>
+            <div class="eve-links">
+              <a class="link-arrow" href="https://changgi.github.io/open-go-kr-archive/#verdict" target="_blank" rel="noopener"><span class="i-ko">분포 요약 바 열기</span><span class="i-en">Open the distribution bar</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
 
       <div class="today-grid">
         <article class="today-card today-lead">
@@ -553,10 +635,10 @@
         <p class="sec-desc">
           <span class="i-ko">다섯 개 주력 서비스와 GitHub Pages로 열린 프로젝트 일곱을 한자리에 모았습니다.
           같은 서비스가 GitHub Pages와 Vercel 양쪽에 있으면 둘 다 적었고, 수치는 각 저장소의 테스트와 공개 화면에 적힌 값 그대로입니다.
-          12.05에 추가된 기능(오후에 붙은 복원 사전 진단·4축 분포 요약·기관별 워크플로 번들까지)은 카드 설명에 날짜로 표시했고, 카드의 링크는 2026.12.05에 모두 HTTP 200으로 확인했습니다. 아래 상태 확인 버튼을 누르면 지금 이 순간의 응답과 배포 시각을 방문자 브라우저에서 직접 확인합니다.</span>
+          12.05에 추가된 기능(오후의 복원 사전 진단·4축 분포 요약·기관별 워크플로 번들부터 저녁의 발주 예산 내역서·비교 조사 보고서·도입 검토서·정보공개 청구서까지)은 카드 설명에 날짜로 표시했고, 카드의 링크는 2026.12.05에 모두 HTTP 200으로 확인했습니다. 아래 상태 확인 버튼을 누르면 지금 이 순간의 응답과 배포 시각을 방문자 브라우저에서 직접 확인합니다.</span>
           <span class="i-en">The five flagship services plus seven projects running on GitHub Pages, in one place.
           Where a service runs on both GitHub Pages and Vercel, both are listed; every figure is the one written in that repository's own tests and public screens.
-          Features added on 5 December — including the afternoon's restoration pre-diagnosis, four-axis distribution bar and per-institution workflow bundle — are dated in each card, and all card links returned HTTP 200 on 5 December 2026. The status button below checks each service's response and deploy time from your own browser.</span>
+          Features added on 5 December — from the afternoon's restoration pre-diagnosis, four-axis distribution bar and per-institution workflow bundle to the evening's procurement budget, comparison report, adoption review and disclosure request — are dated in each card, and all card links returned HTTP 200 on 5 December 2026. The status button below checks each service's response and deploy time from your own browser.</span>
         </p>
       </header>
 
@@ -694,7 +776,7 @@
           </div>
           <h3 class="cat-name">global-archive-research-monitor</h3>
           <p class="cat-title"><span class="i-ko">Europeana 47개국 연구 동향 모니터</span><span class="i-en">Europeana research monitor, 47 countries</span></p>
-          <p class="cat-desc"><span class="i-ko">Europeana Search API를 71회 호출해 6,336만 건을 국가·시대·유형·주제로 집계했습니다. 19세기 393만 건이 정점이고, 연도가 채워진 레코드는 23.5%입니다. 12.05에는 실시간 검색 결과 위에 국가·언어·연대·유형 4축 분포 요약 바를 얹고, CSV·BibTeX에 RIS 서지와 A4 조사 보고서(.doc) 내보내기를 더했습니다.</span><span class="i-en">71 Search API calls aggregate 63,361,775 Europeana records by country, period, type and subject: the 19th century peaks at 3.93 million, and 23.5% of records carry a year. On 5 Dec a four-axis distribution bar (country, language, period, type) was laid over the live results, and RIS plus an A4 research report (.doc) joined the CSV and BibTeX exports.</span></p>
+          <p class="cat-desc"><span class="i-ko">Europeana Search API를 71회 호출해 6,336만 건을 국가·시대·유형·주제로 집계했습니다. 19세기 393만 건이 정점이고, 연도가 채워진 레코드는 23.5%입니다. 12.05에는 실시간 검색 결과 위에 국가·언어·연대·유형 4축 분포 요약 바를 얹고, CSV·BibTeX에 RIS 서지와 A4 조사 보고서(.doc) 내보내기를 더했습니다. 저녁에는 Joseon과 Corea처럼 두 검색어를 A/B로 나란히 세워 건수·소장국·언어·연대·유형을 비교하는 패널과 5개 절짜리 비교 조사 보고서(.doc)를 더했습니다.</span><span class="i-en">71 Search API calls aggregate 63,361,775 Europeana records by country, period, type and subject: the 19th century peaks at 3.93 million, and 23.5% of records carry a year. On 5 Dec a four-axis distribution bar (country, language, period, type) was laid over the live results, and RIS plus an A4 research report (.doc) joined the CSV and BibTeX exports. In the evening came a side-by-side A/B panel for two queries (Joseon vs Corea) comparing counts, holders, languages, periods and types, with a five-section comparison report (.doc).</span></p>
           <dl class="cat-figs">
             <div><dt><span class="i-ko">6,336만</span><span class="i-en">63.4M</span></dt><dd><span class="i-ko">건</span><span class="i-en">records</span></dd></div>
             <div><dt>47</dt><dd><span class="i-ko">개국</span><span class="i-en">countries</span></dd></div>
@@ -715,7 +797,7 @@
           </div>
           <h3 class="cat-name">open-go-kr-archive</h3>
           <p class="cat-title"><span class="i-ko">open.go.kr 원문정보 수집 파이프라인</span><span class="i-en">open.go.kr document collection pipeline</span></p>
-          <p class="cat-desc"><span class="i-ko">정보공개포털 원문정보 112만 건을 목록·상세·파일 3단계로 따라가 구조화하고 Supabase에 적재합니다. 대시보드와 MCP 서버가 같은 데이터로 질의합니다. 12.05에는 수집기의 can_download() 판정을 단계별로 재현하는 공개여부 시뮬레이터와 CSV·.doc 내보내기를 더했습니다.</span><span class="i-en">Follows 1.12 million open.go.kr documents through list, detail and a three-step file API into structured rows in Supabase, so a dashboard and an MCP server query the same data. On 5 Dec, a disclosure simulator reproducing the collector's own can_download() decision, plus CSV and .doc export, were added.</span></p>
+          <p class="cat-desc"><span class="i-ko">정보공개포털 원문정보 112만 건을 목록·상세·파일 3단계로 따라가 구조화하고 Supabase에 적재합니다. 대시보드와 MCP 서버가 같은 데이터로 질의합니다. 12.05에는 수집기의 can_download() 판정을 단계별로 재현하는 공개여부 시뮬레이터와 CSV·.doc 내보내기를 더했습니다. 저녁에는 완전·부분·비공개·보류 100% 누적 분포 바와 제9조 제1항 호별 사유 분포, 판정 목록에서 바로 채우는 정보공개 청구서(.doc)를 더했습니다.</span><span class="i-en">Follows 1.12 million open.go.kr documents through list, detail and a three-step file API into structured rows in Supabase, so a dashboard and an MCP server query the same data. On 5 Dec, a disclosure simulator reproducing the collector's own can_download() decision, plus CSV and .doc export, were added. In the evening a 100% stacked distribution bar (open, partial, closed, held), the Article 9(1) reason breakdown and a disclosure request (.doc) filled from the review list went in.</span></p>
           <dl class="cat-figs">
             <div><dt><span class="i-ko">112만</span><span class="i-en">1.12M</span></dt><dd><span class="i-ko">건</span><span class="i-en">documents</span></dd></div>
             <div><dt>5</dt><dd><span class="i-ko">판정 프리셋</span><span class="i-en">presets</span></dd></div>
@@ -780,7 +862,7 @@
           </div>
           <h3 class="cat-name">archives-restore-kr</h3>
           <p class="cat-title"><span class="i-ko">기록유산 복원 아카이브 — 전후 비교</span><span class="i-en">Archives restoration — before and after</span></p>
-          <p class="cat-desc"><span class="i-ko">국가기록원이 공개한 복원 사업 45건(타임라인은 상세 공개 44건)을 전후 비교 슬라이더와 2009–2025 타임라인, 기획전시 4편, 13개 언어 UI로 다시 엮은 비영리 아카이브입니다. 12.05에는 형태 4종 × 훼손 유형 6종을 고르면 권장 복원 공정·예상 기간·보존 환경을 바로 내고, 9장짜리 복원 처리 시방서(.doc)로 내려받는 사전 진단 패널을 더했습니다.</span><span class="i-en">45 restoration cases published by the National Archives — 44 with detail pages — rebuilt as a non-profit archive with a before/after slider, a 2009–2025 timeline, four curated exhibitions and a 13-language UI. On 5 Dec a pre-diagnosis panel was added: four record formats and six damage types produce graded treatments, a time estimate and storage advice, downloadable as a nine-section .doc specification.</span></p>
+          <p class="cat-desc"><span class="i-ko">국가기록원이 공개한 복원 사업 45건(타임라인은 상세 공개 44건)을 전후 비교 슬라이더와 2009–2025 타임라인, 기획전시 4편, 13개 언어 UI로 다시 엮은 비영리 아카이브입니다. 12.05에는 형태 4종 × 훼손 유형 6종을 고르면 권장 복원 공정·예상 기간·보존 환경을 바로 내고, 9장짜리 복원 처리 시방서(.doc)로 내려받는 사전 진단 패널을 더했습니다. 저녁에는 공정별 예상 인일·소요 물량·참고 단가 구간을 붙여 인건비·재료비·부대비·합계를 계산하고, 1인일 노임과 재료 단가를 직접 조정해 「발주용 예산 산출 내역서(.doc)」로 내려받게 했습니다.</span><span class="i-en">45 restoration cases published by the National Archives — 44 with detail pages — rebuilt as a non-profit archive with a before/after slider, a 2009–2025 timeline, four curated exhibitions and a 13-language UI. On 5 Dec a pre-diagnosis panel was added: four record formats and six damage types produce graded treatments, a time estimate and storage advice, downloadable as a nine-section .doc specification. In the evening the panel gained cost estimation — man-days, material quantities and reference unit prices for labour, materials, overheads and a total, with the daily wage and material index adjustable — downloadable as a procurement budget sheet (.doc).</span></p>
           <dl class="cat-figs">
             <div><dt>45</dt><dd><span class="i-ko">복원 사례</span><span class="i-en">cases</span></dd></div>
             <div><dt>13</dt><dd><span class="i-ko">언어</span><span class="i-en">languages</span></dd></div>
@@ -802,7 +884,7 @@
           </div>
           <h3 class="cat-name">korea-archive-marketplace</h3>
           <p class="cat-title"><span class="i-ko">기록관리 AI 마켓플레이스</span><span class="i-en">Records AI marketplace</span></p>
-          <p class="cat-desc"><span class="i-ko">Claude 플러그인 한 번(검색 도구 20종·전문 스킬 11종) 또는 커넥터 주소 하나로 43채널 검색을 붙입니다. 원격 MCP 3종의 설치 명령을 한곳에 모았습니다. 12.05에는 기관 유형 4종을 고르면 추천 MCP 조합과 프롬프트 체인 3종(9단계)을 보여주고, .mcp.json·CLAUDE.md를 1클릭으로 만들어 주는 워크플로 프리셋 섹션(#presets)을 더했습니다.</span><span class="i-en">One Claude plugin (20 search tools, 11 skills) or a single connector address attaches 43-channel search; the install commands for the three remote MCPs sit in one place. On 5 Dec a workflow-preset section was added: pick one of four institution types and it shows the right MCP combination with three nine-step prompt chains, and writes the .mcp.json and CLAUDE.md in one click.</span></p>
+          <p class="cat-desc"><span class="i-ko">Claude 플러그인 한 번(검색 도구 20종·전문 스킬 11종) 또는 커넥터 주소 하나로 43채널 검색을 붙입니다. 원격 MCP 3종의 설치 명령을 한곳에 모았습니다. 12.05에는 기관 유형 4종을 고르면 추천 MCP 조합과 프롬프트 체인 3종(9단계)을 보여주고, .mcp.json·CLAUDE.md를 1클릭으로 만들어 주는 워크플로 프리셋 섹션(#presets)을 더했습니다. 저녁에는 기관명·담당자를 적으면 서버·도구 표, 읽기 전용 9원칙, 체크리스트, 결재란을 담은 A4 기관 도입 검토서·보안 점검표(.doc)를 만드는 생성기를 붙였습니다.</span><span class="i-en">One Claude plugin (20 search tools, 11 skills) or a single connector address attaches 43-channel search; the install commands for the three remote MCPs sit in one place. On 5 Dec a workflow-preset section was added: pick one of four institution types and it shows the right MCP combination with three nine-step prompt chains, and writes the .mcp.json and CLAUDE.md in one click. In the evening a generator was added: enter an institution and a contact and it writes a three-page A4 adoption review and security checklist (.doc) with the server and tool table, nine read-only principles, a checklist and sign-off blocks.</span></p>
           <dl class="cat-figs">
             <div><dt>1</dt><dd><span class="i-ko">플러그인</span><span class="i-en">plugin</span></dd></div>
             <div><dt>3</dt><dd><span class="i-ko">원격 MCP</span><span class="i-en">remote MCPs</span></dd></div>
@@ -1386,6 +1468,7 @@
         <p class="sec-desc"><span class="i-ko">의뢰 검토용 A4 1쪽 요약과, 실제 운영 화면 기록입니다.</span><span class="i-en">A one-page A4 summary for review, and records of screens actually in use.</span></p>
       </header>
 
+      <div class="doc-stack">
       <a class="doc-card" href="assets/송창기_포트폴리오_20261204.pdf" download="송창기_포트폴리오_20261204.pdf">
         <span class="doc-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg>
@@ -1398,6 +1481,20 @@
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
         </span>
       </a>
+      <button class="doc-card" type="button" data-summary-doc="auto" data-status-target="sumdocStatus2">
+        <span class="doc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg>
+        </span>
+        <span class="doc-text">
+          <b><span class="i-ko">송창기 — 포트폴리오·성과 요약서 (A4)</span><span class="i-en">Song Chang-gi — portfolio and results summary (A4)</span></b>
+          <span><span class="i-ko">2026.12.05 · .doc · 12대 라이브 서비스 · 신간 4종 · 공모전·특강·발제 · 화면 언어(KO/EN)에 맞춰 생성</span><span class="i-en">5 Dec 2026 · .doc · 12 live services · 4 books · competition, lectures and talks · generated in the page’s language (KO/EN)</span></span>
+          <span class="sumdoc-status" id="sumdocStatus2" role="status" aria-live="polite" hidden></span>
+        </span>
+        <span class="doc-action"><span class="i-ko">내려받기</span><span class="i-en">Download</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+        </span>
+      </button>
+      </div>
 
       <div class="gallery">
         <figure>
@@ -1725,6 +1822,7 @@
   </div>
 </footer>
 
+<script src="assets/portfolio-summary.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
