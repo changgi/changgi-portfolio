@@ -174,6 +174,7 @@
     renderBuilder();
     renderMute();
     syncFilmLabel();
+    renderLive();
     if (!dirty) renderDraft();
   }
 
@@ -870,6 +871,283 @@
       });
     });
   }
+
+  /* ── 라이브 서비스 상태 점검 ───────────
+     방문자 브라우저가 카드의 data-live 주소로 직접 요청해 응답 코드와
+     배포 시각(Last-Modified)을 읽습니다. 서버도 GitHub API도 쓰지 않습니다. */
+  var liveBtn = document.getElementById('liveCheckBtn');
+  var liveList = document.getElementById('livePulse');
+  var liveCards = Array.prototype.slice.call(document.querySelectorAll('.cat-card[data-live]'));
+  var liveState = null;
+  var liveCacheKey = 'song-live-check-v2';
+  var liveFrame = 0;
+
+  function liveStrings() {
+    return lang === 'en' ? {
+      idle: liveCards.length + ' services',
+      checking: 'checking…',
+      answering: ' answering',
+      reached: 'reached',
+      noAnswer: 'no answer',
+      unchecked: 'not checked',
+      deployed: 'deployed ',
+      noDeploy: 'deploy time not exposed',
+      open: 'open',
+      stamp: function (at, ans, total, code, dep) {
+        return 'Checked ' + at + ' KST from your browser · answering ' + ans + '/' + total +
+          ' (HTTP code read on ' + code + ') · deploy time read on ' + dep + '/' + total;
+      }
+    } : {
+      idle: liveCards.length + '개 서비스',
+      checking: '확인 중…',
+      answering: ' 응답',
+      reached: '연결됨',
+      noAnswer: '응답 없음',
+      unchecked: '미확인',
+      deployed: '배포 ',
+      noDeploy: '배포 시각 비공개',
+      open: '열기',
+      stamp: function (at, ans, total, code, dep) {
+        return at + ' KST 확인 · 이 브라우저에서 직접 요청 · 응답 ' + ans + '/' + total +
+          ' (HTTP 코드 확인 ' + code + ') · 배포 시각 확인 ' + dep + '/' + total;
+      }
+    };
+  }
+
+  function kstShort(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var t = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return p2(t.getUTCMonth() + 1) + '.' + p2(t.getUTCDate()) + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes());
+  }
+
+  function kstFull(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || '');
+    var t = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return t.getUTCFullYear() + '.' + p2(t.getUTCMonth() + 1) + '.' + p2(t.getUTCDate()) + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes());
+  }
+
+  function liveLabel(st) {
+    var T = liveStrings();
+    if (!st || st.state === 'idle') return T.unchecked;
+    if (st.state === 'run') return T.checking;
+    if (st.state === 'ok' || st.state === 'bad') return 'HTTP ' + st.code + ' · ' + st.ms + ' ms';
+    if (st.state === 'warn') return T.reached + ' · ' + st.ms + ' ms';
+    return T.noAnswer;
+  }
+
+  function deployLabel(st) {
+    var T = liveStrings();
+    if (st && st.state === 'run') return T.checking;
+    if (st && st.lastmod) return T.deployed + kstShort(st.lastmod);
+    if (st && (st.state === 'ok' || st.state === 'warn')) return T.noDeploy;
+    return '';
+  }
+
+  function rowTone(st) {
+    if (!st) return 'idle';
+    if (st.state === 'ok' || st.state === 'warn' || st.state === 'bad' || st.state === 'down' || st.state === 'run') return st.state;
+    return 'idle';
+  }
+
+  function renderLive() {
+    if (!liveBtn || !liveList) return;
+    var T = liveStrings();
+    var badge = document.getElementById('liveCheckBadge');
+    var stamp = document.getElementById('liveStamp');
+    if (!liveState) {
+      if (badge) badge.textContent = T.idle;
+      return;
+    }
+    var rows = liveState.rows;
+    var ans = 0, code = 0, dep = 0, pending = 0;
+    rows.forEach(function (r) {
+      if (r.live.state === 'ok' || r.live.state === 'warn') ans++;
+      if (r.live.state === 'ok' || r.live.state === 'bad') code++;
+      if (r.live.state === 'ok' || r.live.state === 'warn') { if (r.live.lastmod) dep++; }
+      if (r.live.state === 'run') pending++;
+    });
+    if (badge) badge.textContent = pending ? T.checking : (ans + '/' + rows.length + T.answering);
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'lb-row';
+      li.setAttribute('data-state', rowTone(r.live));
+
+      var led = document.createElement('span');
+      led.className = 'lb-led';
+      led.setAttribute('aria-hidden', 'true');
+
+      var name = document.createElement('span');
+      name.className = 'lb-name';
+      name.textContent = r.name;
+      name.title = r.name;
+
+      var meta = document.createElement('span');
+      meta.className = 'lb-meta';
+      var live = document.createElement('span');
+      live.textContent = liveLabel(r.live);
+      meta.appendChild(live);
+
+      var dl = deployLabel(r.live);
+      if (dl) {
+        var dtxt = T.deployed + kstShort(r.live.lastmod);
+        if (r.live.lastmod) {
+          var da = document.createElement('a');
+          da.className = 'lb-build';
+          da.href = 'https://github.com/changgi/' + encodeURIComponent(r.repo) + '/actions';
+          da.target = '_blank';
+          da.rel = 'noopener';
+          da.title = (lang === 'en' ? 'Build and deployment history on GitHub Actions' : 'GitHub Actions 빌드·배포 기록');
+          da.textContent = dtxt + ' ↗';
+          meta.appendChild(da);
+        } else {
+          var ds = document.createElement('span');
+          ds.className = 'lb-build';
+          ds.setAttribute('data-b', 'none');
+          ds.textContent = dl;
+          meta.appendChild(ds);
+        }
+      }
+
+      var open = document.createElement('a');
+      open.className = 'lb-open';
+      open.href = r.url;
+      open.target = '_blank';
+      open.rel = 'noopener';
+      open.textContent = T.open + ' ↗';
+
+      li.appendChild(led);
+      li.appendChild(name);
+      li.appendChild(open);
+      li.appendChild(meta);
+      frag.appendChild(li);
+    });
+    liveList.textContent = '';
+    liveList.appendChild(frag);
+
+    if (stamp) {
+      stamp.hidden = false;
+      stamp.textContent = pending
+        ? kstFull(new Date().toISOString()) + ' KST · ' + T.checking
+        : T.stamp(kstFull(liveState.at), ans, rows.length, code, dep);
+    }
+  }
+
+  function scheduleLive() {
+    if (liveFrame) return;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 60); };
+    liveFrame = raf(function () { liveFrame = 0; renderLive(); });
+  }
+
+  function timeFetch(url, opts, ms) {
+    var o = {};
+    Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+    var ctrl = null;
+    if (typeof AbortController !== 'undefined') {
+      ctrl = new AbortController();
+      o.signal = ctrl.signal;
+    }
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    return fetch(url, o).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function liveRequest(url) {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    function ms() {
+      var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+      return Math.round(t1 - t0);
+    }
+    function pack(r) {
+      var lm = null;
+      try { lm = r.headers.get('last-modified'); } catch (e) {}
+      return {
+        state: r.ok ? 'ok' : 'bad',
+        code: r.status,
+        ms: ms(),
+        lastmod: lm && !isNaN(new Date(lm).getTime()) ? new Date(lm).toISOString() : null
+      };
+    }
+    return timeFetch(url, { mode: 'cors', redirect: 'follow', cache: 'no-store' }, 9000).then(function (r) {
+      return pack(r);
+    }).catch(function () {
+      /* CORS 헤더가 없으면 코드는 못 읽어도 연결 여부는 볼 수 있다 */
+      return timeFetch(url, { mode: 'no-cors', cache: 'no-store' }, 9000).then(function () {
+        return { state: 'warn', code: 0, ms: ms(), lastmod: null };
+      }).catch(function () {
+        return { state: 'down', code: 0, ms: ms(), lastmod: null };
+      });
+    });
+  }
+
+  function saveLive() {
+    try {
+      if (!liveState) return;
+      sessionStorage.setItem(liveCacheKey, JSON.stringify({ at: liveState.at, rows: liveState.rows }));
+    } catch (e) {}
+  }
+
+  function loadLive() {
+    try {
+      var raw = sessionStorage.getItem(liveCacheKey);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || !d.rows || d.rows.length !== liveCards.length) return false;
+      if (Date.now() - new Date(d.at).getTime() > 10 * 60 * 1000) return false;
+      liveState = { at: d.at, rows: d.rows };
+      liveList.hidden = false;
+      liveBtn.setAttribute('aria-expanded', 'true');
+      liveBtn.classList.add('is-done');
+      renderLive();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  if (liveBtn && liveList) {
+    liveBtn.addEventListener('click', function () {
+      if (liveBtn.disabled) return;
+      liveBtn.disabled = true;
+      liveBtn.classList.remove('is-done');
+      liveBtn.classList.add('is-busy');
+      liveBtn.setAttribute('aria-expanded', 'true');
+      liveList.hidden = false;
+
+      var rows = liveCards.map(function (card) {
+        var nm = card.querySelector('.cat-name');
+        return {
+          name: nm ? nm.textContent.trim() : '',
+          url: card.getAttribute('data-live'),
+          repo: card.getAttribute('data-repo'),
+          live: { state: 'run' }
+        };
+      });
+      liveState = { at: null, rows: rows };
+      renderLive();
+
+      var tasks = liveCards.map(function (card, i) {
+        return liveRequest(rows[i].url).then(function (res) {
+          rows[i].live = res;
+          scheduleLive();
+        });
+      });
+
+      Promise.all(tasks).then(function () {
+        liveState.at = new Date().toISOString();
+        liveBtn.disabled = false;
+        liveBtn.classList.remove('is-busy');
+        liveBtn.classList.add('is-done');
+        scheduleLive();
+        saveLive();
+      });
+    });
+
+    loadLive();
+  }
+
 
   /* ── 스크롤 등장 ─────────────────────── */
   var targets = document.querySelectorAll(
