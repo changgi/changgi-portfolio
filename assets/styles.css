@@ -1094,6 +1094,38 @@ html[data-theme="light"] .cat-filter[aria-pressed="true"]{color:#fdf9ef}
 .books-rel p b{color:var(--text)}
 .books-rel .link-arrow{justify-self:start}
 
+/* ── 영문판 2종 (2026.12.05) ── */
+.books-en{margin-top:26px;padding:26px 32px 28px;background:var(--surface);border:1px solid var(--line-soft)}
+.books-en-kicker{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;color:var(--gold)}
+.books-en-lead{margin:0 0 20px;font-size:12.5px;line-height:1.85;color:var(--text-2)}
+.books-en-lead code,.books-en-note code{font-size:.92em}
+.books-en-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.en-book{background:var(--bg);display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:20px;align-items:start;min-width:0}
+.en-book-cover{margin:0}
+.en-book-cover img{width:100%;height:auto;border:1px solid var(--line);box-shadow:0 18px 34px -24px rgba(0,0,0,.8)}
+.en-book-body{min-width:0}
+.en-book-k{margin:0 0 8px;font-size:9.5px;letter-spacing:.14em;color:var(--gold)}
+.en-book h3{font-family:var(--serif);font-weight:600;font-size:.98rem;line-height:1.5;letter-spacing:-.01em;margin:0 0 7px}
+.en-book-sub{margin:0 0 13px;font-size:11.5px;line-height:1.65;color:var(--muted-2)}
+.en-book-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 13px}
+.en-book-specs dt{font-size:9.5px;letter-spacing:.08em;color:var(--gold)}
+.en-book-specs dd{margin:2px 0 0;font-size:12px;color:var(--text-2)}
+.en-book-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.en-book-pages img{width:100%;height:auto;border:1px solid var(--line-soft);background:#fbf7ee}
+.books-en-note{margin:16px 0 0;font-size:11px;line-height:1.7;color:var(--muted-2)}
+
+@media (max-width:1080px){
+  .books-en{padding:24px 24px 26px}
+  .books-en-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .books-en{padding:20px 18px 22px}
+  .en-book{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
+  .en-book-cover{width:126px}
+  .en-book h3{font-size:.94rem}
+  .en-book-specs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 @media (max-width:1080px){
   .book{grid-template-columns:212px minmax(0,1fr);gap:24px 30px;padding:32px 28px 28px}
   .book-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
