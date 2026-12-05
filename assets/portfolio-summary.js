@@ -124,8 +124,8 @@
       n: 'archives-restore-kr',
       at: '20:23–20:26',
       c: '20923d5 · 4cf528b · 70fe5ae',
-      ko: '복원 사례 44건 시대·재질·기법 3축 분포 요약 바와 사례 요약 보고서(.doc)',
-      en: 'Period, material and treatment bars for the 44 restoration cases, plus a case summary report (.doc)',
+      ko: '상세 공개 복원 사례 44건 시대·재질·기법 3축 분포 요약 바와 사례 요약 보고서(.doc)',
+      en: 'Period, material and treatment bars for the 44 detailed restoration cases, plus a case summary report (.doc)',
       ko2: '일제강점기 17건(38.6%)·조선시대 12건(27.3%)·연대 미상 5건, 종이(지류) 38건(86.4%)·시청각 6건, 복원 22건(50.0%)·복원·복제 15건(34.1%) 등 7종. 검색·필터·연도 변경 시 분포와 보고서가 즉시 재계산되어 목록 건수와 일치. A4 .doc은 사례 목록·분포·핵심 기법·보존 의의, UTF-8 BOM, 브라우저 로컬 생성.',
       en2: 'Japanese colonial period 17 (38.6%), Joseon 12 (27.3%), five undated; paper 38 (86.4%), six audiovisual; seven treatments led by restoration 22 (50.0%) and restoration with duplication 15 (34.1%). Search, filters and year recalculate the bars and the report at once, matching the list. The A4 .doc carries the case list, the distribution, key treatments and preservation significance — UTF-8 BOM, made in the browser.',
       u: 'https://changgi.github.io/archives-restore-kr/#timeline'
