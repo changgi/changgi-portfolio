@@ -379,14 +379,14 @@
     if (en) {
       g.push('<li>All figures were checked on 5 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
       g.push('<li>“Live” means the public address answered and the described screen was present at that time. Availability can change without notice.</li>');
-      g.push('<li>The 2,268 calls and 555,745 KRW spent are the builder’s measured balance and call logs; the remaining 44,255 KRW is held for review calls until 11 December 15:00 KST.</li>');
+      g.push('<li>The 2,268 calls and 457,534 KRW spent are the builder’s measured balance and call logs at 23:47 KST on 5 December 2026; the remaining 142,466 KRW (23.7%, about 705 calls) is held for review calls until 11 December 15:00 KST.</li>');
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
       g.push('<li>The four night features (20:10–20:29 KST) are in commits d71d77f/bd945c9, 20923d5/4cf528b/70fe5ae, e7e5f08 and aacafe3/71a5d79; the distributions quoted are those the live panels drew for the unfiltered case list.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
     } else {
       g.push('<li>모든 수치는 2026-12-05에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
       g.push('<li>‘라이브’는 확인 시점에 공개 주소가 응답하고 설명한 화면이 실제로 있었음을 뜻합니다. 이후 가용성은 달라질 수 있습니다.</li>');
-      g.push('<li>2,268회와 집행 555,745원은 빌더의 실잔액·호출 기록 기준이고, 남은 44,255원은 12-11 15:00까지 심사용 호출로 남겨 두었습니다.</li>');
+      g.push('<li>2,268회와 집행 457,534원은 2026-12-05 23:47 KST 빌더 실잔액·호출 기록 기준이고, 남은 142,466원(23.7%·약 705회분)은 12-11 15:00까지 심사용 호출로 남겨 두었습니다.</li>');
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
       g.push('<li>밤의 네 기능(20:10–20:29 KST)은 커밋 d71d77f·bd945c9, 20923d5·4cf528b·70fe5ae, e7e5f08, aacafe3·71a5d79에 있으며, 적은 분포는 라이브 패널이 필터 없는 사례 전체로 그린 값입니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');

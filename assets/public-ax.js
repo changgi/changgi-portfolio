@@ -537,7 +537,7 @@
       ],
       s3note: '합계 44개 도구 · 세 서버 모두 읽기 전용(쓰기·삭제 0개).',
       s3live: '12-05 실측 — 배포한 에이전트를 Claude Opus 5.5로 470회 호출(08:24–08:41), 성공률 100%·실패 0. EP.01–EP.200 전 편에 3줄 해설 600줄·발문 400개·원문↔현대어 200쌍, □ 문서 188건 전부와 대표 82건 = 270건 코퍼스 교차검증.',
-      s3credit: '지원 크레딧 60만 원 중 118,665원(19.8%) 집행 (12-05 10:45 실잔액 기준) — 12-04 벤치마크 14회 2,886원 + 12-05 Opus 470회 115,779원(건당 약 246원), 잔여 481,335원(80.2%)은 12-11 15:00까지 심사용 · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s3credit: '지원 크레딧 60만 원 중 457,534원(76.3%) 집행 · 142,466원(23.7%) 심사 보존 (12-05 23:47 실잔액 실측) — ① 벤치마크 14회·② Opus 470회 118,665원은 10:45 실잔액, ③·④ 987·797회는 두 회차 합계 338,869원을 콜 수로 배분(건당 평균 약 202원). 잔여는 12-11 15:00까지 심사용(약 705회분) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: '운영 원칙 · 배포',
       s4rows: [
         ['01', '원문은 고치지 않는다 — □는 한 글자도 덮지 않고, 추정은 별도 가설 층에 둡니다.'],
@@ -597,7 +597,7 @@
       ],
       s3note: '44 tools in total; all three servers are read-only (zero write or delete tools).',
       s3live: 'Measured 5 Dec — 470 calls to the deployed agent on Claude Opus 5.5 (08:24–08:41), 100% success. A three-line commentary (600 lines), 400 prompts and 200 source-to-modern pairs across EP.01–EP.200, plus 270 documents cross-checked against the corpus.',
-      s3credit: 'Of the 600,000 won support credit, 118,665 won (19.8%) spent (builder balance at 10:45 KST, 5 Dec) — 2,886 won for the 14 benchmark calls of 4 Dec plus 115,779 won for the 470 Opus calls of 5 Dec (about 246 won each); 481,335 won (80.2%) held for review calls until 11 Dec 15:00 · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s3credit: 'Of the 600,000 won support credit, 457,534 won (76.3%) spent and 142,466 won (23.7%) held for review (builder balance at 23:47 KST, 5 Dec) — 118,665 won for ① the 14 benchmark calls and ② the 470 Opus calls (balance at 10:45); ③ and ④ (987 and 797 calls) are the two rounds’ measured total of 338,869 won split by call count (about 202 won each on average). The remainder is kept for review calls until 11 Dec 15:00 (about 705 calls) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: 'Operating rules · deployment',
       s4rows: [
         ['01', 'The source is never rewritten — not one □ is overwritten; inference sits in a hypothesis layer.'],
