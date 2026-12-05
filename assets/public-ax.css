@@ -541,8 +541,18 @@ body.present .ds-body{font-size:13px}
   body.present .sessions>article{padding:26px 26px 24px}
 }
 /* 낮은 화면(노트북·구형 프로젝터) — 한 슬라이드가 화면에 들어오도록 전체를 같은 비율로 줄인다 */
+@media (max-height:940px){
+  body.present .slide > .wrap,body.present .hero > .wrap{zoom:.9}
+}
 @media (max-height:830px){
   body.present .slide > .wrap,body.present .hero > .wrap{zoom:.84}
+}
+/* 1366×768·1280×720 노트북/프로젝터에서도 한 슬라이드가 잘리지 않게 한 단계 더 압축 */
+@media (max-height:800px){
+  body.present .slide > .wrap,body.present .hero > .wrap{zoom:.78}
+}
+@media (max-height:730px){
+  body.present .slide > .wrap,body.present .hero > .wrap{zoom:.73}
 }
 
 /* ── responsive ───────────────────────────────────────── */
