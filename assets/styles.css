@@ -1040,3 +1040,90 @@ html[data-theme="light"] .cat-filter[aria-pressed="true"]{color:#fdf9ef}
   .eco-more{text-align:left}
   .cat-figs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ── books · 출판 원고 (2026.12.05) ───────────────────── */
+.books-grid{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.book{
+  background:var(--bg);padding:38px 40px 34px;
+  display:grid;grid-template-columns:272px minmax(0,1fr);gap:26px 44px;align-items:start;
+}
+.book-cover{margin:0;grid-column:1;grid-row:1}
+.book-cover img{
+  width:100%;height:auto;border:1px solid var(--line);background:#fbf7ee;
+  box-shadow:0 28px 52px -30px rgba(0,0,0,.85);
+}
+.book-cover figcaption{margin-top:12px;font-size:10.5px;letter-spacing:.05em;color:var(--muted-2);text-align:center}
+.book-body{min-width:0;grid-column:2;grid-row:1}
+.book-kicker{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-size:10.5px;letter-spacing:.16em;color:var(--gold)}
+.book-kicker b{
+  display:grid;place-items:center;width:22px;height:22px;flex-shrink:0;
+  border:1px solid var(--line);border-radius:50%;
+  font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:0;
+}
+.book h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.28rem,2.1vw,1.6rem);line-height:1.45;letter-spacing:-.02em;margin:0 0 9px}
+.book-sub{margin:0 0 16px;font-size:13px;color:var(--muted-2);letter-spacing:.005em}
+.book-lead{margin:0 0 22px;font-size:13.5px;line-height:1.9;color:var(--text-2)}
+.book-lead strong{color:var(--text);background:linear-gradient(transparent 62%,rgba(201,160,90,.22) 62%)}
+.book-specs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;
+  background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.book-specs div{background:var(--surface);padding:11px 13px 12px;min-width:0}
+.book-specs dt{font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;line-height:1.4}
+.book-specs dd{margin:0;font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--gold);line-height:1.45;letter-spacing:-.01em}
+.book-points{
+  grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.book-points li{background:var(--bg);padding:16px 18px 17px;font-size:12.5px;line-height:1.78;color:var(--muted)}
+.book-points b{display:block;margin-bottom:5px;font-size:12px;font-weight:500;color:var(--gold);letter-spacing:.01em;line-height:1.6}
+.book-strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:2px 0 0}
+.book-strip figure{margin:0;display:flex;flex-direction:column}
+.book-strip img{width:100%;height:auto;border:1px solid var(--line-soft);background:#fbf7ee;transition:border-color .2s}
+.book-strip figure:hover img{border-color:var(--gold)}
+.book-strip figcaption{margin-top:8px;font-size:10.5px;letter-spacing:.02em;color:var(--muted-2);line-height:1.5}
+.book-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:4px}
+.book-note{grid-column:1/-1;margin:0;font-size:11px;line-height:1.7;color:var(--muted-2);letter-spacing:.005em}
+.books-rel{
+  margin-top:26px;padding:26px 32px;background:var(--surface);border:1px solid var(--line-soft);
+  display:grid;gap:11px;
+}
+.books-rel-kicker{margin:0;font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-align:left}
+.books-rel p{margin:0;font-size:12.5px;line-height:1.85;color:var(--text-2);text-align:left}
+.books-rel p b{color:var(--text)}
+.books-rel .link-arrow{justify-self:start}
+
+@media (max-width:1080px){
+  .book{grid-template-columns:212px minmax(0,1fr);gap:24px 30px;padding:32px 28px 28px}
+  .book-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .book-points{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .book{grid-template-columns:minmax(0,1fr);gap:22px}
+  .book-cover{width:210px;grid-column:1;grid-row:1}
+  .book-cover figcaption{text-align:left}
+  .book-body{grid-column:1;grid-row:2}
+  .book-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .book{padding:24px 20px 26px;gap:18px}
+  .book-cover{width:188px}
+  .book h3{font-size:1.2rem}
+  .book-lead{font-size:13px}
+  .book-specs{grid-template-columns:1fr 1fr}
+  .book-specs dd{font-size:12.5px}
+  .book-points li{padding:14px 15px 15px}
+  .book-strip{gap:8px}
+  .book-strip figcaption{font-size:9.5px}
+  .books-rel{padding:20px 20px 22px}
+  .books-rel p{font-size:12px}
+}
+@media print{
+  .books-grid{border-color:#ccc}
+  .book{break-inside:avoid;grid-template-columns:180px minmax(0,1fr)}
+  .book-cover img{box-shadow:none}
+  .book-strip{display:none}
+}
+/* 책 섹션 뒤 아카이브가 이어질 때 경계선이 겹치지 않게 */
+.books + .sec-alt{border-top:0}
