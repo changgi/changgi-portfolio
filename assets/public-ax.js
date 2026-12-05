@@ -554,7 +554,7 @@
         ['망분리', '브라우저 안에서만 계산(0B · 검사 417/417), 개인정보 0바이트 마스킹+3단계 원클릭 복호화, MCP는 질의만', 'MCP 허용 범위 / 0바이트 검사 주체 / 가명↔원본 키 보관']
       ],
       s5cases: '사례 — kofiu-harness #masker(0바이트 마스킹·복호화) · changgi.github.io/nara-ai-project/#batch(다건 일괄 판정) · changgi.github.io/open-go-kr-archive/#verdict(공개여부 5단계)',
-      s6: '현장 자료 — QR 주소',
+      s6: '현장 자료 — 주소와 QR',
       s6rows: [
         ['01', '이 페이지 · 발제 허브', 'https://changgi.archives.ai.kr/public-ax.html'],
         ['02', '고문서 1분 체험실', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1'],
@@ -614,7 +614,7 @@
         ['Air gap', 'Browser-only computation (0 B · 417/417 checks), zero-byte PII masking with three-step one-click re-identification, MCP gets queries only', 'MCP scope / who verifies the zero / who holds the pseudonym key']
       ],
       s5cases: 'Cases — kofiu-harness #masker (masking and re-identification) · changgi.github.io/nara-ai-project/#batch (batch documents) · changgi.github.io/open-go-kr-archive/#verdict (five-step disclosure decision)',
-      s6: 'Materials — QR addresses',
+      s6: 'Materials — addresses and QR',
       s6rows: [
         ['01', 'This page · talk hub', 'https://changgi.archives.ai.kr/public-ax.html'],
         ['02', 'One-minute studio', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1'],
