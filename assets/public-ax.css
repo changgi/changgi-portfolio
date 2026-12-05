@@ -394,6 +394,64 @@ html[data-lang="en"] .hero h1{font-size:clamp(2.05rem,3.3vw,3.2rem);line-height:
 .foot-links a:hover{color:var(--gold)}
 .foot-legal{grid-column:1/-1;margin:4px 0 0;padding-top:18px;border-top:1px solid var(--line-soft);font-size:11px;line-height:1.75;color:var(--muted-2)}
 
+/* ── 실전 운영 실측 (발제 ①) ───────────────── */
+.live-measure{
+  margin-top:22px;border:1px solid var(--line);background:var(--surface);
+  position:relative;overflow:hidden;
+}
+.live-measure::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:.75}
+.lm-head{padding:24px 26px 20px}
+.lm-kicker{margin:0 0 10px;font-size:11px;letter-spacing:.13em;color:var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,160,90,.16);flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .live-dot{animation:lmPulse 2.4s ease-in-out infinite}
+  @keyframes lmPulse{0%,100%{box-shadow:0 0 0 2px rgba(201,160,90,.10)}50%{box-shadow:0 0 0 5px rgba(201,160,90,.20)}}
+}
+.lm-head h3{font-family:var(--serif);font-size:1.14rem;font-weight:600;line-height:1.55;letter-spacing:-.02em;margin:0 0 10px}
+.lm-head h3 b{color:var(--gold);font-weight:600}
+.lm-body{margin:0;font-size:12.8px;line-height:1.85;color:var(--text-2);max-width:62em}
+.lm-body strong{color:var(--text);font-weight:500;background:linear-gradient(transparent 66%,rgba(201,160,90,.20) 66%)}
+.lm-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border-block:1px solid var(--line-soft)}
+.lm-facts li{background:var(--surface-2);padding:14px 16px}
+.lm-facts b{display:block;font-family:var(--serif);font-size:23px;font-weight:600;color:var(--gold);line-height:1.15;letter-spacing:-.02em}
+.lm-facts b span{display:inline;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-left:1px}
+.lm-facts li > span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.lm-links{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 26px}
+.lm-links a{font-size:12px;color:var(--gold);border-bottom:1px solid var(--line)}
+.lm-links a:hover{border-bottom-color:var(--gold);color:var(--gold-2)}
+.lm-note{margin:0;padding:0 26px 18px;font-size:11px;line-height:1.75;color:var(--muted-2)}
+
+/* ── 사례 셋 (발제 ②) ─────────────────────── */
+.dp-cases{margin:0 0 24px;padding:18px 18px 6px;border:1px solid var(--line-soft);background:var(--surface)}
+.dp-cases h4{margin:0 0 12px;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:500}
+.dp-cases ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft)}
+.dp-cases li{background:var(--bg);padding:13px 14px 12px}
+.dp-cases a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px}
+.dp-cases a b{font-family:var(--serif);font-size:12.4px;font-weight:600;line-height:1.5;color:var(--text);letter-spacing:-.01em}
+.dp-cases a span{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.02em}
+.dp-cases a svg{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-left:auto}
+.dp-cases a:hover b{color:var(--gold-2)}
+.dp-cases p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+
+/* ── 1장 요약서 (.doc) ─────────────────────── */
+.doc-sheet{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;
+  border:1px solid var(--line);background:var(--surface);margin-bottom:26px;box-shadow:var(--shadow);
+}
+.ds-copy{padding:26px 28px 24px;border-right:1px solid var(--line-soft)}
+.ds-kicker{margin:0 0 9px;font-size:11px;letter-spacing:.16em;color:var(--gold)}
+.ds-copy h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.5;margin:0 0 10px;letter-spacing:-.02em}
+.ds-body{margin:0 0 18px;font-size:12.8px;line-height:1.85;color:var(--muted);max-width:40em}
+.ds-note{margin:13px 0 0;font-size:11px;line-height:1.75;color:var(--muted-2)}
+.ds-note b{color:var(--gold);font-weight:500}
+.ds-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line-soft);align-content:start}
+.ds-list li{background:var(--surface-2);padding:10px 18px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:baseline}
+.ds-list b{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.04em}
+.ds-list span{font-size:11.5px;line-height:1.65;color:var(--text-2)}
+.btn-doc{position:relative}
+button.btn{font-family:var(--sans)}
+.btn.is-done{background:var(--gold);border-color:var(--gold);color:#14110f}
+
 /* ── 발표 모드 ────────────────────────────────────────── */
 .rail{
   position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:35;
@@ -431,6 +489,9 @@ body.present .dpanel{min-height:0}
 body.present .dp-memo{display:none}
 body.present .link-list,body.present .debate-note{display:none}
 body.present .debate,body.present .cmp-wrap{box-shadow:var(--shadow)}
+body.present .live-measure{margin-top:16px}
+body.present .doc-sheet{box-shadow:var(--shadow)}
+body.present .ds-body{font-size:12.2px}
 
 /* ── responsive ───────────────────────────────────────── */
 @media (max-width:1120px){
@@ -459,6 +520,10 @@ body.present .debate,body.present .cmp-wrap{box-shadow:var(--shadow)}
   .builder-facts{grid-template-columns:repeat(2,1fr)}
   .dpanel{padding:26px 22px 24px;min-height:0}
   .dp-cols{grid-template-columns:1fr;gap:18px}
+  .dp-cases ul{grid-template-columns:1fr}
+  .doc-sheet{grid-template-columns:minmax(0,1fr)}
+  .ds-copy{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .lm-facts{grid-template-columns:repeat(2,1fr)}
   .qr-grid{grid-template-columns:1fr}
   .qrcard{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 20px}
   .qrcard .qc-box{width:120px;max-width:120px;margin:0 0 10px}
@@ -493,6 +558,11 @@ body.present .debate,body.present .cmp-wrap{box-shadow:var(--shadow)}
   .hero-facts li:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .hero-facts b{font-size:23px}
   .hero-cta .btn{width:100%;justify-content:center}
+  .lm-head{padding:20px 18px 16px}
+  .lm-links{padding:12px 18px;gap:6px 14px}
+  .lm-note{padding:0 18px 16px}
+  .ds-copy{padding:22px 18px 20px}
+  .ds-list li{padding:9px 16px}
   .pass-date b{font-size:44px}
   .pass-head,.pass-date,.pass-venue,.pass-list,.pass-qr{padding-left:20px;padding-right:20px;margin-left:0;margin-right:0}
   .pass-qr{gap:12px}
@@ -511,7 +581,7 @@ body.present .debate,body.present .cmp-wrap{box-shadow:var(--shadow)}
 /* ── print (현장 배포용) ──────────────────────────────── */
 @media print{
   body{background:#fff;color:#111}
-  body::before,body::after,.site-head,.rail,.slide-count,.hero-cta,.present-btn,.lang-toggle,.icon-btn,.skip,.site-foot{display:none !important}
+  body::before,body::after,.site-head,.rail,.slide-count,.hero-cta,.present-btn,.lang-toggle,.icon-btn,.skip,.site-foot,.doc-sheet .btn{display:none !important}
   .slide{padding:16px 0;break-inside:avoid}
   .dpanel[hidden]{display:block !important}
   .dtabs{display:none}

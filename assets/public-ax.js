@@ -510,6 +510,249 @@
     Array.prototype.slice.call(document.querySelectorAll('.reveal')).forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ── 발제 1장 요약서 (.doc) — 이 브라우저가 직접 만든다 · 서버 전송 0건 ── */
+  var DOC = {
+    ko: {
+      file: 'UC137_발제1장요약서_2026-12-18.doc',
+      title: 'UC137 발제 1장 요약서 — 공무원이 만든 기록관리 MCP 3종',
+      h1: '공공AX 언컨퍼런스 2026 · UC137 발제 1장 요약서',
+      sub: '고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기, 그리고 이어지는 고민 상담',
+      meta: '2026-12-18(금) 13:00–18:00 · 스페이스쉐어 서울역3센터 · UC137 · #t/56 경험 나눔 30분 · #t/58 고민 상담 30분',
+      who: '송창기 · 국가기록원 기록관리교육센터 공업연구사 · warpies@gmail.com',
+      prov: '이 요약서는 changgi.archives.ai.kr/public-ax.html 이 브라우저 안에서 직접 만들었습니다 — 서버로 보낸 내용은 0건. 수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 470회) 실측.',
+      no: '번호', content: '내용',
+      s1: '표지', s1t: '기획서가 아니라 오늘 접속되는 주소로 말합니다 — 옛 문서 726건 · 8개국 43개 채널 · 법정 보존기간 10,084건, 셋 다 공개 원격 MCP.',
+      s2: '두 자리 — 각 30분',
+      s2rows: [['#t/56', '경험 나눔', '고문서부터 기록물관리기준표까지 — 기록관리 MCP 3종 실전 운영기'],
+               ['#t/58', '고민 상담', '기록·규정 데이터를 AI 에이전트에 연결할 때 — 저작권·정확성·망분리']],
+      s2note: '세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.',
+      s3: '발제 ① — 기록관리 MCP 3종',
+      s3head: ['서버', '도구', '규모 · 검증', '접속 (클라이언트 POST 엔드포인트)'],
+      s3rows: [
+        ['archive-tools', '13', '200편 · 726건 · 소장처 131 · 빈칸 후보 373 / 미해결 383 · 라이브 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
+        ['korea-archive-mcp', '20', '43채널(국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2', 'https://korea.archives.ai.kr/api/mcp'],
+        ['archive-bm-tools', '11', '법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 시험 176/176', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+      ],
+      s3note: '합계 44개 도구 · 세 서버 모두 읽기 전용(쓰기·삭제 0개).',
+      s3live: '12-05 실측 — 배포한 에이전트를 Claude Opus 5.5로 470회 호출(08:24–08:41), 성공률 100%·실패 0. EP.01–EP.200 전 편에 3줄 해설 600줄·발문 400개·원문↔현대어 200쌍, □ 문서 188건 전부와 대표 82건 = 270건 코퍼스 교차검증.',
+      s3credit: '지원 크레딧 60만 원 중 380,886–386,886원(63.5–64.5%) 집행, 잔여는 12-11 15:00까지 심사용 · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s4: '운영 원칙 · 배포',
+      s4rows: [
+        ['01', '원문은 고치지 않는다 — □는 한 글자도 덮지 않고, 추정은 별도 가설 층에 둡니다.'],
+        ['02', '모르면 모른다고 답한다 — 후보 없는 383자리에 이유 6종 공개, 억지 추측 0건.'],
+        ['03', '읽기 전용으로 좁게 연다 — 쓰기·삭제 0개, 외부 반출 금지 계산은 브라우저 안에서.'],
+        ['04', '같은 질문에는 같은 답 — 질의 5회 바이트 일치 39/39, Python↔JS 808자리 불일치 0.']
+      ],
+      s4note: '「비 마이 에이전트」 빌더 v1.0 운영 중 — 13개 도구 연결, 대표 질의 10종 평균 16.7초 · archive-tools-7cf830.agent.be-myagent.ai/health',
+      s5: '발제 ② — 저작권 · 정확성 · 망분리',
+      s5head: ['쟁점', '우리가 정한 것', '아직 정하지 못한 것'],
+      s5rows: [
+        ['저작권', '텍스트 CC BY 4.0 · 코드 MIT, 인용 763곳 원문 대조, 이미지는 소장처 권리(IIIF 원문 주소)', 'AI ‘요약’이 2차적 저작물인지 인용 범위인지 / 기관 간 협약 표준화 범위'],
+        ['정확성', '후보 373자리에 근거 9종·신뢰도 동시 제시, 383자리는 이유 6종 공개', '‘낮음’ 후보 327자리 검토 우선순위 / 결재에 올릴 최소 조건'],
+        ['망분리', '브라우저 안에서만 계산(0B · 검사 417/417), 개인정보 0바이트 마스킹+3단계 원클릭 복호화, MCP는 질의만', 'MCP 허용 범위 / 0바이트 검사 주체 / 가명↔원본 키 보관']
+      ],
+      s5cases: '사례 — kofiu-harness #masker(0바이트 마스킹·복호화) · changgi.github.io/nara-ai-project/#batch(다건 일괄 판정) · changgi.github.io/open-go-kr-archive/#verdict(공개여부 5단계)',
+      s6: '현장 자료 — QR 주소',
+      s6rows: [
+        ['01', '이 페이지 · 발제 허브', 'https://changgi.archives.ai.kr/public-ax.html'],
+        ['02', '고문서 1분 체험실', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1'],
+        ['03', 'MCP 연결 카드', 'https://archive-tools-web.archives.ai.kr/presentation/'],
+        ['04', '43채널 상태판', 'https://korea-archive-mcp.vercel.app/channels']
+      ],
+      s7: '마무리',
+      s7t: '기관 데이터를 AI에 잇는 일은 모델을 바꾸는 일이 아니라, 읽기 전용의 좁은 문 하나를 여는 일이었습니다 — 원문은 그대로, 모르는 것은 모른다고, 나가는 바이트는 0으로.',
+      q: '토론 질문 6개 — 내 기관 기준선을 적어 오시면 이 자리에서 함께 봅니다.',
+      qs: [
+        '저작권 · AI가 우리 기록을 요약해 답할 때 ‘인용’과 ‘복제’의 경계는 어디인가?',
+        '저작권 · 이미지 대신 링크(IIIF)로 넘기기 — 이용자 경험과 권리 보호, 어느 쪽이 무거운가?',
+        '정확성 · “모르겠다 + 이유”는 신뢰를 높이는가, 무능을 드러내는가?',
+        '정확성 · AI 초안을 결재에 올릴 최소 조건은 무엇인가?',
+        '망분리 · 모델만 밖에, 데이터는 안에 두는 구조로 충분한가?',
+        '망분리 · 0바이트 전송을 누가 검사해야 하는가 — 자체 모니터인가, 제3자 감사인가?'
+      ],
+      foot: '송창기 · 국가기록원 · UC137 · #t/56 경험 나눔 / #t/58 고민 상담 · 수치는 2026-12-04~05 실측이며 수상·선정은 확정된 것만 표기합니다.'
+    },
+    en: {
+      file: 'UC137_talk-sheet_2026-12-18.doc',
+      title: 'UC137 one-page talk sheet — three records MCPs built by a civil servant',
+      h1: 'Public AX Unconference 2026 · UC137 one-page talk sheet',
+      sub: 'From old documents to retention schedules — three records MCPs in production, followed by a clinic.',
+      meta: '18 Dec 2026 (Fri), 13:00–18:00 · SpaceShare Seoul Station 3 Center · UC137 · #t/56 sharing 30 min · #t/58 clinic 30 min',
+      who: 'Song Chang-gi · Senior Researcher, National Archives of Korea · warpies@gmail.com',
+      prov: 'Generated inside the browser by changgi.archives.ai.kr/public-ax.html — nothing was sent to a server. Figures measured on 4 December (three servers) and 5 December 2026 (470 live Opus 5.5 calls).',
+      no: 'No.', content: 'Content',
+      s1: 'Cover', s1t: 'Not a proposal — addresses you can open today: 726 old documents, 43 channels in eight countries, 10,084 statutory retention periods, all public remote MCP servers.',
+      s2: 'Two sessions — 30 minutes each',
+      s2rows: [['#t/56', 'Experience sharing', 'From old documents to retention schedules — three records MCPs in practice'],
+               ['#t/58', 'Clinic', 'Connecting public records and regulations to AI agents — copyright, accuracy, air gaps']],
+      s2note: 'Times and order are confirmed with the 11 December programme.',
+      s3: 'Talk 1 — three records MCPs',
+      s3head: ['Server', 'Tools', 'Scale · verification', 'Endpoint (POST, for a client)'],
+      s3rows: [
+        ['archive-tools', '13', '200 volumes · 726 documents · 131 holdings · 373 gap candidates / 383 open · live 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
+        ['korea-archive-mcp', '20', '43 channels in eight countries (20 · 21 · 2 own) · 6 prompts · 2 resources', 'https://korea.archives.ai.kr/api/mcp'],
+        ['archive-bm-tools', '11', '10,084 retention periods · 28 statutes · 11,805 delegation rows · tests 176/176', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+      ],
+      s3note: '44 tools in total; all three servers are read-only (zero write or delete tools).',
+      s3live: 'Measured 5 Dec — 470 calls to the deployed agent on Claude Opus 5.5 (08:24–08:41), 100% success. A three-line commentary (600 lines), 400 prompts and 200 source-to-modern pairs across EP.01–EP.200, plus 270 documents cross-checked against the corpus.',
+      s3credit: 'Of the 600,000 won support credit, 380,886–386,886 won (63.5–64.5%) spent; the rest held for review calls until 11 Dec 15:00 · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s4: 'Operating rules · deployment',
+      s4rows: [
+        ['01', 'The source is never rewritten — not one □ is overwritten; inference sits in a hypothesis layer.'],
+        ['02', '“I don’t know” is an answer — 383 slots carry one of six reasons; zero forced guesses.'],
+        ['03', 'A narrow, read-only door — no write or delete tools; sensitive work runs in the browser.'],
+        ['04', 'The same question, the same answer — 39/39 byte-identical; 0 mismatch across 808 slots.']
+      ],
+      s4note: 'Be My Agent builder v1.0 is live — 13 tools, ten representative queries at 16.7 s on average · archive-tools-7cf830.agent.be-myagent.ai/health',
+      s5: 'Talk 2 — copyright, accuracy, air gap',
+      s5head: ['Issue', 'What we settled', 'What remains open'],
+      s5rows: [
+        ['Copyright', 'Text CC BY 4.0 · code MIT, 763 quotations checked, image rights with the holding institution (IIIF)', 'Whether an AI summary is a derivative work / how far to standardise agreements'],
+        ['Accuracy', '373 candidates with nine evidence types and confidence; 383 slots publish six reasons', 'Priority among 327 low-confidence slots / the minimum for an approval'],
+        ['Air gap', 'Browser-only computation (0 B · 417/417 checks), zero-byte PII masking with three-step one-click re-identification, MCP gets queries only', 'MCP scope / who verifies the zero / who holds the pseudonym key']
+      ],
+      s5cases: 'Cases — kofiu-harness #masker (masking and re-identification) · changgi.github.io/nara-ai-project/#batch (batch documents) · changgi.github.io/open-go-kr-archive/#verdict (five-step disclosure decision)',
+      s6: 'Materials — QR addresses',
+      s6rows: [
+        ['01', 'This page · talk hub', 'https://changgi.archives.ai.kr/public-ax.html'],
+        ['02', 'One-minute studio', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1'],
+        ['03', 'MCP connection cards', 'https://archive-tools-web.archives.ai.kr/presentation/'],
+        ['04', '43-channel board', 'https://korea-archive-mcp.vercel.app/channels']
+      ],
+      s7: 'Close',
+      s7t: 'Connecting institutional data to AI was never about changing the model — it was opening one narrow, read-only door: leave the source, write what is unknown, keep outbound bytes at zero.',
+      q: 'Six questions for the room — bring your institution’s line and we will look at it together.',
+      qs: [
+        'Copyright · Where is the line between quotation and reproduction for an AI summary?',
+        'Copyright · IIIF links instead of images — experience or rights, which weighs more?',
+        'Accuracy · Does “I don’t know, and here is why” build trust or expose incompetence?',
+        'Accuracy · What is the minimum for an AI draft to enter an approval?',
+        'Air gap · Is keeping the model outside and the data inside enough?',
+        'Air gap · Who should verify the zero — self-monitoring or a third-party audit?'
+      ],
+      foot: 'Song Chang-gi · National Archives of Korea · UC137 · #t/56 sharing / #t/58 clinic · figures measured 4–5 December 2026; awards only once confirmed.'
+    }
+  };
+
+  function docTable(head, rows, widths, cls) {
+    var h = '<table class="t' + (cls ? ' ' + cls : '') + '"><colgroup>';
+    widths.forEach(function (w) { h += '<col style="width:' + w + '">'; });
+    h += '</colgroup><thead><tr>';
+    head.forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr>';
+      r.forEach(function (c, i) { h += '<td' + (i === 0 ? ' class="k"' : '') + '>' + esc(c) + '</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function docHtml() {
+    var d = DOC[lang];
+    var rules = d.s4rows, qs = d.qs;
+    var fs = lang === 'en' ? 7.95 : 8.3, tfs = lang === 'en' ? 6.95 : 7.2, gfs = lang === 'en' ? 7.05 : 7.3;
+    var s = '';
+    s += '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head>'
+      + '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">'
+      + '<title>' + esc(d.title) + '</title>'
+      + '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->'
+      + '<style>'
+      + '@page{size:A4 portrait;margin:26pt 28pt 24pt 28pt}'
+      + 'body{font-family:"Malgun Gothic","Noto Sans KR",Dotum,sans-serif;font-size:' + fs + 'pt;line-height:1.36;color:#111;margin:0}'
+      + 'h1{font-size:13pt;margin:0 0 2pt;letter-spacing:-.02em}'
+      + 'p.sub{margin:0 0 3pt;font-size:9pt;color:#333}'
+      + 'p.meta{margin:0 0 1pt;font-size:7.6pt;color:#555}'
+      + 'p.prov{margin:0 0 5pt;font-size:7pt;color:#777;border-bottom:.5pt solid #bbb;padding-bottom:3.5pt}'
+      + 'h2{font-size:8.9pt;margin:6.5pt 0 2pt;padding:0 0 1.5pt;border-bottom:.5pt solid #c9a05a;color:#111}'
+      + 'h2 i{font-style:normal;color:#8a6528;margin-right:4pt}'
+      + 'p{margin:0 0 2.5pt}'
+      + 'p.n{font-size:7pt;color:#666;line-height:1.35}'
+      + 'table.t{border-collapse:collapse;width:100%;margin:1.5pt 0 2pt}'
+      + 'table.t th,table.t td{border:.5pt solid #999;padding:1.5pt 2.5pt;vertical-align:top;font-size:' + tfs + 'pt;line-height:1.3}'
+      + 'table.t th{background:#f0e9dc;font-weight:bold;text-align:left}'
+      + 'td.k{font-weight:bold;white-space:nowrap}'
+      + 'table.g td{border:.5pt solid #ccc}'
+      + 'table.g p{margin:0;font-size:' + gfs + 'pt;line-height:1.33}'
+      + 'table.g b{color:#8a6528}'
+      + 'p.foot{margin:6pt 0 0;padding-top:3pt;border-top:.5pt solid #bbb;font-size:6.8pt;color:#777}'
+      + '</style></head><body>';
+    s += '<h1>' + esc(d.h1) + '</h1>';
+    s += '<p class="sub">' + esc(d.sub) + '</p>';
+    s += '<p class="meta">' + esc(d.meta) + '</p>';
+    s += '<p class="meta">' + esc(d.who) + '</p>';
+    s += '<p class="prov">' + esc(d.prov) + '</p>';
+
+    s += '<h2><i>01</i>' + esc(d.s1) + '</h2><p>' + esc(d.s1t) + '</p>';
+
+    s += '<h2><i>02</i>' + esc(d.s2) + '</h2>';
+    d.s2rows.forEach(function (r) { s += '<p><b>' + esc(r[0] + ' · ' + r[1]) + '</b> — ' + esc(r[2]) + '</p>'; });
+    s += '<p class="n">' + esc(d.s2note) + '</p>';
+
+    s += '<h2><i>03</i>' + esc(d.s3) + '</h2>';
+    s += docTable(d.s3head, d.s3rows, ['20%', '8%', '42%', '30%']);
+    s += '<p class="n">' + esc(d.s3note) + '</p>';
+    s += '<p>' + esc(d.s3live) + '</p>';
+    s += '<p class="n">' + esc(d.s3credit) + '</p>';
+
+    s += '<h2><i>04</i>' + esc(d.s4) + '</h2>';
+    s += '<table class="t g"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr>'
+      + '<td><p><b>' + esc(rules[0][0]) + '</b> ' + esc(rules[0][1]) + '</p></td>'
+      + '<td><p><b>' + esc(rules[1][0]) + '</b> ' + esc(rules[1][1]) + '</p></td></tr><tr>'
+      + '<td><p><b>' + esc(rules[2][0]) + '</b> ' + esc(rules[2][1]) + '</p></td>'
+      + '<td><p><b>' + esc(rules[3][0]) + '</b> ' + esc(rules[3][1]) + '</p></td></tr></table>';
+    s += '<p class="n">' + esc(d.s4note) + '</p>';
+
+    s += '<h2><i>05</i>' + esc(d.s5) + '</h2>';
+    s += docTable(d.s5head, d.s5rows, ['13%', '46%', '41%']);
+    s += '<p class="n">' + esc(d.s5cases) + '</p>';
+
+    s += '<h2><i>06</i>' + esc(d.s6) + '</h2>';
+    s += docTable([d.no, d.content], d.s6rows, ['7%', '30%', '63%']);
+
+    s += '<h2><i>07</i>' + esc(d.s7) + '</h2><p>' + esc(d.s7t) + '</p>';
+    s += '<p class="n">' + esc(d.q) + '</p>';
+    s += '<table class="t g"><tr><td><p>1. ' + esc(qs[0]) + '</p><p>2. ' + esc(qs[1]) + '</p><p>3. ' + esc(qs[2]) + '</p></td>'
+      + '<td><p>4. ' + esc(qs[3]) + '</p><p>5. ' + esc(qs[4]) + '</p><p>6. ' + esc(qs[5]) + '</p></td></tr></table>';
+    s += '<p class="foot">' + esc(d.foot) + '</p>';
+    return s + '</body></html>';
+  }
+
+  function downloadDoc() {
+    var d = DOC[lang];
+    var html = docHtml();
+    // 한글 깨짐 방지 — UTF-8 BOM을 붙여 저장하고, MIME에 charset을 명시한다
+    var blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = d.file;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    return { name: d.file, bytes: blob.size, html: html };
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-doc-download]')).forEach(function (btn) {
+    if (!btn.getAttribute('data-label-html')) btn.setAttribute('data-label-html', btn.innerHTML);
+    btn.addEventListener('click', function () {
+      var out;
+      try { out = downloadDoc(); } catch (e) { return; }
+      if (!out) return;
+      btn.textContent = lang === 'en' ? 'Downloaded ✓' : '내려받음 ✓';
+      btn.classList.add('is-done');
+      clearTimeout(btn._docTimer);
+      btn._docTimer = setTimeout(function () {
+        btn.innerHTML = btn.getAttribute('data-label-html');
+        btn.classList.remove('is-done');
+      }, 2600);
+    });
+  });
+  // 발표 중 화면 없이 확인할 수 있게 — 콘솔에서 window.__uc137Doc() 로 같은 파일을 만든다
+  window.__uc137Doc = function () { return docHtml(); };
+
   /* ── init ────────────────────────────── */
   if (lang === 'en') setLang('en', { history: false });
   syncTheme();

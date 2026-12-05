@@ -116,6 +116,10 @@
             <span class="i-ko">현장 자료 · QR</span><span class="i-en">Materials &amp; QR</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
           </a>
+          <button class="btn btn-line btn-doc" type="button" data-doc-download>
+            <span class="i-ko">📄 1장 요약서 (.doc)</span><span class="i-en">📄 One-page sheet (.doc)</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+          </button>
         </div>
         <ul class="hero-facts">
           <li><b>3</b><span class="i-ko">공개 MCP 서버</span><span class="i-en">public MCP servers</span></li>
@@ -214,7 +218,7 @@
         <div>
           <p class="slide-kicker"><span class="i-ko">발제 ① · 경험 나눔 · #t/56</span><span class="i-en">Talk 1 · Experience sharing · #t/56</span></p>
           <h2 class="slide-title"><span class="i-ko">기록관리 MCP 3종 — 무엇을, 어떻게,<br>지금 어디서 돌아가는가</span><span class="i-en">Three records MCPs — what they do,<br>how they work, where they run now</span></h2>
-          <p class="slide-desc"><span class="i-ko">세 서버 모두 <strong>공개 원격 MCP</strong>입니다. 행사장에서 바로 접속해 확인할 수 있도록 주소와 실측 수치를 그대로 적었습니다. 수치는 2026-12-04 실호출 기준입니다.</span><span class="i-en">All three are <strong>public remote MCP servers</strong>. Addresses and measured figures are printed as they are, so you can check them from the room. Figures were read from live calls on 4 December 2026.</span></p>
+          <p class="slide-desc"><span class="i-ko">세 서버 모두 <strong>공개 원격 MCP</strong>입니다. 행사장에서 바로 접속해 확인할 수 있도록 주소와 실측 수치를 그대로 적었습니다. 표의 기본 수치는 2026-12-04, 아래 실전 운영기는 12-05 실호출 기준입니다.</span><span class="i-en">All three are <strong>public remote MCP servers</strong>. Addresses and measured figures are printed as they are, so you can check them from the room. The table records 4 December 2026; the production log below is from live calls on 5 December.</span></p>
         </div>
       </header>
 
@@ -306,6 +310,26 @@
           </dl>
           <div class="mc-links"><a href="https://archive-bm-tools-web.archives.ai.kr/promo/#demo" target="_blank" rel="noopener"><span class="i-ko">1클릭 체험 3종</span><span class="i-en">Three one-click demos</span> ↗</a><a href="https://changgi.github.io/archive-bm-tools/" target="_blank" rel="noopener"><span class="i-ko">기준표·법령 안내</span><span class="i-en">Schedules guide</span> ↗</a><button class="copy-url" type="button" data-copy-url="https://archive-bm-tools-mcp.vercel.app/api/mcp"><span class="i-ko">MCP 주소 복사</span><span class="i-en">Copy MCP address</span></button></div>
         </article>
+      </div>
+
+      <div class="live-measure reveal">
+        <div class="lm-head">
+          <p class="lm-kicker"><span class="live-dot" aria-hidden="true"></span><span class="i-ko">실전 운영 · 2026-12-05 08:24–08:41 KST · 470회 연속 호출</span><span class="i-en">In production · 08:24–08:41 KST, 5 Dec 2026 · 470 consecutive calls</span></p>
+          <h3><span class="i-ko">어제 배포한 에이전트를 <b>Claude Opus 5.5</b>로 470번 불렀습니다 — 실패 0</span><span class="i-en">The agent deployed yesterday was called <b>470 times on Claude Opus 5.5</b> — zero failures</span></h3>
+          <p class="lm-body"><span class="i-ko">같은 주소에 470회를 실제로 호출해 EP.01–EP.200 <strong>전 편</strong>에 3줄 심층 해설 600줄·수업 발문 400개·원문↔현대어 200쌍을 붙였습니다. □가 있는 문서 188건 전부와 대표 문서 82건, <strong>270건</strong>은 코퍼스와 교차검증했습니다. 60만 원 지원 크레딧 가운데 <strong>38만 886~38만 6,886원(63.5~64.5%)</strong>을 썼고, 남은 몫은 12-11 15:00까지 심사용 호출로 남겼습니다.</span><span class="i-en">470 real calls to the same address put a three-line commentary (600 lines), 400 class and exhibition prompts and 200 source-to-modern translation pairs on <strong>every volume</strong> from EP.01 to EP.200. All 188 documents containing a □ plus 82 representative ones — <strong>270</strong> in total — were cross-checked against the corpus. Of the 600,000 won support credit, <strong>380,886–386,886 won (63.5–64.5%)</strong> was spent; the remainder is kept for review calls until 11 Dec 15:00.</span></p>
+        </div>
+        <ul class="lm-facts">
+          <li><b>470</b><span class="i-ko">Opus 5.5 실호출</span><span class="i-en">live Opus 5.5 calls</span></li>
+          <li><b>100<span>%</span></b><span class="i-ko">성공률 · 실패 0건</span><span class="i-en">success · no failures</span></li>
+          <li><b>200</b><span class="i-ko">편 전수 해설</span><span class="i-en">volumes covered</span></li>
+          <li><b>270</b><span class="i-ko">건 코퍼스 교차검증</span><span class="i-en">corpus cross-checks</span></li>
+        </ul>
+        <div class="lm-links">
+          <a href="https://archive-tools-web.archives.ai.kr/presentation/credit-report.html" target="_blank" rel="noopener"><span class="i-ko">60만 원 지원 크레딧 활용 성과 리포트</span><span class="i-en">600,000 KRW credit report</span> ↗</a>
+          <a href="https://archive-tools-web.archives.ai.kr/presentation/studio.html#opus" target="_blank" rel="noopener"><span class="i-ko">Opus 5.5 해설 탐색기 — 200편 전문</span><span class="i-en">Opus 5.5 explorer — all 200 volumes</span> ↗</a>
+          <a href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener"><span class="i-ko">운영 중인 에이전트 상태 응답</span><span class="i-en">Live agent health response</span> ↗</a>
+        </div>
+        <p class="lm-note"><span class="i-ko">크레딧 리포트는 모니터링으로 잰 14회와 단가로 환산한 470회를 구분해 적었습니다. 해설 600줄·발문 400개·번역 200쌍은 전부 이 호출의 산출물이고, 원문과 □는 그대로 두었습니다.</span><span class="i-en">The credit report separates the 14 calls measured by the monitor from the 470 converted at unit price. All 600 commentary lines, 400 prompts and 200 translation pairs came from these calls; sources and □ marks were left untouched.</span></p>
       </div>
 
       <p class="table-note"><span class="i-ko">합계 44개 도구. archive-tools는 「고문서 한 장」 코퍼스(748건) 가운데 전시·체험용 200편 726건을 서비스합니다. 채널 43 = 국내 20 · 국외 21 · 자체 2 (서버 채널 목록 실측, 2026-12-04).</span><span class="i-en">44 tools in total. archive-tools serves 726 documents across 200 volumes from a 748-document corpus. 43 channels = 20 domestic, 21 overseas, 2 own services (read from the server’s channel list, 4 Dec 2026).</span></p>
@@ -468,6 +492,7 @@
                   <li><span class="i-ko">업무 하네스는 엑셀·CSV를 <b>브라우저 안에서만</b> 계산합니다. 0B 모니터 실측 — 6파일 52행 · 46ms · <b>외부 전송 0B</b>(KOFIU-0B).</span><span class="i-en">The work harness calculates Excel and CSV <b>inside the browser only</b>. Measured by the 0B monitor — 6 files, 52 rows, 46 ms, <b>0 B outbound</b> (KOFIU-0B).</span></li>
                   <li><span class="i-ko">하네스 검사 <b>417/417</b>, 이상거래 규칙 R1~R13, 7대 금융법 63조문을 내장했습니다.</span><span class="i-en"><b>417/417</b> harness checks, rules R1–R13, and 63 articles from seven finance statutes built in.</span></li>
                   <li><span class="i-ko">MCP 서버는 문서 ID·검색어 같은 <b>질의만</b> 받고, 기관 파일을 통째로 올리지 않습니다. 다만 질의 자체가 외부로 나가는 통신이므로 망분리 예외 심의가 필요합니다.</span><span class="i-en">MCP servers receive <b>queries only</b> — document IDs, search terms — never a whole institutional file. That is still outbound communication, so an air-gap exception review is required.</span></li>
+                  <li><span class="i-ko">개인정보는 붙이기 전에 <b>0바이트 마스킹</b>으로 가립니다. 같은 인물·계좌를 파일 간 같은 가명 코드로 바꿔 <b>비식별화·복원 xlsx</b>를 브라우저에서 바로 내려받고, 경계 매칭·긴 토큰 우선 치환으로 <b>3단계 원클릭 복호화</b>가 됩니다. 실행 중 네트워크 요청 <b>0건</b>.</span><span class="i-en">Personal data is masked <b>at zero bytes</b> before it is attached: the same person or account becomes the same pseudonym across files, the de-identified and restore copies download from the browser, and boundary matching with longest-token-first substitution makes <b>three-step one-click re-identification</b> possible. Network requests while running: <b>zero</b>.</span></li>
                 </ul>
               </div>
               <div class="dp-col open">
@@ -475,8 +500,26 @@
                 <ul>
                   <li><span class="i-ko">망분리 기관에서 MCP를 어디까지 허용할지. 어떤 데이터가 나가도 되는지는 기관별 보안규정이 정합니다.</span><span class="i-en">How far an air-gapped institution may allow MCP at all; what data may leave is set by each institution’s security rules.</span></li>
                   <li><span class="i-ko">0바이트를 ‘누가’ 검사하는지 — 자체 모니터와 제3자 감사 사이의 기준이 없습니다.</span><span class="i-en">Who verifies the zero — there is no standard between self-monitoring and third-party audit.</span></li>
+                  <li><span class="i-ko">가명↔원본 대응표를 누가 잡는지 — 담당자 PC에 두는 것과 부서 공통 키로 두는 것 사이의 기준이 아직 없습니다.</span><span class="i-en">Who holds the pseudonym-to-name key: there is still no rule between keeping it on the officer’s PC and a shared departmental key.</span></li>
                 </ul>
               </div>
+            </div>
+            <div class="dp-cases">
+              <h4><span class="i-ko">이 자리에서 같이 열어 보는 사례 셋</span><span class="i-en">Three cases we open together here</span></h4>
+              <ul>
+                <li>
+                  <a href="https://kofiu.archives.ai.kr/harness/#masker" target="_blank" rel="noopener"><b>0바이트 개인정보 마스킹 · 3단계 원클릭 복호화</b><span>kofiu-harness · #masker</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                  <p><span class="i-ko">동일 인물·계좌를 파일 간 같은 가명 코드로 치환하고 비식별화·복원 xlsx를 바로 내려받습니다. 실행 중 네트워크 요청 0건, 분석기와 1클릭 직결.</span><span class="i-en">The same person or account becomes one pseudonym across files; de-identified and restore workbooks download at once. Zero network requests, one click into the analyser.</span></p>
+                </li>
+                <li>
+                  <a href="https://changgi.github.io/nara-ai-project/#batch" target="_blank" rel="noopener"><b>다건 공문서 일괄 판정 — BRM · 비식별 · 공개여부</b><span>nara-ai-project · #batch</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                  <p><span class="i-ko">문서 5건을 한 번에 넣어 분류 17,634노드·개인정보 비식별·공개여부 판정을 한 흐름으로 돌리고, 4개 HITL 게이트를 사람이 승인합니다. 결과는 CSV와 공문서(.doc).</span><span class="i-en">Five documents in one pass through classification (17,634 nodes), de-identification and a disclosure decision, with four human-in-the-loop gates. Output as CSV and a .doc official document.</span></p>
+                </li>
+                <li>
+                  <a href="https://changgi.github.io/open-go-kr-archive/#verdict" target="_blank" rel="noopener"><b>공개여부 판정 시뮬레이터 — can_download()</b><span>open-go-kr-archive · #verdict</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                  <p><span class="i-ko">수집기가 실제로 쓰는 판정을 순서 그대로 재현합니다. 5단계마다 정보공개법 제9조 제1항(제1~8호) 근거를 붙여 공개·부분공개·비공개·마스킹을 가립니다.</span><span class="i-en">Reproduces the collector’s own decision order, tying each of five steps to Article 9(1) of the Official Information Disclosure Act — open, partial, closed or masked.</span></p>
+                </li>
+              </ul>
             </div>
             <ol class="dp-questions">
               <li><span class="i-ko">망분리 환경에서 “AI를 쓴다”는 것은 어디까지 허용하는 것인가 — 모델만 밖에, 데이터는 안에 두는 구조로 충분한가?</span><span class="i-en">What does “using AI” permit on an air-gapped network — is keeping the model outside and the data inside enough?</span></li>
@@ -505,6 +548,28 @@
           <p class="slide-desc"><span class="i-ko">QR은 외부 라이브러리나 이미지 요청 없이 이 페이지가 직접 그립니다. 화면이 어두워도 스캔되도록 흰 바탕에 검정으로 그렸습니다.</span><span class="i-en">The QR codes are drawn by this page itself, with no external library or image request — black on white so they scan from a dark screen.</span></p>
         </div>
       </header>
+
+      <div class="doc-sheet reveal">
+        <div class="ds-copy">
+          <p class="ds-kicker"><span class="i-ko">현장 배포 · A4 한 장</span><span class="i-en">For the room · one A4 page</span></p>
+          <h3><span class="i-ko">📄 발제 1장 요약서 (.doc)</span><span class="i-en">📄 One-page talk sheet (.doc)</span></h3>
+          <p class="ds-body"><span class="i-ko">발표 순서 그대로, 일곱 슬라이드를 일곱 줄로 줄인 한 장입니다. 도구 3종의 수치와 접속 주소, 12-05 Opus 5.5 470회 실호출, 세 쟁점의 ‘정한 것 / 못 정한 것’, 토론 질문 6개, 현장 QR 주소가 들어갑니다. 인쇄해 나눠 드려도 됩니다.</span><span class="i-en">Seven slides reduced to seven lines, in the order of the talk: figures and addresses for the three servers, the 470 Opus 5.5 calls of 5 December, what is settled and what is not on each of the three issues, six questions for the room, and the QR addresses. Print it and hand it round.</span></p>
+          <button class="btn btn-gold" type="button" data-doc-download>
+            <span class="i-ko">📄 .doc 내려받기</span><span class="i-en">Download the .doc</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
+          </button>
+          <p class="ds-note"><span class="i-ko">이 파일은 지금 이 브라우저가 직접 만듭니다 — 서버로 보내는 내용은 <b>0건</b>입니다. 발표 중이거나 오프라인에서도 눌러 바로 받을 수 있고, 받은 뒤 화면 언어(KO/EN)에 맞춰 내용이 바뀝니다.</span><span class="i-en">This file is built by the browser you are holding — <b>nothing is sent to a server</b>. It works mid-presentation and offline, and follows the page language (KO/EN) you are reading.</span></p>
+        </div>
+        <ol class="ds-list">
+          <li><b>01</b><span><span class="i-ko">표지 — UC137 · 12.18(금) 13:00–18:00 · 스페이스쉐어 서울역3센터</span><span class="i-en">Cover — UC137 · 18 Dec, 13:00–18:00 · SpaceShare Seoul Station 3</span></span></li>
+          <li><b>02</b><span><span class="i-ko">두 자리 — 경험 나눔(#t/56) · 고민 상담(#t/58), 각 30분</span><span class="i-en">Two sessions — sharing (#t/56) and clinic (#t/58), 30 min each</span></span></li>
+          <li><b>03</b><span><span class="i-ko">발제 ① — MCP 3종 44개 도구 · Opus 5.5 470회(성공률 100%) · 200편 전수 해설 · 270건 교차검증</span><span class="i-en">Talk 1 — 44 tools across three MCPs · 470 Opus 5.5 calls (100%) · 200 volumes · 270 cross-checks</span></span></li>
+          <li><b>04</b><span><span class="i-ko">원칙 · 배포 — 원문 불변 · 모르면 모른다고 · 읽기 전용 · 같은 질문 같은 답 / 빌더 v1.0 운영 중</span><span class="i-en">Rules · deploy — source untouched · “don’t know” is an answer · read-only · same answer / builder v1.0 live</span></span></li>
+          <li><b>05</b><span><span class="i-ko">발제 ② — 저작권 · 정확성 · 망분리, 각각 정한 것과 못 정한 것 / 해법 사례 셋</span><span class="i-en">Talk 2 — copyright, accuracy, air gap: settled and open, with three working cases</span></span></li>
+          <li><b>06</b><span><span class="i-ko">현장 자료 — QR 주소 4개와 MCP 엔드포인트</span><span class="i-en">Materials — four QR addresses and the MCP endpoints</span></span></li>
+          <li><b>07</b><span><span class="i-ko">마무리 — 한 문장과 연락처, 토론 질문 6개</span><span class="i-en">Close — one sentence, contact, six questions</span></span></li>
+        </ol>
+      </div>
 
       <div class="qr-grid reveal">
         <article class="qrcard">
@@ -575,7 +640,7 @@
           <dd><a href="https://changgi.archives.ai.kr/" target="_blank" rel="noopener">changgi.archives.ai.kr</a></dd>
           <dt><span class="i-ko">문의</span><span class="i-en">Contact</span></dt>
           <dd><a href="mailto:warpies@gmail.com">warpies@gmail.com</a></dd>
-          <p class="cc-note"><span class="i-ko">수치는 2026-12-04 각 저장소의 테스트·실호출로 확인한 값입니다. 세션 시간·순서는 12.11 편성 발표로 확정됩니다. 이 페이지는 개인 연락처로 이메일만 표기합니다.</span><span class="i-en">Figures were verified by each repository’s tests and live calls on 4 December 2026. Session times and order are confirmed with the 11 December programme. Only an email address is published here.</span></p>
+          <p class="cc-note"><span class="i-ko">수치는 2026-12-04(도구 3종)와 12-05(Opus 5.5 실호출 470회)에 각 저장소의 테스트·실호출로 확인한 값입니다. 세션 시간·순서는 12.11 편성 발표로 확정됩니다. 이 페이지는 개인 연락처로 이메일만 표기합니다.</span><span class="i-en">Figures were verified by each repository’s tests and live calls on 4 December (the three servers) and 5 December (470 Opus 5.5 calls) 2026. Session times and order are confirmed with the 11 December programme. Only an email address is published here.</span></p>
         </dl>
       </aside>
     </div>
