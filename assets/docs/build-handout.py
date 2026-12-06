@@ -112,9 +112,9 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .foot{margin-top:2.4mm;padding-top:1.4mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
   font-size:6.7pt;color:#5d5546;line-height:1.42}
 .foot .r{margin-left:auto;text-align:right;white-space:nowrap}
-.lang-en .qr svg{width:16.6mm;height:16.6mm}
-.lang-en .live{padding:1.3mm 2mm}
-.lang-en table th,.lang-en table td{line-height:1.34}
+.lang-en .qr svg{width:18mm;height:18mm}
+.lang-en .live{padding:1.1mm 2mm}
+.lang-en table th,.lang-en table td{line-height:1.32;padding:.9mm 1.3mm}
 """
 
 COPY = dict(
@@ -153,7 +153,7 @@ COPY = dict(
         qr=[("발제 허브", "이 페이지 · 수치·토론 카드·메모"), ("고문서 1분 체험실", "문서 한 장 → 빈칸 추정 → A4 카드"),
             ("43채널 상태판", "8개국 43곳 실시간 상태"), ("기준표 1클릭 체험", "보존기간·폐기/이관 판정")],
         nums=[("45", "", "MCP 도구 합계", "3서버 · 전부 읽기 전용"),
-              ("28", "곳", "ui-craft v1.2 100.0 A+", "전시장 28곳 · 공개 화면 29쪽 6항목 PASS"),
+              ("28", "곳", "전시장 전수 PASS", "26곳 100.0 A+ · 평균 99.5"),
               ("10", "권", "저서 5종 한·영 · 582쪽", "epubcheck 5.4.0 오류·경고 0 · 삽화 8점"),
               ("43", "채널", "8개국 연합검색", "국내 20 · 국외 21 · 자체 2")],
         f1="수치는 2026-12-04 ~ 12-07 각 저장소의 시험·실호출로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.",
@@ -194,7 +194,7 @@ COPY = dict(
         qr=[("Talk hub", "figures, debate cards, notes"), ("One-minute studio", "a document → gaps → A4 card"),
             ("43-channel board", "live status, eight countries"), ("Schedules demo", "retention, transfer, disposal")],
         nums=[("45", "", "MCP tools in total", "three servers · read-only"),
-              ("28", "", "ui-craft v1.2 100.0 A+", "28 exhibition pages · 29 PASS"),
+              ("28", "", "exhibition pages, all pass", "26 at 100.0 A+ · avg 99.5"),
               ("10", "vols", "5 titles, KO+EN · 582 pp.", "epubcheck 5.4.0 · 8 plates"),
               ("43", "", "channels, eight countries", "20 domestic · 21 overseas")],
         f1="Figures verified by each repository’s tests and live calls, 4–7 December 2026. Session times and order are confirmed with the 11 December programme.",
