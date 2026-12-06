@@ -231,8 +231,8 @@
       n: 'discord-ai-assistant',
       ko: '기록관리교육센터 AI 비서 — Discord·웹·카카오·슬랙',
       en: 'Records education centre AI assistant — Discord, web, Kakao, Slack',
-      kf: 'v14.0 · MCP 도구 91+ · TS 170파일 · 테스트 583 · 법령 8종 170+조항',
-      ef: 'v14.0 · 91+ MCP tools · 170 TS files · 583 tests · 8 statutes, 170+ articles',
+      kf: 'v14.0 · MCP 도구 102 · TS 170파일 · 테스트 585 · 법령 8종 170+조항',
+      ef: 'v14.0 · 102 MCP tools · 170 TS files · 585 tests · 8 statutes, 170+ articles',
       u: 'https://discord-ai-assistant.archives.ai.kr/',
       r: 'https://github.com/changgi/discord-ai-assistant'
     },
