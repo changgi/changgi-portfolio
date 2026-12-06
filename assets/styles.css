@@ -1527,3 +1527,8 @@ html[data-theme="light"] .ws-chip[aria-pressed="true"]{color:#fdf9ef}
   .ws-desc{margin-bottom:20px;line-height:1.8}
   .ws-chip{font-size:12px;padding:7px 12px}
 }
+
+/* 웹세션 10선은 두 칸 그리드로 — 10장이 다섯 줄에 정확히 떨어져 빈칸이 남지 않는다 */
+@media (min-width:1081px){
+  .ws-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
