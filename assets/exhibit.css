@@ -561,4 +561,5 @@ main,.site-head,.site-foot{position:relative;z-index:1}
 /* 영어 히어로 — 로만 표기 중복 제거, 긴 문장에 맞춘 크기 */
 html[data-lang="en"] .hero-roman{display:none}
 html[data-lang="en"] .hero-title{font-size:clamp(32px,3.5vw,46px);line-height:1.12}
+html[data-lang="en"] .sec-title{font-size:clamp(28px,3.4vw,44px)}
 html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
