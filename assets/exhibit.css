@@ -31,6 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3,h4,p,figure,dl,dd,ul,ol,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+/* 터치 — 두 번 탭 확대 대기(300ms)와 더블탭 줌을 없앤다 (Web Interface Guidelines · Touch) */
+a,button,input,select,textarea,summary,[role="button"]{touch-action:manipulation}
 ::selection{background:var(--gold);color:#14110f}
 
 html[data-lang="ko"] .i-en{display:none!important}

@@ -1,42 +1,82 @@
 ---
 name: ui-craft-and-anti-slop
-description: "v1.1 — Combines Deft (usedeft.dev) anti-slop-review, fix-layout-shift, accessibility-audit, browser-verification, and 60fps/Footer Design standards into an executable UI skill, Playwright audit script, and verification harness."
+description: "v1.2 (2026-12-06) — Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
 ---
 
-# UI Craft & Anti-Slop Skill (v1.1)
+# UI Craft & Anti-Slop Skill (v1.2)
 
-Eliminates AI-slop templates, layout shifts (CLS), contrast failures, and layout-thrashing animations across web apps and GitHub Pages sites.
+AI-slop 템플릿, 레이아웃 시프트(CLS), 대비 실패, 리플로우 애니메이션을 웹 앱·GitHub Pages 사이트에서 제거한다.
+v1.2는 **"측정 가능한 규칙만 채점한다"**는 원칙을 지키면서, 2026-12-06 HEAD의 글로벌 스킬 7곳에서 뽑은 규칙 9개를 추가했다.
 
-## Core Rules (Absorbed from `usedeft.dev` + AI Design 17)
-1. **Zero Layout Shift (`fix-layout-shift`)**: Reserve space for images/videos/fonts (`aspect-ratio` / `width` & `height`), never shift buttons on hover or data load.
-2. **Anti-Slop Review (`anti-slop-review`)**: No generic filler copy, no orphan `#` anchor links, no clipped cards, single `<h1>` per page with strict `H1 >= H2 >= H3` scale.
-3. **60FPS GPU-Only Motion (`60fps.design`)**: Animate only `transform` and `opacity` (never `width`/`height`/`top`/`left`), max `0.3s`, always honor `@media (prefers-reduced-motion: reduce)`.
-4. **WCAG 2.2 Touch & Contrast (`accessibility-audit`)**: `>= 44×44px` interactive targets on mobile (`390×844`), `>= 4.5:1` text contrast, structured 3-column `<footer>` (`footer.design`).
-5. **Real Browser Verification (`browser-verification`)**: Always verify live DOM at `1920×1080` and `390×844` with 0 console/page errors and 0px horizontal overflow.
+## Core Rules (usedeft.dev + AI Design 17)
+1. **Zero Layout Shift (`fix-layout-shift`)**: 이미지·영상·폰트 자리를 미리 잡는다(`aspect-ratio` / `width`·`height`). 버튼은 hover·데이터 로드로 위치가 바뀌면 안 된다.
+2. **Anti-Slop Review (`anti-slop-review`)**: 상투적 채움 문구·`#`만 걸린 링크·잘린 카드 금지. `<h1>`은 페이지당 1개, `H1 >= H2 >= H3` 위계.
+3. **60FPS GPU-Only Motion (`60fps.design`)**: `transform`·`opacity`만 애니메이션(never `width`/`height`/`top`/`left`), 최대 `0.3s`, `@media (prefers-reduced-motion: reduce)` 필수.
+4. **WCAG 2.2 Touch & Contrast (`accessibility-audit`)**: 모바일(`390×844`) 터치 타겟 `>= 44×44px`, 텍스트 대비 `>= 4.5:1`, 3열 `<footer>`.
+5. **Real Browser Verification (`browser-verification`)**: `1920×1080`·`390×844` 실브라우저에서 콘솔·페이지 오류 0, 가로 넘침 0px 확인.
+
+## v1.2 신규 규칙 (2026-12-06 저장소 반영분)
+
+| # | 규칙 | 왜 | 출처(2026-12-06 HEAD) |
+|---|---|---|---|
+| E1 | `<html lang="ko">` — 문서 언어 선언 | 스크린리더 발음·번역 정확도 | vercel `web-design-guidelines` 1.1.0 |
+| E2 | 확대 차단 금지 (`user-scalable=no`·`maximum-scale<2` 없음) | WCAG 1.4.4 저시력 사용자 | vercel `web-design-guidelines` anti-pattern |
+| E3 | 모든 `<img>`에 `width`·`height`(또는 `aspect-ratio`) | CLS 0.1 미만 — 이미지가 가장 큰 원인 | vercel `web-design-guidelines` + cloudflare `web-perf` CLS |
+| E4 | `@font-face`마다 `font-display: swap\|optional\|fallback` | 폰트 스왑 지연·FOIT 제거 | vercel `web-design-guidelines` Performance |
+| E5 | `:focus-visible` 존재 + `outline:none`만 두고 대체 표시 없음 금지 | 키보드 사용자 포커스 가시성 | vercel `web-design-guidelines` Focus States, microsoft `frontend-design-review` (missing focus indicators) |
+| E6 | `transition: all` 금지 (속성 명시) | 의도치 않은 리플로우·페인트 | vercel `web-design-guidelines` anti-pattern |
+| E7 | `touch-action: manipulation` | 모바일 더블탭 확대 300ms 지연 제거 | vercel `web-design-guidelines` Touch |
+| E8 | `<meta name="theme-color">` | 브라우저 크롬·PWA 배경 일치 | vercel `web-design-guidelines` Dark Mode |
+| E9 | 외부 `<script>`는 `defer`/`async`/`type=module` | 렌더 블로킹 제거 — LCP·FCP | vercel `react-best-practices` `rendering-script-defer-async`, cloudflare `web-perf` Render Blocking |
+
+부가로 흡수한 운용 규칙(채점 대상 아님, 리뷰 체크리스트로 사용):
+- **증거 우선**(openai `product-design/audit`): 스크린샷·실측 없이 "통과"를 말하지 않는다. 저장한 캡처를 눈으로 확인한 뒤 근거로 쓴다.
+- **임계값 고정**(cloudflare `web-perf`): LCP < 2.5s · INP < 200ms · CLS < 0.1 · TTFB < 800ms.
+- **지적은 파일:줄 + 수치**(vercel `web-design-guidelines` 출력 형식).
+- **품질 3기둥**(microsoft `frontend-design-review`): 마찰 없는 행동 · 크래프트 · 신뢰(오류 문구·AI 고지).
+- **스킬은 버전·출처를 고정**(vercel 스킬 메타데이터, NVIDIA `metadata.json`, huggingface `skills.sh.json`): 규칙 스냅샷의 커밋을 문서에 남긴다.
 
 ## Usage
 ```bash
 # 한 주소
-python3 scripts/audit_ui_craft.py --url https://changgi.archives.ai.kr/
-python3 tests/verify_ui_craft.py --url https://changgi.archives.ai.kr/   # 6항목 PASS/FAIL, 실패 시 exit 1
+python3 scripts/audit_ui_craft.py --url https://changgi.archives.ai.kr/      # JSON 전체
+python3 tests/verify_ui_craft.py --url https://changgi.archives.ai.kr/      # core 6 게이트
+python3 tests/verify_ui_craft.py --url URL --strict                          # core + extended 9 게이트
+python3 tests/verify_ui_craft.py --file ../index.html --strict               # 로컬 파일(상대 CSS도 읽음)
 
 # 전시장 전체(사이트 자신 + urls.txt 28개)
-python3 tests/verify_all.py --json result.json        # 표 + JSON, 한 곳이라도 실패하면 exit 1
+python3 tests/verify_all.py --json result.json        # core 게이트, craft 점수·extended 집계 표
 python3 tests/verify_all.py --no-base                 # urls.txt 만
+python3 tests/verify_all.py --strict                  # 우리가 소유한 페이지만 strict 로 돌릴 때
+
+# 규칙 자체 검사(네트워크 불필요)
+python3 tests/test_rules.py                           # good=100.0 / bad=규칙 9개 전부 검출
 ```
 
 `urls.txt`는 `index.html`의 `data-live` 주소와 1:1로 맞춘 목록이며, 카탈로그 카드를 고치면 같이 고칩니다.
 상대 경로(`public-ax.html`)는 `--base`(기본 `https://changgi.archives.ai.kr/`)로 풀립니다.
 
-## 판정 기준
-| 키 | 통과 조건 |
-|---|---|
-| `http_200` | 응답 코드 200 |
-| `single_h1` | `<h1>` 정확히 1개 |
-| `has_footer` | `<footer>` 존재 |
-| `has_viewport_meta` | `<meta name=viewport>` 존재 |
-| `prefers_reduced_motion_present` | HTML 또는 외부 CSS(최대 6개)에 `prefers-reduced-motion` |
-| `no_missing_img_alt` | `alt` 없는 `<img>` 0개 |
+## 판정 기준 — core (게이트, 60점)
+| 키 | 통과 조건 | 점 |
+|---|---|---|
+| `http_200` | 응답 코드 200 | 10 |
+| `single_h1` | `<h1>` 정확히 1개 | 10 |
+| `has_footer` | `<footer>` 존재 | 10 |
+| `has_viewport_meta` | `<meta name=viewport>` 존재 | 10 |
+| `prefers_reduced_motion_present` | HTML 또는 외부 CSS(최대 6개)에 `prefers-reduced-motion` | 10 |
+| `no_missing_img_alt` | `alt` 없는 `<img>` 0개 | 10 |
 
-감사기는 원문 HTML을 읽습니다(JS 렌더 결과 아님). 클라이언트 렌더 SPA는 `h1`이 0으로 나올 수 있으니,
+## 판정 기준 — extended (점수, 40점 · `--strict`에서 게이트)
+E1~E9 각 `40/9 ≈ 4.44점`. 등급: `A+ ≥95` · `A ≥85` · `B ≥75` · `C ≥60` · `D <60`.
+
+2026-12-06 실측: `changgi.archives.ai.kr/` **100.0 A+ (9/9)**, `/public-ax.html` **100.0 A+ (9/9)**,
+전시장 29쪽은 core **29/29**(extended는 페이지별 참고값 — 소유하지 않은 외부 사이트는 보완 대상에서 제외).
+
+감사기는 원문 HTML과 연결된 CSS를 읽습니다(JS 렌더 결과 아님). 클라이언트 렌더 SPA는 `h1`이 0으로 나올 수 있으니,
 그런 사이트는 Playwright 기반 `design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
+
+## 하네스 원칙
+1. **규칙을 늘리면 테스트를 같이 늘린다** — `tests/test_rules.py`가 good/bad 양방향으로 규칙을 검증한다.
+2. **게이트를 조용히 조이지 않는다** — 새 규칙은 extended로 들어가고, `--strict`를 명시할 때만 실패로 계산한다.
+3. **점수를 깎는 원인만 제거한다** — 새 라이브러리·폰트를 추가해 점수를 사지 않는다.
+4. **점수가 오르지 않은 변경은 되돌린다.**

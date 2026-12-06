@@ -23,7 +23,7 @@ assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · �
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/media/song-changgi-intro-2026.mp4   44초 소개 영상 (1280×720 H.264·AAC · 44.0s · 15.7MB · faststart · GitHub Pages Range 206)
 assets/송창기_포트폴리오_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 — 6항목 감사기(audit_ui_craft.py) · 단일/일괄 검증(verify_ui_craft.py·verify_all.py) · 전시장 28개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/shots/          28개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 28장 · 합계 711KB)
 assets/img/books/          저서 표지·내지 미리보기 WebP 16장 — 한국어 완고 2종(65·47쪽)과 영문판 2종(84·54쪽) 조판 PDF 캡처 · 표지 760×1216(1.6:1) · 내지 560px
@@ -97,27 +97,37 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
-## UI 크래프트 하네스 (`tools/ui-craft-harness`)
+## UI 크래프트 하네스 (`tools/ui-craft-harness`) — v1.2
 
-`usedeft.dev`의 anti-slop·fix-layout-shift·accessibility-audit·browser-verification과 「AI 디자인 17선」을
-실행 가능한 6항목 감사기로 묶은 하네스입니다. 페이지 원문 HTML과 연결된 CSS(최대 6개)를 읽어
-**HTTP 200 · `<h1>` 정확히 1개 · `<footer>` · viewport meta · `prefers-reduced-motion` · `alt` 없는 `img` 0개**를 봅니다.
+`usedeft.dev`의 anti-slop·fix-layout-shift·accessibility-audit·browser-verification과 「AI 디자인 17선」에,
+2026-12-06 기준 글로벌 7개 스킬 저장소(`vercel-labs/agent-skills`·`cloudflare/skills`·`microsoft/skills`·
+`openai/plugins`·`awslabs/cli-agent-orchestrator`·`huggingface/skills`·`NVIDIA/skills`)에서 뽑은 실전 규칙 9개를 더한 하네스입니다.
+페이지 원문 HTML과 연결된 CSS(최대 6개)를 읽어 **core 6항목(게이트)** 과 **extended 9항목(점수)** 을 채점합니다.
+
+- core 6: HTTP 200 · `<h1>` 정확히 1개 · `<footer>` · viewport meta · `prefers-reduced-motion` · `alt` 없는 `img` 0개 (60점)
+- extended 9: `<html lang>` · 확대 차단 없음 · `img` width/height(CLS) · `font-display` · `:focus-visible` ·
+  `transition: all` 없음 · `touch-action` · `theme-color` · 스크립트 `defer`/`async` (40점)
 
 ```bash
 tools/ui-craft-harness $ python3 tests/verify_ui_craft.py --url https://changgi.archives.ai.kr/
+tools/ui-craft-harness $ python3 tests/verify_ui_craft.py --file ../index.html --strict   # 푸시 전 로컬 검사
 tools/ui-craft-harness $ python3 tests/verify_all.py --json result.json   # 사이트 자신 + 전시장 28개 = 29쪽
+tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규칙 자기검사(네트워크 불필요)
 ```
 
-- `tools/ui-craft-harness/SKILL.md` — 규칙 5개(제로 레이아웃 시프트 · 안티슬롭 · GPU 전용 60fps · WCAG 2.2 · 실브라우저 검증)와 판정 기준표
-- `tools/ui-craft-harness/scripts/audit_ui_craft.py` — 감사 엔진, `--url` 하나로 JSON 출력
-- `tools/ui-craft-harness/tests/verify_ui_craft.py` — 6항목 PASS/FAIL, 실패 시 종료코드 1
-- `tools/ui-craft-harness/tests/verify_all.py` — 목록 전체를 순서대로(0.2s 간격) 재고 표·JSON으로 남김, 한 곳이라도 실패하면 종료코드 1
+- `tools/ui-craft-harness/SKILL.md` — 규칙 5개(제로 레이아웃 시프트 · 안티슬롭 · GPU 전용 60fps · WCAG 2.2 · 실브라우저 검증)
+  + v1.2 신규 규칙 9개(E1~E9)와 판정 기준표
+- `tools/ui-craft-harness/RULES.md` — 7개 저장소의 HEAD 커밋·확인 내용·반영 위치 기록
+- `tools/ui-craft-harness/scripts/audit_ui_craft.py` — 감사 엔진 v1.2.0, `--url` 또는 `--file` 하나로 JSON 출력
+- `tools/ui-craft-harness/tests/verify_ui_craft.py` — core 6항목 PASS/FAIL(실패 시 종료코드 1), `--strict`면 extended까지 게이트
+- `tools/ui-craft-harness/tests/verify_all.py` — 목록 전체를 순서대로(0.2s 간격) 재고 등급·점수·extended 집계를 표로 남김
+- `tools/ui-craft-harness/tests/test_rules.py` — good 100.0 / bad 9규칙 전부 검출을 확인하는 자기검사 15항목
 - `tools/ui-craft-harness/urls.txt` — `index.html`의 `data-live` 28개와 1:1 대응. 카탈로그 카드를 고치면 이 파일도 같이 고칩니다
 
-2026-12-06 밤 전수 검증: **29쪽 전부 6항목 PASS**(실패 0). 감사기가 실제로 결함을 잡는지는
-`<h1>` 2개·푸터 없음·viewport 없음·`prefers-reduced-motion` 없음·`alt` 없는 `img`를 넣은 픽스처로
-5/6 FAIL, 정상 픽스처 6/6 PASS로 확인했습니다. 감사기는 원문 HTML 기준이므로 클라이언트 렌더 SPA는
-Playwright 기반 `scripts/design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
+2026-12-06 밤 v1.2 전수 검증: **29쪽 전부 core 6항목 PASS**(실패 0) · craft 평균 92.4(A) ·
+`/`와 `/public-ax.html`은 extended까지 **100.0 A+ (9/9)**. 감사기가 실제로 결함을 잡는지는
+`test_rules.py`의 good(100.0)/bad(9규칙 전부 검출) 픽스처로 확인했습니다. 감사기는 원문 HTML 기준이므로
+클라이언트 렌더 SPA는 Playwright 기반 `scripts/design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
 
 ## 수치 표기 원칙
 
