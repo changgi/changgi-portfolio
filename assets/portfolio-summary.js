@@ -70,8 +70,8 @@
       n: 'project-eun',
       ko: '은평구시설관리공단 20년 기관변천사',
       en: 'Eunpyeong facilities corporation — 20 years',
-      kf: '연혁 24건 · 5단계 · 발표 대본(.doc)·기념일 11건(.ics)',
-      ef: '24 milestones · 5 phases · speaking script (.doc), 11 anniversaries (.ics)',
+      kf: '연혁 24건 · 2005–2025 연대 슬라이더 · 7파일 연구 패키지(.zip)',
+      ef: '24 milestones · 2005–2025 year slider · seven-file research pack (.zip)',
       u: 'https://project-eun.vercel.app'
     },
     {
@@ -86,8 +86,8 @@
       n: 'archives-restore-kr',
       ko: '기록유산 복원 아카이브 — 전후 비교·예산',
       en: 'Archives restoration — before/after and budget',
-      kf: '45사례 · 13개 언어 · 3축 분포·사례 보고서(.doc)',
-      ef: '45 cases · 13 languages · three-axis bars, case report (.doc)',
+      kf: '45사례 · KO/EN 전환 · 발주 문서 8종 대시보드',
+      ef: '45 cases · KO/EN switch · eight-document dashboard',
       u: 'https://changgi.github.io/archives-restore-kr/'
     },
     {
@@ -102,8 +102,8 @@
       n: 'insta-carousel-skill',
       ko: '발굴조사 → 인스타 카드뉴스 스킬',
       en: 'From research to Instagram card news',
-      kf: '1080px 정사각 카드 · 6–10장 · MIT',
-      ef: '1080 px square cards · 6–10 cards · MIT',
+      kf: 'v1.2.0 · 실전 7세트 · 19파일 풀패키지(.zip) · 자가진단 3배지',
+      ef: 'v1.2.0 · seven real sets · 19-file package (.zip) · three self-checks',
       u: 'https://changgi.github.io/insta-carousel-skill/'
     }
   ];
@@ -290,6 +290,40 @@
     }
   ];
 
+  /* 2026-12-06 오후 14:02–14:43 — 결과물을 한 번에 받는 세 가지 */
+  var AFTERNOON = [
+    {
+      n: 'insta-carousel-skill',
+      at: '14:19',
+      c: '3759a7d · v1.2.0',
+      ko: '실전 7세트 프리셋 갤러리 · 19파일 풀패키지 .zip · 실시간 자가진단 배지',
+      en: 'A gallery of seven real-project presets, a 19-file package (.zip) and live self-check badges',
+      ko2: '실제 프로젝트 7종(고문서 · KoFIU · 복원 · 수업 · 빈칸 추정 · MCP 3종 · 8장 표본)의 표지를 1080×1080으로 그려 갤러리로 세우고, 한 세트를 불러 문구·수치·출처를 고쳐 쓰게 했다. 풀패키지 .zip은 PNG 전 장 + carousel.json·캡션·출처·복사용 CSV + 인스타·링크드인·스레드·블로그 원고 4종 + 기획안(.doc) + 발행 일정(.ics) + README로, 8장 세트면 19파일이다. 미리보기 옆에는 대비·여백·글자수 세 배지와 통과 점수가 붙어 고칠 때마다 다시 잰다. ZIP은 store 방식·UTF-8 파일명 플래그(0x0800), 생성 중 외부 전송 0B.',
+      en2: 'Seven real projects — old documents, KoFIU, restoration, a class set, gap inference, three MCPs and an eight-card sample — now stand as a gallery whose covers are drawn at 1080×1080; load a set and edit its copy, figures and sources. The full-package .zip carries every PNG plus carousel.json, caption, sources and a copy CSV, four channel drafts (Instagram, LinkedIn, Threads, blog), a plan (.doc), a publishing schedule (.ics) and a README — 19 files for an eight-card set. Beside the preview, three badges (contrast, margin, text length) and a pass count re-measure on every edit. The ZIP is stored uncompressed with UTF-8 name flags (0x0800), with nothing sent out while it is built.',
+      u: 'https://changgi.github.io/insta-carousel-skill/#gallery'
+    },
+    {
+      n: 'archives-restore-kr',
+      at: '14:02–14:30',
+      c: '360c794 · 28a6704 · af9d19e · decb942',
+      ko: 'KO/EN 전환과 발주 준비 대시보드 — 문서 8종',
+      en: 'A Korean/English switch and a procurement dashboard of eight documents',
+      ko2: 'KO/EN 버튼 하나로 사례 설명·진단 항목·프리셋·문서 이름까지 바뀌고, 고른 언어는 ?lang=en 주소와 localStorage에 남는다. 영어 화면에서도 한·영 검색이 되고 CSV는 영문으로 내려받는다. 발주 준비 대시보드는 지금 필터·사전 진단 입력·선택 재질을 기준으로 01 사례 보고서 · 02 사례 요약 보고서 · 03 시방서·사전 진단서 · 04 예산 산출 내역서 · 05 공법 비교·발주 Q&A · 06 착수·준공 체크리스트 · 07 사후 보존관리 매뉴얼 · 08 통합 패키지 요약서의 준비 상태와 생성 순서를 한 화면에 세우고, A4 인쇄 미리보기로 한 부에 묶는다. 진단 전에는 해당 문서가 “진단 입력 필요”로 잠긴다.',
+      en2: 'One KO/EN button changes case notes, diagnosis fields, presets and document names, and the choice stays in the ?lang=en address and in localStorage. English screens still search Korean and English, and the CSV downloads in English. The procurement dashboard sets the readiness and order of eight documents — 01 case report, 02 case summary, 03 specification and diagnosis, 04 procurement budget, 05 method comparison and Q&A, 06 start and completion checklist, 07 aftercare manual, 08 package summary — from the current filter, the diagnosis input and the chosen material, and an A4 print preview binds them into one set. Before a diagnosis the dependent documents stay locked as “needs diagnosis”.',
+      u: 'https://changgi.github.io/archives-restore-kr/#package'
+    },
+    {
+      n: 'project-eun',
+      at: '14:34–14:43',
+      c: 'd7c8268 · b92bc85',
+      ko: '2005–2025 연대 슬라이더 · 일곱 칸 요약 바 · 7파일 연구 요약 패키지(.zip)',
+      en: 'A 2005–2025 year slider, a seven-cell summary and a seven-file research pack (.zip)',
+      ko2: '20년 축에 손잡이 두 개를 놓고 방향키·연대 칩으로 좁히면 목록·연대 분포·비교표·내보내기가 함께 따라온다. 일곱 칸 요약 바는 기간·건수·단계·주요 주제·최다 유형·최다 연도·가장 긴 공백을 다시 세고, 연대 비교표는 화면 그대로 CSV가 된다. 연구 요약 패키지(.zip)는 README·연혁 목록 CSV·연대 비교표 CSV·KCI 인용·BibTeX·RIS·온보딩 발표 대본(.doc) 7파일을 담는다. 모두 UTF-8 BOM이며 생성 중 외부 요청은 없다.',
+      en2: 'Two handles on the twenty-year axis, arrow keys and era chips narrow the list, the era distribution, the comparison table and every export together. The seven-cell summary recounts the period, count, phases, leading topic, top type, busiest year and longest gap, and the era comparison becomes CSV exactly as shown. The research pack (.zip) holds seven files — README, records CSV, comparison CSV, KCI citation, BibTeX, RIS and the onboarding talk script (.doc). All are UTF-8 BOM, and nothing leaves the page while they are made.',
+      u: 'https://changgi.github.io/project-eun/#timeline'
+    }
+  ];
+
   var BOOKS = [
     {
       ko: '『고문서 한 장으로 읽는 조선의 일상』',
@@ -430,13 +464,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 10선 = 공개 22개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 10 published today, 22 in all · 4 books · competition, lectures and talks · three small-hours and four morning additions, 6 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 10선 = 공개 22개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 10 published today, 22 in all · 4 books · competition, lectures and talks · three small-hours, four morning and three afternoon additions, 6 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 11:20</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 15:40</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -535,8 +569,19 @@
     });
     g.push('</table>');
 
-    /* 9. 확인 기준과 한계 */
-    g.push('<h2 class="sec">9. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 9. 12.06 오후 — 세 서비스가 묶은 실전 세트 */
+    g.push('<h2 class="sec">9. ' + esc(L('2026-12-06 오후 — 세 서비스가 묶은 실전 세트', 'Afternoon of 6 December — three services bundled their output')) + '</h2>');
+    g.push('<p class="body">' + esc(L('14:02–14:43 KST에 세 서비스가 화면의 결과물을 한 번에 받아 쓸 수 있게 묶었습니다. 카드뉴스 스킬은 실전 7세트 갤러리와 19파일 풀패키지 .zip을, 복원 아카이브는 KO/EN 전환과 문서 8종 발주 준비 대시보드를, 은평 연혁은 2005–2025 연대 슬라이더와 7파일 연구 요약 패키지 .zip을 더했습니다. .zip과 .doc은 모두 브라우저 안에서만 만들어지고, 만드는 동안 외부로 나가는 값은 0바이트입니다.',
+      'Between 14:02 and 14:43 KST three services bundled their screen output so it can be taken in one download. The card-news skill added a seven-set gallery and a 19-file package (.zip); the restoration archive added a Korean/English switch and an eight-document procurement dashboard; and the Eunpyeong history added a 2005–2025 year slider with a seven-file research pack (.zip). Every .zip and .doc is made only in the browser, with nothing sent out while it is built.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('추가한 기능', 'Added')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    AFTERNOON.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    /* 10. 확인 기준과 한계 */
+    g.push('<h2 class="sec">10. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
@@ -545,6 +590,7 @@
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
       g.push('<li>The four night features (20:10–20:29 KST) are in commits d71d77f/bd945c9, 20923d5/4cf528b/70fe5ae, e7e5f08 and aacafe3/71a5d79; the distributions quoted are those the live panels drew for the unfiltered case list.</li>');
       g.push('<li>The morning files are in commits 9f69707, 7a7c332, 825af30/8462bb1 and 9cf8089. The .ics files parsed under icalendar and dateutil; the .doc files were checked for UTF-8 BOM and WordprocessingML structure, but opening them in Microsoft Word or Hangul was not tested here.</li>');
+      g.push('<li>The afternoon additions are in commits 3759a7d (insta-carousel-skill v1.2.0), 360c794/28a6704/af9d19e/decb942 (archives-restore-kr) and d7c8268/b92bc85 (project-eun). Both .zip generators store files uncompressed with UTF-8 name flags (0x0800); the portfolio’s own one-click package was downloaded and tested for integrity, and the two project ZIPs were checked in code, not by downloading them here.</li>');
       g.push('<li>The design audit (09:40 KST) covers the 23-page roster of public pages; the KoFIU prompt page opened on 6 December is not in that count and currently sits at 93.0 A.</li>');
       g.push('<li>The ten web-session repositories were verified at HTTPS 200 on 6 December 2026 at 11:20 KST; every file and commit was scanned for secrets and tokens before they went public. The site’s status button checks only the twelve core services.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
@@ -555,6 +601,7 @@
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
       g.push('<li>밤의 네 기능(20:10–20:29 KST)은 커밋 d71d77f·bd945c9, 20923d5·4cf528b·70fe5ae, e7e5f08, aacafe3·71a5d79에 있으며, 적은 분포는 라이브 패널이 필터 없는 사례 전체로 그린 값입니다.</li>');
       g.push('<li>오전의 네 기능은 커밋 9f69707, 7a7c332, 825af30·8462bb1, 9cf8089에 있습니다. .ics는 icalendar·dateutil로 파싱했고, .doc은 UTF-8 BOM과 WordprocessingML 구성을 확인했지만 워드·한글 프로그램에서 여는 시험은 이 환경에서 하지 못했습니다.</li>');
+      g.push('<li>오후의 세 기능은 커밋 3759a7d(insta-carousel-skill v1.2.0), 360c794·28a6704·af9d19e·decb942(archives-restore-kr), d7c8268·b92bc85(project-eun)에 있습니다. 두 사이트의 .zip 생성기는 무압축(store)과 UTF-8 파일명 플래그(0x0800)를 코드에서 확인했고, 이 사이트의 원클릭 패키지는 실제로 내려받아 무결성을 시험했습니다.</li>');
       g.push('<li>디자인 17선 감사(09:40 KST)는 공개 23쪽 로스터 기준이고, 12.06에 새로 열린 KoFIU 프롬프트 페이지는 그 집계에 넣지 않았습니다(현재 93.0 A).</li>');
       g.push('<li>웹세션 10선은 2026-12-06 11:20 KST에 주소 10곳의 HTTPS 200을 직접 확인한 값이고, 공개 전에 전 파일·커밋 이력을 비밀키·토큰 패턴으로 스캔해 지웠습니다. 사이트의 상태 확인 버튼은 핵심 12개만 조회합니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
@@ -617,5 +664,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, books: BOOKS, talks: TALKS, night: NIGHT } };
+  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON } };
 })();
