@@ -14,7 +14,7 @@
 index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 9(A~I) + 12.06 저녁 6점 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 배지·강의 · 저서 2 + 영문판 · 공개 저장소 21 · 자료(A4 PDF·요약서 .doc) · 증빙 9 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR
 assets/exhibit.css         전시회 도록 스타일 — 다크 전시장 / 한지 라이트 · KO/EN 표시 전환 · 28점 카드 그리드
-assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생(메이킹 필름·44초 소개 모달: ESC·배경 클릭·포커스 트랩·스크롤 잠금) · 스크롤 등장 · 카탈로그 서비스 분야 칩·키워드 필터(기술 유형과 함께 걸러지고 현재 언어의 글자에서 찾음) · 카탈로그 라이브 상태 확인(방문자 브라우저가 12개 주소에 직접 요청해 HTTP 코드·Last-Modified 배포 시각 확인, GitHub API·서버 미사용) · 웹세션 아카이브 10선 분야 칩 필터
+assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생(메이킹 필름·44초 소개 모달: ESC·배경 클릭·포커스 트랩·스크롤 잠금) · 스크롤 등장 · 카탈로그 서비스 분야 칩·키워드 필터(기술 유형과 함께 걸러지고 현재 언어의 글자에서 찾음) · 카탈로그 라이브 상태 확인(방문자 브라우저가 카탈로그 28개 주소에 직접 요청해 HTTP 코드·Last-Modified 배포 시각 확인, GitHub API·서버 미사용) · 웹세션 아카이브 10선 분야 칩 필터
 assets/portfolio-summary.js 「📄 포트폴리오·성과 요약서(.doc)」 생성 — 핵심 12대 + 웹세션 16선(공개 28개)·신간 4종·공모전/KoFIU/공공AX 지표·12.05 밤 기능 4종·12.06 오전 문서·캘린더 4종·오후 3종·저녁 6점·밤 5건(두 서비스의 A4 1장 브리핑 포함)을 A4 Word 호환 HTML(UTF-8 BOM)로 브라우저에서 생성, 화면 언어 KO/EN 대응, 외부 전송 0건
 assets/portfolio-package.js 「📦 원클릭 패키지(.zip)」 생성 — 요약서(.doc, UTF-8 BOM)·28개 서비스 카탈로그(CSV, UTF-8 BOM)·연락처(vCard 3.0)·A4 1쪽 이력서(PDF, 같은 출처에서 읽어 담음)·A4 1장 브리핑 안내(고문서·마켓의 받는 곳·파일명·실측·커밋)·안내문을 브라우저 안에서 무압축(store) ZIP으로 묶음(UTF-8 파일명 플래그 0x0800, 외부 전송 0B), 화면 언어에 따라 파일명·안내문 KO/EN 대응
 assets/collab-brief.js     「송창기 AI·기록관리 협업 제안 브리핑(.doc)」 생성 — 협업 유형 4종(공공기관·기업·출판·미디어·연구자) × 기관명 × 관심 서비스 12종을 골라 A4 2~3쪽 Word 호환 HTML(UTF-8 BOM)로 생성(프로필·관련 라이브 서비스·실측 성과·12.06 새벽 3건·오전 4건·절차/기간·문의·한계), 화면 언어 KO/EN 대응, 외부 전송 0건
@@ -23,6 +23,7 @@ assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · �
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/media/song-changgi-intro-2026.mp4   44초 소개 영상 (1280×720 H.264·AAC · 44.0s · 15.7MB · faststart · GitHub Pages Range 206)
 assets/송창기_포트폴리오_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 — 6항목 감사기(audit_ui_craft.py) · 단일/일괄 검증(verify_ui_craft.py·verify_all.py) · 전시장 28개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/shots/          28개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 28장 · 합계 711KB)
 assets/img/books/          저서 표지·내지 미리보기 WebP 16장 — 한국어 완고 2종(65·47쪽)과 영문판 2종(84·54쪽) 조판 PDF 캡처 · 표지 760×1216(1.6:1) · 내지 560px
@@ -95,6 +96,28 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 이 사이트 링크 | 카탈로그 28개 주소 전수 **HTTP 200** (2026-12-06 밤) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
+
+## UI 크래프트 하네스 (`tools/ui-craft-harness`)
+
+`usedeft.dev`의 anti-slop·fix-layout-shift·accessibility-audit·browser-verification과 「AI 디자인 17선」을
+실행 가능한 6항목 감사기로 묶은 하네스입니다. 페이지 원문 HTML과 연결된 CSS(최대 6개)를 읽어
+**HTTP 200 · `<h1>` 정확히 1개 · `<footer>` · viewport meta · `prefers-reduced-motion` · `alt` 없는 `img` 0개**를 봅니다.
+
+```bash
+tools/ui-craft-harness $ python3 tests/verify_ui_craft.py --url https://changgi.archives.ai.kr/
+tools/ui-craft-harness $ python3 tests/verify_all.py --json result.json   # 사이트 자신 + 전시장 28개 = 29쪽
+```
+
+- `tools/ui-craft-harness/SKILL.md` — 규칙 5개(제로 레이아웃 시프트 · 안티슬롭 · GPU 전용 60fps · WCAG 2.2 · 실브라우저 검증)와 판정 기준표
+- `tools/ui-craft-harness/scripts/audit_ui_craft.py` — 감사 엔진, `--url` 하나로 JSON 출력
+- `tools/ui-craft-harness/tests/verify_ui_craft.py` — 6항목 PASS/FAIL, 실패 시 종료코드 1
+- `tools/ui-craft-harness/tests/verify_all.py` — 목록 전체를 순서대로(0.2s 간격) 재고 표·JSON으로 남김, 한 곳이라도 실패하면 종료코드 1
+- `tools/ui-craft-harness/urls.txt` — `index.html`의 `data-live` 28개와 1:1 대응. 카탈로그 카드를 고치면 이 파일도 같이 고칩니다
+
+2026-12-06 밤 전수 검증: **29쪽 전부 6항목 PASS**(실패 0). 감사기가 실제로 결함을 잡는지는
+`<h1>` 2개·푸터 없음·viewport 없음·`prefers-reduced-motion` 없음·`alt` 없는 `img`를 넣은 픽스처로
+5/6 FAIL, 정상 픽스처 6/6 PASS로 확인했습니다. 감사기는 원문 HTML 기준이므로 클라이언트 렌더 SPA는
+Playwright 기반 `scripts/design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
 
 ## 수치 표기 원칙
 

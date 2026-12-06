@@ -1,0 +1,36 @@
+# changgi.archives.ai.kr 전시장 28개 라이브 주소
+# index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
+# 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
+# 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
+
+# ── 핵심 12점 ──────────────────────────────────────────────
+01 https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1   # archive-tools · 1분 체험실
+02 https://kofiu.archives.ai.kr/harness/                                      # kofiu-harness · 무전송 분석기
+03 https://archive-bm-tools-web.archives.ai.kr/promo/                         # archive-bm-tools · 1클릭 체험 3종
+04 https://korea-archive-mcp.vercel.app/channels                              # korea-archive-mcp · 43채널
+05 public-ax.html                                                             # UC137 · 공공AX 발제 허브
+06 https://global-archive.archives.ai.kr/                                     # global-archive-research-monitor
+07 https://open-go-kr-archive.archives.ai.kr/                                 # open-go-kr-archive
+08 https://project-eun.archives.ai.kr/                                        # project-eun
+09 https://nara-ai-project.archives.ai.kr/                                    # nara-ai-project
+10 https://archives-restore-kr.archives.ai.kr/                                # archives-restore-kr
+11 https://korea-archive-marketplace.archives.ai.kr/                          # korea-archive-marketplace
+12 https://insta-carousel-skill.archives.ai.kr/                               # insta-carousel-skill
+
+# ── Claude 웹세션 16점 ─────────────────────────────────────
+13 https://kara-project.archives.ai.kr/                                       # kara-project
+14 https://kamp-records-collab.archives.ai.kr/                                # kamp-records-collab
+15 https://council-hub.archives.ai.kr/                                        # council-hub
+16 https://openclaw-serverless.archives.ai.kr/                                # openclaw-serverless
+17 https://cardnews-studio.archives.ai.kr/                                    # cardnews-studio
+18 https://schedule-video-maker.archives.ai.kr/                               # schedule-video-maker
+19 https://design-studio.archives.ai.kr/                                      # design-studio
+20 https://telegram-hwp-bot.archives.ai.kr/                                   # telegram-hwp-bot
+21 https://nextsast.archives.ai.kr/                                           # nextsast
+22 https://eduzoom.archives.ai.kr/                                            # eduzoom
+23 https://chosen-joseon-lecture.archives.ai.kr/                              # chosen-joseon-lecture
+24 https://korea-records-paper-v20.archives.ai.kr/                            # korea-records-paper-v20
+25 https://meeting-copilot.archives.ai.kr/                                    # meeting-copilot
+26 https://discord-ai-assistant.archives.ai.kr/                               # discord-ai-assistant
+27 https://openclaw.archives.ai.kr/                                           # openclaw-framework
+28 https://socialos.archives.ai.kr/                                           # socialos

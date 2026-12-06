@@ -2,3 +2,5 @@
 .DS_Store
 .shots/
 report/
+__pycache__/
+*.pyc
