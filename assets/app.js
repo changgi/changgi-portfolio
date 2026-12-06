@@ -699,6 +699,64 @@
     }
   }
 
+  /* ── 44초 소개 영상 — 히어로·필름에서 여는 모달 ───────── */
+  var introLb = document.getElementById('introLb');
+  if (introLb) {
+    var introVideo = document.getElementById('introVideo');
+    var introCloseBtn = document.getElementById('introClose');
+    var introToFilm = introLb.querySelector('[data-intro-to-film]');
+    var introOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-intro-open]'));
+    var introLastFocus = null;
+
+    function introOpen(e) {
+      introLastFocus = document.activeElement;
+      introLb.removeAttribute('hidden');
+      root.classList.add('intro-open');
+      introCloseBtn.focus();
+      if (introVideo) {
+        var p = introVideo.play();
+        if (p && p.catch) p.catch(function () { /* 브라우저가 막으면 컨트롤로 재생 */ });
+      }
+    }
+
+    function introClose() {
+      if (introVideo && !introVideo.paused) introVideo.pause();
+      introLb.setAttribute('hidden', '');
+      root.classList.remove('intro-open');
+      if (introLastFocus && introLastFocus.focus) introLastFocus.focus();
+    }
+
+    introOpeners.forEach(function (b) { b.addEventListener('click', introOpen); });
+    introCloseBtn.addEventListener('click', introClose);
+    if (introToFilm) introToFilm.addEventListener('click', introClose);
+    introLb.addEventListener('click', function (e) {
+      if (e.target === introLb) introClose();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (introLb.hasAttribute('hidden')) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault();
+        introClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var focusables = Array.prototype.slice.call(
+        introLb.querySelectorAll('button:not([disabled]):not([hidden]), a[href], video[controls]')
+      ).filter(function (n) { return n.offsetParent !== null; });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   /* ── 지원이력·증빙 갤러리 ──────────────── */
   var sgGrid = document.getElementById('sgGrid');
   if (sgGrid) {

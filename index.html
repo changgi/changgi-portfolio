@@ -60,6 +60,19 @@
   "knowsAbout": ["기록관리", "생성형 AI 활용 교육", "MCP(Model Context Protocol)", "망분리 환경 업무 자동화", "고문서 디지털 큐레이션"]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "송창기 소개 영상 — 기록을 아는 사람이 AI를 만듭니다",
+  "description": "실제로 열리는 28개 서비스의 화면과 각 저장소가 스스로 잰 숫자로 엮은 44초 소개 영상.",
+  "thumbnailUrl": "https://changgi.archives.ai.kr/assets/img/intro-poster.webp",
+  "uploadDate": "2026-12-06",
+  "duration": "PT44S",
+  "contentUrl": "https://changgi.archives.ai.kr/assets/media/song-changgi-intro-2026.mp4",
+  "inLanguage": "ko"
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="i-ko">본문으로 바로 가기</span><span class="i-en">Skip to content</span></a>
@@ -112,6 +125,14 @@
           <a class="btn btn-gold" href="#contact"><span class="i-ko">강의·자문 의뢰하기</span><span class="i-en">Request a lecture or advisory</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a>
           <a class="btn btn-line" href="#catalog"><span class="i-ko">28개 전시장 보기</span><span class="i-en">See all 28 works</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg></a>
         </div>
+        <button class="hero-film" type="button" data-intro-open aria-haspopup="dialog" aria-controls="introLb">
+          <span class="hero-film-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="hero-film-text">
+            <b><span class="i-ko">44초 소개 영상 보기</span><span class="i-en">Watch the 44-second intro</span></b>
+            <span><span class="i-ko">실제 화면과 숫자로만 · 소리 켜짐</span><span class="i-en">Real screens and figures · sound on</span></span>
+          </span>
+          <span class="hero-film-meta" aria-hidden="true">0:44</span>
+        </button>
         <ul class="hero-meta">
           <li><span class="i-ko">기록관리 공무원</span><span class="i-en">Records management civil servant</span></li>
           <li><span class="i-ko">前 한국저작권위원회 5급</span><span class="i-en">Former Korea Copyright Commission, Grade 5</span></li>
@@ -828,6 +849,7 @@
           </ul>
           <div class="film-actions">
             <button class="btn btn-line" type="button" id="filmMute" aria-pressed="false"><span class="i-ko">소리 끄기</span><span class="i-en">Mute</span></button>
+            <button class="link-arrow film-intro-link" type="button" data-intro-open aria-haspopup="dialog" aria-controls="introLb"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="i-ko">44초 소개 영상</span><span class="i-en">44-second introduction</span></button>
             <a class="link-arrow" href="#catalog"><span class="i-ko">작품 전시장으로</span><span class="i-en">Back to the gallery</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a>
           </div>
         </div>
@@ -1250,6 +1272,29 @@
       </aside>
     </div>
     <button class="sg-lb-btn sg-lb-close" type="button" id="sgLbClose" aria-label="닫기">✕</button>
+  </div>
+
+  <!-- 44초 소개 영상 — 히어로·필름에서 열리는 모달 플레이어 -->
+  <div class="intro-lb" id="introLb" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+    <div class="intro-panel">
+      <header class="intro-head">
+        <div>
+          <p class="intro-kicker"><span class="i-ko">소개 영상 · 44초 · 소리 켜짐</span><span class="i-en">Introduction · 44 s · with sound</span></p>
+          <h2 class="intro-title" id="introTitle"><span class="i-ko">기록을 아는 사람이 AI를 만듭니다.</span><span class="i-en">The person who knows the records builds the AI.</span></h2>
+        </div>
+        <button class="intro-close" type="button" id="introClose" aria-label="소개 영상 닫기 · Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="intro-stage">
+        <video class="intro-video" id="introVideo" controls playsinline preload="metadata" poster="assets/img/intro-poster.webp" width="1280" height="720" aria-label="송창기 소개 영상 · Song Chang-gi introduction, 44 s">
+          <source src="assets/media/song-changgi-intro-2026.mp4" type="video/mp4">
+          <span class="i-ko">브라우저가 영상을 지원하지 않습니다. <a href="assets/media/song-changgi-intro-2026.mp4">영상 파일 내려받기</a></span><span class="i-en">Your browser cannot play this video. <a href="assets/media/song-changgi-intro-2026.mp4">Download the file</a></span>
+        </video>
+      </div>
+      <footer class="intro-foot">
+        <p><span class="i-ko">실제로 열리는 28개 서비스의 화면과, 각 저장소가 스스로 잰 숫자만으로 엮은 44초입니다. 자동재생하지 않고 누를 때만 시작하며, 서버로 보내는 값은 없습니다.</span><span class="i-en">Forty-four seconds cut only from the screens of 28 live services and the figures each repository measures itself. Nothing autoplays; it starts only when you press play, and nothing is sent to a server.</span></p>
+        <a class="link-arrow" href="#film" data-intro-to-film><span class="i-ko">51.6초 메이킹 필름</span><span class="i-en">The 51.6-second making film</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a>
+      </footer>
+    </div>
   </div>
 
   <!-- ───────────── 10 · 의뢰 ───────────── -->
