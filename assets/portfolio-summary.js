@@ -577,7 +577,7 @@
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:28%"><col style="width:29%"><col style="width:21%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
     WEBSESSIONS.forEach(function (s, i) {
-      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/' + esc(s.n) + '</a></td></tr>');
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/changgi/' + esc(s.n) + '</a></td></tr>');
     });
     g.push('</table>');
 
@@ -642,7 +642,7 @@
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:29%"><col style="width:31%"><col style="width:16%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
     WEBSESSIONS.slice(10).forEach(function (s, i) {
-      g.push('<tr><td class="c">' + (23 + i) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/' + esc(s.n) + '</a></td></tr>');
+      g.push('<tr><td class="c">' + (23 + i) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/changgi/' + esc(s.n) + '</a></td></tr>');
     });
     g.push('</table>');
 
