@@ -411,6 +411,16 @@
       u: 'https://archives-restore-kr.archives.ai.kr/'
     },
     {
+      n: 'archive-tools · korea-archive-marketplace',
+      at: '19:55–20:18',
+      c: 'archive-tools 349a97f · marketplace 8015609',
+      ko: '두 서비스 — A4 1장 고문서 연구·체험 브리핑(.doc)과 도입·절감 브리핑(.doc)',
+      en: 'Two services — a one-page research brief (.doc) and a one-page adoption and savings brief (.doc)',
+      ko2: '고문서 체험실·전시관은 지금 읽는 문서(비교 중이면 두 문서)와 전시관 5건 표를 A4 1장으로 만들고, 기록관리 AI 마켓은 기관 규모·월 건수·기관명·담당자를 넣으면 7절(결론 KPI 4칸·절감 산출·도입 구성 3서버 45도구·보안 6묶음 29항목·한계와 전제·다음 조치·결재란) 1쪽을 만듭니다. 라이브에서 내려받은 파일은 고문서 KO 10,042B·EN 9,909B(두 문서 비교 11,014B·전시관 10,907/10,599B), 마켓 KO 9,573B·EN 9,194B로 모두 UTF-8 BOM이고 Chromium A4 인쇄 1쪽(본문 830~964px/가용 1,050px)이며 내려받는 동안 외부 전송 0B입니다. 고문서 계약 검사 166/166, 마켓 6면 × KO/EN × 1920/390 24조합 넘침 0px·콘솔 오류 0, 45/45 읽기 전용 도구를 확인했고 두 사이트의 화면은 모두 100.0 A+입니다.',
+      en2: 'The old-document studio and gallery turn the document on screen (two when comparing) and a five-record gallery table into one A4 page, while the records AI marketplace builds a seven-section page from institution size, monthly volume, name and owner: four KPI cells, the savings calculation, the install (three servers, 45 tools), the security review (six groups, 29 items), limits, four next steps and a sign-off block. The files downloaded live measure 10,042 B (KO) and 9,909 B (EN) for the old document — 11,014 B for the two-document view and 10,907/10,599 B for the gallery — and 9,573 B (KO) and 9,194 B (EN) for the marketplace; all carry a UTF-8 BOM, print as one A4 page in Chromium (body 830–964 px of 1,050) and send nothing out while they are made. The old-document contract test passes 166/166, the marketplace’s six pages show 0 px overflow and no console error across Korean/English at 1920 and 390, all 45 tools are read-only, and both sites’ screens score 100.0 A+.',
+      u: 'https://korea-archive-marketplace.archives.ai.kr/#savings'
+    },
+    {
       n: 'korea-archive-mcp',
       at: '18:00–19:00',
       c: 'ef0af43 · fa1a750',
@@ -562,8 +572,8 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 4건',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and four late-night additions, 6 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions, 6 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
@@ -690,10 +700,10 @@
     });
     g.push('</table>');
 
-    /* 11. 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN·다섯 곳의 결재 한 장 */
-    g.push('<h2 class="sec">11. ' + esc(L('2026-12-06 밤 — 포털 여덟 쪽, 여섯 짝의 KO/EN, 다섯 곳의 결재 한 장', 'Night of 6 December — eight portal pages, six Korean/English pairs, one page to approve in five services')) + '</h2>');
-    g.push('<p class="body">' + esc(L('18:45–19:40 KST에 네 갈래 작업이 끝났습니다. FIU 특강 포털이 42초 인트로 영상과 설립 25주년 6대 지표를 얻고 서브 4종까지 여덟 쪽 전부 100.0 A+가 되었고, 저녁에 건 여섯 점이 KO/EN 전환과 원클릭 .zip을 갖추어 열두 화면이 100.0 A+가 되었습니다. 기록·공공 다섯 서비스는 A4 1장 결재용 요약 브리핑(.doc)과 전 문서 KO/EN을 맞췄고, korea-archive-mcp는 기관 차단을 결함과 구분한 골든 177/177과 43채널 헬스체크 .csv·교차 비교 .doc 콘솔을 더했습니다.',
-      'Between 18:45 and 19:40 KST four lines of work closed. The FIU lecture portal gained a 42-second intro film and six figures for its 25th year, and with its four sub-pages all eight pages reached 100.0 A+. The six works hung that evening gained a Korean/English switch and a one-click .zip, bringing twelve screens to 100.0 A+. Five records and public services aligned a one-page briefing for approval (.doc) and every document in Korean and English, and korea-archive-mcp held its golden set at 177/177 with agency blocks told apart from faults, adding a console for a 43-channel health .csv and a comparison .doc.')) + '</p>');
+    /* 11. 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN·일곱 곳의 결재 한 장 */
+    g.push('<h2 class="sec">11. ' + esc(L('2026-12-06 밤 — 포털 여덟 쪽, 여섯 짝의 KO/EN, 일곱 곳의 결재 한 장', 'Night of 6 December — eight portal pages, six Korean/English pairs, one page to approve in seven services')) + '</h2>');
+    g.push('<p class="body">' + esc(L('18:45–20:18 KST에 다섯 갈래 작업이 끝났습니다. FIU 특강 포털이 42초 인트로 영상과 설립 25주년 6대 지표를 얻고 서브 4종까지 여덟 쪽 전부 100.0 A+가 되었고, 저녁에 건 여섯 점이 KO/EN 전환과 원클릭 .zip을 갖추어 열두 화면이 100.0 A+가 되었습니다. 기록·공공 다섯 서비스는 A4 1장 결재용 요약 브리핑(.doc)과 전 문서 KO/EN을 맞췄고, 같은 밤 고문서 체험실·전시관과 기록관리 AI 마켓이 1쪽 브리핑을 더해 한 장으로 결재할 화면이 일곱 곳이 되었습니다. korea-archive-mcp는 기관 차단을 결함과 구분한 골든 177/177과 43채널 헬스체크 .csv·교차 비교 .doc 콘솔을 더했습니다.',
+      'Between 18:45 and 20:18 KST five lines of work closed. The FIU lecture portal gained a 42-second intro film and six figures for its 25th year, and with its four sub-pages all eight pages reached 100.0 A+. The six works hung that evening gained a Korean/English switch and a one-click .zip, bringing twelve screens to 100.0 A+. Five records and public services aligned a one-page briefing for approval (.doc) and every document in Korean and English; the old-document studio and gallery and the records AI marketplace added their own one-page briefs that night, making seven screens that produce a page to approve. korea-archive-mcp held its golden set at 177/177 with agency blocks told apart from faults, adding a console for a 43-channel health .csv and a comparison .doc.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:17%"><col style="width:28%"><col style="width:41%"><col style="width:10%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('추가한 것', 'Added')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
     LATE.forEach(function (k, i) {
@@ -716,6 +726,7 @@
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
       g.push('<li>The night’s four lines are in commits 9834812/c7fbdb1/98f67d4/2cbdc17/4d2d262/da365ec/1b47b66 (FIU portal), d5d8ba8/3897b82/dcb9931/0f00450/b028192/1209979 (six new works), 6996cd8/f28fac6/03e381e/72be6ad/5d4d514 (five services) and ef0af43/fa1a750 (korea-archive-mcp). The six .zip files were downloaded live and passed zipfile.testzip() with their entries and CRCs checked; the five .doc briefings were confirmed as one page by Chromium A4 printing, but setting them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>For the FIU intro film only its length, codec and full-length decode were checked; the audio itself was not listened through. Its file length is 42.458 seconds, not the 41.40 seconds of the earlier cut.</li>');
+      g.push('<li>The two one-page briefs are in commits 5f3627a/349a97f (archive-tools) and 9f18741/8015609 (korea-archive-marketplace). Both were downloaded from their live sites and printed to A4 in Chromium: one page each, UTF-8 BOM, 0 bytes sent out while they were made. Setting them in Microsoft Word or Hangul was not tested here.</li>');
 
     } else {
       g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -730,6 +741,7 @@
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
       g.push('<li>밤의 네 갈래는 커밋 9834812·c7fbdb1·98f67d4·2cbdc17·4d2d262·da365ec·1b47b66(kofiu 포털), d5d8ba8·3897b82·dcb9931·0f00450·b028192·1209979(신규 6종), 6996cd8·f28fac6·03e381e·72be6ad·5d4d514(다섯 서비스), ef0af43·fa1a750(korea-archive-mcp)에 있습니다. 여섯 점의 .zip은 라이브에서 실제로 내려받아 zipfile.testzip()=None과 항목·CRC를 확인했고, 다섯 서비스의 .doc은 Chromium A4 인쇄로 1쪽을 확인했지만 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
       g.push('<li>FIU 포털의 인트로 영상은 길이·코덱·전 구간 디코드만 확인했고 오디오 내용 자체를 들어 보지는 않았습니다. 파일 길이는 41.40초가 아니라 실제 파일 기준 42.458초입니다.</li>');
+      g.push('<li>두 1장 브리핑은 커밋 5f3627a·349a97f(archive-tools), 9f18741·8015609(korea-archive-marketplace)에 있습니다. 둘 다 라이브에서 실제로 내려받아 Chromium A4 인쇄로 각 1쪽, UTF-8 BOM, 생성 중 외부 전송 0B를 확인했으며, 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
 
     }
     g.push('</ul>');

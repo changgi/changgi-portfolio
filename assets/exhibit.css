@@ -217,6 +217,8 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 
 /* ── 오늘 ──────────────────────────────────── */
 .today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.today-grid>.tcard:last-child:nth-child(odd){grid-column:1/-1}
+.today-grid>.tcard:last-child:nth-child(odd)>p{max-width:78ch}
 .tcard{display:flex;flex-direction:column;padding:24px 22px;background:var(--card);border:1px solid var(--line2);border-radius:2px}
 .tcard-date{display:flex;align-items:center;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted)}

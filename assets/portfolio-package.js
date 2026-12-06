@@ -1,7 +1,7 @@
 /* 송창기 포트폴리오 — 「📦 원클릭 패키지(.zip)」
-   요약서(.doc) · 28개 서비스 카탈로그(CSV) · 연락처(vCard) · A4 1쪽 이력서(PDF) · 안내문을
-   브라우저 안에서만 무압축(store) ZIP으로 묶습니다. UTF-8 파일명 플래그 0x0800 · 외부 전송 0B.
-   2026.12.06 */
+   요약서(.doc) · 28개 서비스 카탈로그(CSV) · 연락처(vCard) · A4 1쪽 이력서(PDF) ·
+   A4 1장 브리핑 안내(고문서·기록관리 AI 마켓) · 안내문을 브라우저 안에서만 무압축(store) ZIP으로
+   묶습니다. UTF-8 파일명 플래그 0x0800 · 외부 전송 0B. 2026.12.06 */
 (function () {
   'use strict';
 
@@ -115,8 +115,9 @@
         '  01  SongChanggi_Portfolio_Summary_' + STAMP + '.doc',
         '      Twelve core live services plus sixteen published web-session projects (28 public),',
         '      four books, the competition, lectures and talks, and every addition of 5–6 December —',
-        '      including the night of 6 December: eight FIU portal pages, six Korean/English packages',
-        '      and one-page approval briefs in five records services.',
+        '      including the night of 6 December: eight FIU portal pages, six Korean/English packages,',
+        '      one-page approval briefs in five records services, and one-page research and savings',
+        '      briefs in the old-document studio and the records AI marketplace.',
         '      Word-compatible HTML with a UTF-8 BOM.',
         '  02  28-services-catalog.csv',
         '      All 28 public services in one table: group, service, what it is, key figures,',
@@ -127,6 +128,10 @@
         hasPdf
           ? '      The one-page A4 résumé, the same file linked from the site banner.'
           : '      A note with the address of the one-page A4 résumé (the PDF could not be read in this browser).',
+        '  05  A4-briefings.txt',
+        '      Where the two one-page briefs come from and what they measure — the old-document',
+        '      research brief and the records AI adoption and savings brief (file names, sizes,',
+        '      pages, commits).',
         '  00  this guide',
         '',
         'HOW IT WAS MADE',
@@ -151,7 +156,8 @@
       '이 폴더에 든 것',
       '  01  송창기_포트폴리오_성과요약서_' + STAMP + '.doc',
       '      핵심 12대 라이브 서비스 + 웹세션 16선(공개 28개), 신간 4종, 공모전·강의·발제,',
-      '      12.05~12.06 새벽·오전·오후·저녁·밤에 더한 기능을 담은 A4 공문서형 요약서(UTF-8 BOM).',
+      '      12.05~12.06 새벽·오전·오후·저녁·밤에 더한 기능 — 고문서·마켓의 A4 1장 브리핑까지 — 을',
+      '      담은 A4 공문서형 요약서(UTF-8 BOM).',
       '  02  28개-서비스-카탈로그.csv',
       '      28개 공개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
       '      UTF-8 BOM·CRLF, 엑셀에서 바로 열립니다.',
@@ -161,6 +167,9 @@
       hasPdf
         ? '      사이트 첫 화면의 버튼과 같은 A4 1쪽 이력서입니다.'
         : '      A4 1쪽 이력서의 주소를 적은 안내문입니다(이 브라우저에서 PDF를 읽지 못했습니다).',
+      '  05  A4-브리핑-안내.txt',
+      '      A4 1장 브리핑 두 가지 — 고문서 연구·체험 브리핑과 기록관리 AI 도입·절감 브리핑의',
+      '      받는 곳·파일명·실측 바이트·쪽수·커밋을 적었습니다.',
       '  00  이 안내문',
       '',
       '만든 방식',
@@ -176,6 +185,74 @@
       '  송창기 · @songchanggi9',
       '  국가기록원 기록관리교육센터 · 인공지능 담당 · 공업연구사',
       '  ' + MAIL + ' · ' + SITE,
+      ''
+    ].join('\r\n');
+  }
+
+  /* ── 05 · A4 1장 브리핑 두 가지 안내 ── */
+  function briefsText(lang) {
+    if (lang === 'en') {
+      return [
+        'ONE-PAGE A4 BRIEFS — TWO SERVICES (6 December 2026)',
+        '',
+        '01  One Old Document (archive-tools) — research and studio brief (.doc)',
+        '    Where   https://archive-tools-web.archives.ai.kr/presentation/studio.html?id=EP.145%231',
+        '            (button “🖨 A4 1장 브리핑 (.doc)” in the card action row)',
+        '            https://archive-tools-web.archives.ai.kr/presentation/exhibit.html (“🖨 A4 브리핑”)',
+        '    Files   고문서한장_A4브리핑_EP.145-1_20261206.doc · archive-tools_A4_brief_EP.145-1_20261206.doc',
+        '    Size    10,042 B (KO) · 9,909 B (EN) · 11,014 B for the two-document view ·',
+        '            10,907 / 10,599 B for the five-record gallery — each one A4 page, UTF-8 BOM',
+        '    Carries document number, studio conditions (curation response ms, engine v1.7.0),',
+        '            four key figures, period, type, holding institution, source excerpt, modern',
+        '            Korean, gap evidence, what you can build from it, reopening links, KCI citation',
+        '            and limitations',
+        '    Commits 5f3627a (feature) · 349a97f (changelog)',
+        '',
+        '02  Records AI marketplace (korea-archive-marketplace) — adoption and savings brief (.doc)',
+        '    Where   https://korea-archive-marketplace.archives.ai.kr/#savings (“📄 브리핑 내려받기”)',
+        '    Files   Claude기록관리플러그인_도입절감_브리핑_2026-12-06.doc ·',
+        '            claude-recordkeeping-plugin_adoption-savings-brief_2026-12-06.doc',
+        '    Size    9,573 B (KO) · 9,194 B (EN) — one A4 page, UTF-8 BOM',
+        '    Carries four KPI cells, the savings calculation (per case, month, year, converted),',
+        '            the install (three servers, 45 tools, two-line setup), 29 security and privacy',
+        '            items in six groups, limits and assumptions, four next steps and a sign-off block',
+        '    Commits 9f18741 (feature) · 8015609 (date correction)',
+        '',
+        'HOW THESE WERE MEASURED',
+        '  Both documents are built only inside the browser, with 0 bytes sent to a server while',
+        '  they are made. Page counts are Chromium A4 print measurements; opening them in',
+        '  Microsoft Word or Hangul was not tested in the environment that built this package.',
+        ''
+      ].join('\r\n');
+    }
+    return [
+      'A4 한 장 브리핑 — 두 서비스 (2026-12-06)',
+      '',
+      '01  고문서 한 장 (archive-tools) — 연구·체험 브리핑(.doc)',
+      '    받는 곳  https://archive-tools-web.archives.ai.kr/presentation/studio.html?id=EP.145%231',
+      '             (카드 동작 줄 「🖨 A4 1장 브리핑 (.doc)」)',
+      '             https://archive-tools-web.archives.ai.kr/presentation/exhibit.html (「🖨 A4 브리핑」)',
+      '    파일명   고문서한장_A4브리핑_EP.145-1_20261206.doc · archive-tools_A4_brief_EP.145-1_20261206.doc',
+      '    실측     KO 10,042 B · EN 9,909 B · 두 문서 비교 11,014 B · 전시관 5건 10,907/10,599 B',
+      '             — 모두 A4 1쪽 · UTF-8 BOM',
+      '    담는 것  문서번호 · 체험 조건(curation 응답 ms·엔진 v1.7.0) · 핵심 수치 4칸 · 연대 · 유형 ·',
+      '             소장처 · 원문 발췌 · 현대어 · 빈칸 근거 · 이 문서로 만드는 것 · 다시 여는 링크 ·',
+      '             KCI 인용 · 한계',
+      '    커밋     5f3627a(기능) · 349a97f(변경 기록)',
+      '',
+      '02  기록관리 AI 마켓 (korea-archive-marketplace) — 도입·절감 브리핑(.doc)',
+      '    받는 곳  https://korea-archive-marketplace.archives.ai.kr/#savings (「📄 브리핑 내려받기」)',
+      '    파일명   Claude기록관리플러그인_도입절감_브리핑_2026-12-06.doc ·',
+      '             claude-recordkeeping-plugin_adoption-savings-brief_2026-12-06.doc',
+      '    실측     KO 9,573 B · EN 9,194 B — A4 1쪽 · UTF-8 BOM',
+      '    담는 것  결론 KPI 4칸 · 절감 산출(건당/월/연/환산) · 도입 구성(3서버·45도구·설치 2줄) ·',
+      '             보안·개인정보 29항목(6묶음) · 한계와 전제 · 다음 조치 4단계 · 결재란',
+      '    커밋     9f18741(기능) · 8015609(확인 날짜 정정)',
+      '',
+      '읽는 법',
+      '  두 문서 모두 브라우저 안에서만 만들어지고, 만드는 동안 서버로 보내는 값은 0바이트입니다.',
+      '  쪽수는 Chromium A4 인쇄로 잰 값이며, 워드·한글로 여는 시험은 이 패키지를 만든 환경에서',
+      '  하지 못했습니다.',
       ''
     ].join('\r\n');
   }
@@ -222,7 +299,7 @@
       'NOTE:' + (en
         ? 'Portfolio and results: records management, AI harnesses and MCP servers. Phone on request.'
         : '포트폴리오·성과 — 기록관리·AI 업무 하네스·MCP 서버. 전화번호는 요청 시 안내합니다.'),
-      'REV:2026-12-06T20:00:00+09:00',
+      'REV:2026-12-06T21:00:00+09:00',
       'END:VCARD',
       ''
     ].join('\r\n');
@@ -237,7 +314,8 @@
         '01-SongChanggi-Portfolio-Summary_' + STAMP + '.doc',
         '02-28-services-catalog.csv',
         '03-contact.vcf',
-        hasPdf ? '04-SongChanggi-A4-one-page-resume.pdf' : '04-A4-resume-note.txt'
+        hasPdf ? '04-SongChanggi-A4-one-page-resume.pdf' : '04-A4-resume-note.txt',
+        '05-A4-briefings.txt'
       ];
     }
     return [
@@ -245,7 +323,8 @@
       '01-송창기-포트폴리오-성과요약서_' + STAMP + '.doc',
       '02-28개-서비스-카탈로그.csv',
       '03-문의-연락처.vcf',
-      hasPdf ? '04-송창기-A4-1쪽-이력서.pdf' : '04-A4-이력서-안내.txt'
+      hasPdf ? '04-송창기-A4-1쪽-이력서.pdf' : '04-A4-이력서-안내.txt',
+      '05-A4-브리핑-안내.txt'
     ];
   }
 
@@ -278,6 +357,7 @@
               : 'A4 1쪽 이력서: ' + SITE + 'assets/' + encodeURIComponent('송창기_포트폴리오_20261204.pdf') + '\r\n'))
           });
         }
+        files.push({ name: names[5], data: u8('\ufeff' + briefsText(lang)) });
         var blob = zipStore(files);
         return {
           blob: blob,
@@ -348,5 +428,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfPackage = { build: buildPackage, guide: guideText, csv: catalogCsv, vcard: vcard, list: listFiles };
+  window.__pfPackage = { build: buildPackage, guide: guideText, csv: catalogCsv, vcard: vcard, briefs: briefsText, list: listFiles };
 })();
