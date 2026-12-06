@@ -460,6 +460,10 @@ html[data-lang="en"] .hero h1{font-size:clamp(2.05rem,3.3vw,3.2rem);line-height:
 .ds-body{margin:0 0 18px;font-size:15px;line-height:1.85;color:var(--muted);max-width:40em}
 .ds-note{margin:13px 0 0;font-size:12.5px;line-height:1.75;color:var(--muted-2)}
 .ds-note b{color:var(--gold);font-weight:500}
+/* 본문 속 링크처럼 보이는 작은 버튼 — .doc 요약서를 보조로 남긴다 */
+.linkish{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--gold);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;touch-action:manipulation}
+.linkish:hover,.linkish:focus-visible{color:var(--gold-2)}
 .ds-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line-soft);align-content:start}
 .ds-list li{background:var(--surface-2);padding:10px 18px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:baseline}
 .ds-list b{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.04em}

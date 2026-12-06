@@ -89,6 +89,15 @@
     }
     syncTheme();
     syncPresent();
+    syncHandout();
+  }
+  /* 현장 배포 PDF — 화면 언어에 맞춰 국문판·영문판을 고른다 */
+  function syncHandout() {
+    var base = 'assets/docs/public-ax-handout-20261218';
+    Array.prototype.slice.call(document.querySelectorAll('[data-handout-link]')).forEach(function (a) {
+      a.setAttribute('href', base + (lang === 'en' ? '-en' : '') + '.pdf');
+      a.setAttribute('hreflang', lang);
+    });
   }
   langButtons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -521,7 +530,7 @@
       sub: '고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기, 그리고 이어지는 고민 상담',
       meta: '2026-12-18(금) 13:00–18:00 · 스페이스쉐어 서울역3센터 · UC137 · #t/56 경험 나눔 30분 · #t/58 고민 상담 30분',
       who: '송창기 · 국가기록원 기록관리교육센터 공업연구사 · warpies@gmail.com',
-      prov: '이 요약서는 changgi.archives.ai.kr/public-ax.html 이 브라우저 안에서 직접 만들었습니다 — 서버로 보낸 내용은 0건. 수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 470회) 실측.',
+      prov: '이 요약서는 changgi.archives.ai.kr/public-ax.html 이 브라우저 안에서 직접 만들었습니다 — 서버로 보낸 내용은 0건. 수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 470회)·12-07(도구 12종) 실측.',
       no: '번호', content: '내용',
       s1: '표지', s1t: '기획서가 아니라 오늘 접속되는 주소로 말합니다 — 옛 문서 726건 · 8개국 43개 채널 · 법정 보존기간 10,084건, 셋 다 공개 원격 MCP.',
       s2: '두 자리 — 각 30분',
@@ -533,9 +542,9 @@
       s3rows: [
         ['archive-tools', '13', '200편 · 726건 · 소장처 131 · 빈칸 후보 373 / 미해결 383 · 라이브 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
         ['korea-archive-mcp', '20', '43채널(국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2', 'https://korea.archives.ai.kr/api/mcp'],
-        ['archive-bm-tools', '11', '법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 시험 176/176', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+        ['archive-bm-tools', '12', '법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 시험 176/176 · 일괄 41/41', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
       ],
-      s3note: '합계 44개 도구 · 세 서버 모두 읽기 전용(쓰기·삭제 0개).',
+      s3note: '합계 45개 도구 · 세 서버 모두 읽기 전용(쓰기·삭제 0개). 12번째는 archive-bm-tools의 다건 일괄 판정 bm_batch_judge(50건 0.30초).',
       s3live: '12-05 실측 — 배포한 에이전트를 Claude Opus 5.5로 470회 호출(08:24–08:41), 성공률 100%·실패 0. EP.01–EP.200 전 편에 3줄 해설 600줄·발문 400개·원문↔현대어 200쌍, □ 문서 188건 전부와 대표 82건 = 270건 코퍼스 교차검증.',
       s3credit: '지원 크레딧 60만 원 중 457,534원(76.3%) 집행 · 142,466원(23.7%) 심사 보존 (12-05 23:47 실잔액 실측) — ① 벤치마크 14회·② Opus 470회 118,665원은 10:45 실잔액, ③·④ 987·797회는 두 회차 합계 338,869원을 콜 수로 배분(건당 평균 약 202원). 잔여는 12-11 15:00까지 심사용(약 705회분) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: '운영 원칙 · 배포',
@@ -581,7 +590,7 @@
       sub: 'From old documents to retention schedules — three records MCPs in production, followed by a clinic.',
       meta: '18 Dec 2026 (Fri), 13:00–18:00 · SpaceShare Seoul Station 3 Center · UC137 · #t/56 sharing 30 min · #t/58 clinic 30 min',
       who: 'Song Chang-gi · Senior Researcher, National Archives of Korea · warpies@gmail.com',
-      prov: 'Generated inside the browser by changgi.archives.ai.kr/public-ax.html — nothing was sent to a server. Figures measured on 4 December (three servers) and 5 December 2026 (470 live Opus 5.5 calls).',
+      prov: 'Generated inside the browser by changgi.archives.ai.kr/public-ax.html — nothing was sent to a server. Figures measured on 4 December (three servers), 5 December (470 live Opus 5.5 calls) and 7 December 2026 (twelve tools).',
       no: 'No.', content: 'Content',
       s1: 'Cover', s1t: 'Not a proposal — addresses you can open today: 726 old documents, 43 channels in eight countries, 10,084 statutory retention periods, all public remote MCP servers.',
       s2: 'Two sessions — 30 minutes each',
@@ -593,9 +602,9 @@
       s3rows: [
         ['archive-tools', '13', '200 volumes · 726 documents · 131 holdings · 373 gap candidates / 383 open · live 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
         ['korea-archive-mcp', '20', '43 channels in eight countries (20 · 21 · 2 own) · 6 prompts · 2 resources', 'https://korea.archives.ai.kr/api/mcp'],
-        ['archive-bm-tools', '11', '10,084 retention periods · 28 statutes · 11,805 delegation rows · tests 176/176', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+        ['archive-bm-tools', '12', '10,084 retention periods · 28 statutes · 11,805 delegation rows · tests 176/176 · batch 41/41', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
       ],
-      s3note: '44 tools in total; all three servers are read-only (zero write or delete tools).',
+      s3note: '45 tools in total; all three servers are read-only (zero write or delete tools). The twelfth is the batch judge bm_batch_judge on archive-bm-tools (50 rows in 0.30 s).',
       s3live: 'Measured 5 Dec — 470 calls to the deployed agent on Claude Opus 5.5 (08:24–08:41), 100% success. A three-line commentary (600 lines), 400 prompts and 200 source-to-modern pairs across EP.01–EP.200, plus 270 documents cross-checked against the corpus.',
       s3credit: 'Of the 600,000 won support credit, 457,534 won (76.3%) spent and 142,466 won (23.7%) held for review (builder balance at 23:47 KST, 5 Dec) — 118,665 won for ① the 14 benchmark calls and ② the 470 Opus calls (balance at 10:45); ③ and ④ (987 and 797 calls) are the two rounds’ measured total of 338,869 won split by call count (about 202 won each on average). The remainder is kept for review calls until 11 Dec 15:00 (about 705 calls) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: 'Operating rules · deployment',
@@ -760,6 +769,7 @@
   syncTheme();
   syncPresent();
   syncPosition();
+  syncHandout();
   // 첫 화면의 언어 상태를 버튼에 반영
   langButtons.forEach(function (b) {
     b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-set') === lang));

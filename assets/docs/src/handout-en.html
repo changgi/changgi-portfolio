@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>UC137 A4 handout — 송창기 · 공공AX 2026</title>
+<style>
+@page { size: A4 portrait; margin: 10mm 11mm 8mm 11mm; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:8.6pt;line-height:1.44;color:#191510;letter-spacing:-.012em;word-break:keep-all;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+
+/* ── 머리 ───────────────────────────────── */
+.head{display:flex;align-items:center;gap:4mm;padding-bottom:2.8mm;border-bottom:1.8pt solid #7d5a20}
+.mark{width:12mm;height:12mm;border:1pt solid #7d5a20;display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:15pt;color:#7d5a20;flex:0 0 auto}
+.who b{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:12.6pt;letter-spacing:-.02em}
+.who span{display:block;font-size:8pt;color:#5d5546;margin-top:.4mm}
+.event{text-align:right;margin-left:auto}
+.event .uc{font-size:7.2pt;letter-spacing:.18em;color:#7d5a20;font-weight:700;margin:0}
+.event .date{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:11.4pt;margin:.6mm 0 0}
+.event .place{font-size:7.4pt;color:#5d5546;margin:.3mm 0 0}
+
+/* ── 제목 ───────────────────────────────── */
+.kick{font-size:7.4pt;letter-spacing:.15em;color:#7d5a20;font-weight:700;margin:3.4mm 0 0}
+h1{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:16.2pt;line-height:1.24;
+   margin:1.8mm 0 1.4mm;letter-spacing:-.035em;font-weight:700}
+h1 .thin{font-weight:400;color:#3f362b}
+.sub{font-size:9.6pt;color:#2c261e;margin:0 0 1.4mm}
+.lead{margin:0;font-size:8.4pt;color:#3a3228;line-height:1.42}
+.lead b{color:#191510}
+
+/* ── 섹션 ───────────────────────────────── */
+h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:3mm 0 1.3mm;
+   padding-bottom:1mm;border-bottom:.7pt solid #c9a05a;display:flex;align-items:baseline;gap:2mm;font-weight:700}
+h2 i{font-style:normal;font-size:7.6pt;letter-spacing:.06em;color:#7d5a20}
+h2 em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:7.6pt;font-weight:400;color:#5d5546;margin-left:auto}
+
+table{width:100%;border-collapse:collapse;margin:0 0 1.2mm}
+th,td{border:.5pt solid #b8ab97;padding:.95mm 1.3mm;vertical-align:top;text-align:left;font-size:7.4pt;line-height:1.36}
+thead th{background:#f0e9dc;font-weight:700;font-size:7.6pt;color:#3a3228}
+td.k{font-weight:700;white-space:nowrap}
+td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;font-weight:700;color:#7d5a20}
+.note{font-size:7.2pt;color:#5d5546;line-height:1.42;margin:0 0 .6mm}
+
+/* 원칙 4 */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 3.6mm;margin:0 0 1.4mm}
+.rule{display:flex;gap:1.8mm}
+.rule b{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;color:#7d5a20;font-size:8.4pt;flex:0 0 auto}
+.rule p{margin:0;font-size:7.5pt;line-height:1.4}
+.rule p i{font-style:normal;font-weight:700}
+.live{margin:.8mm 0 0;padding:1.5mm 2mm;background:#f7f2e7;border-left:1.8pt solid #c9a05a;font-size:7.5pt;line-height:1.42}
+
+/* QR */
+.qrrow{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:1mm 0 0}
+.qr{text-align:center;border:.5pt solid #d6cab6;padding:1.5mm 1.2mm 1.4mm}
+.qr svg{display:block;width:18mm;height:18mm;margin:0 auto .9mm}
+.qr b{display:block;font-size:8pt;font-family:"Noto Serif KR","Noto Serif CJK KR",serif}
+.qr span{display:block;font-size:6.8pt;color:#5d5546;line-height:1.32;margin-top:.4mm;word-break:keep-all}
+
+.endpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;margin:1.6mm 0 0;font-size:6.9pt}
+.endpoints div{border-top:.5pt solid #d6cab6;padding-top:1mm}
+.endpoints b{display:block;font-size:7pt;color:#7d5a20;margin-bottom:.2mm}
+.endpoints code{font-size:6.5pt;word-break:break-all}
+
+/* 숫자 띠 */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:2.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
+.nums div{padding:1.4mm 2mm 1.6mm;border-right:.4pt solid #d6cab6}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:13.4pt;line-height:1;color:#7d5a20}
+.nums b small{font-size:8pt;font-weight:400}
+.nums span{display:block;font-size:6.9pt;color:#3a3228;margin-top:.9mm;line-height:1.3}
+.nums em{display:block;font-style:normal;font-size:6.3pt;color:#5d5546;margin-top:.3mm;line-height:1.28}
+
+.foot{margin-top:2.4mm;padding-top:1.4mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
+  font-size:6.7pt;color:#5d5546;line-height:1.42}
+.foot .r{margin-left:auto;text-align:right;white-space:nowrap}
+.lang-en .qr svg{width:16.6mm;height:16.6mm}
+.lang-en .live{padding:1.3mm 2mm}
+.lang-en table th,.lang-en table td{line-height:1.34}
+</style></head>
+<body class="lang-en">
+<div class="head">
+  <div class="mark">송</div>
+  <div class="who"><b>송창기</b><span>Song Chang-gi · Senior Researcher, National Archives of Korea</span></div>
+  <div class="event">
+    <p class="uc">PUBLIC AX UNCONFERENCE 2026</p>
+    <p class="date">UC137 · 18 DEC FRI</p>
+    <p class="place">13:00–18:00 · SpaceShare Seoul Station 3</p>
+  </div>
+</div>
+
+<p class="kick">SHARING #t/56 · CLINIC #t/58 — THIRTY MINUTES EACH</p>
+<h1><span class="thin">From old documents to retention schedules</span><br>Three records MCPs built by a civil servant, running in production</h1>
+<p class="sub">Followed by a clinic — copyright, accuracy, air gaps</p>
+<p class="lead">Not a proposal — <b>addresses you can open today</b>. All three are public remote MCP servers, read-only with zero write or delete tools: 726 old documents, 43 channels in eight countries, and 10,084 statutory retention periods.</p>
+
+<h2><i>①</i>Three servers at a glance<em>#t/56 · sharing · 30 min</em></h2>
+<table><colgroup><col style="width:17%"><col style="width:6%"><col style="width:50%"><col style="width:27%"></colgroup><thead><tr><th>Server</th><th>Tools</th><th>Scale · verification</th><th>Endpoint (POST, for a client)</th></tr></thead><tbody><tr><td class="k">archive-tools</td><td><span class="n">13</span></td><td>200 volumes · 726 documents · 131 holdings · 44,093 characters<br>live 39/39 · golden 20/20 · edge 84/84</td><td class="mono">archive-tools.archives.ai.kr/api/mcp</td></tr><tr><td class="k">korea-archive-mcp</td><td><span class="n">20</span></td><td>43 channels · 8 countries (20 domestic, 21 overseas, 2 own)<br>landing, console, help and i18n reconciled · golden 180, zero errors</td><td class="mono">korea.archives.ai.kr/api/mcp</td></tr><tr><td class="k">archive-bm-tools</td><td><span class="n">12</span></td><td>10,084 retention periods · 28 statutes · 11,805 delegation rows<br>tests 176/176 · batch 41/41 · live 18/18 · SDK 12/12</td><td class="mono">archive-bm-tools-mcp.vercel.app/api/mcp</td></tr></tbody></table>
+<p class="note"><b>45 tools</b> in total. The twelfth on archive-bm-tools is the batch judge <b>bm_batch_judge</b> (50 rows in 0.30 s); its data fingerprint sits in the health response.</p>
+
+<h2><i>②</i>Four rules kept<em>one foundation for three servers</em></h2>
+<div class="rules"><div class="rule"><b>01</b><p><i>The source is never rewritten</i> — not one damaged □ is overwritten; inference sits in a separate layer with candidates, confidence and evidence.</p></div><div class="rule"><b>02</b><p><i>“I don’t know” is an answer</i> — the 383 slots with no candidate carry one of six published reasons. Forced guesses: zero.</p></div><div class="rule"><b>03</b><p><i>A narrow, read-only door</i> — no write or delete tools; work that must not leave the PC runs inside the browser.</p></div><div class="rule"><b>04</b><p><i>The same question, the same answer</i> — 39/39 byte-identical over five calls; zero mismatch across 808 Python↔JS slots.</p></div></div>
+<p class="live"><b>In production</b> — 470 calls on Claude Opus 5.5 with zero failures (5 Dec): 600 commentary lines, 400 class prompts and 200 source-to-modern pairs on every volume EP.01–200, and 270 documents cross-checked, all 188 containing a □ among them.</p>
+
+<h2><i>③</i>Copyright · accuracy · air gap<em>#t/58 · clinic · 30 min</em></h2>
+<table><thead><tr><th>Issue</th><th>What we settled</th><th>What remains open</th></tr></thead><tbody><tr><td class="k">Copyright & disclosure</td><td>Text CC BY 4.0 · code MIT; 763 quotations checked; image rights stay with the holding institution (linked by IIIF)</td><td>Whether an AI summary is a derivative work / how far to standardise institutional agreements</td></tr><tr><td class="k">Accuracy</td><td>373 candidates with nine evidence types and confidence; 383 slots publish six reasons; the statute goes up with the approval</td><td>Priority among 327 low-confidence slots / the minimum for an AI draft to enter an approval</td></tr><tr><td class="k">Air gap</td><td>Browser-only computation (0 bytes · 417/417), zero-byte PII masking with three-step re-identification, MCP receives queries only</td><td>MCP scope / who verifies the zero / who holds the pseudonym key</td></tr></tbody></table>
+<p class="note">Cases — kofiu-harness #masker (masking) · nara-ai-project #batch (batch documents) · open-go-kr-archive #verdict (disclosure decision)</p>
+
+<h2><i>④</i>From the room<em>one scan away</em></h2>
+<div class="qrrow"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m4 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h5m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h2m2 0h5m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m4 0h1m1 0h1m4 0h2m-23 1h3m1 0h2m4 0h2m1 0h2m1 0h2m2 0h1m1 0h1m6 0h2m-31 1h1m6 0h5m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-30 1h3m1 0h1m1 0h1m2 0h5m2 0h1m3 0h2m1 0h2m1 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h4m1 0h2m3 0h2m2 0h4m1 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h2m3 0h2m5 0h1m1 0h1m2 0h2m3 0h1m1 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m-29 1h1m2 0h1m5 0h1m3 0h3m1 0h1m1 0h3m2 0h3m1 0h2m-30 1h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m3 0h2m1 0h3m-31 1h1m3 0h1m5 0h2m2 0h1m1 0h2m2 0h1m1 0h5m1 0h2m1 0h2m-31 1h6m2 0h4m2 0h3m1 0h2m5 0h2m1 0h1m-31 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h3m1 0h2m2 0h1m1 0h1m2 0h1m-32 1h4m1 0h2m1 0h1m2 0h1m2 0h1m4 0h3m5 0h1m1 0h3m-32 1h1m1 0h1m1 0h1m3 0h1m1 0h2m4 0h2m1 0h2m1 0h2m1 0h2m5 0h1m-30 1h1m1 0h5m1 0h3m4 0h1m1 0h4m2 0h3m2 0h2m-32 1h2m1 0h1m2 0h2m3 0h1m1 0h2m3 0h1m2 0h2m2 0h1m-27 1h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m3 0h2m1 0h1m-32 1h7m3 0h1m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m3 0h2m1 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h2m1 0h1m1 0h1m4 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m1 0h3m5 0h3m2 0h1m4 0h2m-28 1h1m5 0h1m1 0h1m1 0h3m5 0h2m2 0h7m3 0h1m-33 1h7m2 0h4m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1"/></svg>
+<b>01 · Talk hub</b><span>figures, debate cards, notes</span></div><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41"><path fill="#fff" d="M0 0h41v41h-41z"/><path stroke="#111" d="M2 2.5h7m2 0h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m3 0h7m-37 1h1m5 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m2 0h3m4 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h2m1 0h3m2 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m7 0h1m1 0h3m5 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h4m3 0h2m3 0h1m1 0h1m3 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h3m4 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h3m-35 1h2m1 0h2m3 0h2m1 0h1m4 0h1m2 0h2m1 0h1m2 0h2m3 0h2m1 0h2m-36 1h4m2 0h1m1 0h4m2 0h1m2 0h1m2 0h1m1 0h1m3 0h3m1 0h2m2 0h3m-37 1h2m5 0h2m1 0h1m1 0h5m1 0h1m4 0h1m4 0h3m1 0h2m2 0h1m-36 1h1m3 0h2m2 0h3m2 0h1m4 0h2m3 0h1m2 0h2m1 0h2m1 0h1m2 0h1m-37 1h3m4 0h2m2 0h1m1 0h8m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-36 1h1m1 0h1m3 0h1m2 0h1m2 0h2m1 0h3m3 0h2m2 0h3m1 0h1m1 0h3m1 0h2m-37 1h1m1 0h1m2 0h1m3 0h3m3 0h1m1 0h3m3 0h1m3 0h1m1 0h1m1 0h1m1 0h4m-36 1h2m1 0h4m1 0h1m3 0h1m2 0h1m5 0h1m2 0h1m1 0h4m1 0h1m1 0h3m-37 1h2m1 0h1m1 0h1m1 0h5m6 0h1m1 0h1m1 0h4m1 0h2m2 0h1m1 0h1m1 0h1m-35 1h3m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h5m2 0h6m1 0h1m1 0h1m-36 1h1m1 0h1m4 0h1m1 0h1m2 0h2m4 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-36 1h3m1 0h6m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h6m1 0h3m-35 1h3m4 0h1m2 0h2m1 0h1m1 0h2m1 0h2m3 0h1m1 0h3m4 0h1m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m4 0h5m1 0h3m1 0h2m-37 1h2m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m15 0h3m-34 1h1m1 0h1m3 0h1m3 0h2m2 0h5m1 0h1m1 0h1m1 0h1m4 0h2m4 0h2m-37 1h1m2 0h2m3 0h2m1 0h4m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m1 0h2m-35 1h1m1 0h3m1 0h5m2 0h1m4 0h1m6 0h4m1 0h2m1 0h4m-37 1h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m4 0h3m2 0h3m1 0h1m-37 1h1m1 0h3m1 0h3m2 0h3m2 0h3m3 0h11m1 0h1m-27 1h1m1 0h3m1 0h8m1 0h3m2 0h1m3 0h1m2 0h1m-36 1h7m2 0h7m3 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h3m1 0h2m1 0h2m3 0h3m2 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h1m2 0h1m4 0h9m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h3m4 0h1m1 0h2m-37 1h1m5 0h1m2 0h1m4 0h1m3 0h1m3 0h1m4 0h3m2 0h2m2 0h1m-37 1h7m1 0h1m1 0h2m1 0h4m2 0h2m2 0h1m4 0h1m2 0h1m1 0h1m2 0h1"/></svg>
+<b>02 · One-minute studio</b><span>a document → gaps → A4 card</span></div><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m3 0h4m2 0h1m1 0h2m3 0h2m1 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h1m5 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m1 0h3m2 0h2m6 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m2 0h1m1 0h4m3 0h2m-23 1h3m1 0h2m3 0h1m1 0h7m2 0h1m8 0h2m-32 1h1m2 0h2m4 0h1m1 0h4m3 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h5m1 0h1m5 0h1m1 0h1m1 0h2m2 0h2m1 0h7m2 0h1m-33 1h1m1 0h3m3 0h1m1 0h7m3 0h1m3 0h1m2 0h1m1 0h1m1 0h1m-31 1h2m3 0h2m3 0h6m1 0h1m3 0h1m2 0h1m1 0h3m-28 1h4m1 0h3m5 0h1m3 0h1m4 0h1m2 0h1m2 0h2m-30 1h1m3 0h2m1 0h4m2 0h2m2 0h2m1 0h1m3 0h2m2 0h1m-31 1h3m6 0h1m2 0h6m2 0h3m1 0h4m1 0h2m-31 1h4m1 0h2m3 0h1m2 0h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h1m1 0h1m-31 1h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h1m3 0h2m1 0h4m1 0h2m2 0h1m-33 1h1m2 0h5m1 0h3m2 0h5m1 0h2m2 0h5m1 0h2m-31 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h1m2 0h1m-26 1h1m2 0h1m1 0h8m2 0h1m2 0h2m3 0h3m-32 1h1m4 0h1m2 0h1m4 0h9m1 0h1m2 0h1m2 0h2m1 0h1m-31 1h2m1 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m3 0h5m-32 1h2m1 0h1m2 0h1m2 0h1m3 0h5m1 0h1m1 0h1m3 0h1m1 0h2m-30 1h1m2 0h4m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h3m2 0h1m3 0h1m1 0h1m4 0h1m3 0h2m-30 1h7m3 0h2m3 0h1m2 0h2m2 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m2 0h1m3 0h2m2 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h10m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m2 0h1m1 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h1m6 0h1m2 0h2m1 0h2m-31 1h1m5 0h1m1 0h1m1 0h1m4 0h2m1 0h2m2 0h4m1 0h2m3 0h1m-33 1h7m4 0h6m4 0h1m1 0h1m1 0h2m1 0h3"/></svg>
+<b>03 · 43-channel board</b><span>live status, eight countries</span></div><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m3 0h1m2 0h1m2 0h1m1 0h6m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h3m4 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h7m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m2 0h3m4 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m3 0h2m4 0h2m1 0h1m-24 1h1m1 0h5m3 0h1m2 0h3m1 0h1m4 0h3m1 0h5m-31 1h1m4 0h1m4 0h1m1 0h1m1 0h1m2 0h5m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m5 0h1m8 0h1m3 0h1m1 0h2m-31 1h1m1 0h3m3 0h1m1 0h2m1 0h1m5 0h2m2 0h2m2 0h3m-30 1h2m1 0h5m2 0h2m2 0h1m1 0h1m4 0h4m1 0h3m2 0h1m-32 1h1m3 0h1m4 0h1m1 0h1m1 0h8m1 0h2m1 0h1m4 0h2m-32 1h3m2 0h1m4 0h3m6 0h3m1 0h8m-30 1h4m3 0h1m1 0h2m3 0h1m1 0h2m1 0h6m1 0h3m-28 1h1m2 0h1m4 0h4m2 0h1m2 0h1m3 0h2m1 0h3m2 0h1m-32 1h1m1 0h3m3 0h1m3 0h2m1 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m2 0h2m1 0h3m1 0h5m2 0h1m1 0h1m3 0h3m1 0h2m-32 1h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h4m3 0h6m1 0h6m-31 1h2m1 0h2m1 0h1m5 0h3m1 0h2m2 0h1m4 0h3m-30 1h2m2 0h1m2 0h1m4 0h1m2 0h1m2 0h2m3 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h2m1 0h4m4 0h1m1 0h4m1 0h3m5 0h1m2 0h1m-32 1h1m1 0h1m1 0h2m3 0h4m1 0h2m3 0h7m1 0h1m1 0h4m-33 1h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h1m1 0h3m2 0h7m2 0h1m-24 1h1m4 0h2m1 0h1m1 0h2m4 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h2m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h5m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h5m1 0h1m3 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m5 0h1m3 0h4m1 0h2m-31 1h1m5 0h1m2 0h1m2 0h1m3 0h1m2 0h3m3 0h2m1 0h3m-31 1h7m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m2 0h3m1 0h2m1 0h1m1 0h1"/></svg>
+<b>04 · Schedules demo</b><span>retention, transfer, disposal</span></div></div>
+<div class="endpoints"><div><b>archive-tools</b><code>https://archive-tools.archives.ai.kr/api/mcp</code></div><div><b>korea-archive-mcp</b><code>https://korea.archives.ai.kr/api/mcp</code></div><div><b>archive-bm-tools</b><code>https://archive-bm-tools-mcp.vercel.app/api/mcp</code></div></div>
+
+<div class="nums"><div><b>45<small></small></b><span>MCP tools in total</span><em>three servers · read-only</em></div><div><b>28<small></small></b><span>ui-craft v1.2 100.0 A+</span><em>28 exhibition pages · 29 PASS</em></div><div><b>10<small>vols</small></b><span>5 titles, KO+EN · 582 pp.</span><em>epubcheck 5.4.0 · 8 plates</em></div><div><b>43<small></small></b><span>channels, eight countries</span><em>20 domestic · 21 overseas</em></div></div>
+
+<div class="foot">
+  <p style="margin:0;max-width:120mm">Figures verified by each repository’s tests and live calls, 4–7 December 2026. Session times and order are confirmed with the 11 December programme.</p>
+  <p class="r" style="margin:0">warpies@gmail.com · changgi.archives.ai.kr<br>UC137 · sheet 1.2 · 7 Dec 2026</p>
+</div>
+</body></html>

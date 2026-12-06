@@ -116,14 +116,14 @@
             <span class="i-ko">현장 자료 · QR</span><span class="i-en">Materials &amp; QR</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
           </a>
-          <button class="btn btn-line btn-doc" type="button" data-doc-download>
-            <span class="i-ko">📄 1장 요약서 (.doc)</span><span class="i-en">📄 One-page sheet (.doc)</span>
+          <a class="btn btn-line btn-doc" href="assets/docs/public-ax-handout-20261218.pdf" download data-handout-link>
+            <span class="i-ko">🖨 A4 핸드아웃 (PDF)</span><span class="i-en">🖨 A4 handout (PDF)</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
-          </button>
+          </a>
         </div>
         <ul class="hero-facts">
           <li><b>3</b><span class="i-ko">공개 MCP 서버</span><span class="i-en">public MCP servers</span></li>
-          <li><b>44</b><span class="i-ko">MCP 도구 합계</span><span class="i-en">MCP tools in total</span></li>
+          <li><b>45</b><span class="i-ko">MCP 도구 합계</span><span class="i-en">MCP tools in total</span></li>
           <li><b>10,084</b><span class="i-ko">법정 보존기간</span><span class="i-en">retention periods</span></li>
           <li><b>417/417</b><span class="i-ko">0바이트 하네스 검사</span><span class="i-en">zero-byte harness checks</span></li>
         </ul>
@@ -218,13 +218,13 @@
         <div>
           <p class="slide-kicker"><span class="i-ko">발제 ① · 경험 나눔 · #t/56</span><span class="i-en">Talk 1 · Experience sharing · #t/56</span></p>
           <h2 class="slide-title"><span class="i-ko">기록관리 MCP 3종 — 무엇을, 어떻게,<br>지금 어디서 돌아가는가</span><span class="i-en">Three records MCPs — what they do,<br>how they work, where they run now</span></h2>
-          <p class="slide-desc"><span class="i-ko">세 서버 모두 <strong>공개 원격 MCP</strong>입니다. 행사장에서 바로 접속해 확인할 수 있도록 주소와 실측 수치를 그대로 적었습니다. 표의 기본 수치는 2026-12-04, 아래 실전 운영기는 12-05 실호출 기준입니다.</span><span class="i-en">All three are <strong>public remote MCP servers</strong>. Addresses and measured figures are printed as they are, so you can check them from the room. The table records 4 December 2026; the production log below is from live calls on 5 December.</span></p>
+          <p class="slide-desc"><span class="i-ko">세 서버 모두 <strong>공개 원격 MCP</strong>입니다. 행사장에서 바로 접속해 확인할 수 있도록 주소와 실측 수치를 그대로 적었습니다. 표의 기본 수치는 2026-12-04, 도구 구성은 12-07, 아래 실전 운영기는 12-05 실호출 기준입니다.</span><span class="i-en">All three are <strong>public remote MCP servers</strong>. Addresses and measured figures are printed as they are, so you can check them from the room. The table records 4 December 2026 with the tool set updated on 7 December; the production log below is from live calls on 5 December.</span></p>
         </div>
       </header>
 
       <div class="cmp-wrap reveal">
         <table class="cmp">
-          <caption class="sr-only">기록관리 MCP 3종 실측 비교 — 2026-12-04</caption>
+          <caption class="sr-only">기록관리 MCP 3종 실측 비교 — 2026-12-04 · 도구 구성 12-07</caption>
           <thead>
             <tr>
               <th scope="col"><span class="i-ko">구분</span><span class="i-en">Item</span></th>
@@ -244,7 +244,7 @@
               <th scope="row"><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></th>
               <td><span class="num">13<i><span class="i-ko">종</span><span class="i-en">tools</span></i></span></td>
               <td><span class="num">20<i><span class="i-ko">종</span><span class="i-en">tools</span></i></span></td>
-              <td><span class="num">11<i><span class="i-ko">종</span><span class="i-en">tools</span></i></span></td>
+              <td><span class="num">12<i><span class="i-ko">종</span><span class="i-en">tools</span></i></span></td>
             </tr>
             <tr>
               <th scope="row"><span class="i-ko">규모</span><span class="i-en">Scale</span></th>
@@ -256,7 +256,7 @@
               <th scope="row"><span class="i-ko">검증</span><span class="i-en">Verification</span></th>
               <td><span class="i-ko">라이브 39/39 · 골든 20/20 · 엣지 84/84 · Python↔JS 808자리 불일치 0</span><span class="i-en">Live 39/39 · golden 20/20 · edge 84/84 · Python↔JS parity 0 mismatches in 808 slots</span></td>
               <td><span class="i-ko">8개국 43채널 정합(랜딩·콘솔·안내·i18n 대조 + CI 재발 검사) · 골든 180케이스 오류 0 · 라이브 API 운영 중</span><span class="i-en">43 channels in 8 countries reconciled across landing, console, help and i18n (with a CI guard) · golden 180 cases, zero errors · live API in service</span></td>
-              <td><span class="i-ko">시험 176/176 · 정적 31/31 · 라이브 16/16 · 데이터 지문을 health에 고정</span><span class="i-en">Tests 176/176 · static 31/31 · live 16/16 · data fingerprint fixed in health</span></td>
+              <td><span class="i-ko">시험 176/176 · 정적 39/39 · 일괄 41/41 · 라이브 18/18 · SDK 12/12 · 데이터 지문을 health에 고정</span><span class="i-en">Tests 176/176 · static 39/39 · batch 41/41 · live 18/18 · SDK 12/12 · data fingerprint fixed in health</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="i-ko">지금 접속</span><span class="i-en">Open now</span></th>
@@ -301,12 +301,13 @@
           <div class="mc-links"><a href="https://korea-archive-mcp.vercel.app/channels" target="_blank" rel="noopener"><span class="i-ko">43채널 상태판</span><span class="i-en">43-channel board</span> ↗</a><a href="https://changgi.github.io/korea-archive-mcp/" target="_blank" rel="noopener"><span class="i-ko">통합검색 안내</span><span class="i-en">Search guide</span> ↗</a><button class="copy-url" type="button" data-copy-url="https://korea.archives.ai.kr/api/mcp"><span class="i-ko">MCP 주소 복사</span><span class="i-en">Copy MCP address</span></button></div>
         </article>
         <article class="mcp-card">
-          <div class="mc-top"><h3>archive-bm-tools</h3><span class="mc-tools">11<i><span class="i-ko">도구</span><span class="i-en">tools</span></i></span></div>
-          <p class="mc-sub"><span class="i-ko">기록물관리기준표 · 법정 보존기간</span><span class="i-en">Retention schedules · statutory periods</span></p>
+          <div class="mc-top"><h3>archive-bm-tools</h3><span class="mc-tools">12<i><span class="i-ko">도구</span><span class="i-en">tools</span></i></span></div>
+          <p class="mc-sub"><span class="i-ko">기록물관리기준표 · 법정 보존기간 · 다건 일괄 판정</span><span class="i-en">Retention schedules · statutory periods · batch judge</span></p>
           <dl>
             <div><dt><span class="i-ko">법정 보존기간</span><span class="i-en">Periods</span></dt><dd><span class="i-ko">10,084건 · 28개 법령</span><span class="i-en">10,084 rows · 28 statutes</span></dd></div>
+            <div><dt><span class="i-ko">12번째 도구</span><span class="i-en">Twelfth tool</span></dt><dd><span class="i-ko"><b>bm_batch_judge</b> — 50건 0.30초 일괄 판정</span><span class="i-en"><b>bm_batch_judge</b> — 50 rows in 0.30 s</span></dd></div>
             <div><dt><span class="i-ko">추적</span><span class="i-en">Tracing</span></dt><dd><span class="i-ko">위임 11,805행 · 연혁 216행 · 스킬 45종</span><span class="i-en">11,805 delegation rows · 216 history rows · 45 skills</span></dd></div>
-            <div><dt><span class="i-ko">검증</span><span class="i-en">Verified</span></dt><dd><span class="i-ko">시험 176/176 · 정적 31/31 · 라이브 16/16</span><span class="i-en">Tests 176/176 · static 31/31 · live 16/16</span></dd></div>
+            <div><dt><span class="i-ko">검증</span><span class="i-en">Verified</span></dt><dd><span class="i-ko">시험 176/176 · 일괄 41/41 · 라이브 18/18 · SDK 12/12</span><span class="i-en">Tests 176/176 · batch 41/41 · live 18/18 · SDK 12/12</span></dd></div>
           </dl>
           <div class="mc-links"><a href="https://archive-bm-tools-web.archives.ai.kr/promo/#demo" target="_blank" rel="noopener"><span class="i-ko">1클릭 체험 3종</span><span class="i-en">Three one-click demos</span> ↗</a><a href="https://changgi.github.io/archive-bm-tools/" target="_blank" rel="noopener"><span class="i-ko">기준표·법령 안내</span><span class="i-en">Schedules guide</span> ↗</a><button class="copy-url" type="button" data-copy-url="https://archive-bm-tools-mcp.vercel.app/api/mcp"><span class="i-ko">MCP 주소 복사</span><span class="i-en">Copy MCP address</span></button></div>
         </article>
@@ -334,24 +335,24 @@
 
       <div class="live-measure reveal">
         <div class="lm-head">
-          <p class="lm-kicker"><span class="live-dot" aria-hidden="true"></span><span class="i-ko">2026-12-06 최신 점검 · 라이브 재감사</span><span class="i-en">Checked again · 6 Dec 2026</span></p>
-          <h3><span class="i-ko">오늘 다시 잰 숫자 — <b>공개 화면 29곳</b> 자동 점검 통과, 세 서버 모두 같은 주소에서 돌아갑니다</span><span class="i-en">Measured again today — <b>29 public pages</b> pass the automated check, and all three servers still run at the same addresses</span></h3>
-          <p class="lm-body"><span class="i-ko">행사 전 마지막 전수 점검을 12-06에 돌렸습니다. 포트폴리오와 전시장의 <strong>공개 URL 29곳</strong>이 HTTP 200 · h1 1개 · 푸터 · viewport · reduced-motion · 이미지 alt <strong>6항목 전부 통과</strong>(6/6)했고, 대표 두 면은 디자인 17선 감사에서 <strong>100.0 A+</strong>였습니다. korea-archive-mcp는 8개국 <strong>43채널</strong>(국내 20 · 국외 21 · 자체 2)을 랜딩·콘솔·안내·README·영문 사전까지 대조해 어긋난 표기(9개국 30곳·42개 채널)를 바로잡고, 같은 어긋남이 다시 생기면 CI가 실패하도록 검사를 넣었습니다. 골든 <strong>180케이스는 오류 0</strong>(경고 4건은 외부 기관 응답 변화로 변경 전 실행에서도 동일). kofiu 하네스는 <strong>417/417</strong>, archive-tools는 허브·1분 체험실·도슨트·빈칸·<strong>3D 전시관(낮·골든 아워·황혼)</strong>·크레딧 리포트 <strong>6면 모두 100.0 A+</strong>에 라이브 39/39·CI 48/48입니다. 발제 1부에 쓰는 51초 「숫자로 보는 FIU 25주년」 인트로는 <strong>cinema-kinetic-harness v2.1</strong> 제작 키트(비트 동기 컷 · 4종 필름 룩 · SRT 자막)로 만들었습니다.</span><span class="i-en">A final full pass ran on 6 December. <strong>29 public URLs</strong> across the portfolio and the exhibition pages passed all <strong>six checks</strong> (HTTP 200, a single h1, footer, viewport, reduced-motion, image alt), and the two main pages scored <strong>100.0 A+</strong> on the design-17 audit. korea-archive-mcp was reconciled to <strong>43 channels in 8 countries</strong> (20 domestic, 21 overseas, 2 own) across its landing page, console, help, README and English dictionary — old lines such as “9 countries, 30 places” and “42 channels” are gone — and CI now fails if they return. The golden set is <strong>180 cases with zero errors</strong> (the four warnings come from external institutions and appeared before the change too). The kofiu harness is <strong>417/417</strong>; archive-tools scores <strong>100.0 A+ on all six pages</strong> — hub, one-minute studio, docent gallery, gap explorer, <strong>3D hall with day, golden hour and dusk lighting</strong>, and the credit report — with live 39/39 and CI 48/48. The 51-second “FIU at 25 in numbers” opener for talk 1 was made with the <strong>cinema-kinetic-harness v2.1</strong> kit (beat-synced cuts, four film looks, SRT captions).</span></p>
+          <p class="lm-kicker"><span class="live-dot" aria-hidden="true"></span><span class="i-ko">2026-12-06–07 최신 점검 · 라이브 재감사</span><span class="i-en">Checked again · 6–7 Dec 2026</span></p>
+          <h3><span class="i-ko">다시 잰 숫자 — 전시장 28곳 <b>ui-craft v1.2 전수 통과</b>, 그중 26곳이 <b>100.0 A+</b></span><span class="i-en">Measured again — <b>ui-craft v1.2</b> passes all <b>28 exhibition pages</b>, 26 of them at <b>100.0 A+</b></span></h3>
+          <p class="lm-body"><span class="i-ko">행사 전 마지막 전수 점검을 12-06~07에 돌렸습니다. 포트폴리오와 전시장의 <strong>공개 화면 29곳</strong>이 HTTP 200 · h1 1개 · 푸터 · viewport · reduced-motion · 이미지 alt <strong>6항목 전부 통과</strong>했고, 전시장 28곳은 새 감사기 <strong>ui-craft v1.2</strong>(core 6 + extended 9, 100점)로 전수 측정해 <strong>평균 99.5 · 26곳 100.0 A+</strong>였습니다. korea-archive-mcp는 8개국 <strong>43채널</strong>을 랜딩·콘솔·안내·영문 사전까지 대조해 어긋난 표기를 바로잡았고(다시 생기면 CI가 실패), 골든 <strong>180케이스는 오류 0</strong>. archive-bm-tools에는 12번째 도구 <strong>bm_batch_judge</strong>까지 들어가 세 서버 합계가 <strong>45개 도구</strong>가 됐습니다. 같은 이틀 사이에 저서 <strong>5종 한·영 10권(합계 582쪽, epubcheck 5.4.0 오류·경고 0)</strong>도 마쳤습니다 — 기록을 읽고 설명하는 일의 연장입니다.</span><span class="i-en">A final full pass ran on 6–7 December. All <strong>29 public pages</strong> passed the <strong>six checks</strong> (HTTP 200, a single h1, footer, viewport, reduced-motion, image alt). The 28 exhibition pages were scored with the new <strong>ui-craft v1.2</strong> auditor (core 6 + extended 9, out of 100) at an <strong>average of 99.5, with 26 at 100.0 A+</strong>. korea-archive-mcp is reconciled to <strong>43 channels</strong> in eight countries across landing, console, help and the English dictionary — CI fails if they drift — and its golden set is still <strong>180 cases, zero errors</strong>. archive-bm-tools gained its twelfth tool, the batch judge <strong>bm_batch_judge</strong>, bringing the three servers to <strong>45 tools</strong>. In the same two days, five titles were finished in Korean and English — <strong>ten volumes, 582 pages, epubcheck 5.4.0 with zero errors and warnings</strong>: the same work of reading records and explaining them.</span></p>
         </div>
         <ul class="lm-facts">
-          <li><b>29/29</b><span class="i-ko">공개 URL 6항목 통과</span><span class="i-en">public URLs, six checks</span></li>
-          <li><b>43</b><span class="i-ko">8개국 채널 정합</span><span class="i-en">channels, 8 countries</span></li>
-          <li><b>180</b><span class="i-ko">골든 케이스 · 오류 0</span><span class="i-en">golden cases · zero errors</span></li>
-          <li><b>6<span class="i-ko">면</span></b><span class="i-ko">archive-tools 100.0 A+</span><span class="i-en">archive-tools pages at A+</span></li>
+          <li><b>28/28</b><span class="i-ko">전시장 전수 통과</span><span class="i-en">exhibition pages, all pass</span></li>
+          <li><b>26</b><span class="i-ko">100.0 A+ · 평균 99.5</span><span class="i-en">at 100.0 A+ · avg 99.5</span></li>
+          <li><b>45</b><span class="i-ko">MCP 도구 합계</span><span class="i-en">MCP tools in total</span></li>
+          <li><b>582<span class="i-ko">쪽</span></b><span class="i-ko">저서 10권 · epubcheck 0</span><span class="i-en">pages in ten volumes · epubcheck 0</span></li>
         </ul>
         <div class="lm-links">
-          <a href="https://kofiu.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">kofiu 하네스 · 9면 100.0 A+</span><span class="i-en">kofiu harness · nine pages at A+</span> ↗</a>
+          <a href="index.html#books" target="_blank" rel="noopener"><span class="i-ko">저서 5종 한·영 10권 · 서가</span><span class="i-en">Five titles, ten volumes · shelf</span> ↗</a>
           <a href="https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html" target="_blank" rel="noopener"><span class="i-ko">3D 한옥 서원 전시관 · 조명 3종</span><span class="i-en">3D hanok gallery · three lightings</span> ↗</a>
-          <a href="https://korea-archive-mcp.vercel.app/channels" target="_blank" rel="noopener"><span class="i-ko">43채널 상태판 · 실시간</span><span class="i-en">43-channel board · live</span> ↗</a>
+          <a href="https://kofiu.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">kofiu 하네스 · 9면 100.0 A+</span><span class="i-en">kofiu harness · nine pages at A+</span> ↗</a>
         </div>
       </div>
 
-      <p class="table-note"><span class="i-ko">합계 44개 도구. archive-tools는 「고문서 한 장」 코퍼스(748건) 가운데 전시·체험용 200편 726건을 서비스합니다. 채널 43 = 국내 20 · 국외 21 · 자체 2 (서버 채널 목록 실측, 2026-12-04).</span><span class="i-en">44 tools in total. archive-tools serves 726 documents across 200 volumes from a 748-document corpus. 43 channels = 20 domestic, 21 overseas, 2 own services (read from the server’s channel list, 4 Dec 2026).</span></p>
+      <p class="table-note"><span class="i-ko">합계 45개 도구. archive-bm-tools의 12번째가 다건 일괄 판정 <b>bm_batch_judge</b>(50건 0.30초)입니다. archive-tools는 「고문서 한 장」 코퍼스(748건) 가운데 전시·체험용 200편 726건을 서비스합니다. 채널 43 = 국내 20 · 국외 21 · 자체 2 (서버 채널 목록 실측, 2026-12-04).</span><span class="i-en">45 tools in total; the twelfth on archive-bm-tools is the batch judge <b>bm_batch_judge</b> (50 rows in 0.30 s). archive-tools serves 726 documents across 200 volumes from a 748-document corpus. 43 channels = 20 domestic, 21 overseas, 2 own services (read from the server’s channel list, 4 Dec 2026).</span></p>
     </div>
   </section>
 
@@ -571,21 +572,21 @@
       <div class="doc-sheet reveal">
         <div class="ds-copy">
           <p class="ds-kicker"><span class="i-ko">현장 배포 · A4 한 장</span><span class="i-en">For the room · one A4 page</span></p>
-          <h3><span class="i-ko">📄 발제 1장 요약서 (.doc)</span><span class="i-en">📄 One-page talk sheet (.doc)</span></h3>
-          <p class="ds-body"><span class="i-ko">발표 순서 그대로, 일곱 슬라이드를 일곱 줄로 줄인 한 장입니다. 도구 3종의 수치와 접속 주소, 12-05 Opus 5.5 470회 실호출, 세 쟁점의 ‘정한 것 / 못 정한 것’, 토론 질문 6개, 현장 QR 주소가 들어갑니다. 인쇄해 나눠 드려도 됩니다.</span><span class="i-en">Seven slides reduced to seven lines, in the order of the talk: figures and addresses for the three servers, the 470 Opus 5.5 calls of 5 December, what is settled and what is not on each of the three issues, six questions for the room, and the QR addresses. Print it and hand it round.</span></p>
-          <button class="btn btn-gold" type="button" data-doc-download>
-            <span class="i-ko">📄 .doc 내려받기</span><span class="i-en">Download the .doc</span>
+          <h3><span class="i-ko">🖨 A4 1쪽 핸드아웃 (PDF)</span><span class="i-en">🖨 One-page A4 handout (PDF)</span></h3>
+          <p class="ds-body"><span class="i-ko">두 주제를 한 장에 담았습니다. ① 세 서버의 도구 수·규모·검증·접속 주소, ② 지켜 온 네 가지 원칙과 Opus 5.5 470회 실호출, ③ 저작권·정확성·망분리에서 ‘정한 것 / 못 정한 것’, ④ 현장 QR 4종과 MCP 주소, 그리고 28곳 A+ · 저서 10권 582쪽 같은 최신 숫자까지. 인쇄해 나눠 드려도 되고, 발표 뒤 참석자가 그대로 스캔해 열 수 있습니다.</span><span class="i-en">Both sessions on one sheet: tool counts, scale, verification and endpoints for the three servers; the four rules and the 470 Opus 5.5 calls; what is settled and what is not on copyright, accuracy and air gaps; four QR codes with the MCP addresses — plus the latest figures, 28 pages at A+ and ten volumes at 582 pages. Print it and hand it round, or let people scan it after the talk.</span></p>
+          <a class="btn btn-gold" href="assets/docs/public-ax-handout-20261218.pdf" download data-handout-link>
+            <span class="i-ko">🖨 핸드아웃 내려받기 (PDF)</span><span class="i-en">Download the handout (PDF)</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 19h14"/></svg>
-          </button>
-          <p class="ds-note"><span class="i-ko">이 파일은 지금 이 브라우저가 직접 만듭니다 — 서버로 보내는 내용은 <b>0건</b>입니다. 발표 중이거나 오프라인에서도 눌러 바로 받을 수 있고, 받은 뒤 화면 언어(KO/EN)에 맞춰 내용이 바뀝니다.</span><span class="i-en">This file is built by the browser you are holding — <b>nothing is sent to a server</b>. It works mid-presentation and offline, and follows the page language (KO/EN) you are reading.</span></p>
+          </a>
+          <p class="ds-note"><span class="i-ko">A4 한 장 · 인쇄 여백까지 맞춰 두었습니다. 화면 언어에 맞춰 국문판 / 영문판이 열립니다. 옛 방식의 <b>.doc</b> 요약서도 필요하면 <button class="linkish" type="button" data-doc-download>여기서</button> 바로 만들 수 있습니다 — 그 파일은 이 브라우저가 만들고 서버로 보내는 내용은 <b>0건</b>입니다.</span><span class="i-en">One A4 page, margins included; the Korean or English edition opens with the page language. The older <b>.doc</b> sheet is still one click away <button class="linkish" type="button" data-doc-download>here</button> — that file is built by this browser, with <b>nothing sent to a server</b>.</span></p>
         </div>
         <ol class="ds-list">
           <li><b>01</b><span><span class="i-ko">표지 — UC137 · 12.18(금) 13:00–18:00 · 스페이스쉐어 서울역3센터</span><span class="i-en">Cover — UC137 · 18 Dec, 13:00–18:00 · SpaceShare Seoul Station 3</span></span></li>
           <li><b>02</b><span><span class="i-ko">두 자리 — 경험 나눔(#t/56) · 고민 상담(#t/58), 각 30분</span><span class="i-en">Two sessions — sharing (#t/56) and clinic (#t/58), 30 min each</span></span></li>
-          <li><b>03</b><span><span class="i-ko">발제 ① — MCP 3종 44개 도구 · Opus 5.5 470회(성공률 100%) · 200편 전수 해설 · 270건 교차검증</span><span class="i-en">Talk 1 — 44 tools across three MCPs · 470 Opus 5.5 calls (100%) · 200 volumes · 270 cross-checks</span></span></li>
+          <li><b>03</b><span><span class="i-ko">발제 ① — MCP 3종 45개 도구 · Opus 5.5 470회(성공률 100%) · 200편 전수 해설 · 270건 교차검증</span><span class="i-en">Talk 1 — 45 tools across three MCPs · 470 Opus 5.5 calls (100%) · 200 volumes · 270 cross-checks</span></span></li>
           <li><b>04</b><span><span class="i-ko">원칙 · 배포 — 원문 불변 · 모르면 모른다고 · 읽기 전용 · 같은 질문 같은 답 / 빌더 v1.0 운영 중</span><span class="i-en">Rules · deploy — source untouched · “don’t know” is an answer · read-only · same answer / builder v1.0 live</span></span></li>
           <li><b>05</b><span><span class="i-ko">발제 ② — 저작권 · 정확성 · 망분리, 각각 정한 것과 못 정한 것 / 해법 사례 셋</span><span class="i-en">Talk 2 — copyright, accuracy, air gap: settled and open, with three working cases</span></span></li>
-          <li><b>06</b><span><span class="i-ko">현장 자료 — QR 3종 · 43채널 상태판 주소 · MCP 엔드포인트</span><span class="i-en">Materials — three QR codes, the 43-channel board, MCP endpoints</span></span></li>
+          <li><b>06</b><span><span class="i-ko">현장 자료 — A4 핸드아웃 PDF · QR 4종 · 43채널 상태판 · MCP 엔드포인트</span><span class="i-en">Materials — A4 handout PDF, four QR codes, the 43-channel board, MCP endpoints</span></span></li>
           <li><b>07</b><span><span class="i-ko">마무리 — 한 문장과 연락처, 토론 질문 6개</span><span class="i-en">Close — one sentence, contact, six questions</span></span></li>
         </ol>
       </div>
@@ -631,6 +632,7 @@
           <li><b>archive-bm-tools · MCP</b><code>https://archive-bm-tools-mcp.vercel.app/api/mcp</code><button class="copy-url" type="button" data-copy-url="https://archive-bm-tools-mcp.vercel.app/api/mcp"><span class="i-ko">복사</span><span class="i-en">Copy</span></button></li>
           <li><b>archive-bm-tools · 1클릭 체험 3종</b><code>https://archive-bm-tools-web.archives.ai.kr/promo/#demo</code><a href="https://archive-bm-tools-web.archives.ai.kr/promo/#demo" target="_blank" rel="noopener"><span class="i-ko">열기</span><span class="i-en">Open</span> ↗</a></li>
           <li><b>Be My Agent · v1.0 health</b><code>https://archive-tools-7cf830.agent.be-myagent.ai/health</code><a href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener"><span class="i-ko">열기</span><span class="i-en">Open</span> ↗</a></li>
+          <li><b><span class="i-ko">A4 핸드아웃 · PDF</span><span class="i-en">A4 handout · PDF</span></b><code>changgi.archives.ai.kr/assets/docs/public-ax-handout-20261218.pdf</code><a href="assets/docs/public-ax-handout-20261218.pdf" download data-handout-link><span class="i-ko">내려받기</span><span class="i-en">Download</span></a></li>
           <li><b><span class="i-ko">행사 안내</span><span class="i-en">Event page</span></b><code>https://uc261218.pubax.org</code><a href="https://uc261218.pubax.org" target="_blank" rel="noopener"><span class="i-ko">열기</span><span class="i-en">Open</span> ↗</a></li>
         </ul>
         <p class="link-note"><span class="i-ko">MCP 주소는 클라이언트(Claude·Cursor·빌더)에 붙여 넣는 POST 엔드포인트입니다. 브라우저 주소창에 열면 405가 나옵니다 — 1분 체험실이나 연결 안내에서 여십시오.</span><span class="i-en">MCP addresses are POST endpoints for a client (Claude, Cursor, the builder). Opening one in a browser returns 405 — use the studio or the connection cards instead.</span></p>
@@ -659,7 +661,7 @@
           <dd><a href="https://changgi.archives.ai.kr/" target="_blank" rel="noopener">changgi.archives.ai.kr</a></dd>
           <dt><span class="i-ko">문의</span><span class="i-en">Contact</span></dt>
           <dd><a href="mailto:warpies@gmail.com">warpies@gmail.com</a></dd>
-          <p class="cc-note"><span class="i-ko">수치는 2026-12-04(도구 3종)와 12-05(Opus 5.5 실호출 470회)에 각 저장소의 테스트·실호출로 확인한 값입니다. 세션 시간·순서는 12.11 편성 발표로 확정됩니다. 이 페이지는 개인 연락처로 이메일만 표기합니다.</span><span class="i-en">Figures were verified by each repository’s tests and live calls on 4 December (the three servers) and 5 December (470 Opus 5.5 calls) 2026. Session times and order are confirmed with the 11 December programme. Only an email address is published here.</span></p>
+          <p class="cc-note"><span class="i-ko">수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 실호출 470회)·12-07(도구 12종·ui-craft v1.2)에 각 저장소의 테스트·실호출로 확인한 값입니다. 세션 시간·순서는 12.11 편성 발표로 확정됩니다. 이 페이지는 개인 연락처로 이메일만 표기합니다.</span><span class="i-en">Figures were verified by each repository’s tests and live calls on 4 December (the three servers), 5 December (470 Opus 5.5 calls) and 7 December (twelve tools, ui-craft v1.2) 2026. Session times and order are confirmed with the 11 December programme. Only an email address is published here.</span></p>
         </dl>
       </aside>
     </div>
@@ -693,11 +695,11 @@
     </nav>
     <div class="foot-meta">
       <p class="foot-title"><span class="i-ko">출처 · 버전</span><span class="i-en">Sources · version</span></p>
-      <p><span class="i-ko">출처 — 국가기록원 기록물관리기준표, 옛 문서 726건, 각 저장소의 테스트·실호출 기록(2026-12-04·12-05)</span><span class="i-en">Sources — National Archives records schedules, 726 old documents, and each repository’s tests and live calls (4–5 December 2026)</span></p>
-      <p>버전 <code>v1.1.0</code> · <span class="i-ko">최종 갱신</span><span class="i-en">Last updated</span> 2026-12-05</p>
+      <p><span class="i-ko">출처 — 국가기록원 기록물관리기준표, 옛 문서 726건, 각 저장소의 테스트·실호출 기록(2026-12-04·05·07), ui-craft v1.2 감사(12-07)</span><span class="i-en">Sources — National Archives records schedules, 726 old documents, each repository’s tests and live calls (4, 5 and 7 December 2026), and the ui-craft v1.2 audit (7 December)</span></p>
+      <p>버전 <code>v1.2.0</code> · <span class="i-ko">최종 갱신</span><span class="i-en">Last updated</span> 2026-12-07</p>
       <p><b>© 2026 송창기</b> · All rights reserved.</p>
     </div>
-    <p class="foot-legal"><span class="i-ko">공공AX 언컨퍼런스 2026 · UC137 현장 발제 허브. 이 페이지의 모든 수치는 2026-12-04 실측이며, 수상·선정은 확정된 것만 표기합니다. 세션 편성은 12.11 발표 예정입니다.</span><span class="i-en">Public AX Unconference 2026 · UC137 talk hub. All figures were measured on 4 December 2026; awards are listed only once confirmed. The programme is announced on 11 December.</span></p>
+    <p class="foot-legal"><span class="i-ko">공공AX 언컨퍼런스 2026 · UC137 현장 발제 허브. 수치는 2026-12-04·05·07 실측이며, 수상·선정은 확정된 것만 표기합니다. 세션 편성은 12.11 발표 예정입니다.</span><span class="i-en">Public AX Unconference 2026 · UC137 talk hub. Figures were measured on 4, 5 and 7 December 2026; awards are listed only once confirmed. The programme is announced on 11 December.</span></p>
   </div>
 </footer>
 
