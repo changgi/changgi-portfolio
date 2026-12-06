@@ -90,6 +90,14 @@
     syncTheme();
     syncPresent();
     syncHandout();
+    syncPlaceholders();
+  }
+  /* 입력 칸 안내문(placeholder)도 화면 언어를 따른다 — CSS로는 바꿀 수 없어 값을 직접 넣는다 */
+  function syncPlaceholders() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-ph-ko]')).forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-ph-en') : el.getAttribute('data-ph-ko');
+      if (v) el.setAttribute('placeholder', v);
+    });
   }
   /* 현장 배포 PDF — 화면 언어에 맞춰 국문판·영문판을 고른다 */
   function syncHandout() {
