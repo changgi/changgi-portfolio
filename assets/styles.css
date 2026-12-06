@@ -1484,3 +1484,46 @@ button.chip,button.bopt,.livebar-btn{min-height:44px;display:inline-flex;align-i
   .foot-links a{min-width:44px}
   .lang-toggle button,.theme-toggle{min-width:44px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   Claude 웹세션 아카이브 10선 (2026.12.06 공개 전환)
+   카탈로그 안에서 핵심 12개와 구분되는 별도 블록 — 자체 분야 칩
+   ══════════════════════════════════════════════════════════════════ */
+.ws-block{margin:60px 0 0;padding-top:44px;border-top:1px solid var(--line)}
+.ws-head{max-width:860px;min-width:0}
+.ws-no{
+  display:flex;align-items:center;gap:9px;margin:0 0 13px;
+  font-size:11.5px;letter-spacing:.15em;color:var(--gold);line-height:1.6;
+}
+.ws-no::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.55;flex:0 0 auto}
+.ws-title{
+  margin:0 0 14px;font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);font-weight:600;
+  line-height:1.34;letter-spacing:-.022em;color:var(--text);
+}
+.ws-desc{margin:0 0 24px;font-size:15px;line-height:1.85;color:var(--muted)}
+.ws-desc b{color:var(--text-2);font-weight:600}
+.ws-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.ws-chip{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:-.005em;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  padding:8px 15px;border:1px solid var(--line);background:transparent;color:var(--text-2);
+  border-radius:999px;transition:border-color .2s ease,color .2s ease,background .2s ease;white-space:nowrap;
+}
+.ws-chip:hover{border-color:var(--gold);color:var(--gold-2)}
+.ws-chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ws-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14110f}
+html[data-theme="light"] .ws-chip[aria-pressed="true"]{color:#fdf9ef}
+.ws-count{font-size:10.5px;opacity:.72;font-variant-numeric:tabular-nums}
+.ws-card .cat-desc{margin-bottom:14px}
+.ws-none{margin:22px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.ws-none[hidden]{display:none}
+.ws-foot{
+  margin:22px 0 0;padding-top:15px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;line-height:1.8;color:var(--muted-2);
+}
+@media (max-width:560px){
+  .ws-block{margin-top:44px;padding-top:34px}
+  .ws-title{font-size:22px}
+  .ws-desc{margin-bottom:20px;line-height:1.8}
+  .ws-chip{font-size:12px;padding:7px 12px}
+}

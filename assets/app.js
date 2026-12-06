@@ -1034,6 +1034,45 @@
   /* ── 라이브 서비스 상태 점검 ───────────
      방문자 브라우저가 카드의 data-live 주소로 직접 요청해 응답 코드와
      배포 시각(Last-Modified)을 읽습니다. 서버도 GitHub API도 쓰지 않습니다. */
+  /* ── Claude 웹세션 아카이브 10선 — 분야 칩 필터 ─────────── */
+  var wsGrid = document.getElementById('wsGrid');
+  if (wsGrid) {
+    var wsCards = Array.prototype.slice.call(wsGrid.querySelectorAll('.ws-card'));
+    var wsChips = Array.prototype.slice.call(document.querySelectorAll('.ws-chip'));
+    var wsNone = document.getElementById('wsNone');
+
+    /* 개수는 화면의 카드에서 센다 — 손으로 적은 숫자와 어긋나지 않도록 */
+    wsChips.forEach(function (b) {
+      var key = b.getAttribute('data-ws-field');
+      var n = key === 'all' ? wsCards.length : wsCards.filter(function (c) {
+        return c.getAttribute('data-ws-field') === key;
+      }).length;
+      var slot = b.querySelector('[data-ws-count]');
+      if (slot) slot.textContent = n;
+    });
+
+    function applyWs(key) {
+      var shown = 0;
+      wsCards.forEach(function (c) {
+        var on = key === 'all' || c.getAttribute('data-ws-field') === key;
+        if (on) { c.removeAttribute('hidden'); shown++; }
+        else { c.setAttribute('hidden', ''); }
+      });
+      wsChips.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-ws-field') === key));
+      });
+      if (wsNone) {
+        if (shown) wsNone.setAttribute('hidden', '');
+        else wsNone.removeAttribute('hidden');
+      }
+    }
+
+    wsChips.forEach(function (b) {
+      b.addEventListener('click', function () { applyWs(b.getAttribute('data-ws-field')); });
+    });
+    applyWs('all');
+  }
+
   var liveBtn = document.getElementById('liveCheckBtn');
   var liveList = document.getElementById('livePulse');
   var liveCards = Array.prototype.slice.call(document.querySelectorAll('.cat-card[data-live]'));
