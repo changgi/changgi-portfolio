@@ -19,8 +19,8 @@
     {
       k: 'kofiu-harness',
       ko: '0바이트 업무 하네스 — 망분리 금융 분석', en: 'Zero-byte work harness — air-gapped analysis',
-      kf: 'R1~R13 · 회귀 417/417 · 외부 전송 0 B',
-      ef: 'R1–R13 · 417/417 tests · 0 B sent out',
+      kf: 'R1~R13 · 회귀 417/417 · 프롬프트 12종 워크북(.doc)',
+      ef: 'R1–R13 · 417/417 tests · 12-prompt workbook (.doc)',
       u: 'https://kofiu.archives.ai.kr/harness/'
     },
     {
@@ -47,8 +47,8 @@
     {
       k: 'global-archive',
       ko: 'Europeana 47개국 연구 동향 모니터', en: 'Europeana research monitor, 47 countries',
-      kf: '6,336만 건 · 71회 API · 연구 바구니 .bib/.ris/.doc',
-      ef: '63.4M records · 71 API calls · research basket (.bib/.ris/.doc)',
+      kf: '6,336만 건 · 71회 API · 소장처 8곳 가이드·수집 계획서(.doc)',
+      ef: '63.4M records · 71 API calls · 8 holding guides, collection plan (.doc)',
       u: 'https://changgi.github.io/global-archive-research-monitor/'
     },
     {
@@ -61,15 +61,15 @@
     {
       k: 'project-eun',
       ko: '은평구시설관리공단 20년 기관변천사', en: 'Eunpyeong facilities corporation — 20 years',
-      kf: '연혁 24건 · 5단계 · 3형식 인용·키워드 30(12.06)',
-      ef: '24 milestones · 5 phases · three citation formats, 30 keywords (6 Dec)',
+      kf: '연혁 24건 · 5단계 · 발표 대본(.doc)·기념일 11건(.ics)',
+      ef: '24 milestones · 5 phases · speaking script (.doc), 11 anniversaries (.ics)',
       u: 'https://changgi.github.io/project-eun/'
     },
     {
       k: 'nara-ai-project',
       ko: '국가기록물 AI 11단계 파이프라인', en: 'National records AI — eleven-stage pipeline',
-      kf: '11단계 · MCP 47도구 · 사유×보존 8×7 교차·통합 브리핑(.doc)',
-      ef: '11 stages · 47 MCP tools · 8×7 reason/retention cross table, briefing (.doc)',
+      kf: '11단계 · MCP 47도구 · 일정 12건(.ics)·인수인계 매뉴얼(.doc)',
+      ef: '11 stages · 47 MCP tools · 12 events (.ics), handover manual (.doc)',
       u: 'https://changgi.github.io/nara-ai-project/'
     },
     {
@@ -248,6 +248,38 @@
       ko2: 'localStorage 200건까지 누적, GUID 중복 차단, 바구니 조작 중 외부 요청 0건. CI 6/6·디자인 17선 100.0 A+.',
       en2: 'Holds up to 200 records in localStorage, blocks duplicate GUIDs, and makes no outbound request while in use. CI 6/6, design audit 100.0 A+.',
       c: '75a670b'
+    },
+    {
+      n: 'global-archive', at: '08:44–09:00',
+      ko: '소장처 8곳 열람·복제 가이드와 「수집·활용 계획서(.doc)」',
+      en: 'Access and reproduction guides for eight holding institutions and a collection and use plan (.doc)',
+      ko2: '소장기관 자동 판별·권리 판독표, 계획서 9개 절·결재란·A4 2.9쪽·16,616B. CI 6/6·링크 26개 점검·100.0 A+.',
+      en2: 'Holders recognised automatically with a rights key; the plan has nine sections, a sign-off block, 2.9 A4 pages, 16,616 bytes. CI 6/6, 26 links checked, 100.0 A+.',
+      c: '9f69707'
+    },
+    {
+      n: 'nara-ai-project', at: '09:00–09:02',
+      ko: '이관·평가 일정 12건 캘린더(.ics)와 처리과 인수인계 매뉴얼(.doc)',
+      en: 'A twelve-event transfer and appraisal calendar (.ics) and a handover manual (.doc)',
+      ko2: '7일·1일 전 알림 24개, CRLF 406줄·최장 73옥텟, icalendar 파싱. 매뉴얼 A4 5쪽·25,419B, HITL 승인 시 미확정 20→16건·이관 가능 0→1건으로 갱신.',
+      en2: '24 alerts at seven and one day before, 406 CRLF lines, longest 73 octets, parsed by icalendar. The manual runs five A4 pages, 25,419 bytes, and updates from 20 to 16 open items and 0 to 1 transferable on approval.',
+      c: '7a7c332'
+    },
+    {
+      n: 'project-eun', at: '09:09–09:12',
+      ko: '5단계 발표 대본(.doc, A4 6쪽)과 기념일 11건 캘린더(.ics)',
+      en: 'A five-stage speaking script (.doc, six A4 pages) and eleven anniversary events (.ics)',
+      ko2: 'Q&A 10문항·KCI 출처 14건, 검색·필터 연동·KO/EN. 기념일은 RRULE YEARLY·75옥텟 폴딩·UID 고정. 회귀 42/42 + 신규 53/53.',
+      en2: 'Ten anticipated questions and fourteen KCI sources, tied to search and filters, in Korean and English. Anniversaries use RRULE YEARLY, 75-octet folding and fixed UIDs. Regression 42/42 plus 53 new checks.',
+      c: '825af30 · 8462bb1'
+    },
+    {
+      n: 'kofiu-ai-lecture-2026', at: '09:28–09:32',
+      ko: '프롬프트 12종 워크북과 Q&A 모범답안집(.doc, A4 16쪽)',
+      en: 'A twelve-prompt workbook with 21 model answers (.doc, 16 A4 pages)',
+      ko2: '부서 6 × 난이도 3 필터·전문 복사, 데이터 등급·망분리 주의 6·Q&A 21·체크 8, 한글용 .doc·인쇄 미리보기, 0 B. 신규 119/119·하네스 417/417.',
+      en2: 'Six fields × three levels with full-text copy; data grades, six air-gap cautions, 21 questions and eight checks, a Hangul-specific .doc and print preview, 0 B. New checks 119/119, harness 417/417.',
+      c: '9cf8089'
     }
   ];
 
@@ -396,8 +428,8 @@
     }).join('') + '</tr><tr>' + kpi.slice(3).map(function (k) {
       return '<td><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></td>';
     }).join('') + '</tr></table>');
-    g.push('<p class="body">' + esc(L('2026-12-06 새벽(02:13–02:36 KST)에 세 서비스가 인용·교차·바구니를 더했습니다. 아래 세 줄이 이 브리핑을 만든 날의 마지막 작업입니다.',
-      'In the small hours of 6 December 2026 (02:13–02:36 KST) three services gained citation, cross-tabulation and a research basket — the last work done on the day this briefing was made.')) + '</p>');
+    g.push('<p class="body">' + esc(L('2026-12-06 새벽(02:13–02:36 KST)과 오전(08:44–09:32 KST)에 일곱 서비스가 인용·교차·바구니와 문서·캘린더를 더했습니다. 아래 일곱 줄이 이 브리핑을 만든 날의 마지막 작업입니다.',
+      'In the small hours (02:13–02:36 KST) and the morning (08:44–09:32 KST) of 6 December 2026 seven services gained citation, cross-tabulation and a research basket, then documents and calendars — the last work done on the day this briefing was made.')) + '</p>');
     g.push('<table class="t keep"><colgroup><col style="width:18%"><col style="width:34%"><col style="width:36%"><col style="width:12%"></colgroup>');
     g.push('<tr><th>' + esc(L('서비스 · 시각', 'Service · time')) + '</th><th>' + esc(L('추가한 기능', 'Added')) + '</th><th>' + esc(L('검증', 'Checked')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
     NEW.forEach(function (k) {

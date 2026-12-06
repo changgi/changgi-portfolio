@@ -1,11 +1,11 @@
 /* 송창기 포트폴리오 — 「📄 포트폴리오·성과 요약서(.doc)」
    A4 공문서형 .doc(Word 호환 HTML · WordprocessingML 설정)을 브라우저 안에서만 만듭니다.
-   UTF-8 BOM · 외부 전송 0건 · 한국어/영어 화면 언어에 맞춰 생성. 2026.12.05 */
+   UTF-8 BOM · 외부 전송 0건 · 한국어/영어 화면 언어에 맞춰 생성. 2026.12.06 */
 (function () {
   'use strict';
 
-  var STAMP = '20261205';
-  var DOC_NO = 'PORT-2026-1205-01';
+  var STAMP = '20261206';
+  var DOC_NO = 'PORT-2026-1206-01';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
 
@@ -22,8 +22,8 @@
       n: 'kofiu-harness',
       ko: '0바이트 업무 하네스 — 망분리 금융 분석',
       en: 'Zero-byte work harness — air-gapped analysis',
-      kf: 'R1~R13 · 회귀 417/417 · 외부 전송 0 B',
-      ef: 'R1–R13 · 417/417 tests · 0 B sent out',
+      kf: 'R1~R13 · 회귀 417/417 · 프롬프트 12종 워크북(.doc)',
+      ef: 'R1–R13 · 417/417 tests · 12-prompt workbook (.doc)',
       u: 'https://kofiu.archives.ai.kr/harness/'
     },
     {
@@ -54,8 +54,8 @@
       n: 'global-archive-research-monitor',
       ko: 'Europeana 47개국 연구 동향 모니터',
       en: 'Europeana research monitor, 47 countries',
-      kf: '6,336만 건 · 71회 API · 비교 CSV·KCI·RIS 인용',
-      ef: '63.4M records · 71 API calls · comparison CSV, KCI/RIS citations',
+      kf: '6,336만 건 · 71회 API · 소장처 8곳 가이드·수집 계획서(.doc)',
+      ef: '63.4M records · 71 API calls · 8 holding guides, collection plan (.doc)',
       u: 'https://changgi.github.io/global-archive-research-monitor/'
     },
     {
@@ -70,16 +70,16 @@
       n: 'project-eun',
       ko: '은평구시설관리공단 20년 기관변천사',
       en: 'Eunpyeong facilities corporation — 20 years',
-      kf: '연혁 24건 · 5단계 · KO/EN·CSV',
-      ef: '24 milestones · 5 phases · KO/EN, CSV',
+      kf: '연혁 24건 · 5단계 · 발표 대본(.doc)·기념일 11건(.ics)',
+      ef: '24 milestones · 5 phases · speaking script (.doc), 11 anniversaries (.ics)',
       u: 'https://project-eun.vercel.app'
     },
     {
       n: 'nara-ai-project',
       ko: '국가기록물 AI 11단계 파이프라인',
       en: 'National records AI — eleven-stage pipeline',
-      kf: '11단계 · MCP 47도구 · HITL 4게이트',
-      ef: '11 stages · 47 MCP tools · 4 HITL gates',
+      kf: '11단계 · MCP 47도구 · 일정 12건(.ics)·인수인계 매뉴얼(.doc)',
+      ef: '11 stages · 47 MCP tools · 12 events (.ics), handover manual (.doc)',
       u: 'https://changgi.github.io/nara-ai-project/'
     },
     {
@@ -149,6 +149,50 @@
       ko2: '판정 목록의 부분공개·비공개·열람제한 문서를 골라 제9조 제1항 각 호 불복 사유와 제14조 분리공개, 제18조 제2항 심의회 요지를 자동 작성. 결정 통지일로부터 제18조 제1항 30일 기한을 D-day로 계산하고 경과 시 경고. 시행규칙 별지 제9호서식 구성의 A4 .doc(처리기간 7일·연장 규정 포함). 중앙부처·교육청·지자체 프리셋은 누를 때마다 다른 기관 예시를 채운다.',
       en2: 'Choose a partial, closed or access-restricted document from the review list and the objection fills in the ground for that Article 9(1) exemption, the Article 14 severability wording and the Article 18(2) committee request. The notification date is counted against the 30-day limit in Article 18(1) as a D-day, with a warning once passed, and the A4 .doc follows the form in the enforcement rules (seven-day decision period and its extension). Ministry, education office and local government presets each fill a different example.',
       u: 'https://changgi.github.io/open-go-kr-archive/#verdict'
+    }
+  ];
+
+  /* 2026-12-06 오전 08:44–09:32 — 네 서비스에 더해진 문서·캘린더 */
+  var MORNING = [
+    {
+      n: 'global-archive-research-monitor',
+      at: '08:44–09:00',
+      c: '9f69707',
+      ko: '소장처 8곳 열람·복제 가이드와 수집·활용 계획서(.doc)',
+      en: 'Access and reproduction guides for eight holding institutions, and a collection and use plan (.doc)',
+      ko2: 'Europeana·Gallica/BnF·Deutsche Fotothek·BSB·영국도서관·미의회도서관·스웨덴 세계문화박물관·덴마크 왕립도서관. 원문 열람 경로, 복제 상품·요금·소요·연락처, 권리 표기(open·cc0·cc-by·cc-by-nc·restricted) 판독표. 계획서는 9개 절·결재란·16,616B·UTF-8 BOM·A4 2.9쪽, 대상 건수·무료 복제·추정 비용 미리보기, 생성 중 네트워크 요청 0건. CI 6/6 · 17선 100.0 A+ · 링크 26개 점검.',
+      en2: 'Europeana, Gallica/BnF, Deutsche Fotothek, BSB, the British Library, the Library of Congress, the Swedish museums of world culture and the Royal Danish Library. Each card gives the route to the original, reproduction products, prices, lead times and contacts, with a quick rights key (open, CC0, CC BY, CC BY-NC, restricted, unmarked). The plan has nine sections and a sign-off block, 16,616 bytes, UTF-8 BOM, 2.9 A4 pages, with a preview of case count, free reproductions and estimated cost and no network request while it is made. CI 6/6, design audit 100.0 A+, 26 links checked.',
+      u: 'https://changgi.github.io/global-archive-research-monitor/#guides'
+    },
+    {
+      n: 'nara-ai-project',
+      at: '09:00–09:02',
+      c: '7a7c332',
+      ko: '이관·평가 일정 12건 캘린더(.ics)와 처리과 인수인계 매뉴얼(.doc)',
+      en: 'A twelve-event transfer and appraisal calendar (.ics) and a handover manual (.doc)',
+      ko2: '일정 12건에 7일 전·1일 전 알림 2종(VALARM 24개), UTF-8·CRLF 406줄·최장 73옥텟, icalendar 파싱 성공, 15,910B. 매뉴얼은 인계 목록·G1~G4 미확정 대기·법정 기한 12건(D-day)·6단계 절차·서명·결재란을 A4 5쪽에 담고, HITL에서 G1~G4 승인 시 미확정 20→16건·이관 가능 0→1건으로 갱신. 25,419B·UTF-8 BOM. 17선 라이브 100.0 A+.',
+      en2: 'Twelve events each carry two alerts, seven days and one day before (24 VALARMs), UTF-8 with 406 CRLF lines, the longest 73 octets, parsed successfully by icalendar, 15,910 bytes. The manual carries the handover list, the G1–G4 items still open, twelve statutory deadlines as D-days, the six-step procedure and signature and sign-off blocks on five A4 pages; approving G1–G4 in the gate updates it from 20 to 16 open items and from 0 to 1 transferable. 25,419 bytes, UTF-8 BOM. Live design audit 100.0 A+.',
+      u: 'https://changgi.github.io/nara-ai-project/#batch'
+    },
+    {
+      n: 'project-eun',
+      at: '09:09–09:12',
+      c: '825af30 · 8462bb1',
+      ko: '연혁 5단계 발표 대본(.doc, A4 6쪽)과 기념일 11건 캘린더(.ics)',
+      en: 'A five-stage speaking script (.doc, six A4 pages) and eleven anniversary events (.ics)',
+      ko2: '단계마다 핵심 포인트 3개·발표 멘트·화면 한 줄, 예상 질문 10문항, KCI 출처 14건, 문서번호 EUN-ONB. 화면의 검색·필터를 그대로 따라 수록 건수·파일명이 바뀌고 KO/EN 모두 발급. 기념일 11건은 RRULE YEARLY·75옥텟 폴딩·UID 고정, icalendar·dateutil로 2026·2027 발생 확인. 회귀 42/42 + 신규 53/53, 17선 100.0 A+.',
+      en2: 'Every phase has three key points, a spoken script and one line for the screen, plus ten anticipated questions and fourteen KCI sources under document number EUN-ONB. Counts and file names follow the screen’s search and filters, and both Korean and English versions issue. The eleven anniversaries use RRULE YEARLY, 75-octet folding and fixed UIDs, checked with icalendar and dateutil for 2026 and 2027. Regression 42/42 plus 53 new checks, design audit 100.0 A+.',
+      u: 'https://changgi.github.io/project-eun/#timeline'
+    },
+    {
+      n: 'kofiu-ai-lecture-2026',
+      at: '09:28–09:32',
+      c: '9cf8089',
+      ko: '프롬프트 12종 워크북과 Q&A 모범답안집(.doc, A4 16쪽)',
+      en: 'A twelve-prompt workbook with 21 model answers (.doc, 16 A4 pages)',
+      ko2: '부서·업무 6갈래 × 난이도 3(입문 5분·실무 10~15분·심화 20분) 필터, 카드마다 전문 복사. 문서는 데이터 등급·망분리 주의 6·12종 전문·Q&A 21문항·체크리스트 8·부록, 한글용 .doc과 인쇄 미리보기 동시 제공, 외부 전송 0B. 신규 119/119 · 하네스 417/417 · 포털과 하네스 17선 100.0 A+.',
+      en2: 'Filtered by six fields and three levels (5-minute intro, 10–15-minute practice, 20-minute deep dive), each card with a full-text copy. The document covers data grades, six air-gap cautions, all twelve prompts, 21 questions, eight checks and an appendix, with a Hangul-specific .doc and a print preview, 0 B outbound. New checks 119/119, harness 417/417, portal and harness at 100.0 A+.',
+      u: 'https://kofiu.archives.ai.kr/prompts/#workbook'
     }
   ];
 
@@ -292,13 +336,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 12대 라이브 서비스 · 신간 4종 · 공모전·특강·발제 · 12.05 밤 4종',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 live services · 4 books · competition, lectures and talks · four additions on the night of 5 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 12대 라이브 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 live services · 4 books · competition, lectures and talks · three small-hours and four morning additions, 6 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-05 20:29</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 09:32</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -330,11 +374,12 @@
     }).join('') + '</tr></table>');
     g.push('<p class="body">' + esc(L('2,268회는 2026-12-05 08:24–12:38 KST에 archive-tools 라이브 에이전트를 네 차례로 나눠 호출한 누적이며 실패는 0건입니다. 417/417은 kofiu-harness의 회귀 시험이고, 외부 전송 0 B는 망분리·개인정보 0바이트 설계의 실측입니다.',
       'The 2,268 calls are the four rounds made to the archive-tools live agent between 08:24 and 12:38 KST on 5 December 2026, with no failures. 417/417 are the kofiu-harness regression tests, and 0 B is the measured outbound traffic of the air-gapped, zero-byte design.')) + '</p>');
+    g.push('<p class="body">' + esc(L('@@D17KO@@', '@@D17EN@@')) + '</p>');
 
     /* 3. 12대 라이브 서비스 */
     g.push('<h2 class="sec">3. ' + esc(L('12대 라이브 서비스', 'Twelve live services')) + '</h2>');
-    g.push('<p class="body">' + esc(L('아래 주소는 2026-12-05에 모두 HTTP 200으로 응답한 공개 화면입니다. 서비스별 수치는 각 저장소의 시험과 공개 화면에 적힌 값입니다.',
-      'Every address below answered HTTP 200 on 5 December 2026. Each figure is the one written in that repository’s tests and public screen.')) + '</p>');
+    g.push('<p class="body">' + esc(L('아래 주소는 2026-12-06에 모두 HTTP 200으로 응답한 공개 화면입니다. 서비스별 수치는 각 저장소의 시험과 공개 화면에 적힌 값입니다.',
+      'Every address below answered HTTP 200 on 6 December 2026. Each figure is the one written in that repository’s tests and public screen.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:22%"><col style="width:30%"><col style="width:25%"><col style="width:19%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('주소', 'Address')) + '</th></tr>');
     SERVICES.forEach(function (s, i) {
@@ -373,27 +418,40 @@
     });
     g.push('</table>');
 
-    /* 7. 확인 기준과 한계 */
-    g.push('<h2 class="sec">7. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 7. 12.06 오전 — 문서와 캘린더 네 가지 */
+    g.push('<h2 class="sec">7. ' + esc(L('2026-12-06 오전 — 문서와 캘린더 네 가지', 'Morning of 6 December — four documents and calendars')) + '</h2>');
+    g.push('<p class="body">' + esc(L('08:44–09:32 KST에 네 서비스가 화면의 값을 결재용 문서(.doc)와 캘린더(.ics)로 닫았습니다. 네 파일 모두 브라우저 안에서만 만들어져 생성 순간 외부 전송은 0건이고, .doc은 UTF-8 BOM을 붙였습니다. .ics는 icalendar 7.3.2·dateutil로 파싱해 일정과 반복·알림을 확인했습니다.',
+      'Between 08:44 and 09:32 KST four services closed their screens into documents for approval (.doc) and calendars (.ics). Each file is made only in the browser with nothing sent out as it is made, and every .doc carries a UTF-8 BOM. The .ics files were parsed with icalendar 7.3.2 and dateutil to check events, recurrence and alerts.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('추가한 기능', 'Added')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    MORNING.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    /* 8. 확인 기준과 한계 */
+    g.push('<h2 class="sec">8. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
-      g.push('<li>All figures were checked on 5 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
+      g.push('<li>All figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
       g.push('<li>“Live” means the public address answered and the described screen was present at that time. Availability can change without notice.</li>');
       g.push('<li>The 2,268 calls and 457,534 KRW spent are the builder’s measured balance and call logs at 23:47 KST on 5 December 2026; the remaining 142,466 KRW (23.7%, about 705 calls) is held for review calls until 11 December 15:00 KST.</li>');
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
       g.push('<li>The four night features (20:10–20:29 KST) are in commits d71d77f/bd945c9, 20923d5/4cf528b/70fe5ae, e7e5f08 and aacafe3/71a5d79; the distributions quoted are those the live panels drew for the unfiltered case list.</li>');
+      g.push('<li>The morning files are in commits 9f69707, 7a7c332, 825af30/8462bb1 and 9cf8089. The .ics files parsed under icalendar and dateutil; the .doc files were checked for UTF-8 BOM and WordprocessingML structure, but opening them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
     } else {
-      g.push('<li>모든 수치는 2026-12-05에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
+      g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
       g.push('<li>‘라이브’는 확인 시점에 공개 주소가 응답하고 설명한 화면이 실제로 있었음을 뜻합니다. 이후 가용성은 달라질 수 있습니다.</li>');
       g.push('<li>2,268회와 집행 457,534원은 2026-12-05 23:47 KST 빌더 실잔액·호출 기록 기준이고, 남은 142,466원(23.7%·약 705회분)은 12-11 15:00까지 심사용 호출로 남겨 두었습니다.</li>');
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
       g.push('<li>밤의 네 기능(20:10–20:29 KST)은 커밋 d71d77f·bd945c9, 20923d5·4cf528b·70fe5ae, e7e5f08, aacafe3·71a5d79에 있으며, 적은 분포는 라이브 패널이 필터 없는 사례 전체로 그린 값입니다.</li>');
+      g.push('<li>오전의 네 기능은 커밋 9f69707, 7a7c332, 825af30·8462bb1, 9cf8089에 있습니다. .ics는 icalendar·dateutil로 파싱했고, .doc은 UTF-8 BOM과 WordprocessingML 구성을 확인했지만 워드·한글 프로그램에서 여는 시험은 이 환경에서 하지 못했습니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
     }
     g.push('</ul>');
 
-    g.push('<p class="sig"><b>송창기</b><br>2026-12-05<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
+    g.push('<p class="sig"><b>송창기</b><br>2026-12-06<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
 
     g.push('</div></body></html>');
     return g.join('\n');
