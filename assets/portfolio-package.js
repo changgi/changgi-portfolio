@@ -114,7 +114,9 @@
         'WHAT IS IN THIS FOLDER',
         '  01  SongChanggi_Portfolio_Summary_' + STAMP + '.doc',
         '      Twelve core live services plus sixteen published web-session projects (28 public),',
-        '      four books, the competition, lectures and talks, and every addition of 5–6 December.',
+        '      four books, the competition, lectures and talks, and every addition of 5–6 December —',
+        '      including the night of 6 December: eight FIU portal pages, six Korean/English packages',
+        '      and one-page approval briefs in five records services.',
         '      Word-compatible HTML with a UTF-8 BOM.',
         '  02  28-services-catalog.csv',
         '      All 28 public services in one table: group, service, what it is, key figures,',
@@ -149,7 +151,7 @@
       '이 폴더에 든 것',
       '  01  송창기_포트폴리오_성과요약서_' + STAMP + '.doc',
       '      핵심 12대 라이브 서비스 + 웹세션 16선(공개 28개), 신간 4종, 공모전·강의·발제,',
-      '      12.05~12.06 새벽·오전·오후에 더한 기능을 담은 A4 공문서형 요약서(UTF-8 BOM).',
+      '      12.05~12.06 새벽·오전·오후·저녁·밤에 더한 기능을 담은 A4 공문서형 요약서(UTF-8 BOM).',
       '  02  28개-서비스-카탈로그.csv',
       '      28개 공개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
       '      UTF-8 BOM·CRLF, 엑셀에서 바로 열립니다.',
@@ -220,7 +222,7 @@
       'NOTE:' + (en
         ? 'Portfolio and results: records management, AI harnesses and MCP servers. Phone on request.'
         : '포트폴리오·성과 — 기록관리·AI 업무 하네스·MCP 서버. 전화번호는 요청 시 안내합니다.'),
-      'REV:2026-12-06T15:40:00+09:00',
+      'REV:2026-12-06T20:00:00+09:00',
       'END:VCARD',
       ''
     ].join('\r\n');

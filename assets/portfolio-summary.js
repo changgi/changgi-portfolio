@@ -56,7 +56,7 @@
       en: 'Europeana research monitor, 47 countries',
       kf: '6,336만 건 · 71회 API · 소장처 8곳 가이드·수집 계획서(.doc)',
       ef: '63.4M records · 71 API calls · 8 holding guides, collection plan (.doc)',
-      u: 'https://changgi.github.io/global-archive-research-monitor/'
+      u: 'https://global-archive.archives.ai.kr/'
     },
     {
       n: 'open-go-kr-archive',
@@ -64,7 +64,7 @@
       en: 'open.go.kr collection and disclosure review',
       kf: '112만 건 · 판정 5프리셋 · 청구서·이의신청서(.doc)',
       ef: '1.12M documents · 5 presets · request and objection (.doc)',
-      u: 'https://changgi.github.io/open-go-kr-archive/'
+      u: 'https://open-go-kr-archive.archives.ai.kr/'
     },
     {
       n: 'project-eun',
@@ -72,7 +72,7 @@
       en: 'Eunpyeong facilities corporation — 20 years',
       kf: '연혁 24건 · 2005–2025 연대 슬라이더 · 7파일 연구 패키지(.zip)',
       ef: '24 milestones · 2005–2025 year slider · seven-file research pack (.zip)',
-      u: 'https://project-eun.vercel.app'
+      u: 'https://project-eun.archives.ai.kr/'
     },
     {
       n: 'nara-ai-project',
@@ -80,7 +80,7 @@
       en: 'National records AI — eleven-stage pipeline',
       kf: '11단계 · MCP 47도구 · 일정 12건(.ics)·인수인계 매뉴얼(.doc)',
       ef: '11 stages · 47 MCP tools · 12 events (.ics), handover manual (.doc)',
-      u: 'https://changgi.github.io/nara-ai-project/'
+      u: 'https://nara-ai-project.archives.ai.kr/'
     },
     {
       n: 'archives-restore-kr',
@@ -88,7 +88,7 @@
       en: 'Archives restoration — before/after and budget',
       kf: '45사례 · KO/EN 전환 · 발주 문서 8종 대시보드',
       ef: '45 cases · KO/EN switch · eight-document dashboard',
-      u: 'https://changgi.github.io/archives-restore-kr/'
+      u: 'https://archives-restore-kr.archives.ai.kr/'
     },
     {
       n: 'korea-archive-marketplace',
@@ -96,7 +96,7 @@
       en: 'Records AI marketplace',
       kf: '플러그인 1 · 원격 MCP 3 · 스킬 11 · 도입 검토서(.doc)',
       ef: '1 plugin · 3 remote MCPs · 11 skills · review (.doc)',
-      u: 'https://changgi.github.io/korea-archive-marketplace/'
+      u: 'https://korea-archive-marketplace.archives.ai.kr/'
     },
     {
       n: 'insta-carousel-skill',
@@ -104,7 +104,7 @@
       en: 'From research to Instagram card news',
       kf: 'v1.2.0 · 실전 7세트 · 19파일 풀패키지(.zip) · 자가진단 3배지',
       ef: 'v1.2.0 · seven real sets · 19-file package (.zip) · three self-checks',
-      u: 'https://changgi.github.io/insta-carousel-skill/'
+      u: 'https://insta-carousel-skill.archives.ai.kr/'
     }
   ];
 
@@ -276,7 +276,7 @@
       en: 'Period, material and treatment bars for the 44 detailed restoration cases, plus a case summary report (.doc)',
       ko2: '일제강점기 17건(38.6%)·조선시대 12건(27.3%)·연대 미상 5건, 종이(지류) 38건(86.4%)·시청각 6건, 복원 22건(50.0%)·복원·복제 15건(34.1%) 등 7종. 검색·필터·연도 변경 시 분포와 보고서가 즉시 재계산되어 목록 건수와 일치. A4 .doc은 사례 목록·분포·핵심 기법·보존 의의, UTF-8 BOM, 브라우저 로컬 생성.',
       en2: 'Japanese colonial period 17 (38.6%), Joseon 12 (27.3%), five undated; paper 38 (86.4%), six audiovisual; seven treatments led by restoration 22 (50.0%) and restoration with duplication 15 (34.1%). Search, filters and year recalculate the bars and the report at once, matching the list. The A4 .doc carries the case list, the distribution, key treatments and preservation significance — UTF-8 BOM, made in the browser.',
-      u: 'https://changgi.github.io/archives-restore-kr/#timeline'
+      u: 'https://archives-restore-kr.archives.ai.kr/#timeline'
     },
     {
       n: 'global-archive-research-monitor',
@@ -286,7 +286,7 @@
       en: 'Two-query comparison CSV (UTF-8 BOM), one-click KCI, BibTeX and RIS citation on each record',
       ko2: '비교 요약 7행(총 건수·이미지 보유·소장국 수·최대 소장국·주 언어·핵심 연대·주 자료유형, 배수 포함)과 소장국·언어·연대·유형 네 표를 1~5구역 CSV로. 인용은 소장국·연도·데이터 제공기관·Europeana 레코드 URL을 담고, 카드의 120자 제목 대신 원제를 쓰며, 복사 시 버튼이 ✓로 바뀐다(클립보드 차단 시 폴백).',
       en2: 'A seven-row summary (total, records with images, number of holders, largest holder, main language, core period, main type, ratios included) and four tables for holders, languages, periods and types, as a five-section CSV. Citations carry the holder, year, data provider and Europeana record URL, use the full original title rather than the 120-character card title, and turn the button to ✓ on copy (with a fallback when the clipboard is blocked).',
-      u: 'https://changgi.github.io/global-archive-research-monitor/#live'
+      u: 'https://global-archive.archives.ai.kr/#live'
     },
     {
       n: 'open-go-kr-archive',
@@ -296,7 +296,7 @@
       en: 'An Article 18 objection generator (.doc) and quick institution presets',
       ko2: '판정 목록의 부분공개·비공개·열람제한 문서를 골라 제9조 제1항 각 호 불복 사유와 제14조 분리공개, 제18조 제2항 심의회 요지를 자동 작성. 결정 통지일로부터 제18조 제1항 30일 기한을 D-day로 계산하고 경과 시 경고. 시행규칙 별지 제9호서식 구성의 A4 .doc(처리기간 7일·연장 규정 포함). 중앙부처·교육청·지자체 프리셋은 누를 때마다 다른 기관 예시를 채운다.',
       en2: 'Choose a partial, closed or access-restricted document from the review list and the objection fills in the ground for that Article 9(1) exemption, the Article 14 severability wording and the Article 18(2) committee request. The notification date is counted against the 30-day limit in Article 18(1) as a D-day, with a warning once passed, and the A4 .doc follows the form in the enforcement rules (seven-day decision period and its extension). Ministry, education office and local government presets each fill a different example.',
-      u: 'https://changgi.github.io/open-go-kr-archive/#verdict'
+      u: 'https://open-go-kr-archive.archives.ai.kr/#verdict'
     }
   ];
 
@@ -310,7 +310,7 @@
       en: 'Access and reproduction guides for eight holding institutions, and a collection and use plan (.doc)',
       ko2: 'Europeana·Gallica/BnF·Deutsche Fotothek·BSB·영국도서관·미의회도서관·스웨덴 세계문화박물관·덴마크 왕립도서관. 원문 열람 경로, 복제 상품·요금·소요·연락처, 권리 표기(open·cc0·cc-by·cc-by-nc·restricted) 판독표. 계획서는 9개 절·결재란·16,616B·UTF-8 BOM·A4 2.9쪽, 대상 건수·무료 복제·추정 비용 미리보기, 생성 중 네트워크 요청 0건. CI 6/6 · 17선 100.0 A+ · 링크 26개 점검.',
       en2: 'Europeana, Gallica/BnF, Deutsche Fotothek, BSB, the British Library, the Library of Congress, the Swedish museums of world culture and the Royal Danish Library. Each card gives the route to the original, reproduction products, prices, lead times and contacts, with a quick rights key (open, CC0, CC BY, CC BY-NC, restricted, unmarked). The plan has nine sections and a sign-off block, 16,616 bytes, UTF-8 BOM, 2.9 A4 pages, with a preview of case count, free reproductions and estimated cost and no network request while it is made. CI 6/6, design audit 100.0 A+, 26 links checked.',
-      u: 'https://changgi.github.io/global-archive-research-monitor/#guides'
+      u: 'https://global-archive.archives.ai.kr/#guides'
     },
     {
       n: 'nara-ai-project',
@@ -320,7 +320,7 @@
       en: 'A twelve-event transfer and appraisal calendar (.ics) and a handover manual (.doc)',
       ko2: '일정 12건에 7일 전·1일 전 알림 2종(VALARM 24개), UTF-8·CRLF 406줄·최장 73옥텟, icalendar 파싱 성공, 15,910B. 매뉴얼은 인계 목록·G1~G4 미확정 대기·법정 기한 12건(D-day)·6단계 절차·서명·결재란을 A4 5쪽에 담고, HITL에서 G1~G4 승인 시 미확정 20→16건·이관 가능 0→1건으로 갱신. 25,419B·UTF-8 BOM. 17선 라이브 100.0 A+.',
       en2: 'Twelve events each carry two alerts, seven days and one day before (24 VALARMs), UTF-8 with 406 CRLF lines, the longest 73 octets, parsed successfully by icalendar, 15,910 bytes. The manual carries the handover list, the G1–G4 items still open, twelve statutory deadlines as D-days, the six-step procedure and signature and sign-off blocks on five A4 pages; approving G1–G4 in the gate updates it from 20 to 16 open items and from 0 to 1 transferable. 25,419 bytes, UTF-8 BOM. Live design audit 100.0 A+.',
-      u: 'https://changgi.github.io/nara-ai-project/#batch'
+      u: 'https://nara-ai-project.archives.ai.kr/#batch'
     },
     {
       n: 'project-eun',
@@ -330,7 +330,7 @@
       en: 'A five-stage speaking script (.doc, six A4 pages) and eleven anniversary events (.ics)',
       ko2: '단계마다 핵심 포인트 3개·발표 멘트·화면 한 줄, 예상 질문 10문항, KCI 출처 14건, 문서번호 EUN-ONB. 화면의 검색·필터를 그대로 따라 수록 건수·파일명이 바뀌고 KO/EN 모두 발급. 기념일 11건은 RRULE YEARLY·75옥텟 폴딩·UID 고정, icalendar·dateutil로 2026·2027 발생 확인. 회귀 42/42 + 신규 53/53, 17선 100.0 A+.',
       en2: 'Every phase has three key points, a spoken script and one line for the screen, plus ten anticipated questions and fourteen KCI sources under document number EUN-ONB. Counts and file names follow the screen’s search and filters, and both Korean and English versions issue. The eleven anniversaries use RRULE YEARLY, 75-octet folding and fixed UIDs, checked with icalendar and dateutil for 2026 and 2027. Regression 42/42 plus 53 new checks, design audit 100.0 A+.',
-      u: 'https://changgi.github.io/project-eun/#timeline'
+      u: 'https://project-eun.archives.ai.kr/#timeline'
     },
     {
       n: 'kofiu-ai-lecture-2026',
@@ -354,7 +354,7 @@
       en: 'A gallery of seven real-project presets, a 19-file package (.zip) and live self-check badges',
       ko2: '실제 프로젝트 7종(고문서 · KoFIU · 복원 · 수업 · 빈칸 추정 · MCP 3종 · 8장 표본)의 표지를 1080×1080으로 그려 갤러리로 세우고, 한 세트를 불러 문구·수치·출처를 고쳐 쓰게 했다. 풀패키지 .zip은 PNG 전 장 + carousel.json·캡션·출처·복사용 CSV + 인스타·링크드인·스레드·블로그 원고 4종 + 기획안(.doc) + 발행 일정(.ics) + README로, 8장 세트면 19파일이다. 미리보기 옆에는 대비·여백·글자수 세 배지와 통과 점수가 붙어 고칠 때마다 다시 잰다. ZIP은 store 방식·UTF-8 파일명 플래그(0x0800), 생성 중 외부 전송 0B.',
       en2: 'Seven real projects — old documents, KoFIU, restoration, a class set, gap inference, three MCPs and an eight-card sample — now stand as a gallery whose covers are drawn at 1080×1080; load a set and edit its copy, figures and sources. The full-package .zip carries every PNG plus carousel.json, caption, sources and a copy CSV, four channel drafts (Instagram, LinkedIn, Threads, blog), a plan (.doc), a publishing schedule (.ics) and a README — 19 files for an eight-card set. Beside the preview, three badges (contrast, margin, text length) and a pass count re-measure on every edit. The ZIP is stored uncompressed with UTF-8 name flags (0x0800), with nothing sent out while it is built.',
-      u: 'https://changgi.github.io/insta-carousel-skill/#gallery'
+      u: 'https://insta-carousel-skill.archives.ai.kr/#gallery'
     },
     {
       n: 'archives-restore-kr',
@@ -364,7 +364,7 @@
       en: 'A Korean/English switch and a procurement dashboard of eight documents',
       ko2: 'KO/EN 버튼 하나로 사례 설명·진단 항목·프리셋·문서 이름까지 바뀌고, 고른 언어는 ?lang=en 주소와 localStorage에 남는다. 영어 화면에서도 한·영 검색이 되고 CSV는 영문으로 내려받는다. 발주 준비 대시보드는 지금 필터·사전 진단 입력·선택 재질을 기준으로 01 사례 보고서 · 02 사례 요약 보고서 · 03 시방서·사전 진단서 · 04 예산 산출 내역서 · 05 공법 비교·발주 Q&A · 06 착수·준공 체크리스트 · 07 사후 보존관리 매뉴얼 · 08 통합 패키지 요약서의 준비 상태와 생성 순서를 한 화면에 세우고, A4 인쇄 미리보기로 한 부에 묶는다. 진단 전에는 해당 문서가 “진단 입력 필요”로 잠긴다.',
       en2: 'One KO/EN button changes case notes, diagnosis fields, presets and document names, and the choice stays in the ?lang=en address and in localStorage. English screens still search Korean and English, and the CSV downloads in English. The procurement dashboard sets the readiness and order of eight documents — 01 case report, 02 case summary, 03 specification and diagnosis, 04 procurement budget, 05 method comparison and Q&A, 06 start and completion checklist, 07 aftercare manual, 08 package summary — from the current filter, the diagnosis input and the chosen material, and an A4 print preview binds them into one set. Before a diagnosis the dependent documents stay locked as “needs diagnosis”.',
-      u: 'https://changgi.github.io/archives-restore-kr/#package'
+      u: 'https://archives-restore-kr.archives.ai.kr/#package'
     },
     {
       n: 'project-eun',
@@ -374,7 +374,51 @@
       en: 'A 2005–2025 year slider, a seven-cell summary and a seven-file research pack (.zip)',
       ko2: '20년 축에 손잡이 두 개를 놓고 방향키·연대 칩으로 좁히면 목록·연대 분포·비교표·내보내기가 함께 따라온다. 일곱 칸 요약 바는 기간·건수·단계·주요 주제·최다 유형·최다 연도·가장 긴 공백을 다시 세고, 연대 비교표는 화면 그대로 CSV가 된다. 연구 요약 패키지(.zip)는 README·연혁 목록 CSV·연대 비교표 CSV·KCI 인용·BibTeX·RIS·온보딩 발표 대본(.doc) 7파일을 담는다. 모두 UTF-8 BOM이며 생성 중 외부 요청은 없다.',
       en2: 'Two handles on the twenty-year axis, arrow keys and era chips narrow the list, the era distribution, the comparison table and every export together. The seven-cell summary recounts the period, count, phases, leading topic, top type, busiest year and longest gap, and the era comparison becomes CSV exactly as shown. The research pack (.zip) holds seven files — README, records CSV, comparison CSV, KCI citation, BibTeX, RIS and the onboarding talk script (.doc). All are UTF-8 BOM, and nothing leaves the page while they are made.',
-      u: 'https://changgi.github.io/project-eun/#timeline'
+      u: 'https://project-eun.archives.ai.kr/#timeline'
+    }
+  ];
+
+  /* 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN 패키지·다섯 곳의 결재 한 장·43채널 콘솔 */
+  var LATE = [
+    {
+      n: 'kofiu-ai-lecture-2026',
+      at: '18:45–19:13',
+      c: '9834812 · c7fbdb1 · 98f67d4 · 2cbdc17 · 4d2d262 · da365ec · 1b47b66',
+      ko: 'FIU 특강 포털 — 42초 인트로 영상, 설립 25주년 6대 지표, 서브 4종까지 여덟 쪽 100.0 A+',
+      en: 'FIU lecture portal — a 42-second intro film, six figures for the 25th year, and four sub-pages; all eight pages at 100.0 A+',
+      ko2: '인트로 영상은 실제 파일 42.458초·1280×720·13.6MB로, 발표자 콘솔의 「🎞️ 오프닝 인트로 영상 바로 재생」 버튼에서 전체 화면·처음부터·720p 내려받기까지 1클릭으로 열립니다(I 단축키, preload=none). 6대 지표는 설립 25주년(2026.11.23)·가상자산 STR 312배(2021년 199건→2025년 62,055건)·2025년 전체 STR 1,333,391건·심사분석 43명(80명 중, 평균 5개월)·2027년 AI·추적 예산 100억 원·2028년 FATF 제5차 상호평가입니다. 여덟 쪽(/, /harness/, /prompts/, /blender/, /presenter/, /quiz/, /practice/, /faq/) 모두 100.0 A+이고 1920/390 가로 넘침 0px·콘솔 오류 0건, 통합검색 인덱스 186항목, 기존 QA 119/119·126/126·89/89·185/185와 덱 24장(OUT OF BOUNDS 0)이 그대로 통과했습니다.',
+      en2: 'The intro file measures 42.458 seconds at 1280×720 (13.6 MB) and opens from the presenter console’s one-click “opening intro” button with full screen, restart and a 720p download (shortcut I, preload none). The six figures are the 25th anniversary (23 Nov 2026), a 312-fold rise in crypto STRs (199 in 2021 to 62,055 in 2025), 1,333,391 STRs in 2025, 43 analysts out of 80 (five months on average), KRW 10bn for AI and tracing in 2027, and the FATF fifth mutual evaluation in 2028. All eight pages (/, /harness/, /prompts/, /blender/, /presenter/, /quiz/, /practice/, /faq/) score 100.0 A+ with 0 px overflow at 1920 and 390 and no console error; the search index holds 186 entries, and the earlier QA suites (119/119, 126/126, 89/89, 185/185) and the 24-slide deck (no out-of-bounds text) still pass.',
+      u: 'https://kofiu.archives.ai.kr/presenter/'
+    },
+    {
+      n: 'six new works',
+      at: '18:53–19:07',
+      c: 'chosen d5d8ba8 · paper 3897b82 · copilot dcb9931 · discord 0f00450 · openclaw b028192 · socialos 1209979',
+      ko: '신규 6종 — KO/EN 전환과 원클릭 .zip(5~6파일), 열두 화면 100.0 A+',
+      en: 'Six new works — a Korean/English switch and a one-click .zip (five or six files), twelve screens at 100.0 A+',
+      ko2: '강연(CHOSEN-JOSEON 8,679/8,574B·6파일)·논문(7,702/7,503B·5파일)·코파일럿(7,249/7,124B·5파일)·기록이 AI 비서(19,771/19,722B·5파일)·OpenClaw(10,693/9,434B·5파일)·SocialOS(10,259/8,399B·5파일)가 한국어·영어 두 벌의 .zip을 브라우저에서 만듭니다. 모두 무압축(store)·UTF-8 파일명 플래그(0x0800)·UTF-8 BOM이고, 내려받아 zipfile.testzip()=None과 항목·CRC를 확인했습니다. 토글은 ?lang= → localStorage → 한국어 순으로 기억하고, 영문 화면 본문의 한글은 0건입니다(원문 고유명사 제외). 여섯 점의 KO·EN 열두 화면이 모두 100.0 A+이고 가로 넘침 0px·콘솔 오류 0건입니다.',
+      en2: 'The lecture (CHOSEN-JOSEON, 8,679/8,574 B, six files), paper (7,702/7,503 B, five), copilot (7,249/7,124 B, five), records assistant (19,771/19,722 B, five), OpenClaw (10,693/9,434 B, five) and SocialOS (10,259/8,399 B, five) each build a Korean and an English .zip in the browser. All are stored uncompressed with UTF-8 name flags (0x0800) and a UTF-8 BOM; each was downloaded and passed zipfile.testzip() with its entries and CRCs checked. The toggle remembers ?lang=, then localStorage, then Korean, and the English screens carry no Korean body text beyond original proper names. All twelve Korean and English screens score 100.0 A+ with 0 px overflow and no console error.',
+      u: 'https://chosen-joseon-lecture.archives.ai.kr/'
+    },
+    {
+      n: 'five archive services',
+      at: '18:46–19:40',
+      c: 'project-eun 6996cd8 · restore f28fac6 · global-archive 03e381e · open-go 72be6ad · nara 5d4d514',
+      ko: '기록·공공 다섯 곳 — A4 1장 결재용 요약 브리핑(.doc)과 전 문서 KO/EN 정합',
+      en: 'Five records and public services — a one-page briefing for approval (.doc) and every document aligned in Korean and English',
+      ko2: '은평 연혁(연구 브리핑, 문서번호 EUN-BRF)·복원 아카이브(보존처치 브리핑, ARC-BRF)·해외 기록(요약 브리핑, GAR-BRF)·open.go.kr(A4 1장 요약 브리핑, 결재란)·국가기록물 AI(이관·공개 심의 요약 브리핑, 결재란)가 지금 화면의 필터·진단·선택을 그대로 반영해 A4 1장을 만듭니다. Chromium A4 인쇄로 쪽수를 재어 다섯 곳 모두 1쪽(최악 조건 포함)임을 확인했고, 모든 .doc은 UTF-8 BOM·Word/한글 호환 HTML이며 생성 중 외부 전송은 0바이트입니다. 생성 문서·CSV·일정(.ics)도 화면 언어를 따라 한국어·영어로 나오고, 영문 화면의 UI 한글은 0건입니다.',
+      en2: 'Eunpyeong history (research brief, EUN-BRF), the restoration archive (preservation brief, ARC-BRF), overseas records (summary brief, GAR-BRF), open.go.kr (one-page summary with a sign-off block) and the national-records pipeline (transfer and disclosure review brief with a sign-off block) each build one A4 page from the filter, diagnosis and selection on screen. Chromium A4 printing confirmed a single page in all five, worst cases included; every .doc is Word- and Hangul-compatible HTML with a UTF-8 BOM, and nothing leaves the page while it is made. Generated documents, CSVs and calendars follow the screen language, and English screens carry no Korean UI text.',
+      u: 'https://archives-restore-kr.archives.ai.kr/'
+    },
+    {
+      n: 'korea-archive-mcp',
+      at: '18:00–19:00',
+      c: 'ef0af43 · fa1a750',
+      ko: 'korea-archive-mcp — 기관 차단과 결함을 구분한 골든 177/177, 43채널 헬스체크 .csv·비교 .doc 콘솔',
+      en: 'korea-archive-mcp — golden set held at 177/177 with agency blocks told apart from faults, and a console for a 43-channel health .csv and a comparison .doc',
+      ko2: 'WAF 차단을 코드 회귀와 분리해 세도록 golden.py를 보강하고(차단 표지가 있을 때만 ⛔, 금지 패턴·크기·JSON 절단은 차단 중에도 실패), 쿨다운 중에도 캐시 폴백이 살도록 고쳤습니다. 골든 전량 177 ✅·3 ⚠️·0 ❌·0 ⛔로 CI success(run 47634553010), NEDB WAF 판별 단위 시험 19개 단언을 verify CI에 연결했습니다. 웹 콘솔에는 43채널 실측 헬스체크 .csv(4,969B·43행·정상 40·실패 1·차단 1·미점검 1)와 교차 검색 비교 요약서 .doc(12,072B·A4 결재란)을 더했고, 두 파일 모두 브라우저에서만 만들어져 업로드 0바이트입니다. 콘솔·랜딩·채널 페이지가 100.0 A+입니다.',
+      en2: 'golden.py now separates a WAF block from a code regression (⛔ only when the honest fallback marker is present; forbidden patterns, size and JSON truncation still fail during a block), and the cache fallback survives a cooldown. The golden set reports 177 pass, 3 warnings, 0 failures and 0 blocked with CI success (run 47634553010), and 19 assertions for NEDB WAF detection joined the verify CI. The web console adds a measured 43-channel health .csv (4,969 B, 43 rows: 40 normal, 1 failure, 1 blocked, 1 unchecked) and a cross-search comparison .doc (12,072 B, with an A4 sign-off block); both are made only in the browser, with 0 bytes uploaded. The console, landing page and channel page score 100.0 A+.',
+      u: 'https://korea-archive-mcp-web.archives.ai.kr/console.html'
     }
   ];
 
@@ -518,13 +562,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon and six evening additions, 6 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 4건',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and four late-night additions, 6 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 15:40</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 20:00</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -556,8 +600,8 @@
     }).join('') + '</tr></table>');
     g.push('<p class="body">' + esc(L('2,268회는 2026-12-05 08:24–12:38 KST에 archive-tools 라이브 에이전트를 네 차례로 나눠 호출한 누적이며 실패는 0건입니다. 417/417은 kofiu-harness의 회귀 시험이고, 외부 전송 0 B는 망분리·개인정보 0바이트 설계의 실측입니다. 공개 28개는 핵심 12개와 2026-12-06에 공개로 전환한 웹세션 16선을 합한 수입니다.',
       'The 2,268 calls are the four rounds made to the archive-tools live agent between 08:24 and 12:38 KST on 5 December 2026, with no failures. 417/417 are the kofiu-harness regression tests, and 0 B is the measured outbound traffic of the air-gapped, zero-byte design. The 28 public services are the twelve core ones plus the sixteen web-session projects published on 6 December 2026.')) + '</p>');
-    g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다. 저녁에 새로 건 여섯 점(23~28)은 같은 감사기로 2026-12-06 16:56 KST에 각 라이브 주소를 다시 재어 여섯 곳 모두 100.0 A+였습니다.',
-      'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0. The six works hung this evening (23–28) were re-measured at their live addresses with the same auditor at 16:56 KST on 6 December: all six scored 100.0 A+.')) + '</p>');
+    g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다. 저녁에 새로 건 여섯 점(23~28)은 같은 감사기로 2026-12-06 16:56 KST에 각 라이브 주소를 다시 재어 여섯 곳 모두 100.0 A+였습니다. 같은 날 밤에는 FIU 특강 포털 여덟 쪽, 여섯 점의 한국어·영어 열두 화면, korea-archive-mcp 콘솔·랜딩·채널이 다시 100.0 A+로 재어졌습니다.',
+      'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0. The six works hung this evening (23–28) were re-measured at their live addresses with the same auditor at 16:56 KST on 6 December: all six scored 100.0 A+. Later that night the eight FIU portal pages, the twelve Korean and English screens of the six works, and the korea-archive-mcp console, landing and channel pages were measured again at 100.0 A+.')) + '</p>');
 
     /* 3. 12대 핵심 라이브 서비스 */
     g.push('<h2 class="sec">3. ' + esc(L('12대 핵심 라이브 서비스', 'Twelve core live services')) + '</h2>');
@@ -646,7 +690,18 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">11. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 11. 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN·다섯 곳의 결재 한 장 */
+    g.push('<h2 class="sec">11. ' + esc(L('2026-12-06 밤 — 포털 여덟 쪽, 여섯 짝의 KO/EN, 다섯 곳의 결재 한 장', 'Night of 6 December — eight portal pages, six Korean/English pairs, one page to approve in five services')) + '</h2>');
+    g.push('<p class="body">' + esc(L('18:45–19:40 KST에 네 갈래 작업이 끝났습니다. FIU 특강 포털이 42초 인트로 영상과 설립 25주년 6대 지표를 얻고 서브 4종까지 여덟 쪽 전부 100.0 A+가 되었고, 저녁에 건 여섯 점이 KO/EN 전환과 원클릭 .zip을 갖추어 열두 화면이 100.0 A+가 되었습니다. 기록·공공 다섯 서비스는 A4 1장 결재용 요약 브리핑(.doc)과 전 문서 KO/EN을 맞췄고, korea-archive-mcp는 기관 차단을 결함과 구분한 골든 177/177과 43채널 헬스체크 .csv·교차 비교 .doc 콘솔을 더했습니다.',
+      'Between 18:45 and 19:40 KST four lines of work closed. The FIU lecture portal gained a 42-second intro film and six figures for its 25th year, and with its four sub-pages all eight pages reached 100.0 A+. The six works hung that evening gained a Korean/English switch and a one-click .zip, bringing twelve screens to 100.0 A+. Five records and public services aligned a one-page briefing for approval (.doc) and every document in Korean and English, and korea-archive-mcp held its golden set at 177/177 with agency blocks told apart from faults, adding a console for a 43-channel health .csv and a comparison .doc.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:17%"><col style="width:28%"><col style="width:41%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('서비스', 'Service')) + '</th><th>' + esc(L('추가한 것', 'Added')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    LATE.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    g.push('<h2 class="sec">12. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
@@ -659,6 +714,9 @@
       g.push('<li>The design audit (09:40 KST) covers the 23-page roster of public pages; the KoFIU prompt page opened on 6 December is not in that count and currently sits at 93.0 A.</li>');
       g.push('<li>Ten of the sixteen web-session repositories were verified at HTTPS 200 on 6 December 2026 at 11:20 KST and the six added in the evening at 16:46 KST; every file and commit was scanned for secrets and tokens before they went public. The site’s status button now checks all twenty-eight addresses.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
+      g.push('<li>The night’s four lines are in commits 9834812/c7fbdb1/98f67d4/2cbdc17/4d2d262/da365ec/1b47b66 (FIU portal), d5d8ba8/3897b82/dcb9931/0f00450/b028192/1209979 (six new works), 6996cd8/f28fac6/03e381e/72be6ad/5d4d514 (five services) and ef0af43/fa1a750 (korea-archive-mcp). The six .zip files were downloaded live and passed zipfile.testzip() with their entries and CRCs checked; the five .doc briefings were confirmed as one page by Chromium A4 printing, but setting them in Microsoft Word or Hangul was not tested here.</li>');
+      g.push('<li>For the FIU intro film only its length, codec and full-length decode were checked; the audio itself was not listened through. Its file length is 42.458 seconds, not the 41.40 seconds of the earlier cut.</li>');
+
     } else {
       g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
       g.push('<li>‘라이브’는 확인 시점에 공개 주소가 응답하고 설명한 화면이 실제로 있었음을 뜻합니다. 이후 가용성은 달라질 수 있습니다.</li>');
@@ -670,6 +728,9 @@
       g.push('<li>디자인 17선 감사(09:40 KST)는 공개 23쪽 로스터 기준이고, 12.06에 새로 열린 KoFIU 프롬프트 페이지는 그 집계에 넣지 않았습니다(현재 93.0 A).</li>');
       g.push('<li>웹세션 16선 가운데 열 점은 2026-12-06 11:20 KST에, 저녁에 더한 여섯 점은 같은 날 16:46 KST에 주소를 직접 열어 HTTPS 200을 확인했고, 공개 전에 전 파일·커밋 이력을 비밀키·토큰 패턴으로 스캔해 지웠습니다. 사이트의 상태 확인 버튼은 28개 주소를 모두 조회합니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
+      g.push('<li>밤의 네 갈래는 커밋 9834812·c7fbdb1·98f67d4·2cbdc17·4d2d262·da365ec·1b47b66(kofiu 포털), d5d8ba8·3897b82·dcb9931·0f00450·b028192·1209979(신규 6종), 6996cd8·f28fac6·03e381e·72be6ad·5d4d514(다섯 서비스), ef0af43·fa1a750(korea-archive-mcp)에 있습니다. 여섯 점의 .zip은 라이브에서 실제로 내려받아 zipfile.testzip()=None과 항목·CRC를 확인했고, 다섯 서비스의 .doc은 Chromium A4 인쇄로 1쪽을 확인했지만 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
+      g.push('<li>FIU 포털의 인트로 영상은 길이·코덱·전 구간 디코드만 확인했고 오디오 내용 자체를 들어 보지는 않았습니다. 파일 길이는 41.40초가 아니라 실제 파일 기준 42.458초입니다.</li>');
+
     }
     g.push('</ul>');
 
