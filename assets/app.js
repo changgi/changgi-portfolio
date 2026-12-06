@@ -10,8 +10,8 @@
   /* ── 언어별 문자열 ─────────────────────── */
   var TEXT = {
     ko: {
-      title: '송창기 — 기록관리 × AI · 강의·자문·개발',
-      desc: '국가기록원 공업연구사 송창기. 공공기관의 망분리·기록관리·AI 에이전트를 실제 작동하는 시스템으로 만듭니다. 생성형 AI 특강, 0바이트 업무 하네스, MCP 서버·기관 데이터 연동 자문, 고문서 디지털 큐레이션.',
+      title: '송창기 — 기록관리 × AI · 22개의 라이브 전시',
+      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 22개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
       nav: '주요 섹션',
       langLabel: '언어 선택 — 한국어',
       theme: '밝은 화면으로 전환',
@@ -853,10 +853,13 @@
 
     var CAT_FIELD = {
       all: { ko: '전체', en: 'All' },
-      doc: { ko: '고문서', en: 'Old documents' },
+      doc: { ko: '기록·고문서', en: 'Records & documents' },
       public: { ko: '공공·법령', en: 'Public & law' },
-      global: { ko: '해외', en: 'Overseas' },
-      harness: { ko: 'AI하네스', en: 'AI harness' },
+      global: { ko: '해외·연구', en: 'Global & research' },
+      harness: { ko: 'AI 하네스', en: 'AI harness' },
+      agents: { ko: 'AI·에이전트', en: 'AI & agents' },
+      content: { ko: '자동화·콘텐츠', en: 'Automation & content' },
+      tools: { ko: '개발·도구', en: 'Dev & tools' },
       edu: { ko: '교육·출판', en: 'Education & publishing' }
     };
     var CAT_TYPE = {
@@ -952,7 +955,7 @@
           catStatus.appendChild(lead);
 
           var parts = [];
-          if (catState.field !== 'all') parts.push(CAT_FIELD[catState.field][lg]);
+          if (catState.field !== 'all') parts.push((CAT_FIELD[catState.field] || {})[lg] || catState.field);
           if (catState.type !== 'all') parts.push((CAT_TYPE[catState.type] || {})[lg] || catState.type);
           if (q) parts.push('‘' + catState.raw + '’');
           if (parts.length) {
