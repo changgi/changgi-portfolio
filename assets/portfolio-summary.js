@@ -108,7 +108,7 @@
     }
   ];
 
-  /* 2026-12-06 — Claude 웹세션에서 꺼내 공개로 전환한 열 개 저장소 */
+  /* 2026-12-06 — Claude 웹세션에서 꺼내 공개로 전환한 열여섯 저장소 (10선 + 저녁에 더한 6점) */
   var WEBSESSIONS = [
     {
       n: 'kara-project',
@@ -199,6 +199,60 @@
       ef: '27 shortcuts · one 1,323-line PyQt6 file · 10× zoom',
       u: 'https://eduzoom.archives.ai.kr/',
       r: 'https://github.com/changgi/eduzoom'
+    },
+    {
+      n: 'chosen-joseon-lecture',
+      ko: 'Chosen과 Joseon 사이 — 해외 소장 한국 기록 강연 패키지',
+      en: 'Between Chosen and Joseon — a lecture package on records abroad',
+      kf: '488장 전체 덱 · 106장 실연본 · 유인물 103장 · 조사 스킬 v2.4.1',
+      ef: '488-slide deck · 106-slide live cut · 103-slide handout · research skill v2.4.1',
+      u: 'https://chosen-joseon-lecture.archives.ai.kr/',
+      r: 'https://github.com/changgi/chosen-joseon-lecture'
+    },
+    {
+      n: 'korea-records-paper-v20',
+      ko: '해외 기록 발굴 방법론 SCI 논문 v20 — 정본 수치 재현 저장소',
+      en: 'SCI paper v20 on finding records abroad, with a reproduction repository',
+      kf: '103쪽 · 투고 부속 7종 · 쿼리 1,943 · 재현 검증 15/15',
+      ef: '103 pages · 7 submission supplements · 1,943 queries · 15/15 reproduced',
+      u: 'https://korea-records-paper-v20.archives.ai.kr/',
+      r: 'https://github.com/changgi/korea-records-paper-v20'
+    },
+    {
+      n: 'meeting-copilot',
+      ko: '실시간 회의 전사·번역·답변 코파일럿',
+      en: 'Real-time meeting transcription, translation and answer copilot',
+      kf: '테스트 689 · 질문 감지 100% · 첫 답변 21ms · 문서 6종',
+      ef: '689 tests · 100% question detection · 21 ms first token · six documents',
+      u: 'https://meeting-copilot.archives.ai.kr/',
+      r: 'https://github.com/changgi/meeting-copilot'
+    },
+    {
+      n: 'discord-ai-assistant',
+      ko: '기록관리교육센터 AI 비서 — Discord·웹·카카오·슬랙',
+      en: 'Records education centre AI assistant — Discord, web, Kakao, Slack',
+      kf: 'v14.0 · MCP 도구 91+ · TS 170파일 · 테스트 583 · 법령 8종 170+조항',
+      ef: 'v14.0 · 91+ MCP tools · 170 TS files · 583 tests · 8 statutes, 170+ articles',
+      u: 'https://discord-ai-assistant.archives.ai.kr/',
+      r: 'https://github.com/changgi/discord-ai-assistant'
+    },
+    {
+      n: 'openclaw-framework',
+      ko: '내 PC에서 도는 에이전트 게이트웨이 — OpenClaw',
+      en: 'An agent gateway that runs on your own PC — OpenClaw',
+      kf: '게이트웨이 :18789 · MCP 서버 5 · 단위 71+스모크 29 · 핵심 라이브러리 11',
+      ef: 'gateway :18789 · 5 MCP servers · 71 unit + 29 smoke tests · 11 libraries',
+      u: 'https://openclaw.archives.ai.kr/',
+      r: 'https://github.com/changgi/openclaw-framework'
+    },
+    {
+      n: 'socialos',
+      ko: 'AI 소셜 미디어 운영 작업대 SocialOS v11',
+      en: 'SocialOS v11 — an AI desk for running social media',
+      kf: '14,331줄 TypeScript · 전략 도구 7 · 업적 18 · FastAPI 223줄',
+      ef: '14,331 lines of TypeScript · 7 strategy tools · 18 badges · 223-line FastAPI server',
+      u: 'https://socialos.archives.ai.kr/',
+      r: 'https://github.com/changgi/socialos'
     }
   ];
 
@@ -464,8 +518,8 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 10선 = 공개 22개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 10 published today, 22 in all · 4 books · competition, lectures and talks · three small-hours, four morning and three afternoon additions, 6 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon and six evening additions, 6 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
@@ -489,10 +543,10 @@
     /* 2. 핵심 지표 */
     g.push('<h2 class="sec">2. ' + esc(L('핵심 지표', 'Key figures')) + '</h2>');
     var kpi = en ? [
-      ['22', 'public services (12 core + 10)'], ['2,268', 'live agent calls, 0 failures'], ['417/417', 'regression tests'],
+      ['28', 'public services (12 core + 16)'], ['2,268', 'live agent calls, 0 failures'], ['417/417', 'regression tests'],
       ['0 B', 'data sent out'], ['4', 'books (KO 2 · EN 2)'], ['0381', 'competition entry, 3/3 required']
     ] : [
-      ['22', '공개 서비스 (핵심 12 + 웹세션 10)'], ['2,268', '라이브 에이전트 호출 · 실패 0'], ['417/417', '회귀 시험'],
+      ['28', '공개 서비스 (핵심 12 + 웹세션 16)'], ['2,268', '라이브 에이전트 호출 · 실패 0'], ['417/417', '회귀 시험'],
       ['0 B', '외부 전송'], ['4', '신간 (한 2 · 영 2)'], ['0381', '공모전 접수 · 필수 3/3']
     ];
     g.push('<table class="t kpi"><tr>' + kpi.slice(0, 3).map(function (k) {
@@ -500,10 +554,10 @@
     }).join('') + '</tr><tr>' + kpi.slice(3).map(function (k) {
       return '<td><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></td>';
     }).join('') + '</tr></table>');
-    g.push('<p class="body">' + esc(L('2,268회는 2026-12-05 08:24–12:38 KST에 archive-tools 라이브 에이전트를 네 차례로 나눠 호출한 누적이며 실패는 0건입니다. 417/417은 kofiu-harness의 회귀 시험이고, 외부 전송 0 B는 망분리·개인정보 0바이트 설계의 실측입니다. 공개 22개는 핵심 12개와 2026-12-06에 공개로 전환한 웹세션 10선을 합한 수입니다.',
-      'The 2,268 calls are the four rounds made to the archive-tools live agent between 08:24 and 12:38 KST on 5 December 2026, with no failures. 417/417 are the kofiu-harness regression tests, and 0 B is the measured outbound traffic of the air-gapped, zero-byte design. The 22 public services are the twelve core ones plus the ten web-session projects published on 6 December 2026.')) + '</p>');
-    g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다.',
-      'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0.')) + '</p>');
+    g.push('<p class="body">' + esc(L('2,268회는 2026-12-05 08:24–12:38 KST에 archive-tools 라이브 에이전트를 네 차례로 나눠 호출한 누적이며 실패는 0건입니다. 417/417은 kofiu-harness의 회귀 시험이고, 외부 전송 0 B는 망분리·개인정보 0바이트 설계의 실측입니다. 공개 28개는 핵심 12개와 2026-12-06에 공개로 전환한 웹세션 16선을 합한 수입니다.',
+      'The 2,268 calls are the four rounds made to the archive-tools live agent between 08:24 and 12:38 KST on 5 December 2026, with no failures. 417/417 are the kofiu-harness regression tests, and 0 B is the measured outbound traffic of the air-gapped, zero-byte design. The 28 public services are the twelve core ones plus the sixteen web-session projects published on 6 December 2026.')) + '</p>');
+    g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다. 저녁에 새로 건 여섯 점(23~28)은 같은 감사기로 2026-12-06 16:56 KST에 각 라이브 주소를 다시 재어 여섯 곳 모두 100.0 A+였습니다.',
+      'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0. The six works hung this evening (23–28) were re-measured at their live addresses with the same auditor at 16:56 KST on 6 December: all six scored 100.0 A+.')) + '</p>');
 
     /* 3. 12대 핵심 라이브 서비스 */
     g.push('<h2 class="sec">3. ' + esc(L('12대 핵심 라이브 서비스', 'Twelve core live services')) + '</h2>');
@@ -517,9 +571,9 @@
     g.push('</table>');
 
     /* 4. Claude 웹세션 아카이브 — 오늘 공개한 10선 */
-    g.push('<h2 class="sec">4. ' + esc(L('Claude 웹세션 아카이브 — 2026-12-06 공개한 10선', 'Claude web-session archive — ten published on 6 December')) + '</h2>');
-    g.push('<p class="body">' + esc(L('Claude 웹세션 안에만 남아 있던 작업을 훑어(대화 344건 · 아티팩트 47 · Code 세션 5) 저장소로 되살린 열 개입니다. 2026-12-06에 각각 새 GitHub 저장소로 옮겨 비밀키·토큰을 걷어내고, GitHub Pages와 archives.ai.kr 하위 도메인을 붙여 공개로 전환했습니다. 아래 열 주소는 같은 날 11:20 KST에 모두 HTTPS 200으로 응답했고, 저장소도 모두 공개입니다.',
-      'Ten projects that existed only inside Claude web sessions (344 conversations, 47 artifacts, 5 Code sessions) and were brought back as repositories. On 6 December 2026 each moved into a new GitHub repository with secrets and tokens stripped, then went public with GitHub Pages and an archives.ai.kr subdomain. All ten addresses answered HTTPS 200 at 11:20 KST that day, and all ten repositories are public.')) + '</p>');
+    g.push('<h2 class="sec">4. ' + esc(L('Claude 웹세션 아카이브 — 2026-12-06 공개한 16선', 'Claude web-session archive — sixteen published on 6 December')) + '</h2>');
+    g.push('<p class="body">' + esc(L('Claude 웹세션 안에만 남아 있던 작업을 훑어(대화 344건 · 아티팩트 47 · Code 세션 5) 저장소로 되살린 열여섯 개입니다. 2026-12-06에 각각 새 GitHub 저장소로 옮겨 비밀키·토큰을 걷어내고, GitHub Pages와 archives.ai.kr 하위 도메인을 붙여 공개로 전환했습니다. 앞의 열 곳은 같은 날 11:20 KST에, 저녁에 더한 여섯 곳은 16:46 KST에 모두 HTTPS 200으로 응답했고, 저장소도 모두 공개입니다.',
+      'Sixteen projects that existed only inside Claude web sessions (344 conversations, 47 artifacts, 5 Code sessions) and were brought back as repositories. On 6 December 2026 each moved into a new GitHub repository with secrets and tokens stripped, then went public with GitHub Pages and an archives.ai.kr subdomain. The first ten answered HTTPS 200 at 11:20 KST that day and the six added in the evening at 16:46 KST; all sixteen repositories are public.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:28%"><col style="width:29%"><col style="width:21%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
     WEBSESSIONS.forEach(function (s, i) {
@@ -581,7 +635,18 @@
     g.push('</table>');
 
     /* 10. 확인 기준과 한계 */
-    g.push('<h2 class="sec">10. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 10. 2026-12-06 저녁 — 클로드 이관 여섯 점 */
+    g.push('<h2 class="sec">10. ' + esc(L('2026-12-06 저녁 — 클로드 이관 여섯 점', 'Evening of 6 December — six works carried over from Claude')) + '</h2>');
+    g.push('<p class="body">' + esc(L('같은 날 저녁에 공개 벽에 더한 여섯 점입니다. 모두 Claude 세션 산출물을 저장소로 옮겨 비밀키를 걷어낸 뒤 archives.ai.kr 하위 도메인에 올렸고, 수치는 각 사이트가 자기 패키지에서 직접 센 실측값입니다. 여섯 주소는 16:46 KST에 모두 HTTPS 200, 같은 감사기로 16:56 KST에 여섯 곳 모두 100.0 A+였습니다.',
+      'Six works hung on the public wall that evening. Each moved a Claude session output into a repository with secrets stripped, then onto an archives.ai.kr subdomain; every figure is one the site measures from its own package. All six addresses answered HTTPS 200 at 16:46 KST and all six scored 100.0 A+ with the same auditor at 16:56 KST.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:29%"><col style="width:31%"><col style="width:16%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
+    WEBSESSIONS.slice(10).forEach(function (s, i) {
+      g.push('<tr><td class="c">' + (23 + i) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/' + esc(s.n) + '</a></td></tr>');
+    });
+    g.push('</table>');
+
+    g.push('<h2 class="sec">11. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
@@ -592,7 +657,7 @@
       g.push('<li>The morning files are in commits 9f69707, 7a7c332, 825af30/8462bb1 and 9cf8089. The .ics files parsed under icalendar and dateutil; the .doc files were checked for UTF-8 BOM and WordprocessingML structure, but opening them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>The afternoon additions are in commits 3759a7d (insta-carousel-skill v1.2.0), 360c794/28a6704/af9d19e/decb942 (archives-restore-kr) and d7c8268/b92bc85 (project-eun). Both .zip generators store files uncompressed with UTF-8 name flags (0x0800); the portfolio’s own one-click package was downloaded and tested for integrity, and the two project ZIPs were checked in code, not by downloading them here.</li>');
       g.push('<li>The design audit (09:40 KST) covers the 23-page roster of public pages; the KoFIU prompt page opened on 6 December is not in that count and currently sits at 93.0 A.</li>');
-      g.push('<li>The ten web-session repositories were verified at HTTPS 200 on 6 December 2026 at 11:20 KST; every file and commit was scanned for secrets and tokens before they went public. The site’s status button checks only the twelve core services.</li>');
+      g.push('<li>Ten of the sixteen web-session repositories were verified at HTTPS 200 on 6 December 2026 at 11:20 KST and the six added in the evening at 16:46 KST; every file and commit was scanned for secrets and tokens before they went public. The site’s status button now checks all twenty-eight addresses.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
     } else {
       g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -603,7 +668,7 @@
       g.push('<li>오전의 네 기능은 커밋 9f69707, 7a7c332, 825af30·8462bb1, 9cf8089에 있습니다. .ics는 icalendar·dateutil로 파싱했고, .doc은 UTF-8 BOM과 WordprocessingML 구성을 확인했지만 워드·한글 프로그램에서 여는 시험은 이 환경에서 하지 못했습니다.</li>');
       g.push('<li>오후의 세 기능은 커밋 3759a7d(insta-carousel-skill v1.2.0), 360c794·28a6704·af9d19e·decb942(archives-restore-kr), d7c8268·b92bc85(project-eun)에 있습니다. 두 사이트의 .zip 생성기는 무압축(store)과 UTF-8 파일명 플래그(0x0800)를 코드에서 확인했고, 이 사이트의 원클릭 패키지는 실제로 내려받아 무결성을 시험했습니다.</li>');
       g.push('<li>디자인 17선 감사(09:40 KST)는 공개 23쪽 로스터 기준이고, 12.06에 새로 열린 KoFIU 프롬프트 페이지는 그 집계에 넣지 않았습니다(현재 93.0 A).</li>');
-      g.push('<li>웹세션 10선은 2026-12-06 11:20 KST에 주소 10곳의 HTTPS 200을 직접 확인한 값이고, 공개 전에 전 파일·커밋 이력을 비밀키·토큰 패턴으로 스캔해 지웠습니다. 사이트의 상태 확인 버튼은 핵심 12개만 조회합니다.</li>');
+      g.push('<li>웹세션 16선 가운데 열 점은 2026-12-06 11:20 KST에, 저녁에 더한 여섯 점은 같은 날 16:46 KST에 주소를 직접 열어 HTTPS 200을 확인했고, 공개 전에 전 파일·커밋 이력을 비밀키·토큰 패턴으로 스캔해 지웠습니다. 사이트의 상태 확인 버튼은 28개 주소를 모두 조회합니다.</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
     }
     g.push('</ul>');

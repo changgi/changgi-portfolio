@@ -1,5 +1,5 @@
 /* 송창기 포트폴리오 — 「📦 원클릭 패키지(.zip)」
-   요약서(.doc) · 22개 서비스 카탈로그(CSV) · 연락처(vCard) · A4 1쪽 이력서(PDF) · 안내문을
+   요약서(.doc) · 28개 서비스 카탈로그(CSV) · 연락처(vCard) · A4 1쪽 이력서(PDF) · 안내문을
    브라우저 안에서만 무압축(store) ZIP으로 묶습니다. UTF-8 파일명 플래그 0x0800 · 외부 전송 0B.
    2026.12.06 */
 (function () {
@@ -113,11 +113,11 @@
         '',
         'WHAT IS IN THIS FOLDER',
         '  01  SongChanggi_Portfolio_Summary_' + STAMP + '.doc',
-        '      Twelve core live services plus ten published web-session projects (22 public),',
+        '      Twelve core live services plus sixteen published web-session projects (28 public),',
         '      four books, the competition, lectures and talks, and every addition of 5–6 December.',
         '      Word-compatible HTML with a UTF-8 BOM.',
-        '  02  22-services-catalog.csv',
-        '      All 22 public services in one table: group, service, what it is, key figures,',
+        '  02  28-services-catalog.csv',
+        '      All 28 public services in one table: group, service, what it is, key figures,',
         '      address and repository. UTF-8 BOM, CRLF, ready for Excel.',
         '  03  contact.vcf',
         '      A vCard 3.0 with name, organisation, email and address for your address book.',
@@ -148,10 +148,10 @@
       '',
       '이 폴더에 든 것',
       '  01  송창기_포트폴리오_성과요약서_' + STAMP + '.doc',
-      '      핵심 12대 라이브 서비스 + 웹세션 10선(공개 22개), 신간 4종, 공모전·강의·발제,',
+      '      핵심 12대 라이브 서비스 + 웹세션 16선(공개 28개), 신간 4종, 공모전·강의·발제,',
       '      12.05~12.06 새벽·오전·오후에 더한 기능을 담은 A4 공문서형 요약서(UTF-8 BOM).',
-      '  02  22개-서비스-카탈로그.csv',
-      '      22개 공개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
+      '  02  28개-서비스-카탈로그.csv',
+      '      28개 공개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
       '      UTF-8 BOM·CRLF, 엑셀에서 바로 열립니다.',
       '  03  문의-연락처.vcf',
       '      이름·소속·메일·주소를 담은 vCard 3.0 — 주소록에 한 번에 저장됩니다.',
@@ -178,7 +178,7 @@
     ].join('\r\n');
   }
 
-  /* ── 02 · 22개 서비스 카탈로그 CSV ─────── */
+  /* ── 02 · 28개 서비스 카탈로그 CSV ─────── */
   function csvCell(v) {
     var s = String(v == null ? '' : v);
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -233,7 +233,7 @@
       return [
         '00-README.txt',
         '01-SongChanggi-Portfolio-Summary_' + STAMP + '.doc',
-        '02-22-services-catalog.csv',
+        '02-28-services-catalog.csv',
         '03-contact.vcf',
         hasPdf ? '04-SongChanggi-A4-one-page-resume.pdf' : '04-A4-resume-note.txt'
       ];
@@ -241,7 +241,7 @@
     return [
       '00-안내문.txt',
       '01-송창기-포트폴리오-성과요약서_' + STAMP + '.doc',
-      '02-22개-서비스-카탈로그.csv',
+      '02-28개-서비스-카탈로그.csv',
       '03-문의-연락처.vcf',
       hasPdf ? '04-송창기-A4-1쪽-이력서.pdf' : '04-A4-이력서-안내.txt'
     ];
