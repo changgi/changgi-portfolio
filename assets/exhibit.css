@@ -349,6 +349,40 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .book .link-arrow{font-size:12.5px}
 .books-note{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:90ch}
 
+/* 저서 5종 10권 · 서가 (2026.12.06) */
+.bk-shelf{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.bk{background:var(--card);padding:28px 30px 28px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px 40px;align-items:start}
+.bk-covers{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.bk-covers figure{margin:0;min-width:0}
+.bk-covers img{display:block;width:100%;height:auto;border:1px solid var(--line2);background:var(--bg2)}
+.bk-covers figcaption{margin-top:8px;font:500 10px/1.5 var(--mono);letter-spacing:.1em;color:var(--muted);text-align:center}
+.bk-body{min-width:0}
+.bk-kicker{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bk-kicker b{display:grid;place-items:center;width:20px;height:20px;flex:none;border:1px solid var(--line);border-radius:50%;font:600 11px/1 var(--serif);letter-spacing:0}
+.bk h3{margin:0 0 6px;font:600 18px/1.4 var(--serif);letter-spacing:-.01em}
+.bk-sub{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.bk-lead{margin:0 0 12px;font-size:13.5px;line-height:1.78;color:var(--ink2);max-width:62ch}
+.bk-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.bk-chips li{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;border:1px solid var(--line2);background:var(--bg2)}
+.bk-chips b{font:500 11.5px/1 var(--mono);font-weight:500;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
+.bk-chips span{font-size:11px;color:var(--muted);line-height:1.4}
+@media (max-width:1080px){
+  .bk{grid-template-columns:270px minmax(0,1fr);gap:20px 26px;padding:24px 24px 24px}
+}
+@media (max-width:860px){
+  .bk{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 20px 22px}
+  .bk-covers{max-width:360px}
+}
+@media (max-width:560px){
+  .bk{padding:18px 16px 20px}
+  .bk-covers{gap:9px;max-width:none}
+  .bk h3{font-size:16.5px}
+  .bk-lead{font-size:13px}
+}
+@media print{
+  .bk{break-inside:avoid}
+}
+
 /* ── 아카이브 ──────────────────────────────── */
 .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
 .arch-col h3{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);

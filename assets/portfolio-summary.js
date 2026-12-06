@@ -434,36 +434,84 @@
 
   var BOOKS = [
     {
-      ko: '『고문서 한 장으로 읽는 조선의 일상』',
-      en: '"Reading Joseon Daily Life Through a Single Old Document"',
+      ko: '『AI, 300년 전의 일기를 펼치다』',
+      en: '"The Secret Diaries of Old Joseon"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 65쪽 · EPUB 30절 · 5부 20장 · 문서 카드 46건',
-      en3: 'A4 65 pp. · EPUB 30 sections · 5 parts, 20 chapters · 46 document cards'
+      ko3: 'A4 95쪽 · EPUB 3.0 · 5부 20장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 95 pp. · EPUB 3.0 · 5 parts, 20 chapters · 8 plates · epubcheck 0'
     },
     {
-      ko: '『공무원을 위한 망분리·0바이트 AI 업무 하네스』',
-      en: '"An Air-Gapped, Zero-Byte AI Work Harness for Public Officials"',
+      ko: 'The Secret Diaries of Old Joseon',
+      en: 'The Secret Diaries of Old Joseon',
+      ko2: '영문판',
+      en2: 'English edition',
+      ko3: 'A4 122쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 122 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+    },
+    {
+      ko: '『내 책상 위 조용한 천재 비서』',
+      en: '"The Zero-Leak AI Playbook"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 47쪽 · EPUB 25절 · 4부 16장 · 회귀 417/417',
-      en3: 'A4 47 pp. · EPUB 25 sections · 4 parts, 16 chapters · 417/417 tests'
+      ko3: 'A4 68쪽 · EPUB 3.0 · 4부 16장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 68 pp. · EPUB 3.0 · 4 parts, 16 chapters · 8 plates · epubcheck 0'
     },
     {
-      ko: 'Reading Joseon Daily Life Through a Single Old Document',
-      en: 'Reading Joseon Daily Life Through a Single Old Document',
+      ko: 'The Zero-Leak AI Playbook',
+      en: 'The Zero-Leak AI Playbook',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 84쪽 · EPUB 30절 · 26,430 words',
-      en3: 'A4 84 pp. · EPUB 30 sections · 26,430 words'
+      ko3: 'A4 77쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 77 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     },
     {
-      ko: 'An Air-Gapped, Zero-Byte AI Work Harness for Public Officials',
-      en: 'An Air-Gapped, Zero-Byte AI Work Harness for Public Officials',
+      ko: '『혼자서 28개 서비스를 만들었다』',
+      en: '"Solo Ship"',
+      ko2: '한국어판',
+      en2: 'Korean edition',
+      ko3: 'A4 38쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 38 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+    },
+    {
+      ko: 'Solo Ship',
+      en: 'Solo Ship',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 54쪽 · EPUB 25절 · 14,268 words',
-      en3: 'A4 54 pp. · EPUB 25 sections · 14,268 words'
+      ko3: 'A4 40쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 40 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+    },
+    {
+      ko: '『108만 건의 의심거래, AI로 30분』',
+      en: '"Air-Gapped Finance"',
+      ko2: '한국어판',
+      en2: 'Korean edition',
+      ko3: 'A4 33쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 33 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+    },
+    {
+      ko: 'Air-Gapped Finance',
+      en: 'Air-Gapped Finance',
+      ko2: '영문판',
+      en2: 'English edition',
+      ko3: 'A4 37쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 37 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+    },
+    {
+      ko: '『43개 국가 기록을 내 AI 비서에게 연결하는 법』',
+      en: '"MCP in the Real World"',
+      ko2: '한국어판',
+      en2: 'Korean edition',
+      ko3: 'A4 36쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 36 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+    },
+    {
+      ko: 'MCP in the Real World',
+      en: 'MCP in the Real World',
+      ko2: '영문판',
+      en2: 'English edition',
+      ko3: 'A4 36쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 36 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     }
   ];
 
@@ -636,9 +684,9 @@
     g.push('</table>');
 
     /* 5. 저서 4종 */
-    g.push('<h2 class="sec">5. ' + esc(L('저서·출판 원고 4종', 'Books and manuscripts — four editions')) + '</h2>');
-    g.push('<p class="body">' + esc(L('2026-12-05에 한국어 2종을 완고하고 같은 날 영문으로 완역해 아마존 KDP·애플 북스 등록 규격(표지 1600×2560)으로 묶었습니다. 영문판 ISBN은 자리표시자(979-00-0000-000-0)이며 아직 어느 스토어에도 등록하지 않았습니다.',
-      'Two Korean books were finished on 5 December 2026 and translated in full the same day into editions prepared for Amazon KDP and Apple Books (cover 1600×2560). The English ISBN is a placeholder (979-00-0000-000-0); neither book is registered in a store yet.')) + '</p>');
+    g.push('<h2 class="sec">5. ' + esc(L('저서·출판 원고 5종 한·영 10권', 'Books and manuscripts — five titles, ten editions')) + '</h2>');
+    g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었습니다. 합계 582쪽, 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
+      'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, 582 pages in all. Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:46%"><col style="width:14%"><col style="width:36%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('제목', 'Title')) + '</th><th>' + esc(L('판', 'Edition')) + '</th><th>' + esc(L('규격', 'Specification')) + '</th></tr>');
     BOOKS.forEach(function (b, i) {
