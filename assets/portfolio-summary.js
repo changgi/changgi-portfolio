@@ -374,7 +374,8 @@
     }).join('') + '</tr></table>');
     g.push('<p class="body">' + esc(L('2,268회는 2026-12-05 08:24–12:38 KST에 archive-tools 라이브 에이전트를 네 차례로 나눠 호출한 누적이며 실패는 0건입니다. 417/417은 kofiu-harness의 회귀 시험이고, 외부 전송 0 B는 망분리·개인정보 0바이트 설계의 실측입니다.',
       'The 2,268 calls are the four rounds made to the archive-tools live agent between 08:24 and 12:38 KST on 5 December 2026, with no failures. 417/417 are the kofiu-harness regression tests, and 0 B is the measured outbound traffic of the air-gapped, zero-byte design.')) + '</p>');
-    g.push('<p class="body">' + esc(L('@@D17KO@@', '@@D17EN@@')) + '</p>');
+    g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다.',
+      'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0.')) + '</p>');
 
     /* 3. 12대 라이브 서비스 */
     g.push('<h2 class="sec">3. ' + esc(L('12대 라이브 서비스', 'Twelve live services')) + '</h2>');
@@ -439,6 +440,7 @@
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
       g.push('<li>The four night features (20:10–20:29 KST) are in commits d71d77f/bd945c9, 20923d5/4cf528b/70fe5ae, e7e5f08 and aacafe3/71a5d79; the distributions quoted are those the live panels drew for the unfiltered case list.</li>');
       g.push('<li>The morning files are in commits 9f69707, 7a7c332, 825af30/8462bb1 and 9cf8089. The .ics files parsed under icalendar and dateutil; the .doc files were checked for UTF-8 BOM and WordprocessingML structure, but opening them in Microsoft Word or Hangul was not tested here.</li>');
+      g.push('<li>The design audit (09:40 KST) covers the 23-page roster of public pages; the KoFIU prompt page opened on 6 December is not in that count and currently sits at 93.0 A.</li>');
       g.push('<li>The competition result has not been announced; the English editions carry a placeholder ISBN and are not yet on sale.</li>');
     } else {
       g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -447,6 +449,7 @@
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
       g.push('<li>밤의 네 기능(20:10–20:29 KST)은 커밋 d71d77f·bd945c9, 20923d5·4cf528b·70fe5ae, e7e5f08, aacafe3·71a5d79에 있으며, 적은 분포는 라이브 패널이 필터 없는 사례 전체로 그린 값입니다.</li>');
       g.push('<li>오전의 네 기능은 커밋 9f69707, 7a7c332, 825af30·8462bb1, 9cf8089에 있습니다. .ics는 icalendar·dateutil로 파싱했고, .doc은 UTF-8 BOM과 WordprocessingML 구성을 확인했지만 워드·한글 프로그램에서 여는 시험은 이 환경에서 하지 못했습니다.</li>');
+      g.push('<li>디자인 17선 감사(09:40 KST)는 공개 23쪽 로스터 기준이고, 12.06에 새로 열린 KoFIU 프롬프트 페이지는 그 집계에 넣지 않았습니다(현재 93.0 A).</li>');
       g.push('<li>공모전 결과는 아직 발표되지 않았고, 영문판은 ISBN 자리표시자 상태로 아직 판매하지 않습니다.</li>');
     }
     g.push('</ul>');
