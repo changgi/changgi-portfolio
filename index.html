@@ -275,11 +275,12 @@
             <p class="ex-tag"><span class="i-ko">기록·고문서</span><span class="i-en">Records & documents</span></p>
             <h3 class="cat-name">korea-archive-mcp</h3>
             <p class="ex-copy"><span class="i-ko">8개국 43채널, 한 문장으로.</span><span class="i-en">43 channels, eight countries, one sentence.</span></p>
-            <p class="cat-desc"><span class="i-ko">한국어 한 문장이 43개 기록관을 동시에 뒤지고, 출처와 이용 권리까지 정리합니다.</span><span class="i-en">One Korean sentence searches 43 archives at once and returns sources and reuse rights.</span></p>
-            <ul class="ex-qr"><li class="q-a">A+ 100.0</li><li>GOLDEN 180/180</li><li>CSV · DOC</li></ul>
-            <ul class="ex-chips"><li><b>43</b><span class="i-ko">채널</span><span class="i-en">channels</span></li><li><b>8</b><span class="i-ko">개국</span><span class="i-en">countries</span></li><li><b>20</b><span class="i-ko">도구</span><span class="i-en">tools</span></li></ul>
+            <p class="cat-desc"><span class="i-ko">한국어 한 문장이 43개 기록관을 동시에 뒤지고, 출처와 이용 권리를 정리합니다. 같은 배포에 Open Agentic Web 계층을 올려 다른 에이전트 사이트도 이 기록관에 직접 물을 수 있습니다.</span><span class="i-en">One Korean sentence searches 43 archives at once and returns sources and reuse rights. The same deployment carries an Open Agentic Web layer, so another agentic site can ask this archive directly.</span></p>
+            <ul class="ex-qr"><li class="q-a">A+ 100.0</li><li>GOLDEN 181/181</li><li>AGENT WEB 35/35</li></ul>
+            <ul class="ex-chips"><li><b>43</b><span class="i-ko">채널</span><span class="i-en">channels</span></li><li><b>8</b><span class="i-ko">개국</span><span class="i-en">countries</span></li><li><b>20</b><span class="i-ko">도구</span><span class="i-en">tools</span></li><li><b>2</b><span class="i-ko">에이전트</span><span class="i-en">agents</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://korea-archive-mcp.vercel.app/channels" target="_blank" rel="noopener"><span class="i-ko">43채널 통합검색</span><span class="i-en">43-channel search</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="ex-live" href="https://korea-archive-mcp.vercel.app/agentic-web" target="_blank" rel="noopener"><span class="i-ko">에이전트 웹</span><span class="i-en">Agentic web</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/korea-archive-mcp" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
@@ -745,7 +746,7 @@
       <header class="sec-head">
         <p class="sec-no"><span class="i-ko">02 — 오늘의 전시 · NEW</span><span class="i-en">02 — New this week</span></p>
         <h2 class="sec-title"><span class="i-ko">이번 주, 새로 걸린 것들.</span><span class="i-en">Hung this week.</span></h2>
-        <p class="sec-sub"><span class="i-ko">12.05 밤부터 12.07 낮까지 — 커밋과 라이브 화면에서 확인한 것만 적었습니다.</span><span class="i-en">From the night of 5 December to midday on 7 December — only what commits and live screens confirm.</span></p>
+        <p class="sec-sub"><span class="i-ko">12.05 밤부터 12.07 오후까지 — 커밋과 라이브 화면에서 확인한 것만 적었습니다.</span><span class="i-en">From the night of 5 December to the afternoon of 7 December — only what commits and live screens confirm.</span></p>
       </header>
       <div class="today-grid">
         <article class="tcard">
@@ -855,6 +856,42 @@
           <h3><span class="i-ko">옵션 데이터 세 갈래가 돌아오다.</span><span class="i-en">Three option feeds come back.</span></h3>
           <p><span class="i-ko">CBOE CDN이 Referer 없는 요청을 403으로 막던 탓에 죽어 있던 semi-dashboard의 옵션 API 3종(<b>stock-options·gamma-profile·options-impact</b>)에 브라우저와 같은 헤더를 붙여 <b>200과 실제 데이터</b>를 되찾았습니다. lint 게이트·React #418 하이드레이션·390px 가로 넘침(446→390)도 같은 손질에서 고쳤습니다.</span><span class="i-en">Three option APIs (<b>stock-options, gamma-profile, options-impact</b>) had been down because the CBOE CDN answers 403 to a request without a Referer; sending the header a browser sends brought back <b>200 and real data</b>. The lint gate, a React #418 hydration error and a 446→390 px overflow were fixed in the same pass.</span></p>
           <ul class="ex-chips"><li><b>3</b><span class="i-ko">API 200</span><span class="i-en">feeds live</span></li><li><b>390</b><span>px</span></li><li><b>100.0</b><span>A+</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>S</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">기록관이, 에이전트가 묻는 곳이 되다.</span><span class="i-en">The archive becomes a place agents can ask.</span></h3>
+          <p><span class="i-ko">korea-archive-mcp에 Open Agentic Web MVP 0.3 계층을 같은 배포 안에 올렸습니다. <b>librarian</b>이 8개국 43채널을 실검색해 소장기관·연대·원문 링크로 답하고, <b>registrar</b>는 judge_rights로 재이용 등급(A/B·C·D)만 전달합니다. 사이트 도구 5종·MCP 브리지 읽기 10종·공개 규격 17경로, 방문자 키는 브라우저에만 남습니다.</span><span class="i-en">korea-archive-mcp now carries the Open Agentic Web MVP 0.3 layer inside the same deployment. <b>librarian</b> searches 43 channels in eight countries and answers with the holding institution, date and original link; <b>registrar</b> relays only the reuse grade (A/B, C, D) from judge_rights. Five site tools, ten read tools through the MCP bridge and seventeen public spec paths — the visitor’s key never leaves the browser.</span></p>
+          <ul class="ex-chips"><li><b>43×8</b><span class="i-ko">채널·개국</span><span class="i-en">channels</span></li><li><b>35/35</b><span class="i-ko">라이브</span><span class="i-en">live</span></li><li><b>181</b><span class="i-ko">골든</span><span class="i-en">golden</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>T</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">보존기간을 판정하는 Forge 앱이 서다.</span><span class="i-en">A Forge app that judges retention.</span></h3>
+          <p><span class="i-ko">Jira·Confluence 안에서 보존기간과 폐기 가능 여부를 법령 근거로 판정하고, 정본 사실의 SHA-256을 붙인 감사용 브리프를 만드는 <b>Retention Keeper</b>를 구축했습니다. 4팩 51규칙·테스트 83건·타입 오류 0, 폐기 권한은 항상 false이고 승인란은 사람이 채우기 전까지 pending입니다. 배포·영상은 Atlassian 계정 단계로 남았습니다.</span><span class="i-en">Inside Jira and Confluence, <b>Retention Keeper</b> judges how long a record must be kept and whether it may be disposed of, citing the article, and issues an audit brief carrying the SHA-256 of its canonical facts. Four packs, 51 rules, 83 tests, zero type errors; deletion is always unauthorised and the approval line stays pending until a human signs it. Deployment and the film remain.</span></p>
+          <ul class="ex-chips"><li><b>51</b><span class="i-ko">규칙</span><span class="i-en">rules</span></li><li><b>83</b><span class="i-ko">테스트</span><span class="i-en">tests</span></li><li><b>3</b><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>U</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">오픈소스 크레딧에 이름을 올리다.</span><span class="i-en">On the open-source credits list.</span></h3>
+          <p><span class="i-ko">43채널 연합검색 korea-archive-mcp(MIT)로 <b>Cloudflare Project Alexandria</b> 오픈소스 크레딧을 신청해 15:39 접수 완료 화면을 받았습니다. 비영리·MIT·공개 저장소 조건을 그대로 채웠고, 결제수단 등록은 승인 이후 단계라 요구되지 않았습니다.</span><span class="i-en">With korea-archive-mcp (MIT, 43 federated channels) we applied for <b>Cloudflare Project Alexandria</b> open-source credits and received the completion screen at 15:39. Non-profit, MIT and a public repository were declared as they are, and no payment method was required at this stage.</span></p>
+          <ul class="ex-chips"><li><b>15:39</b><span class="i-ko">제출</span><span class="i-en">filed</span></li><li><b>MIT</b><span class="i-ko">라이선스</span><span class="i-en">licence</span></li><li><b>0</b><span class="i-ko">카드 등록</span><span class="i-en">cards</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>V</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">3분 22초의 작품에, 여섯 쪽의 얼굴을.</span><span class="i-en">Six pages for a three-minute film.</span></h3>
+          <p><span class="i-ko">OMNI TOKYO 2027 《마지막 음이 오기 전에》(3분 22초·접수 TYO2048)의 프레스킷을 <b>영·국문 각 6쪽</b>으로 만들었습니다. 실제 스크리너에서 뽑은 스틸과 작품 정보·감독 노트·출처 표기를 담았고, 심사 중인 작품 옆에 두고 쓸 수 있게 했습니다.</span><span class="i-en">A press kit for <i>Before the Last Note</i> (3 min 22 s, entry TYO2048) at OMNI TOKYO 2027 — <b>six pages each in English and Korean</b>, with stills pulled from the screener, the credits, a director’s note and sources, ready to sit beside the entry now under consideration.</span></p>
+          <ul class="ex-chips"><li><b>6</b><span class="i-ko">쪽 × 2</span><span class="i-en">pages × 2</span></li><li><b>TYO2048</b><span class="i-ko">접수</span><span class="i-en">entry</span></li><li><b>3:22</b><span class="i-ko">작품</span><span class="i-en">film</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>W</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">18분 30초를 9분 53초로 — 규정 안으로.</span><span class="i-en">Eighteen minutes into nine fifty-three — inside the rule.</span></h3>
+          <p><span class="i-ko">《그 빛나는 기록》 18분 30초 마스터의 자막 큐 사이에서만 12구간을 잘라 <b>9분 53초·1920×1080·24fps</b> 출품판을 렌더했습니다. 영어 자막 21큐를 화면에 태우고 -18.0 LUFS로 정리해 OMNI 규정 네 항목(1~10분·Full HD·영어 자막)을 모두 채웠습니다.</span><span class="i-en">Twelve segments were cut only between subtitle cues of the 18 min 30 s master and rendered into a <b>9 min 53 s, 1920×1080, 24 fps</b> festival cut. Twenty-one English cues are burned in and loudness sits at −18.0 LUFS, meeting all four festival rules: 1–10 minutes, Full HD, English subtitles.</span></p>
+          <ul class="ex-chips"><li><b>9:53</b><span class="i-ko">출품판</span><span class="i-en">festival cut</span></li><li><b>1080p</b><span class="i-ko">화면</span><span class="i-en">frame</span></li><li><b>-18.0</b><span>LUFS</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>X</span> <span class="i-ko">12.07 오후</span><span class="i-en">7 Dec, afternoon</span></p>
+          <h3><span class="i-ko">빈칸 하나에 반나절, 2분 52초로.</span><span class="i-en">Half a day per gap, in two minutes fifty-two.</span></h3>
+          <p><span class="i-ko">「AI 불씨」 트랙2 완성판을 <b>1920×1080 30fps·2분 52초</b>로 마쳤습니다. 운영 중인 화면(후보·근거·미확정 경고)을 2배 해상도로 새로 캡처해 넣고 자막 37큐를 태웠으며, 음량은 -16.0 LUFS입니다. 폼 제출은 하지 않았습니다.</span><span class="i-en">The final cut for the AI Spark track 2 runs <b>2 min 52 s at 1920×1080, 30 fps</b>. The live screen (candidates, evidence, an “undecided” warning) was captured anew at twice the resolution, 37 subtitle cues are burned in, and loudness sits at −16.0 LUFS. Nothing was submitted on the user’s behalf.</span></p>
+          <ul class="ex-chips"><li><b>2:52</b><span class="i-ko">길이</span><span class="i-en">long</span></li><li><b>37</b><span class="i-ko">자막 큐</span><span class="i-en">cues</span></li><li><b>-16.0</b><span>LUFS</span></li></ul>
         </article></div>
 
       <aside class="retro-band" aria-labelledby="retroBandTitle">
@@ -1259,14 +1296,17 @@
       <header class="sec-head">
         <p class="sec-no"><span class="i-ko">09 — 증빙 · EVIDENCE</span><span class="i-en">09 — Evidence</span></p>
         <h2 class="sec-title"><span class="i-ko">말 대신 캡처.</span><span class="i-en">Captures, not claims.</span></h2>
-        <p class="sec-sub"><span class="i-ko">공모전 접수증과 제출 화면. 민감한 값은 가렸고, 카드를 누르면 원본 크기로 열립니다.</span><span class="i-en">Competition receipts and submission screens; sensitive values masked. Press a card to open it full size.</span></p>
+        <p class="sec-sub"><span class="i-ko">공모전 접수증·제출 화면, 검증 기록, 출품 화면. 민감한 값은 가렸고, 카드를 누르면 원본 크기로 열립니다.</span><span class="i-en">Competition receipts and submission screens, verification records and festival material; sensitive values masked. Press a card to open it full size.</span></p>
       </header>
 
       <div class="sg-filters" role="group" aria-label="행사별 필터">
-        <button class="sg-filter" type="button" data-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="sg-count" data-count="all">9</span></button>
+        <button class="sg-filter" type="button" data-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="sg-count" data-count="all">15</span></button>
         <button class="sg-filter" type="button" data-filter="bma" aria-pressed="false"><span class="i-ko">비 마이 에이전트 0381</span><span class="i-en">Be My Agent 0381</span><span class="sg-count" data-count="bma">5</span></button>
         <button class="sg-filter" type="button" data-filter="festa" aria-pressed="false"><span class="i-ko">바이브 코딩 페스타</span><span class="i-en">Vibe Coding Festa</span><span class="sg-count" data-count="festa">2</span></button>
         <button class="sg-filter" type="button" data-filter="publicax" aria-pressed="false"><span class="i-ko">공공AX UC137</span><span class="i-en">Public AX UC137</span><span class="sg-count" data-count="publicax">1</span></button>
+        <button class="sg-filter" type="button" data-filter="devpost" aria-pressed="false"><span class="i-ko">Devpost 2종</span><span class="i-en">Devpost two</span><span class="sg-count" data-count="devpost">2</span></button>
+        <button class="sg-filter" type="button" data-filter="credit" aria-pressed="false"><span class="i-ko">OSS 크레딧</span><span class="i-en">OSS credits</span><span class="sg-count" data-count="credit">1</span></button>
+        <button class="sg-filter" type="button" data-filter="film" aria-pressed="false"><span class="i-ko">영화제·영상</span><span class="i-en">Film</span><span class="sg-count" data-count="film">3</span></button>
         <button class="sg-filter" type="button" data-filter="making" aria-pressed="false"><span class="i-ko">메이킹</span><span class="i-en">Making</span><span class="sg-count" data-count="making">1</span></button>
       </div>
 
@@ -1285,6 +1325,16 @@
           <b><span class="i-ko">공공AX UC137</span><span class="i-en">Public AX UC137</span></b>
           <span><span class="i-ko">두 주제(#t/56 경험 나눔 · #t/58 고민 상담) 본문을 12.07 실측으로 최신화</span><span class="i-en">Both topics (#t/56 talk · #t/58 clinic) updated with 7 Dec measurements</span></span>
           <span class="sg-when"><span class="i-ko">행사 12.18 13:00–18:00</span><span class="i-en">event 18 Dec, 13:00–18:00</span></span>
+        </li>
+        <li>
+          <b><span class="i-ko">Devpost 2종</span><span class="i-en">Two Devpost entries</span></b>
+          <span><span class="i-ko">Open Agentic Web — 라이브 35/35 완료, 2분 영상만 남음 · Codegeist — Forge 앱 구축 완료(배포·영상 남음)</span><span class="i-en">Open Agentic Web — live at 35/35, only the 2-minute film left · Codegeist — Forge app built (deploy and film remain)</span></span>
+          <span class="sg-when"><span class="i-ko">마감 2027-01-12 / 12-23</span><span class="i-en">closes 12 Jan 2027 / 23 Dec</span></span>
+        </li>
+        <li>
+          <b><span class="i-ko">OSS 크레딧·영화제</span><span class="i-en">OSS credits and festivals</span></b>
+          <span><span class="i-ko">Cloudflare Alexandria 제출(12.07 15:39) · OMNI TOKYO 《마지막 음이 오기 전에》 TYO2048 접수, 9분 53초판 별도 접수 대기</span><span class="i-en">Cloudflare Alexandria filed 7 Dec 15:39 · OMNI TOKYO entry TYO2048 accepted; the 9 min 53 s cut awaits its own entry</span></span>
+          <span class="sg-when"><span class="i-ko">OMNI 마감 12-31 PST</span><span class="i-en">OMNI closes 31 Dec PST</span></span>
         </li>
         <li>
           <b><span class="i-ko">Anthropic 프로그램</span><span class="i-en">Anthropic programs</span></b>
@@ -1409,6 +1459,84 @@
             <h3><span class="i-ko">「하루의 기록」 포스터</span><span class="i-en">“A Day's Record” poster</span></h3>
             <p class="sg-meta"><span class="i-ko">51.6초 · 1920×1080</span><span class="i-en">51.6 s · 1920×1080</span></p>
             <a class="sg-link" href="#film"><span class="i-ko">필름 보기</span><span class="i-en">Watch</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="devpost">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/agentic-web-1207.webp" data-w="1600" data-h="828" aria-label="Open Agentic Web 라이브 화면 확대 보기 — 43개 기록관·2개 에이전트·5개 사이트 도구·10개 MCP 도구">
+            <img src="assets/img/submissions/agentic-web-1207-card.webp" srcset="assets/img/submissions/agentic-web-1207-card.webp 800w, assets/img/submissions/agentic-web-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="Open Agentic Web 라이브 화면 — 43개 기록관·2개 에이전트·5개 사이트 도구·10개 MCP 도구·0 서버 키 저장" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Open Agentic Web · 라이브</span><span class="i-en">Open Agentic Web · live</span></p>
+            <h3><span class="i-ko">43채널 · 2에이전트 — 라이브 35/35</span><span class="i-en">43 channels, two agents — 35/35 live</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 15:09 · korea-archive-mcp.vercel.app/agentic-web</span><span class="i-en">7 Dec 2026, 15:09 · korea-archive-mcp.vercel.app/agentic-web</span></p>
+            <a class="sg-link" href="https://korea-archive-mcp.vercel.app/agentic-web" target="_blank" rel="noopener"><span class="i-ko">에이전트 웹 열기</span><span class="i-en">Open the agentic site</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="devpost">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/codegeist-retention-1207.webp" data-w="1600" data-h="828" aria-label="Retention Keeper 검증 기록 확대 보기 — 4팩 51규칙·테스트 83건·타입 오류 0">
+            <img src="assets/img/submissions/codegeist-retention-1207-card.webp" srcset="assets/img/submissions/codegeist-retention-1207-card.webp 800w, assets/img/submissions/codegeist-retention-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="Retention Keeper 검증 기록 — 83 테스트 통과, 타입 오류 0, 매니페스트 0 errors, 삭제 권한 항상 false" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Codegeist 2026 · Retention Keeper</span><span class="i-en">Codegeist 2026 · Retention Keeper</span></p>
+            <h3><span class="i-ko">4팩 51규칙 · 83 테스트</span><span class="i-en">Four packs, 51 rules, 83 tests</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 · Forge 앱 구축 완료 — 배포·영상이 남음</span><span class="i-en">7 Dec 2026 · Forge app built — deploy and film remaining</span></p>
+            <a class="sg-link" href="https://codegeist2026.devpost.com/" target="_blank" rel="noopener"><span class="i-ko">대회 안내</span><span class="i-en">Challenge page</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="credit">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/cloudflare-alexandria-1207.webp" data-w="1600" data-h="828" aria-label="Cloudflare Project Alexandria 제출 완료 화면 확대 보기">
+            <img src="assets/img/submissions/cloudflare-alexandria-1207-card.webp" srcset="assets/img/submissions/cloudflare-alexandria-1207-card.webp 800w, assets/img/submissions/cloudflare-alexandria-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="Cloudflare Project Alexandria 제출 완료 화면 — Thank You, someone from Cloudflare will be in touch" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Cloudflare · Project Alexandria</span><span class="i-en">Cloudflare · Project Alexandria</span></p>
+            <h3><span class="i-ko">Thank You — 15:39 제출 완료</span><span class="i-en">Thank You — filed at 15:39</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 15:39 · korea-archive-mcp (MIT) · 카드 등록 없음</span><span class="i-en">7 Dec 2026, 15:39 · korea-archive-mcp (MIT) · no card required</span></p>
+            <a class="sg-link" href="https://www.cloudflare.com/lp/project-alexandria/" target="_blank" rel="noopener"><span class="i-ko">프로그램 안내</span><span class="i-en">Programme page</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="film">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/omni-presskit-1207.webp" data-w="1600" data-h="828" aria-label="OMNI TOKYO 2027 프레스킷 영문·국문 1쪽 나란히 확대 보기">
+            <img src="assets/img/submissions/omni-presskit-1207-card.webp" srcset="assets/img/submissions/omni-presskit-1207-card.webp 800w, assets/img/submissions/omni-presskit-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="OMNI TOKYO 2027 《마지막 음이 오기 전에》 프레스킷 영문판과 국문판 1쪽" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">OMNI TOKYO 2027 · 프레스킷</span><span class="i-en">OMNI TOKYO 2027 · press kit</span></p>
+            <h3><span class="i-ko">영·국문 6쪽 — TYO2048</span><span class="i-en">Six pages in two languages — TYO2048</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 · 《마지막 음이 오기 전에》 3분 22초</span><span class="i-en">7 Dec 2026 · <i>Before the Last Note</i>, 3 min 22 s</span></p>
+            <a class="sg-link" href="https://www.omnitokyo.com/2027/" target="_blank" rel="noopener"><span class="i-ko">영화제 안내</span><span class="i-en">Festival page</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="film">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/omni-shining-9min-1207.webp" data-w="1600" data-h="828" aria-label="《그 빛나는 기록》 9분 53초 출품판 프레임 확대 보기 — 영어 자막이 화면에 새겨진 장면">
+            <img src="assets/img/submissions/omni-shining-9min-1207-card.webp" srcset="assets/img/submissions/omni-shining-9min-1207-card.webp 800w, assets/img/submissions/omni-shining-9min-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="《그 빛나는 기록》 9분 53초 출품판 — 영어 자막이 새겨진 1080p 프레임" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">《그 빛나는 기록》 · 출품판</span><span class="i-en">The Shining Record · festival cut</span></p>
+            <h3><span class="i-ko">9분 53초 · 1080p · 영어 자막</span><span class="i-en">9 min 53 s, 1080p, English subtitles</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 15:41 · 593.04초 · 24fps · -18.0 LUFS</span><span class="i-en">7 Dec 2026, 15:41 · 593.04 s · 24 fps · −18.0 LUFS</span></p>
+            <a class="sg-link" href="https://www.omnitokyo.com/2027/" target="_blank" rel="noopener"><span class="i-ko">출품 규정</span><span class="i-en">Entry rules</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="film">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/ai-spark-final-1207.webp" data-w="1600" data-h="828" aria-label="AI 불씨 트랙2 완성판 오프닝 프레임 확대 보기">
+            <img src="assets/img/submissions/ai-spark-final-1207-card.webp" srcset="assets/img/submissions/ai-spark-final-1207-card.webp 800w, assets/img/submissions/ai-spark-final-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="AI 불씨 트랙2 완성판 오프닝 — 빈칸 하나에 반나절" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">「AI 불씨」 · 트랙 2</span><span class="i-en">AI Spark · track 2</span></p>
+            <h3><span class="i-ko">2분 52초 완성판</span><span class="i-en">The 2 min 52 s final cut</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.07 · 1920×1080 30fps · 자막 37큐 · -16.0 LUFS</span><span class="i-en">7 Dec 2026 · 1920×1080, 30 fps · 37 cues · −16.0 LUFS</span></p>
+            <a class="sg-link" href="https://www.sjcu.ac.kr/aispark/main/index.asp" target="_blank" rel="noopener"><span class="i-ko">대회 안내</span><span class="i-en">Challenge page</span></a>
           </div>
         </article>
 

@@ -547,6 +547,54 @@
     }
   ];
 
+  var AFTERNOON2 = [
+    {
+      n: 'korea-archive-mcp',
+      c: 'f65996c1 · b557e532 · 48050ab6',
+      at: '15:09',
+      ko: 'Open Agentic Web 계층 — librarian 43채널·8개국 + registrar judge_rights, 라이브 35/35',
+      en: 'An Open Agentic Web layer — librarian over 43 channels in 8 countries plus registrar on judge_rights, live at 35/35',
+      ko2: '같은 배포 안에 네트워크 archive_agent(2에이전트: librarian·registrar), 사이트 도구 5종(get_archive_state·search_records·show_results·add_to_basket·check_reuse_rights), MCP 브리지(JSON-RPC 2.0·프로토콜 2025-06-18·CORS *)로 서버 도구 20종 중 읽기 10종을 중계, 공개 규격 17경로를 올렸습니다. 라이브 35/35 — 17경로 HTTP·JSON·CORS, MCP 핸드셰이크·도구 호출·미지 도구 거절(-32602), 런타임의 사이트 도구 실행, 페이지 자체 폼의 실검색, 연구 바구니, 1920·390 콘솔 오류 0·가로 넘침 0, 브리지 프레임입니다. 골든 181케이스, ui-craft v1.2.1 100.0 A+, 방문자 키는 localStorage에만 남고 서버는 받지 않습니다.',
+      en2: 'Inside the same deployment: the network archive_agent (librarian and registrar), five site tools (get_archive_state, search_records, show_results, add_to_basket, check_reuse_rights), an MCP bridge (JSON-RPC 2.0, protocol 2025-06-18, CORS *) relaying ten read tools of the server’s twenty, and seventeen public spec paths. Live 35/35 — seventeen paths answering 200 with JSON and CORS, an MCP handshake, tool call and an unknown-tool refusal (−32602), the runtime executing a site tool, the page’s own form hitting the live API, the research basket, zero console errors and zero overflow at 1920 and 390, and the partner bridge frame. Golden set 181 cases, ui-craft v1.2.1 100.0 A+, and the visitor’s key stays in localStorage — the server never receives it.',
+    },
+    {
+      n: 'codegeist-retention-keeper',
+      c: '작업 폴더 · 저장소 푸시 전',
+      at: '15:36',
+      ko: 'Retention Keeper — 4팩 51규칙·테스트 83·타입 오류 0, 레코드 단위 MCP 도구 3종',
+      en: 'Retention Keeper — four packs, 51 rules, 83 tests, zero type errors, three single-record MCP tools',
+      ko2: '한국 공공기록물 25·Jira/Confluence 업무기록 12·금융 10·법적 보류 4로 이루어진 4팩 51규칙, 테스트 83 passed(0 failed)·타입 오류 0·시크릿 0건, 매니페스트 0 errors(경고 2=자리표시자 app.id)·Forge 스텁 리졸버 스모크 4 resolvers/3 actions를 기록으로 남겼습니다. 감사 원장은 @forge/kvs append-only, 브리프는 정본 사실·규칙 id·팩 버전의 SHA-256으로 재도출되며 승인란은 사람이 채우기 전까지 pending, deletion_authorized는 항상 false입니다. forge deploy·install·영상·Devpost 제출은 Atlassian 계정 단계로 남았습니다.',
+      en2: 'Four packs and 51 rules (Korean public records 25, Jira/Confluence work records 12, financial 10, legal hold 4), 83 tests passing with none failing, zero type errors and no secret, a manifest at 0 errors (two warnings for the placeholder app.id) and a stubbed-Forge resolver smoke test over four resolvers and three actions. The audit ledger is append-only in @forge/kvs, each brief re-derives from a SHA-256 over its canonical facts, rule id and pack version, the approval line stays pending until a human signs, and deletion_authorized is always false. Deployment, the film and the Devpost entry remain with the Atlassian account.',
+    },
+    {
+      n: 'Cloudflare Project Alexandria',
+      c: '제출 15:39 · 완료 화면',
+      at: '15:39',
+      ko: 'korea-archive-mcp(MIT)로 오픈소스 크레딧 신청 제출 완료 — 카드 등록 없음',
+      en: 'Open-source credit application filed with korea-archive-mcp (MIT) — no card required',
+      ko2: '이름·이메일·국가·프로젝트명·URL(https://korea.archives.ai.kr)·저장소(https://github.com/changgi/korea-archive-mcp)·비영리 여부·소개·지원 사유에 Account ID를 더해 제출하고, 「Thank You — Someone from Cloudflare will be in touch with you shortly.」 화면을 받았습니다. 결제수단·추가 입력은 요구되지 않았고, 확인 메일은 15:41 기준 도착하지 않았습니다(Marketo 계열 폼은 화면이 1차 증빙).',
+      en2: 'Name, e-mail, country, project name, URL (https://korea.archives.ai.kr), repository (https://github.com/changgi/korea-archive-mcp), non-profit status, description and sponsorship reason were submitted with the Account ID, and the page returned “Thank You — Someone from Cloudflare will be in touch with you shortly.” No payment method or further input was required, and no confirmation mail had arrived by 15:41 (Market-type forms often rely on the screen itself).',
+    },
+    {
+      n: 'OMNI TOKYO 2027 출품 패키지',
+      c: '렌더 15:41 · 프레스킷 15:47',
+      at: '15:41',
+      ko: '《그 빛나는 기록》 9분 53초 1080p 출품판 + 《마지막 음이 오기 전에》 영·국문 프레스킷 6쪽',
+      en: 'A 9 min 53 s 1080p festival cut of The Shining Record, and a six-page English/Korean press kit for Before the Last Note',
+      ko2: '18분 30초 마스터의 자막 큐 사이에서만 12구간을 잘라 593.04초·1920×1080·24fps·426MB로 렌더했고(영어 자막 21큐 번인, -18.0 LUFS·True Peak -1.7 dBTP, 720p 프리뷰 57.6MB), OMNI 규정(1~10분·Full HD·영어 자막) 네 항목을 채웠습니다. 프레스킷은 EN·KO A4 6쪽이고, 기존 접수작 《마지막 음이 오기 전에》(3분 22초·TYO2048)는 심사 중입니다. 9분판의 FilmFreeway 별도 접수는 아직 하지 않았습니다.',
+      en2: 'Twelve segments were cut only between subtitle cues of the 18 min 30 s master and rendered at 593.04 s, 1920×1080, 24 fps and 426 MB, with 21 English cues burned in, −18.0 LUFS and a −1.7 dBTP true peak (57.6 MB 720p preview) — meeting all four festival rules (1–10 minutes, Full HD, English subtitles). The press kit is six A4 pages in English and Korean; the already accepted Before the Last Note (3 min 22 s, TYO2048) is in consideration. The 9-minute cut has not yet been entered on FilmFreeway.',
+    },
+    {
+      n: '「AI 불씨」 트랙 2 완성판',
+      c: '렌더 15:47 · 검수 완료',
+      at: '15:47',
+      ko: '2분 52초 완성판 — 실제 운영 화면 재캡처·자막 37큐·-16.0 LUFS',
+      en: 'A 2 min 52 s final cut — live screen recaptured, 37 cues, −16.0 LUFS',
+      ko2: '172.418초·1920×1080 30fps·49.3MB·H.264 High+AAC 48kHz, 프레임 5,169장 전 구간 디코드 오류 0, 음량 -16.0 LUFS·True Peak -2.5 dBTP. 라이브 화면은 같은 날 14:24 운영 서버 응답을 2배 해상도로 새로 캡처했고, 자막 37큐를 화면에 태웠습니다. 폼 제출·서약은 하지 않았습니다.',
+      en2: '172.418 seconds at 1920×1080 and 30 fps, 49.3 MB, H.264 High with 48 kHz AAC, 5,169 frames decoded with no error, −16.0 LUFS and a −2.5 dBTP true peak. The live screen was captured anew at twice the resolution from the production server at 14:24 that day, and 37 subtitle cues are burned in. Nothing was submitted or pledged.',
+    }
+  ];
+
   var BOOKS = [
     {
       ko: '『AI, 300년 전의 일기를 펼치다』',
@@ -735,13 +783,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 오전 네 가지·낮 다섯 가지',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four in the morning and five at midday on 7 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 오전 네 가지·낮 다섯 가지·오후 다섯 가지',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four in the morning, five at midday and five in the afternoon on 7 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-07 14:40</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-07 16:00</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -896,7 +944,18 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">14. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 14. 2026-12-07 오후 — 에이전트 웹·Retention Keeper·크레딧·출품판 */
+    g.push('<h2 class="sec">14. ' + esc(L('2026-12-07 오후 — 에이전트 웹·Retention Keeper·오픈소스 크레딧·출품판', 'Afternoon of 7 December — the agentic web, Retention Keeper, open-source credits and festival cuts')) + '</h2>');
+    g.push('<p class="body">' + esc(L('14:55–15:47 KST에 다섯 갈래가 끝났습니다. korea-archive-mcp에 Open Agentic Web MVP 0.3 계층을 같은 배포 안에 올려 43채널·8개국을 에이전트가 묻는 사이트로 만들었고(라이브 35/35·골든 181), Jira·Confluence용 Forge 앱 Retention Keeper를 4팩 51규칙·테스트 83건으로 구축했습니다. korea-archive-mcp(MIT)로 Cloudflare Project Alexandria 크레딧을 신청해 15:39 제출 완료 화면을 받았고, OMNI TOKYO 프레스킷과 《그 빛나는 기록》 9분 53초 1080p 출품판, 「AI 불씨」 2분 52초 완성판을 렌더했습니다. 코드·문서·영상 모두 이 환경에서 실측한 값만 적었습니다.',
+      'Between 14:55 and 15:47 KST five lines closed. korea-archive-mcp gained the Open Agentic Web MVP 0.3 layer inside the same deployment, making 43 channels in eight countries a site agents can ask (live 35/35, golden 181), and the Jira/Confluence Forge app Retention Keeper was built with four packs, 51 rules and 83 tests. The Cloudflare Project Alexandria credit application was filed with korea-archive-mcp (MIT) and returned its completion screen at 15:39, and the OMNI TOKYO press kit, a 9 min 53 s 1080p festival cut of The Shining Record and a 2 min 52 s final cut for AI Spark were rendered. Every figure here was measured in this environment; none is a plan.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('대상', 'Subject')) + '</th><th>' + esc(L('한 일', 'What was done')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    AFTERNOON2.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    g.push('<h2 class="sec">15. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All earlier figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan. The 7 December figures were checked the same day — golden 180/180 (run 47718619556), the law chatbot /health (version 11.1, 57 articles, 305 paragraphs) and the ui-craft v1.2.1 strict audits of the ticket roll, this portfolio and the public-ax hub.</li>');
@@ -913,6 +972,7 @@
       g.push('<li>For the FIU intro film only its length, codec and full-length decode were checked; the audio itself was not listened through. Its file length is 42.458 seconds, not the 41.40 seconds of the earlier cut.</li>');
       g.push('<li>The two one-page briefs are in commits 5f3627a/349a97f (archive-tools) and 9f18741/8015609 (korea-archive-marketplace). Both were downloaded from their live sites and printed to A4 in Chromium: one page each, UTF-8 BOM, 0 bytes sent out while they were made. Setting them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>The midday figures of 7 December were measured the same day: paper v20’s ./verify.sh was run here (15 PASS / 0 FAIL; eight submission links present; reproduction file count 14), EduZoom’s static checks ran 16/16, the three semi-dashboard option endpoints answered 200 live with 95,457 B, 4,693 B and 2,708 B, and nextsast’s 1,031 passed / 5 skipped figure is the repository’s own pytest record. The 1 min 54 s film’s length (114.0 s) was read from the file with ffprobe; its audio was not listened through here.</li>');
+      g.push('<li>The afternoon figures of 7 December were measured the same day. The agentic layer was checked against the deployed base https://korea-archive-mcp.vercel.app at 15:09 KST — 35 of 35 checks passed across seventeen spec paths, an MCP handshake and tool call, the runtime, both viewports and the bridge frame — and the golden set of 181 is the case count in tests/golden.json. Retention Keeper’s 83 passed, zero type errors, zero secret findings and the manifest’s zero errors are the repository’s recorded verification (its devDependencies are not installed here, so the suite was not re-run). The Cloudflare application is evidenced by its completion screen; no confirmation mail had arrived. Both films’ length, resolution and loudness were read with ffprobe and loudnorm, but their audio was not listened through, and the press kit’s six pages were confirmed from its page previews.</li>');
 
     } else {
       g.push('<li>2026-12-06 이전의 모든 수치는 그날 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -930,6 +990,7 @@
       g.push('<li>두 1장 브리핑은 커밋 5f3627a·349a97f(archive-tools), 9f18741·8015609(korea-archive-marketplace)에 있습니다. 둘 다 라이브에서 실제로 내려받아 Chromium A4 인쇄로 각 1쪽, UTF-8 BOM, 생성 중 외부 전송 0B를 확인했으며, 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
       g.push('<li>12-07 수치는 같은 날 라이브 화면·워크플로 실행·커밋으로 확인했습니다 — 골든 180/180(run 47718619556), health.yml v5.2(run 47724541574), 법령 챗봇 /health(version 11.1·57조문·305항), 회고 페이지·이 사이트·발제 허브의 ui-craft v1.2.1 strict 감사입니다. 회고 메모는 이 브라우저의 localStorage에만 남고, .json 복원은 스키마 검증 후 확인을 거칩니다.</li>');
       g.push('<li>12-07 낮의 수치는 같은 날 실측했습니다 — 논문 v20의 ./verify.sh를 이 환경에서 직접 돌려 15 PASS / 0 FAIL과 투고 부속 8종 링크·재현 저장소 14파일을 확인했고, EduZoom 정적 검사 16/16, semi-dashboard 옵션 3종의 라이브 200(95,457B·4,693B·2,708B)을 직접 호출해 확인했습니다. nextsast의 1,031 passed·5 skipped는 저장소가 기록한 pytest 결과이며, 1분 54초 영상의 길이는 ffprobe로 114.0초를 읽어 확인했을 뿐 오디오 내용을 들어 보지는 않았습니다.</li>');
+      g.push('<li>12-07 오후의 수치도 같은 날 실측했습니다 — 에이전트 웹은 배포 주소(https://korea-archive-mcp.vercel.app)를 기준으로 15:09 KST에 35/35를 통과했고(17경로·MCP 핸드셰이크·런타임·1920/390·브리지), 골든 181은 tests/golden.json의 케이스 수입니다. Retention Keeper의 83 passed·타입 오류 0·시크릿 0·매니페스트 오류 0은 저장소가 기록한 검증 결과이며(이 환경에는 devDependencies가 없어 재실행하지 않았습니다), Cloudflare 접수는 완료 화면으로만 확인했고 확인 메일은 받지 못했습니다. 두 영상의 길이·해상도·음량은 ffprobe·loudnorm으로 읽었을 뿐 오디오 내용을 들어 보지는 않았고, 프레스킷 6쪽은 페이지 미리보기로 확인했습니다.</li>');
 
     }
     g.push('</ul>');
@@ -990,5 +1051,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON, today: TODAY, midday: MIDDAY } };
+  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON, today: TODAY, midday: MIDDAY, afternoon2: AFTERNOON2 } };
 })();
