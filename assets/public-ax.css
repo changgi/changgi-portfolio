@@ -777,3 +777,11 @@ body.present .slide.sheet{min-height:calc(100svh - 66px);margin:0 auto;display:f
 .slide.sheet .link-rows{border-block:1px solid var(--line-soft)}
 .slide.sheet .cmp-wrap{border-color:var(--line)}
 .slide.sheet .dpanel{background:#eef2f9}
+
+/* 실전 화면 3점 — 표지가 아니라 지금 열리는 화면을 먼저 보여 준다 */
+.deck-shots{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 26px;padding:0}
+.deck-shots li{border:1px solid var(--line-soft);background:#fff;overflow:hidden;border-radius:2px}
+.deck-shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.deck-shots span{display:block;padding:6px 8px;border-top:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.deck-shots{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-shots li:nth-child(3){grid-column:1/-1}}
