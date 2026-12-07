@@ -40,8 +40,8 @@
     {
       k: 'public-ax',
       ko: '공공AX 언컨퍼런스 발제 허브', en: 'Public AX Unconference talk hub',
-      kf: '기록관리 MCP 3종 · 44도구 · 12.18 발제',
-      ef: '3 records MCPs · 44 tools · talk on 18 Dec',
+      kf: '기록관리 MCP 3종 · 45도구 · 12.18 발제',
+      ef: '3 records MCPs · 45 tools · talk on 18 Dec',
       u: 'https://changgi.archives.ai.kr/public-ax.html'
     },
     {

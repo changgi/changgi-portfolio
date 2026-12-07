@@ -46,8 +46,8 @@
       n: 'UC137 — public-ax',
       ko: '공공AX 언컨퍼런스 발제 허브',
       en: 'Public AX Unconference talk hub',
-      kf: '기록관리 MCP 3종 · 44도구 · 12.18 발제',
-      ef: '3 records MCPs · 44 tools · talk on 18 Dec',
+      kf: '기록관리 MCP 3종 · 45도구 · 12.18 발제',
+      ef: '3 records MCPs · 45 tools · talk on 18 Dec',
       u: 'https://changgi.archives.ai.kr/public-ax.html'
     },
     {
@@ -633,8 +633,8 @@
       en: '"Solo Ship"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 38쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
-      en3: 'A4 38 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+      ko3: 'A4 56쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 56 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'Solo Ship',
@@ -649,8 +649,8 @@
       en: '"Air-Gapped Finance"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 33쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
-      en3: 'A4 33 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+      ko3: 'A4 60쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 60 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'Air-Gapped Finance',
@@ -665,8 +665,8 @@
       en: '"MCP in the Real World"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 36쪽 · EPUB 3.0 · 10장 · 삽화 8점 · epubcheck 0',
-      en3: 'A4 36 pp. · EPUB 3.0 · 10 chapters · 8 plates · epubcheck 0'
+      ko3: 'A4 58쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 58 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'MCP in the Real World',
@@ -685,8 +685,8 @@
       en: 'Public AX Unconference 2026 · UC137',
       ko2: '발제 「고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기」와 고민 상담',
       en2: 'Talk, “From old documents to retention schedules — three records MCPs built by a civil servant”, plus a clinic',
-      ko3: 'MCP 3종 · 44도구',
-      en3: '3 MCPs · 44 tools'
+      ko3: 'MCP 3종 · 45도구',
+      en3: '3 MCPs · 45 tools'
     },
     {
       d: '2026-12-21',
@@ -887,8 +887,8 @@
 
     /* 6. 저서 4종 */
     g.push('<h2 class="sec">6. ' + esc(L('저서·출판 원고 5종 한·영 10권', 'Books and manuscripts — five titles, ten editions')) + '</h2>');
-    g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었습니다. 합계 582쪽, 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
-      'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, 582 pages in all. Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
+    g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었고, 12-07에는 국문판 세 종(③④⑤)을 부록 E~H로 증보해 56·60·58쪽이 되었습니다. 합계 649쪽(국문 337·영문 312), 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
+      'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, and on 7 December the three Korean editions ③–⑤ gained appendices E–H (56, 60 and 58 pages). That makes 649 pages in all (337 Korean, 312 English). Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:46%"><col style="width:14%"><col style="width:36%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('제목', 'Title')) + '</th><th>' + esc(L('판', 'Edition')) + '</th><th>' + esc(L('규격', 'Specification')) + '</th></tr>');
     BOOKS.forEach(function (b, i) {
