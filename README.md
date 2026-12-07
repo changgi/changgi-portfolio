@@ -11,11 +11,14 @@
 ## 구성
 
 ```
-index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 배지·강의 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
+books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 남보라 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
+assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 남보라+주황 · 게이트 그라디언트·격자 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
+assets/exhibition.js       특별전 언어 전환(?lang=en·song-lang) · 독자 질문 보드(브라우저 저장소에만 저장·삭제·최근 40건)
 assets/books.css           미리보기 전용 스타일 — 전시장 토큰 재사용 · 읽기 세리프 17px/1.85(36em) · 표 가로 스크롤 · 실측/확인/가정 상자 · prefers-reduced-motion
 assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코디언(한 번에 한 권) · 넓은 화면에서 첫 권 차례 펼침
-public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
+public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 다크 네이비 섹션 표지 01~04 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 홀로그램 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
 assets/retro.css            티켓 롤 전용 스타일 — 홀로그램 포일(각도 그라디언트+금속 줄무늬) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
@@ -25,7 +28,7 @@ assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안�
 assets/portfolio-summary.js 「📄 포트폴리오·성과 요약서(.doc)」 생성 — 핵심 12대 + 웹세션 16선(공개 28개)·신간 4종·공모전/KoFIU/공공AX 지표·12.05 밤 기능 4종·12.06 오전 문서·캘린더 4종·오후 3종·저녁 6점·밤 5건(두 서비스의 A4 1장 브리핑 포함)을 A4 Word 호환 HTML(UTF-8 BOM)로 브라우저에서 생성, 화면 언어 KO/EN 대응, 외부 전송 0건
 assets/portfolio-package.js 「📦 원클릭 패키지(.zip)」 생성 — 요약서(.doc, UTF-8 BOM)·28개 서비스 카탈로그(CSV, UTF-8 BOM)·연락처(vCard 3.0)·A4 1쪽 이력서(PDF, 같은 출처에서 읽어 담음)·A4 1장 브리핑 안내(고문서·마켓의 받는 곳·파일명·실측·커밋)·안내문을 브라우저 안에서 무압축(store) ZIP으로 묶음(UTF-8 파일명 플래그 0x0800, 외부 전송 0B), 화면 언어에 따라 파일명·안내문 KO/EN 대응
 assets/collab-brief.js     「송창기 AI·기록관리 협업 제안 브리핑(.doc)」 생성 — 협업 유형 4종(공공기관·기업·출판·미디어·연구자) × 기관명 × 관심 서비스 12종을 골라 A4 2~3쪽 Word 호환 HTML(UTF-8 BOM)로 생성(프로필·관련 라이브 서비스·실측 성과·12.06 새벽 3건·오전 4건·절차/기간·문의·한계), 화면 언어 KO/EN 대응, 외부 전송 0건
-assets/public-ax.css       발제 허브 전용 스타일 (같은 팔레트 · 발표 모드 · 인쇄)
+assets/public-ax.css       발제 허브 전용 스타일 (같은 팔레트 · 네이비 표지/화이트 슬라이드 덱 · 발표 모드 · 인쇄)
 assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · 현장 메모 · 순수 JS QR · 핸드아웃 PDF 언어 선택
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/media/song-changgi-intro-2026.mp4   44초 소개 영상 (1280×720 H.264·AAC · 44.0s · 15.7MB · faststart · GitHub Pages Range 206)
@@ -41,6 +44,7 @@ assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 �
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
+assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
 assets/img/shots/          28개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 28장 · 합계 711KB)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
