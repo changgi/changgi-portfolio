@@ -432,6 +432,73 @@
     }
   ];
 
+  var TODAY = [
+    {
+      n: '2026 회고 티켓 롤',
+      c: '345309f · e8e55d9',
+      ko: '홀로그램 티켓 12장 — 끌어서 찢기·← →·01~12 바·#m07, KO/EN 전환, 회고 .json 백업·복원·.md 내보내기',
+      en: 'Twelve holographic tickets — drag-to-tear, ← →, the 01–12 bar, #m07, a Korean/English switch and .json backup and restore plus .md export',
+      ko2: '기록이 있는 달만 채웠고(1·5월 빈 티켓) 월별 마일스톤은 저장소·커밋·공개 행사 안내에서만 가져왔습니다. 회고는 localStorage(retro2026.v1)에만 남아 외부 전송 0B이고, .json은 스키마를 검증해 확인 없이는 기존 회고를 바꾸지 않습니다. ui-craft v1.2.1 strict 100.0 A+, 1920·390 가로 넘침 0, 콘솔 오류 0.',
+      en2: 'Only months with records are filled (January and May stay blank), and each milestone was taken from repositories, commits or public event notices. Notes live only in localStorage (retro2026.v1) with 0 B sent out, and the .json import validates its schema and never overwrites existing notes without confirmation. ui-craft v1.2.1 strict 100.0 A+, zero overflow at 1920 and 390, no console error.',
+    },
+    {
+      n: 'korea-archive-mcp',
+      c: '128a436 · 7b5ab87 · a3ab2b0',
+      ko: '이슈 #532 종료, NARA 일시 지연 구분 — 골든 180케이스 오류 0·경고 0',
+      en: 'Issue #532 closed and a temporary NARA outage told apart — 180 golden cases, zero errors and warnings',
+      ko2: '서울정보소통광장의 「등록된 문서가 없습니다」 표지를 두 독립 경로로 교차 실측해 foia 0건을 확정하고, 0건 검증을 error 수준으로 올렸습니다. NARA가 응답하지 않은 순간은 「일시 조회 불가」로 밝히고 구조가 틀린 경우만 실패로 남겼습니다. golden run 47718619556 success, 열린 이슈 0. health.yml v5.2(ef74e65)는 실행 47724541574에서 foia zqxjvwkpq=0·청계천=2로 통과했습니다.',
+      en2: 'The Seoul information plaza’s “no documents registered” marker was confirmed through two independent routes, fixing foia at zero, and the zero-result check was raised to error level. A moment when NARA does not answer is reported as “temporarily unavailable”, and only a structurally wrong response fails. Golden run 47718619556 succeeded with no open issue; health.yml v5.2 (ef74e65) passed run 47724541574 with foia zqxjvwkpq=0 and 청계천=2.',
+    },
+    {
+      n: 'archives-law-chatbot',
+      c: 'd52d611',
+      ko: 'v11.1 — 키 없이 내장 조문 57개(305개 항)로 답하는 시연 모드',
+      en: 'v11.1 — a demo mode that answers from 57 built-in articles (305 paragraphs) with no key',
+      ko2: '국가법령정보센터 현행 시행본을 그대로 옮긴 5개 법령 57개 조문, 원클릭 질문 10종, 17개 실무 의도별 검증 답변. 표준 라이브러리만 쓰는 검색(한글 단어·음절 2-gram·BM25 가중·조문번호 부스트)으로 54~93ms에 인용 조문을 붙입니다. pytest 238 통과, Render /health version 11.1·corpus_articles 57. 못 찾으면 추측하지 않고 「내장 조문에 없음」을 밝힙니다.',
+      en2: 'Five statutes and 57 articles copied from the current editions on the national law portal, ten one-click questions and verified answers for 17 practical intents. A standard-library search (Korean words, syllable 2-grams, BM25 weighting, article-number boost) returns the cited article in 54–93 ms. 238 pytest cases pass; Render /health reports version 11.1 and corpus_articles 57. When the corpus has no answer it says so rather than guessing.',
+    },
+    {
+      n: 'nara-ai-project',
+      c: 'ffabe29 · 5aeb1b6 · b9e5fc2',
+      ko: '검색 API 근본 수정 — 질의와 무관한 문서를 채우지 않는다',
+      en: 'Search fixed at the root — unrelated documents are no longer used to fill the list',
+      ko2: 'CPU 임베더가 순위 융합만 해 관련도 0인 문서까지 top_k를 채우던 것을, 후보 게이트(질의 토큰 절반 이상 일치)·키워드 가중·min_score(0.1)로 바꿨습니다. 라이브에서 「국무회의」는 A-006 1건(0.8559), 「세월호」는 0건과 안내문을 돌려줍니다(이전에는 어떤 질의든 A-001~A-010). 단위 시험 16/16 통과.',
+      en2: 'The CPU embedder used to fill top_k through rank fusion alone, even with zero relevance; it now applies a candidate gate (at least half the query tokens), keyword weighting and min_score (0.1). Live, 국무회의 returns one record (A-006, 0.8559) and 세월호 returns nothing but an explanation (previously every query returned A-001–A-010). Unit tests pass 16/16.',
+    },
+    {
+      n: 'kofiu-ai-lecture-2026',
+      c: 'be5388f · e909fe5 · 51a4a5a · 779ddc6',
+      ko: '특강 포털 12개 화면 100.0 A+ · 오프라인 v31 417/417',
+      en: 'Twelve lecture-portal screens at 100.0 A+ · offline v31 at 417/417',
+      ko2: '포털·하네스·발표자 콘솔·퀴즈·프롬프트·실습·소문기·FAQ·브라우저 에이전트·덱·시각 가이드·기관 확장 가이드가 모두 100.0 A+입니다. 3기관 프리셋(금융정보분석원 52→23경보·관세청 9→3·공정위 10→3)과 0바이트 마스킹 49건을 실브라우저에서 28/28 클릭 검증했고, 끊긴 상대링크 12건을 0으로 만든 오프라인 ZIP v31(2,131파일·60.7MB)은 통합 417/417·망분리 QA 159/159를 통과했습니다.',
+      en2: 'The portal, harness, presenter console, quiz, prompts, practice, case notes, FAQ, browser agents, deck, visual guide and agency-extension guide all score 100.0 A+. The three agency presets (FIU 52→23 alerts, Customs 9→3, FTC 10→3) and zero-byte masking of 49 items were clicked through 28/28 in a real browser, and the offline ZIP v31 with 12 broken relative links fixed (2,131 files, 60.7 MB) passed 417/417 integration tests and 159/159 air-gap QA.',
+    },
+    {
+      n: '기록관리 데모 4종',
+      c: 'e68082b · ca0dfb9 · c678b1b · f166997 · aebb5e0 · aeefbeb',
+      ko: '라이브 10개 페이지 100.0 A+ — 검색 하이라이트·빈 상태·390px 표 카드화',
+      en: 'Ten live pages at 100.0 A+ — search highlight, empty states and tables as cards at 390 px',
+      ko2: 'nara-ai·open-go-kr·archives-restore-kr·global-archive의 메인 4쪽과 서브 6쪽이 모두 100.0 A+입니다. 질의어 <mark> 하이라이트, 범위 밖 검색어의 0건 빈 상태와 예시 원클릭, 390px에서 잘리던 표를 라벨 카드로 바꿔 넘침 0을 만들었고, 내보내기 .csv·.doc은 UTF-8 BOM으로 내려받아 확인했습니다.',
+      en2: 'The four main pages and six sub-pages of nara-ai, open-go-kr, archives-restore-kr and global-archive all score 100.0 A+. Query terms are marked, a query outside the sample now shows an empty state with one-click examples, and tables that were cut off at 390 px became labelled cards with zero overflow; the .csv and .doc exports were downloaded and confirmed with a UTF-8 BOM.',
+    },
+    {
+      n: 'korea-archive-marketplace · insta-carousel-skill',
+      c: 'b56bfdc · 438dbb5',
+      ko: '마켓·카드뉴스 7/7 100.0 A+ — 데드 버튼(capCopy 중복 id) 수정',
+      en: 'Marketplace and card news at 7/7 100.0 A+ — a dead button fixed (duplicate capCopy id)',
+      ko2: '하위 5쪽이 86.7·82.2이던 것을 :focus-visible·touch-action·theme-color·이미지 크기 보강으로 6쪽 모두 100.0 A+로 올렸고, 1920에서 nav가 넘쳐 잘리던 GitHub 링크를 전 폭(1920~720) 넘침 0으로 고쳤습니다. 카드뉴스의 「현재 보기 복사」는 id가 두 곳에 있어 토스트만 뜨고 클립보드가 비던 결함이었으며, 복사 10종 전부 클립보드에 들어가는 것을 확인했습니다.',
+      en2: 'Five sub-pages at 86.7 and 82.2 were raised to 100.0 A+ with focus-visible, touch-action, theme-color and image dimensions, and the GitHub link that was cut off at 1920 now fits with zero overflow from 1920 down to 720. The card-news “copy current view” had a duplicate id, so only a toast appeared and the clipboard stayed empty; all ten copy buttons now reach the clipboard.',
+    },
+    {
+      n: '공개 저장소 34/37',
+      c: '(브라우저 적용 · gh repo view 확인)',
+      ko: '공개 37곳 가운데 34곳의 설명·공식 주소·토픽을 실제 값으로 정비',
+      en: 'Description, official address and topics brought in line for 34 of the 37 public repositories',
+      ko2: '죽은 홈페이지 주소 3곳(champion_green·prayer-checklist-app 등)을 200이 나는 곳으로 바꾸고, 토픽이 없던 저장소에 실제 기능에 맞는 토픽을 붙였습니다. 빈 저장소 3곳(archive-news·pptxformoroco·Email-Fillter)은 소개 문구를 지어내지 않으려고 제외했고, 비공개 9곳은 대외 소개 대상이 아니라 뺐습니다.',
+      en2: 'Three dead home-page addresses (champion_green, prayer-checklist-app and one more) now point at pages that answer 200, and repositories without topics gained ones that match what they actually do. The three empty repositories (archive-news, pptxformoroco, Email-Fillter) were left out rather than given invented descriptions, and the nine private ones are not public-facing.',
+    }
+  ];
+
   var BOOKS = [
     {
       ko: '『AI, 300년 전의 일기를 펼치다』',
@@ -620,13 +687,13 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 4종 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 4 books · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions, 6 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 네 가지',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four on 7 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-06 20:00</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-07 10:30</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
@@ -646,10 +713,10 @@
     g.push('<h2 class="sec">2. ' + esc(L('핵심 지표', 'Key figures')) + '</h2>');
     var kpi = en ? [
       ['28', 'public services (12 core + 16)'], ['2,268', 'live agent calls, 0 failures'], ['417/417', 'regression tests'],
-      ['0 B', 'data sent out'], ['4', 'books (KO 2 · EN 2)'], ['0381', 'competition entry, 3/3 required']
+      ['0 B', 'data sent out'], ['10', 'books (5 titles)'], ['0381', 'competition entry, 3/3 required']
     ] : [
       ['28', '공개 서비스 (핵심 12 + 웹세션 16)'], ['2,268', '라이브 에이전트 호출 · 실패 0'], ['417/417', '회귀 시험'],
-      ['0 B', '외부 전송'], ['4', '신간 (한 2 · 영 2)'], ['0381', '공모전 접수 · 필수 3/3']
+      ['0 B', '외부 전송'], ['10', '저서 (5종)'], ['0381', '공모전 접수 · 필수 3/3']
     ];
     g.push('<table class="t kpi"><tr>' + kpi.slice(0, 3).map(function (k) {
       return '<td><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></td>';
@@ -759,10 +826,21 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">12. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 12. 2026-12-07 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면 */
+    g.push('<h2 class="sec">12. ' + esc(L('2026-12-07 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면', '7 December 2026 — the ticket roll, golden 180, keyless article answers and twelve screens')) + '</h2>');
+    g.push('<p class="body">' + esc(L('12월 7일 하루에 끝난 갈래입니다. 회고 페이지는 홀로그램 티켓 12장과 끌어서 찢기·한·영 전환·.json 백업까지 갖추고, korea-archive-mcp는 마지막 열린 이슈를 닫으며 골든을 180케이스로 늘렸습니다. 법령 챗봇은 외부 API 키 없이 내장 조문으로 답하고, nara-ai-project는 무관한 문서를 채우던 검색을 고쳤습니다. KoFIU 12개 화면·기록관리 데모 10개 페이지·마켓과 카드뉴스 7개 페이지가 같은 감사기로 100.0 A+를 받았습니다.',
+      'The lines that closed on 7 December. The retrospective page stands on twelve holographic tickets with drag-to-tear, a Korean/English switch and .json backup; korea-archive-mcp closed its last open issue and widened its golden set to 180 cases. The law chatbot answers from built-in articles with no external API key, and nara-ai-project stopped padding its results with unrelated documents. Twelve KoFIU screens, ten records-demo pages and seven marketplace and card-news pages scored 100.0 A+ with the same auditor.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:19%"><col style="width:29%"><col style="width:36%"><col style="width:12%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('대상', 'Subject')) + '</th><th>' + esc(L('한 일', 'What was done')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    TODAY.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '</td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    g.push('<h2 class="sec">13. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
-      g.push('<li>All figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan.</li>');
+      g.push('<li>All earlier figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan. The 7 December figures were checked the same day — golden 180/180 (run 47718619556), the law chatbot /health (version 11.1, 57 articles, 305 paragraphs) and the ui-craft v1.2.1 strict audits of the ticket roll, this portfolio and the public-ax hub.</li>');
       g.push('<li>“Live” means the public address answered and the described screen was present at that time. Availability can change without notice.</li>');
       g.push('<li>The 2,268 calls and 457,534 KRW spent are the builder’s measured balance and call logs at 23:47 KST on 5 December 2026; the remaining 142,466 KRW (23.7%, about 705 calls) is held for review calls until 11 December 15:00 KST.</li>');
       g.push('<li>This summary is generated in the browser from the data above. It sends nothing to a server, and the .doc is Word-compatible HTML with a UTF-8 BOM, the same form used by the other documents on the site.</li>');
@@ -790,6 +868,7 @@
       g.push('<li>밤의 네 갈래는 커밋 9834812·c7fbdb1·98f67d4·2cbdc17·4d2d262·da365ec·1b47b66(kofiu 포털), d5d8ba8·3897b82·dcb9931·0f00450·b028192·1209979(신규 6종), 6996cd8·f28fac6·03e381e·72be6ad·5d4d514(다섯 서비스), ef0af43·fa1a750(korea-archive-mcp)에 있습니다. 여섯 점의 .zip은 라이브에서 실제로 내려받아 zipfile.testzip()=None과 항목·CRC를 확인했고, 다섯 서비스의 .doc은 Chromium A4 인쇄로 1쪽을 확인했지만 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
       g.push('<li>FIU 포털의 인트로 영상은 길이·코덱·전 구간 디코드만 확인했고 오디오 내용 자체를 들어 보지는 않았습니다. 파일 길이는 41.40초가 아니라 실제 파일 기준 42.458초입니다.</li>');
       g.push('<li>두 1장 브리핑은 커밋 5f3627a·349a97f(archive-tools), 9f18741·8015609(korea-archive-marketplace)에 있습니다. 둘 다 라이브에서 실제로 내려받아 Chromium A4 인쇄로 각 1쪽, UTF-8 BOM, 생성 중 외부 전송 0B를 확인했으며, 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
+      g.push('<li>12-07 수치는 같은 날 라이브 화면·워크플로 실행·커밋으로 확인했습니다 — 골든 180/180(run 47718619556), health.yml v5.2(run 47724541574), 법령 챗봇 /health(version 11.1·57조문·305항), 회고 페이지·이 사이트·발제 허브의 ui-craft v1.2.1 strict 감사입니다. 회고 메모는 이 브라우저의 localStorage에만 남고, .json 복원은 스키마 검증 후 확인을 거칩니다.</li>');
 
     }
     g.push('</ul>');
@@ -850,5 +929,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON } };
+  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON, today: TODAY } };
 })();

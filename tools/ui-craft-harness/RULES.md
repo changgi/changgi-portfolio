@@ -24,6 +24,13 @@
 - `tests/verify_all.py` — 주소별 `(등급 · 점수 · ext n/9)` 표시, extended 미통과 항목 집계, `--strict`/`--min-score`
 - `tests/test_rules.py` — **신규**. 네트워크 없이 good(100.0) / bad(9규칙 전부 검출) 양방향 자기검사 15항목
 
+## v1.2.1 (2026-12-07) — E9 `nomodule` 판정 정정
+
+- 규칙 출처는 v1.2와 동일(2026-12-06 HEAD). 새 저장소 조사 없이 **판정 오류만** 바로쳤다.
+- vercel `react-best-practices` 의 `rendering-script-defer-async` 는 `defer`/`async` 를 말하지만, HTML 표준상 `nomodule` 스크립트는
+  실행 자체가 없어 렌더 블로킹이 아니다. Next.js 15.1 폴리필(`noModule=""`)을 비블로킹으로 인정하고, 결과 JSON 에 `nomodule_scripts` 로 남긴다.
+- 재실측: 읽기 전용 `archive-tools` 제외 전시장 **28/28 strict 100.0 A+** (2026-12-07).
+
 ## 하지 않은 것 (의도)
 
 - React/Next 전용 규칙(async 워터폴·번들 분할·rerender 메모)은 **정적 HTML 포트폴리오에 채점 대상이 아니다.** 문서의 체크리스트로만 남겼다.

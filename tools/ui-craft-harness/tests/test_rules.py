@@ -68,6 +68,13 @@ input:focus{outline:none}
 failures = []
 
 
+# Next.js 15.1 /channels 처럼 `nomodule` 폴리필 스크립트만 남은 경우 — 바인딩이 아니라 속성으로 인정해야 한다.
+NOMODULE = GOOD.replace(
+    '<script src="app.js" defer></script>',
+    '<script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script>',
+)
+
+
 def check(cond, msg):
     if not cond:
         failures.append(msg)
@@ -99,10 +106,22 @@ check(not bad["checks"]["no_missing_img_alt"], "bad · alt 누락을 잡아낸�
 check(not bad["checks"]["prefers_reduced_motion_present"], "bad · reduced-motion 없음을 잡아낸다")
 check(bad["score"] < 60, f"bad · score<60 (실측 {bad['score']})")
 
+# nomodule 스크립트: 브라우저가 실행하지 않으므로 비블로킹으로 인정(E9 거짓 양성 제거).
+nomodule = run(NOMODULE, "nomodule.html")
+check(nomodule["extended"]["non_blocking_scripts"],
+      "nomodule · ext non_blocking_scripts 통과(Next.js 폴리필 거짓 양성 제거)")
+check(nomodule["blocking_scripts"] == [],
+      f"nomodule · blocking_scripts 0 (실측 {nomodule['blocking_scripts']})")
+check(nomodule["nomodule_scripts"] == ["/_next/static/chunks/polyfills-42372ed130431b0a.js"],
+      f"nomodule · nomodule_scripts 기록 (실측 {nomodule['nomodule_scripts']})")
+check(nomodule["score"] == 100.0, f"nomodule · score 100.0 (실측 {nomodule['score']})")
+check(len(nomodule["blocking_scripts"]) == 0 and not bad["extended"]["non_blocking_scripts"],
+      "nomodule · nomodule 없는 맨 스크립트는 계속 블로킹으로 잡는다")
+
 print()
 if failures:
     print(f"FAILED {len(failures)}건")
     for f in failures:
         print("  - " + f)
     sys.exit(1)
-print("ALL PASS — 규칙 15개가 양방향으로 동작합니다.")
+print("ALL PASS — core 6 + extended 9 규칙이 양방향으로, nomodule 예외까지 동작합니다.")

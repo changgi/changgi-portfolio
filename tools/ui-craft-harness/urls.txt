@@ -7,7 +7,7 @@
 01 https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1   # archive-tools · 1분 체험실
 02 https://kofiu.archives.ai.kr/harness/                                      # kofiu-harness · 무전송 분석기
 03 https://archive-bm-tools-web.archives.ai.kr/promo/                         # archive-bm-tools · 1클릭 체험 3종
-04 https://korea-archive-mcp.vercel.app/channels                              # korea-archive-mcp · 43채널
+04 https://korea-archive-mcp.vercel.app/channels                              # korea-archive-mcp · 43채널 (커스텀 도메인 korea-archive-mcp.archives.ai.kr 는 2026-12-07 DNS 미등록 — vercel.app 주소로 측정)
 05 public-ax.html                                                             # UC137 · 공공AX 발제 허브
 06 https://global-archive.archives.ai.kr/                                     # global-archive-research-monitor
 07 https://open-go-kr-archive.archives.ai.kr/                                 # open-go-kr-archive

@@ -11,7 +11,7 @@
 ## 구성
 
 ```
-index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 9(A~I) + 12.06 저녁 6점 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 배지·강의 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 공개 저장소 21 · 자료(A4 PDF·요약서 .doc) · 증빙 9 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 9(A~I) + 12.06 저녁 6점 + 12.07 네 가지 · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 배지·강의 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 9 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 홀로그램 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
 assets/retro.css            티켓 롤 전용 스타일 — 홀로그램 포일(각도 그라디언트+금속 줄무늬) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
@@ -118,13 +118,31 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | FIU 특강 포털 8쪽 | `/`, `/harness/`, `/prompts/`, `/blender/`, `/presenter/`, `/quiz/`, `/practice/`, `/faq/` 전부 **100.0 A+** |
 | 신규 6종 12화면 | 강연·논문·코파일럿·비서·게이트웨이·소셜의 KO·EN 전부 **100.0 A+**, .zip 5~6파일 |
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
-| korea-archive-mcp | 골든 **177 ✅ · 3 ⚠️ · 0 ❌ · 0 ⛔**, 콘솔 43채널 CSV·비교 .doc |
+| korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
 | 이 사이트 링크 | 카탈로그 28개 주소 전수 **HTTP 200** (2026-12-06 밤) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
-## UI 크래프트 하네스 (`tools/ui-craft-harness`) — v1.2
+## 2026-12-07 최신화
+
+12월 7일 하루 동안 끝난 일을 실제 커밋·라이브 실측으로만 적었습니다.
+
+- **「2026 홀로그램 티켓 롤」** (`retro-2026.html`) — 홀로그램 포일 티켓 12장, 끌어서 찢기·`← →`·`01~12` 바·`#m07` 딥링크, 월별 마일스톤과 실제 화면 갤러리, 회고 두 칸(`localStorage`).
+  한국어·영어 전환(메인과 같은 `song-lang`)과 회고 `.json` 백업·복원, `.md` 내보내기. 페이지 생성기는 `tools/retro-2026/build.py`.
+  검증: `ui-craft-harness` v1.2.1 strict **100.0 A+**, 1920·390 가로 넘침 0, 콘솔 오류 0.
+- **`korea-archive-mcp`** — 이슈 `#532`(서울정보소통광장 0건 표지) 교차 실측 후 종료 (`128a436`·`7b5ab87`), NARA 일시 지연을 「일시 조회 불가」로 분리해
+  **골든 180케이스 오류 0·경고 0** (run `47718619556`), `health.yml` v5.2 반영 (`ef74e65`, 실행 `47724541574`) 후 열린 이슈 0.
+- **`archives-law-chatbot` v11.1** (`d52d611`) — 국가법령정보센터 현행 **57개 조문(305개 항)** 내장 코퍼스로 키 없이 54~93ms에 조문 답변,
+  원클릭 질문 10종, `pytest` **238 통과**, Render 라이브 `/health` `version 11.1`.
+- **`nara-ai-project`** (`b9e5fc2` 등) — 관련도 0인 문서까지 채우던 `CPUEmbedder.search()`에 후보 게이트·키워드 가중·`min_score`(0.1)를 넣어
+  「국무회의」 1건(0.8559), 「세월호」 0건+안내문. 단위 시험 16/16 통과.
+- **KoFIU 특강 포털 12개 화면 100.0 A+** (`be5388f`·`e909fe5`·`51a4a5a`·`779ddc6`), 3기관 프리셋·0바이트 마스킹 49건 실브라우저 28/28, 오프라인 v31 `417/417`.
+- **기록관리 데모 4종 라이브 10개 페이지 100.0 A+** (`e68082b`·`ca0dfb9`·`c678b1b`·`f166997`·`aebb5e0`·`aeefbeb`), 390px 가로 넘침 0.
+- **마켓플레이스·카드뉴스 7/7 100.0 A+** (`b56bfdc`·`438dbb5`), 데드 버튼(`capCopy` 중복 id) 수정으로 복사 10종 전부 동작.
+- **공개 저장소 37곳 가운데 34곳** About(설명·홈페이지·토픽) 정비 — 빈 저장소 3곳은 소개 문구를 지어내지 않으려고 제외.
+
+## UI 크래프트 하네스 (`tools/ui-craft-harness`) — v1.2.1
 
 `usedeft.dev`의 anti-slop·fix-layout-shift·accessibility-audit·browser-verification과 「AI 디자인 17선」에,
 2026-12-06 기준 글로벌 7개 스킬 저장소(`vercel-labs/agent-skills`·`cloudflare/skills`·`microsoft/skills`·
@@ -178,7 +196,7 @@ tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규
 - kofiu-ai-lecture-2026: 2026-12-06 밤 `9834812`·`c7fbdb1`·`98f67d4`·`2cbdc17`(42초 인트로·25주년 6대 지표·FIU 표기·검색 186항목) + `4d2d262`·`da365ec`·`1b47b66`(서브 4종 100.0 A+) — 여덟 쪽 모두 100.0 A+, QA 119/119·126/126·89/89·185/185, 덱 24장 OUT OF BOUNDS 0
 - 신규 6종 KO/EN·패키지: `chosen-joseon-lecture` `d5d8ba8` · `korea-records-paper-v20` `3897b82` · `meeting-copilot` `dcb9931` · `discord-ai-assistant` `0f00450` · `openclaw-framework` `b028192` · `socialos` `1209979` — .zip 8,679/8,574B(6파일)·7,702/7,503B·7,249/7,124B·19,771/19,722B·10,693/9,434B·10,259/8,399B(각 5파일), store·UTF-8 플래그 0x0800·BOM, zipfile.testzip()=None
 - 기록·공공 A4 브리핑: `project-eun` `6996cd8`(EUN-BRF) · `archives-restore-kr` `f28fac6`(ARC-BRF) · `global-archive-research-monitor` `03e381e`(GAR-BRF) · `open-go-kr-archive` `72be6ad` · `nara-ai-project` `5d4d514` — 모두 Chromium A4 인쇄 1쪽, UTF-8 BOM, 외부 전송 0B
-- korea-archive-mcp: 2026-12-06 밤 `ef0af43`·`fa1a750` — WAF 판별·캐시 폴백 보강으로 골든 177 ✅·3 ⚠️·0 ❌·0 ⛔(run 47634553010), NEDB WAF 단위 19단언, 콘솔 43채널 헬스체크 CSV 4,969B·43행과 비교 요약서 .doc 12,072B
+- korea-archive-mcp: 2026-12-07 `128a436`·`7b5ab87`·`a3ab2b0` — foia 0건 표지 확정·NARA 일시 지연 구분·재시도 예산으로 **골든 180케이스 오류 0·경고 0**, `health.yml` v5.2 `ef74e65`; 2026-12-06 밤 `ef0af43`·`fa1a750` — WAF 판별·캐시 폴백 보강(골든 177 ✅·3 ⚠️·0 ❌·0 ⛔, run 47634553010), NEDB WAF 단위 19단언, 콘솔 43채널 헬스체크 CSV 4,969B·43행과 비교 요약서 .doc 12,072B
 - 고문서·마켓 A4 1장 브리핑: `archive-tools` `5f3627a`·`349a97f` — 체험실·전시관 원클릭 「🖨 A4 1장 브리핑」, 체험실 EP.145#1 KO 10,042B·EN 9,909B·두 문서 비교 11,014B·전시관 5건 10,907/10,599B, 모두 1쪽·UTF-8 BOM·내려받는 동안 외부 요청 0건, 계약 검사 166/166 · `korea-archive-marketplace` `9f18741`·`8015609` — `#savings` 「📄 브리핑 내려받기」, 기관 규모·월 건수·담당자 연동 7절 A4 1쪽, KO 9,573B·EN 9,194B, 보안·개인정보 29항목, 6면 24조합 넘침 0·콘솔 0, 45/45 읽기 전용
 - kofiu-ai-lecture-2026: 2026-12-06 오전 `9cf8089`: 프롬프트 12종 워크북(#workbook, 부서 6 × 난이도 3)과 Q&A 21문항(.doc, A4 16쪽) — 신규 119/119, 하네스 417/417
 - open-go-kr-archive: 2026-12-05 밤 `aacafe3`·`71a5d79`: 「정보공개법」 제18조 이의신청서(.doc, 시행규칙 별지 제9호서식 구성·30일 기한 D-day), 청구서·이의신청서 공용 기관 유형 프리셋(중앙부처·교육청·지자체)

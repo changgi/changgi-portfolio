@@ -1,12 +1,13 @@
 ---
 name: ui-craft-and-anti-slop
-description: "v1.2 (2026-12-06) — Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
+description: "v1.2.1 (2026-12-07) — E9 `nomodule` 거짓 양성을 정정하고, 전시장 29쪽 중 읽기 전용 archive-tools 1쪽을 제외한 28쪽을 extended 포함 100.0 A+로 실측. Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
 ---
 
-# UI Craft & Anti-Slop Skill (v1.2)
+# UI Craft & Anti-Slop Skill (v1.2.1)
 
 AI-slop 템플릿, 레이아웃 시프트(CLS), 대비 실패, 리플로우 애니메이션을 웹 앱·GitHub Pages 사이트에서 제거한다.
 v1.2는 **"측정 가능한 규칙만 채점한다"**는 원칙을 지키면서, 2026-12-06 HEAD의 글로벌 스킬 7곳에서 뽑은 규칙 9개를 추가했다.
+v1.2.1(2026-12-07)은 E9 판정 하나를 바로잡았다 — `nomodule` 스크립트는 브라우저가 실행하지 않으므로 비블로킹이다.
 
 ## Core Rules (usedeft.dev + AI Design 17)
 1. **Zero Layout Shift (`fix-layout-shift`)**: 이미지·영상·폰트 자리를 미리 잡는다(`aspect-ratio` / `width`·`height`). 버튼은 hover·데이터 로드로 위치가 바뀌면 안 된다.
@@ -27,7 +28,12 @@ v1.2는 **"측정 가능한 규칙만 채점한다"**는 원칙을 지키면서,
 | E6 | `transition: all` 금지 (속성 명시) | 의도치 않은 리플로우·페인트 | vercel `web-design-guidelines` anti-pattern |
 | E7 | `touch-action: manipulation` | 모바일 더블탭 확대 300ms 지연 제거 | vercel `web-design-guidelines` Touch |
 | E8 | `<meta name="theme-color">` | 브라우저 크롬·PWA 배경 일치 | vercel `web-design-guidelines` Dark Mode |
-| E9 | 외부 `<script>`는 `defer`/`async`/`type=module` | 렌더 블로킹 제거 — LCP·FCP | vercel `react-best-practices` `rendering-script-defer-async`, cloudflare `web-perf` Render Blocking |
+| E9 | 외부 `<script>`는 `defer`/`async`/`type=module`, 또는 `nomodule` 속성 | 렌더 블로킹 제거 — LCP·FCP | vercel `react-best-practices` `rendering-script-defer-async`, cloudflare `web-perf` Render Blocking |
+
+> **E9 · `nomodule` (v1.2.1)** — `nomodule` 은 불리언 속성이다. 이 속성이 붙은 스크립트는 모던 브라우저가 실행하지 않고
+> (ESM 지원 브라우저는 legacy 폴리필을 건너뜀), 렌더를 막지 않는다. Next.js 15.1이 무조건 내보내는
+> `<script src="/_next/static/chunks/polyfills-….js" noModule="">` 는 끌 수 있는 옵션이 없어(업스트림 논의 #64330·#20354),
+> 속성 판정으로 인정한다. 근거는 결과 JSON `nomodule_scripts` 에 남긴다.
 
 부가로 흡수한 운용 규칙(채점 대상 아님, 리뷰 체크리스트로 사용):
 - **증거 우선**(openai `product-design/audit`): 스크린샷·실측 없이 "통과"를 말하지 않는다. 저장한 캡처를 눈으로 확인한 뒤 근거로 쓴다.
@@ -50,7 +56,7 @@ python3 tests/verify_all.py --no-base                 # urls.txt 만
 python3 tests/verify_all.py --strict                  # 우리가 소유한 페이지만 strict 로 돌릴 때
 
 # 규칙 자체 검사(네트워크 불필요)
-python3 tests/test_rules.py                           # good=100.0 / bad=규칙 9개 전부 검출
+python3 tests/test_rules.py                           # good=100.0 / bad=규칙 9개 전부 검출 / nomodule 예외 통과
 ```
 
 `urls.txt`는 `index.html`의 `data-live` 주소와 1:1로 맞춘 목록이며, 카탈로그 카드를 고치면 같이 고칩니다.
@@ -69,14 +75,16 @@ python3 tests/test_rules.py                           # good=100.0 / bad=규칙 
 ## 판정 기준 — extended (점수, 40점 · `--strict`에서 게이트)
 E1~E9 각 `40/9 ≈ 4.44점`. 등급: `A+ ≥95` · `A ≥85` · `B ≥75` · `C ≥60` · `D <60`.
 
-2026-12-06 실측: `changgi.archives.ai.kr/` **100.0 A+ (9/9)**, `/public-ax.html` **100.0 A+ (9/9)**,
-전시장 29쪽은 core **29/29**(extended는 페이지별 참고값 — 소유하지 않은 외부 사이트는 보완 대상에서 제외).
+2026-12-07 실측(v1.2.1, `reports/ui-craft-1207-nomodule-28.json`): 전시장 **29쪽 중 읽기 전용 `archive-tools` 1쪽을 제외한 28쪽이
+strict(core 6 + extended 9) 100.0 A+ · 28/28 PASS · 평균 100.0** 이다. core는 29/29, `archive-tools`(91.1)는 수정 금지라 채점만 기록했다.
+`korea-archive-mcp` `/channels` 는 nomodule 폴리필 때문에 95.6이던 것이 v1.2.1에서 **100.0 A+ (9/9)** 로 바로잡혔다.
 
 감사기는 원문 HTML과 연결된 CSS를 읽습니다(JS 렌더 결과 아님). 클라이언트 렌더 SPA는 `h1`이 0으로 나올 수 있으니,
 그런 사이트는 Playwright 기반 `design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
 
 ## 하네스 원칙
-1. **규칙을 늘리면 테스트를 같이 늘린다** — `tests/test_rules.py`가 good/bad 양방향으로 규칙을 검증한다.
+1. **규칙을 늘리면 테스트를 같이 늘린다** — `tests/test_rules.py`가 good/bad 양방향으로 규칙을 검증한다(현재 37항목).
+   거짓 양성이 확인되면 페이지가 아니라 규칙을 고치고, 그 예외도 테스트로 고정한다(`nomodule` 이 그 예).
 2. **게이트를 조용히 조이지 않는다** — 새 규칙은 extended로 들어가고, `--strict`를 명시할 때만 실패로 계산한다.
 3. **점수를 깎는 원인만 제거한다** — 새 라이브러리·폰트를 추가해 점수를 사지 않는다.
 4. **점수가 오르지 않은 변경은 되돌린다.**

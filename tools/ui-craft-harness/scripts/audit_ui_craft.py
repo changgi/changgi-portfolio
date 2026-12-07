@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""audit_ui_craft.py — UI Craft & Anti-Slop 감사기 v1.2.0 (2026-12-06)
+"""audit_ui_craft.py — UI Craft & Anti-Slop 감사기 v1.2.1 (2026-12-07)
 
 정적 HTML/CSS를 읽어 두 층으로 채점한다.
 
@@ -33,8 +33,8 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-__version__ = "1.2.0"
-UA = "ui-craft-harness/1.2 (+https://changgi.archives.ai.kr/)"
+__version__ = "1.2.1"
+UA = "ui-craft-harness/1.2.1 (+https://changgi.archives.ai.kr/)"
 
 CORE_KEYS = [
     "http_200",
@@ -74,7 +74,7 @@ LABELS = {
     "no_transition_all": "transition: all 없음",
     "touch_action": "touch-action",
     "theme_color_meta": "theme-color",
-    "non_blocking_scripts": "스크립트 defer/async",
+    "non_blocking_scripts": "스크립트 defer/async/module/nomodule",
 }
 
 
@@ -145,11 +145,15 @@ class CraftParser(HTMLParser):
                 stype = (d.get("type") or "").lower()
                 if stype == "application/ld+json":
                     self.ld_json += 1
+                # nomodule 은 불리언 속성 — 현대 브라우저는 이 스크립트를 내려받기만 하고
+                # 실행하지 않으므로 렌더 블로킹이 아니다(Next.js 15 폴리필 태그의 거짓 양성 방지).
+                nomodule = "nomodule" in d
                 non_blocking = (
-                    "defer" in d or "async" in d or stype == "module"
+                    "defer" in d or "async" in d or nomodule or stype == "module"
                     or stype.startswith("text/")
                 )
-                self.scripts.append({"src": src, "blocking": not non_blocking})
+                self.scripts.append({"src": src, "blocking": not non_blocking,
+                                     "nomodule": nomodule})
 
     def handle_endtag(self, tag):
         if tag == "style":
@@ -268,6 +272,7 @@ def audit(url=None, path=None):
     tall = _transition_all(css_text)
     touch = _touch_action(css_text)
     blocking = [s["src"] for s in p.scripts if s["blocking"]]
+    nomodule_scripts = [s["src"] for s in p.scripts if s.get("nomodule")]
 
     core = {
         "http_200": status == 200,
@@ -315,6 +320,7 @@ def audit(url=None, path=None):
         "transition_all_hits": tall[:5],
         "touch_action_value": touch,
         "blocking_scripts": blocking[:10],
+        "nomodule_scripts": nomodule_scripts[:10],
         "skip_link": p.has_skip_link,
         "checks": core,
         "extended": ext,
@@ -337,7 +343,7 @@ def failed_names(rec, strict=False):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="ui-craft 감사기 v1.2")
+    ap = argparse.ArgumentParser(description="ui-craft 감사기 v1.2.1")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--url")
     g.add_argument("--file")
