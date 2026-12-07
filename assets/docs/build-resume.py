@@ -17,7 +17,17 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPO = HERE / "repo"
+
+
+def _repo_root():
+    """이 파일이 작업 폴더(../repo)에 있든 저장소 안(assets/docs)에 있든 저장소 뿌리를 찾는다."""
+    for cand in (HERE / "repo", HERE, HERE.parents[1] if len(HERE.parents) > 1 else HERE):
+        if (cand / "index.html").exists():
+            return cand
+    return HERE / "repo"
+
+
+REPO = _repo_root()
 OUT = REPO / "assets"
 OUT_DOCS = OUT / "docs"
 FD = pathlib.Path("/workspace/work/fonts")
