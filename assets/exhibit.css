@@ -717,3 +717,17 @@ html[data-lang="en"] .hero-roman{display:none}
 html[data-lang="en"] .hero-title{font-size:clamp(32px,3.5vw,46px);line-height:1.12}
 html[data-lang="en"] .sec-title{font-size:clamp(28px,3.4vw,44px)}
 html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
+
+/* 2026.12.07 — 전체 경력·학력·논문·강연·언론·사업 운영 */
+.cv-press{margin-bottom:clamp(30px,3.6vw,48px)}
+.cv-press ul{border-block:1px solid var(--line2)}
+.cv-press li{grid-template-columns:112px minmax(0,1fr)}
+.cv-awards .cv-links,.cv-timeline .cv-links{display:flex !important;flex-wrap:wrap;gap:4px 10px;margin-top:7px;min-width:0}
+.cv-press li{grid-template-columns:112px minmax(0,1fr)}
+.cv-press li>div,.cv-list .cv-timeline li>div{min-width:0}
+.cv-links a{overflow-wrap:anywhere}
+.cv-links a{font-size:11px;line-height:1.9;color:var(--gold);border-bottom:1px solid var(--line2);padding-bottom:1px;transition:color .2s,border-color .2s}
+.cv-links a:hover{color:var(--gold-2);border-bottom-color:var(--gold)}
+.cv-links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cv-timeline li div>span+span{margin-top:3px}
+@media (max-width:640px){.cv-press li{grid-template-columns:minmax(0,1fr);gap:2px}}
