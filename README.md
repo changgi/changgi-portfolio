@@ -29,7 +29,7 @@ assets/media/song-changgi-intro-2026.mp4   44초 소개 영상 (1280×720 H.264�
 assets/송창기_포트폴리오_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/shots/          28개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 28장 · 합계 711KB)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
@@ -163,16 +163,17 @@ tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규
 - `tools/ui-craft-harness/SKILL.md` — 규칙 5개(제로 레이아웃 시프트 · 안티슬롭 · GPU 전용 60fps · WCAG 2.2 · 실브라우저 검증)
   + v1.2 신규 규칙 9개(E1~E9)와 판정 기준표
 - `tools/ui-craft-harness/RULES.md` — 7개 저장소의 HEAD 커밋·확인 내용·반영 위치 기록
-- `tools/ui-craft-harness/scripts/audit_ui_craft.py` — 감사 엔진 v1.2.0, `--url` 또는 `--file` 하나로 JSON 출력
+- `tools/ui-craft-harness/scripts/audit_ui_craft.py` — 감사 엔진 v1.2.1, `--url` 또는 `--file` 하나로 JSON 출력
 - `tools/ui-craft-harness/tests/verify_ui_craft.py` — core 6항목 PASS/FAIL(실패 시 종료코드 1), `--strict`면 extended까지 게이트
 - `tools/ui-craft-harness/tests/verify_all.py` — 목록 전체를 순서대로(0.2s 간격) 재고 등급·점수·extended 집계를 표로 남김
-- `tools/ui-craft-harness/tests/test_rules.py` — good 100.0 / bad 9규칙 전부 검출을 확인하는 자기검사 15항목
+- `tools/ui-craft-harness/tests/test_rules.py` — good 100.0 / bad 9규칙 전부 검출을 확인하는 자기검사 37항목
 - `tools/ui-craft-harness/urls.txt` — `index.html`의 `data-live` 28개와 1:1 대응. 카탈로그 카드를 고치면 이 파일도 같이 고칩니다
 
-2026-12-06 밤 v1.2 전수 검증: **29쪽 전부 core 6항목 PASS**(실패 0) · craft 평균 92.4(A) ·
-`/`와 `/public-ax.html`은 extended까지 **100.0 A+ (9/9)**. 감사기가 실제로 결함을 잡는지는
+2026-12-06 밤 v1.2 전수 검증: **29쪽 전부 core 6항목 PASS**(실패 0) · craft 평균 92.4(A) · `/`와 `/public-ax.html`은 extended까지 **100.0 A+ (9/9)**. 감사기가 실제로 결함을 잡는지는
 `test_rules.py`의 good(100.0)/bad(9규칙 전부 검출) 픽스처로 확인했습니다. 감사기는 원문 HTML 기준이므로
 클라이언트 렌더 SPA는 Playwright 기반 `scripts/design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
+
+2026-12-07 v1.2.1 재검증: `nomodule` 스크립트를 비블로킹으로 인정하면서, 읽기 전용 `archive-tools` 1쪽을 뺀 **전시장 28곳이 strict(core 6 + extended 9) 100.0 A+ · 28/28 PASS**, 규칙 자기검사 37항목 통과입니다. 회고 페이지(`retro-2026.html`)도 같은 날 100.0 A+입니다.
 
 ## 수치 표기 원칙
 
