@@ -1,10 +1,10 @@
 /* 송창기 포트폴리오 — 「📄 포트폴리오·성과 요약서(.doc)」
    A4 공문서형 .doc(Word 호환 HTML · WordprocessingML 설정)을 브라우저 안에서만 만듭니다.
-   UTF-8 BOM · 외부 전송 0건 · 한국어/영어 화면 언어에 맞춰 생성. 2026.12.06 */
+   UTF-8 BOM · 외부 전송 0건 · 한국어/영어 화면 언어에 맞춰 생성. 2026.12.07 */
 (function () {
   'use strict';
 
-  var STAMP = '20261206';
+  var STAMP = '20261207';
   var DOC_NO = 'PORT-2026-1206-01';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';

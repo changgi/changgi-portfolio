@@ -1,11 +1,11 @@
 /* 송창기 포트폴리오 — 「📦 원클릭 패키지(.zip)」
    요약서(.doc) · 28개 서비스 카탈로그(CSV) · 연락처(vCard) · A4 1쪽 이력서(PDF) ·
    A4 1장 브리핑 안내(고문서·기록관리 AI 마켓) · 안내문을 브라우저 안에서만 무압축(store) ZIP으로
-   묶습니다. UTF-8 파일명 플래그 0x0800 · 외부 전송 0B. 2026.12.06 */
+   묶습니다. UTF-8 파일명 플래그 0x0800 · 외부 전송 0B. 2026.12.07 */
 (function () {
   'use strict';
 
-  var STAMP = '20261206';
+  var STAMP = '20261207';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
   var PDF_SRC = 'assets/송창기_포트폴리오_20261204.pdf';
