@@ -415,18 +415,20 @@ MONTHS = [
         n=12,
         chip=("12 · 마감", "12 · Closing"),
         line=("접수번호 0381, 그리고 다시 잰 증거들.", "Ticket 0381, and the evidence measured once more."),
-        ev=("0381 · 34곳 · 12화면", "0381 · 34 repos · 12 screens"),
+        ev=("0381 · 1,031 · 15/15", "0381 · 1,031 · 15/15"),
         theme=("마감", "Closing"),
         h2=("12월, 접수하고 출간하고 걸었다.", "In December: entered, published, hung on the wall."),
         lead=("12월 1일 「비 마이 에이전트」에 팀 창기창기로 archive-tools를 접수했습니다. 12월 4일 포트폴리오를 "
               "열고 바이브 코딩 페스타에 두 작품을 냈으며, 공공AX 언컨퍼런스 UC137 발제를 등록했습니다. 12월 "
               "5일 신간 두 권을 한·영으로 완고했고, 12월 6일 라이브 28점과 44초 소개 영상, 488장 강연 덱을 "
-              "공개했습니다. 12월 7일에는 그 증거를 다시 쟀습니다.",
+              "공개했습니다. 12월 7일에는 그 증거를 다시 쟀고, 낮에는 「화룡진군」 1분 54초 영상과 1,031개 "
+              "테스트, 정본 15/15 재현을 더했습니다.",
               "On 1 December team Changgi-Changgi entered archive-tools in Be My Agent 2026. On 4 December the "
               "portfolio opened, two works went into the Vibe Coding Festa and the Public AX UC137 talk was "
               "registered. On 5 December two new titles were completed in Korean and English; on 6 December "
               "twenty-eight live works, a 44-second introduction film and a 488-slide deck were published. On "
-              "7 December that evidence was measured again."),
+              "7 December that evidence was measured again, and by midday a 1 min 54 s film, 1,031 passing tests "
+              "and a 15/15 reproduction had joined it."),
         ms=[
             ("12.01", ("「2026 비 마이 에이전트」 접수 — 0381", "Be My Agent 2026 — entry 0381"),
              ("팀 창기창기 · 출품작 archive-tools · 12-11 15:00 마감. ①기획서 ②시연 영상 ③운영 엔드포인트 "
@@ -449,6 +451,17 @@ MONTHS = [
               "Thirty-four of the thirty-seven public repositories now carry a description, a homepage and topics. "
               "Twelve screens of the KoFIU lecture portal and ten live pages across the four records demos were "
               "re-measured at UI Craft v1.2.1 strict — every one 100.0 A+.")),
+            ("12.07 낮", ("한 편의 영상, 1,031개의 테스트, 15/15 재현",
+                          "One film, 1,031 tests, 15/15 reproduced"),
+             ("KoFIU 포털 #intro에 「화룡진군」 102 BPM 다운비트 1분 54초 개조식 영상(14장·자막 16큐)을 더했고, "
+              "nextsast는 크래시 세 갈래를 고쳐 pytest 1,031개가 통과했으며, 논문 v20은 ./verify.sh로 정본 "
+              "15항을 15 PASS / 0 FAIL로 확인했습니다. EduZoom v3.1.1은 한글 경로에서도 설정이 남게 고쳤고, "
+              "semi-dashboard의 CBOE 옵션 API 3종이 200으로 돌아왔습니다.",
+              "The KoFIU portal's #intro gained a 1 min 54 s cut of fourteen cards (16-cue captions) on the "
+              "downbeat of “Huolong Jinjun” at 102 BPM; nextsast fixed three crashes and passes 1,031 pytest "
+              "cases; paper v20 confirmed its fifteen canonical figures through ./verify.sh at 15 passed, "
+              "0 failed. EduZoom v3.1.1 makes settings survive Korean paths, and three CBOE option APIs on "
+              "semi-dashboard are back at 200.")),
         ],
         strip=("shots", [
             ("assets/img/books/olddoc-cover.webp", 760, 1216, "contain",
@@ -473,9 +486,10 @@ MONTHS = [
              "The Public AX UC137 talk hub — captured 4 Dec."),
         ]),
         evidence=("공개 커밋 100+ · 접수 0381(12-01) · 신간 4권(12-05) · 라이브 28점(12-06) · 34곳·12화면·10쪽 "
-                  "100.0 A+(12-07)",
+                  "100.0 A+(12-07) · 화룡진군 1:54·1,031 테스트·15/15(12-07 낮)",
                   "100+ public commits · entry 0381 (1 Dec) · 4 new volumes (5 Dec) · 28 live works (6 Dec) · "
-                  "34 repos, 12 screens, 10 pages at 100.0 A+ (7 Dec)"),
+                  "34 repos, 12 screens, 10 pages at 100.0 A+ (7 Dec) · a 1:54 film, 1,031 tests and 15/15 "
+                  "reproduced (midday, 7 Dec)"),
     ),
 ]
 

@@ -186,8 +186,8 @@
       n: 'nextsast',
       ko: '소스코드 보안 — SAST·ISMS-P·포렌식',
       en: 'Source security — SAST, ISMS-P and forensics',
-      kf: '룰 154 · API 212 · AI 에이전트 21 · 테스트 520 · ISMS-P 99통제',
-      ef: '154 rules · 212 APIs · 21 AI agents · 520 tests · 99 ISMS-P controls',
+      kf: '룰 154 · API 213 · AI 에이전트 21 · pytest 1,031 통과 · ISMS-P 99통제',
+      ef: '154 rules · 213 APIs · 21 AI agents · 1,031 pytest cases · 99 ISMS-P controls',
       u: 'https://nextsast.archives.ai.kr/',
       r: 'https://github.com/changgi/nextsast'
     },
@@ -195,8 +195,8 @@
       n: 'eduzoom',
       ko: '강의·발표용 화면 확대·주석 오버레이',
       en: 'Zoom and annotation overlay for lectures',
-      kf: '단축키 27종 · PyQt6 단일 파일 1,323줄 · 최대 10배 확대',
-      ef: '27 shortcuts · one 1,323-line PyQt6 file · 10× zoom',
+      kf: 'v3.1.1 · 단축키 27종 · PyQt6 단일 파일 1,356줄 · 최대 10배 확대 · 검사 16 통과',
+      ef: 'v3.1.1 · 27 shortcuts · one 1,356-line PyQt6 file · 10× zoom · 16 checks pass',
       u: 'https://eduzoom.archives.ai.kr/',
       r: 'https://github.com/changgi/eduzoom'
     },
@@ -213,8 +213,8 @@
       n: 'korea-records-paper-v20',
       ko: '해외 기록 발굴 방법론 SCI 논문 v20 — 정본 수치 재현 저장소',
       en: 'SCI paper v20 on finding records abroad, with a reproduction repository',
-      kf: '103쪽 · 투고 부속 7종 · 쿼리 1,943 · 재현 검증 15/15',
-      ef: '103 pages · 7 submission supplements · 1,943 queries · 15/15 reproduced',
+      kf: '103쪽 · 투고 부속 8종 · 쿼리 1,943 · 재현 검증 15/15',
+      ef: '103 pages · 8 submission supplements · 1,943 queries · 15/15 reproduced',
       u: 'https://korea-records-paper-v20.archives.ai.kr/',
       r: 'https://github.com/changgi/korea-records-paper-v20'
     },
@@ -499,6 +499,54 @@
     }
   ];
 
+  var MIDDAY = [
+    {
+      n: 'kofiu-ai-lecture-2026',
+      c: '5166894',
+      at: '12:00',
+      ko: '「화룡진군」 개조식 브리핑 영상 1분 54초 — 포털 #intro 세 번째 탭',
+      en: 'A 1 min 54 s “Huolong Jinjun” briefing cut — the third tab of the portal’s #intro',
+      ko2: '삼국지 V 「화룡진군」 102 BPM 실측 음원의 3마디(7.06초) 다운비트마다 카드가 넘어가고 8분음표(0.588초) 간격으로 불릿이 뜨는 1920×1080·114.0초 영상입니다. 긴 문장을 걷어낸 개조식 14장, 자막 .srt 16큐, 포스터를 함께 올렸고, 42초·51초 영상은 그대로 두었습니다. 포털은 ui-craft v1.2.1 strict 100.0 A+이고, 1080p 파일 27.7MB·원본 마스터 56.6MB·자막·포스터를 구글 드라이브 「06_영상_화룡진군_개조식」에 보관했습니다.',
+      en2: 'A 1920×1080, 114.0-second film in which a card turns on every three bars (7.06 s) of the measured 102 BPM Three Kingdoms V theme and each bullet appears on an eighth note (0.588 s). Fourteen cards of short lines, a 16-cue .srt and a poster went up beside the existing 42- and 51-second films. The portal scores 100.0 A+ under ui-craft v1.2.1 strict; the 27.7 MB 1080p file, the 56.6 MB master, the captions and the poster are kept in the Drive folder 06_영상_화룡진군_개조식.',
+    },
+    {
+      n: 'nextsast',
+      c: '2856a11',
+      at: '12:19',
+      ko: 'serve·오케스트레이터 TypeError·KISA DB 500 수정 — pytest 1,031 통과',
+      en: 'serve, an orchestrator TypeError and a KISA database 500 fixed — 1,031 pytest cases pass',
+      ko2: '치명 크래시 세 갈래를 고친 뒤 pytest 1,036케이스 가운데 1,031 passed·5 skipped·0 failed를 확인했습니다(2026-12-07 실측). 구성은 Ultra 룰 154개·API 213개·AI 에이전트 21개이고, 저장소 전 파일의 시크릿 노출 0건과 ui-craft v1.2.1 100.0 A+를 함께 확인했습니다.',
+      en2: 'With the three crashes fixed, pytest reports 1,031 passed, 5 skipped and 0 failed out of 1,036 cases (measured 7 December 2026). The build keeps 154 Ultra rules, 213 APIs and 21 AI agents; the repository holds no exposed secret and scores 100.0 A+ under ui-craft v1.2.1.',
+    },
+    {
+      n: 'eduzoom',
+      c: 'd652af9',
+      at: '11:29',
+      ko: 'v3.1.1 — QStandardPaths 사진 폴더·UTF-8 원자적 설정·run.bat · 검사 16 통과',
+      en: 'v3.1.1 — QStandardPaths Pictures folder, atomic UTF-8 settings, run.bat · 16 checks pass',
+      ko2: 'Windows 한글 사용자명·OneDrive 경로에서 설정(settings.json)이나 캡처가 어긋나던 문제를, 실제 사진 폴더를 QStandardPaths에 묻고 설정을 UTF-8로 .tmp에 쓴 뒤 replace()로 교체하는 방식으로 고쳤습니다. 저장 중 앱이 죽어도 반쯤 잘린 설정이 남지 않고, 읽기 실패한 설정은 지우지 않고 .bak으로 남깁니다. 한글·공백 경로를 검사하는 테스트 16개가 16 PASS / 0 FAIL이고, 단일 파일 1,356줄·단축키 27종은 그대로입니다.',
+      en2: 'Settings and captures drifted on Windows with a Korean user name or an OneDrive path. v3.1.1 asks QStandardPaths for the real Pictures folder and writes settings as UTF-8 to .tmp before replace(), so a crash mid-save cannot leave half a file and an unreadable file is kept as .bak rather than deleted. Sixteen checks covering Korean and spaced paths pass 16/16; the app stays one 1,356-line file with 27 shortcuts.',
+    },
+    {
+      n: 'korea-records-paper-v20',
+      c: '9d75f50',
+      at: '11:29',
+      ko: './verify.sh 15 PASS / 0 FAIL — 투고 부속 8종 링크·.zenodo.json·파일 수 14 정정',
+      en: './verify.sh 15 passed, 0 failed — eight submission links, .zenodo.json and the file count corrected to fourteen',
+      ko2: '정본 수치 15항·TNA 1,222·패키지 임포트 스모크·구수치 스캔·문서 정합성 6항이 모두 통과했습니다. 투고 부속 8종이 실제 파일로 연결되는지 검사하고, 사이트·CSV가 적은 「재현 저장소 22파일」을 실제 14개로 바로잡았으며, validation_43.json·로그를 .gitignore로 보호하고 .zenodo.json과 check_docs.py(키·링크·파일 수·검증 표기 자동 대조)를 더했습니다.',
+      en2: 'All fifteen canonical figures, the 1,222 TNA queries, the package import smoke test, the stale-figure scan and six document-consistency checks pass. The eight submission supplements are checked against real files, the “22-file” claim on the site and in the CSV was corrected to the actual fourteen, validation_43.json and its logs are now git-ignored, and a .zenodo.json plus check_docs.py (keys, links, file count and verification wording) were added.',
+    },
+    {
+      n: 'semi-dashboard',
+      c: '56c1196 · 466e5ed',
+      at: '12:03',
+      ko: 'CBOE 옵션 API 3종 200 복구 — lint 게이트·React #418·390px 넘침 수정',
+      en: 'Three CBOE option APIs back at 200 — lint gate, React #418 and 390 px overflow fixed',
+      ko2: 'CBOE CDN이 Referer 없는 요청을 403으로 거부해 죽어 있던 stock-options·gamma-profile·options-impact에 브라우저와 같은 Referer 헤더를 붙여 실제 데이터를 받도록 복구했고, 2026-12-07 라이브에서 세 갈래 모두 200(95,457B·4,693B·2,708B)을 확인했습니다. 같은 손질에서 next lint 대화형 프롬프트를 eslint.config.mjs(ESLint 9 flat config)로 바꿔 CI lint를 되살리고, React #418 하이드레이션 경고와 모바일 드로어의 446→390px 넘침·dim 텍스트 대비를 고쳤습니다. ui-craft v1.2.1 100.0 A+.',
+      en2: 'The CBOE CDN answers 403 to a request without a Referer, which had left stock-options, gamma-profile and options-impact failing; sending the same Referer a browser sends restored real data, and all three answered 200 live on 7 December 2026 (95,457 B, 4,693 B and 2,708 B). The same pass replaced the interactive `next lint` prompt with eslint.config.mjs (ESLint 9 flat config) to bring CI lint back, and fixed a React #418 hydration warning, a 446→390 px mobile drawer overflow and dim-text contrast. ui-craft v1.2.1 100.0 A+.',
+    }
+  ];
+
   var BOOKS = [
     {
       ko: '『AI, 300년 전의 일기를 펼치다』',
@@ -687,8 +735,8 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 네 가지',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four on 7 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 오전 네 가지·낮 다섯 가지',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four in the morning and five at midday on 7 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
@@ -826,8 +874,8 @@
     });
     g.push('</table>');
 
-    /* 12. 2026-12-07 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면 */
-    g.push('<h2 class="sec">12. ' + esc(L('2026-12-07 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면', '7 December 2026 — the ticket roll, golden 180, keyless article answers and twelve screens')) + '</h2>');
+    /* 12. 2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면 */
+    g.push('<h2 class="sec">12. ' + esc(L('2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면', 'Morning of 7 December 2026 — the ticket roll, golden 180, keyless article answers and twelve screens')) + '</h2>');
     g.push('<p class="body">' + esc(L('12월 7일 하루에 끝난 갈래입니다. 회고 페이지는 홀로그램 티켓 12장과 끌어서 찢기·한·영 전환·.json 백업까지 갖추고, korea-archive-mcp는 마지막 열린 이슈를 닫으며 골든을 180케이스로 늘렸습니다. 법령 챗봇은 외부 API 키 없이 내장 조문으로 답하고, nara-ai-project는 무관한 문서를 채우던 검색을 고쳤습니다. KoFIU 12개 화면·기록관리 데모 10개 페이지·마켓과 카드뉴스 7개 페이지가 같은 감사기로 100.0 A+를 받았습니다.',
       'The lines that closed on 7 December. The retrospective page stands on twelve holographic tickets with drag-to-tear, a Korean/English switch and .json backup; korea-archive-mcp closed its last open issue and widened its golden set to 180 cases. The law chatbot answers from built-in articles with no external API key, and nara-ai-project stopped padding its results with unrelated documents. Twelve KoFIU screens, ten records-demo pages and seven marketplace and card-news pages scored 100.0 A+ with the same auditor.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:19%"><col style="width:29%"><col style="width:36%"><col style="width:12%"></colgroup>');
@@ -837,7 +885,18 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">13. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    /* 13. 2026-12-07 낮 — 화룡진군·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200 */
+    g.push('<h2 class="sec">13. ' + esc(L('2026-12-07 낮 — 화룡진군 1분 54초·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200', 'Midday of 7 December — a 1 min 54 s film, 1,031 tests, UTF-8 settings, 15/15 reproduced and three option feeds back')) + '</h2>');
+    g.push('<p class="body">' + esc(L('11:29–12:19 KST에 다섯 갈래가 끝났습니다. KoFIU 특강 포털은 「화룡진군」 102 BPM 다운비트에 맞춘 1분 54초 개조식 영상을 #intro 세 번째 탭으로 얻었고(기존 42초·51초 영상 유지), nextsast는 치명 크래시 세 갈래를 고친 뒤 pytest 1,031개가 통과했습니다. EduZoom v3.1.1은 한글 사용자명·OneDrive 경로에서 어긋나던 설정과 캡처를 QStandardPaths와 UTF-8 원자적 저장으로 바로잡았고, 논문 v20은 재현 저장소의 ./verify.sh로 정본 15항을 15 PASS / 0 FAIL로 확인하면서 투고 부속 8종 링크와 파일 수 표기를 실제 값에 맞췄습니다. semi-dashboard는 CBOE CDN의 Referer 요구를 맞춰 죽어 있던 옵션 API 3종을 200으로 되살렸습니다.',
+      'Between 11:29 and 12:19 KST five lines closed. The KoFIU lecture portal gained a 1 min 54 s briefing cut for the “Huolong Jinjun” theme at 102 BPM as the third tab of #intro, keeping the 42- and 51-second films; nextsast fixed three fatal crashes and reports 1,031 pytest cases passing. EduZoom v3.1.1 corrected settings and captures that drifted on Korean user names and OneDrive paths with QStandardPaths and atomic UTF-8 saves, and paper v20 confirmed its fifteen canonical figures through ./verify.sh at 15 passed, 0 failed while bringing the eight submission links and the stated file count in line with reality. semi-dashboard met the CBOE CDN’s Referer requirement and brought three dead option APIs back to 200.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('대상', 'Subject')) + '</th><th>' + esc(L('한 일', 'What was done')) + '</th><th>' + esc(L('실측·기준', 'Measured / basis')) + '</th><th>' + esc(L('커밋', 'Commit')) + '</th></tr>');
+    MIDDAY.forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k.n) + '<div class="url">' + esc(k.at) + ' KST</div></td><td><b>' + esc(en ? k.en : k.ko) + '</b></td><td>' + esc(en ? k.en2 : k.ko2) + '</td><td class="url">' + esc(k.c) + '</td></tr>');
+    });
+    g.push('</table>');
+
+    g.push('<h2 class="sec">14. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All earlier figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan. The 7 December figures were checked the same day — golden 180/180 (run 47718619556), the law chatbot /health (version 11.1, 57 articles, 305 paragraphs) and the ui-craft v1.2.1 strict audits of the ticket roll, this portfolio and the public-ax hub.</li>');
@@ -853,6 +912,7 @@
       g.push('<li>The night’s four lines are in commits 9834812/c7fbdb1/98f67d4/2cbdc17/4d2d262/da365ec/1b47b66 (FIU portal), d5d8ba8/3897b82/dcb9931/0f00450/b028192/1209979 (six new works), 6996cd8/f28fac6/03e381e/72be6ad/5d4d514 (five services) and ef0af43/fa1a750 (korea-archive-mcp). The six .zip files were downloaded live and passed zipfile.testzip() with their entries and CRCs checked; the five .doc briefings were confirmed as one page by Chromium A4 printing, but setting them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>For the FIU intro film only its length, codec and full-length decode were checked; the audio itself was not listened through. Its file length is 42.458 seconds, not the 41.40 seconds of the earlier cut.</li>');
       g.push('<li>The two one-page briefs are in commits 5f3627a/349a97f (archive-tools) and 9f18741/8015609 (korea-archive-marketplace). Both were downloaded from their live sites and printed to A4 in Chromium: one page each, UTF-8 BOM, 0 bytes sent out while they were made. Setting them in Microsoft Word or Hangul was not tested here.</li>');
+      g.push('<li>The midday figures of 7 December were measured the same day: paper v20’s ./verify.sh was run here (15 PASS / 0 FAIL; eight submission links present; reproduction file count 14), EduZoom’s static checks ran 16/16, the three semi-dashboard option endpoints answered 200 live with 95,457 B, 4,693 B and 2,708 B, and nextsast’s 1,031 passed / 5 skipped figure is the repository’s own pytest record. The 1 min 54 s film’s length (114.0 s) was read from the file with ffprobe; its audio was not listened through here.</li>');
 
     } else {
       g.push('<li>2026-12-06 이전의 모든 수치는 그날 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -869,6 +929,7 @@
       g.push('<li>FIU 포털의 인트로 영상은 길이·코덱·전 구간 디코드만 확인했고 오디오 내용 자체를 들어 보지는 않았습니다. 파일 길이는 41.40초가 아니라 실제 파일 기준 42.458초입니다.</li>');
       g.push('<li>두 1장 브리핑은 커밋 5f3627a·349a97f(archive-tools), 9f18741·8015609(korea-archive-marketplace)에 있습니다. 둘 다 라이브에서 실제로 내려받아 Chromium A4 인쇄로 각 1쪽, UTF-8 BOM, 생성 중 외부 전송 0B를 확인했으며, 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
       g.push('<li>12-07 수치는 같은 날 라이브 화면·워크플로 실행·커밋으로 확인했습니다 — 골든 180/180(run 47718619556), health.yml v5.2(run 47724541574), 법령 챗봇 /health(version 11.1·57조문·305항), 회고 페이지·이 사이트·발제 허브의 ui-craft v1.2.1 strict 감사입니다. 회고 메모는 이 브라우저의 localStorage에만 남고, .json 복원은 스키마 검증 후 확인을 거칩니다.</li>');
+      g.push('<li>12-07 낮의 수치는 같은 날 실측했습니다 — 논문 v20의 ./verify.sh를 이 환경에서 직접 돌려 15 PASS / 0 FAIL과 투고 부속 8종 링크·재현 저장소 14파일을 확인했고, EduZoom 정적 검사 16/16, semi-dashboard 옵션 3종의 라이브 200(95,457B·4,693B·2,708B)을 직접 호출해 확인했습니다. nextsast의 1,031 passed·5 skipped는 저장소가 기록한 pytest 결과이며, 1분 54초 영상의 길이는 ffprobe로 114.0초를 읽어 확인했을 뿐 오디오 내용을 들어 보지는 않았습니다.</li>');
 
     }
     g.push('</ul>');
@@ -929,5 +990,5 @@
   }
 
   /* 검증용(읽기 전용) */
-  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON, today: TODAY } };
+  window.__pfSummary = { build: build, fileName: fileName, data: { services: SERVICES, websessions: WEBSESSIONS, books: BOOKS, talks: TALKS, night: NIGHT, morning: MORNING, afternoon: AFTERNOON, today: TODAY, midday: MIDDAY } };
 })();

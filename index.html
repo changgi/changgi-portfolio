@@ -745,7 +745,7 @@
       <header class="sec-head">
         <p class="sec-no"><span class="i-ko">02 — 오늘의 전시 · NEW</span><span class="i-en">02 — New this week</span></p>
         <h2 class="sec-title"><span class="i-ko">이번 주, 새로 걸린 것들.</span><span class="i-en">Hung this week.</span></h2>
-        <p class="sec-sub"><span class="i-ko">12.05 밤부터 12.07 오전까지 — 커밋과 라이브 화면에서 확인한 것만 적었습니다.</span><span class="i-en">From the night of 5 December to the morning of 7 December — only what commits and live screens confirm.</span></p>
+        <p class="sec-sub"><span class="i-ko">12.05 밤부터 12.07 낮까지 — 커밋과 라이브 화면에서 확인한 것만 적었습니다.</span><span class="i-en">From the night of 5 December to midday on 7 December — only what commits and live screens confirm.</span></p>
       </header>
       <div class="today-grid">
         <article class="tcard">
@@ -825,6 +825,36 @@
           <h3><span class="i-ko">열두 화면, 열 쪽, 일곱 쪽.</span><span class="i-en">Twelve screens, ten pages, seven pages.</span></h3>
           <p><span class="i-ko">KoFIU 특강 포털 12개 화면, 기록관리 데모 4종의 라이브 10개 페이지, 마켓플레이스·카드뉴스 7개 페이지가 모두 ui-craft v1.2.1 strict 100.0 A+입니다. 같은 날 공개 저장소 37곳 가운데 34곳의 소개·공식 주소·토픽도 실제 값으로 정비했습니다.</span><span class="i-en">Twelve KoFIU lecture screens, the ten live pages of the four records demos, and seven marketplace and card-news pages all score 100.0 A+ under ui-craft v1.2.1 strict. The same day, 34 of the 37 public repositories had their description, official address and topics brought in line with what is actually there.</span></p>
           <ul class="ex-chips"><li><b>12+10+7</b><span class="i-ko">화면</span><span class="i-en">screens</span></li><li><b>100.0</b><span>A+</span></li><li><b>34/37</b><span class="i-ko">저장소 정비</span><span class="i-en">repos</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>N</span> <span class="i-ko">12.07 낮</span><span class="i-en">7 Dec, midday</span></p>
+          <h3><span class="i-ko">「화룡진군」에 개조식만 남기다.</span><span class="i-en">Only the short lines left on “Huolong Jinjun”.</span></h3>
+          <p><span class="i-ko">삼국지 V 「화룡진군」 102 BPM 다운비트에 맞춰 14장의 개조식 카드가 넘어가는 1분 54초(1920×1080) 브리핑 영상을 KoFIU 포털 <b>#intro의 세 번째 탭</b>으로 올렸습니다. 42초·51초 영상은 그대로 두었고, 자막 .srt 16큐와 포스터도 함께입니다.</span><span class="i-en">A 1 min 54 s briefing (1920×1080) in which fourteen cards of short lines turn on the downbeat of the Three Kingdoms V theme (102 BPM) is now the third tab of the KoFIU portal’s <b>#intro</b>. The 42-second and 51-second films stay as they were, with a 16-cue .srt and a poster beside it.</span></p>
+          <ul class="ex-chips"><li><b>1:54</b><span class="i-ko">길이</span><span class="i-en">long</span></li><li><b>14</b><span class="i-ko">개조식 카드</span><span class="i-en">cards</span></li><li><b>100.0</b><span>A+</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>O</span> <span class="i-ko">12.07 낮</span><span class="i-en">7 Dec, midday</span></p>
+          <h3><span class="i-ko">1,031개 시험이 한 번에 통과하다.</span><span class="i-en">1,031 tests green in one run.</span></h3>
+          <p><span class="i-ko">nextsast의 <b>serve</b> 실행·오케스트레이터 TypeError·KISA 데이터베이스 500 오류 세 갈래를 고친 뒤, pytest 1,036 케이스 가운데 <b>1,031개가 통과</b>했습니다(5 skip·실패 0). API 213개·Ultra 룰 154개 구성은 그대로이고, 공개 전 시크릿 노출 0건을 확인했습니다.</span><span class="i-en">After fixing the <b>serve</b> command, an orchestrator TypeError and a KISA database 500, nextsast’s pytest suite reports <b>1,031 passed</b> of 1,036 (5 skipped, 0 failed). Its 213 APIs and 154 Ultra rules stand unchanged, and no secret is exposed in the repository.</span></p>
+          <ul class="ex-chips"><li><b>1,031</b><span class="i-ko">통과</span><span class="i-en">passed</span></li><li><b>0</b><span class="i-ko">실패</span><span class="i-en">failed</span></li><li><b>213</b><span class="i-ko">API</span><span class="i-en">APIs</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>P</span> <span class="i-ko">12.07 낮</span><span class="i-en">7 Dec, midday</span></p>
+          <h3><span class="i-ko">한글 사용자명에서도 설정이 남다.</span><span class="i-en">Settings survive a Korean user name.</span></h3>
+          <p><span class="i-ko">EduZoom v3.1.1이 Windows의 실제 사진 폴더를 <b>QStandardPaths</b>에 묻고, 설정은 UTF-8로 <b>.tmp에 쓴 뒤 교체</b>해 저장 중 꺼져도 반쯤 잘린 파일이 남지 않습니다. 한글·공백이 든 OneDrive 경로를 검사하는 <b>테스트 16개</b>가 통과했고, run.bat 한 번으로 실행됩니다.</span><span class="i-en">EduZoom v3.1.1 asks Windows for the real Pictures folder through <b>QStandardPaths</b>, and writes settings as UTF-8 to a <b>.tmp file before replacing</b> it, so a crash mid-save leaves no half-written file. Sixteen checks covering Korean and spaced OneDrive paths pass, and run.bat starts the app in one step.</span></p>
+          <ul class="ex-chips"><li><b>v3.1.1</b><span class="i-ko">버전</span><span class="i-en">version</span></li><li><b>16</b><span class="i-ko">검사 통과</span><span class="i-en">checks</span></li><li><b>1,356</b><span class="i-ko">줄</span><span class="i-en">lines</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>Q</span> <span class="i-ko">12.07 낮</span><span class="i-en">7 Dec, midday</span></p>
+          <h3><span class="i-ko">정본 15항을, 다시 돌려 확인하다.</span><span class="i-en">The fifteen canonical figures, re-run.</span></h3>
+          <p><span class="i-ko">논문 v20의 재현 저장소에서 <b>./verify.sh</b>가 정본 수치 15항을 <b>15 PASS / 0 FAIL</b>로 확인했습니다. 투고 부속 8종은 모두 실제 파일로 연결되고, 재현 저장소 파일 수 표기를 실제 14개로 바로잡았으며, <b>.zenodo.json</b>과 구수치 스캔 검사기를 더했습니다.</span><span class="i-en">In the paper’s reproduction repository <b>./verify.sh</b> confirms all fifteen canonical figures — <b>15 passed, 0 failed</b>. All eight submission supplements link to real files, the stated file count now matches the actual fourteen, and a <b>.zenodo.json</b> plus a stale-figure scanner were added.</span></p>
+          <ul class="ex-chips"><li><b>15/15</b><span class="i-ko">재현</span><span class="i-en">reproduced</span></li><li><b>8</b><span class="i-ko">투고 부속</span><span class="i-en">supplements</span></li><li><b>14</b><span class="i-ko">저장소 파일</span><span class="i-en">files</span></li></ul>
+        </article>
+        <article class="tcard">
+          <p class="tcard-date"><span>R</span> <span class="i-ko">12.07 낮</span><span class="i-en">7 Dec, midday</span></p>
+          <h3><span class="i-ko">옵션 데이터 세 갈래가 돌아오다.</span><span class="i-en">Three option feeds come back.</span></h3>
+          <p><span class="i-ko">CBOE CDN이 Referer 없는 요청을 403으로 막던 탓에 죽어 있던 semi-dashboard의 옵션 API 3종(<b>stock-options·gamma-profile·options-impact</b>)에 브라우저와 같은 헤더를 붙여 <b>200과 실제 데이터</b>를 되찾았습니다. lint 게이트·React #418 하이드레이션·390px 가로 넘침(446→390)도 같은 손질에서 고쳤습니다.</span><span class="i-en">Three option APIs (<b>stock-options, gamma-profile, options-impact</b>) had been down because the CBOE CDN answers 403 to a request without a Referer; sending the header a browser sends brought back <b>200 and real data</b>. The lint gate, a React #418 hydration error and a 446→390 px overflow were fixed in the same pass.</span></p>
+          <ul class="ex-chips"><li><b>3</b><span class="i-ko">API 200</span><span class="i-en">feeds live</span></li><li><b>390</b><span>px</span></li><li><b>100.0</b><span>A+</span></li></ul>
         </article></div>
 
       <aside class="retro-band" aria-labelledby="retroBandTitle">
@@ -835,7 +865,7 @@
           <p class="rb-kicker"><span class="i-ko">12.07 · 새 페이지</span><span class="i-en">7 Dec · new page</span></p>
           <h3 id="retroBandTitle"><span class="i-ko">2026 회고 티켓 롤</span><span class="i-en">The 2026 ticket roll</span></h3>
           <p><span class="i-ko">홀로그램 포일 티켓 12장, 끌어서 찢기, 월별 마일스톤과 실제 화면 갤러리, 회고 두 칸. 한국어·영어 전환과 회고 <b>.json</b> 백업·복원까지 갖췄고, 적은 내용은 이 브라우저를 떠나지 않습니다.</span><span class="i-en">Twelve holographic foil tickets, drag-to-tear, monthly milestones with a gallery of real screens, and two note fields. Korean and English switch, and the notes back up to <b>.json</b> and restore on another device — nothing leaves this browser.</span></p>
-          <ul class="ex-chips"><li><b>retro-2026</b><span>.html</span></li><li><b>100.0</b><span>A+</span></li><li><b>KO·EN</b><span class="i-ko">전환</span><span class="i-en">switch</span></li></ul>
+          <ul class="ex-chips"><li><b>retro-2026</b><span>.html</span></li><li><b>100.0</b><span>A+ strict</span></li><li><b>KO·EN</b><span class="i-ko">전환</span><span class="i-en">switch</span></li></ul>
           <a class="link-arrow" href="retro-2026.html"><span class="i-ko">티켓 롤 열기</span><span class="i-en">Open the ticket roll</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg></a>
         </div>
       </aside>
