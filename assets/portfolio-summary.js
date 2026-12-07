@@ -653,19 +653,19 @@
       d: '2026-12-11',
       ko: '2026 비 마이 에이전트 MCP 공모전',
       en: '2026 Be My Agent MCP competition',
-      ko2: '과학기술정보통신부·NIA 주최, 카카오 주관 · 팀 창기창기 · archive-tools 출품 · 12-11 15:00 마감, 필수 3/3 제출 완료',
-      en2: 'Ministry of Science and ICT / NIA, hosted by Kakao · Team Changgi-Changgi · archive-tools entry · deadline 11 Dec 15:00, 3/3 required items submitted',
-      ko3: '접수 0381 · 2,268회 실호출·실패 0',
-      en3: 'Entry 0381 · 2,268 live calls, no failures'
+      ko2: '과학기술정보통신부·NIA 주최, 카카오 주관 · 팀 창기창기 · archive-tools 출품 · 12-11 15:00 마감, 필수 3/3 제출 완료(기획서 25쪽 · 시연 4분 14초)',
+      en2: 'Ministry of Science and ICT / NIA, hosted by Kakao · Team Changgi-Changgi · archive-tools entry · deadline 11 Dec 15:00, 3/3 required items (25-page proposal, 4 min 14 s demo)',
+      ko3: '접수 0381 · 2,268회 실호출·실패 0 · /health 200(12.07)',
+      en3: 'Entry 0381 · 2,268 live calls, no failures · /health 200 (7 Dec)'
     },
     {
       d: '2026-12',
       ko: '바이브 코딩 페스타 2026',
       en: 'Vibe Coding Festa 2026',
-      ko2: '2작품 접수 — 「고문서 한 장」·「하루의 기록」 라인',
-      en2: 'Two works submitted — the “One Old Document” and “A Day’s Record” lines',
-      ko3: '2작품 · 접수 완료',
-      en3: '2 works · submitted'
+      ko2: '2작품 접수 — 「0바이트 AI 업무 하네스」·「고문서 한 장」 · 마감 12-07 23:59',
+      en2: 'Two works — the zero-byte AI harness and “One Old Document” · closes 7 Dec, 23:59',
+      ko3: '2작품 · 12.07 13:44 · 13:43 마감일 최신판 저장',
+      en3: 'Two works · final save 7 Dec, 13:44 / 13:43'
     }
   ];
 
@@ -741,7 +741,7 @@
 
     g.push('<table class="t info">');
     g.push('<tr><th>' + esc(L('문서번호', 'Document no.')) + '</th><td class="c">' + DOC_NO + '</td><th>' + esc(L('작성일시', 'Issued')) + '</th><td class="c">' + t.date + ' ' + t.time + ' (KST)</td></tr>');
-    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-07 12:20</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
+    g.push('<tr><th>' + esc(L('기준일', 'As of')) + '</th><td class="c">2026-12-07 14:40</td><th>' + esc(L('확인 방법', 'Checked by')) + '</th><td class="c">' + esc(L('라이브 화면 · 저장소 커밋', 'live pages and repository commits')) + '</td></tr>');
     g.push('<tr><th>' + esc(L('작성', 'Made by')) + '</th><td colspan="3">' + esc(L('브라우저에서 생성 · 외부 전송 0건 · UTF-8 BOM', 'Generated in the browser · 0 bytes sent out · UTF-8 BOM')) + '</td></tr>');
     g.push('</table>');
 
