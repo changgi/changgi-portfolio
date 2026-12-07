@@ -40,6 +40,13 @@ h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 ::selection{background:var(--gold);color:#14110f}
 
+/* 한·영 전환 — 메인 포트폴리오·공공AX 허브와 같은 규칙(.i-ko / .i-en + html[data-lang]) */
+html[data-lang="ko"] .i-en{display:none!important}
+html[data-lang="en"] .i-ko{display:none!important}
+html[data-lang="en"] body{letter-spacing:0;word-break:normal;overflow-wrap:break-word}
+html[data-lang="en"] h1{letter-spacing:-.028em}
+html[data-lang="en"] .panel-head h2,html[data-lang="en"] .tk-line{letter-spacing:-.015em}
+
 /* 터치 — 두 번 탭 지연 제거(E7). 티켓 손잡이만 none. */
 a,button,textarea,label{touch-action:manipulation}
 
@@ -60,13 +67,20 @@ a,button,textarea,label{touch-action:manipulation}
   background:linear-gradient(140deg,#f6dcae,#c99b4f 55%,#8a6528);color:#171208;
   font:700 15px/1 var(--serif)}
 .brand-text{display:flex;flex-direction:column;gap:2px}
-.brand-text b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.brand-text b{font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .brand-text em{font:400 9px/1 var(--mono);letter-spacing:.26em;color:var(--muted);font-style:normal}
 .bar-links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
 .bar-links::-webkit-scrollbar{display:none}
 .bar-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:13px;
   color:var(--ink2);white-space:nowrap;border-radius:3px}
 .bar-links a:hover{color:var(--gold)}
+.bar-right{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.bar-right .bar-links{flex:0 1 auto;min-width:0}
+.lang-toggle{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.lang-toggle button{min-height:44px;padding:0 12px;font:500 11px/1 var(--sans);letter-spacing:.08em;
+  color:var(--muted);transition:background .22s var(--ease),color .22s var(--ease)}
+.lang-toggle button:hover{color:var(--gold)}
+.lang-toggle button[aria-pressed="true"]{background:var(--gold);color:#171208}
 
 /* ── 도입 ───────────────────────────────── */
 main{position:relative;z-index:1;padding-bottom:24px}
@@ -265,7 +279,10 @@ h1{margin:15px 0 13px;font:700 clamp(34px,4.4vw,56px)/1.1 var(--serif);letter-sp
   background:linear-gradient(150deg,color-mix(in srgb,var(--card) 82%,transparent),rgba(10,9,8,.4))}
 .outro h2{font:700 clamp(22px,2.3vw,29px)/1.2 var(--serif);letter-spacing:-.03em}
 .outro p{margin-top:8px;max-width:43em;font-size:13.5px;color:var(--muted)}
-.outro-act{display:flex;flex-wrap:wrap;gap:8px}
+.outro-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.io-status{flex:1 0 100%;margin:0;font:400 10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+.io-status[data-state="ok"]{color:var(--live)}
+.io-status[data-state="err"]{color:#f0a48c}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;
   border-radius:4px;font-size:13.5px;font-weight:600;border:1px solid var(--line);
   transition:background .24s var(--ease),color .24s var(--ease),border-color .24s var(--ease),transform .24s var(--ease)}
@@ -324,8 +341,10 @@ h1{margin:15px 0 13px;font:700 clamp(34px,4.4vw,56px)/1.1 var(--serif);letter-sp
 @media (max-width:560px){
   .bar-inner{padding:8px 14px;gap:10px}
   .brand-text em{display:none}
+  .bar-right{gap:6px}
   .bar-links a{padding:0 8px;font-size:12px}
   .bar-links a:last-child{display:none}
+  .lang-toggle button{padding:0 9px;min-height:44px}
   .roll{aspect-ratio:auto;height:clamp(320px,84vw,390px)}
   .ticket-top{height:50%}
   .ticket-grip{height:48px}
