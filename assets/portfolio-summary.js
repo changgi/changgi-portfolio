@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var STAMP = '20261207';
+  var STAMP = '20261208';
   var DOC_NO = 'PORT-2026-1206-01';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
