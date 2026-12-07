@@ -7,6 +7,7 @@
   --bg:#14110f; --bg2:#191512; --card:#1d1916; --card2:#231e19;
   --ink:#f2ecdf; --ink2:#d8cebd; --muted:#aa9f8c;
   --gold:#e6bd72; --gold2:#c99b4f; --line:rgba(230,189,114,.22); --line2:rgba(242,236,223,.11);
+  --olive:#a8ae5a; --olive-ink:#c3c97e;
   --live:#8fd9b0; --live-ink:#0e1a13;
   --serif:"Noto Serif KR","Times New Roman",serif;
   --sans:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -18,6 +19,7 @@ html[data-theme="light"]{
   --bg:#f6f1e7; --bg2:#efe8da; --card:#fffdf8; --card2:#f8f2e6;
   --ink:#1c1813; --ink2:#3a342b; --muted:#5d5548;
   --gold:#7d5a20; --gold2:#8a6528; --line:rgba(125,90,32,.28); --line2:rgba(28,24,19,.12);
+  --olive:#6f7526; --olive-ink:#4f5416;
   --live:#1f6b46; --live-ink:#f2fbf6;
 }
 
@@ -109,19 +111,15 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .hero-meta li{display:flex;align-items:center;gap:10px}
 .hero-meta li+li::before{content:"";width:1px;height:12px;background:var(--line2);margin:0 12px}
 
-.hero-visual{position:relative;height:clamp(360px,42vw,520px)}
-.hv-frame{position:absolute;margin:0;border:1px solid var(--line);background:var(--card);
-  box-shadow:0 30px 70px -26px rgba(0,0,0,.92),0 2px 0 rgba(255,255,255,.04) inset;overflow:hidden;border-radius:2px}
-.hv-frame img{display:block;width:100%;height:auto}
-.hv-frame figcaption{padding:7px 10px;border-top:1px solid var(--line2);font:500 10px/1.4 var(--mono);
-  letter-spacing:.08em;background:var(--card);color:var(--ink2)}
-.hv-a{top:0;left:0;width:82%;z-index:2}
-.hv-b{bottom:0;right:0;width:54%;z-index:3}
-.hv-c{display:none}
-.hv-count{position:absolute;right:0;top:-62px;z-index:5;display:flex;align-items:baseline;gap:8px;
-  font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.hv-count b{font:700 clamp(38px,4.6vw,58px)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
-.hv-note{position:absolute;left:0;bottom:-26px;font:400 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.hero-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hv-count{display:flex;align-items:baseline;gap:8px;margin:0;font:500 10.5px/1 var(--mono);
+  letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.hv-count b{font:700 clamp(28px,3.2vw,42px)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
+.hv-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.hv-strip li{position:relative;border:1px solid var(--line2);background:var(--card);overflow:hidden;border-radius:2px}
+.hv-strip img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;opacity:.86}
+.hv-strip span{display:block;padding:5px 7px;border-top:1px solid var(--line2);font:500 9.5px/1.4 var(--mono);
+  letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(44px,5vw,70px);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line2)}
@@ -333,11 +331,64 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .steps p{font-size:14px;line-height:1.6;color:var(--muted)}
 
 /* ── 이력 ──────────────────────────────────── */
-.cv-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,16px);margin-bottom:clamp(28px,3.4vw,44px)}
-.cv-badges li{padding:20px 18px;border:1px solid var(--line2);background:var(--card)}
-.cv-badges li>span{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.cv-badges b{display:block;margin:10px 0 4px;font:600 16px/1.4 var(--serif)}
-.cv-badges i{font-style:normal;font-size:12.5px;color:var(--muted)}
+/* ── 발표자 카드 (스피커 카드 · 흑백 프로필) ───────────────
+   다크 카드 + 올리브 포인트 배지, 굵은 1줄 훅 + 2줄 설명,
+   해시태그 필, 구분선 아래 흑백 인물 사진과 3줄 소개·학력 요약. */
+.spk{position:relative;overflow:hidden;display:flex;flex-direction:column;
+  padding:clamp(18px,2.1vw,26px);border:1px solid var(--line);border-radius:2px;
+  background:linear-gradient(168deg,var(--card2),var(--card) 58%,var(--bg2));
+  box-shadow:0 34px 80px -44px rgba(0,0,0,.94)}
+.spk::before{content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,var(--olive),color-mix(in srgb,var(--olive) 18%,transparent) 62%,transparent)}
+.spk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.spk-eyebrow{display:flex;align-items:center;gap:8px;font:500 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spk-lv{color:var(--olive-ink);border:1px solid color-mix(in srgb,var(--olive) 52%,transparent);border-radius:2px;padding:4px 6px;letter-spacing:.1em}
+.spk-pill{flex:none;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#14160a;
+  background:var(--olive);padding:7px 11px;border-radius:2px;white-space:nowrap}
+.spk-badges{display:flex;flex-wrap:wrap;gap:6px}
+.spk-badges li{font-size:11.5px;font-weight:600;color:#14160a;background:var(--olive);padding:6px 10px;border-radius:2px;white-space:nowrap}
+.spk-badges li+li{background:transparent;color:var(--olive-ink);border:1px solid color-mix(in srgb,var(--olive) 48%,transparent)}
+.spk-hook{font:700 clamp(21px,2.2vw,27px)/1.3 var(--sans);letter-spacing:-.028em;color:var(--ink);word-break:keep-all}
+.spk-sub{margin-top:9px;font-size:13.5px;line-height:1.66;color:var(--ink2)}
+.spk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.spk-tags li{font:500 11px/1 var(--mono);letter-spacing:.01em;color:var(--ink2);
+  border:1px solid color-mix(in srgb,var(--olive) 42%,transparent);background:color-mix(in srgb,var(--olive) 10%,transparent);
+  padding:8px 9px;border-radius:2px}
+.spk-rule{height:1px;background:var(--line2);margin:auto 0 0;padding-top:0}
+.spk-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:16px;align-items:end;margin-top:16px}
+.spk-role{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spk-role b{font:600 15.5px/1.2 var(--serif);letter-spacing:0;color:var(--ink);margin-left:6px}
+.spk-bio{margin-top:7px;font-size:12.5px;line-height:1.68;color:var(--ink2)}
+.spk-cred{margin-top:7px;font-size:11px;line-height:1.55;color:var(--muted)}
+.spk-photo{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line2);background:var(--bg)}
+.spk-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.spk-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 52%,color-mix(in srgb,var(--card) 62%,transparent))}
+
+/* #career 소개 판 — 같은 카드 언어를 한 단 넓게 */
+.spk-intro{position:relative;overflow:hidden;display:flex;flex-direction:column;
+  padding:clamp(22px,3vw,40px);border:1px solid var(--line);border-radius:2px;margin-bottom:clamp(30px,3.6vw,48px);
+  background:linear-gradient(150deg,var(--card2),var(--card) 52%,var(--bg2));
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+.spk-intro::before{content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,var(--olive),color-mix(in srgb,var(--olive) 18%,transparent) 58%,transparent)}
+.spk-intro .spk-top{margin-bottom:22px}
+.spk-intro .spk-hook{font-size:clamp(24px,3.2vw,40px);line-height:1.24}
+.spk-intro .spk-sub{margin-top:14px;max-width:56ch;font-size:clamp(14px,1.2vw,16px);line-height:1.72}
+.spk-intro .spk-tags{margin-top:20px}
+.spk-intro .spk-rule{margin-top:26px}
+.spk-intro .spk-foot{grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:clamp(18px,2.6vw,34px);margin-top:24px;align-items:center}
+.spk-intro .spk-photo{max-width:240px;aspect-ratio:1/1}
+.spk-intro .spk-photo img{object-position:50% 24%}
+.spk-intro .spk-bio{font-size:clamp(13.5px,1.15vw,15px);line-height:1.75;max-width:62ch}
+.spk-intro .spk-cred{margin-top:10px;font-size:12px}
+.spk-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:26px;
+  background:var(--line2);border:1px solid var(--line2)}
+.spk-facts>div{padding:16px 18px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.spk-facts dt{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--olive-ink)}
+.spk-facts dd{margin-top:8px}
+.spk-facts b{display:block;font:600 15px/1.4 var(--serif);color:var(--ink)}
+.spk-facts i{display:block;margin-top:4px;font-style:normal;font-size:12px;line-height:1.55;color:var(--muted)}
 
 /* 공직 성과 · 상훈 · 직무경력 (2026.12.07 — 국가기록원 공식 기록 반영) */
 .cv-record{margin-bottom:clamp(30px,3.6vw,48px)}
@@ -381,10 +432,26 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 @media (max-width:1120px){.cv-badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1080px){.cv-years{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
+  .spk-facts{grid-template-columns:1fr}
+  .spk-intro .spk-foot{grid-template-columns:minmax(0,1fr)}
+  .spk-intro .spk-photo{max-width:220px;aspect-ratio:4/3}
+  .spk-intro .spk-photo img{object-position:50% 20%}
+}
+@media (max-width:900px){
   .cv-list{grid-template-columns:1fr;gap:clamp(28px,4vw,40px)}
   .cv-record-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
+  .spk-top{flex-direction:column;align-items:flex-start;gap:9px}
+  .spk-eyebrow{flex-wrap:wrap}
+  .spk-foot{grid-template-columns:minmax(0,1fr);gap:14px}
+  .spk-photo{aspect-ratio:4/3;max-height:none}
+  .spk-photo img{object-position:50% 18%}
+  .spk-intro .spk-photo{max-width:none;aspect-ratio:4/3;max-height:none}
+  .spk-intro .spk-photo img{object-position:50% 16%}
+  .spk-intro .spk-hook{font-size:clamp(21px,6vw,28px)}
+  .spk-intro .spk-foot{margin-top:20px}
+  .spk-facts>div{padding:14px 16px}
   .cv-years{grid-template-columns:1fr}
   .cv-year{padding:20px 18px 22px}
   .cv-y b{font-size:23px}
@@ -410,7 +477,8 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .books-read .br-k{font:500 10.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .books-read .br-l{margin-top:6px;max-width:60ch;font-size:14px;line-height:1.65;color:var(--ink2)}
 .books-read .btn{flex:none}
-@media (max-width:640px){.books-read .btn{width:100%}}
+.books-read-act{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+@media (max-width:640px){.books-read .btn{width:100%}.books-read-act{width:100%}}
 .books-note{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:90ch}
 
 /* 저서 5종 10권 · 서가 (2026.12.06) */
@@ -627,10 +695,7 @@ html.intro-open,html.intro-open body{overflow:hidden}
 }
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero-visual{height:300px;max-width:560px}
-  .hv-c{display:none}
-  .hv-a{width:82%}
-  .hv-b{width:62%;top:26%}
+  .hero-side{max-width:620px}
   .facts{grid-template-columns:1fr 1fr}
   .facts>div:nth-child(2){border-right:0}
   .facts>div:nth-child(-n+2){border-bottom:1px solid var(--line2)}
@@ -659,11 +724,7 @@ html.intro-open,html.intro-open body{overflow:hidden}
   .head-actions{margin-left:auto}
   .nav a{padding:10px 9px;font-size:12.5px}
   .hero{padding-top:30px}
-  .hero-visual{height:230px}
-  .hv-count{top:-10px}
-  .hv-b{display:none}
-  .hv-a{width:100%}
-  .hv-note{display:none}
+  .hv-strip{gap:6px}
   .facts b{font-size:26px}
   .today-grid,.ex-grid,.offer-grid,.arch-grid,.sg-grid,.channels-grid,.book-grid,.gal-grid,.bo-cols{grid-template-columns:1fr}
   .ex-copy{font-size:19px}
