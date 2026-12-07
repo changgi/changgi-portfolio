@@ -12,6 +12,9 @@
 
 ```
 index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 44초 소개 영상 모달) · 실시간 28점 갤러리(핵심 12 + Claude 웹세션 16, 분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 배지·강의 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
+assets/books.css           미리보기 전용 스타일 — 전시장 토큰 재사용 · 읽기 세리프 17px/1.85(36em) · 표 가로 스크롤 · 실측/확인/가정 상자 · prefers-reduced-motion
+assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코디언(한 번에 한 권) · 넓은 화면에서 첫 권 차례 펼침
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 홀로그램 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
 assets/retro.css            티켓 롤 전용 스타일 — 홀로그램 포일(각도 그라디언트+금속 줄무늬) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
@@ -37,7 +40,7 @@ assets/docs/build-resume.py                            위 여섯 파일을 만�
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)
-assets/img/                WebP 스크린샷 · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
+assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/shots/          28개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 28장 · 합계 711KB)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
