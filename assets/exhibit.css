@@ -732,4 +732,4 @@ html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
 .cv-timeline li div>span+span{margin-top:3px}
 @media (max-width:640px){.cv-press li{grid-template-columns:minmax(0,1fr);gap:2px}
   .cv-links{gap:2px 14px}
-  .cv-links a{min-height:44px;display:inline-flex;align-items:center;padding:0 2px}}
+  .cv-links a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}}
