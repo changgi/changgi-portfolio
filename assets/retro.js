@@ -64,11 +64,12 @@
       mdB: '**잘한 것 / 이어갈 것**  ',
       mdEmpty: '아직 쓴 회고가 없습니다.',
       jsonNone: '아직 쓴 회고가 없어 백업할 내용이 없습니다.',
-      jsonDone: '{file} 내려받음 · {n}개월',
+      jsonDone: '{file} 내려받음 · {months}',
       jsonReadErr: 'JSON을 읽지 못했습니다 — 형식이 올바르지 않습니다.',
+      jsonCancelled: '불러오지 않았습니다 — 이 브라우저의 회고는 그대로입니다.',
       jsonEmpty: '이 파일에는 쓴 회고가 없습니다.',
-      jsonConfirm: '이 브라우저의 회고 {mine}개월을 파일의 {theirs}개월로 바꿉니다. 계속할까요?',
-      jsonDoneImport: '{n}개월 회고를 불러왔습니다 — {file}{when}',
+      jsonConfirm: '이 브라우저의 회고 {mine}을 파일의 {theirs}로 바꿉니다. 계속할까요?',
+      jsonDoneImport: '{months} 회고를 불러왔습니다 — {file}{when}',
       jsonExportedAt: ' · {at} 내보냄',
       jsonReplace: '1개월',
       jsonErrStore: '불러왔지만 이 브라우저에 저장하지 못했습니다(저장소 차단).'
@@ -105,11 +106,12 @@
       mdB: '**What went well / carries forward**  ',
       mdEmpty: 'No retrospective written yet.',
       jsonNone: 'Nothing written yet, so there is nothing to back up.',
-      jsonDone: 'Downloaded {file} · {n} months',
+      jsonDone: 'Downloaded {file} · {months}',
       jsonReadErr: 'Could not read that JSON — the format is not right.',
+      jsonCancelled: 'Nothing was restored — the entries in this browser are unchanged.',
       jsonEmpty: 'That file holds no written entries.',
-      jsonConfirm: 'Replace the {mine} months written in this browser with the {theirs} months in the file?',
-      jsonDoneImport: 'Restored {n} months from {file}{when}',
+      jsonConfirm: 'Replace the {mine} written in this browser with the {theirs} in the file?',
+      jsonDoneImport: 'Restored {months} from {file}{when}',
       jsonExportedAt: ' · exported {at}',
       jsonReplace: '1 month',
       jsonErrStore: 'The entries were read but could not be saved here (storage blocked).'
@@ -145,6 +147,11 @@
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function monthsText(n) {
+    if (lang === 'en') return n + ' month' + (n === 1 ? '' : 's');
+    return n + '개월';
+  }
 
   function monthLabel(m) {
     return lang === 'en' ? EN_MONTHS[m - 1] : m + '월';
@@ -436,7 +443,7 @@
       if (!any) out.push(S.mdEmpty);
       download(new Blob([out.join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' }),
         'song-changgi-2026-retro.md');
-      ioStatus(tpl(S.jsonDone, { file: 'song-changgi-2026-retro.md', n: countEntries() }), 'ok');
+      ioStatus(tpl(S.jsonDone, { file: 'song-changgi-2026-retro.md', months: monthsText(countEntries()) }), 'ok');
     });
   }
 
@@ -480,7 +487,7 @@
       if (!data.monthsWritten) { ioStatus(S.jsonNone, 'err'); return; }
       var name = 'song-changgi-2026-retro-' + isoDate() + '.json';
       download(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json;charset=utf-8' }), name);
-      ioStatus(tpl(S.jsonDone, { file: name, n: data.monthsWritten }), 'ok');
+      ioStatus(tpl(S.jsonDone, { file: name, months: monthsText(data.monthsWritten) }), 'ok');
     });
   }
 
@@ -550,14 +557,14 @@
         if (!entries) { ioStatus(S.jsonEmpty, 'err'); return; }
         var mine = countEntries(), theirs = Object.keys(entries).length;
         if (mine && !window.confirm(tpl(S.jsonConfirm, {
-          mine: mine, theirs: theirs
+          mine: monthsText(mine), theirs: monthsText(theirs)
         }))) {
-          ioStatus('', null);
+          ioStatus(S.jsonCancelled, null);
           return;
         }
         var saved = applyEntries(entries);
         ioStatus(tpl(S.jsonDoneImport, {
-          n: theirs,
+          months: monthsText(theirs),
           file: file.name,
           when: whenText(data && data.exportedAt)
         }) + (saved ? '' : ' ' + S.jsonErrStore), saved ? 'ok' : 'err');
