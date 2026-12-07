@@ -1133,7 +1133,6 @@ def build_doc_html(path, en):
     g.append('<p class="sub">' + L("국가기록원 공업연구사 · 2017.03.06 — 현재 (9년 9개월) · 전체 경력 2003 — 현재",
                                     "Senior Researcher, National Archives of Korea · 6 Mar 2017 — now (9 years 9 months) · career since 2003") + '</p></div>')
 
-    g.append('<table style="border:none"><tr><td style="border:none;padding:0 10pt 0 0;vertical-align:top">')
     g.append('<table>')
     g.append('<tr><th style="width:16%">' + L("성명", "Name") + '</th><td>' + L("송창기 · Song Chang-gi (@songchanggi9)", "Song Chang-gi (@songchanggi9)") + '</td></tr>')
     g.append('<tr><th>' + L("소속·직위", "Position") + '</th><td>' + L("국가기록원 기록서비스부 기록관리교육센터 · 인공지능 담당 · 공업연구사 · 경기 성남(성남분원)", "National Archives of Korea, Records Service Bureau, Records Management Education Center — AI · Senior Researcher · Seongnam, Korea") + '</td></tr>')
@@ -1142,11 +1141,10 @@ def build_doc_html(path, en):
     g.append('<tr><th>' + L("학력", "Education") + '</th><td>' + L("고려대학교 임베디드소프트웨어 석사(2013) · 군산대학교 컴퓨터정보공학·영어영문학 학사 · Tacoma Community College 연수(2009)", "M.S. Embedded Software, Korea University (2013) · B.S. Computer Information Engineering & English, Kunsan National University · Tacoma Community College (2009)") + '</td></tr>')
     g.append('<tr><th>' + L("논문", "Papers") + '</th><td>' + L("석사학위논문(2013, 고려대) · 한국정보과학회 2012 한국컴퓨터종합학술대회 1편", "M.S. thesis (Korea University, 2013) · one KIISE 2012 conference paper") + '</td></tr>')
     g.append('<tr><th>' + L("연락", "Contact") + '</th><td>warpies@gmail.com · github.com/changgi · <a href="https://changgi.archives.ai.kr/">changgi.archives.ai.kr</a></td></tr>')
-    g.append('</table></td>')
-    g.append('<td style="border:none;width:100pt;vertical-align:top;text-align:right">')
-    g.append('<img src="../img/profile-bw.jpg" width="88" height="110" alt="' + L("송창기 흑백 프로필", "Song Chang-gi, black-and-white portrait") + '">')
-    g.append('<p class="note" style="border:0;margin-top:3pt;padding:0;text-align:right">' + L("성남분원 · 2026.12", "Seongnam · Dec 2026") + '</p>')
-    g.append('</td></tr></table>')
+    g.append('</table>')
+    g.append('<p class="note" style="border:0">' + L(
+        "이 .doc은 글자를 고쳐 쓰기 위한 판입니다(Word HTML · UTF-8). 흑백 프로필은 같은 날짜의 PDF 판에 들어 있습니다. 편집하면서 사진이 필요하면 changgi.archives.ai.kr/assets/img/profile-bw.jpg를 끌어다 놓으십시오.",
+        "This .doc is the editable text edition (Word HTML, UTF-8). The portrait is in the PDF edition; to place it while editing, drag changgi.archives.ai.kr/assets/img/profile-bw.jpg in.") + '</p>')
 
     g.append('<h2>1. ' + L("한 줄 요약", "In one paragraph") + '</h2>')
     g.append('<p class="body">' + L(

@@ -58,7 +58,7 @@ python3 assets/docs/build-handout.py          # → 이 폴더의 PDF 2개 + src
 | `../송창기_포트폴리오_20261204.pdf` | 옛 링크 호환용 — 위 이력서와 같은 파일(바이트 동일) | 1p |
 | `송창기_경력기술서_20261208.pdf` | 경력기술서 A4 **3쪽** — 1쪽: 인적사항(흑백 프로필)·요약·국가기록원 8자리·상훈·숫자 6개·역량·검증 띠 / 2쪽: 전체 경력 2003~·학력·논문·강연·언론·사업 운영 / 3쪽: 저서 특별전·연도별 성과·지금 만드는 것 | 3p |
 | `song-changgi-career-record-20261208-en.pdf` | 같은 판 영문 | 3p |
-| `송창기_경력기술서_20261208.doc` · `song-changgi-career-record-20261208-en.doc` | 워드에서 고쳐 쓰는 판(Word HTML · UTF-8 BOM · 같은 프로필 `../img/profile-bw.jpg`) | 약 20KB |
+| `송창기_경력기술서_20261208.doc` · `song-changgi-career-record-20261208-en.doc` | 워드에서 고쳐 쓰는 판(Word HTML · UTF-8 BOM · 글자 편집용 — 프로필 사진은 PDF 판에) | 약 20KB |
 
 ## 다시 만들기
 
@@ -67,6 +67,6 @@ python3 assets/docs/build-resume.py     # 6개 파일을 한 번에 다시 만�
 ```
 
 - 내용과 조판의 원본은 `build-resume.py`의 `TIMELINE`·`AWARDS`·`YEARS`·`CTX`·`BOOKS`·`KPIS`와 `build_onepage()`·`build_career()`입니다.
-- 머리 프로필은 `../img/profile-bw.webp`(빌더가 290dpi JPEG로 줄여 넣음)이고, 워드 .doc은 같은 그림의 `../img/profile-bw.jpg`를 가리킵니다.
+- 머리 프로필은 `../img/profile-bw.webp`(빌더가 290dpi JPEG로 줄여 넣음)입니다. .doc은 Word HTML이라 그림을 품지 못해(Word는 WebP·data URI를 읽지 않음) 글자만 두고, 사진이 필요하면 `../img/profile-bw.jpg`를 문서에 끌어다 놓습니다.
 - 빌더가 만든 뒤 스스로 잰다 — 글자 상자가 여백을 넘거나 상자끼리 겹치면 `문제 n`으로 보고한다(현재 0).
 - 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다. 기관·건수·기간·정량 지표만 싣는다.

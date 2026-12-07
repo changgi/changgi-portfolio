@@ -37,7 +37,7 @@ assets/송창기_포트폴리오_20261204.pdf  2026-12-04에 나눈 옛 주소 �
 assets/docs/song-changgi-resume-20261208-en.pdf        같은 이력서 영문판 (A4 1쪽)
 assets/docs/송창기_경력기술서_20261208.pdf             경력기술서 A4 3쪽 — 인적사항(흑백 프로필)·요약·8자리·상훈·숫자·역량 / 전체 경력 2003~·학력·논문·강연·언론 / 저서 특별전·연도별 성과·지금 만드는 것
 assets/docs/song-changgi-career-record-20261208-en.pdf 같은 경력기술서 영문판 (A4 3쪽)
-assets/docs/송창기_경력기술서_20261208.doc             경력기술서 .doc (Word HTML · UTF-8 BOM)
+assets/docs/송창기_경력기술서_20261208.doc             경력기술서 .doc (Word HTML · UTF-8 BOM · 글자 편집용, 프로필 사진은 PDF 판에)
 assets/docs/song-changgi-career-record-20261208-en.doc 영문 .doc
 assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
