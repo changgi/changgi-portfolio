@@ -736,7 +736,7 @@ def build_career(path, en):
         role_lines = wrap(role, "KR", 7.4, CW - 176) if role else []
         h = max(12, 10.4 * (len(org_lines) + len(role_lines)))
         d.ensure(h + 2)
-        d.text(date, x0, d.y - 5, "MONO", 6.8, ACC if "현재" in date or "now" in date else MUTED)
+        d.text(dd_fmt(date, en), x0, d.y - 5, "MONO", 6.8, ACC if "현재" in date or "now" in date else MUTED)
         yy = d.y - 5
         for ln in org_lines:
             d.text(ln, x0 + 170, yy, "KR-M", 8.2, INK)
@@ -758,7 +758,7 @@ def build_career(path, en):
         dd = ko_d if not en else en_d
         t_lines = wrap(t, "KR-M", 8.2, CW - 96)
         d_lines = wrap(dd, "KR", 7.4, CW - 96) if dd else []
-        link_txt = " · ".join(lb for (lb, _u) in links)
+        link_txt = " · ".join(link_label(lb, _u, en) for (lb, _u) in links)
         l_lines = wrap(link_txt, "KR", 7.2, CW - 96) if links else []
         h = 11 + 10.4 * len(t_lines) + 10 * len(d_lines) + 9 * len(l_lines)
         d.ensure(h + 2)
@@ -787,7 +787,7 @@ def build_career(path, en):
         dd = ko_d if not en else en_d
         t_lines = wrap(t, "KR-M", 8.2, CW - 96)
         d_lines = wrap(dd, "KR", 7.4, CW - 96)
-        link_txt = " · ".join(lb for (lb, _u) in links)
+        link_txt = " · ".join(link_label(lb, _u, en) for (lb, _u) in links)
         l_lines = wrap(link_txt, "KR", 7.2, CW - 96) if links else []
         h = 11 + 10.4 * len(t_lines) + 10 * len(d_lines) + 9 * len(l_lines)
         d.ensure(h + 3)
@@ -898,6 +898,15 @@ def build_career(path, en):
         d.y -= 9
     d.finish()
     return d
+
+
+def link_label(lb, u, en):
+    """영문판에서는 한글 링크 라벨 대신 도메인을 쓴다(글꼴에 한글이 없어 깨짐)."""
+    if not en:
+        return lb
+    if all(ord(c) < 128 for c in lb):
+        return lb
+    return u.split("//")[-1].split("/")[0]
 
 
 def dd_fmt(kd, en):
@@ -1016,14 +1025,14 @@ def build_doc_html(path, en):
     g.append('<h2>5. ' + L("학력 · 논문", "Education and papers") + '</h2>')
     g.append('<table><tr><th style="width:16%">' + L("시기", "Date") + '</th><th style="width:40%">' + L("구분", "Item") + '</th><th>' + L("내용·링크", "Detail") + '</th></tr>')
     for (date, ko_t, en_t, ko_d, en_d, links) in EDUCATION:
-        lk = ' · '.join('<a href="' + u + '">' + lb + '</a>' for (lb, u) in links)
+        lk = ' · '.join('<a href="' + u + '">' + link_label(lb, u, en) + '</a>' for (lb, u) in links)
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_t if not en else en_t) + '</td><td>' + (((ko_d if not en else en_d) + ('<br>' if lk and (ko_d if not en else en_d) else '') + lk) or '—') + '</td></tr>')
     g.append('</table>')
 
     g.append('<h2>6. ' + L("강연 · 언론 · 사업 운영", "Talks, press and programmes") + '</h2>')
     g.append('<table><tr><th style="width:16%">' + L("시기", "Date") + '</th><th style="width:34%">' + L("항목", "Item") + '</th><th>' + L("내용 · 근거 링크", "Detail and source") + '</th></tr>')
     for (date, ko_t, en_t, ko_d, en_d, links) in PRESS_ALL:
-        lk = ' · '.join('<a href="' + u + '">' + lb + '</a>' for (lb, u) in links)
+        lk = ' · '.join('<a href="' + u + '">' + link_label(lb, u, en) + '</a>' for (lb, u) in links)
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_t if not en else en_t) + '</td><td>' + (ko_d if not en else en_d) + ('<br>' + lk if lk else '') + '</td></tr>')
     g.append('</table>')
 
