@@ -855,7 +855,7 @@
       g.push('<li>The two one-page briefs are in commits 5f3627a/349a97f (archive-tools) and 9f18741/8015609 (korea-archive-marketplace). Both were downloaded from their live sites and printed to A4 in Chromium: one page each, UTF-8 BOM, 0 bytes sent out while they were made. Setting them in Microsoft Word or Hangul was not tested here.</li>');
 
     } else {
-      g.push('<li>모든 수치는 2026-12-06에 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
+      g.push('<li>2026-12-06 이전의 모든 수치는 그날 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
       g.push('<li>‘라이브’는 확인 시점에 공개 주소가 응답하고 설명한 화면이 실제로 있었음을 뜻합니다. 이후 가용성은 달라질 수 있습니다.</li>');
       g.push('<li>2,268회와 집행 457,534원은 2026-12-05 23:47 KST 빌더 실잔액·호출 기록 기준이고, 남은 142,466원(23.7%·약 705회분)은 12-11 15:00까지 심사용 호출로 남겨 두었습니다.</li>');
       g.push('<li>이 요약서는 위 데이터로 브라우저 안에서만 생성하며 서버로 보내는 값이 없습니다. .doc은 UTF-8 BOM을 붙인 Word 호환 HTML로, 사이트의 다른 문서와 같은 방식입니다.</li>');
@@ -873,7 +873,7 @@
     }
     g.push('</ul>');
 
-    g.push('<p class="sig"><b>송창기</b><br>2026-12-06<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
+    g.push('<p class="sig"><b>송창기</b><br>2026-12-07<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
 
     g.push('</div></body></html>');
     return g.join('\n');
