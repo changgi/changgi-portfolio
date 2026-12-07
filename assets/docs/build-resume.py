@@ -1,0 +1,817 @@
+# -*- coding: utf-8 -*-
+"""송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 2–3쪽) PDF 빌더 (2026-12-07).
+
+국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)을 반영한 판.
+내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
+
+    python3 build_docs.py            # → repo/assets/*.pdf
+
+렌더링 뒤 각 페이지의 글자 상자를 재어 여백 밖·상자 겹침이 0인지 스스로 확인한다.
+"""
+import pathlib
+
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE / "repo"
+OUT = REPO / "assets"
+OUT_DOCS = OUT / "docs"
+FD = pathlib.Path("/workspace/work/fonts")
+
+pdfmetrics.registerFont(TTFont("KR", FD / "NotoSansKR-400.ttf"))
+pdfmetrics.registerFont(TTFont("KR-M", FD / "NotoSansKR-500.ttf"))
+pdfmetrics.registerFont(TTFont("KR-B", FD / "NotoSansKR-700.ttf"))
+pdfmetrics.registerFont(TTFont("SR", FD / "SerifKR-Semi.ttf"))
+pdfmetrics.registerFont(TTFont("SR-B", FD / "SerifKR-Bold.ttf"))
+pdfmetrics.registerFont(TTFont("SR-R", FD / "SerifKR-Reg.ttf"))
+pdfmetrics.registerFont(TTFont("MONO", FD / "IBMPlexMono-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("MONO-M", FD / "IBMPlexMono-Medium.ttf")) if False else None
+
+INK = HexColor("#16181B")
+BODY = HexColor("#2E3338")
+SOFT = HexColor("#4C535B")
+MUTED = HexColor("#7A8088")
+LINE = HexColor("#D3CCBF")
+HAIR = HexColor("#E7E1D5")
+ACC = HexColor("#8A5A2B")
+BAND = HexColor("#F5F1E9")
+
+W, H = A4
+ML = MR = 40
+CW = W - ML - MR
+TOP = H - 36
+BOTTOM = 30
+
+
+def sw(t, f, s):
+    return pdfmetrics.stringWidth(t, f, s)
+
+
+def wrap(txt, font, size, width):
+    lines, cur = [], ""
+    for word in txt.split(" "):
+        trial = word if not cur else cur + " " + word
+        if sw(trial, font, size) <= width:
+            cur = trial
+            continue
+        if cur:
+            lines.append(cur)
+            cur = ""
+        buf = ""
+        for ch in word:
+            if sw(buf + ch, font, size) <= width:
+                buf += ch
+            else:
+                lines.append(buf)
+                buf = ch
+        cur = buf
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
+class Doc:
+    def __init__(self, path, title, subject, pages_label):
+        self.c = canvas.Canvas(str(path), pagesize=A4)
+        self.c.setTitle(title)
+        self.c.setAuthor("송창기 (Song Chang-gi)")
+        self.c.setSubject(subject)
+        self.c.setCreator("songchanggi resume builder 2026-12-07")
+        self.path = path
+        self.y = TOP
+        self.page = 1
+        self.pages_label = pages_label
+        self.used = []  # (page, x0, y0, x1, y1) — 겹침 검사용
+        self.page_boxes = []
+
+    # ── 기본 그리기 ────────────────────────────────────────────
+    def text(self, s, x, y, font="KR", size=8, color=BODY, track=0):
+        if not s:
+            return
+        if font.startswith("MONO") and any("\uac00" <= ch <= "\ud7a3" for ch in s):
+            font = "KR"
+        self.c.setFillColor(color)
+        self.c.setFont(font, size)
+        if track:
+            cx = x
+            for ch in s:
+                self.c.drawString(cx, y, ch)
+                cx += sw(ch, font, size) + track
+        else:
+            self.c.drawString(x, y, s)
+        w = self.tw(s, font, size, track)
+        self.used.append((self.page, x, y - size * 0.22, x + w, y + size * 0.82))
+
+    @staticmethod
+    def tw(s, font, size, track=0):
+        return sw(s, font, size) + track * max(0, len(s) - 1)
+
+    def rtext(self, s, xr, y, font="KR", size=8, color=BODY, track=0):
+        self.text(s, xr - self.tw(s, font, size, track), y, font, size, color, track)
+
+    def fit(self, s, x, y, width, font="KR-M", sizes=(8, 7.6, 7.2, 6.9, 6.6), color=INK):
+        """폭에 맞는 가장 큰 크기로 한 줄에 그린다."""
+        for size in sizes:
+            if sw(s, font, size) <= width:
+                self.text(s, x, y, font, size, color)
+                return size
+        self.text(s, x, y, font, sizes[-1], color)
+        return sizes[-1]
+
+    def line(self, x1, y, x2, color=HAIR, lw=0.6):
+        self.c.setStrokeColor(color)
+        self.c.setLineWidth(lw)
+        self.c.line(x1, y, x2, y)
+
+    def rect(self, x, y, w, h, fill=None, stroke=None, lw=0.6):
+        if fill is not None:
+            self.c.setFillColor(fill)
+        if stroke is not None:
+            self.c.setStrokeColor(stroke)
+            self.c.setLineWidth(lw)
+        self.c.rect(x, y, w, h, fill=1 if fill is not None else 0,
+                    stroke=1 if stroke is not None else 0)
+
+    def break_page(self):
+        self.page_boxes.append((self.page, min(self.y, BOTTOM)))
+        self.c.showPage()
+        self.page += 1
+        self.y = TOP
+
+    def ensure(self, h):
+        if self.y - h < BOTTOM:
+            self.break_page()
+            return True
+        return False
+
+    def finish(self):
+        self.page_boxes.append((self.page, self.y))
+        self.c.showPage()
+        self.c.save()
+
+
+# ── 공통 내용 ──────────────────────────────────────────────────
+TIMELINE = [
+    ("2023.05.22 — now", "2023.05.22 — 현재", "2023.05.22 — now",
+     "기록서비스부 기록관리교육센터", "Records Service Bureau · Records Management Education Center",
+     "기록관리 전문교육 기획·운영 · 인공지능 담당", "Professional training design · AI"),
+    ("2021.12.14 — 2023.05.21",) * 3 + (
+     "기록관리부 특수기록과", "Records Management Bureau · Special Records Division",
+     "해외기록 수집 · 특수유형 기록물 정리", "Overseas acquisition · special-format arrangement"),
+    ("2020.08.05 — 2021.12.13",) * 3 + (
+     "기록관리지원부 특수기록지원과", "Records Support Bureau · Special Records Support Division",
+     "전자기록물 이관 · 폐쇄망 포렌식 기술지원", "Electronic records transfer · air-gapped forensics"),
+    ("2019.01.01 — 2020.08.04",) * 3 + (
+     "기록관리지원부 지원기준과", "Records Support Bureau · Standards Division",
+     "기록관리 기준·지침", "Records management standards"),
+    ("2018.10.25 — 2018.12.31",) * 3 + (
+     "기록관리부 전자기록관리과", "Records Management Bureau · Electronic Records Division",
+     "", ""),
+    ("2018.09.17 — 2018.10.24",) * 3 + (
+     "감사관실 조사담당관실", "Audit Office · Investigation Division", "", ""),
+    ("2017.07.26 — 2018.09.16",) * 3 + (
+     "기록관리부 전자기록관리과", "Records Management Bureau · Electronic Records Division", "", ""),
+    ("2017.03.06 — 2017.07.25",) * 3 + (
+     "행정자치부 국가기록원 기록관리부 전자기록관리과",
+     "Ministry of Government Administration · Electronic Records Division",
+     "공업연구사 임용", "Appointed senior researcher"),
+]
+
+AWARDS = [
+    ("2022.12.30", "행정안전부 장관표창", "Minister's commendation, Ministry of the Interior and Safety",
+     "혁신행정 유공 · 국가기록원 기록관리부 특수기록과 재직 중",
+     "For innovation in administration, while at the special records division"),
+    ("2021.10.15", "한국지능정보사회진흥원(NIA) 우수상", "Excellence award, NIA",
+     "2021년 공공 빅데이터 분석·시각화 교육과정 우수상",
+     "2021 public big-data analysis and visualisation course"),
+]
+
+YEARS = [
+    dict(y="2025", ko_t="불난 뒤 이틀, 3등급을 가장 먼저 되살렸습니다",
+         en_t="Two days after the fire, the lowest-priority system came back first",
+         ko=("국정자원 화재로 멈춘 교육훈련시스템(복구 3등급)을 2일 만에 자체 복구 — 외부 연계 기능까지 자체 구현",
+             "이러닝 자막 기능·DB 쿼리 튜닝 자체 개발, Q&A 231건 처리",
+             "전문교육 8개 과정 295명 수료 · 평균 만족도 93.5점"),
+         en=("Restored the training system stopped by the government data-centre fire in two days, though it was third-grade in the recovery queue; rebuilt its external links in-house",
+             "Built the e-learning caption feature and query tuning in-house; handled 231 support tickets",
+             "Eight professional courses, 295 completions, average satisfaction 93.5"),
+         m="2일 / 295명 · 93.5", m_en="2 days / 295 · 93.5"),
+    dict(y="2024", ko_t="같은 질문을 세 번 줄인 자동화",
+         en_t="Automation that cut repeated questions by three",
+         ko=("관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건(약 3배 감소)",
+             "대학(원)생 복원·보존 실습 신규 과정 만족도 100점 · 교육내용 효과점수 97.5점",
+             "기록융합강연회 205명 수료(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수"),
+         en=("Wrote the completion-hours script and a new Q&A screen — 301 tickets in H1 fell to 96 in H2",
+             "New restoration and preservation lab for students: satisfaction 100, content efficacy 97.5",
+             "205 completions in records-convergence lectures (1.7× plan); lab equipment shared with six institutions; training for four countries"),
+         m="301→96 / 100점", m_en="301→96 / 100"),
+    dict(y="2023", ko_t="278만 점의 해외기록을 세다",
+         en_t="Counting 2.78 million records from abroad",
+         ko=("2000~2023년 해외수집기록물 2,785,544점 수집 내역·연혁 분석 · 손상매체 203개 복구 점검",
+             "해외기록물 정보공개청구 34건 대응",
+             "교육훈련시스템 유지보수 177건 · SW 보안약점 85개 패치 · 대학원 실습 61명(만족도 88.3→90.4점)"),
+         en=("Analysed the provenance of 2,785,544 records collected abroad since 2000; checked recovery of 203 damaged media",
+             "Answered 34 freedom-of-information requests on overseas records",
+             "177 maintenance items and 85 security patches; 61 graduate interns (satisfaction 88.3 → 90.4)"),
+         m="2,785,544점 / 203개", m_en="2,785,544 / 203"),
+    dict(y="2022", ko_t="116,078매를 국내로",
+         en_t="116,078 items brought home",
+         ko=("해외기록물 116,078매·점 수집 — 미국 NARA 6·25 영상·사진, 일본 동양척식주식회사 문서, 헝가리 외교문서 등",
+             "특수유형 기록물 정리사업 144,054매 완수",
+             "행정안전부 장관표창(혁신행정 유공) 수훈"),
+         en=("116,078 items acquired — Korean War film and photographs from NARA, documents of the Oriental Development Company, Hungarian diplomatic papers",
+             "Arrangement project completed for 144,054 special-format items",
+             "Minister's commendation for innovation in administration"),
+         m="116,078매 / 144,054매", m_en="116,078 / 144,054"),
+    dict(y="2021", ko_t="26개 기관을 분석하고, 폐쇄망을 열었습니다",
+         en_t="26 institutions analysed, air-gapped networks opened",
+         ko=("26개 중앙행정기관 6,272철 시청각기록물 분석 · 40개 기관 전자기록물 포맷변환 관리",
+             "국방부·방위사업청·대검찰청·국세청 등 폐쇄망 기관 포렌식 이관도구 기술지원 · 7개 기관 1,025권 이관",
+             "NIA 우수상 — 2021년 공공 빅데이터 분석·시각화 교육과정"),
+         en=("Analysed 6,272 audiovisual file series from 26 ministries; managed format conversion for 40 institutions",
+             "Forensic transfer tooling for air-gapped bodies (Ministry of National Defense, DAPA, Supreme Prosecutors' Office, NTS); 1,025 volumes from seven institutions",
+             "NIA excellence award — 2021 public big-data analysis and visualisation course"),
+         m="6,272철 / 1,025권", m_en="6,272 / 1,025"),
+    dict(y="2020", ko_t="101개 기관 270만 건을 옮기다",
+         en_t="2.7 million records moved from 101 institutions",
+         ko=("101개 기관 270만 건 전자기록물 이관 기술지원",
+             "폐쇄망 기관 포렌식 이관 지원 — 매체 반입·검증 절차를 현장에서 함께 운영",
+             "특수기록지원과로 이동해 특수유형 기록물 이관·기술지원 담당"),
+         en=("Technical support for transferring 2.7 million electronic records from 101 institutions",
+             "Forensic transfer for air-gapped bodies, running media intake and verification on site",
+             "Moved to the special records support division for transfers of special-format records"),
+         m="101개 기관 / 270만 건", m_en="101 bodies / 2.7 M"),
+]
+
+KPIS = [
+    ("9년 9개월", "9 yrs 9 mo", "국가기록원 공직", "public service"),
+    ("2일", "2 days", "3등급 시스템 최초 자체 복구", "lowest-grade system restored"),
+    ("2,785,544", "2,785,544", "해외수집기록물 분석", "records analysed"),
+    ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
+    ("295명", "295", "2025 전문교육 수료", "trained in 2025"),
+    ("2건", "2", "장관표창 · NIA 우수상", "national awards"),
+]
+
+SKILLS_KO = ("기록관리 도메인(해외수집·특수유형 정리·고문서 판독·전시·교육) · 전자기록물 이관·포맷변환·포렌식 지원 · "
+             "MCP/JSON-RPC 서버 설계 · LLM 에이전트·하네스 설계 · Python / JS / TS · 브라우저 무전송 처리(SheetJS·Canvas) · "
+             "three.js · ReportLab 자동 조판 · GitHub Actions · Vercel · Supabase · 회귀·골든·엣지 테스트")
+SKILLS_EN = ("Records management (overseas acquisition, special-format arrangement, old-document reading, exhibitions, training) · "
+             "electronic records transfer, format conversion, forensic support · MCP / JSON-RPC server design · LLM agent and harness design · "
+             "Python / JS / TS · in-browser zero-egress processing (SheetJS, Canvas) · three.js · ReportLab typesetting · "
+             "GitHub Actions · Vercel · Supabase · regression, golden and edge testing")
+
+PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
+PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
+
+WORKS_KO = "공개 작품 28점 — 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · 고문서 판독·전시 · 공공 기록 검색 43채널"
+WORKS_EN = "28 public works — three records MCPs (45 tools), an air-gapped zero-byte AI harness, old-document reading and exhibitions, 43 archive channels"
+
+
+# ── 1쪽 이력서 ────────────────────────────────────────────────
+def build_onepage(path, en):
+    d = Doc(path,
+            "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
+            "2026-12-07 · 국가기록원 공식 경력·상훈 반영",
+            "1")
+    c, L = d.c, (lambda ko, e: e if en else ko)
+    x0, xr = ML, ML + CW
+
+    # 머리
+    d.text("RESUME · 2026.12.07", x0, d.y - 7, "MONO", 7, ACC, track=1.6)
+    d.y -= 22
+    d.text("Song Chang-gi" if en else "송창기", x0, d.y - 26, "SR", 30 if not en else 27, INK)
+    d.y -= 32
+    d.text("SONG CHANGGI", x0, d.y - 6, "MONO", 7, MUTED, track=3.2)
+
+    cy = TOP - 6
+    for i, s in enumerate(["warpies@gmail.com", "github.com/changgi", "changgi.archives.ai.kr"]):
+        d.rtext(s, xr, cy - i * 11, "MONO", 7, SOFT)
+    d.rtext(L("국가기록원 기록관리교육센터 · 성남분원", "National Archives of Korea · Seongnam"),
+            xr, cy - 38, "KR", 7.4, MUTED)
+
+    d.y -= 18
+    d.line(x0, d.y, xr, INK, 1.4)
+    d.y -= 13
+
+    # 신상 한 줄
+    ident = L("국가기록원 기록관리교육센터 · 인공지능 담당 · 공업연구사  |  공직 9년 9개월 (2017.03.06~)  |  상훈 2건",
+              "National Archives of Korea · AI, Records Management Education Center · Senior Researcher  |  9 yrs 9 mo in public service  |  2 national awards")
+    d.fit(ident, x0, d.y, CW)
+    d.y -= 11.5
+    d.fit(L("고려대학교 임베디드소프트웨어 석사 · 군산대학교 컴퓨터정보공학·영어영문학  |  前 한국저작권위원회 5급",
+            "M.S. Embedded Software, Korea University · B.S. Kunsan National University  |  Former Korea Copyright Commission, Grade 5"),
+          x0, d.y, CW, "KR", (7.6, 7.2, 6.9, 6.6), SOFT)
+    d.y -= 15
+
+    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명합니다.",
+              "The person who knows the records builds the AI. Nine years and nine months at the National Archives — electronic records transfer, overseas acquisition, professional training — and now turning those records into something an AI can read and cite. Proven by addresses you can open and by measured numbers, not by a proposal.")
+    for ln in wrap(intro, "KR", 7.8, CW):
+        d.text(ln, x0, d.y, "KR", 7.8, BODY)
+        d.y -= 11.6
+    d.y -= 6
+
+    # 지표 띠
+    band_h = 34
+    d.rect(x0, d.y - band_h, CW, band_h, fill=BAND)
+    cell = CW / len(KPIS)
+    for i, (ko, e, ko2, e2) in enumerate(KPIS):
+        cx = x0 + cell * i + cell / 2
+        big = ko if not en else e
+        d.rtext(big, cx + sw(big, "SR", 13) / 2, d.y - 16, "SR", 13, ACC)
+        lab = (ko2 if not en else e2)
+        f, s = ("KR", 6.6)
+        for ln in wrap(lab, f, s, cell - 10)[:1]:
+            d.rtext(ln, cx + sw(ln, f, s) / 2, d.y - 26, f, s, MUTED)
+    d.y -= band_h + 16
+
+    # 직무경력 + 상훈
+    colw = CW * 0.585
+    ry = d.y
+    d.text(L("직무경력", "Service record"), x0, ry, "SR", 11.5, INK)
+    d.rtext(L("2017.03.06 — 현재", "Mar 2017 — now"), x0 + colw, ry, "MONO", 6.4, MUTED)
+    ry -= 7
+    d.line(x0, ry, x0 + colw, INK, 0.9)
+    ry -= 10
+    for (kk, kd, ed, ko_dep, en_dep, ko_role, en_role) in TIMELINE:
+        dep = ko_dep if not en else en_dep
+        role = ko_role if not en else en_role
+        d.text(dd_fmt(kd, en), x0, ry, "MONO", 6.3, ACC if "현재" in kd or "now" in kd else MUTED)
+        for ln in wrap(dep, "KR-M", 7.4, colw - 96)[:1]:
+            d.text(ln, x0 + 94, ry, "KR-M", 7.4, INK)
+        ry -= 8.6
+        if role:
+            for ln in wrap(role, "KR", 6.5, colw - 96)[:1]:
+                d.text(ln, x0 + 94, ry, "KR", 6.5, SOFT)
+            ry -= 7.6
+        ry -= 1.6
+    left_end = ry
+
+    # 오른쪽 — 상훈·학력·역량
+    rx = x0 + colw + 26
+    rw = xr - rx
+    y2 = d.y
+    d.text(L("상훈", "Awards"), rx, y2, "SR", 11.5, INK)
+    d.rtext("2", rx + rw, y2, "SR", 11.5, ACC)
+    y2 -= 7
+    d.line(rx, y2, rx + rw, INK, 0.9)
+    y2 -= 11
+    for (date, ko_a, en_a, ko_d, en_d) in AWARDS:
+        d.text(date, rx, y2, "MONO", 6.3, ACC)
+        y2 -= 9
+        for ln in wrap(ko_a if not en else en_a, "KR-M", 7.4, rw)[:2]:
+            d.text(ln, rx, y2, "KR-M", 7.4, INK)
+            y2 -= 8.4
+        for ln in wrap(ko_d if not en else en_d, "KR", 6.4, rw)[:2]:
+            d.text(ln, rx, y2, "KR", 6.4, SOFT)
+            y2 -= 7.4
+        y2 -= 4
+    y2 -= 10
+    d.text(L("학력", "Education"), rx, y2, "SR", 11.5, INK)
+    y2 -= 7
+    d.line(rx, y2, rx + rw, INK, 0.9)
+    y2 -= 11
+    for ln in wrap(L("고려대학교 임베디드소프트웨어 석사", "M.S. Embedded Software, Korea University"), "KR-M", 7.4, rw):
+        d.text(ln, rx, y2, "KR-M", 7.4, INK)
+        y2 -= 8.4
+    for ln in wrap(L("군산대학교 컴퓨터정보공학 · 영어영문학", "B.S. Computer Information Engineering & English, Kunsan National University"), "KR", 6.6, rw):
+        d.text(ln, rx, y2, "KR", 6.6, SOFT)
+        y2 -= 7.6
+    y2 -= 3
+    d.text(L("전 한국저작권위원회 5급", "Former Korea Copyright Commission, Grade 5"), rx, y2, "KR", 6.6, SOFT)
+    y2 -= 12
+    right_end = y2
+
+    d.y = min(left_end, right_end) - 12
+
+    # 연도별 성과
+    d.line(x0, d.y + 6, xr, HAIR, 0.6)
+    d.y -= 8
+    d.text(L("연도별 공직 성과", "Year by year"), x0, d.y, "SR", 12, INK)
+    d.rtext(L("2020 — 2025 · 근무성적평가 실적 · 정량 지표만", "2020 — 2025 · official appraisals · measured figures only"),
+            xr, d.y, "MONO", 6.3, MUTED)
+    d.y -= 14
+    for rec in YEARS:
+        d.ensure(28)
+        d.text(rec["y"], x0, d.y, "SR", 10, ACC)
+        d.text(rec["ko_t"] if not en else rec["en_t"], x0 + 30, d.y, "KR-M", 8.2, INK)
+        d.rtext(rec["m"] if not en else rec["m_en"], xr, d.y, "MONO", 6.6, ACC)
+        d.y -= 10.6
+        body = " · ".join(rec["ko"] if not en else rec["en"])
+        for ln in wrap(body, "KR", 7.2, CW - 30):
+            d.text(ln, x0 + 30, d.y, "KR", 7.2, BODY)
+            d.y -= 9.6
+        d.y -= 4.4
+        d.line(x0 + 30, d.y + 3.4, xr, HAIR, 0.4)
+
+    # 역량
+    d.y -= 2
+    d.text(L("보유 역량", "CAPABILITY"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
+    d.y -= 11
+    for ln in wrap(SKILLS_KO if not en else SKILLS_EN, "KR", 7.2, CW):
+        d.text(ln, x0, d.y, "KR", 7.2, BODY)
+        d.y -= 9.6
+    d.y -= 2
+    d.text(L("공개 작업", "PUBLIC WORK"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
+    d.y -= 11
+    for ln in wrap(WORKS_KO if not en else WORKS_EN, "KR", 7.2, CW):
+        d.text(ln, x0, d.y, "KR", 7.2, SOFT)
+        d.y -= 9.6
+    d.y -= 2
+    d.text(L("원칙", "PRINCIPLES"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
+    d.y -= 11
+    for ln in wrap(PRINCIPLES_KO if not en else PRINCIPLES_EN, "KR", 7.2, CW):
+        d.text(ln, x0, d.y, "KR", 7.2, MUTED)
+        d.y -= 9.6
+
+    # 꼬리
+    if d.y > BOTTOM + 14:
+        d.line(x0, BOTTOM + 12, xr, HAIR, 0.6)
+    d.rtext(L("송창기 · 이력서 2026.12.07 · 모든 수치는 국가기록원 인사·성과 기록과 2026-12-07 라이브 실측값",
+              "Song Chang-gi · résumé, 7 Dec 2026 · figures from National Archives HR records and live measurements"),
+            xr, BOTTOM + 2, "KR", 6.2, MUTED)
+    d.finish()
+    return d
+
+
+CTX = {
+    "2025": ("국정자원 화재로 정부 시스템 다수가 멈춘 해. 교육훈련시스템은 복구 우선순위 3등급으로 밀려 있었습니다.",
+             "The year a fire at the government data centre stopped many systems; the training system sat in the third, lowest recovery tier."),
+    "2024": ("집합교육이 돌아오고 같은 문의가 반복되던 해 — 운영 자동화와 새 실습 과정이 필요했습니다.",
+             "In-person training returned and the same questions kept arriving — operations needed automating and a new lab course."),
+    "2023": ("해외수집 20여 년치를 한 번에 정리해야 했고, 특수기록과로 자리를 옮긴 해.",
+             "Two decades of overseas acquisitions had to be accounted for at once; the year I moved to the special records division."),
+    "2022": ("해외기록 수집과 특수유형 기록물 정리가 같은 해에 걸려 있었습니다.",
+             "Overseas acquisition and the arrangement of special-format records fell in the same year."),
+    "2021": ("전자기록 이관이 폐쇄망 기관까지 넓어진 해 — 매체 반입과 검증을 현장에서 함께 해야 했습니다.",
+             "Electronic records transfer reached air-gapped bodies; media intake and verification had to run on site."),
+    "2020": ("101개 기관의 전자기록물을 한 해에 이관해야 했던 해.",
+             "101 institutions had to move their electronic records within a single year."),
+}
+
+
+def build_career(path, en):
+    d = Doc(path,
+            "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
+            "2026-12-07 · 국가기록원 공식 직무경력·상훈·성과 기록 반영",
+            "career")
+    L = lambda ko, e: e if en else ko
+    x0, xr = ML, ML + CW
+
+    # 표제
+    d.text("CAREER RECORD · 2026.12.07", x0, TOP - 7, "MONO", 7, ACC, track=1.6)
+    d.y = TOP - 30
+    d.text("Career Record" if en else "경력기술서", x0, d.y, "SR", 24, INK)
+    d.y -= 13
+    d.text(L("국가기록원 공업연구사 · 2017.03.06 — 현재", "Senior Researcher, National Archives of Korea · Mar 2017 — now"),
+           x0, d.y, "KR", 8, SOFT)
+    d.y -= 8
+    d.line(x0, d.y, xr, INK, 1.2)
+    d.y -= 16
+
+    # 인적 사항
+    rows = [
+        (L("성명", "Name"), "송창기 · Song Chang-gi (@songchanggi9)"),
+        (L("소속·직위", "Position"), L("국가기록원 기록서비스부 기록관리교육센터 · 인공지능 담당 · 공업연구사 · 경기 성남(성남분원)",
+                                    "National Archives of Korea, Records Service Bureau, Records Management Education Center — AI · Senior Researcher · Seongnam")),
+        (L("공직 기간", "Service"), L("2017.03.06 — 현재 · 9년 9개월 (공업연구사)", "6 Mar 2017 — now · 9 years 9 months")),
+        (L("상훈", "Awards"), L("행정안전부 장관표창(2022) · 한국지능정보사회진흥원 우수상(2021)", "Minister's commendation (2022) · NIA excellence award (2021)")),
+        (L("학력", "Education"), L("고려대학교 임베디드소프트웨어 석사 · 군산대학교 컴퓨터정보공학·영어영문학",
+                                 "M.S. Embedded Software, Korea University · B.S. Kunsan National University")),
+        (L("연락", "Contact"), "warpies@gmail.com · github.com/changgi · changgi.archives.ai.kr"),
+    ]
+    for k, v in rows:
+        lines = wrap(v, "KR", 8.2, CW - 88)
+        h = max(12, 10 + 9.8 * (len(lines) - 1))
+        d.ensure(h)
+        d.line(x0, d.y + 3, xr, HAIR, 0.5)
+        d.text(k, x0, d.y - 6, "KR-M", 7.6, ACC)
+        for i, ln in enumerate(lines):
+            d.text(ln, x0 + 88, d.y - 6 - i * 9.8, "KR", 8.2, INK)
+        d.y -= h + 3
+    d.line(x0, d.y + 3, xr, HAIR, 0.5)
+    d.y -= 14
+
+    # 1. 요약
+    d.text(L("1. 한 줄 요약", "1. In one paragraph"), x0, d.y, "SR", 11, INK)
+    d.y -= 13
+    summ = L("전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. "
+             "장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다.",
+             "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. "
+             "Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses.")
+    for ln in wrap(summ, "KR", 8.4, CW):
+        d.text(ln, x0, d.y, "KR", 8.4, BODY)
+        d.y -= 12.4
+    d.y -= 8
+
+    # 2. 직무경력
+    d.text(L("2. 직무경력 — 여덟 자리", "2. Service record — eight postings"), x0, d.y, "SR", 11, INK)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 11
+    for (kk, kd, ed, ko_dep, en_dep, ko_role, en_role) in TIMELINE:
+        dep = ko_dep if not en else en_dep
+        role = (ko_role if not en else en_role) or ""
+        dep_lines = wrap(dep, "KR-M", 8.2, CW - 118)
+        role_lines = wrap(role, "KR", 7.4, CW - 118) if role else []
+        h = max(12, 10.4 * (len(dep_lines) + len(role_lines)))
+        d.ensure(h + 2)
+        d.text(dd_fmt(kd, en), x0, d.y - 5, "MONO", 6.8, ACC if ("현재" in kd or "now" in kd) else MUTED)
+        yy = d.y - 5
+        for ln in dep_lines:
+            d.text(ln, x0 + 112, yy, "KR-M", 8.2, INK)
+            yy -= 10.4
+        for ln in role_lines:
+            d.text(ln, x0 + 112, yy, "KR", 7.4, SOFT)
+            yy -= 10.4
+        d.y = min(yy, d.y - h) - 2.4
+    d.y -= 4
+
+    # 3. 상훈
+    d.y -= 9
+    d.ensure(78)
+    d.text(L("3. 상훈", "3. Awards"), x0, d.y, "SR", 11, INK)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 11
+    for (date, ko_a, en_a, ko_d, en_d) in AWARDS:
+        a = ko_a if not en else en_a
+        dd = ko_d if not en else en_d
+        d.text(date, x0, d.y - 5, "MONO", 7.1, ACC)
+        d.text(a, x0 + 74, d.y - 5, "KR-M", 8.6, INK)
+        d.y -= 12
+        for ln in wrap(dd, "KR", 7.6, CW - 74):
+            d.text(ln, x0 + 74, d.y - 3, "KR", 7.6, SOFT)
+            d.y -= 9.8
+        d.y -= 3
+    d.y -= 2
+
+    # 4. 학력
+    d.y -= 9
+    d.ensure(60)
+    d.text(L("4. 학력", "4. Education"), x0, d.y, "SR", 11, INK)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 12
+    for ko_s, en_s in [("고려대학교 임베디드소프트웨어 석사", "M.S. Embedded Software, Korea University"),
+                       ("군산대학교 컴퓨터정보공학 · 영어영문학 학사", "B.S. Computer Information Engineering & English, Kunsan National University")]:
+        d.text(ko_s if not en else en_s, x0, d.y, "KR", 8.4, INK)
+        d.y -= 12
+    d.y -= 8
+
+    # 5. 역량
+    d.y -= 9
+    d.ensure(86)
+    d.text(L("5. 보유 역량 · 일하는 원칙", "5. Capability and principles"), x0, d.y, "SR", 11, INK)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 12
+    for ln in wrap(SKILLS_KO if not en else SKILLS_EN, "KR", 7.8, CW):
+        d.text(ln, x0, d.y, "KR", 7.8, BODY)
+        d.y -= 11
+    d.y -= 3
+    for ln in wrap(PRINCIPLES_KO if not en else PRINCIPLES_EN, "KR", 7.8, CW):
+        d.text(ln, x0, d.y, "KR", 7.8, SOFT)
+        d.y -= 11
+    d.y -= 3
+    for ln in wrap(WORKS_KO if not en else WORKS_EN, "KR", 7.8, CW):
+        d.text(ln, x0, d.y, "KR", 7.8, SOFT)
+        d.y -= 11
+
+    # 1쪽 마무리 띠 — 검증 방식
+    band_lines = wrap(L("장애 복구 2일 · 문의 301건→96건 · 회귀 시험 417/417 · 외부 전송 0바이트 · 라이브 주소 28곳. "
+                        "모든 수치는 2026-12-07 실측 또는 국가기록원 공식 기록에서 확인한 것입니다.",
+                        "Outage restored in two days · 301 enquiries down to 96 · 417/417 regression tests · 0 bytes sent out · 28 live addresses. "
+                        "Every figure is a measurement of 7 Dec 2026 or comes from official National Archives records."),
+                      "KR", 8.2, CW - 92)
+    bh = 26 + len(band_lines) * 12
+    by = BOTTOM + 6
+    d.rect(x0, by, CW, bh, fill=BAND)
+    d.text(L("검증 방식", "HOW IT IS CHECKED"), x0 + 12, by + bh - 15, "KR-M", 7.4, ACC)
+    for i, ln in enumerate(band_lines):
+        d.text(ln, x0 + 12, by + bh - 27 - i * 12, "KR", 8.2, BODY)
+    d.break_page()
+
+    # 6. 연도별 성과
+    d.text(L("6. 연도별 주요 성과", "6. Year by year"), x0, d.y, "SR", 13, INK)
+    d.rtext(L("근무성적평가 실적 · 2020 — 2025", "Official performance records · 2020 — 2025"), xr, d.y, "MONO", 6.4, MUTED)
+    d.y -= 7
+    d.line(x0, d.y, xr, INK, 0.9)
+    d.y -= 16
+    for rec in YEARS:
+        title = rec["ko_t"] if not en else rec["en_t"]
+        ctx = CTX[rec["y"]][0 if not en else 1]
+        ctx_lines = wrap(ctx, "KR", 7.4, CW - 34)
+        bul = rec["ko"] if not en else rec["en"]
+        bul_lines = []
+        for b in bul:
+            bul_lines += [("•", b)] + [("", x) for x in wrap(b, "KR", 7.4, CW - 46)[1:]] if False else \
+                         [("•" if i == 0 else "", x) for i, x in enumerate(wrap(b, "KR", 7.4, CW - 46))]
+        h = 20 + 10.6 * len(ctx_lines) + 10.6 * len(bul_lines) + 14
+        d.ensure(h)
+        d.rect(x0, d.y - 13, 30, 14, fill=BAND)
+        d.text(rec["y"], x0 + 5, d.y - 9.4, "SR", 8.5, ACC)
+        d.text(title, x0 + 38, d.y - 9.4, "KR-M", 9, INK)
+        d.y -= 20
+        for ln in ctx_lines:
+            d.text(ln, x0, d.y, "KR", 7.4, SOFT)
+            d.y -= 10.6
+        d.y -= 1
+        for mark, ln in bul_lines:
+            if mark:
+                d.text(mark, x0 + 2, d.y, "KR", 7.4, ACC)
+            d.text(ln, x0 + 12, d.y, "KR", 7.4, BODY)
+            d.y -= 10.6
+        d.rtext(L("지표  ", "Key figures  ") + (rec["m"] if not en else rec["m_en"]), xr, d.y, "MONO", 6.6, ACC)
+        d.y -= 12
+        d.line(x0, d.y + 4, xr, HAIR, 0.5)
+        d.y -= 6
+
+    # 7. 지금 만드는 것
+    d.y -= 12
+    d.ensure(96)
+    d.text(L("7. 지금 만드는 것 — 공개 작업 28점", "7. Current work — 28 public pieces"), x0, d.y, "SR", 11, INK)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 13
+    NOW = [
+        ("archive-tools", L("고문서 기록 조사 MCP — 문서 726건·소장처 131곳을 읽기 전용 도구 13종으로", "Old-document research MCP — 726 documents from 131 collections as 13 read-only tools"),
+         "archive-tools-web.archives.ai.kr"),
+        ("kofiu-harness", L("망분리·개인정보 대응 0바이트 AI 업무 하네스 — 회귀 시험 417/417, 외부 전송 0바이트", "Air-gapped zero-byte AI work harness — 417/417 regression tests, nothing sent out"), "kofiu.archives.ai.kr/harness"),
+        ("korea-archive-mcp", L("공공 기록 통합검색 MCP — 8개국 43채널·도구 20종, 골든 180/180", "Public records search MCP — 43 channels in 8 countries, 20 tools, golden 180/180"), "korea.archives.ai.kr"),
+    ]
+    for name, desc, url in NOW:
+        lines = wrap(desc, "KR", 7.8, CW - 150)
+        d.ensure(12 + 10.6 * len(lines))
+        d.text(name, x0, d.y, "KR-M", 8, ACC)
+        d.rtext(url, xr, d.y, "MONO", 6.4, MUTED)
+        d.y -= 10.6
+        for ln in lines:
+            d.text(ln, x0, d.y, "KR", 7.8, BODY)
+            d.y -= 10.6
+        d.y -= 3.4
+
+    # 꼬리
+    d.y -= 4
+    for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 2026-12-07 라이브 실측값에서 확인한 것입니다. "
+                     "내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
+                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 7 Dec 2026. "
+                     "Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr"),
+                   "KR", 6.6, CW):
+        d.ensure(9)
+        d.text(ln, x0, d.y, "KR", 6.6, MUTED)
+        d.y -= 9
+    d.finish()
+    return d
+
+
+def dd_fmt(kd, en):
+    return kd.replace("현재", "now") if en else kd
+
+
+def verify(doc_obj):
+    import pymupdf
+    path = doc_obj.path
+    problems = []
+    boxes = doc_obj.used
+    for (page, x0, y0, x1, y1) in boxes:
+        if x0 < 26 or x1 > W - 26 or y0 < 16 or y1 > H - 16:
+            problems.append(f"p{page} 여백 밖: x{x0:.1f}-{x1:.1f} y{y0:.1f}-{y1:.1f}")
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            a, b = boxes[i], boxes[j]
+            if a[0] != b[0]:
+                continue
+            ix = min(a[3], b[3]) - max(a[1], b[1])
+            iy = min(a[4], b[4]) - max(a[2], b[2])
+            if ix > 0.8 and iy > 0.8:
+                problems.append(f"p{a[0]} 상자 겹침: ({a[1]:.0f},{a[2]:.0f}) ↔ ({b[1]:.0f},{b[2]:.0f})")
+    pdf = pymupdf.open(str(path))
+    return pdf.page_count, problems, path.stat().st_size
+
+
+def main():
+    OUT_DOCS.mkdir(parents=True, exist_ok=True)
+    jobs = [
+        ("assets/송창기_이력서_20261207.pdf", build_onepage, False),
+        ("assets/docs/song-changgi-resume-20261207-en.pdf", build_onepage, True),
+        ("assets/docs/송창기_경력기술서_20261207.pdf", build_career, False),
+        ("assets/docs/song-changgi-career-record-20261207-en.pdf", build_career, True),
+    ]
+    for rel, fn, en in jobs:
+        p = REPO / rel
+        obj = fn(p, en)
+        pages, probs, size = verify(obj)
+        print(f"{rel} — {pages}p · {size:,}B · 문제 {len(probs)}")
+        for line in probs[:10]:
+            print("   ", line)
+    for rel, en in [("assets/docs/송창기_경력기술서_20261207.doc", False),
+                    ("assets/docs/song-changgi-career-record-20261207-en.doc", True)]:
+        n = build_doc_html(REPO / rel, en)
+        print(f"{rel} — {n:,}B")
+
+
+
+# ── 경력기술서 .doc (Word) ────────────────────────────────────
+DOC_CSS = """@page WordSection1{size:595.3pt 841.9pt;margin:52pt 46pt 52pt 46pt;}
+div.WordSection1{page:WordSection1;}
+body{margin:0;font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:9.5pt;color:#14120f;line-height:1.6;word-break:keep-all;}
+p{margin:0;}
+.top{border-bottom:2.25pt solid #14110d;padding-bottom:9pt;margin-bottom:13pt;}
+.kicker{font-size:7.5pt;letter-spacing:.22em;color:#6f6555;}
+h1{font-family:'바탕','Batang',serif;font-size:22pt;margin:7pt 0 3pt;line-height:1.25;}
+.sub{font-size:9pt;color:#5b5245;}
+h2{font-family:'바탕','Batang',serif;font-size:12.5pt;margin:14pt 0 5pt;padding-bottom:2.5pt;border-bottom:.75pt solid #9a9081;}
+h3{font-family:'바탕','Batang',serif;font-size:10.5pt;margin:10pt 0 3pt;}
+p.body{font-size:9pt;line-height:1.75;color:#2f2a22;margin:0 0 6pt;}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:3pt 0 9pt;}
+td,th{border:.5pt solid #9a9a9a;padding:3.2pt 4.6pt;vertical-align:top;line-height:1.5;}
+th{background:#f1ebe0;text-align:left;font-weight:700;}
+td.d{white-space:nowrap;font-size:8.2pt;color:#7d5a20;}
+ul{margin:2pt 0 5pt 14pt;padding:0;font-size:8.8pt;line-height:1.75;}
+li{margin:0 0 2pt;}
+.metric{font-size:8.2pt;color:#8a6528;margin:0 0 9pt;}
+.note{font-size:7.6pt;color:#6f6555;margin-top:12pt;border-top:.5pt solid #cfc8ba;padding-top:6pt;}
+a{color:#8f2c22;text-decoration:none;}
+"""
+
+
+def build_doc_html(path, en):
+    L = lambda ko, e: e if en else ko
+    g = []
+    g.append('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">')
+    g.append('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">')
+    g.append('<title>' + ("Song Chang-gi — Career Record" if en else "송창기 — 경력기술서") + '</title>')
+    g.append('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->')
+    g.append('<style>' + DOC_CSS + '</style></head><body lang="' + ("EN" if en else "KO") + '"><div class="WordSection1">')
+    g.append('<div class="top"><p class="kicker">CAREER RECORD · 2026.12.07</p>')
+    g.append('<h1>' + L("경력기술서", "Career Record") + '</h1>')
+    g.append('<p class="sub">' + L("국가기록원 공업연구사 · 2017.03.06 — 현재 (9년 9개월)", "Senior Researcher, National Archives of Korea · 6 Mar 2017 — now (9 years 9 months)") + '</p></div>')
+
+    g.append('<table><tr><th style="width:16%">' + L("성명", "Name") + '</th><td>' + L("송창기 · Song Chang-gi (@songchanggi9)", "Song Chang-gi (@songchanggi9)") + '</td></tr>')
+    g.append('<tr><th>' + L("소속·직위", "Position") + '</th><td>' + L("국가기록원 기록서비스부 기록관리교육센터 · 인공지능 담당 · 공업연구사 · 경기 성남(성남분원)", "National Archives of Korea, Records Service Bureau, Records Management Education Center — AI · Senior Researcher · Seongnam, Korea") + '</td></tr>')
+    g.append('<tr><th>' + L("공직 기간", "Service") + '</th><td>' + L("2017.03.06 — 현재 · 9년 9개월", "6 Mar 2017 — now · 9 years 9 months") + '</td></tr>')
+    g.append('<tr><th>' + L("상훈", "Awards") + '</th><td>' + L("행정안전부 장관표창(2022.12.30) · 한국지능정보사회진흥원 우수상(2021.10.15)", "Minister's commendation (30 Dec 2022) · NIA excellence award (15 Oct 2021)") + '</td></tr>')
+    g.append('<tr><th>' + L("학력", "Education") + '</th><td>' + L("고려대학교 임베디드소프트웨어 석사 · 군산대학교 컴퓨터정보공학·영어영문학 학사", "M.S. Embedded Software, Korea University · B.S. Computer Information Engineering & English, Kunsan National University") + '</td></tr>')
+    g.append('<tr><th>' + L("연락", "Contact") + '</th><td>warpies@gmail.com · github.com/changgi · <a href="https://changgi.archives.ai.kr/">changgi.archives.ai.kr</a></td></tr></table>')
+
+    g.append('<h2>1. ' + L("한 줄 요약", "In one paragraph") + '</h2>')
+    g.append('<p class="body">' + L(
+        "전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. 장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다.",
+        "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses.") + '</p>')
+
+    g.append('<h2>2. ' + L("직무경력 — 여덟 자리", "Service record — eight postings") + '</h2>')
+    g.append('<table><tr><th style="width:24%">' + L("기간", "Period") + '</th><th style="width:40%">' + L("부서", "Office") + '</th><th>' + L("담당", "Responsibility") + '</th></tr>')
+    for (kk, kd, ed, ko_dep, en_dep, ko_role, en_role) in TIMELINE:
+        g.append('<tr><td class="d">' + dd_fmt(kd, en) + '</td><td>' + (ko_dep if not en else en_dep) + '</td><td>' + ((ko_role if not en else en_role) or "—") + '</td></tr>')
+    g.append('</table>')
+
+    g.append('<h2>3. ' + L("상훈", "Awards") + '</h2><table><tr><th style="width:16%">' + L("포상일", "Date") + '</th><th style="width:34%">' + L("포상명", "Award") + '</th><th>' + L("내용", "Citation") + '</th></tr>')
+    for (date, ko_a, en_a, ko_d, en_d) in AWARDS:
+        g.append('<tr><td class="d">' + date + '</td><td>' + (ko_a if not en else en_a) + '</td><td>' + (ko_d if not en else en_d) + '</td></tr>')
+    g.append('</table>')
+
+    g.append('<h2>4. ' + L("학력", "Education") + '</h2><ul>')
+    for ko_s, en_s in [("고려대학교 임베디드소프트웨어 석사", "M.S. Embedded Software, Korea University"),
+                       ("군산대학교 컴퓨터정보공학 · 영어영문학 학사", "B.S. Computer Information Engineering & English, Kunsan National University")]:
+        g.append('<li>' + (ko_s if not en else en_s) + '</li>')
+    g.append('</ul>')
+
+    g.append('<h2>5. ' + L("보유 역량 · 일하는 원칙", "Capability and principles") + '</h2>')
+    g.append('<p class="body">' + (SKILLS_KO if not en else SKILLS_EN) + '</p>')
+    g.append('<p class="body">' + (PRINCIPLES_KO if not en else PRINCIPLES_EN) + '</p>')
+    g.append('<p class="body">' + (WORKS_KO if not en else WORKS_EN) + '</p>')
+
+    g.append('<h2>6. ' + L("연도별 주요 성과", "Year by year") + '</h2>')
+    for rec in YEARS:
+        g.append('<h3>' + rec["y"] + ' · ' + (rec["ko_t"] if not en else rec["en_t"]) + '</h3>')
+        g.append('<p class="body" style="color:#4c535b">' + CTX[rec["y"]][0 if not en else 1] + '</p>')
+        g.append('<ul>')
+        for b in (rec["ko"] if not en else rec["en"]):
+            g.append('<li>' + b + '</li>')
+        g.append('</ul>')
+        g.append('<p class="metric">' + L("지표 ", "Key figures ") + (rec["m"] if not en else rec["m_en"]) + '</p>')
+
+    g.append('<h2>7. ' + L("지금 만드는 것 — 공개 작업 28점", "Current work — 28 public pieces") + '</h2><ul>')
+    for name, desc, url in [
+        ("archive-tools", ("고문서 기록 조사 MCP — 문서 726건·소장처 131곳을 읽기 전용 도구 13종으로", "Old-document research MCP — 726 documents from 131 collections as 13 read-only tools"), "https://archive-tools-web.archives.ai.kr/"),
+        ("kofiu-harness", ("망분리·개인정보 대응 0바이트 AI 업무 하네스 — 회귀 시험 417/417, 외부 전송 0바이트", "Air-gapped zero-byte AI work harness — 417/417 regression tests, nothing sent out"), "https://kofiu.archives.ai.kr/harness/"),
+        ("korea-archive-mcp", ("공공 기록 통합검색 MCP — 8개국 43채널·도구 20종, 골든 180/180", "Public records search MCP — 43 channels in 8 countries, 20 tools, golden 180/180"), "https://korea.archives.ai.kr/"),
+    ]:
+        g.append('<li><b>' + name + '</b> — ' + (desc[0] if not en else desc[1]) + ' · <a href="' + url + '">' + url.replace("https://", "").rstrip("/") + '</a></li>')
+    g.append('</ul>')
+
+    g.append('<p class="note">' + L(
+        "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 2026-12-07 라이브 실측값에서 확인한 것입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다.",
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 7 Dec 2026. Internal document numbers, personal names and system access details are deliberately left out.") + '</p>')
+    g.append('</div></body></html>')
+    data = "\ufeff" + "".join(g)
+    path.write_text(data, encoding="utf-8")
+    return len(data.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()

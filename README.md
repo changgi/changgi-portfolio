@@ -26,7 +26,14 @@ assets/public-ax.css       발제 허브 전용 스타일 (같은 팔레트 · �
 assets/public-ax.js        발표 모드 · 섹션 이동 · 쟁점 카드 · 현장 메모 · 순수 JS QR · 핸드아웃 PDF 언어 선택
 assets/media/making_film_web.mp4   51.6초 메이킹 필름 웹 압축본 (1280×720 H.264 · 4.4MB)
 assets/media/song-changgi-intro-2026.mp4   44초 소개 영상 (1280×720 H.264·AAC · 44.0s · 15.7MB · faststart · GitHub Pages Range 206)
-assets/송창기_포트폴리오_20261204.pdf   A4 1쪽 이력서·포트폴리오 (내려받기)
+assets/송창기_이력서_20261207.pdf   이력서·포트폴리오 A4 1쪽 (내려받기) — 직무경력 8자리·상훈 2건·연도별 성과 2020–2025
+assets/송창기_포트폴리오_20261204.pdf  2026-12-04에 나눈 옛 주소 — 옛 링크가 끊기지 않도록 같은 최신판을 둡니다
+assets/docs/song-changgi-resume-20261207-en.pdf        같은 이력서 영문판 (A4 1쪽)
+assets/docs/송창기_경력기술서_20261207.pdf             경력기술서 A4 2쪽 — 인적사항·직무경력·상훈·학력·역량·연도별 성과·공개 작업
+assets/docs/song-changgi-career-record-20261207-en.pdf 같은 경력기술서 영문판 (A4 2쪽)
+assets/docs/송창기_경력기술서_20261207.doc             경력기술서 .doc (Word HTML · UTF-8 BOM)
+assets/docs/song-changgi-career-record-20261207-en.doc 영문 .doc
+assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 28개 주소 목록(urls.txt)

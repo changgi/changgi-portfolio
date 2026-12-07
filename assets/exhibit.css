@@ -333,11 +333,43 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .steps p{font-size:14px;line-height:1.6;color:var(--muted)}
 
 /* ── 이력 ──────────────────────────────────── */
-.cv-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(28px,3.4vw,44px)}
+.cv-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,16px);margin-bottom:clamp(28px,3.4vw,44px)}
 .cv-badges li{padding:20px 18px;border:1px solid var(--line2);background:var(--card)}
 .cv-badges li>span{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .cv-badges b{display:block;margin:10px 0 4px;font:600 16px/1.4 var(--serif)}
 .cv-badges i{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+/* 공직 성과 · 상훈 · 직무경력 (2026.12.07 — 국가기록원 공식 기록 반영) */
+.cv-record{margin-bottom:clamp(30px,3.6vw,48px)}
+.cv-record-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.cv-record-head h3,.cv-awards h3,.cv-timeline h3{font:600 20px/1.35 var(--serif)}
+.cv-record-head h3 em,.cv-awards h3 em,.cv-timeline h3 em{font-style:normal;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--gold);margin-left:10px;white-space:nowrap}
+.cv-record-head p{max-width:64ch;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.cv-years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.cv-year{background:var(--card);padding:22px 22px 24px;display:flex;flex-direction:column}
+.cv-y{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cv-y b{font:600 26px/1 var(--serif);color:var(--gold);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.cv-y span{font:500 9.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.cv-year h4{font:600 15px/1.5 var(--serif);margin-bottom:11px;letter-spacing:-.01em;text-wrap:balance}
+.cv-points{display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.cv-points li{position:relative;padding-left:12px}
+.cv-points li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--gold);opacity:.75}
+.cv-points b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.cv-list{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(22px,3.4vw,48px);margin-bottom:clamp(30px,3.6vw,48px)}
+.cv-awards h3,.cv-timeline h3{margin-bottom:14px}
+.cv-awards ul{display:flex;flex-direction:column;border-block:1px solid var(--line2)}
+.cv-awards li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;align-items:start;padding:16px 0;border-top:1px solid var(--line2)}
+.cv-awards li:first-child{border-top:0}
+.aw-date{font:500 10.5px/1.8 var(--mono);color:var(--gold);letter-spacing:.05em}
+.aw-date time{font:inherit}
+.cv-awards li>b,.cv-awards li div>b{display:block;font-size:14.5px;font-weight:600;line-height:1.45;margin-bottom:3px}
+.cv-awards li div>span{display:block;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.cv-timeline ol{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.cv-timeline li{display:grid;grid-template-columns:148px minmax(0,1fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.tl-date{font:500 10.5px/1.8 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cv-timeline li.now .tl-date{color:var(--gold)}
+.cv-timeline li div>b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+.cv-timeline li div>span{display:block;font-size:12px;line-height:1.55;color:var(--muted)}
 .career-two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,3vw,44px)}
 .talks h3,.career-note h3{font:600 20px/1.35 var(--serif);margin-bottom:14px}
 .talks ul{display:flex;flex-direction:column}
@@ -346,6 +378,21 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .talks b{display:block;font-size:14px;font-weight:600}
 .talks div>span{font-size:13.5px;color:var(--muted)}
 .career-note p{font-size:14px;line-height:1.7;color:var(--ink2);margin-bottom:16px}
+@media (max-width:1120px){.cv-badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1080px){.cv-years{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .cv-list{grid-template-columns:1fr;gap:clamp(28px,4vw,40px)}
+  .cv-record-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  .cv-years{grid-template-columns:1fr}
+  .cv-year{padding:20px 18px 22px}
+  .cv-y b{font-size:23px}
+  .cv-timeline li{grid-template-columns:1fr;gap:2px}
+  .cv-awards li{grid-template-columns:1fr;gap:2px;padding:14px 0}
+  .cv-record-head h3 em,.cv-awards h3 em,.cv-timeline h3 em{display:block;margin:7px 0 0}
+}
+@media print{.cv-year,.cv-awards li,.cv-timeline li{break-inside:avoid}}
 
 /* ── 저서 ──────────────────────────────────── */
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,28px)}
@@ -410,6 +457,8 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 
 /* ── 자료 ──────────────────────────────────── */
 .doc-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:clamp(20px,2.6vw,30px)}
+html[data-lang="ko"] .doc-card[data-lang-card="en"]{display:none}
+html[data-lang="en"] .doc-card[data-lang-card="ko"]{display:none}
 .doc-card{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line2);background:var(--card);
   text-align:left;min-height:44px;transition:border-color .28s var(--ease),transform .28s var(--ease)}
 .doc-card:hover{border-color:var(--line);transform:translateY(-2px)}

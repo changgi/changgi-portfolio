@@ -805,8 +805,47 @@
     g.push('<tr><th>' + esc(L('연락', 'Contact')) + '</th><td><a href="mailto:' + MAIL + '">' + MAIL + '</a> · <a href="' + SITE + '">' + SITE + '</a></td></tr>');
     g.push('</table>');
 
-    /* 2. 핵심 지표 */
-    g.push('<h2 class="sec">2. ' + esc(L('핵심 지표', 'Key figures')) + '</h2>');
+    /* 2. 공직 경력 · 상훈 */
+    g.push('<h2 class="sec">2. ' + esc(L('공직 경력 · 상훈 · 연도별 성과 (국가기록원 공식 기록)', 'Public service, awards and results by year (official National Archives records)')) + '</h2>');
+    var CVROWS = [
+      ['2023.05.22 — ' + L('현재', 'now'), L('기록서비스부 기록관리교육센터 — 기록관리 전문교육 기획·운영 · 인공지능 담당', 'Records Service Bureau, Records Management Education Center — professional training, AI')],
+      ['2021.12.14 — 2023.05.21', L('기록관리부 특수기록과 — 해외기록 수집 · 특수유형 기록물 정리', 'Records Management Bureau, Special Records Division — overseas acquisition, special-format arrangement')],
+      ['2020.08.05 — 2021.12.13', L('기록관리지원부 특수기록지원과 — 전자기록물 이관 · 폐쇄망 포렌식 기술지원', 'Records Support Bureau, Special Records Support Division — electronic records transfer, air-gapped forensics')],
+      ['2019.01.01 — 2020.08.04', L('기록관리지원부 지원기준과 — 기록관리 기준·지침', 'Records Support Bureau, Standards Division — records management standards')],
+      ['2018.10.25 — 2018.12.31', L('기록관리부 전자기록관리과', 'Records Management Bureau, Electronic Records Division')],
+      ['2018.09.17 — 2018.10.24', L('감사관실 조사담당관실', 'Audit Office, Investigation Division')],
+      ['2017.07.26 — 2018.09.16', L('기록관리부 전자기록관리과', 'Records Management Bureau, Electronic Records Division')],
+      ['2017.03.06 — 2017.07.25', L('행정자치부 국가기록원 기록관리부 전자기록관리과 — 공업연구사 임용', 'Ministry of Government Administration, Electronic Records Division — appointed senior researcher')]
+    ];
+    g.push('<table class="t"><tr><th style="width:26%">' + esc(L('기간', 'Period')) + '</th><th>' + esc(L('부서 · 담당', 'Office and responsibility')) + '</th></tr>');
+    CVROWS.forEach(function (r) { g.push('<tr><td class="c">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'); });
+    g.push('</table>');
+    g.push('<table class="t"><tr><th style="width:14%">' + esc(L('포상일', 'Date')) + '</th><th style="width:30%">' + esc(L('포상', 'Award')) + '</th><th>' + esc(L('내용', 'Citation')) + '</th></tr>');
+    g.push('<tr><td class="c">2022-12-30</td><td>' + esc(L('행정안전부 장관표창', "Minister's commendation, Ministry of the Interior and Safety")) + '</td><td>' + esc(L('혁신행정 유공 · 국가기록원 기록관리부 특수기록과 재직 중', 'For innovation in administration, while at the special records division')) + '</td></tr>');
+    g.push('<tr><td class="c">2021-10-15</td><td>' + esc(L('한국지능정보사회진흥원(NIA) 우수상', 'Excellence award, NIA')) + '</td><td>' + esc(L('2021년 공공 빅데이터 분석·시각화 교육과정 우수상', '2021 public big-data analysis and visualisation course')) + '</td></tr>');
+    g.push('</table>');
+    var CYY = en ? [
+      ['2025', 'Restored the training system stopped by the data-centre fire in two days, though it was third-grade in the recovery queue; built e-learning captions and query tuning in-house; 231 tickets; 8 courses, 295 completions, satisfaction 93.5'],
+      ['2024', 'Completion-hours script and a new Q&A screen: 301 tickets in H1 fell to 96 in H2; new restoration lab rated 100 (content efficacy 97.5); 205 completions in convergence lectures (1.7x plan); equipment shared with six institutions; training for four countries'],
+      ['2023', 'Analysed 2,785,544 records collected abroad since 2000 and checked recovery of 203 damaged media; answered 34 FOI requests; 177 maintenance items, 85 security patches; 61 graduate interns (88.3 to 90.4)'],
+      ['2022', '116,078 items acquired (NARA Korean War film and photographs, Oriental Development Company papers, Hungarian diplomatic documents); 144,054 special-format items arranged; Minister\'s commendation'],
+      ['2021', 'Analysed 6,272 audiovisual series from 26 ministries; format conversion for 40 institutions; forensic transfer tooling for air-gapped bodies; 1,025 volumes from seven institutions; NIA award'],
+      ['2020', 'Technical support for transferring 2.7 million electronic records from 101 institutions; forensic transfer for air-gapped bodies']
+    ] : [
+      ['2025', '국정자원 화재로 멈춘 교육훈련시스템(복구 3등급)을 2일 만에 자체 복구 — 외부 연계 기능까지 자체 구현 · 이러닝 자막·DB 쿼리 튜닝 자체 개발, Q&A 231건 · 전문교육 8개 과정 295명 수료, 평균 만족도 93.5점'],
+      ['2024', '관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건 · 대학(원)생 복원·보존 실습 만족도 100점(효과점수 97.5점) · 기록융합강연회 205명(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수'],
+      ['2023', '2000~2023년 해외수집기록물 2,785,544점 수집 내역·연혁 분석, 손상매체 203개 복구 점검 · 정보공개청구 34건 대응 · 교육훈련시스템 유지보수 177건·SW 보안약점 85개 패치 · 대학원 실습 61명(만족도 88.3→90.4점)'],
+      ['2022', '해외기록물 116,078매·점 수집(미국 NARA 6·25 영상·사진, 일본 동양척식주식회사 문서, 헝가리 외교문서 등) · 특수유형 기록물 정리사업 144,054매 완수 · 행정안전부 장관표창'],
+      ['2021', '26개 중앙행정기관 6,272철 시청각기록물 분석 · 40개 기관 전자기록물 포맷변환 관리 · 폐쇄망 기관 포렌식 이관도구 기술지원, 7개 기관 1,025권 이관 · NIA 우수상'],
+      ['2020', '101개 기관 270만 건 전자기록물 이관 기술지원 · 폐쇄망 기관 포렌식 이관 지원']
+    ];
+    g.push('<table class="t"><tr><th style="width:9%">' + esc(L('연도', 'Year')) + '</th><th>' + esc(L('정량 성과', 'Measured results')) + '</th></tr>');
+    CYY.forEach(function (r) { g.push('<tr><td class="c">' + r[0] + '</td><td>' + esc(r[1]) + '</td></tr>'); });
+    g.push('</table>');
+    g.push('<p class="body">' + esc(L('내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: ', 'Internal document numbers, personal names and access details are left out. Works and evidence: ')) + '<a href="' + SITE + '">' + SITE + '</a></p>');
+
+    /* 3. 핵심 지표 */
+    g.push('<h2 class="sec">3. ' + esc(L('핵심 지표', 'Key figures')) + '</h2>');
     var kpi = en ? [
       ['28', 'public services (12 core + 16)'], ['2,268', 'live agent calls, 0 failures'], ['417/417', 'regression tests'],
       ['0 B', 'data sent out'], ['10', 'books (5 titles)'], ['0381', 'competition entry, 3/3 required']
@@ -824,8 +863,8 @@
     g.push('<p class="body">' + esc(L('같은 감사기(2026-12-06 09:40 KST)로 12개 서비스의 공개 23쪽을 다시 재었습니다. 23쪽 모두 A+이고 그중 22쪽이 100.0점, 남은 한 쪽(archive-tools 발표 허브)은 99.6점이며, 23쪽 전부 가로 넘침 0px·콘솔 오류 0건입니다. 12.05 밤 97.2~99.8이던 네 쪽 가운데 korea-archive-mcp 채널·kofiu 하네스·마켓플레이스가 100.0이 되었습니다. 저녁에 새로 건 여섯 점(23~28)은 같은 감사기로 2026-12-06 16:56 KST에 각 라이브 주소를 다시 재어 여섯 곳 모두 100.0 A+였습니다. 같은 날 밤에는 FIU 특강 포털 여덟 쪽, 여섯 점의 한국어·영어 열두 화면, korea-archive-mcp 콘솔·랜딩·채널이 다시 100.0 A+로 재어졌습니다.',
       'The same auditor was run again on 6 December 2026 at 09:40 KST over 23 public pages across twelve services: all 23 grade A+, 22 of them at 100.0 and one (the archive-tools talk hub) at 99.6, with zero horizontal overflow and zero console errors on every page. Of the four pages between 97.2 and 99.8 last night, the korea-archive-mcp channels, the kofiu harness and the marketplace reached 100.0. The six works hung this evening (23–28) were re-measured at their live addresses with the same auditor at 16:56 KST on 6 December: all six scored 100.0 A+. Later that night the eight FIU portal pages, the twelve Korean and English screens of the six works, and the korea-archive-mcp console, landing and channel pages were measured again at 100.0 A+.')) + '</p>');
 
-    /* 3. 12대 핵심 라이브 서비스 */
-    g.push('<h2 class="sec">3. ' + esc(L('12대 핵심 라이브 서비스', 'Twelve core live services')) + '</h2>');
+    /* 4. 12대 핵심 라이브 서비스 */
+    g.push('<h2 class="sec">4. ' + esc(L('12대 핵심 라이브 서비스', 'Twelve core live services')) + '</h2>');
     g.push('<p class="body">' + esc(L('아래 주소는 2026-12-06에 모두 HTTP 200으로 응답한 공개 화면입니다. 서비스별 수치는 각 저장소의 시험과 공개 화면에 적힌 값입니다.',
       'Every address below answered HTTP 200 on 6 December 2026. Each figure is the one written in that repository’s tests and public screen.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:22%"><col style="width:30%"><col style="width:25%"><col style="width:19%"></colgroup>');
@@ -835,8 +874,8 @@
     });
     g.push('</table>');
 
-    /* 4. Claude 웹세션 아카이브 — 오늘 공개한 10선 */
-    g.push('<h2 class="sec">4. ' + esc(L('Claude 웹세션 아카이브 — 2026-12-06 공개한 16선', 'Claude web-session archive — sixteen published on 6 December')) + '</h2>');
+    /* 5. Claude 웹세션 아카이브 — 오늘 공개한 10선 */
+    g.push('<h2 class="sec">5. ' + esc(L('Claude 웹세션 아카이브 — 2026-12-06 공개한 16선', 'Claude web-session archive — sixteen published on 6 December')) + '</h2>');
     g.push('<p class="body">' + esc(L('Claude 웹세션 안에만 남아 있던 작업을 훑어(대화 344건 · 아티팩트 47 · Code 세션 5) 저장소로 되살린 열여섯 개입니다. 2026-12-06에 각각 새 GitHub 저장소로 옮겨 비밀키·토큰을 걷어내고, GitHub Pages와 archives.ai.kr 하위 도메인을 붙여 공개로 전환했습니다. 앞의 열 곳은 같은 날 11:20 KST에, 저녁에 더한 여섯 곳은 16:46 KST에 모두 HTTPS 200으로 응답했고, 저장소도 모두 공개입니다.',
       'Sixteen projects that existed only inside Claude web sessions (344 conversations, 47 artifacts, 5 Code sessions) and were brought back as repositories. On 6 December 2026 each moved into a new GitHub repository with secrets and tokens stripped, then went public with GitHub Pages and an archives.ai.kr subdomain. The first ten answered HTTPS 200 at 11:20 KST that day and the six added in the evening at 16:46 KST; all sixteen repositories are public.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:28%"><col style="width:29%"><col style="width:21%"></colgroup>');
@@ -846,8 +885,8 @@
     });
     g.push('</table>');
 
-    /* 5. 저서 4종 */
-    g.push('<h2 class="sec">5. ' + esc(L('저서·출판 원고 5종 한·영 10권', 'Books and manuscripts — five titles, ten editions')) + '</h2>');
+    /* 6. 저서 4종 */
+    g.push('<h2 class="sec">6. ' + esc(L('저서·출판 원고 5종 한·영 10권', 'Books and manuscripts — five titles, ten editions')) + '</h2>');
     g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었습니다. 합계 582쪽, 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
       'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, 582 pages in all. Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:46%"><col style="width:14%"><col style="width:36%"></colgroup>');
@@ -857,8 +896,8 @@
     });
     g.push('</table>');
 
-    /* 6. 공모전·특강·발제 */
-    g.push('<h2 class="sec">6. ' + esc(L('공모전 · 특강 · 발제', 'Competition, lectures and talks')) + '</h2>');
+    /* 7. 공모전·특강·발제 */
+    g.push('<h2 class="sec">7. ' + esc(L('공모전 · 특강 · 발제', 'Competition, lectures and talks')) + '</h2>');
     g.push('<table class="t"><colgroup><col style="width:12%"><col style="width:22%"><col style="width:43%"><col style="width:23%"></colgroup>');
     g.push('<tr><th>' + esc(L('일정', 'Date')) + '</th><th>' + esc(L('사업', 'Event')) + '</th><th>' + esc(L('내용', 'Details')) + '</th><th>' + esc(L('핵심 지표', 'Key figures')) + '</th></tr>');
     TALKS.forEach(function (k) {
@@ -866,8 +905,8 @@
     });
     g.push('</table>');
 
-    /* 7. 12.05 밤 — 네 서비스의 마지막 네 가지 */
-    g.push('<h2 class="sec">7. ' + esc(L('2026-12-05 밤 — 네 서비스의 마지막 네 가지', 'Night of 5 December — four last additions')) + '</h2>');
+    /* 8. 12.05 밤 — 네 서비스의 마지막 네 가지 */
+    g.push('<h2 class="sec">8. ' + esc(L('2026-12-05 밤 — 네 서비스의 마지막 네 가지', 'Night of 5 December — four last additions')) + '</h2>');
     g.push('<p class="body">' + esc(L('같은 날 20:10–20:29 KST에 네 서비스가 화면에서 세고, 내보내고, 인용하고, 다투는 기능을 하나씩 더했습니다. 분포와 비교표·인용은 라이브 화면에서 확인한 값이고, 문서와 CSV는 모두 브라우저 안에서 계산·생성되어 문서 생성 순간 외부 전송은 0건입니다.',
       'Between 20:10 and 20:29 KST the same day, four services gained one ability each: to count, to export, to cite and to contest. The distributions and comparison figures are those on the live screens, and every document and CSV is computed and generated in the browser, with nothing leaving the page as it is made.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:17%"><col style="width:29%"><col style="width:40%"><col style="width:10%"></colgroup>');
@@ -877,8 +916,8 @@
     });
     g.push('</table>');
 
-    /* 8. 12.06 오전 — 문서와 캘린더 네 가지 */
-    g.push('<h2 class="sec">8. ' + esc(L('2026-12-06 오전 — 문서와 캘린더 네 가지', 'Morning of 6 December — four documents and calendars')) + '</h2>');
+    /* 9. 12.06 오전 — 문서와 캘린더 네 가지 */
+    g.push('<h2 class="sec">9. ' + esc(L('2026-12-06 오전 — 문서와 캘린더 네 가지', 'Morning of 6 December — four documents and calendars')) + '</h2>');
     g.push('<p class="body">' + esc(L('08:44–09:32 KST에 네 서비스가 화면의 값을 결재용 문서(.doc)와 캘린더(.ics)로 닫았습니다. 네 파일 모두 브라우저 안에서만 만들어져 생성 순간 외부 전송은 0건이고, .doc은 UTF-8 BOM을 붙였습니다. .ics는 icalendar 7.3.2·dateutil로 파싱해 일정과 반복·알림을 확인했습니다.',
       'Between 08:44 and 09:32 KST four services closed their screens into documents for approval (.doc) and calendars (.ics). Each file is made only in the browser with nothing sent out as it is made, and every .doc carries a UTF-8 BOM. The .ics files were parsed with icalendar 7.3.2 and dateutil to check events, recurrence and alerts.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
@@ -888,8 +927,8 @@
     });
     g.push('</table>');
 
-    /* 9. 12.06 오후 — 세 서비스가 묶은 실전 세트 */
-    g.push('<h2 class="sec">9. ' + esc(L('2026-12-06 오후 — 세 서비스가 묶은 실전 세트', 'Afternoon of 6 December — three services bundled their output')) + '</h2>');
+    /* 10. 12.06 오후 — 세 서비스가 묶은 실전 세트 */
+    g.push('<h2 class="sec">10. ' + esc(L('2026-12-06 오후 — 세 서비스가 묶은 실전 세트', 'Afternoon of 6 December — three services bundled their output')) + '</h2>');
     g.push('<p class="body">' + esc(L('14:02–14:43 KST에 세 서비스가 화면의 결과물을 한 번에 받아 쓸 수 있게 묶었습니다. 카드뉴스 스킬은 실전 7세트 갤러리와 19파일 풀패키지 .zip을, 복원 아카이브는 KO/EN 전환과 문서 8종 발주 준비 대시보드를, 은평 연혁은 2005–2025 연대 슬라이더와 7파일 연구 요약 패키지 .zip을 더했습니다. .zip과 .doc은 모두 브라우저 안에서만 만들어지고, 만드는 동안 외부로 나가는 값은 0바이트입니다.',
       'Between 14:02 and 14:43 KST three services bundled their screen output so it can be taken in one download. The card-news skill added a seven-set gallery and a 19-file package (.zip); the restoration archive added a Korean/English switch and an eight-document procurement dashboard; and the Eunpyeong history added a 2005–2025 year slider with a seven-file research pack (.zip). Every .zip and .doc is made only in the browser, with nothing sent out while it is built.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
@@ -899,9 +938,9 @@
     });
     g.push('</table>');
 
-    /* 10. 확인 기준과 한계 */
-    /* 10. 2026-12-06 저녁 — 클로드 이관 여섯 점 */
-    g.push('<h2 class="sec">10. ' + esc(L('2026-12-06 저녁 — 클로드 이관 여섯 점', 'Evening of 6 December — six works carried over from Claude')) + '</h2>');
+    /* 11. 확인 기준과 한계 */
+    /* 11. 2026-12-06 저녁 — 클로드 이관 여섯 점 */
+    g.push('<h2 class="sec">11. ' + esc(L('2026-12-06 저녁 — 클로드 이관 여섯 점', 'Evening of 6 December — six works carried over from Claude')) + '</h2>');
     g.push('<p class="body">' + esc(L('같은 날 저녁에 공개 벽에 더한 여섯 점입니다. 모두 Claude 세션 산출물을 저장소로 옮겨 비밀키를 걷어낸 뒤 archives.ai.kr 하위 도메인에 올렸고, 수치는 각 사이트가 자기 패키지에서 직접 센 실측값입니다. 여섯 주소는 16:46 KST에 모두 HTTPS 200, 같은 감사기로 16:56 KST에 여섯 곳 모두 100.0 A+였습니다.',
       'Six works hung on the public wall that evening. Each moved a Claude session output into a repository with secrets stripped, then onto an archives.ai.kr subdomain; every figure is one the site measures from its own package. All six addresses answered HTTPS 200 at 16:46 KST and all six scored 100.0 A+ with the same auditor at 16:56 KST.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:29%"><col style="width:31%"><col style="width:16%"></colgroup>');
@@ -911,8 +950,8 @@
     });
     g.push('</table>');
 
-    /* 11. 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN·일곱 곳의 결재 한 장 */
-    g.push('<h2 class="sec">11. ' + esc(L('2026-12-06 밤 — 포털 여덟 쪽, 여섯 짝의 KO/EN, 일곱 곳의 결재 한 장', 'Night of 6 December — eight portal pages, six Korean/English pairs, one page to approve in seven services')) + '</h2>');
+    /* 12. 2026-12-06 밤 — 포털 여덟 쪽·여섯 짝의 KO/EN·일곱 곳의 결재 한 장 */
+    g.push('<h2 class="sec">12. ' + esc(L('2026-12-06 밤 — 포털 여덟 쪽, 여섯 짝의 KO/EN, 일곱 곳의 결재 한 장', 'Night of 6 December — eight portal pages, six Korean/English pairs, one page to approve in seven services')) + '</h2>');
     g.push('<p class="body">' + esc(L('18:45–20:18 KST에 다섯 갈래 작업이 끝났습니다. FIU 특강 포털이 42초 인트로 영상과 설립 25주년 6대 지표를 얻고 서브 4종까지 여덟 쪽 전부 100.0 A+가 되었고, 저녁에 건 여섯 점이 KO/EN 전환과 원클릭 .zip을 갖추어 열두 화면이 100.0 A+가 되었습니다. 기록·공공 다섯 서비스는 A4 1장 결재용 요약 브리핑(.doc)과 전 문서 KO/EN을 맞췄고, 같은 밤 고문서 체험실·전시관과 기록관리 AI 마켓이 1쪽 브리핑을 더해 한 장으로 결재할 화면이 일곱 곳이 되었습니다. korea-archive-mcp는 기관 차단을 결함과 구분한 골든 177/177과 43채널 헬스체크 .csv·교차 비교 .doc 콘솔을 더했습니다.',
       'Between 18:45 and 20:18 KST five lines of work closed. The FIU lecture portal gained a 42-second intro film and six figures for its 25th year, and with its four sub-pages all eight pages reached 100.0 A+. The six works hung that evening gained a Korean/English switch and a one-click .zip, bringing twelve screens to 100.0 A+. Five records and public services aligned a one-page briefing for approval (.doc) and every document in Korean and English; the old-document studio and gallery and the records AI marketplace added their own one-page briefs that night, making seven screens that produce a page to approve. korea-archive-mcp held its golden set at 177/177 with agency blocks told apart from faults, adding a console for a 43-channel health .csv and a comparison .doc.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:17%"><col style="width:28%"><col style="width:41%"><col style="width:10%"></colgroup>');
@@ -922,8 +961,8 @@
     });
     g.push('</table>');
 
-    /* 12. 2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면 */
-    g.push('<h2 class="sec">12. ' + esc(L('2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면', 'Morning of 7 December 2026 — the ticket roll, golden 180, keyless article answers and twelve screens')) + '</h2>');
+    /* 13. 2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면 */
+    g.push('<h2 class="sec">13. ' + esc(L('2026-12-07 오전 — 회고 티켓·골든 180·키 없는 조문 답변·열두 화면', 'Morning of 7 December 2026 — the ticket roll, golden 180, keyless article answers and twelve screens')) + '</h2>');
     g.push('<p class="body">' + esc(L('12월 7일 하루에 끝난 갈래입니다. 회고 페이지는 홀로그램 티켓 12장과 끌어서 찢기·한·영 전환·.json 백업까지 갖추고, korea-archive-mcp는 마지막 열린 이슈를 닫으며 골든을 180케이스로 늘렸습니다. 법령 챗봇은 외부 API 키 없이 내장 조문으로 답하고, nara-ai-project는 무관한 문서를 채우던 검색을 고쳤습니다. KoFIU 12개 화면·기록관리 데모 10개 페이지·마켓과 카드뉴스 7개 페이지가 같은 감사기로 100.0 A+를 받았습니다.',
       'The lines that closed on 7 December. The retrospective page stands on twelve holographic tickets with drag-to-tear, a Korean/English switch and .json backup; korea-archive-mcp closed its last open issue and widened its golden set to 180 cases. The law chatbot answers from built-in articles with no external API key, and nara-ai-project stopped padding its results with unrelated documents. Twelve KoFIU screens, ten records-demo pages and seven marketplace and card-news pages scored 100.0 A+ with the same auditor.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:19%"><col style="width:29%"><col style="width:36%"><col style="width:12%"></colgroup>');
@@ -933,8 +972,8 @@
     });
     g.push('</table>');
 
-    /* 13. 2026-12-07 낮 — 화룡진군·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200 */
-    g.push('<h2 class="sec">13. ' + esc(L('2026-12-07 낮 — 화룡진군 1분 54초·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200', 'Midday of 7 December — a 1 min 54 s film, 1,031 tests, UTF-8 settings, 15/15 reproduced and three option feeds back')) + '</h2>');
+    /* 14. 2026-12-07 낮 — 화룡진군·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200 */
+    g.push('<h2 class="sec">14. ' + esc(L('2026-12-07 낮 — 화룡진군 1분 54초·1,031 테스트·UTF-8 설정·15/15 재현·옵션 200', 'Midday of 7 December — a 1 min 54 s film, 1,031 tests, UTF-8 settings, 15/15 reproduced and three option feeds back')) + '</h2>');
     g.push('<p class="body">' + esc(L('11:29–12:19 KST에 다섯 갈래가 끝났습니다. KoFIU 특강 포털은 「화룡진군」 102 BPM 다운비트에 맞춘 1분 54초 개조식 영상을 #intro 세 번째 탭으로 얻었고(기존 42초·51초 영상 유지), nextsast는 치명 크래시 세 갈래를 고친 뒤 pytest 1,031개가 통과했습니다. EduZoom v3.1.1은 한글 사용자명·OneDrive 경로에서 어긋나던 설정과 캡처를 QStandardPaths와 UTF-8 원자적 저장으로 바로잡았고, 논문 v20은 재현 저장소의 ./verify.sh로 정본 15항을 15 PASS / 0 FAIL로 확인하면서 투고 부속 8종 링크와 파일 수 표기를 실제 값에 맞췄습니다. semi-dashboard는 CBOE CDN의 Referer 요구를 맞춰 죽어 있던 옵션 API 3종을 200으로 되살렸습니다.',
       'Between 11:29 and 12:19 KST five lines closed. The KoFIU lecture portal gained a 1 min 54 s briefing cut for the “Huolong Jinjun” theme at 102 BPM as the third tab of #intro, keeping the 42- and 51-second films; nextsast fixed three fatal crashes and reports 1,031 pytest cases passing. EduZoom v3.1.1 corrected settings and captures that drifted on Korean user names and OneDrive paths with QStandardPaths and atomic UTF-8 saves, and paper v20 confirmed its fifteen canonical figures through ./verify.sh at 15 passed, 0 failed while bringing the eight submission links and the stated file count in line with reality. semi-dashboard met the CBOE CDN’s Referer requirement and brought three dead option APIs back to 200.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
@@ -944,8 +983,8 @@
     });
     g.push('</table>');
 
-    /* 14. 2026-12-07 오후 — 에이전트 웹·Retention Keeper·크레딧·출품판 */
-    g.push('<h2 class="sec">14. ' + esc(L('2026-12-07 오후 — 에이전트 웹·Retention Keeper·오픈소스 크레딧·출품판', 'Afternoon of 7 December — the agentic web, Retention Keeper, open-source credits and festival cuts')) + '</h2>');
+    /* 15. 2026-12-07 오후 — 에이전트 웹·Retention Keeper·크레딧·출품판 */
+    g.push('<h2 class="sec">15. ' + esc(L('2026-12-07 오후 — 에이전트 웹·Retention Keeper·오픈소스 크레딧·출품판', 'Afternoon of 7 December — the agentic web, Retention Keeper, open-source credits and festival cuts')) + '</h2>');
     g.push('<p class="body">' + esc(L('14:55–15:47 KST에 다섯 갈래가 끝났습니다. korea-archive-mcp에 Open Agentic Web MVP 0.3 계층을 같은 배포 안에 올려 43채널·8개국을 에이전트가 묻는 사이트로 만들었고(라이브 35/35·골든 181), Jira·Confluence용 Forge 앱 Retention Keeper를 4팩 51규칙·테스트 83건으로 구축했습니다. korea-archive-mcp(MIT)로 Cloudflare Project Alexandria 크레딧을 신청해 15:39 제출 완료 화면을 받았고, OMNI TOKYO 프레스킷과 《그 빛나는 기록》 9분 53초 1080p 출품판, 「AI 불씨」 2분 52초 완성판을 렌더했습니다. 코드·문서·영상 모두 이 환경에서 실측한 값만 적었습니다.',
       'Between 14:55 and 15:47 KST five lines closed. korea-archive-mcp gained the Open Agentic Web MVP 0.3 layer inside the same deployment, making 43 channels in eight countries a site agents can ask (live 35/35, golden 181), and the Jira/Confluence Forge app Retention Keeper was built with four packs, 51 rules and 83 tests. The Cloudflare Project Alexandria credit application was filed with korea-archive-mcp (MIT) and returned its completion screen at 15:39, and the OMNI TOKYO press kit, a 9 min 53 s 1080p festival cut of The Shining Record and a 2 min 52 s final cut for AI Spark were rendered. Every figure here was measured in this environment; none is a plan.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:27%"><col style="width:41%"><col style="width:10%"></colgroup>');
@@ -955,7 +994,7 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">15. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+    g.push('<h2 class="sec">16. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All earlier figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan. The 7 December figures were checked the same day — golden 180/180 (run 47718619556), the law chatbot /health (version 11.1, 57 articles, 305 paragraphs) and the ui-craft v1.2.1 strict audits of the ticket roll, this portfolio and the public-ax hub.</li>');
