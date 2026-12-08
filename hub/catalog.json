@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-08",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 46점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 47점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1366,6 +1366,41 @@
       "repo": "changgi/survey-metric-studio",
       "stats": {
         "tests": 39
+      }
+    },
+    {
+      "id": "records-ai-workspace",
+      "title": {
+        "ko": "기록물·지식 AI 워크스페이스 — 기록·온톨로지·분야를 한 화면에",
+        "en": "Records AI Workspace — records, ontology and domains on one screen"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://records-ai-workspace.vercel.app/",
+      "summary": {
+        "ko": "기록물 1,000건과 온톨로지 지식 230건을 한 화면에 놓고, 8개 분야를 갈아 끼우며 21개 스킬로 묻습니다.",
+        "en": "1,000 records and 230 ontology facts on one screen — switch among eight domains and ask through 21 skills."
+      },
+      "caps": {
+        "export": [
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "/api/health",
+          "/api/records",
+          "/api/stats",
+          "/api/chat"
+        ]
+      },
+      "updated": "2026-12-08",
+      "stats": {
+        "skills": 21
       }
     }
   ]
