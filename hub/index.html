@@ -249,7 +249,8 @@
     });
     qEl.placeholder = qEl.getAttribute('data-ph-' + next) || qEl.placeholder;
     try {
-      var url = location.pathname + '?lang=' + next;
+      /* 해시(#w-<slug>)는 남긴다 — 공유 주소로 들어온 카드 표시가 언어 교체에 지워지지 않게 */
+      var url = location.pathname + '?lang=' + next + location.hash;
       history.replaceState(null, '', url);
     } catch (e) {}
     render();
