@@ -76,6 +76,9 @@
     ] }
   ];
 
+  /* 전시 점수는 목록에서 센다 — 항목을 더하면 표기가 따라온다 */
+  var TOTAL = GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0);
+
   var script = document.currentScript || (function () {
     var s = document.getElementsByTagName('script');
     return s[s.length - 1];
@@ -170,7 +173,7 @@
     function render() {
       lang = pickLang();
       root.setAttribute('data-lang', lang);
-      btnText.textContent = lang === 'en' ? 'Suite · 47' : '제품군 · 47';
+      btnText.textContent = lang === 'en' ? 'Suite · ' + TOTAL : '제품군 · ' + TOTAL;
       panel.setAttribute('aria-label', lang === 'en' ? 'Product suite' : '제품군');
       panel.textContent = '';
       var here = currentTarget();
@@ -203,7 +206,7 @@
       back.className = 'hubnav-back';
       back.href = 'https://changgi.archives.ai.kr/';
       var bn = document.createElement('span');
-      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 49' : '송창기 포트폴리오 · 전시 49점';
+      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all ' + TOTAL : '송창기 포트폴리오 · 전시 ' + TOTAL + '점';
       var bs = document.createElement('small');
       bs.textContent = '↗';
       back.appendChild(bn);
