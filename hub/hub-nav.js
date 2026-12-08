@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 47점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 49점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -38,7 +38,9 @@
       ['discord-ai-assistant', 'https://discord-ai-assistant.archives.ai.kr/', '기록이 AI 비서', 'records assistant'],
       ['archives-restore-kr', 'https://archives-restore-kr.archives.ai.kr/', '복원 사례 탐색', 'restoration cases'],
       ['project-eun', 'https://project-eun.archives.ai.kr/', '기관변천사', 'institutional history'],
-      ['records-ai-workspace', 'https://records-ai-workspace.vercel.app/', '기록물·지식 AI 워크스페이스', 'records AI workspace']
+      ['records-ai-workspace', 'https://records-ai-workspace.vercel.app/', '기록물·지식 AI 워크스페이스', 'records AI workspace'],
+      ['records-office-toolkit', 'https://changgi.github.io/records-office-toolkit/', '문서번호 추출·명단 대조', 'document numbers & rosters'],
+      ['collection-inventory-audit', 'https://changgi.github.io/collection-inventory-audit/', '소장현황 대장 진단', 'inventory audit']
     ] },
     { id: 'g3', ko: 'G3 · 교육·강연·미디어', en: 'G3 · Teaching & media', items: [
       ['chosen-joseon-lecture', 'https://chosen-joseon-lecture.archives.ai.kr/', '조선 강연 덱', 'lecture deck'],
@@ -201,7 +203,7 @@
       back.className = 'hubnav-back';
       back.href = 'https://changgi.archives.ai.kr/';
       var bn = document.createElement('span');
-      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 47' : '송창기 포트폴리오 · 전시 47점';
+      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 49' : '송창기 포트폴리오 · 전시 49점';
       var bs = document.createElement('small');
       bs.textContent = '↗';
       back.appendChild(bn);
