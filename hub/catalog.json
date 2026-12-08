@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-08",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 43점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 44점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1267,6 +1267,39 @@
       "repo": "changgi/jokbo-tree-viewer",
       "stats": {
         "tests": 39
+      }
+    },
+    {
+      "id": "unsold-housing-analyzer",
+      "title": {
+        "ko": "미분양 주택현황 분석 스튜디오 — CSV 한 장으로 원장",
+        "en": "Unsold-housing analysis studio — one CSV, one ledger"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/unsold-housing-analyzer/",
+      "summary": {
+        "ko": "미분양 주택현황 CSV를 브라우저 안에서만 정제·통계·EDA·지도·SQL 열 탭으로 — 서버 전송 0.",
+        "en": "Cleans and analyses an unsold-housing CSV in ten tabs inside the browser — nothing sent out."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "pdf",
+          "print"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/unsold-housing-analyzer",
+      "stats": {
+        "tests": 17
       }
     }
   ]

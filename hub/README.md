@@ -5,8 +5,8 @@
 
 | 파일 | 무엇 | 쓰는 법 |
 |---|---|---|
-| `hub-nav.js` | 5대 제품군 43점 목록을 파일 안에 품은 공통 내비게이션 (외부 요청 0) | 각 페이지 `</body>` 앞에 한 줄 |
-| `catalog.json` | 전시 43점의 기계용 목록 (schema v1.0) | 사이트가 읽어 카드를 그리고, CI가 죽은 링크·메타를 검사 |
+| `hub-nav.js` | 5대 제품군 44점 목록을 파일 안에 품은 공통 내비게이션 (외부 요청 0) | 각 페이지 `</body>` 앞에 한 줄 |
+| `catalog.json` | 전시 44점의 기계용 목록 (schema v1.0) | 사이트가 읽어 카드를 그리고, CI가 죽은 링크·메타를 검사 |
 | `catalog.schema.json` | `catalog.json`의 스키마 v1.0 | `$schema`가 가리키는 실제 파일 |
 | `index.html` | 위 두 파일로 그리는 제품군 지도 페이지 | `/hub/` |
 
@@ -47,7 +47,7 @@
 
 - `group`은 스키마 v1.0의 다섯 값(`discovery`·`public`·`media`·`lab`·`hub`)을 그대로 씁니다.
   화면의 G 번호와의 대응은 `suite` 필드(`g1`~`g5`)에 적었습니다 — `discovery`=G1, `public`=G2, `media`=G3, `lab`=G4, `hub`=G5.
-- `status`는 `live`·`dead`·`private`·`unpublished`. 43점 전부 2026-12-08에 HTTP 200을 확인했습니다.
+- `status`는 `live`·`dead`·`private`·`unpublished`. 44점 전부 2026-12-08에 HTTP 200을 확인했습니다.
 - `stats`의 수치는 저장소가 스스로 밝힌 값이며, 검증 경로는 `evidence`에 적습니다.
 
 ## 3. 검사
@@ -56,5 +56,5 @@
 python -c "import json,jsonschema;jsonschema.validate(json.load(open('catalog.json')),json.load(open('catalog.schema.json')))"
 ```
 
-- 전시장 카드 42장과 `catalog.json` 42건은 1:1입니다(같은 id·url).
+- 전시장 카드 44장과 `catalog.json` 44건은 1:1입니다(같은 id·url).
 - `hub/index.html`의 군별 개수는 파일에서 세므로 손으로 고칠 숫자가 없습니다.

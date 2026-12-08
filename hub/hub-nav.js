@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 43점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 44점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -62,7 +62,8 @@
       ['econ-math-atlas', 'https://changgi.github.io/econ-math-atlas/', '3D 경제·수학', '3D economics atlas'],
       ['regional-balance-finder', 'https://regional-balance-finder.archives.ai.kr/', '지역균형 사업검색', 'regional projects'],
       ['powerlingo', 'https://powerlingo.vercel.app/', '업무 영어 단어장', 'work English deck'],
-      ['champion_green', 'https://champion-green-eight.vercel.app/policy-notice-finder.html', '정책 공지 찾기', 'policy notice finder']
+      ['champion_green', 'https://champion-green-eight.vercel.app/policy-notice-finder.html', '정책 공지 찾기', 'policy notice finder'],
+      ['unsold-housing-analyzer', 'https://changgi.github.io/unsold-housing-analyzer/', '미분양 분석 스튜디오', 'unsold-housing studio']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
@@ -164,7 +165,7 @@
     function render() {
       lang = pickLang();
       root.setAttribute('data-lang', lang);
-      btnText.textContent = lang === 'en' ? 'Suite · 43' : '제품군 · 43';
+      btnText.textContent = lang === 'en' ? 'Suite · 44' : '제품군 · 44';
       panel.setAttribute('aria-label', lang === 'en' ? 'Product suite' : '제품군');
       panel.textContent = '';
       var here = currentTarget();
@@ -197,7 +198,7 @@
       back.className = 'hubnav-back';
       back.href = 'https://changgi.archives.ai.kr/';
       var bn = document.createElement('span');
-      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 43' : '송창기 포트폴리오 · 전시 43점';
+      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 44' : '송창기 포트폴리오 · 전시 44점';
       var bs = document.createElement('small');
       bs.textContent = '↗';
       back.appendChild(bn);
