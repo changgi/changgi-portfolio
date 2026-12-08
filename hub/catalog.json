@@ -46,7 +46,7 @@
       "suite": "g1",
       "kind": "mcp",
       "status": "live",
-      "url": "https://korea.archives.ai.kr/",
+      "url": "https://korea-archive-mcp.vercel.app/channels",
       "summary": {
         "ko": "8개국 43채널(국내 20·국외 21·자체 2)을 한 문장으로 동시 검색하고 원문·이용 권리·3종 인용까지 정리한다.",
         "en": "One sentence searches 43 channels in eight countries, returning originals, rights and three citation styles."
@@ -320,7 +320,7 @@
       "suite": "g2",
       "kind": "mcp",
       "status": "live",
-      "url": "https://archive-bm-tools-web.archives.ai.kr/",
+      "url": "https://archive-bm-tools-web.archives.ai.kr/promo/",
       "summary": {
         "ko": "생산·이관·평가·폐기까지 스킬 45종과 법정 보존기간 10,084행을 판정 근거와 함께 돌려준다.",
         "en": "Forty-five skills and 10,084 retention rows from production to disposal, each with its legal basis."

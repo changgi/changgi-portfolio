@@ -17,7 +17,7 @@
   var GROUPS = [
     { id: 'g1', ko: 'G1 · 기록 발굴·해외사료', en: 'G1 · Discovery & overseas sources', items: [
       ['archive-tools', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1', '고문서 판독·빈칸 추정', 'old documents, gap inference'],
-      ['korea-archive-mcp', 'https://korea.archives.ai.kr/', '43채널 통합검색 MCP', '43-channel search MCP'],
+      ['korea-archive-mcp', 'https://korea-archive-mcp.vercel.app/channels', '43채널 통합검색 MCP', '43-channel search MCP'],
       ['korea-archive-marketplace', 'https://korea-archive-marketplace.archives.ai.kr/', '플러그인 마켓', 'plugin marketplace'],
       ['global-archive-research-monitor', 'https://global-archive.archives.ai.kr/', 'Europeana 연구 동향', 'Europeana monitor'],
       ['nara-ai-project', 'https://nara-ai-project.archives.ai.kr/', 'NARA-AI 11단계', 'NARA-AI pipeline'],
@@ -28,7 +28,7 @@
     ] },
     { id: 'g2', ko: 'G2 · 망분리 공공기록 워크벤치', en: 'G2 · Air-gapped records workbench', items: [
       ['kofiu-harness', 'https://kofiu.archives.ai.kr/harness/', '0바이트 분석기', 'zero-byte harness'],
-      ['archive-bm-tools', 'https://archive-bm-tools-web.archives.ai.kr/', '보존기간 45스킬', 'retention skills'],
+      ['archive-bm-tools', 'https://archive-bm-tools-web.archives.ai.kr/promo/', '보존기간 45스킬', 'retention skills'],
       ['aic', 'https://aic.archives.ai.kr/', '기록물 무결성 검사', 'integrity checker'],
       ['pdf-batch-analyzer', 'https://pdf-batch-analyzer.archives.ai.kr/', 'PDF 일괄 점검', 'PDF batch analysis'],
       ['sms-send-console', 'https://changgi.github.io/sms-send-console/', '문자 발신 콘솔', 'SMS console'],
