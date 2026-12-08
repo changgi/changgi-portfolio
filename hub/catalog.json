@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-08",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 44점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 46점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1300,6 +1300,73 @@
       "repo": "changgi/unsold-housing-analyzer",
       "stats": {
         "tests": 17
+      }
+    },
+    {
+      "id": "privacy-policy-redline",
+      "title": {
+        "ko": "개인정보 처리방침 신·구 대조표 — 바뀐 문장만",
+        "en": "Privacy-policy redline — only the sentences that changed"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/privacy-policy-redline/",
+      "summary": {
+        "ko": "개정 전·후 처리방침을 조문·문장 단위로 대조해 신·구 대조표로 — 법정 기재사항 15항 점검, 서버 전송 0.",
+        "en": "Pairs old and new privacy policies clause by clause into a redline — 15-item statutory check, nothing sent out."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "pdf",
+          "print"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/privacy-policy-redline",
+      "stats": {
+        "tests": 31
+      }
+    },
+    {
+      "id": "survey-metric-studio",
+      "title": {
+        "ko": "만족도 설문 다지표 분석 스튜디오 — 같은 데이터, 다른 점수",
+        "en": "Survey metric studio — one dataset, six scores"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/survey-metric-studio/",
+      "summary": {
+        "ko": "설문 CSV 한 장으로 5점 환산·Top-2 Box·NSS·7점 보정을 나란히 — 지표가 갈리는 문항과 개선 순위.",
+        "en": "One survey CSV computes five-point, Top-2 Box, NSS and 7-point correction — naming where the metrics disagree."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/survey-metric-studio",
+      "stats": {
+        "tests": 39
       }
     }
   ]
