@@ -10,8 +10,8 @@
   /* ── 언어별 문자열 ─────────────────────── */
   var TEXT = {
     ko: {
-      title: '송창기 — 기록관리 × AI · 46개의 라이브 전시',
-      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 46개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
+      title: '송창기 — 기록관리 × AI · 47개의 라이브 전시',
+      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 47개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
       nav: '주요 섹션',
       langLabel: '언어 선택 — 한국어',
       theme: '밝은 화면으로 전환',
@@ -1284,7 +1284,8 @@
       var dl = deployLabel(r.live);
       if (dl) {
         var dtxt = T.deployed + kstShort(r.live.lastmod);
-        if (r.live.lastmod) {
+        /* 저장소가 비공개인 작품(data-repo 없음)은 404가 될 Actions 링크를 만들지 않는다 */
+        if (r.live.lastmod && r.repo) {
           var da = document.createElement('a');
           da.className = 'lb-build';
           da.href = 'https://github.com/changgi/' + encodeURIComponent(r.repo) + '/actions';
