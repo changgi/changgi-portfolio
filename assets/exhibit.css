@@ -807,3 +807,8 @@ html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
 @media (max-width:640px){.cv-press li{grid-template-columns:minmax(0,1fr);gap:2px}
   .cv-links{gap:2px 14px}
   .cv-links a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}}
+
+/* 2026.12.08 — [hidden] 하나로 감춘다.
+   .ex-card·.sg-card 의 display(flex)가 브라우저 기본 [hidden]{display:none} 을 덮어써,
+   제품군·분야 필터가 카드에 hidden 을 걸어도 화면에서는 그대로 보이던 결함을 고친다. */
+[hidden]{display:none !important}
