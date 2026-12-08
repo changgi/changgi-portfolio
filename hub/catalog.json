@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 49점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 51점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1467,6 +1467,72 @@
       "updated": "2026-12-08",
       "stats": {
         "tests": 32
+      }
+    },
+    {
+      "id": "databrief",
+      "title": {
+        "ko": "Databrief — 표 한 장에서 분석 보고서까지",
+        "en": "Databrief — from one table to an analysis report"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/databrief/",
+      "repo": "changgi/databrief",
+      "summary": {
+        "ko": "표를 붙여넣으면 프로파일·이상치 표시·집단 통계·상관·네 회귀모형 비교와 조건이 붙은 보고서 문장까지 브라우저 안에서.",
+        "en": "Paste a table: profile, outliers marked, group stats, correlation, four models and sentences with n, split and seed."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 77
+      }
+    },
+    {
+      "id": "reading-card-studio",
+      "title": {
+        "ko": "Reading Card — 읽히는 것만 표시하는 판독 카드",
+        "en": "Reading Card — only what is legible, printed as a card"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/reading-card-studio/",
+      "repo": "changgi/reading-card-studio",
+      "summary": {
+        "ko": "기록물 한 면에 읽힘·일부·판독 불가를 표시하고 관찰·근거·한계를 적어, 검사 규칙 22종을 통과한 인쇄용 판독 카드로.",
+        "en": "Mark what reads, partly reads or does not, note observation, evidence and limits, and print a card past 22 checks."
+      },
+      "caps": {
+        "export": [
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 52
       }
     }
   ]
