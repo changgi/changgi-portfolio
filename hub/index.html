@@ -52,6 +52,10 @@
   .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin:0 0 14px}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,54px);line-height:1.16;letter-spacing:-.02em;margin:0 0 16px}
   .lead{max-width:56ch;color:var(--ink2);font-size:clamp(15px,1.6vw,17px);margin:0 0 26px}
+  .hero-cta{margin:0 0 26px}
+  .hero-cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#171208;text-decoration:none;font-weight:700;font-size:14px}
+  .hero-cta a:hover{background:var(--gold2);color:#fff}
+  .hero-cta a::after{content:"→"}
   .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;list-style:none}
   .facts li{border:1px solid var(--line2);border-radius:999px;padding:7px 13px;font:600 12px/1 var(--mono);letter-spacing:.04em;color:var(--gold)}
   .facts li b{color:var(--ink)}
@@ -115,6 +119,7 @@
   <p class="eyebrow" data-ko="제품군 지도 · HUB" data-en="Product suite map · HUB">제품군 지도 · HUB</p>
   <h1 data-ko="다섯 제품군, 47개 주소, 하나의 catalog.json." data-en="Five suites, 47 addresses, one catalog.json.">다섯 제품군, 47개 주소, 하나의 catalog.json.</h1>
   <p class="lead" data-ko="전시장 47점을 G1 발굴 · G2 망분리 워크벤치 · G3 교육·미디어 · G4 개발 유틸 · G5 허브로 나눴습니다. 이 페이지는 hub/catalog.json 하나를 읽어 그려지고, 각 사이트는 hub/hub-nav.js 한 줄로 같은 목록을 씁니다." data-en="The 47 works split into G1 discovery, G2 air-gapped workbench, G3 teaching and media, G4 utilities and G5 hub. This page renders from one file, hub/catalog.json, and every site reads the same list through one line of hub/hub-nav.js.">전시장 47점을 G1 발굴 · G2 망분리 워크벤치 · G3 교육·미디어 · G4 개발 유틸 · G5 허브로 나눴습니다. 이 페이지는 hub/catalog.json 하나를 읽어 그려지고, 각 사이트는 hub/hub-nav.js 한 줄로 같은 목록을 씁니다.</p>
+  <p class="hero-cta"><a href="../index.html" data-ko="전시장 47점 보기" data-en="Explore all 47 works">전시장 47점 보기</a></p>
   <ul class="facts">
     <li><b>47</b> <span data-ko="라이브" data-en="live">라이브</span></li>
     <li><b>5</b> <span data-ko="제품군" data-en="suites">제품군</span></li>
