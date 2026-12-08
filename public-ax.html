@@ -28,6 +28,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/public-ax.css">
+<style>
+/* ── 공공AX 6계층 에이전트 아키텍처 (2026-12-08) — 이 페이지 전용 · 외부 CDN·이미지 0 ── */
+.px6{margin:0}
+.px6-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 34px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.px6-bar b{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:0;color:var(--text)}
+.px6-bar i{font-style:normal;color:var(--gold)}
+.px6-stack{list-style:none;margin:0;padding:0}
+.px6-row{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);
+  border:1px solid var(--line-soft);background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s}
+.px6-row:hover{border-color:var(--line);box-shadow:var(--shadow);transform:translateY(-2px)}
+.px6-row+.px6-row{margin-top:48px}
+.px6-flow{position:absolute;left:0;top:-32px;margin:0;padding-left:60px;
+  font-size:11.5px;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+.px6-flow::before{content:"";position:absolute;left:45px;top:14px;width:1px;height:20px;
+  background:linear-gradient(180deg,rgba(120,69,15,.10),rgba(120,69,15,.6))}
+.px6-no{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border-right:1px solid var(--line-soft);background:var(--surface-2)}
+.px6-row+.px6-row .px6-no::before{content:"";position:absolute;left:42px;top:-11px;width:7px;height:7px;
+  border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+.px6-no b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1;color:var(--gold);letter-spacing:-.02em}
+.px6-no span{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--muted-2)}
+.px6-body{padding:22px clamp(18px,2.4vw,28px);min-width:0}
+.px6-k{margin:0 0 7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.px6-body h3{font-family:var(--serif);font-size:clamp(1.02rem,1.7vw,1.22rem);font-weight:600;line-height:1.55;
+  letter-spacing:-.02em;margin:0 0 8px;color:var(--text)}
+.px6-d{margin:0 0 14px;font-size:14.5px;line-height:1.85;color:var(--muted);max-width:74ch}
+.px6-d b,.px6-d strong{color:var(--text-2)}
+.px6-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.px6-chips li{font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--text-2);
+  border:1px solid var(--line-soft);background:var(--surface-2);padding:5px 10px}
+.px6-chips li b{color:var(--gold);font-weight:700}
+@media (max-width:640px){
+  .px6-row{grid-template-columns:62px minmax(0,1fr)}
+  .px6-row+.px6-row{margin-top:58px}
+  .px6-flow{padding-left:38px;top:-40px;font-size:10.5px;white-space:normal;line-height:1.35;max-width:100%}
+  .px6-flow::before{left:30px;top:12px;height:24px}
+  .px6-row+.px6-row .px6-no::before{left:26px}
+  .px6-no b{font-size:20px}
+  .px6-no span{font-size:7px;letter-spacing:.04em}
+  .px6-body{padding:18px 16px}
+}
+</style>
 <script>
 /* 첫 페인트 전에 테마·언어를 정한다(깜빡임 없음) — 포트폴리오와 같은 저장값을 씁니다 */
 (function () {
@@ -431,6 +474,85 @@
     </div>
   </section>
 
+  <!-- ───────────── 03 · 6계층 에이전트 아키텍처 ───────────── -->
+  <section class="slide sheet" id="arch6" data-nav-ko="6계층 구조" data-nav-en="6 layers">
+    <div class="wrap">
+      <header class="slide-head reveal">
+        <p class="slide-no" aria-hidden="true">05</p>
+        <div>
+          <p class="slide-kicker"><span class="i-ko">03 · 6 LAYERS · 질문에서 주소까지</span><span class="i-en">03 · 6 layers · from question to address</span></p>
+          <h2 class="slide-title"><span class="i-ko">공공AX 6계층 에이전트 아키텍처 —<br>기관 기록이 답이 되기까지</span><span class="i-en">A public-sector agent in six layers —<br>how a record becomes an answer</span></h2>
+          <p class="slide-desc"><span class="i-ko">LLM·RAG·MCP·가드레일을 이야기할 때 쓰는 여섯 층을, 우리 세 서버가 <strong>실제로 도는 구성</strong>으로 옮겼습니다. 맨 위는 공무원의 질문 한 줄, 맨 아래는 오늘 접속되는 주소입니다.</span><span class="i-en">The six layers people mean when they say LLM, RAG, MCP and guardrails, mapped onto <strong>what our three servers actually run</strong>. At the top, one civil servant’s question; at the bottom, addresses that open today.</span></p>
+        </div>
+      </header>
+
+      <div class="px6 reveal">
+        <p class="px6-bar"><b><span class="i-ko">질문</span><span class="i-en">Question</span></b><i>→</i><span class="i-ko">판단</span><span class="i-en">Reasoning</span><i>→</i><span class="i-ko">도구 호출</span><span class="i-en">Tools</span><i>→</i><span class="i-ko">근거 조회</span><span class="i-en">Retrieval</span><i>→</i><span class="i-ko">검증</span><span class="i-en">Eval</span><i>→</i><span class="i-ko">배포</span><span class="i-en">Deploy</span></p>
+        <ol class="px6-stack" aria-label="공공AX 6계층 에이전트 아키텍처">
+          <li class="px6-row">
+            <div class="px6-no" aria-hidden="true"><b>01</b><span>GOAL</span></div>
+            <div class="px6-body">
+              <p class="px6-k">User Goal · <span class="i-ko">사용자 목표</span><span class="i-en">what the user wants</span></p>
+              <h3><span class="i-ko">「이 문서, 보존기간이 몇 년인가요」</span><span class="i-en">“How long must this document be kept?”</span></h3>
+              <p class="px6-d"><span class="i-ko">고문서 한 장 판독, 기록물관리기준표 판정, 8개국 사료 검색. 목표는 데모가 아니라 <b>결재에 바로 붙는 답</b> 하나입니다.</span><span class="i-en">Read an old document, judge a retention period, search records across eight countries. The goal is not a demo but <b>an answer that can go into an approval file</b>.</span></p>
+              <ul class="px6-chips"><li><span class="i-ko">고문서 한 장</span><span class="i-en">one old document</span></li><li><span class="i-ko">보존기간 판정</span><span class="i-en">retention ruling</span></li><li><span class="i-ko">8개국 검색</span><span class="i-en">eight countries</span></li></ul>
+            </div>
+          </li>
+          <li class="px6-row">
+            <p class="px6-flow"><span class="i-ko">↓ 질문 한 줄이 판단으로</span><span class="i-en">↓ one question becomes reasoning</span></p>
+            <div class="px6-no" aria-hidden="true"><b>02</b><span>CORE</span></div>
+            <div class="px6-body">
+              <p class="px6-k">Core · <span class="i-ko">LLM + 스킬</span><span class="i-en">LLM + skills</span></p>
+              <h3><span class="i-ko">읽고 설명하는 일은 모델, 법령과 계산은 코드</span><span class="i-en">The model reads and explains; statutes and arithmetic stay in code</span></h3>
+              <p class="px6-d"><span class="i-ko">스킬 45종과 역할이 나뉜 에이전트가 일을 맡습니다. 모델이 조문 번호를 지어내지 않도록 <b>법령 DB(28개 법령)</b>를 근거로 붙이고, 숫자는 계산 코드가 냅니다.</span><span class="i-en">45 skills and divided agent roles do the work. A <b>statute database of 28 laws</b> grounds every citation, and arithmetic comes from code, not the model.</span></p>
+              <ul class="px6-chips"><li><span class="i-ko">스킬 <b>45종</b></span><span class="i-en"><b>45</b> skills</span></li><li><span class="i-ko">법령 28개</span><span class="i-en">28 statutes</span></li><li><span class="i-ko">근거 인용</span><span class="i-en">citations</span></li></ul>
+            </div>
+          </li>
+          <li class="px6-row">
+            <p class="px6-flow"><span class="i-ko">↓ 판단이 세 개의 문을 부른다</span><span class="i-en">↓ reasoning calls three doors</span></p>
+            <div class="px6-no" aria-hidden="true"><b>03</b><span>INFRA</span></div>
+            <div class="px6-body">
+              <p class="px6-k">Infra · MCP</p>
+              <h3><span class="i-ko">읽기 전용의 좁은 문 세 개 — 45개 도구</span><span class="i-en">Three narrow, read-only doors — 45 tools</span></h3>
+              <p class="px6-d"><span class="i-ko">archive-tools <b>13</b>도구, archive-bm-tools <b>12</b>도구, korea-archive-mcp <b>43채널</b> — 합쳐 45개 도구. 쓰기·삭제 도구는 <b>0개</b>이고, 데이터를 밖으로 내보내지 않는 계산은 브라우저 안에서 끝냅니다.</span><span class="i-en">archive-tools <b>13</b> tools, archive-bm-tools <b>12</b>, korea-archive-mcp <b>43 channels</b> — 45 tools in total. Write or delete tools: <b>none</b>; work that must not leave the PC runs inside the browser.</span></p>
+              <ul class="px6-chips"><li><span class="i-ko"><b>45</b> 도구</span><span class="i-en"><b>45</b> tools</span></li><li><span class="i-ko">43채널 · 8개국</span><span class="i-en">43 channels · 8 countries</span></li><li><span class="i-ko">쓰기 <b>0</b></span><span class="i-en"><b>zero</b> writes</span></li></ul>
+            </div>
+          </li>
+          <li class="px6-row">
+            <p class="px6-flow"><span class="i-ko">↓ 도구가 근거를 찾는다</span><span class="i-en">↓ the tools find the evidence</span></p>
+            <div class="px6-no" aria-hidden="true"><b>04</b><span>RAG</span></div>
+            <div class="px6-body">
+              <p class="px6-k">Knowledge · RAG</p>
+              <h3><span class="i-ko">726건 고문서 · 8개국 43채널 · 10,084건 기준표</span><span class="i-en">726 documents · 43 channels · 10,084 periods</span></h3>
+              <p class="px6-d"><span class="i-ko">판독 한자 <b>44,093자</b>, 원문 인용 763곳, 소장처 131곳. 판정의 기준선은 국가기록원 기록물관리기준표의 <b>법정 보존기간 10,084건 · 28개 법령</b>(위임 추적 11,805행)입니다.</span><span class="i-en"><b>44,093</b> transcribed characters, 763 quotations, 131 holdings. The baseline is the National Archives retention schedule: <b>10,084 statutory periods across 28 statutes</b> (11,805 delegation rows).</span></p>
+              <ul class="px6-chips"><li><span class="i-ko">726건 · 131 소장처</span><span class="i-en">726 docs · 131 holdings</span></li><li><span class="i-ko">8개국 43채널</span><span class="i-en">8 countries · 43 channels</span></li><li><span class="i-ko">기준표 <b>10,084</b>건</span><span class="i-en"><b>10,084</b> periods</span></li></ul>
+            </div>
+          </li>
+          <li class="px6-row">
+            <p class="px6-flow"><span class="i-ko">↓ 근거를 검증한다</span><span class="i-en">↓ the evidence is checked</span></p>
+            <div class="px6-no" aria-hidden="true"><b>05</b><span>EVAL</span></div>
+            <div class="px6-body">
+              <p class="px6-k">Safety &amp; Eval · <span class="i-ko">가드레일</span><span class="i-en">guardrails</span></p>
+              <h3><span class="i-ko">답을 검사해 공개한다 — 골든 180/180</span><span class="i-en">Nothing ships until it is checked</span></h3>
+              <p class="px6-d"><span class="i-ko">연합 채널 골든 <b>180/180 오류 0</b>, 0바이트 하네스 검사 <b>417/417</b>, 계약 39/39. 원문 <b>□</b>는 한 글자도 고치지 않고, 모든 변경은 승인과 로그로 남기며, 마지막 판단은 사람이 합니다(Human Review).</span><span class="i-en">The federated golden set: <b>180 cases, zero errors</b>; <b>417/417</b> zero-byte harness checks; contract 39/39. A damaged <b>□</b> is never overwritten, every change is approved and logged, and a human reviews last.</span></p>
+              <ul class="px6-chips"><li><span class="i-ko">골든 <b>180/180</b></span><span class="i-en">golden <b>180/180</b></span></li><li><span class="i-ko">검사 <b>417/417</b></span><span class="i-en"><b>417/417</b> checks</span></li><li><span class="i-ko">□ 불변</span><span class="i-en">□ untouched</span></li><li>Human Review</li></ul>
+            </div>
+          </li>
+          <li class="px6-row">
+            <p class="px6-flow"><span class="i-ko">↓ 검증을 통과한 답만 주소가 된다</span><span class="i-en">↓ only checked answers get an address</span></p>
+            <div class="px6-no" aria-hidden="true"><b>06</b><span>DEPLOY</span></div>
+            <div class="px6-body">
+              <p class="px6-k">Deployment · <span class="i-ko">배포</span><span class="i-en">deployment</span></p>
+              <h3><span class="i-ko">오늘 접속되는 세 주소</span><span class="i-en">Three addresses live today</span></h3>
+              <p class="px6-d"><span class="i-ko">같은 데이터·같은 도구를 세 표면에서 씁니다. 공개 웹은 <b>GitHub Pages</b>, 원격 MCP는 <b>Vercel</b>, 심사·시연용 에이전트는 <b>Be My Agent Builder</b> — 행사장에서 QR로 바로 열립니다.</span><span class="i-en">The same data and tools on three surfaces: public pages on <b>GitHub Pages</b>, remote MCP on <b>Vercel</b>, the demo agent on <b>Be My Agent Builder</b> — one QR scan from the room.</span></p>
+              <ul class="px6-chips"><li>GitHub Pages</li><li>Vercel</li><li>Be My Agent Builder</li><li><span class="i-ko">3개 주소</span><span class="i-en">3 addresses</span></li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- ───────────── 03 · 저작권 · 정확성 · 망분리 ───────────── -->
   <section class="chapter" id="ch3" data-nav-ko="저작권 · 정확성 · 망분리" data-nav-en="Copyright · accuracy · air gap">
     <div class="wrap ch-in">
@@ -449,7 +571,7 @@
   <section class="slide sheet" id="talk2" data-nav-ko="발제 ②" data-nav-en="Talk 2">
     <div class="wrap">
       <header class="slide-head reveal">
-        <p class="slide-no" aria-hidden="true">05</p>
+        <p class="slide-no" aria-hidden="true">06</p>
         <div>
           <p class="slide-kicker"><span class="i-ko">03 · 저작권·정확성·망분리 · #t/58</span><span class="i-en">03 · Copyright, accuracy, air gap · #t/58</span></p>
           <h2 class="slide-title"><span class="i-ko">저작권 · 정확성 · 망분리 —<br>셋 다 ‘아직 답이 없는’ 자리입니다</span><span class="i-en">Copyright, accuracy, air gap —<br>three questions without a settled answer</span></h2>
@@ -624,7 +746,7 @@
   <section class="slide sheet" id="materials" data-nav-ko="현장 자료" data-nav-en="Materials">
     <div class="wrap">
       <header class="slide-head reveal">
-        <p class="slide-no" aria-hidden="true">06</p>
+        <p class="slide-no" aria-hidden="true">07</p>
         <div>
           <p class="slide-kicker"><span class="i-ko">04 · 현장 자료 · 행사장에서 바로</span><span class="i-en">04 · Materials · from the room</span></p>
           <h2 class="slide-title"><span class="i-ko">찍으면 열리는 세 주소</span><span class="i-en">Three addresses, one scan away</span></h2>
@@ -752,11 +874,12 @@
   <a href="#ch2"><i aria-hidden="true"></i><span>04 <span class="i-ko">실전 MCP 3종</span><span class="i-en">Three MCPs</span></span></a>
   <a href="#talk1"><i aria-hidden="true"></i><span>05 <span class="i-ko">발제 ①</span><span class="i-en">Talk 1</span></span></a>
   <a href="#principles"><i aria-hidden="true"></i><span>06 <span class="i-ko">원칙 · 배포</span><span class="i-en">Rules · deploy</span></span></a>
-  <a href="#ch3"><i aria-hidden="true"></i><span>07 <span class="i-ko">저작권·정확성·망분리</span><span class="i-en">Three questions</span></span></a>
-  <a href="#talk2"><i aria-hidden="true"></i><span>08 <span class="i-ko">발제 ②</span><span class="i-en">Talk 2</span></span></a>
-  <a href="#ch4"><i aria-hidden="true"></i><span>09 <span class="i-ko">마무리</span><span class="i-en">Closing</span></span></a>
-  <a href="#materials"><i aria-hidden="true"></i><span>10 <span class="i-ko">현장 자료</span><span class="i-en">Materials</span></span></a>
-  <a href="#close"><i aria-hidden="true"></i><span>11 <span class="i-ko">남는 것</span><span class="i-en">What remains</span></span></a>
+  <a href="#arch6"><i aria-hidden="true"></i><span>07 <span class="i-ko">6계층 구조</span><span class="i-en">6 layers</span></span></a>
+  <a href="#ch3"><i aria-hidden="true"></i><span>08 <span class="i-ko">저작권·정확성·망분리</span><span class="i-en">Three questions</span></span></a>
+  <a href="#talk2"><i aria-hidden="true"></i><span>09 <span class="i-ko">발제 ②</span><span class="i-en">Talk 2</span></span></a>
+  <a href="#ch4"><i aria-hidden="true"></i><span>10 <span class="i-ko">마무리</span><span class="i-en">Closing</span></span></a>
+  <a href="#materials"><i aria-hidden="true"></i><span>11 <span class="i-ko">현장 자료</span><span class="i-en">Materials</span></span></a>
+  <a href="#close"><i aria-hidden="true"></i><span>12 <span class="i-ko">남는 것</span><span class="i-en">What remains</span></span></a>
 </nav>
 <div class="slide-count" id="slideCount" aria-hidden="true">01 / 11</div>
 
