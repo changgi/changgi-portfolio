@@ -5,15 +5,39 @@
   var root = document.documentElement;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-lang-set]'));
 
-  function applyLang(lang) {
+  var META = {
+    ko: {
+      title: '저서 5종·10권 — 한 장씩 미리 읽기 · 송창기',
+      desc: '한국어판과 영문판 다섯 종, 열 권 649쪽. 책마다 한 장을 그대로 펼쳐 읽고, 차례와 원문·번역·해설의 출처까지 확인할 수 있습니다.'
+    },
+    en: {
+      title: 'Five titles, ten volumes — read a page at a time · Song Chang-gi',
+      desc: 'Five titles in Korean and English, ten volumes and 649 pages. Read a spread from each book, with its table of contents and the sources behind every transcription and translation.'
+    }
+  };
+
+  function applyLang(lang, opts) {
     var l = lang === 'en' ? 'en' : 'ko';
     root.setAttribute('data-lang', l);
     root.setAttribute('lang', l);
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === l ? 'true' : 'false');
     });
-    try { localStorage.setItem('song-lang', l); } catch (e) {}
+    /* 제목·설명도 화면 언어를 따라간다 — 영어 화면의 탭 이름이 국문으로 남지 않게 */
+    document.title = META[l].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[l].desc);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', META[l].title);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute('content', META[l].desc);
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'ko_KR');
+    if (!opts || opts.store !== false) { try { localStorage.setItem('song-lang', l); } catch (e) {} }
   }
+
+  /* ?lang=en 으로 들어왔을 때 단추 상태·탭 이름도 그 언어로 맞춘다 */
+  applyLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'ko', { store: false });
 
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {

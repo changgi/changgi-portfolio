@@ -36,6 +36,8 @@
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
     var lang = q ? q[1] : (saved === 'en' ? 'en' : 'ko');
+    /* ?lang=en 링크로 들어온 언어를 저장한다 — 다음 페이지에서도 영어가 이어진다 */
+    if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
   } catch (e) {}
@@ -76,7 +78,7 @@
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="송창기 포트폴리오로">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <span class="brand-text"><b><span class="i-ko">저서 · 미리 읽기</span><span class="i-en">Books · read first</span></b><em>FIVE TITLES · TEN VOLUMES</em></span>
     </a>
     <div class="bar-right">
@@ -684,7 +686,7 @@
           <ul class="chips">
             <li class="wide"><b>68 / 77</b><span class="i-ko">쪽 · 한/영</span><span class="i-en">pp. KO/EN</span></li>
             <li class="wide"><b><span class="i-ko">4부 16장 · 부록 5</span><span class="i-en">4 parts · 16 ch.</span></b><span class="i-ko">구성</span><span class="i-en">structure</span></li>
-            <li><b>417/417</b><span class="i-ko">회귀 시험</span><span class="i-en">tests</span></li><li><b>0.31초</b><span class="i-ko">4~6시간 대체</span><span class="i-en">for 4–6 hours</span></li><li><b>63</b><span class="i-ko">법령 조문</span><span class="i-en">statute articles</span></li>
+            <li><b>417/417</b><span class="i-ko">회귀 시험</span><span class="i-en">tests</span></li><li><b><span class="i-ko">0.31초</span><span class="i-en">0.31 s</span></b><span class="i-ko">4~6시간 대체</span><span class="i-en">for 4–6 hours</span></li><li><b>63</b><span class="i-ko">법령 조문</span><span class="i-en">statute articles</span></li>
           </ul>
           <p class="bmeta"><span class="i-ko">2026.12 · 초판 · 삽화 8 · EPUB 3.0 · PDF(A4) · ISBN 미발급</span><span class="i-en">Dec 2026 · first edition · 8 plates · EPUB 3.0 · PDF (A4) · no ISBN yet</span></p>
         </div>
@@ -705,7 +707,7 @@
           <h3 id="b2-read-h"><span class="i-ko">1장 결재는 AI에게 넘길 수 없다 — 공공기관 AI의 세 가지 벽</span><span class="i-en">Chapter 1 — Approval Cannot Be Handed to an AI: Three Walls of AI in Public Institutions</span></h3>
           <p class="rn"><span class="i-ko">책에 실린 그대로입니다. 맞춤법과 조판만 웹에 맞췄고, 문장은 고치지 않았습니다.</span><span class="i-en">Exactly as printed in the book; only the layout was adapted for the web.</span></p>
         </div>
-        <div class="prose i-ko" lang="ko"><figure class="plate"><img src="assets/img/books/preview/b2-plate1.webp" alt="결재함에 올라간 초안. 판단은 사람이 한다." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>결재함에 올라간 초안. 판단은 사람이 한다. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+        <div class="prose i-ko" lang="ko"><figure class="plate"><img src="assets/img/books/preview/b2-plate1.webp" alt="결재함에 올라간 초안. 판단은 사람이 한다." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>결재함에 올라간 초안. 판단은 사람이 한다. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <h4>벽은 세 개다</h4>
 <p>공공기관에서 생성형 AI 도입 논의는 대개 같은 자리에서 멈춘다. "좋은데, 어떻게 쓰죠?" 이 질문에 답하려면 세 개의 벽을 각각 통과해야 한다.</p>
@@ -820,7 +822,7 @@
 <blockquote>
 <p>오늘 내 업무에서, AI에게 맡기고 싶은 일은 무엇인가. 그 일에 들어 있는 데이터는 어디까지 밖으로 나가도 되는가.</p>
 </blockquote><div class="notes"><p class="notes-h"><span class="i-ko">각주</span><span class="i-en">Notes</span></p><ol><li id="fn-b2-ko-1">검증 좌표: <code>scripts/run_full_audit.py --verify</code>(6개 기관 52건·23경보), <code>scripts/run_all_tests.sh</code> 417개. 수치는 2026년 12월 5일 저장소 기준이다. <a class="fnback" href="#ref-b2-ko-1" aria-label="본문으로">↩</a></li><li id="fn-b2-ko-2">51밀리초는 이 개발 환경의 측정값이며 기관 PC의 성능에 따라 달라진다. 재현 명령과 입력이 저장소에 함께 있으므로 같은 조건에서 다시 잴 수 있다. <a class="fnback" href="#ref-b2-ko-2" aria-label="본문으로">↩</a></li></ol></div></div>
-        <div class="prose i-en" lang="en"><figure class="plate"><img src="assets/img/books/preview/b2-plate1.webp" alt="A draft in the approval tray. The judgment stays with a person." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>A draft in the approval tray. The judgment stays with a person. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+        <div class="prose i-en" lang="en"><figure class="plate"><img src="assets/img/books/preview/b2-plate1.webp" alt="A draft in the approval tray. The judgment stays with a person." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>A draft in the approval tray. The judgment stays with a person. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <h4>There Are Three Walls</h4>
 <p>Discussion of introducing generative AI in a public institution usually stops at the same place. "It sounds good — but how do we use it?" To answer that question one must pass through three walls, one by one.</p>
@@ -986,7 +988,7 @@
           <p class="rn"><span class="i-ko">책에 실린 그대로입니다. 맞춤법과 조판만 웹에 맞췄고, 문장은 고치지 않았습니다.</span><span class="i-en">Exactly as printed in the book; only the layout was adapted for the web.</span></p>
         </div>
         <div class="prose i-ko" lang="ko"><p>AI에게 "이거 만들어 줘"라고 하면 대개 한 덩어리의 코드가 나온다. 그 코드는 한 번은 돌아가지만, 다음 날 다시 물으면 다른 코드가 나온다. 문제는 AI의 능력이 아니라 <strong>역할과 기준이 없다는 것</strong>이다. 나는 이 문제를 역할 카드(role card) 네 장으로 해결했다.</p>
-<figure class="plate"><img src="assets/img/books/preview/b3-plate1.webp" alt="역할 카드는 네 장이면 충분하다. 기획·개발·품질·기록." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>역할 카드는 네 장이면 충분하다. 기획·개발·품질·기록. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b3-plate1.webp" alt="역할 카드는 네 장이면 충분하다. 기획·개발·품질·기록." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>역할 카드는 네 장이면 충분하다. 기획·개발·품질·기록. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <div class="table-wrap"><table>
 <thead>
@@ -1053,7 +1055,7 @@
 
 <p>역할 카드는 사람을 위한 장치이기도 하다. 내가 지금 PM인지 Dev인지 QA인지 헷갈리기 시작하면, 한 번에 너무 많은 역할을 하고 있다는 신호다. 그럴 때는 QA를 먼저 돌린다. 측정이 있으면 다음 판단이 쉬워진다.</p></div>
         <div class="prose i-en" lang="en"><p>Ask an AI to "build this" and you usually get one lump of code. It runs once, and the next day a different lump appears. The problem is not the model's ability but the absence of <strong>a role and a standard</strong>. I solved it with four role cards.</p>
-<figure class="plate"><img src="assets/img/books/preview/b3-plate1.webp" alt="Four role cards are enough: planning, development, quality, record." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>Four role cards are enough: planning, development, quality, record. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b3-plate1.webp" alt="Four role cards are enough: planning, development, quality, record." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>Four role cards are enough: planning, development, quality, record. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <div class="table-wrap"><table>
 <thead>
@@ -1170,7 +1172,7 @@ Report: files changed and tests run
           <p class="rn"><span class="i-ko">책에 실린 그대로입니다. 맞춤법과 조판만 웹에 맞췄고, 문장은 고치지 않았습니다.</span><span class="i-en">Exactly as printed in the book; only the layout was adapted for the web.</span></p>
         </div>
         <div class="prose i-ko" lang="ko"><p>규칙을 만들 때 첫 질문은 "무엇이 의심스러운가"가 아니라 "<strong>무엇을 계산할 수 있는가</strong>"다. 의심은 사람의 판단이고, 계산은 데이터로 할 수 있는 일이다. 계산할 수 있는 것을 먼저 걸러 내고, 남은 것을 사람이 읽는다.</p>
-<figure class="plate"><img src="assets/img/books/preview/b4-plate1.webp" alt="규칙은 사람이 정하고, 계산은 기계가 한다." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>규칙은 사람이 정하고, 계산은 기계가 한다. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b4-plate1.webp" alt="규칙은 사람이 정하고, 계산은 기계가 한다." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>규칙은 사람이 정하고, 계산은 기계가 한다. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <div class="table-wrap"><table>
 <thead>
@@ -1302,7 +1304,7 @@ def r1(rows, window_min=60, min_banks=3, near=0.9, ctr=10_000_000):
 <p>임계값은 32개 키를 한 파일에 두고, 화면에서는 자주 만지는 값만 슬라이더로 노출했다. 표준·정밀·광역 세 프리셋은 같은 데이터에서 각각 23건·12건·24건의 경보를 냈다. 숫자가 다른 것이 정상이고, 중요한 것은 <strong>프리셋을 바꿨을 때 어떤 경보가 사라지고 생기는지</strong>를 볼 수 있다는 점이다.</p>
 <aside class="box box-note"><p class="box-label"><span class="i-ko">실측</span><span class="i-en">Measured</span></p><p class="box-title">임계값을 정하는 순서</p><p>① 업무 담당자가 "이 정도면 이상하다"고 말하는 값을 받는다 ② 그 값의 90퍼센트로 낮춰 돌려 본다 ③ 늘어난 경보를 읽어 보고, 절반이 설명 가능하면 그 값을 기본으로 한다 ④ 분기마다 다시 본다. 임계값은 한 번 정하면 끝나는 것이 아니라, 오탐·미탐 비율을 보며 조정하는 운영 파라미터다.</p></aside></div>
         <div class="prose i-en" lang="en"><p>The first question when writing a rule is not "what looks suspicious" but "<strong>what can be computed</strong>". Suspicion is human judgement; computation is what data can do. Filter what can be computed, and a person reads the rest.</p>
-<figure class="plate"><img src="assets/img/books/preview/b4-plate1.webp" alt="People write the rules; the machine does the arithmetic." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>People write the rules; the machine does the arithmetic. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b4-plate1.webp" alt="People write the rules; the machine does the arithmetic." width="1100" height="1375" loading="lazy" decoding="async"><figcaption>People write the rules; the machine does the arithmetic. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <div class="table-wrap"><table>
 <thead>
@@ -1484,7 +1486,7 @@ def r1(rows, window_min=60, min_banks=3, near=0.9, ctr=10_000_000):
           <p class="rn"><span class="i-ko">책에 실린 그대로입니다. 맞춤법과 조판만 웹에 맞췄고, 문장은 고치지 않았습니다.</span><span class="i-en">Exactly as printed in the book; only the layout was adapted for the web.</span></p>
         </div>
         <div class="prose i-ko" lang="ko"><p>연합 검색(federated search)은 새로운 개념이 아니다. 여러 데이터베이스에 동시에 질의하고 결과를 합치는 오래된 방식이다. 어려운 것은 합치는 일이 아니라 <strong>차이를 다루는 일</strong>이다.</p>
-<figure class="plate"><img src="assets/img/books/preview/b5-plate1.webp" alt="43개 채널을 잇는 일은 카드를 펼쳐 놓는 일과 비슷하다." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>43개 채널을 잇는 일은 카드를 펼쳐 놓는 일과 비슷하다. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b5-plate1.webp" alt="43개 채널을 잇는 일은 카드를 펼쳐 놓는 일과 비슷하다." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>43개 채널을 잇는 일은 카드를 펼쳐 놓는 일과 비슷하다. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <p>기관마다 다른 것들.</p>
 <ul>
@@ -1534,7 +1536,7 @@ const failed = results
 <p><code>allSettled</code>를 쓰는 이유는 하나의 실패가 전체를 막지 않게 하기 위해서다. <code>all</code>을 쓰면 한 기관이 죽는 순간 검색 전체가 실패한다. 연합 검색에서 <code>all</code>은 거의 항상 잘못된 선택이다.</p>
 <aside class="box box-note"><p class="box-label"><span class="i-ko">실측</span><span class="i-en">Measured</span></p><p class="box-title">채널 수를 세는 법</p><p>"43개 기관"이라고 쓸 때, 그 43개가 무엇을 세는지 정해야 한다. 기관 40곳 + 국제기구 3곳인지, 엔드포인트 43개인지, 검색 가능한 컬렉션 43개인지. 나는 <strong>검색 엔드포인트</strong>를 기준으로 세고, README와 화면에 같은 기준을 적는다. 기준이 다르면 홍보 문구가 틀린 것이 된다.</p></aside></div>
         <div class="prose i-en" lang="en"><p>Federated search is not new: query several databases at once and merge the results. The hard part is not merging but <strong>handling difference</strong>.</p>
-<figure class="plate"><img src="assets/img/books/preview/b5-plate1.webp" alt="Joining 43 channels is like laying cards out on a table." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>Joining 43 channels is like laying cards out on a table. <span class="credit">삽화 · 송창기</span></figcaption></figure>
+<figure class="plate"><img src="assets/img/books/preview/b5-plate1.webp" alt="Joining 43 channels is like laying cards out on a table." width="1100" height="1100" loading="lazy" decoding="async"><figcaption>Joining 43 channels is like laying cards out on a table. <span class="credit"><span class="i-ko">삽화 · 송창기</span><span class="i-en">Illustration · Song Chang-gi</span></span></figcaption></figure>
 
 <p>What differs between institutions:</p>
 <ul>
@@ -1599,7 +1601,7 @@ const failed = results
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <div><b><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span></b><p><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea, Records Education Center · AI</span></p></div>
     </div>
     <div class="foot-links">
@@ -1621,6 +1623,7 @@ const failed = results
 </footer>
 
 <script src="assets/books.js" defer></script>
+<script src="assets/i18n-en.js" defer></script>
 <script src="hub/hub-nav.js" data-group="hub" defer></script>
 </body>
 </html>

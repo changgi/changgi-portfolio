@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://changgi.archives.ai.kr/hub/">
 <link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/hub/">
 <link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/hub/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://changgi.archives.ai.kr/hub/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="송창기 — 기록관리 × AI">
 <meta property="og:title" content="제품군 47점 — 기록관리 × AI 제품군 지도">
@@ -93,11 +94,11 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 바로 가기</a>
+<a class="skip" href="#main" data-ko="본문으로 바로 가기" data-en="Skip to content">본문으로 바로 가기</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="../index.html">
-      <span class="mark" aria-hidden="true">송</span>
+      <span class="mark" aria-hidden="true" data-ko="송" data-en="S">송</span>
       <span><span class="i" data-ko="송창기 허브" data-en="Song Chang-gi hub">송창기 허브</span><small data-ko="기록관리 × AI" data-en="Records × AI">기록관리 × AI</small></span>
     </a>
     <div class="top-right">
@@ -130,7 +131,7 @@
     <button class="chip" type="button" data-g="g4" aria-pressed="false">G4 <span data-ko="유틸" data-en="Utilities">유틸</span> <span class="n" data-n="g4">12</span></button>
     <button class="chip" type="button" data-g="g5" aria-pressed="false">G5 <span data-ko="허브" data-en="Hub">허브</span> <span class="n" data-n="g5">2</span></button>
     <div class="search">
-      <label class="skip" for="q">검색</label>
+      <label class="skip" for="q" data-ko="검색" data-en="Search">검색</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="이름·설명 검색" data-ph-ko="이름·설명 검색" data-ph-en="Search name or summary">
     </div>
   </div>
@@ -143,7 +144,7 @@
 
 <footer>
   <div class="wrap foot">
-    <p style="margin:0">© 2026 송창기 · 국가기록원 기록관리교육센터 · <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
+    <p style="margin:0">© 2026 <span data-ko="송창기" data-en="Song Chang-gi">송창기</span> · <span data-ko="국가기록원 기록관리교육센터" data-en="National Archives of Korea">국가기록원 기록관리교육센터</span> · <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
     <div class="foot-links">
       <a href="../index.html"><span data-ko="전시장 47점" data-en="Gallery, 47 works">전시장 47점</span></a>
       <a href="catalog.json">catalog.json</a>
@@ -154,6 +155,7 @@
 </footer>
 
 <script src="hub-nav.js" data-group="hub" defer></script>
+<script src="../assets/i18n-en.js" defer></script>
 <script>
 (function () {
   'use strict';
@@ -177,6 +179,8 @@
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
     var v = q ? q[1] : (saved === 'en' ? 'en' : 'ko');
+    /* ?lang=en 링크로 들어온 언어를 저장한다 — 다음 페이지에서도 영어가 이어진다 */
+    if (q) { try { localStorage.setItem('song-lang', v === 'en' ? 'en' : 'ko'); } catch (e) {} }
     return v === 'en' ? 'en' : 'ko';
   }
 
@@ -184,6 +188,23 @@
     state.lang = next;
     document.documentElement.setAttribute('data-lang', next);
     document.documentElement.setAttribute('lang', next);
+    /* 탭 이름·공유 카드도 화면 언어를 따라간다 */
+    var meta = next === 'en' ? {
+      title: '47 works — Song Chang-gi, records × AI hub',
+      desc: 'G1 discovery · G2 air-gapped workbench · G3 teaching & media · G4 utilities · G5 hub — 47 live services by Song Chang-gi, gathered from one file, catalog.json.'
+    } : {
+      title: '제품군 47점 — 송창기 기록관리 × AI 허브',
+      desc: 'G1 발굴 · G2 망분리 워크벤치 · G3 교육·미디어 · G4 개발 유틸 · G5 허브 — 송창기가 운영하는 47개 라이브 서비스를 한 파일(catalog.json)로 정리한 제품군 지도.'
+    };
+    document.title = meta.title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', meta.desc);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', meta.title);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute('content', meta.desc);
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', next === 'en' ? 'en_US' : 'ko_KR');
     try { localStorage.setItem('song-lang', next); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('[data-set]'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === next));

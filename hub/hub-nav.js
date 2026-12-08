@@ -70,7 +70,7 @@
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
-      ['archive-tools-next', 'https://changgi.github.io/archive-tools/examples/', '전시 영상 407개', '407 exhibit films']
+      ['archive-tools-next', 'https://archive-tools-web.archives.ai.kr/examples/', '전시 영상 407개', '407 exhibit films']
     ] }
   ];
 

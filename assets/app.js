@@ -410,18 +410,31 @@
     return n;
   }
 
+  /* 시간 표기(50분·2~3주)는 데이터에 국문으로 들어 있다 — 영어 화면에서만 옮겨 적는다 */
+  function dur(v) {
+    if (lang !== 'en' || !v) return v;
+    var m = String(v).match(/^(\d+)(?:~(\d+))?(분|주)$/);
+    if (!m) return v;
+    var one = m[1], two = m[2], unit = m[3] === '분' ? ' min' : ' weeks';
+    if (m[3] === '주') {
+      if (!two) return one + ' week' + (one === '1' ? '' : 's');
+      return 'weeks ' + one + '–' + two;
+    }
+    return one + unit;
+  }
+
   function plan() {
     var p = PURPOSE[state.purpose];
     var f = FORMATS[state.format].mode;
     var steps;
     if (f === 'proj') {
       steps = p.phases.map(function (s) {
-        return { t: s.t[lang], d: s.d[lang], time: s.wk };
+        return { t: s.t[lang], d: s.d[lang], time: dur(s.wk) };
       });
     } else {
       var limit = f === 'talk' ? 3 : 4;
       steps = p.steps.slice(0, limit).map(function (s) {
-        return { t: s.t[lang], d: s.d[lang], time: s.min[f] };
+        return { t: s.t[lang], d: s.d[lang], time: dur(s.min[f]) };
       });
     }
     var prep = PREP[f].map(function (x) { return x[lang]; }).concat([p.prepExtra[lang]]);

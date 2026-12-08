@@ -630,11 +630,12 @@
       ta.placeholder = ta.getAttribute('data-ph-' + lang) || ta.placeholder;
     });
 
+    /* 활성 티켓만 바꾸면, 첫 화면에 아직 active가 되지 않은 티켓의 안내문이
+       다른 언어로 남는다 — 끌고 있지 않은 티켓은 모두 지금 언어로 맞춘다. */
     ticketEls.forEach(function (t) {
-      if (t.dataset.state === 'active' && !t.classList.contains('is-dragging')) {
-        var g = t.querySelector('.grip-text');
-        if (g && g.textContent !== S.gripLast) g.textContent = S.gripIdle;
-      }
+      if (t.classList.contains('is-dragging')) return;
+      var g = t.querySelector('.grip-text');
+      if (g && g.textContent !== S.gripLast) g.textContent = S.gripIdle;
     });
 
     for (var m = 1; m <= TOTAL; m++) {

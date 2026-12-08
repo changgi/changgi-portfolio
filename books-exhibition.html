@@ -37,6 +37,8 @@
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
     var lang = q ? q[1] : (saved === 'en' ? 'en' : 'ko');
+    /* ?lang=en 링크로 들어온 언어를 저장한다 — 다음 페이지에서도 영어가 이어진다 */
+    if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
   } catch (e) {}
@@ -76,7 +78,7 @@
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="송창기 포트폴리오로">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <span class="brand-text"><b><span class="i-ko">저서 특별전</span><span class="i-en">Book exhibition</span></b><em>GALLERY ARCHIVE · 2026.12</em></span>
     </a>
     <div class="bar-right">
@@ -415,7 +417,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <div><b><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span></b><p><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea, Records Education Center · AI</span></p></div>
     </div>
     <div class="foot-links">
@@ -438,6 +440,7 @@
 </footer>
 
 <script src="assets/exhibition.js" defer></script>
+<script src="assets/i18n-en.js" defer></script>
 <script src="hub/hub-nav.js" data-group="hub" defer></script>
 </body>
 </html>

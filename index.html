@@ -36,6 +36,8 @@
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
     var lang = q ? q[1] : (saved === 'en' ? 'en' : 'ko');
+    /* ?lang=en 링크로 들어온 언어를 저장한다 — 다음 페이지에서도 영어가 이어진다 */
+    if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
   } catch (e) {}
@@ -84,7 +86,7 @@
 <header class="site-head" id="top">
   <div class="wrap head-inner">
     <a class="brand" href="#top" aria-label="송창기 — 처음으로">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <span class="brand-text"><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span><em><span class="i-ko">기록관리 × AI</span><span class="i-en">Records × AI</span></em></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="주요 섹션">
@@ -356,7 +358,7 @@
             <p class="ex-copy"><span class="i-ko">유럽 47개국, 6,336만 건을 한 장에.</span><span class="i-en">47 countries, 63 million records, one view.</span></p>
             <p class="cat-desc"><span class="i-ko">Europeana 기록을 국가·시대·유형으로 세우고, 두 검색어를 나란히 비교합니다.</span><span class="i-en">Europeana records arranged by country, period and type, with two queries side by side.</span></p>
             <ul class="ex-qr"><li class="q-a">A+ 100.0</li><li>A4 BRIEF .DOC</li><li>KO/EN</li></ul>
-            <ul class="ex-chips"><li><b>6,336만</b><span class="i-ko">건</span><span class="i-en">records</span></li><li><b>47</b><span class="i-ko">개국</span><span class="i-en">countries</span></li><li><b>3</b><span class="i-ko">인용 형식</span><span class="i-en">citation styles</span></li></ul>
+            <ul class="ex-chips"><li><b><span class="i-ko">6,336만</span><span class="i-en">63.4M</span></b><span class="i-ko">건</span><span class="i-en">records</span></li><li><b>47</b><span class="i-ko">개국</span><span class="i-en">countries</span></li><li><b>3</b><span class="i-ko">인용 형식</span><span class="i-en">citation styles</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://global-archive.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">대시보드 열기</span><span class="i-en">Open the dashboard</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -375,7 +377,7 @@
             <p class="ex-copy"><span class="i-ko">112만 건의 공개 판정을, 다시 계산하다.</span><span class="i-en">1.12 million disclosure decisions, recomputed.</span></p>
             <p class="cat-desc"><span class="i-ko">정보공개포털 원문을 수집·적재하고, 공개여부 판정과 청구서까지 화면에서 끝냅니다.</span><span class="i-en">Collects open.go.kr documents, replays the disclosure decision and drafts the request form.</span></p>
             <ul class="ex-qr"><li class="q-a">A+ 100.0</li><li>A4 BRIEF .DOC</li><li>KO/EN</li></ul>
-            <ul class="ex-chips"><li><b>112만</b><span class="i-ko">건</span><span class="i-en">documents</span></li><li><b>5</b><span class="i-ko">판정 프리셋</span><span class="i-en">presets</span></li><li><b>CSV·.doc</b><span class="i-ko">내보내기</span><span class="i-en">export</span></li></ul>
+            <ul class="ex-chips"><li><b><span class="i-ko">112만</span><span class="i-en">1.12M</span></b><span class="i-ko">건</span><span class="i-en">documents</span></li><li><b>5</b><span class="i-ko">판정 프리셋</span><span class="i-en">presets</span></li><li><b>CSV·.doc</b><span class="i-ko">내보내기</span><span class="i-en">export</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://open-go-kr-archive.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">공개여부 판정</span><span class="i-en">Disclosure simulator</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/open-go-kr-archive" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -487,7 +489,7 @@
             <h3 class="cat-name">kara-project</h3>
             <p class="ex-copy"><span class="i-ko">한국 기록 500만 페이지, 6년 계획.</span><span class="i-en">Five million Korean pages, a six-year plan.</span></p>
             <p class="cat-desc"><span class="i-ko">미국 NARA 등 해외 문서고의 한국 사료를 15차원 메타데이터로 다시 세우는 사업 설계.</span><span class="i-en">A programme design to re-catalogue Korean records held overseas across 15 metadata dimensions.</span></p>
-            <ul class="ex-chips"><li><b>500만</b><span class="i-ko">페이지</span><span class="i-en">pages</span></li><li><b>15</b><span class="i-ko">메타 축</span><span class="i-en">dimensions</span></li><li><b>6년</b><span class="i-ko">로드맵</span><span class="i-en">roadmap</span></li></ul>
+            <ul class="ex-chips"><li><b><span class="i-ko">500만</span><span class="i-en">5M</span></b><span class="i-ko">페이지</span><span class="i-en">pages</span></li><li><b>15</b><span class="i-ko">메타 축</span><span class="i-en">dimensions</span></li><li><b><span class="i-ko">6년</span><span class="i-en">6 yrs</span></b><span class="i-ko">로드맵</span><span class="i-en">roadmap</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://kara-project.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">6페이지 사이트</span><span class="i-en">Six-page site</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/kara-project" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -839,7 +841,7 @@
             <p class="ex-copy"><span class="i-ko">435개 역 위로, 지금 달리는 열차.</span><span class="i-en">Trains running over 435 stations, now.</span></p>
             <p class="cat-desc"><span class="i-ko">1~9호선 435개 역을 실좌표로 그리고 열차 위치·방향·종착역을 한 화면에 — 출발역과 도착역을 고르면 노선을 따라 흐르는 여행 애니메이션과 1인칭 시점이 재생됩니다.</span><span class="i-en">All 435 stations of lines 1–9 on real coordinates with live train position, direction and terminus; pick two stations and a journey animation plays along the line in first person.</span></p>
             <ul class="ex-qr"><li>MIT</li><li>LIVE API</li><li>KO</li></ul>
-            <ul class="ex-chips"><li><b>435</b><span class="i-ko">역</span><span class="i-en">stations</span></li><li><b>9</b><span class="i-ko">호선</span><span class="i-en">lines</span></li><li><b>1인칭</b><span class="i-ko">여행 시점</span><span class="i-en">ride view</span></li></ul>
+            <ul class="ex-chips"><li><b>435</b><span class="i-ko">역</span><span class="i-en">stations</span></li><li><b>9</b><span class="i-ko">호선</span><span class="i-en">lines</span></li><li><b><span class="i-ko">1인칭</span><span class="i-en">1st person</span></b><span class="i-ko">여행 시점</span><span class="i-en">ride view</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://seoul-subway-live.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">노선도 열기</span><span class="i-en">Open the map</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/seoul-subway-live" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -915,7 +917,7 @@
             <p class="ex-copy"><span class="i-ko">영상 한 편이, 자막 4종이 되는 시간.</span><span class="i-en">One video, four subtitle files.</span></p>
             <p class="cat-desc"><span class="i-ko">faster-whisper로 SRT·VTT·Markdown·HTML을 한 번에 만들고, 무성 영상은 장면 전환으로 바꾸며, CPS·줄 길이·겹침·BOM 7규칙으로 검수하는 로컬 자막 도구.</span><span class="i-en">faster-whisper writes SRT, VTT, Markdown and HTML in one pass, falls back to scene detection for silent film, and checks the result against seven subtitle rules — all locally.</span></p>
             <ul class="ex-qr"><li>MIT</li><li>LOCAL STT</li><li>KO</li></ul>
-            <ul class="ex-chips"><li><b>4</b><span class="i-ko">자막 형식</span><span class="i-en">formats</span></li><li><b>R1~R7</b><span class="i-ko">검수 규칙</span><span class="i-en">QA rules</span></li><li><b>0원</b><span class="i-ko">API 비용</span><span class="i-en">API cost</span></li></ul>
+            <ul class="ex-chips"><li><b>4</b><span class="i-ko">자막 형식</span><span class="i-en">formats</span></li><li><b>R1~R7</b><span class="i-ko">검수 규칙</span><span class="i-en">QA rules</span></li><li><b><span class="i-ko">0원</span><span class="i-en">₩0</span></b><span class="i-ko">API 비용</span><span class="i-en">API cost</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://whisper.archives.ai.kr/" target="_blank" rel="noopener"><span class="i-ko">자막 스튜디오</span><span class="i-en">Subtitle studio</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/whisper-subtitle-kit" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -1017,8 +1019,8 @@
             </div>
           </div>
         </article>
-        <article class="ex-card cat-card" data-field="doc" data-cat="web" data-group="g5" data-live="https://changgi.github.io/archive-tools/examples/" data-repo="archive-tools-next">
-          <a class="ex-thumb" href="https://changgi.github.io/archive-tools/examples/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="ex-card cat-card" data-field="doc" data-cat="web" data-group="g5" data-live="https://archive-tools-web.archives.ai.kr/examples/" data-repo="archive-tools-next">
+          <a class="ex-thumb" href="https://archive-tools-web.archives.ai.kr/examples/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="assets/img/shots/archive-tools-next.webp" width="960" height="604" loading="lazy" decoding="async" alt="">
             <span class="ex-no">42</span>
             <span class="ex-state">LIVE</span>
@@ -1031,7 +1033,7 @@
             <ul class="ex-qr"><li>CC BY 4.0</li><li>MEDIA ONLY</li><li>KO</li></ul>
             <ul class="ex-chips"><li><b>200</b><span class="i-ko">편</span><span class="i-en">episodes</span></li><li><b>407</b><span class="i-ko">영상 파일</span><span class="i-en">files</span></li><li><b>2</b><span class="i-ko">화면 비율</span><span class="i-en">aspects</span></li></ul>
             <div class="ex-links">
-              <a class="ex-live" href="https://changgi.github.io/archive-tools/examples/" target="_blank" rel="noopener"><span class="i-ko">영상 갤러리</span><span class="i-en">Film gallery</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="ex-live" href="https://archive-tools-web.archives.ai.kr/examples/" target="_blank" rel="noopener"><span class="i-ko">영상 갤러리</span><span class="i-en">Film gallery</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="ex-gh" href="https://github.com/changgi/archive-tools-next" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
@@ -2392,7 +2394,7 @@
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true">송</span>
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
       <div><b><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span></b><p><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea · AI</span></p></div>
     </div>
     <div class="foot-links">
@@ -2412,7 +2414,7 @@
       <span><span class="i-ko">각 저장소의 시험·측정 결과, 국가기록원 공개 자료</span><span class="i-en">Each repository's own tests and measurements</span></span>
       <span><span class="i-ko">버전 v2026.12.08 · 최종 갱신 2026-12-08</span><span class="i-en">Version v2026.12.08 · updated 8 Dec 2026</span></span>
     </div>
-    <p class="foot-legal">© 2026 송창기 · changgi.archives.ai.kr — <span class="i-ko">이 페이지의 수치는 각 저장소의 시험·측정 결과입니다.</span><span class="i-en">Every figure comes from the repositories' own tests.</span></p>
+    <p class="foot-legal">© 2026 <span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span> · changgi.archives.ai.kr — <span class="i-ko">이 페이지의 수치는 각 저장소의 시험·측정 결과입니다.</span><span class="i-en">Every figure comes from the repositories' own tests.</span></p>
   </div>
 </footer>
 
@@ -2420,6 +2422,7 @@
 <script src="assets/portfolio-summary.js" defer></script>
 <script src="assets/portfolio-package.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/i18n-en.js" defer></script>
 <script src="hub/hub-nav.js" data-group="hub" defer></script>
 </body>
 </html>

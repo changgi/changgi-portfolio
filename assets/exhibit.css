@@ -69,7 +69,9 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .brand-text em{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{padding:10px 12px;font-size:13.5px;color:var(--ink2);white-space:nowrap;border-radius:2px;min-height:44px;min-width:44px;justify-content:center;display:flex;align-items:center}
+/* flex:0 0 auto — 390px에서 항목이 44px로 눌려 글자가 서로 겹치던 것(Book/2026 Retro).
+   줄은 .nav의 overflow-x로 가로 스크롤한다. */
+.nav a{flex:0 0 auto;padding:10px 12px;font-size:13.5px;color:var(--ink2);white-space:nowrap;border-radius:2px;min-height:44px;min-width:44px;justify-content:center;display:flex;align-items:center}
 .nav a:hover{color:var(--gold)}
 .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 .lang-toggle{display:flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}

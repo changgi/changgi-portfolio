@@ -1220,7 +1220,7 @@
       "suite": "g5",
       "kind": "dataset",
       "status": "live",
-      "url": "https://changgi.github.io/archive-tools/examples/",
+      "url": "https://archive-tools-web.archives.ai.kr/examples/",
       "summary": {
         "ko": "200편의 9:16·16:9 영상 407개를 원 저장소와 나눠 담아 Pages 1GB 한도를 피한다.",
         "en": "Holds 407 cuts of 200 episodes apart from the main repository, staying under the 1 GB Pages limit."

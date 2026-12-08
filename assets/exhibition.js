@@ -6,15 +6,41 @@
   var root = document.documentElement;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-lang-set]'));
 
-  function applyLang(lang) {
+  var META = {
+    ko: {
+      title: '송창기의 저서 특별전 · 갤러리 아카이브 — 다섯 종, 열 권',
+      desc: '다섯 종 열 권의 저서를 서가가 아니라 전시장으로 세웠습니다. 표지와 판독면, 원문·번역·해설의 출처, 그리고 독자가 남긴 질문까지 한자리에서 봅니다.'
+    },
+    en: {
+      title: 'Song Chang-gi’s book exhibition · gallery archive — five titles, ten volumes',
+      desc: 'Five titles and ten volumes set out as an exhibition rather than a shelf: covers, reading spreads, the sources behind each transcription and translation, and the questions readers leave behind.'
+    }
+  };
+  var rerender = null;
+
+  function applyLang(lang, opts) {
     var l = lang === 'en' ? 'en' : 'ko';
     root.setAttribute('data-lang', l);
     root.setAttribute('lang', l);
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === l ? 'true' : 'false');
     });
-    try { localStorage.setItem('song-lang', l); } catch (e) {}
+    /* 제목·설명도 화면 언어를 따라간다 — 영어 화면의 탭 이름이 국문으로 남지 않게 */
+    document.title = META[l].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[l].desc);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', META[l].title);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute('content', META[l].desc);
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'ko_KR');
+    if (!opts || opts.store !== false) { try { localStorage.setItem('song-lang', l); } catch (e) {} }
+    /* 이미 남아 있는 질문 카드의 '익명의 독자'·삭제 이름표도 지금 언어로 다시 그린다 */
+    if (rerender) rerender();
   }
+
+  applyLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'ko', { store: false });
   buttons.forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-set')); });
   });
@@ -105,5 +131,6 @@
     if (status) status.textContent = text('질문을 남겼습니다.', 'Your question has been posted.');
   });
 
+  rerender = render;
   render();
 }());
