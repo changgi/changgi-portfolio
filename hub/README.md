@@ -20,6 +20,7 @@
 - `data-lang` — `ko` / `en`을 강제할 때만 적습니다. 비우면 `?lang=`, `<html data-lang>`, `<html lang>` 순서로 읽습니다.
 - 포트폴리오 페이지처럼 화면 안에서 언어를 바꾸는 곳은 `html[data-lang]` 변화를 지켜보다가 목록을 다시 그립니다.
 - 우하단 44px 버튼, ESC·바깥 클릭 닫기, 하단 안전영역(`env(safe-area-inset-bottom)`), 다크/라이트, `prefers-reduced-motion` 대응.
+- 같은 목록을 이미 화면에 펼친 구간(전시장·`/hub/`의 군 목록)에는 `data-hubnav-hide`를 붙이면 그 구간에서 버튼이 비켜 섭니다(390px 필터 칩 가림 방지).
 
 ## 2. catalog.json (schema v1.0)
 
