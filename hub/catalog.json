@@ -1321,7 +1321,6 @@
         "export": [
           "csv",
           "json",
-          "pdf",
           "print"
         ],
         "i18n": [
