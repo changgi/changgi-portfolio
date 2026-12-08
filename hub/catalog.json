@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-08",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 42점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 43점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1235,6 +1235,39 @@
       },
       "updated": "2026-12-08",
       "repo": "changgi/archive-tools-next"
+    },
+    {
+      "id": "jokbo-tree-viewer",
+      "title": {
+        "ko": "족보 트리 뷰어 — 계보 열람·내보내기",
+        "en": "Jokbo tree viewer — genealogy browser"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/jokbo-tree-viewer/",
+      "summary": {
+        "ko": "족보 CD의 인물 DB를 브라우저에서만 읽어 계보 트리로 — 3,266명·11세대 시연, 서버 전송 0.",
+        "en": "Reads a genealogy CD's person records in the browser alone — 3,266 people over 11 generations, nothing sent out."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/jokbo-tree-viewer",
+      "stats": {
+        "tests": 39
+      }
     }
   ]
 }

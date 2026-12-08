@@ -11,7 +11,7 @@
 ## 구성
 
 ```
-index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 42점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 43점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
 books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 남보라 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
 assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 남보라+주황 · 게이트 그라디언트·격자 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
@@ -23,8 +23,11 @@ retro-2026.html            2026 회고 티켓 롤 — 12개월 홀로그램 티�
 assets/retro.css            티켓 롤 전용 스타일 — 홀로그램 포일(각도 그라디언트+금속 줄무늬) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
 tools/retro-2026/build.py   retro-2026.html 생성기 — 한·영 두 벌 문장 · 월별 기록은 커밋·저장소 메타데이터·공개 행사 안내에서만 채운다(빈 달은 비움)
-assets/exhibit.css         전시회 도록 스타일 — 다크 전시장 / 한지 라이트 · KO/EN 표시 전환 · 42점 카드 그리드 · G 배지·제품군 필터
-assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생(메이킹 필름·44초 소개 모달: ESC·배경 클릭·포커스 트랩·스크롤 잠금) · 스크롤 등장 · 카탈로그 서비스 분야 칩·키워드 필터(기술 유형과 함께 걸러지고 현재 언어의 글자에서 찾음) · 카탈로그 라이브 상태 확인(방문자 브라우저가 카탈로그 42개 주소에 직접 요청해 HTTP 코드·Last-Modified 배포 시각 확인, GitHub API·서버 미사용) · 제품군(G1~G5) 칩 필터 · 웹세션 아카이브 10선 분야 칩 필터
+assets/fonts/fonts.css     글꼴 선언 — Noto Sans KR · Noto Serif KR · JetBrains Mono 세 가족을 저장소 안에서만 씁니다(외부 CDN 요청 0)
+assets/fonts/*.woff2       세 가족 가변(wght) 폰트 3파일 559KB — 6면이 실제로 쓰는 1,161자(한글 822자)만 담았습니다
+tools/fonts/build_fonts.py 폰트 다시 만들기(글자 모으기 → 서브셋 → woff2) · tools/fonts/check_glyphs.py 빠진 글자 검사
+assets/exhibit.css         전시회 도록 스타일 — 다크 전시장 / 한지 라이트 · KO/EN 표시 전환 · 43점 카드 그리드 · G 배지·제품군 필터
+assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생(메이킹 필름·44초 소개 모달: ESC·배경 클릭·포커스 트랩·스크롤 잠금) · 스크롤 등장 · 카탈로그 서비스 분야 칩·키워드 필터(기술 유형과 함께 걸러지고 현재 언어의 글자에서 찾음) · 카탈로그 라이브 상태 확인(방문자 브라우저가 카탈로그 43개 주소에 직접 요청해 HTTP 코드·Last-Modified 배포 시각 확인, GitHub API·서버 미사용) · 제품군(G1~G5) 칩 필터 · 웹세션 아카이브 10선 분야 칩 필터
 assets/portfolio-summary.js 「📄 포트폴리오·성과 요약서(.doc)」 생성 — 핵심 12대 + 웹세션 16선(공개 28개)·신간 4종·공모전/KoFIU/공공AX 지표·12.05 밤 기능 4종·12.06 오전 문서·캘린더 4종·오후 3종·저녁 6점·밤 5건(두 서비스의 A4 1장 브리핑 포함)을 A4 Word 호환 HTML(UTF-8 BOM)로 브라우저에서 생성, 화면 언어 KO/EN 대응, 외부 전송 0건
 assets/portfolio-package.js 「📦 원클릭 패키지(.zip)」 생성 — 요약서(.doc, UTF-8 BOM)·28개 서비스 카탈로그(CSV, UTF-8 BOM)·연락처(vCard 3.0)·A4 1쪽 이력서(PDF, 같은 출처에서 읽어 담음)·A4 1장 브리핑 안내(고문서·마켓의 받는 곳·파일명·실측·커밋)·안내문을 브라우저 안에서 무압축(store) ZIP으로 묶음(UTF-8 파일명 플래그 0x0800, 외부 전송 0B), 화면 언어에 따라 파일명·안내문 KO/EN 대응
 assets/collab-brief.js     「송창기 AI·기록관리 협업 제안 브리핑(.doc)」 생성 — 협업 유형 4종(공공기관·기업·출판·미디어·연구자) × 기관명 × 관심 서비스 12종을 골라 A4 2~3쪽 Word 호환 HTML(UTF-8 BOM)로 생성(프로필·관련 라이브 서비스·실측 성과·12.06 새벽 3건·오전 4건·절차/기간·문의·한계), 화면 언어 KO/EN 대응, 외부 전송 0건
@@ -42,28 +45,28 @@ assets/docs/song-changgi-career-record-20261208-en.doc 영문 .doc
 assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 42개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 43개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 42점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 42점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 43점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 43점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 42점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 43점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          42개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 42장)
+assets/img/shots/          43개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 43장)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
 
-## 제품군 42점 · 공통 허브 (2026-12-08)
+## 제품군 43점 · 공통 허브 (2026-12-08)
 
-전시장을 **28점 → 42점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트입니다 —
+전시장을 **28점 → 43점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트입니다 —
 `aic` · `pdf-batch-analyzer` · `regional-balance-finder` · `seoul-subway-live` · `nara-discovery-repro` · `econ-math-atlas` ·
 `sms-send-console` · `whisper-subtitle-kit` · `cbi-reel-scanner` · `pptxformoroco` · `powerlingo` · `champion_green` ·
 `semi-dashboard` · `archive-tools-next`.
 
-- **다섯 제품군** — G1 발굴(9) · G2 망분리 워크벤치(10) · G3 교육·미디어(12) · G4 개발 유틸(9) · G5 허브(2). 카드마다 G 배지가 붙고,
+- **다섯 제품군** — G1 발굴(10) · G2 망분리 워크벤치(10) · G3 교육·미디어(12) · G4 개발 유틸(9) · G5 허브(2). 카드마다 G 배지가 붙고,
   `SUITE` 줄에서 군 단위로 거릅니다. 분야 칩·기술 유형·키워드와 **함께** 걸러지고, KO/EN 어느 화면에서도 개수와 문구가 함께 바뀝니다.
 - **2차 트랙 4점의 주소** — `cbi-reel-scanner`는 `cbi.archives.ai.kr`(Vercel), `whisper-subtitle-kit`은 `whisper.archives.ai.kr`(Vercel),
   `aic`는 `aic.archives.ai.kr`(Vercel)에서 200을 확인했고, `pptxformoroco`는 도메인 `pptxformoroco.archives.ai.kr`이 TLS에 응답하지 않아
@@ -71,6 +74,22 @@ CNAME                      changgi.archives.ai.kr
 - **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 42점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
   이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 42` 하나로 같은 목록을 씁니다.
   `/hub/`는 `catalog.json` 하나를 읽어 그리는 제품군 지도입니다.
+
+## 외부 CDN 0 · 43번째 전시 (2026-12-08 오후)
+
+**① 외부 CDN 요청 0** — 6면 가운데 5면이 Google Fonts(`fonts.googleapis.com`·`fonts.gstatic.com`)에서 글꼴을 받아오고 있었습니다.
+그 세 가족을 저장소 안으로 옮겨, 이제 여섯 면 모두 **외부 도메인 요청 0건**입니다.
+
+- 세 가족 모두 **가변 폰트 한 파일**입니다 — Noto Sans KR(wght 100–900) · Noto Serif KR(200–900) · JetBrains Mono(100–800).
+  쓰던 굵기(300·400·500·700 / 400·600·700 / 400·500)가 한 파일에 다 들어 있어 가족당 요청 1건, 합계 559KB입니다.
+- 글자는 이 저장소 6면이 실제로 쓰는 **1,161자(한글 822자 + 한문·라틴·기호)** 만 담았습니다. 없는 글자는 대체 서체로 넘어가므로 빈 네모(□)가 생기지 않습니다.
+- Google Fonts로 뜬 화면과 자체 호스팅으로 뜬 화면을 1920×1080으로 겹쳐 재어 보니 **픽셀 0.13%만 8단계 이상** 달랐습니다(안티에일리어싱 차이).
+- 다시 만들기 `python3 tools/fonts/build_fonts.py` · 빠진 글자 검사 `python3 tools/fonts/check_glyphs.py --strict`.
+
+**② 43번째 작품 — `jokbo-tree-viewer`** — 2009년 문중 족보 CD의 인물 DB(DBF)와 RTF 메모를 브라우저에서만 읽는 계보 열람기를
+G1 발굴에 걸었습니다. 원본 CD는 어디에도 올리지 않고, 구조만 가져와 합성 인물 **3,266명·11세대·5파**로 시연합니다
+(`https://changgi.github.io/jokbo-tree-viewer/`, MIT, 단위 테스트 39건, 서버 전송 0).
+카드·`hub/catalog.json`·`hub/hub-nav.js` 세 곳에 같은 주소로 넣고, 개수 표기(42 → 43)와 군·분야 칩 개수(G1 9 → 10, 기록·고문서 9 → 10)를 함께 맞췄습니다.
 
 ## 소개 영상 (44초)
 
@@ -156,7 +175,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
 | korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
-| 이 사이트 링크 | 카탈로그 42개 주소 전수 **HTTP 200** (2026-12-08 확인) |
+| 이 사이트 링크 | 카탈로그 43개 주소 전수 **HTTP 200** (2026-12-08 확인) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
@@ -203,7 +222,7 @@ tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규
 - `tools/ui-craft-harness/tests/verify_ui_craft.py` — core 6항목 PASS/FAIL(실패 시 종료코드 1), `--strict`면 extended까지 게이트
 - `tools/ui-craft-harness/tests/verify_all.py` — 목록 전체를 순서대로(0.2s 간격) 재고 등급·점수·extended 집계를 표로 남김
 - `tools/ui-craft-harness/tests/test_rules.py` — good 100.0 / bad 9규칙 전부 검출을 확인하는 자기검사 37항목
-- `tools/ui-craft-harness/urls.txt` — `index.html`의 `data-live` 42개와 1:1 대응. 카탈로그 카드를 고치면 이 파일도 같이 고칩니다
+- `tools/ui-craft-harness/urls.txt` — `index.html`의 `data-live` 43개와 1:1 대응. 카탈로그 카드를 고치면 이 파일도 같이 고칩니다
 
 2026-12-06 밤 v1.2 전수 검증: **29쪽 전부 core 6항목 PASS**(실패 0) · craft 평균 92.4(A) · `/`와 `/public-ax.html`은 extended까지 **100.0 A+ (9/9)**. 감사기가 실제로 결함을 잡는지는
 `test_rules.py`의 good(100.0)/bad(9규칙 전부 검출) 픽스처로 확인했습니다. 감사기는 원문 HTML 기준이므로

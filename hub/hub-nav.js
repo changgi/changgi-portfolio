@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 42점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 43점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -24,7 +24,8 @@
       ['nara-discovery-repro', 'https://changgi.github.io/nara-discovery-repro/', '발굴 재현 파이프라인', 'reproduction pipeline'],
       ['kara-project', 'https://kara-project.archives.ai.kr/', '500만 페이지 발굴', '5m pages, re-catalogued'],
       ['cbi-reel-scanner', 'https://cbi.archives.ai.kr/', '필름 릴 원격 판독', 'film reel scanning'],
-      ['korea-records-paper-v20', 'https://korea-records-paper-v20.archives.ai.kr/', 'SCI 논문·정본 수치', 'paper & fixed figures']
+      ['korea-records-paper-v20', 'https://korea-records-paper-v20.archives.ai.kr/', 'SCI 논문·정본 수치', 'paper & fixed figures'],
+      ['jokbo-tree-viewer', 'https://changgi.github.io/jokbo-tree-viewer/', '족보 CD 계보 열람', 'genealogy tree from a CD']
     ] },
     { id: 'g2', ko: 'G2 · 망분리 공공기록 워크벤치', en: 'G2 · Air-gapped records workbench', items: [
       ['kofiu-harness', 'https://kofiu.archives.ai.kr/harness/', '0바이트 분석기', 'zero-byte harness'],
@@ -163,7 +164,7 @@
     function render() {
       lang = pickLang();
       root.setAttribute('data-lang', lang);
-      btnText.textContent = lang === 'en' ? 'Suite · 42' : '제품군 · 42';
+      btnText.textContent = lang === 'en' ? 'Suite · 43' : '제품군 · 43';
       panel.setAttribute('aria-label', lang === 'en' ? 'Product suite' : '제품군');
       panel.textContent = '';
       var here = currentTarget();
@@ -196,7 +197,7 @@
       back.className = 'hubnav-back';
       back.href = 'https://changgi.archives.ai.kr/';
       var bn = document.createElement('span');
-      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 42' : '송창기 포트폴리오 · 전시 42점';
+      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 43' : '송창기 포트폴리오 · 전시 43점';
       var bs = document.createElement('small');
       bs.textContent = '↗';
       back.appendChild(bn);
