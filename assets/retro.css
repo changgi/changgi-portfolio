@@ -92,6 +92,13 @@ main{position:relative;z-index:1;padding-bottom:24px}
   box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 15%,transparent)}
 h1{margin:15px 0 13px;font:700 clamp(34px,4.4vw,56px)/1.1 var(--serif);letter-spacing:-.035em}
 .intro-lead{max-width:43em;font-size:clamp(14.5px,1.1vw,16px);color:var(--ink2)}
+.intro-cta{margin-top:clamp(20px,2.4vw,28px)}
+.intro-cta a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid var(--line);
+  border-radius:999px;color:var(--gold);font:600 14px/1 var(--sans);letter-spacing:.01em;
+  transition:border-color .18s var(--ease),color .18s var(--ease)}
+.intro-cta a:hover{border-color:var(--gold);color:var(--ink)}
+.intro-cta a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.intro-cta svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .facts li{display:flex;align-items:baseline;gap:7px;padding:7px 13px;border:1px solid var(--line2);
   border-radius:999px;background:color-mix(in srgb,var(--card) 60%,transparent)}
