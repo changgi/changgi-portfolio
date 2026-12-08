@@ -102,6 +102,8 @@
     '#hubnav-btn:hover{border-color:var(--hn-acc);color:var(--hn-acc)}',
     '#hubnav-btn:focus-visible{outline:2px solid var(--hn-acc);outline-offset:2px}',
     '#hubnav-btn span.hubnav-dot{width:8px;height:8px;border-radius:50%;background:#0b7a4b;display:inline-block}',
+    '#hubnav-root{transition:opacity .2s ease,transform .2s ease}',
+    '#hubnav-root[data-off="1"]{opacity:0;pointer-events:none;transform:translateY(10px)}',
     '#hubnav-panel{position:absolute;right:0;bottom:56px;width:min(90vw,360px);max-height:min(72vh,560px);overflow:auto;',
     '-webkit-overflow-scrolling:touch;background:var(--hn-bg);color:var(--hn-fg);border:1px solid var(--hn-line);border-radius:16px;',
     'box-shadow:0 24px 64px rgba(0,0,0,.28);padding:10px 10px 14px;display:none}',
@@ -231,6 +233,16 @@
       if (panel.getAttribute('data-open') !== '1') return;
       if (!root.contains(e.target)) open(false);
     });
+
+    /* 전시장처럼 같은 목록을 이미 화면에 펼친 구간에서는 버튼을 비켜 둔다 */
+    var hideZone = document.querySelector('[data-hubnav-hide]');
+    if (hideZone && window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        var on = entries[entries.length - 1].isIntersecting;
+        root.setAttribute('data-off', on ? '1' : '0');
+        if (on && panel.getAttribute('data-open') === '1') open(false);
+      }, { threshold: 0 }).observe(hideZone);
+    }
 
     /* 포트폴리오처럼 페이지 안에서 언어를 바꾸는 곳에 맞춰 목록도 다시 그린다 */
     if (window.MutationObserver) {
