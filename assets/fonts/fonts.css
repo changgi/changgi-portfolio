@@ -1,0 +1,40 @@
+/* 폰트 — 자체 호스팅 (외부 CDN 요청 0)
+ *
+ * 2026-12-08: Google Fonts(css2) 의존을 끊고, 같은 세 가족을 저장소 안에서만 쓴다.
+ *   Noto Sans KR  → noto-sans-kr.woff2   (가변 wght 100–900, 쓰는 굵기 300·400·500·700)
+ *   Noto Serif KR → noto-serif-kr.woff2  (가변 wght 200–900, 쓰는 굵기 400·600·700)
+ *   JetBrains Mono→ jetbrains-mono.woff2 (가변 wght 100–800, 쓰는 굵기 400·500)
+ *
+ * 한 파일에 굵기가 모두 들어 있는 가변 폰트라 요청 수는 가족당 1건, 세 파일 합계 559KB다.
+ * 글자는 이 저장소 6면이 실제로 쓰는 1,156자(한글 822자 + 한문·라틴·기호)만 담았다.
+ *   다시 만들기: python3 tools/fonts/build_fonts.py
+ *   빠진 글자 검사: python3 tools/fonts/check_glyphs.py
+ * 없는 글자는 아래 대체 서체로 넘어가므로 빈 네모(□)로 깨지지 않는다.
+ */
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("noto-sans-kr.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+3000-303F, U+3131-318E, U+3200-321E, U+3260-327F, U+AC00-D7A3, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFDC;
+}
+
+@font-face {
+  font-family: "Noto Serif KR";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("noto-serif-kr.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+3000-303F, U+3131-318E, U+3200-321E, U+3260-327F, U+AC00-D7A3, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFDC;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("jetbrains-mono.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
