@@ -182,6 +182,15 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .cat-field:hover{border-color:var(--gold);color:var(--gold)}
 .cat-field[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171208;font-weight:700}
 .cat-field[aria-pressed="true"] .cf-count{color:#4a3408}
+/* 5대 제품군 필터 (2026.12.08) — 분야 필터와 같은 모양, 한 줄 위에 */
+.groupbar{margin:24px 0 0}
+.cat-group{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line);
+  border-radius:999px;font-size:12.5px;color:var(--muted);background:transparent;
+  transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease)}
+.cat-group .cf-count{font:500 10.5px/1 var(--mono);color:var(--muted)}
+.cat-group:hover{border-color:var(--gold);color:var(--gold)}
+.cat-group[aria-pressed="true"]{background:transparent;border-color:var(--gold);color:var(--gold);font-weight:700}
+.cat-group[aria-pressed="true"] .cf-count{color:var(--gold)}
 .cat-search{position:relative;display:flex;align-items:center;margin-left:auto;min-width:min(260px,100%)}
 .cat-search input{width:100%;min-height:44px;padding:0 38px 0 34px;border:1px solid var(--line2);border-radius:999px;
   background:var(--card);color:var(--ink);font-size:13px}
@@ -207,7 +216,10 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .ex-state{position:absolute;right:10px;top:10px;z-index:2;font:600 9.5px/1 var(--mono);letter-spacing:.14em;
   color:var(--live-ink);background:var(--live);padding:5px 7px}
 .ex-body{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
-.ex-tag{font:500 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ex-tag{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:500 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ex-g{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 5px;
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:2px;
+  font:700 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .cat-name{margin-top:6px;font:500 13px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .ex-copy{margin:8px 0 7px;font:600 clamp(18px,1.5vw,21px)/1.36 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .cat-desc{font-size:15px;line-height:1.68;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 28개 라이브 주소
+# changgi.archives.ai.kr 전시장 42개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -34,3 +34,19 @@
 26 https://discord-ai-assistant.archives.ai.kr/                               # discord-ai-assistant
 27 https://openclaw.archives.ai.kr/                                           # openclaw-framework
 28 https://socialos.archives.ai.kr/                                           # socialos
+
+# ── 12.08 새로 건 14점 (29~42) ─────────────────────────────
+29 https://aic.archives.ai.kr/                                                # aic · 기록물 무결성 검사기
+30 https://pdf-batch-analyzer.archives.ai.kr/                                 # pdf-batch-analyzer
+31 https://regional-balance-finder.archives.ai.kr/                            # regional-balance-finder
+32 https://seoul-subway-live.archives.ai.kr/                                  # seoul-subway-live
+33 https://changgi.github.io/nara-discovery-repro/                            # nara-discovery-repro
+34 https://changgi.github.io/econ-math-atlas/                                 # econ-math-atlas
+35 https://changgi.github.io/sms-send-console/                                # sms-send-console
+36 https://whisper.archives.ai.kr/                                            # whisper-subtitle-kit
+37 https://cbi.archives.ai.kr/                                                # cbi-reel-scanner
+38 https://pptxformoroco.vercel.app/                                          # pptxformoroco (archives.ai.kr 도메인은 TLS 미응답 — vercel.app 주소로 측정)
+39 https://powerlingo.vercel.app/                                             # powerlingo
+40 https://champion-green-eight.vercel.app/policy-notice-finder.html          # champion_green
+41 https://semi-dashboard.vercel.app/                                         # semi-dashboard
+42 https://changgi.github.io/archive-tools/examples/                          # archive-tools-next · 영상 갤러리

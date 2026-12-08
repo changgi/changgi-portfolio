@@ -1,0 +1,1240 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-08",
+  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 42점과 1:1로 맞춘다.",
+  "items": [
+    {
+      "id": "archive-tools",
+      "title": {
+        "ko": "고문서 한 장 — 판독·빈칸 추정",
+        "en": "One Old Document — reading & gap inference"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "mcp",
+      "status": "live",
+      "url": "https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1",
+      "summary": {
+        "ko": "726건 고문서의 빈칸 373자리에 근거와 신뢰도를 붙여 한문을 모르는 사람도 읽게 한다.",
+        "en": "Evidence and confidence for 373 damaged gaps across 726 documents, readable without classical Chinese."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "zip"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/archive-tools",
+      "stats": {
+        "tools": 13
+      }
+    },
+    {
+      "id": "korea-archive-mcp",
+      "title": {
+        "ko": "한국 기록 통합검색 MCP",
+        "en": "Korea Archive MCP"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "mcp",
+      "status": "live",
+      "url": "https://korea.archives.ai.kr/",
+      "summary": {
+        "ko": "8개국 43채널(국내 20·국외 21·자체 2)을 한 문장으로 동시 검색하고 원문·이용 권리·3종 인용까지 정리한다.",
+        "en": "One sentence searches 43 channels in eight countries, returning originals, rights and three citation styles."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "json"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "/api/mcp"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/korea-archive-mcp",
+      "stats": {
+        "channels": 43,
+        "tools": 20
+      }
+    },
+    {
+      "id": "korea-archive-marketplace",
+      "title": {
+        "ko": "기록 검색 플러그인 마켓",
+        "en": "Archive search marketplace"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "skill",
+      "status": "live",
+      "url": "https://korea-archive-marketplace.archives.ai.kr/",
+      "summary": {
+        "ko": "검색 도구 20종과 전문 스킬 11종을 플러그인 매니페스트 하나로 묶어 설치 한 번에 붙인다.",
+        "en": "Twenty search tools and eleven skills behind one plugin manifest."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/korea-archive-marketplace",
+      "stats": {
+        "tools": 20
+      }
+    },
+    {
+      "id": "global-archive-research-monitor",
+      "title": {
+        "ko": "해외 기록 연구 모니터",
+        "en": "Overseas archives monitor"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://global-archive.archives.ai.kr/",
+      "summary": {
+        "ko": "Europeana 6,300만 건으로 해외 기록 연구 동향을 실시간 추적하고 CSV·BibTeX·RIS·A4 .doc으로 내보낸다.",
+        "en": "Tracks 63m Europeana records live and exports CSV, BibTeX, RIS and an A4 .doc."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "bibtex",
+          "ris"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": [
+          "Europeana"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/global-archive-research-monitor"
+    },
+    {
+      "id": "nara-ai-project",
+      "title": {
+        "ko": "NARA-AI 11단계 파이프라인",
+        "en": "NARA-AI pipeline"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://nara-ai-project.archives.ai.kr/",
+      "summary": {
+        "ko": "국가기록물 지능형 검색·분류·활용 11단계와 MCP 5개 서버 47도구, BRM 17,634노드를 라이브 데모로 보인다.",
+        "en": "An eleven-stage pipeline with five MCP servers, 47 tools and a 17,634-node BRM, shown live."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "ics"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": [
+          "/api/mcp"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/nara-ai-project",
+      "stats": {
+        "tools": 47
+      }
+    },
+    {
+      "id": "nara-discovery-repro",
+      "title": {
+        "ko": "NARA 발굴 재현 파이프라인",
+        "en": "NARA discovery reproduction"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://changgi.github.io/nara-discovery-repro/",
+      "summary": {
+        "ko": "수집–정제–판정–평가–민감도를 15규칙 DAG로 다시 만들고 golden과 다르면 실패한다.",
+        "en": "Rebuilds collection to sensitivity as a 15-rule DAG and fails when it differs from golden."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/nara-discovery-repro"
+    },
+    {
+      "id": "kara-project",
+      "title": {
+        "ko": "NARA 한국 기록 500만 페이지",
+        "en": "KARA — 5m NARA pages"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://kara-project.archives.ai.kr/",
+      "summary": {
+        "ko": "미국 NARA의 한국 관련 기록 500만 페이지를 발굴·재카탈로깅하는 국책 사업 설계.",
+        "en": "A programme design to find and re-catalogue five million Korea-related NARA pages."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/kara-project"
+    },
+    {
+      "id": "cbi-reel-scanner",
+      "title": {
+        "ko": "필름 릴 원격 판독기",
+        "en": "Film reel scanner"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://cbi.archives.ai.kr/",
+      "summary": {
+        "ko": "NARA 릴 MP4를 받지 않고 ffmpeg로 스트리밍 판독해 릴당 몽타주 한 장과 HTML 보고서를 남긴다.",
+        "en": "Reads NARA reels by streaming with ffmpeg, leaving one montage per reel and an HTML report."
+      },
+      "caps": {
+        "export": [
+          "json"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/cbi-reel-scanner"
+    },
+    {
+      "id": "korea-records-paper-v20",
+      "title": {
+        "ko": "SCI 논문 — 발굴 AI 방법론",
+        "en": "Paper — discovery AI method"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "paper",
+      "status": "live",
+      "url": "https://korea-records-paper-v20.archives.ai.kr/",
+      "summary": {
+        "ko": "해외 소장 한국 기록 발굴 AI 방법론 논문과 정본 수치 15항 자동 검증, 투고 패키지.",
+        "en": "A paper on AI discovery of Korean records held overseas, with 15 figures verified automatically."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/korea-records-paper-v20"
+    },
+    {
+      "id": "kofiu-harness",
+      "title": {
+        "ko": "0바이트 업무 하네스",
+        "en": "Zero-byte work harness"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://kofiu.archives.ai.kr/harness/",
+      "summary": {
+        "ko": "브라우저 안에서만 개인정보를 마스킹하고 R1~R13 이상거래 규칙으로 분석하는 망분리 하네스.",
+        "en": "Masks personal data inside the browser and runs R1–R13 rules — nothing leaves the machine."
+      },
+      "caps": {
+        "export": [
+          "doc"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/kofiu-ai-lecture-2026"
+    },
+    {
+      "id": "archive-bm-tools",
+      "title": {
+        "ko": "기록물관리기준표·보존기간 MCP",
+        "en": "Retention schedule MCP"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "mcp",
+      "status": "live",
+      "url": "https://archive-bm-tools-web.archives.ai.kr/",
+      "summary": {
+        "ko": "생산·이관·평가·폐기까지 스킬 45종과 법정 보존기간 10,084행을 판정 근거와 함께 돌려준다.",
+        "en": "Forty-five skills and 10,084 retention rows from production to disposal, each with its legal basis."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "/api/mcp"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/archive-bm-tools",
+      "stats": {
+        "skills": 45
+      }
+    },
+    {
+      "id": "aic",
+      "title": {
+        "ko": "기록물 무결성 검사기",
+        "en": "Archive integrity checker"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://aic.archives.ai.kr/",
+      "summary": {
+        "ko": "확장자 위장·형식별 손상·SHA-256 변조 시계열을 CLI·REST·MCP·Docker 네 표면으로 검사한다.",
+        "en": "Checks disguised extensions, per-format damage and a SHA-256 tamper timeline via CLI, REST, MCP or Docker."
+      },
+      "caps": {
+        "export": [
+          "json",
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": [
+          "/api"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/aic"
+    },
+    {
+      "id": "pdf-batch-analyzer",
+      "title": {
+        "ko": "PDF 일괄 분석기",
+        "en": "PDF batch analyzer"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://pdf-batch-analyzer.archives.ai.kr/",
+      "summary": {
+        "ko": "1,000개 PDF의 쪽수·스캔 여부·OCR 필요 쪽수·바이트 중복·낭비 용량을 HTML·CSV·JSON으로 정리한다.",
+        "en": "Pages, scans, OCR need, byte duplicates and wasted space for 1,000 PDFs, in HTML, CSV and JSON."
+      },
+      "caps": {
+        "export": [
+          "json",
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/pdf-batch-analyzer"
+    },
+    {
+      "id": "sms-send-console",
+      "title": {
+        "ko": "문자 발신 콘솔",
+        "en": "SMS send console"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sms-send-console/",
+      "summary": {
+        "ko": "명단·본문·변수·발신번호를 보내기 전에 검사하고 기본값을 모의 발송으로 둔다.",
+        "en": "Checks the list, body, variables and sender before sending, mock by default."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/sms-send-console",
+      "stats": {
+        "tests": 43
+      }
+    },
+    {
+      "id": "open-go-kr-archive",
+      "title": {
+        "ko": "open.go.kr 원문정보 수집",
+        "en": "open.go.kr collection"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://open-go-kr-archive.archives.ai.kr/",
+      "summary": {
+        "ko": "원문정보 공개 목록을 수집해 공개 여부 판정과 정보공개 청구서까지 잇는 대시보드.",
+        "en": "Collects disclosure listings and carries them through to a disclosure request."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "ics"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "Supabase"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/open-go-kr-archive"
+    },
+    {
+      "id": "kamp-records-collab",
+      "title": {
+        "ko": "기관 통합 기록 대시보드",
+        "en": "Agency records dashboard"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://kamp-records-collab.archives.ai.kr/",
+      "summary": {
+        "ko": "React·Vite·Express·nginx·Docker로 세운 기록관리 협업 대시보드, 보안 하드닝 포함.",
+        "en": "A records collaboration dashboard on React, Vite, Express, nginx and Docker, security-hardened."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/kamp-records-collab"
+    },
+    {
+      "id": "discord-ai-assistant",
+      "title": {
+        "ko": "기록이 AI 비서",
+        "en": "Records AI assistant"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://discord-ai-assistant.archives.ai.kr/",
+      "summary": {
+        "ko": "질문에 근거 법령과 신뢰도 등급을 붙여 답하는 Discord·웹·카카오·슬랙 비서.",
+        "en": "Answers with cited statutes and a confidence grade across Discord, web, Kakao and Slack."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": [
+          "/api/mcp"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/discord-ai-assistant",
+      "stats": {
+        "tools": 102
+      }
+    },
+    {
+      "id": "archives-restore-kr",
+      "title": {
+        "ko": "국가기록 복원 사례 탐색",
+        "en": "Restoration case explorer"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://archives-restore-kr.archives.ai.kr/",
+      "summary": {
+        "ko": "Before/After 슬라이더와 2009–2025 타임라인으로 복원 사례를 보여주는 인터랙티브 탐색기.",
+        "en": "Restoration cases with a before/after slider and a 2009–2025 timeline."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "ics"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/archives-restore-kr"
+    },
+    {
+      "id": "project-eun",
+      "title": {
+        "ko": "은평구시설관리공단 기관변천사",
+        "en": "Institutional history — Eunpyeong"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://project-eun.archives.ai.kr/",
+      "summary": {
+        "ko": "기관변천사를 20년 연혁으로 풀고 연혁 검색·ICS·인용·발표 대본을 내보낸다.",
+        "en": "Twenty years of institutional change with timeline search, ICS, citations and a script export."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "csv",
+          "ics",
+          "bibtex",
+          "ris"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/project-eun"
+    },
+    {
+      "id": "chosen-joseon-lecture",
+      "title": {
+        "ko": "해외 소장 한국 기록 발굴 강연",
+        "en": "Lecture — Korean records overseas"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://chosen-joseon-lecture.archives.ai.kr/",
+      "summary": {
+        "ko": "488장 전체 덱과 90분 실연본, 유인물·조사 대장·진행 대본을 한 패키지로.",
+        "en": "A 488-slide deck, a 90-minute cut, handouts, a survey ledger and a running script in one pack."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "pdf"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/chosen-joseon-lecture"
+    },
+    {
+      "id": "cardnews-studio",
+      "title": {
+        "ko": "카드뉴스 스튜디오",
+        "en": "Card-news studio"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://cardnews-studio.archives.ai.kr/",
+      "summary": {
+        "ko": "기획·PNG 렌더링·인스타/스레드 게시를 한 화면에 묶은 카드뉴스 제작기.",
+        "en": "Planning, PNG rendering and Instagram/Threads posting in one studio."
+      },
+      "caps": {
+        "export": [
+          "zip"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/cardnews-studio"
+    },
+    {
+      "id": "insta-carousel-skill",
+      "title": {
+        "ko": "발굴→인스타 캐러셀 스킬",
+        "en": "Discovery to carousel skill"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "skill",
+      "status": "live",
+      "url": "https://insta-carousel-skill.archives.ai.kr/",
+      "summary": {
+        "ko": "발굴조사에서 1080×1080 카드뉴스까지, 리서치·이미지 권리·디자인·PNG 렌더를 한 흐름으로.",
+        "en": "From archival research to 1080×1080 cards — research, image rights, design and rendering in one flow."
+      },
+      "caps": {
+        "export": [
+          "zip",
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/insta-carousel-skill"
+    },
+    {
+      "id": "socialos",
+      "title": {
+        "ko": "SNS 운영 작업대",
+        "en": "Social media desk"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://socialos.archives.ai.kr/",
+      "summary": {
+        "ko": "감사·캘린더·훅·브랜드·세일즈·성장 일곱 전략 도구와 카드뉴스 편집기를 한 화면에.",
+        "en": "Seven strategy tools and a card-news editor on one desk."
+      },
+      "caps": {
+        "export": [
+          "zip"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/socialos"
+    },
+    {
+      "id": "schedule-video-maker",
+      "title": {
+        "ko": "일정 기반 영상 제작",
+        "en": "Schedule-to-video maker"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://schedule-video-maker.archives.ai.kr/",
+      "summary": {
+        "ko": "schedule.json과 video_maker.py로 12개월 카라오케 자막 영상을 만든다.",
+        "en": "Turns schedule.json into a twelve-month karaoke-subtitle film with video_maker.py."
+      },
+      "caps": {
+        "export": [
+          "zip"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/schedule-video-maker"
+    },
+    {
+      "id": "design-studio",
+      "title": {
+        "ko": "PDF → 슬라이드 디자인 스튜디오",
+        "en": "PDF to slide design studio"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://design-studio.archives.ai.kr/",
+      "summary": {
+        "ko": "PDF를 읽어 슬라이드 디자인으로 다시 세우는 단일 HTML 스튜디오.",
+        "en": "A single-file studio that reads a PDF and rebuilds it as slide design."
+      },
+      "caps": {
+        "export": [
+          "pdf"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/design-studio"
+    },
+    {
+      "id": "meeting-copilot",
+      "title": {
+        "ko": "회의 실시간 통번역 코파일럿",
+        "en": "Meeting copilot"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "desktop",
+      "status": "live",
+      "url": "https://meeting-copilot.archives.ai.kr/",
+      "summary": {
+        "ko": "VRAM에 맞춰 로컬·클라우드 추론을 바꾸는 Windows 오버레이 회의 통번역기.",
+        "en": "A Windows overlay translator that switches between local and cloud inference by available VRAM."
+      },
+      "caps": {
+        "export": [
+          "doc"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/meeting-copilot"
+    },
+    {
+      "id": "council-hub",
+      "title": {
+        "ko": "12 에이전트 Council Hub",
+        "en": "Twelve-agent council hub"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://council-hub.archives.ai.kr/",
+      "summary": {
+        "ko": "12명 에이전트가 토론·회의를 시뮬레이션하는 다중 에이전트 허브 v9.5.",
+        "en": "A multi-agent hub where twelve agents simulate a debate or a meeting, v9.5."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "/api"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/council-hub"
+    },
+    {
+      "id": "telegram-hwp-bot",
+      "title": {
+        "ko": "텔레그램 → 한글 문서",
+        "en": "Telegram to HWPX"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://telegram-hwp-bot.archives.ai.kr/",
+      "summary": {
+        "ko": "텔레그램 대화를 HWPX로 바꾸는 봇과 JSON·텍스트 변환 CLI.",
+        "en": "A bot and CLI that turn a Telegram conversation into an HWPX document."
+      },
+      "caps": {
+        "export": [
+          "doc"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/telegram-hwp-bot"
+    },
+    {
+      "id": "whisper-subtitle-kit",
+      "title": {
+        "ko": "자막 4종 생성 키트",
+        "en": "Four-format subtitle kit"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://whisper.archives.ai.kr/",
+      "summary": {
+        "ko": "SRT·VTT·MD·HTML 자막을 한 번에 만들고 R1~R7 규칙으로 검수한다. 전부 로컬 처리.",
+        "en": "Writes SRT, VTT, MD and HTML subtitles in one pass and checks them against seven rules, locally."
+      },
+      "caps": {
+        "export": [
+          "doc"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/whisper-subtitle-kit"
+    },
+    {
+      "id": "pptxformoroco",
+      "title": {
+        "ko": "모로코 기록관리 연수 패키지",
+        "en": "Morocco records training pack"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "web",
+      "status": "live",
+      "url": "https://pptxformoroco.vercel.app/",
+      "summary": {
+        "ko": "Loi 69-99 32개 조항 브라우저와 3개 언어 용어집 510선, 연수 보고서·플레이북 빌더.",
+        "en": "An article browser for Loi 69-99, a 510-term glossary in three languages and report builders."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "pdf"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/pptxformoroco"
+    },
+    {
+      "id": "eduzoom",
+      "title": {
+        "ko": "강의 화면 확대 오버레이",
+        "en": "Lecture zoom overlay"
+      },
+      "group": "media",
+      "suite": "g3",
+      "kind": "desktop",
+      "status": "live",
+      "url": "https://eduzoom.archives.ai.kr/",
+      "summary": {
+        "ko": "강의·발표용 화면 확대·그리기·형광펜·프리즈·캡처를 전역 단축키로 얹는 PyQt6 오버레이.",
+        "en": "A PyQt6 overlay for zoom, drawing, highlighter, freeze and capture through global hotkeys."
+      },
+      "caps": {
+        "export": [
+          "zip"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/eduzoom"
+    },
+    {
+      "id": "nextsast",
+      "title": {
+        "ko": "NextSAST 소스 취약점 검사",
+        "en": "NextSAST"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://nextsast.archives.ai.kr/",
+      "summary": {
+        "ko": "규칙 154·API 213·테스트 1,031로 세운 정적 분석(SAST) 도구 v7.1.0.",
+        "en": "A static analysis tool with 154 rules, 213 APIs and 1,031 tests, v7.1.0."
+      },
+      "caps": {
+        "export": [
+          "json",
+          "csv"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/nextsast",
+      "stats": {
+        "tests": 1031
+      }
+    },
+    {
+      "id": "openclaw-framework",
+      "title": {
+        "ko": "OpenClaw 로컬 AI 게이트웨이",
+        "en": "OpenClaw local gateway"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://openclaw.archives.ai.kr/",
+      "summary": {
+        "ko": "게이트웨이 하나에 MCP 서버 5종과 HWPX·텔레그램·논문 자동화를 묶은 로컬 에이전트 런타임.",
+        "en": "One gateway tying five MCP servers to HWPX, Telegram and paper automation."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": [
+          "/api/mcp"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/openclaw-framework"
+    },
+    {
+      "id": "openclaw-serverless",
+      "title": {
+        "ko": "OpenClaw AWS 배포 키트",
+        "en": "OpenClaw AWS kit"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://openclaw-serverless.archives.ai.kr/",
+      "summary": {
+        "ko": "deploy.bat 14단계 원클릭과 CDK·Dockerfile로 서버리스 챗봇을 세운다.",
+        "en": "Fourteen one-click deploy.bat steps plus CDK and a Dockerfile for a serverless chatbot."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/openclaw-serverless"
+    },
+    {
+      "id": "semi-dashboard",
+      "title": {
+        "ko": "반도체 실시간 대시보드",
+        "en": "Semiconductor terminal"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://semi-dashboard.vercel.app/",
+      "summary": {
+        "ko": "NVDA·TSM·AVGO 등 15종목 이상을 Finnhub 실시간으로 받는 블룸버그풍 터미널.",
+        "en": "A Bloomberg-style terminal tracking NVDA, TSM, AVGO and more in real time via Finnhub."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "Finnhub",
+          "Supabase"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/semi-dashboard"
+    },
+    {
+      "id": "seoul-subway-live",
+      "title": {
+        "ko": "서울 지하철 실시간 위치",
+        "en": "Seoul subway live"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://seoul-subway-live.archives.ai.kr/",
+      "summary": {
+        "ko": "1~9호선 435역 실좌표 위에 열차 위치·방향·종착역과 1인칭 여행 애니메이션.",
+        "en": "Live train position, direction and terminus over 435 stations, with a first-person ride view."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "live proxy"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/seoul-subway-live"
+    },
+    {
+      "id": "econ-math-atlas",
+      "title": {
+        "ko": "3D 경제·수학 아틀라스",
+        "en": "3D economics atlas"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/econ-math-atlas/",
+      "summary": {
+        "ko": "효용·예산·생산·수요 곡면을 돌려 보고 모수를 흔드는 실험실 다섯. Plotly 로컬 고정.",
+        "en": "Five labs for turning utility, budget, production and demand surfaces, with Plotly pinned locally."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/econ-math-atlas"
+    },
+    {
+      "id": "regional-balance-finder",
+      "title": {
+        "ko": "지역균형발전 사업검색",
+        "en": "Regional balance finder"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://regional-balance-finder.archives.ai.kr/",
+      "summary": {
+        "ko": "사업 500건과 17개 시도 재정자립도, 5개 분야 필터를 한 화면에 세운 정적 검색 페이지.",
+        "en": "Five hundred projects, fiscal independence for 17 provinces and five filters on a static page."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/regional-balance-finder"
+    },
+    {
+      "id": "powerlingo",
+      "title": {
+        "ko": "업무 영어 단어장",
+        "en": "Work English phrasebook"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://powerlingo.vercel.app/",
+      "summary": {
+        "ko": "표현을 저장·청취(ElevenLabs)하고 AI가 대화 문장으로 늘려 주는 업무 영어 단어장, PWA.",
+        "en": "Stores and plays work phrases and has an AI expand them into dialogue — an installable PWA."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": [
+          "Supabase",
+          "ElevenLabs"
+        ]
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/powerlingo"
+    },
+    {
+      "id": "champion-green",
+      "title": {
+        "ko": "정책 공지 찾기",
+        "en": "Policy notice finder"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://champion-green-eight.vercel.app/policy-notice-finder.html",
+      "summary": {
+        "ko": "정책 공지를 제목·분야로 걸러 담당과·연락처를 한 화면에서 보는 단일 HTML 도구.",
+        "en": "A single HTML tool that filters policy notices and shows the owning desk and number."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/champion_green"
+    },
+    {
+      "id": "public-ax-uc137",
+      "title": {
+        "ko": "공공AX 언컨퍼런스 UC137 발제 허브",
+        "en": "Public AX unconference — UC137"
+      },
+      "group": "hub",
+      "suite": "g5",
+      "kind": "event",
+      "status": "live",
+      "url": "https://changgi.archives.ai.kr/public-ax.html",
+      "summary": {
+        "ko": "공공AX 언컨퍼런스 발제 ①의 슬라이드·핸드아웃·세 서버 화면을 한 페이지에 모았다.",
+        "en": "Slides, handout and live screens of the three servers for the public-AX talk, in one page."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "pdf"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/changgi-portfolio"
+    },
+    {
+      "id": "archive-tools-next",
+      "title": {
+        "ko": "「고문서 한 장」 영상 저장소",
+        "en": "One Old Document — film store"
+      },
+      "group": "hub",
+      "suite": "g5",
+      "kind": "dataset",
+      "status": "live",
+      "url": "https://changgi.github.io/archive-tools/examples/",
+      "summary": {
+        "ko": "200편의 9:16·16:9 영상 407개를 원 저장소와 나눠 담아 Pages 1GB 한도를 피한다.",
+        "en": "Holds 407 cuts of 200 episodes apart from the main repository, staying under the 1 GB Pages limit."
+      },
+      "caps": {
+        "export": [],
+        "i18n": [
+          "ko"
+        ],
+        "offline": false,
+        "api": []
+      },
+      "updated": "2026-12-08",
+      "repo": "changgi/archive-tools-next"
+    }
+  ]
+}

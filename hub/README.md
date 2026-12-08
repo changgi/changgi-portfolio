@@ -1,0 +1,59 @@
+# hub/ — 제품군 공통 자산 (2026-12-08)
+
+`changgi.archives.ai.kr` 아래 모든 페이지와 형제 사이트가 함께 쓰는 두 파일입니다. 지금 배포된 주소는
+`https://changgi.archives.ai.kr/hub/` 입니다.
+
+| 파일 | 무엇 | 쓰는 법 |
+|---|---|---|
+| `hub-nav.js` | 5대 제품군 42점 목록을 파일 안에 품은 공통 내비게이션 (외부 요청 0) | 각 페이지 `</body>` 앞에 한 줄 |
+| `catalog.json` | 전시 42점의 기계용 목록 (schema v1.0) | 사이트가 읽어 카드를 그리고, CI가 죽은 링크·메타를 검사 |
+| `catalog.schema.json` | `catalog.json`의 스키마 v1.0 | `$schema`가 가리키는 실제 파일 |
+| `index.html` | 위 두 파일로 그리는 제품군 지도 페이지 | `/hub/` |
+
+## 1. 한 줄로 붙이기
+
+```html
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g2" defer></script>
+```
+
+- `data-group` — G1 `g1` · G2 `g2` · G3 `g3` · G4 `g4` · G5 `g5`. 지금 보고 있는 군에 ● 표시가 붙습니다.
+- `data-lang` — `ko` / `en`을 강제할 때만 적습니다. 비우면 `?lang=`, `<html data-lang>`, `<html lang>` 순서로 읽습니다.
+- 포트폴리오 페이지처럼 화면 안에서 언어를 바꾸는 곳은 `html[data-lang]` 변화를 지켜보다가 목록을 다시 그립니다.
+- 우하단 44px 버튼, ESC·바깥 클릭 닫기, 하단 안전영역(`env(safe-area-inset-bottom)`), 다크/라이트, `prefers-reduced-motion` 대응.
+
+## 2. catalog.json (schema v1.0)
+
+```json
+{
+  "version": "1.0",
+  "updated": "2026-12-08",
+  "items": [
+    {
+      "id": "korea-archive-mcp",
+      "title": { "ko": "한국 기록 통합검색 MCP", "en": "Korea Archive MCP" },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "mcp",
+      "status": "live",
+      "url": "https://korea.archives.ai.kr/",
+      "repo": "changgi/korea-archive-mcp",
+      "summary": { "ko": "…", "en": "…" },
+      "caps": { "export": ["doc", "csv"], "i18n": ["ko"], "offline": false, "api": ["/api/mcp"] }
+    }
+  ]
+}
+```
+
+- `group`은 스키마 v1.0의 다섯 값(`discovery`·`public`·`media`·`lab`·`hub`)을 그대로 씁니다.
+  화면의 G 번호와의 대응은 `suite` 필드(`g1`~`g5`)에 적었습니다 — `discovery`=G1, `public`=G2, `media`=G3, `lab`=G4, `hub`=G5.
+- `status`는 `live`·`dead`·`private`·`unpublished`. 42점 전부 2026-12-08에 HTTP 200을 확인했습니다.
+- `stats`의 수치는 저장소가 스스로 밝힌 값이며, 검증 경로는 `evidence`에 적습니다.
+
+## 3. 검사
+
+```bash
+python -c "import json,jsonschema;jsonschema.validate(json.load(open('catalog.json')),json.load(open('catalog.schema.json')))"
+```
+
+- 전시장 카드 42장과 `catalog.json` 42건은 1:1입니다(같은 id·url).
+- `hub/index.html`의 군별 개수는 파일에서 세므로 손으로 고칠 숫자가 없습니다.

@@ -1,0 +1,243 @@
+/*! hub-nav.js v1.0 — 송창기 제품군 공통 내비게이션 (2026-12-08 · 배포판)
+ *
+ * 각 사이트에 한 줄:
+ *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
+ *
+ * - 외부 요청 0 — 42점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
+ * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
+ * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
+ */
+(function () {
+  'use strict';
+  if (window.__hubNavLoaded) return;
+  window.__hubNavLoaded = true;
+
+  /* [id, url, 한국어 한 줄, English one-liner] */
+  var GROUPS = [
+    { id: 'g1', ko: 'G1 · 기록 발굴·해외사료', en: 'G1 · Discovery & overseas sources', items: [
+      ['archive-tools', 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1', '고문서 판독·빈칸 추정', 'old documents, gap inference'],
+      ['korea-archive-mcp', 'https://korea.archives.ai.kr/', '43채널 통합검색 MCP', '43-channel search MCP'],
+      ['korea-archive-marketplace', 'https://korea-archive-marketplace.archives.ai.kr/', '플러그인 마켓', 'plugin marketplace'],
+      ['global-archive-research-monitor', 'https://global-archive.archives.ai.kr/', 'Europeana 연구 동향', 'Europeana monitor'],
+      ['nara-ai-project', 'https://nara-ai-project.archives.ai.kr/', 'NARA-AI 11단계', 'NARA-AI pipeline'],
+      ['nara-discovery-repro', 'https://changgi.github.io/nara-discovery-repro/', '발굴 재현 파이프라인', 'reproduction pipeline'],
+      ['kara-project', 'https://kara-project.archives.ai.kr/', '500만 페이지 발굴', '5m pages, re-catalogued'],
+      ['cbi-reel-scanner', 'https://cbi.archives.ai.kr/', '필름 릴 원격 판독', 'film reel scanning'],
+      ['korea-records-paper-v20', 'https://korea-records-paper-v20.archives.ai.kr/', 'SCI 논문·정본 수치', 'paper & fixed figures']
+    ] },
+    { id: 'g2', ko: 'G2 · 망분리 공공기록 워크벤치', en: 'G2 · Air-gapped records workbench', items: [
+      ['kofiu-harness', 'https://kofiu.archives.ai.kr/harness/', '0바이트 분석기', 'zero-byte harness'],
+      ['archive-bm-tools', 'https://archive-bm-tools-web.archives.ai.kr/', '보존기간 45스킬', 'retention skills'],
+      ['aic', 'https://aic.archives.ai.kr/', '기록물 무결성 검사', 'integrity checker'],
+      ['pdf-batch-analyzer', 'https://pdf-batch-analyzer.archives.ai.kr/', 'PDF 일괄 점검', 'PDF batch analysis'],
+      ['sms-send-console', 'https://changgi.github.io/sms-send-console/', '문자 발신 콘솔', 'SMS console'],
+      ['open-go-kr-archive', 'https://open-go-kr-archive.archives.ai.kr/', '원문정보 수집', 'original-text collection'],
+      ['kamp-records-collab', 'https://kamp-records-collab.archives.ai.kr/', '기관 통합 대시보드', 'agency dashboard'],
+      ['discord-ai-assistant', 'https://discord-ai-assistant.archives.ai.kr/', '기록이 AI 비서', 'records assistant'],
+      ['archives-restore-kr', 'https://archives-restore-kr.archives.ai.kr/', '복원 사례 탐색', 'restoration cases'],
+      ['project-eun', 'https://project-eun.archives.ai.kr/', '기관변천사', 'institutional history']
+    ] },
+    { id: 'g3', ko: 'G3 · 교육·강연·미디어', en: 'G3 · Teaching & media', items: [
+      ['chosen-joseon-lecture', 'https://chosen-joseon-lecture.archives.ai.kr/', '조선 강연 덱', 'lecture deck'],
+      ['cardnews-studio', 'https://cardnews-studio.archives.ai.kr/', '카드뉴스 스튜디오', 'card-news studio'],
+      ['insta-carousel-skill', 'https://insta-carousel-skill.archives.ai.kr/', '발굴→캐러셀', 'discovery to carousel'],
+      ['socialos', 'https://socialos.archives.ai.kr/', 'SNS 운영 작업대', 'social desk'],
+      ['schedule-video-maker', 'https://schedule-video-maker.archives.ai.kr/', '일정→영상', 'schedule to video'],
+      ['design-studio', 'https://design-studio.archives.ai.kr/', 'PDF→슬라이드', 'PDF to slides'],
+      ['meeting-copilot', 'https://meeting-copilot.archives.ai.kr/', '회의 통번역', 'meeting copilot'],
+      ['council-hub', 'https://council-hub.archives.ai.kr/', '12 에이전트 회의', '12-agent council'],
+      ['telegram-hwp-bot', 'https://telegram-hwp-bot.archives.ai.kr/', '대화→한글 문서', 'chat to HWPX'],
+      ['whisper-subtitle-kit', 'https://whisper.archives.ai.kr/', '자막 4종 생성', 'four subtitle formats'],
+      ['pptxformoroco', 'https://pptxformoroco.vercel.app/', '모로코 연수 패키지', 'Morocco training pack'],
+      ['eduzoom', 'https://eduzoom.archives.ai.kr/', '강의 화면 확대', 'lecture zoom overlay']
+    ] },
+    { id: 'g4', ko: 'G4 · 개발·데이터 유틸', en: 'G4 · Developer & data utilities', items: [
+      ['nextsast', 'https://nextsast.archives.ai.kr/', 'SAST 검사', 'source-code SAST'],
+      ['openclaw-framework', 'https://openclaw.archives.ai.kr/', '로컬 AI 게이트웨이', 'local AI gateway'],
+      ['openclaw-serverless', 'https://openclaw-serverless.archives.ai.kr/', 'AWS 배포 키트', 'AWS deploy kit'],
+      ['semi-dashboard', 'https://semi-dashboard.vercel.app/', '반도체 대시보드', 'semiconductor terminal'],
+      ['seoul-subway-live', 'https://seoul-subway-live.archives.ai.kr/', '지하철 실시간', 'live subway map'],
+      ['econ-math-atlas', 'https://changgi.github.io/econ-math-atlas/', '3D 경제·수학', '3D economics atlas'],
+      ['regional-balance-finder', 'https://regional-balance-finder.archives.ai.kr/', '지역균형 사업검색', 'regional projects'],
+      ['powerlingo', 'https://powerlingo.vercel.app/', '업무 영어 단어장', 'work English deck'],
+      ['champion_green', 'https://champion-green-eight.vercel.app/policy-notice-finder.html', '정책 공지 찾기', 'policy notice finder']
+    ] },
+    { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
+      ['changgi-portfolio', 'https://changgi.archives.ai.kr/', '전시 42점·이력서', '42 works, CV'],
+      ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
+      ['retro-2026', 'https://changgi.archives.ai.kr/retro-2026.html', '2026 회고 티켓 롤', '2026 retro roll'],
+      ['books', 'https://changgi.archives.ai.kr/books.html', '저서 5종 10권', 'five titles']
+    ] }
+  ];
+
+  var script = document.currentScript || (function () {
+    var s = document.getElementsByTagName('script');
+    return s[s.length - 1];
+  })();
+  var myGroup = (script && script.getAttribute('data-group')) || '';
+  var fixedLang = (script && script.getAttribute('data-lang')) || '';
+
+  function pickLang() {
+    if (fixedLang === 'ko' || fixedLang === 'en') return fixedLang;
+    var attrs = (document.documentElement.getAttribute('data-lang') || '').slice(0, 2);
+    if (attrs === 'en' || attrs === 'ko') return attrs;
+    var html = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
+    return html === 'en' ? 'en' : 'ko';
+  }
+
+  var css = [
+    '#hubnav-root{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;',
+    'font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}',
+    '#hubnav-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;',
+    'border:1px solid rgba(0,0,0,.16);background:#fff;color:#14110f;font-size:14px;font-weight:700;',
+    'box-shadow:0 8px 28px rgba(0,0,0,.18);cursor:pointer}',
+    '#hubnav-btn:hover{border-color:#8a6528;color:#8a6528}',
+    '#hubnav-btn:focus-visible{outline:2px solid #8a6528;outline-offset:2px}',
+    '#hubnav-btn span.hubnav-dot{width:8px;height:8px;border-radius:50%;background:#0b7a4b;display:inline-block}',
+    '#hubnav-panel{position:absolute;right:0;bottom:56px;width:min(90vw,360px);max-height:min(72vh,560px);overflow:auto;',
+    '-webkit-overflow-scrolling:touch;background:#fff;color:#14110f;border:1px solid rgba(0,0,0,.12);border-radius:16px;',
+    'box-shadow:0 24px 64px rgba(0,0,0,.24);padding:10px 10px 14px;display:none}',
+    '#hubnav-panel[data-open="1"]{display:block}',
+    '#hubnav-panel h4{margin:12px 8px 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}',
+    '#hubnav-panel h4.on{opacity:1;color:#8a6528}',
+    '#hubnav-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 8px;',
+    'border-radius:10px;text-decoration:none;color:inherit;font-size:13px;line-height:1.25}',
+    '#hubnav-panel a:hover,#hubnav-panel a:focus-visible{background:rgba(0,0,0,.06)}',
+    '#hubnav-panel a[aria-current="page"]{background:rgba(138,101,40,.14);font-weight:700}',
+    '#hubnav-panel small{opacity:.6;font-size:11px;white-space:nowrap;text-align:right}',
+    '#hubnav-panel .hubnav-back{margin-top:12px;border-top:1px solid rgba(0,0,0,.1);padding-top:8px;font-weight:700;color:#8a6528}',
+    '@media (prefers-color-scheme:dark){#hubnav-btn,#hubnav-panel{background:#14171c;color:#f2f3f5;border-color:rgba(255,255,255,.18)}',
+    '#hubnav-panel a:hover,#hubnav-panel a:focus-visible{background:rgba(255,255,255,.1)}',
+    '#hubnav-panel a[aria-current="page"]{background:rgba(214,178,106,.2)}',
+    '#hubnav-panel .hubnav-back{border-top-color:rgba(255,255,255,.14)}#hubnav-panel h4.on{color:#d6b26a}#hubnav-btn:hover{color:#d6b26a;border-color:#d6b26a}}',
+    'html[data-theme="light"] #hubnav-btn,html[data-theme="light"] #hubnav-panel{background:#fff;color:#14110f}',
+    '@media (prefers-reduced-motion:reduce){#hubnav-btn{transition:none}}',
+    '@media (max-width:640px){#hubnav-root{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}',
+    '#hubnav-btn{padding:0 12px;font-size:13px;gap:6px}#hubnav-panel{width:min(92vw,340px)}}'
+  ].join('');
+
+  function build() {
+    if (document.getElementById('hubnav-root')) return;
+    var lang = pickLang();
+    var style = document.createElement('style');
+    style.id = 'hubnav-style';
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    var root = document.createElement('div');
+    root.id = 'hubnav-root';
+    root.setAttribute('data-lang', lang);
+
+    var btn = document.createElement('button');
+    btn.id = 'hubnav-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'hubnav-panel');
+    var dot = document.createElement('span');
+    dot.className = 'hubnav-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    var btnText = document.createElement('span');
+    btnText.id = 'hubnav-btn-text';
+    btn.appendChild(dot);
+    btn.appendChild(btnText);
+
+    var panel = document.createElement('div');
+    panel.id = 'hubnav-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', lang === 'en' ? 'Product suite' : '제품군');
+
+    root.appendChild(panel);
+    root.appendChild(btn);
+
+    function currentTarget() {
+      return location.hostname + location.pathname.replace(/\/index\.html$/, '/');
+    }
+
+    function render() {
+      lang = pickLang();
+      root.setAttribute('data-lang', lang);
+      btnText.textContent = lang === 'en' ? 'Suite · 42' : '제품군 · 42';
+      panel.setAttribute('aria-label', lang === 'en' ? 'Product suite' : '제품군');
+      panel.textContent = '';
+      var here = currentTarget();
+      var currentHeading = null;
+      GROUPS.forEach(function (g) {
+        var h = document.createElement('h4');
+        var mine = g.id === myGroup;
+        h.textContent = (mine ? '● ' : '') + (lang === 'en' ? g.en : g.ko);
+        if (mine) { h.className = 'on'; currentHeading = h; }
+        panel.appendChild(h);
+        g.items.forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = it[1];
+          var target = it[1].replace(/^https?:\/\//, '');
+          var cut = target.indexOf('?');
+          if (cut >= 0) target = target.slice(0, cut);
+          if (target === here || (target === location.hostname + '/' && here === location.hostname + '/')) {
+            a.setAttribute('aria-current', 'page');
+          }
+          var name = document.createElement('span');
+          name.textContent = it[0];
+          var hint = document.createElement('small');
+          hint.textContent = lang === 'en' ? it[3] : it[2];
+          a.appendChild(name);
+          a.appendChild(hint);
+          panel.appendChild(a);
+        });
+      });
+      var back = document.createElement('a');
+      back.className = 'hubnav-back';
+      back.href = 'https://changgi.archives.ai.kr/';
+      var bn = document.createElement('span');
+      bn.textContent = lang === 'en' ? 'Song Chang-gi portfolio · all 42' : '송창기 포트폴리오 · 전시 42점';
+      var bs = document.createElement('small');
+      bs.textContent = '↗';
+      back.appendChild(bn);
+      back.appendChild(bs);
+      panel.appendChild(back);
+      panel.__current = currentHeading;
+    }
+
+    function open(on) {
+      panel.setAttribute('data-open', on ? '1' : '0');
+      btn.setAttribute('aria-expanded', String(on));
+      if (on) {
+        var cur = panel.__current;
+        if (cur) panel.scrollTop = Math.max(0, cur.offsetTop - 46);
+        else panel.scrollTop = 0;
+        var f = panel.querySelector('a');
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+
+    render();
+    document.body.appendChild(root);
+
+    btn.addEventListener('click', function () {
+      open(panel.getAttribute('data-open') !== '1');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.getAttribute('data-open') === '1') {
+        open(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (panel.getAttribute('data-open') !== '1') return;
+      if (!root.contains(e.target)) open(false);
+    });
+
+    /* 포트폴리오처럼 페이지 안에서 언어를 바꾸는 곳에 맞춰 목록도 다시 그린다 */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { render(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang', 'lang'] });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();

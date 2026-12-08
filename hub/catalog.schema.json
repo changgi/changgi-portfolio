@@ -1,0 +1,63 @@
+{
+  "$schema": "https://changgi.archives.ai.kr/hub/catalog.schema.json",
+  "title": "changgi product catalog — shared schema v1.0 (draft, 2026-12-08)",
+  "description": "포트폴리오 전시장·마켓플레이스 플러그인 목록·MCP 도구 목록이 같은 파일 하나를 읽도록 정한 공통 스키마. 사이트는 이 JSON을 fetch해 카드를 그리고, CI는 같은 파일로 죽은 링크·메타 결손을 검사한다.",
+  "type": "object",
+  "required": ["version", "updated", "items"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "updated": { "type": "string", "format": "date" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "group", "kind", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+          "title": {
+            "type": "object",
+            "required": ["ko"],
+            "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+          },
+          "group": { "enum": ["discovery", "public", "media", "lab", "hub"] },
+          "kind": { "enum": ["web", "mcp", "cli", "skill", "desktop", "dataset", "paper", "event"] },
+          "status": { "enum": ["live", "dead", "private", "unpublished"] },
+          "url": { "type": "string", "format": "uri" },
+          "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "summary": {
+            "type": "object",
+            "properties": { "ko": { "type": "string", "maxLength": 120 }, "en": { "type": "string", "maxLength": 120 } }
+          },
+          "stats": {
+            "type": "object",
+            "description": "주장하는 수치는 반드시 검증 스크립트 경로(evidence)와 함께 적는다.",
+            "properties": {
+              "tests": { "type": "integer" },
+              "tools": { "type": "integer" },
+              "channels": { "type": "integer" },
+              "skills": { "type": "integer" }
+            }
+          },
+          "caps": {
+            "type": "object",
+            "properties": {
+              "export": { "type": "array", "items": { "enum": ["doc", "csv", "json", "ics", "bibtex", "ris", "zip", "pdf", "print", "vcard"] } },
+              "i18n": { "type": "array", "items": { "enum": ["ko", "en"] } },
+              "offline": { "type": "boolean", "description": "외부 CDN·API 없이 동작(망분리)" },
+              "api": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "gate": { "type": "string", "description": "release_gate.py 결과 JSON 경로" },
+              "tests": { "type": "string", "description": "테스트 실행 명령 또는 CI run URL" }
+            }
+          },
+          "updated": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

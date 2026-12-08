@@ -10,8 +10,8 @@
   /* ── 언어별 문자열 ─────────────────────── */
   var TEXT = {
     ko: {
-      title: '송창기 — 기록관리 × AI · 28개의 라이브 전시',
-      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 28개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
+      title: '송창기 — 기록관리 × AI · 42개의 라이브 전시',
+      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 42개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
       nav: '주요 섹션',
       langLabel: '언어 선택 — 한국어',
       theme: '밝은 화면으로 전환',
@@ -901,11 +901,12 @@
     var catCards = Array.prototype.slice.call(catGrid.querySelectorAll('.cat-card'));
     var catTypeFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-filter'));
     var catFieldFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-field'));
+    var catGroupFilters = Array.prototype.slice.call(document.querySelectorAll('.cat-group'));
     var catNone = document.getElementById('catNone');
     var catStatus = document.getElementById('catStatus');
     var catSearch = document.getElementById('catSearch');
     var catClear = document.getElementById('catSearchClear');
-    var catState = { type: 'all', field: 'all', q: '', raw: '' };
+    var catState = { type: 'all', field: 'all', group: 'all', q: '', raw: '' };
     var catComposing = false;
     var catTimer = 0;
 
@@ -919,6 +920,14 @@
       content: { ko: '자동화·콘텐츠', en: 'Automation & content' },
       tools: { ko: '개발·도구', en: 'Dev & tools' },
       edu: { ko: '교육·출판', en: 'Education & publishing' }
+    };
+    var CAT_GROUP = {
+      all: { ko: '전체 5군', en: 'All five' },
+      g1: { ko: 'G1 발굴', en: 'G1 Discovery' },
+      g2: { ko: 'G2 망분리 워크벤치', en: 'G2 Workbench' },
+      g3: { ko: 'G3 교육·미디어', en: 'G3 Teaching & media' },
+      g4: { ko: 'G4 개발 유틸', en: 'G4 Utilities' },
+      g5: { ko: 'G5 허브', en: 'G5 Hub' }
     };
     var CAT_TYPE = {
       mcp: { ko: 'MCP·에이전트', en: 'MCP · agents' },
@@ -954,6 +963,14 @@
       var slot = b.querySelector('.cat-count');
       if (slot) slot.textContent = n;
     });
+    catGroupFilters.forEach(function (b) {
+      var key = b.getAttribute('data-cat-group');
+      var n = key === 'all' ? catCards.length : catCards.filter(function (c) {
+        return c.getAttribute('data-group') === key;
+      }).length;
+      var slot = b.querySelector('[data-group-count]');
+      if (slot) slot.textContent = n;
+    });
 
     function applyCat() {
       var lg = root.getAttribute('data-lang') === 'en' ? 'en' : 'ko';
@@ -961,6 +978,7 @@
       var shown = 0;
       catCards.forEach(function (c, i) {
         var on = (catState.field === 'all' || c.getAttribute('data-field') === catState.field) &&
+                 (catState.group === 'all' || c.getAttribute('data-group') === catState.group) &&
                  (catState.type === 'all' || c.getAttribute('data-cat') === catState.type) &&
                  (!q || (catHay[lg][i] || '').indexOf(q) >= 0);
         if (on) { c.removeAttribute('hidden'); shown++; }
@@ -973,6 +991,9 @@
       catTypeFilters.forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-filter') === catState.type));
       });
+      catGroupFilters.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-group') === catState.group));
+      });
 
       if (catClear) catClear.hidden = !q;
       if (catSearch) {
@@ -980,7 +1001,7 @@
         if (ph) catSearch.setAttribute('placeholder', ph);
       }
 
-      var active = catState.field !== 'all' || catState.type !== 'all' || !!q;
+      var active = catState.field !== 'all' || catState.group !== 'all' || catState.type !== 'all' || !!q;
       if (catNone) {
         var noneType = catNone.querySelector('[data-none="type"]');
         var noneFilter = catNone.querySelector('[data-none="filter"]');
@@ -1013,6 +1034,7 @@
           catStatus.appendChild(lead);
 
           var parts = [];
+          if (catState.group !== 'all') parts.push((CAT_GROUP[catState.group] || {})[lg] || catState.group);
           if (catState.field !== 'all') parts.push((CAT_FIELD[catState.field] || {})[lg] || catState.field);
           if (catState.type !== 'all') parts.push((CAT_TYPE[catState.type] || {})[lg] || catState.type);
           if (q) parts.push('‘' + catState.raw + '’');
@@ -1028,6 +1050,7 @@
           reset.textContent = lg === 'en' ? 'Clear filters' : '필터 초기화';
           reset.addEventListener('click', function () {
             catState.field = 'all';
+            catState.group = 'all';
             catState.type = 'all';
             catState.q = '';
             catState.raw = '';
@@ -1058,6 +1081,12 @@
     catTypeFilters.forEach(function (b) {
       b.addEventListener('click', function () {
         catState.type = b.getAttribute('data-cat-filter');
+        applyCat();
+      });
+    });
+    catGroupFilters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        catState.group = b.getAttribute('data-cat-group');
         applyCat();
       });
     });
