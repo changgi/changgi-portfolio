@@ -647,7 +647,7 @@
 
     if ((!opts || opts.history !== false) && history.replaceState) {
       try {
-        history.replaceState(null, '', location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash);
+        history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash);
       } catch (e) {}
     }
 

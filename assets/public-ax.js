@@ -84,7 +84,7 @@
     try { localStorage.setItem('song-lang', lang); } catch (e) {}
     if ((!opts || opts.history !== false) && window.history && history.replaceState) {
       try {
-        history.replaceState(null, '', location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash);
+        history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash);
       } catch (e) {}
     }
     syncTheme();

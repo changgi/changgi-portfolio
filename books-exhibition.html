@@ -36,7 +36,16 @@
     var q = location.search.match(/[?&]lang=(en|ko)\b/);
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
-    var lang = q ? q[1] : (saved === 'en' ? 'en' : 'ko');
+    /* 둘 다 없으면 접속 환경으로 정한다 — 시간대가 Asia/Seoul 이거나 브라우저 언어가 ko* 면
+       한국어, 그 외(해외 시간대 + 비한국어 브라우저)면 영어. 외부 요청 없음. */
+    var lang = q ? q[1] : (saved === 'en' || saved === 'ko') ? saved : (function () {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        var nl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) return 'ko';
+      } catch (e) {}
+      return 'en';
+    })();
     /* ?lang=en 링크로 들어온 언어를 저장한다 — 다음 페이지에서도 영어가 이어진다 */
     if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
     document.documentElement.setAttribute('data-lang', lang);

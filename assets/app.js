@@ -167,7 +167,7 @@
     try { localStorage.setItem('song-lang', lang); } catch (e) {}
     if (opts && opts.history !== false && window.history && history.replaceState) {
       try {
-        var url = location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash;
+        var url = location.pathname + '?lang=' + lang + location.hash;
         history.replaceState(null, '', url);
       } catch (e) {}
     }

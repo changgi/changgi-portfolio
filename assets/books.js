@@ -33,7 +33,15 @@
     if (ogd) ogd.setAttribute('content', META[l].desc);
     var ogl = document.querySelector('meta[property="og:locale"]');
     if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'ko_KR');
-    if (!opts || opts.store !== false) { try { localStorage.setItem('song-lang', l); } catch (e) {} }
+    if (!opts || opts.store !== false) {
+      try { localStorage.setItem('song-lang', l); } catch (e) {}
+      /* 직접 고른 언어를 URL 에도 남긴다 — 해외에서도 링크·북마크가 같은 언어로 열린다 */
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', l);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
   }
 
   /* ?lang=en 으로 들어왔을 때 단추 상태·탭 이름도 그 언어로 맞춘다 */
