@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 62점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 64점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -81,7 +81,9 @@
       ['fieldwalk', 'https://changgi.github.io/fieldwalk/', '답사 동선 2-opt', 'survey route, 2-opt'],
       ['proofmark', 'https://changgi.github.io/proofmark/', '원고 정합 교정대', 'manuscript consistency'],
       ['vaultcheck', 'https://changgi.github.io/vaultcheck/', '노트 연결 지도 8신호', 'note vault map, 8 signals'],
-      ['chartcheck', 'https://changgi.github.io/chartcheck/', '표→그래프 적합 8신호', 'table to chart, 8 signals']
+      ['chartcheck', 'https://changgi.github.io/chartcheck/', '표→그래프 적합 8신호', 'table to chart, 8 signals'],
+      ['auditrail', 'https://changgi.github.io/auditrail/', '접속기록 월 점검 8신호', 'access-log review, 8 signals'],
+      ['rightmark', 'https://changgi.github.io/rightmark/', '게재 권리·출처 8신호', 'rights and provenance, 8 signals']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
