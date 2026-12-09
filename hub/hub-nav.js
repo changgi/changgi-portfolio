@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 88점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 92점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -107,7 +107,11 @@
       ['sunset', 'https://changgi.github.io/sunset/', '보유기간 만료·파기 도래 8신호', 'retention expiry, 8 signals'],
       ['plaincheck', 'https://changgi.github.io/plaincheck/', '공문 문장·피동·번역투 8신호', 'official prose, 8 signals'],
       ['scanproof', 'https://changgi.github.io/scanproof/', '촬영 납품 해상도·판독 검수', 'scan delivery, 4 axes'],
-      ['mend', 'https://changgi.github.io/mend/', '보존 손상 심도·면적 4축 등급', 'condition damage, 4 axes']
+      ['mend', 'https://changgi.github.io/mend/', '보존 손상 심도·면적 4축 등급', 'condition damage, 4 axes'],
+      ['eracheck', 'https://changgi.github.io/eracheck/', '연호·간지·음력 날짜 판독', 'era, ganzhi, lunar dates'],
+      ['anoncheck', 'https://changgi.github.io/anoncheck/', '재식별·k-익명성 4축 판정', 're-identification, k'],
+      ['lineage', 'https://changgi.github.io/lineage/', '판본 계보·최종본 판정', 'version lineage, final'],
+      ['metricfit', 'https://changgi.github.io/metricfit/', '성과지표 측정 가능성 8신호', 'measurable indicators']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
