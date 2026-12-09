@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 102점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 106점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -3412,6 +3412,154 @@
       },
       "evidence": {
         "tests": "node --test — 11 passed (2026-12-09)",
+        "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "findaid",
+      "title": {
+        "ko": "Findaid — 이 목록은 기록을 찾아갈 수 있게 하는가",
+        "en": "Findaid — can this finding aid lead anyone to the records?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/findaid/",
+      "repo": "changgi/findaid",
+      "summary": {
+        "ko": "다계층 기록물 기술(목록)을 여덟 신호로 견주어 기록을 찾아갈 수 없는 행을 짚는다.",
+        "en": "Weighs a multi-level finding aid on eight signals and marks the rows no one can be led to."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "node --test — 21 passed (2026-12-09)",
+        "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "approvalcheck",
+      "title": {
+        "ko": "Approvalcheck — 이 결재는 순서대로 갔나",
+        "en": "Approvalcheck — did this approval follow its order?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/approvalcheck/",
+      "repo": "changgi/approvalcheck",
+      "summary": {
+        "ko": "결재 대장을 여덟 신호로 견주어 결재선이 끊긴 문서와 책임 공백을 행 번호로 짚는다.",
+        "en": "Weighs an approval ledger on eight signals and marks each document whose line broke."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "node --test — 21 passed (2026-12-09)",
+        "gate": "Playwright 34/34 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "rota",
+      "title": {
+        "ko": "Rota — 이 당직표는 지켜질 수 있는가",
+        "en": "Rota — can this duty roster be kept?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/rota/",
+      "repo": "changgi/rota",
+      "summary": {
+        "ko": "당직·교대 근무표를 여덟 신호로 견주어 지켜지지 않을 자리를 행 번호로 짚는다.",
+        "en": "Weighs a duty roster on eight signals and marks each place it cannot be kept."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "node --test — 21 passed (2026-12-09)",
+        "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "recert",
+      "title": {
+        "ko": "Recert — 이 이수는 아직 유효한가",
+        "en": "Recert — is this training still valid?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/recert/",
+      "repo": "changgi/recert",
+      "summary": {
+        "ko": "법정교육·자격 이수 대장을 여덟 신호로 견주어 만료된 자격과 빈 과정을 짚는다.",
+        "en": "Weighs a training ledger on eight signals and marks lapsed certificates and empty courses."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 22
+      },
+      "evidence": {
+        "tests": "node --test — 22 passed (2026-12-09)",
         "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
       }
     }
