@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 84개 라이브 주소
+# changgi.archives.ai.kr 전시장 88개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -92,3 +92,7 @@
 82 https://changgi.github.io/sampler/                                     # sampler · 표본 설계·층 배분·추출 재현성 (12.09 추가)
 83 https://changgi.github.io/lifeboat/                                    # lifeboat · 필수 기록물 재해 대비 8신호 (12.09 추가)
 84 https://changgi.github.io/sampleplan/                                  # sampleplan · 층별 표본검사 설계·검사 여력 (12.09 추가)
+85 https://changgi.github.io/sunset/                                      # sunset · 보유기간 만료·파기 도래 8신호 (12.09 추가)
+86 https://changgi.github.io/plaincheck/                                  # plaincheck · 공문 문장·피동·번역투 8신호 (12.09 추가)
+87 https://changgi.github.io/scanproof/                                   # scanproof · 촬영 납품 해상도·판독 4축 (12.09 추가)
+88 https://changgi.github.io/mend/                                        # mend · 보존 손상 심도·면적 4축 등급 (12.09 추가)

@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 84점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 88점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2747,6 +2747,154 @@
       "evidence": {
         "tests": "node --test — 17 passed (2026-12-09)",
         "gate": "Playwright 40/40 · 라이브 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sunset",
+      "title": {
+        "ko": "Sunset — 보유기간이 끝난 자료가 남아 있는가",
+        "en": "Sunset — has the day passed?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sunset/",
+      "repo": "changgi/sunset",
+      "summary": {
+        "ko": "개인정보 처리 대장에서 보유기간 만료·파기 도래 업무·도래 건수와 해별 시간축을 여덟 신호로 판정한다.",
+        "en": "Judges a privacy ledger for expired retention and destruction that is due."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 19
+      },
+      "evidence": {
+        "tests": "vitest — 19 passed (2026-12-09)",
+        "gate": "Playwright 35/35 · 라이브 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "plaincheck",
+      "title": {
+        "ko": "Plaincheck — 이 문장은 읽히는가",
+        "en": "Plaincheck — will this sentence be read?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/plaincheck/",
+      "repo": "changgi/plaincheck",
+      "summary": {
+        "ko": "공문·보도자료의 문장 길이·피동·번역투·어려운 말·약어·수치를 여덟 신호로 짚고 쉬운 말을 대조한다.",
+        "en": "Marks long, passive, translated and hard-worded sentences in official prose on eight signals."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 17
+      },
+      "evidence": {
+        "tests": "vitest — 17 passed (2026-12-09)",
+        "gate": "Playwright 37/37 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "scanproof",
+      "title": {
+        "ko": "Scanproof — 찍었다고 끝이 아니다",
+        "en": "Scanproof — a shot is not the end of it"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/scanproof/",
+      "repo": "changgi/scanproof",
+      "summary": {
+        "ko": "디지털화 촬영 대장에서 유효 해상도·색심도·기울기·여백·판독률·면 누락을 면마다 검수하고 재촬영 목록을 만든다.",
+        "en": "Inspects a digitisation ledger for effective resolution, depth, skew and legibility."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 23
+      },
+      "evidence": {
+        "tests": "vitest — 23 passed (2026-12-09)",
+        "gate": "Playwright 39/39 · 라이브 23/23 (2026-12-09)"
+      }
+    },
+    {
+      "id": "mend",
+      "title": {
+        "ko": "Mend — 손상은 등급으로 말한다",
+        "en": "Mend — damage speaks in grades"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/mend/",
+      "repo": "changgi/mend",
+      "summary": {
+        "ko": "보존 상태 조사 대장에서 손상 심도·면적·진행 중 위험·보수 이력을 견주어 등급과 보수 순서를 세운다.",
+        "en": "Grades damage depth, extent and running risk in a condition survey and orders the repairs."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 18
+      },
+      "evidence": {
+        "tests": "vitest — 18 passed (2026-12-09)",
+        "gate": "Playwright 41/41 · 라이브 22/22 (2026-12-09)"
       }
     }
   ]

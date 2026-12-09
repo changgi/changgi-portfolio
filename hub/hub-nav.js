@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 84점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 88점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -103,7 +103,11 @@
       ['openclock', 'https://changgi.github.io/openclock/', '정보공개 청구 기한·연장 10일', 'disclosure clock, 10 days'],
       ['sampler', 'https://changgi.github.io/sampler/', '표본 설계·배분·재현성 판정', 'sample design, allocation'],
       ['lifeboat', 'https://changgi.github.io/lifeboat/', '필수 기록물 재해 대비 8신호', 'vital records, 8 signals'],
-      ['sampleplan', 'https://changgi.github.io/sampleplan/', '층별 표본검사 설계·여력', 'sample plan, capacity']
+      ['sampleplan', 'https://changgi.github.io/sampleplan/', '층별 표본검사 설계·여력', 'sample plan, capacity'],
+      ['sunset', 'https://changgi.github.io/sunset/', '보유기간 만료·파기 도래 8신호', 'retention expiry, 8 signals'],
+      ['plaincheck', 'https://changgi.github.io/plaincheck/', '공문 문장·피동·번역투 8신호', 'official prose, 8 signals'],
+      ['scanproof', 'https://changgi.github.io/scanproof/', '촬영 납품 해상도·판독 검수', 'scan delivery, 4 axes'],
+      ['mend', 'https://changgi.github.io/mend/', '보존 손상 심도·면적 4축 등급', 'condition damage, 4 axes']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
