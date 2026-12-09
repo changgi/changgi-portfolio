@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 80점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 84점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -99,7 +99,11 @@
       ['recode', 'https://changgi.github.io/recode/', '깨진 한글 복원·손실 표시 3유형', 'broken Hangul, 3 damage types'],
       ['formatcheck', 'https://changgi.github.io/formatcheck/', '이관 포맷 위험 5등급', 'transfer format risk, 5 grades'],
       ['metafit', 'https://changgi.github.io/metafit/', '이관 목록 규격 검증 8신호', 'transfer list schema, 8 signals'],
-      ['shelfplan', 'https://changgi.github.io/shelfplan/', '서가 수용·포화 연도 8신호', 'shelf capacity, 8 signals']
+      ['shelfplan', 'https://changgi.github.io/shelfplan/', '서가 수용·포화 연도 8신호', 'shelf capacity, 8 signals'],
+      ['openclock', 'https://changgi.github.io/openclock/', '정보공개 청구 기한·연장 10일', 'disclosure clock, 10 days'],
+      ['sampler', 'https://changgi.github.io/sampler/', '표본 설계·배분·재현성 판정', 'sample design, allocation'],
+      ['lifeboat', 'https://changgi.github.io/lifeboat/', '필수 기록물 재해 대비 8신호', 'vital records, 8 signals'],
+      ['sampleplan', 'https://changgi.github.io/sampleplan/', '층별 표본검사 설계·여력', 'sample plan, capacity']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

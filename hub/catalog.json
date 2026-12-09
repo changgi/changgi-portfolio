@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 80점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 84점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2599,6 +2599,154 @@
       "evidence": {
         "tests": "vitest — 21 passed (2026-12-09)",
         "gate": "Playwright 40/40 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "openclock",
+      "title": {
+        "ko": "Openclock — 정보공개 청구의 법정 시계",
+        "en": "Openclock — the statutory clock on disclosure requests"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/openclock/",
+      "repo": "changgi/openclock",
+      "summary": {
+        "ko": "정보공개 청구 대장에서 10일·연장·통지 기한을 세어 오늘 할 일과 지연을 가린다.",
+        "en": "Counts the ten-day decision clock, extensions and notices from a disclosure ledger."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 23
+      },
+      "evidence": {
+        "tests": "vitest — 23 passed (2026-12-09)",
+        "gate": "Playwright 40/40 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sampler",
+      "title": {
+        "ko": "Sampler — 표본은 대표를 증명한다",
+        "en": "Sampler — a sample proves it represents"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sampler/",
+      "repo": "changgi/sampler",
+      "summary": {
+        "ko": "층별 표본 설계의 필요 표본·배분·추출 재현성을 가려 표본이 대표하는 범위를 밝힌다.",
+        "en": "Recomputes the required sample, stratum allocation and draw reproducibility."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 22
+      },
+      "evidence": {
+        "tests": "vitest — 22 passed (2026-12-09)",
+        "gate": "Playwright 41/41 · 라이브 22/22 (2026-12-09)"
+      }
+    },
+    {
+      "id": "lifeboat",
+      "title": {
+        "ko": "Lifeboat — 재해가 와도 남는 기록",
+        "en": "Lifeboat — what survives a disaster"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/lifeboat/",
+      "repo": "changgi/lifeboat",
+      "summary": {
+        "ko": "필수 기록물의 이중 보관·분리·복구 목표·매체를 여덟 신호로 판정하고 복구 순서를 세운다.",
+        "en": "Judges vital records on eight signals and builds the disaster-day recovery queue."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 16
+      },
+      "evidence": {
+        "tests": "node --test — 16 passed (2026-12-09)",
+        "gate": "Playwright 37/37 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sampleplan",
+      "title": {
+        "ko": "Sampleplan — 몇 건을 뽑아야 하나",
+        "en": "Sampleplan — how many should you check"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sampleplan/",
+      "repo": "changgi/sampleplan",
+      "summary": {
+        "ko": "층별 모집단에서 표본 크기·배분·추출 번호를 계산하고 검사 여력까지 여덟 신호로 판정한다.",
+        "en": "Computes sample size, allocation and draw numbers, and judges whether the plan is inspectable."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 17
+      },
+      "evidence": {
+        "tests": "node --test — 17 passed (2026-12-09)",
+        "gate": "Playwright 40/40 · 라이브 19/19 (2026-12-09)"
       }
     }
   ]
