@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증빙 갤러리 — 수료·자격·경력·저서·작품 34점 · 송창기</title>
+<meta name="description" content="수료증·자격증, 경력·학력, 저서 10권, 작품 — 송창기의 증거를 한 벽에 건 통합 갤러리. 분류로 걸러 보고 카드를 누르면 원본 크기로 열립니다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/gallery.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/gallery.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/gallery.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://changgi.archives.ai.kr/gallery.html">
+<meta name="theme-color" content="#14110f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="송창기 — 기록관리 × AI">
+<meta property="og:title" content="증빙 갤러리 — 수료·자격·경력·저서·작품 34점">
+<meta property="og:description" content="수료증과 자격증, 경력과 학력, 저서 열 권, 작품 — 한 벽에 건 증거.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/gallery.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/og.png">
+<link rel="preload" href="assets/fonts/noto-sans-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/exhibit.css">
+<script>
+/* 언어는 그리기 전에 정한다: ?lang=en|ko → 저장값 → 접속 환경 (메인과 같은 song-lang 키) */
+(function () {
+  try {
+    var q = location.search.match(/[?&]lang=(en|ko)\b/);
+    var saved = null;
+    try { saved = localStorage.getItem('song-lang'); } catch (e) {}
+    var lang = q ? q[1] : (saved === 'en' || saved === 'ko') ? saved : (function () {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        var nl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) return 'ko';
+      } catch (e) {}
+      return 'en';
+    })();
+    if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "증빙 갤러리 — 수료·자격·경력·저서·작품",
+  "description": "수료증·자격증, 경력·학력, 저서 열 권, 작품을 한 벽에 건 통합 갤러리.",
+  "url": "https://changgi.archives.ai.kr/gallery.html",
+  "inLanguage": ["ko", "en"],
+  "author": {"@type": "Person", "name": "송창기", "alternateName": "Song Chang-gi", "url": "https://changgi.archives.ai.kr/"},
+  "isPartOf": {"@type": "WebSite", "name": "송창기 — 기록관리 × AI", "url": "https://changgi.archives.ai.kr/"},
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 34,
+    "itemListElement": [
+      {"@type": "CreativeWork", "name": "수료·자격증 8점"},
+      {"@type": "CreativeWork", "name": "경력·학력 아카이브 카드 7점"},
+      {"@type": "Book", "name": "저서 5종·10권"},
+      {"@type": "CreativeWork", "name": "작품 9점"}
+    ]
+  }
+}
+</script>
+<style>
+/* ── 증빙 갤러리 (gallery.html) ───────────────────────────── */
+.gal-hero{padding:clamp(46px,6vw,86px) 0 clamp(24px,3.2vw,38px)}
+.gal-eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 10.5px/1 var(--mono);
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.gal-eyebrow i{width:26px;height:1px;background:var(--gold);display:block}
+.gal-hero h1{margin-top:16px;font:700 clamp(34px,5.2vw,64px)/1.05 var(--serif);letter-spacing:-.032em}
+.gal-hero h1 em{font-style:normal;color:var(--gold)}
+.gal-lede{margin-top:18px;max-width:760px;font-size:clamp(15px,1.1vw,16px);line-height:1.8;color:var(--ink2)}
+.gal-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gal-cta .btn{min-height:46px}
+.gal-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line2);
+  border:1px solid var(--line2);margin-top:clamp(22px,3vw,34px)}
+.gal-facts>div{background:var(--bg);padding:14px 16px 15px}
+.gal-facts b{display:block;font:600 clamp(19px,2.2vw,27px)/1.1 var(--serif);color:var(--gold)}
+.gal-facts span{display:block;margin-top:5px;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.gal-shot{position:relative;display:block;width:100%;padding:0;aspect-ratio:8/5;min-height:44px;
+  background:radial-gradient(120% 100% at 50% 0%,#1b1714 0%,#0c0a09 78%);overflow:hidden;
+  border-bottom:1px solid var(--line2);cursor:zoom-in}
+.gal-shot img{width:100%;height:100%;object-fit:contain;display:block;
+  transition:transform .22s var(--ease)}
+.gal-card:hover .gal-shot img{transform:scale(1.018)}
+.gal-card:focus-within .gal-shot img{transform:scale(1.018)}
+.gal-card{transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.gal-card:hover{border-color:var(--line)}
+.gal-card .sg-body h3{font-size:16px}
+.gal-card .sg-tag{font-size:11px;letter-spacing:.11em}
+.gal-card .sg-meta{font-size:13px;line-height:1.6;color:var(--ink2)}
+.gal-note{margin-top:clamp(22px,3vw,34px);padding:18px 20px;border:1px solid var(--line2);
+  background:var(--card);font-size:16px;line-height:1.85;color:var(--ink2)}
+.gal-note b{color:var(--ink);font-weight:600}
+.gal-jump{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.gal-jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;
+  border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--ink2);
+  transition:border-color .28s var(--ease),color .28s var(--ease)}
+.gal-jump a:hover{border-color:var(--gold);color:var(--gold)}
+.gal-wall-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:18px}
+.gal-wall-head h2{font:600 clamp(20px,2.2vw,26px)/1.3 var(--serif)}
+.gal-wall-head p{font-size:16px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .gal-shot img,.gal-card,.gal-jump a{transition:none}
+  .gal-card:hover .gal-shot img,.gal-card:focus-within .gal-shot img{transform:none}
+}
+@media (max-width:900px){
+  .gal-facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .gal-hero h1{font-size:clamp(30px,8.6vw,40px)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="i-ko">본문으로 바로 가기</span><span class="i-en">Skip to content</span></a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="송창기 — 처음으로">
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
+      <span class="brand-text"><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span><em><span class="i-ko">기록관리 × AI</span><span class="i-en">Records × AI</span></em></span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="주요 페이지">
+      <a href="index.html#catalog"><span class="i-ko">전시장</span><span class="i-en">Gallery</span></a>
+      <a href="index.html#career"><span class="i-ko">이력</span><span class="i-en">Career</span></a>
+      <a href="index.html#credentials"><span class="i-ko">자격</span><span class="i-en">Credentials</span></a>
+      <a href="index.html#books"><span class="i-ko">저서</span><span class="i-en">Books</span></a>
+      <a href="gallery.html" aria-current="page"><span class="i-ko">증빙 갤러리</span><span class="i-en">Evidence gallery</span></a>
+      <a href="index.html#submissions"><span class="i-ko">지원 증빙</span><span class="i-en">Submissions</span></a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang-toggle" role="group" id="langToggle" aria-label="Language">
+        <button type="button" data-lang-set="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="밝은 화면으로 전환" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      </button>
+      <a class="btn btn-gold btn-sm" href="index.html#contact"><span class="i-ko">의뢰하기</span><span class="i-en">Enquire</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="gal-hero">
+    <div class="wrap">
+      <p class="gal-eyebrow"><i aria-hidden="true"></i><span class="i-ko">증빙 갤러리 · EVIDENCE</span><span class="i-en">Evidence gallery</span></p>
+      <h1><span class="i-ko">수료증에서 작품까지,<br><em>한 벽에 겁니다.</em></span><span class="i-en">From certificates to works —<br><em>hung on one wall.</em></span></h1>
+      <p class="gal-lede"><span class="i-ko">수료증과 자격증, 경력과 학력, 저서 열 권, 그리고 작품. 흩어져 있던 증거를 같은 크기로 걸어 한눈에 견주게 했습니다. 카드를 누르면 원본 크기로 열리고, 위의 분류로 걸러 볼 수 있습니다.</span><span class="i-en">Certificates and credentials, career and education, ten volumes, and works — every piece of evidence hung at the same size so they can be seen together. Press a card to open it full size, or filter by kind.</span></p>
+      <div class="gal-cta">
+        <a class="btn btn-gold" href="index.html#credentials"><span class="i-ko">자격 섹션에서 자세히</span><span class="i-en">Credentials in detail</span></a>
+        <a class="btn btn-line" href="books.html"><span class="i-ko">저서 10권 미리보기</span><span class="i-en">Ten volumes, previewed</span></a>
+      </div>
+      <div class="gal-facts">
+        <div><b>34</b><span class="i-ko">증빙 카드</span><span class="i-en">cards</span></div>
+        <div><b>5</b><span class="i-ko">분류</span><span class="i-en">kinds</span></div>
+        <div><b>8</b><span class="i-ko">수료 기관</span><span class="i-en">providers</span></div>
+        <div><b>2026.12.10</b><span class="i-ko">실측 갱신</span><span class="i-en">measured</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wall">
+    <div class="wrap">
+      <div class="gal-wall-head">
+        <h2><span class="i-ko">벽 — 분류로 걸러 보기</span><span class="i-en">The wall — filter by kind</span></h2>
+        <p><span class="i-ko">카드를 누르면 크게 열립니다 · ← → 이동 · ESC 닫기</span><span class="i-en">Press a card to enlarge · ← → to move · ESC to close</span></p>
+      </div>
+
+      <div class="sg-filters" role="group" aria-label="증빙 분류">
+        <button class="sg-filter" type="button" data-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="sg-count" data-count="all">34</span></button>
+        <button class="sg-filter" type="button" data-filter="cred" aria-pressed="false"><span class="i-ko">수료·자격증</span><span class="i-en">Certificates</span><span class="sg-count" data-count="cred">8</span></button>
+        <button class="sg-filter" type="button" data-filter="career" aria-pressed="false"><span class="i-ko">경력·학력</span><span class="i-en">Career &amp; education</span><span class="sg-count" data-count="career">7</span></button>
+        <button class="sg-filter" type="button" data-filter="books" aria-pressed="false"><span class="i-ko">저서</span><span class="i-en">Books</span><span class="sg-count" data-count="books">10</span></button>
+        <button class="sg-filter" type="button" data-filter="works" aria-pressed="false"><span class="i-ko">작품</span><span class="i-en">Works</span><span class="sg-count" data-count="works">9</span></button>
+      </div>
+
+      <div class="sg-grid" id="galleryGrid">
+
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/openai-ai-foundations.webp" data-w="1600" data-h="910" aria-label="OpenAI Academy 「AI Foundations」 공개 검증 화면 — Chang-gi Song 이름으로 2026년 12월 9일 발급된 배지 — 확대 보기">
+          <img src="assets/img/credentials/openai-ai-foundations-card.webp" srcset="assets/img/credentials/openai-ai-foundations-card.webp 800w, assets/img/credentials/openai-ai-foundations.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="455" alt="OpenAI Academy 「AI Foundations」 공개 검증 화면 — Chang-gi Song 이름으로 2026년 12월 9일 발급된 배지" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">OpenAI Academy · 2026.12.09</span><span class="i-en">OpenAI Academy · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">AI Foundations</span><span class="i-en">AI Foundations</span></h3>
+          <div class="sg-meta"><span class="i-ko">14레슨 · 평가 19/20 (95%) · 배지 2027.06까지</span><span class="i-en">14 lessons · assessment 19/20 (95%) · badge valid to Jun 2027</span></div>
+        <a class="sg-link" href="https://oaiacademy.credential.net/972fc599-3f41-40a4-9d90-a797b6bdd77b" target="_blank" rel="noopener"><span class="i-ko">공개 검증 — oaiacademy.credential.net</span><span class="i-en">Public verification</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/anthropic-ai-fluency.webp" data-w="1600" data-h="900" aria-label="Claude Academy 「AI Fluency: Framework and Foundations」 수료 배지 — Presented to Chang-gi Song, 2026년 12월 9일 — 확대 보기">
+          <img src="assets/img/credentials/anthropic-ai-fluency-card.webp" srcset="assets/img/credentials/anthropic-ai-fluency-card.webp 800w, assets/img/credentials/anthropic-ai-fluency.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="Claude Academy 「AI Fluency: Framework and Foundations」 수료 배지 — Presented to Chang-gi Song, 2026년 12월 9일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Claude Academy · 2026.12.09</span><span class="i-en">Claude Academy · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">AI Fluency: Framework and Foundations</span><span class="i-en">AI Fluency: Framework and Foundations</span></h3>
+          <div class="sg-meta"><span class="i-ko">13레슨 · 퀴즈 10/10 · 검증 코드 8c99229f</span><span class="i-en">13 lessons · quiz 10/10 · code 8c99229f</span></div>
+        <a class="sg-link" href="https://academy.claude.com/verify/8c99229f8ceb20d9755b33f53578cb84" target="_blank" rel="noopener"><span class="i-ko">공개 검증 — academy.claude.com</span><span class="i-en">Public verification</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/google-skills-8-badges.webp" data-w="1600" data-h="932" aria-label="Google Skills 자격 화면 — Completions 8개, 누적 798 XP, 이미지 캡셔닝·이미지 생성·인코더-디코더 아키텍처 배지 — 확대 보기">
+          <img src="assets/img/credentials/google-skills-8-badges-card.webp" srcset="assets/img/credentials/google-skills-8-badges-card.webp 800w, assets/img/credentials/google-skills-8-badges.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="466" alt="Google Skills 자격 화면 — Completions 8개, 누적 798 XP, 이미지 캡셔닝·이미지 생성·인코더-디코더 아키텍처 배지" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Google Skills · 2026.12.09</span><span class="i-en">Google Skills · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">생성형 AI 배지 8개 · 798 XP</span><span class="i-en">Eight generative-AI badges</span></h3>
+          <div class="sg-meta"><span class="i-ko">퀴즈 8/8 만점 · 공개 프로필</span><span class="i-en">8/8 perfect quizzes · public profile</span></div>
+        <a class="sg-link" href="https://www.skills.google/public_profiles/bce8e56f-a60a-4b6a-bb5d-6c15b997cf75" target="_blank" rel="noopener"><span class="i-ko">공개 프로필 — skills.google</span><span class="i-en">Public profile</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/aws-skillbuilder-certificates.webp" data-w="1600" data-h="900" aria-label="AWS Skill Builder 수료증 아홉 장 — AI 비즈니스 전략가·Cloud Practitioner Essentials·생성형 AI 솔루션 개발·프롬프트 엔지니어링·Claude 프롬프트·머신러닝 기초·생성형 AI 기초·에이전틱 AI 퀴즈, 2026년 12월 9일 — 확대 보기">
+          <img src="assets/img/credentials/aws-skillbuilder-certificates-card.webp" srcset="assets/img/credentials/aws-skillbuilder-certificates-card.webp 800w, assets/img/credentials/aws-skillbuilder-certificates.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="AWS Skill Builder 수료증 아홉 장 — AI 비즈니스 전략가·Cloud Practitioner Essentials·생성형 AI 솔루션 개발·프롬프트 엔지니어링·Claude 프롬프트·머신러닝 기초·생성형 AI 기초·에이전틱 AI 퀴즈, 2026년 12월 9일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">AWS Skill Builder · 2026.12.09</span><span class="i-en">AWS Skill Builder · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">수료 과정 10 · 수료증 9장</span><span class="i-en">Ten courses, nine certificates</span></h3>
+          <div class="sg-meta"><span class="i-ko">본인 명의(Song Chang-gi) · 계정에서 확인</span><span class="i-en">In his own name · checked in the account</span></div>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/huggingface-4-certificates.webp" data-w="1600" data-h="1000" aria-label="Hugging Face 인증서 네 장 — Agents Course Unit 1, Certificate of Excellence(75.0%), The MCP Course Unit 1·Unit 3(100%), 모두 Chang-Gi Song 명의 — 확대 보기">
+          <img src="assets/img/credentials/huggingface-4-certificates-card.webp" srcset="assets/img/credentials/huggingface-4-certificates-card.webp 800w, assets/img/credentials/huggingface-4-certificates.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="Hugging Face 인증서 네 장 — Agents Course Unit 1, Certificate of Excellence(75.0%), The MCP Course Unit 1·Unit 3(100%), 모두 Chang-Gi Song 명의" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Hugging Face · 2026.12.09</span><span class="i-en">Hugging Face · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">수료증 4장 — Excellence · Agents · MCP</span><span class="i-en">Four certificates — Excellence · Agents · MCP</span></h3>
+          <div class="sg-meta"><span class="i-ko">최종 프로젝트 75.0% · 리더보드 #2007 · MCP Unit 3 100%</span><span class="i-en">Final project 75.0% · leaderboard #2007 · MCP Unit 3 at 100%</span></div>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/kaggle-3-certificates.webp" data-w="1600" data-h="900" aria-label="Kaggle Learn 인증서 세 장 — Intro to AI Ethics·Intro to Machine Learning·Intro to Programming, Chang-gi Song 명의, 2026년 12월 9일 — 확대 보기">
+          <img src="assets/img/credentials/kaggle-3-certificates-card.webp" srcset="assets/img/credentials/kaggle-3-certificates-card.webp 800w, assets/img/credentials/kaggle-3-certificates.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="Kaggle Learn 인증서 세 장 — Intro to AI Ethics·Intro to Machine Learning·Intro to Programming, Chang-gi Song 명의, 2026년 12월 9일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Kaggle Learn · 2026.12.09</span><span class="i-en">Kaggle Learn · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">인증서 3장 — AI Ethics · ML · Programming</span><span class="i-en">Three certificates — AI Ethics, ML, Programming</span></h3>
+          <div class="sg-meta"><span class="i-ko">공개 검증 — kaggle.com/learn/certification/changgisong</span><span class="i-en">Public verification — kaggle.com/learn/certification/changgisong</span></div>
+        <a class="sg-link" href="https://www.kaggle.com/learn/certification/changgisong/intro-to-ai-ethics" target="_blank" rel="noopener"><span class="i-ko">공개 검증 — kaggle.com</span><span class="i-en">Public verification</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/credentials/mslearn-profile.webp" data-w="1600" data-h="900" aria-label="Microsoft Learn 프로필 화면 — 배지 30개, 트로피 17개, 41,150 XP, 수준 7 — 확대 보기">
+          <img src="assets/img/credentials/mslearn-profile-card.webp" srcset="assets/img/credentials/mslearn-profile-card.webp 800w, assets/img/credentials/mslearn-profile.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="Microsoft Learn 프로필 화면 — 배지 30개, 트로피 17개, 41,150 XP, 수준 7" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Microsoft Learn</span><span class="i-en">Microsoft Learn</span></div>
+          <h3><span class="i-ko">배지 30 · 트로피 17 · 수준 7</span><span class="i-en">30 badges · 17 trophies · level 7</span></h3>
+          <div class="sg-meta"><span class="i-ko">41,150 XP · Azure·Copilot Studio·AI 거버넌스</span><span class="i-en">41,150 XP · Azure, Copilot Studio, AI governance</span></div>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="cred">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/ibm-skillsbuild-3-stickers.webp" data-w="1600" data-h="1000" aria-label="IBM SkillsBuild 디지털 스티커 세 장 — Foundations in Generative AI, Ethical Considerations for Generative AI, Introduction to Large Language Models — 확대 보기">
+          <img src="assets/img/gallery/ibm-skillsbuild-3-stickers-card.webp" srcset="assets/img/gallery/ibm-skillsbuild-3-stickers-card.webp 800w, assets/img/gallery/ibm-skillsbuild-3-stickers.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="IBM SkillsBuild 디지털 스티커 세 장 — Foundations in Generative AI, Ethical Considerations for Generative AI, Introduction to Large Language Models" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">IBM SkillsBuild · 2026.12.09</span><span class="i-en">IBM SkillsBuild · 9 Dec 2026</span></div>
+          <h3><span class="i-ko">디지털 스티커 3종</span><span class="i-en">Three digital stickers</span></h3>
+          <div class="sg-meta"><span class="i-ko">Generative AI 기초 · 윤리 · LLM · Credly 배지 발급 대기</span><span class="i-en">Gen AI foundations, ethics, LLMs · Credly badge pending</span></div>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-nak.webp" data-w="1600" data-h="1000" aria-label="국가기록원 — 현 직장 · 공업연구사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2017.03.06 — 현재 · 9년 9개월 · 기록관리교육센터(2023.05.22 —) 인공지능 담당 — 확대 보기">
+          <img src="assets/img/gallery/career-nak-card.webp" srcset="assets/img/gallery/career-nak-card.webp 800w, assets/img/gallery/career-nak.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="국가기록원 — 현 직장 · 공업연구사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2017.03.06 — 현재 · 9년 9개월 · 기록관리교육센터(2023.05.22 —) 인공지능 담당" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 현 직장 · 공업연구사</span><span class="i-en">Archive card · 공업연구사</span></div>
+          <h3><span class="i-ko">국가기록원</span><span class="i-en">National Archives of Korea</span></h3>
+          <div class="sg-meta"><span class="i-ko">2017.03.06 — 현재 · 9년 9개월 · 기록관리교육센터(2023.05.22 —) 인공지능 담당</span><span class="i-en">6 Mar 2017 — now · 9 yrs 9 mo · AI, Records Education Center (since 22 May 2023)</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-copyright.webp" data-w="1600" data-h="1000" aria-label="한국저작권위원회 — 경력 · 주임(5급 상당). 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2014.08.04 — 2017.03.06 · 2년 7개월 — 확대 보기">
+          <img src="assets/img/gallery/career-copyright-card.webp" srcset="assets/img/gallery/career-copyright-card.webp 800w, assets/img/gallery/career-copyright.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="한국저작권위원회 — 경력 · 주임(5급 상당). 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2014.08.04 — 2017.03.06 · 2년 7개월" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 경력 · 주임(5급 상당)</span><span class="i-en">Archive card · 주임(5급 상당)</span></div>
+          <h3><span class="i-ko">한국저작권위원회</span><span class="i-en">Korea Copyright Commission</span></h3>
+          <div class="sg-meta"><span class="i-ko">2014.08.04 — 2017.03.06 · 2년 7개월</span><span class="i-en">4 Aug 2014 — 6 Mar 2017 · 2 yrs 7 mo</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-korea-univ.webp" data-w="1600" data-h="1000" aria-label="고려대학교 — 학력 · 공학석사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 임베디드소프트웨어 석사 2013.08 · 학위논문 공개(DBpia T13240386) — 확대 보기">
+          <img src="assets/img/gallery/career-korea-univ-card.webp" srcset="assets/img/gallery/career-korea-univ-card.webp 800w, assets/img/gallery/career-korea-univ.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="고려대학교 — 학력 · 공학석사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 임베디드소프트웨어 석사 2013.08 · 학위논문 공개(DBpia T13240386)" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 학력 · 공학석사</span><span class="i-en">Archive card · 공학석사</span></div>
+          <h3><span class="i-ko">고려대학교</span><span class="i-en">Korea University</span></h3>
+          <div class="sg-meta"><span class="i-ko">임베디드소프트웨어 석사 2013.08 · 학위논문 공개(DBpia T13240386)</span><span class="i-en">M.S. Embedded Software, Aug 2013 · thesis public (DBpia T13240386)</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-kunsan.webp" data-w="1600" data-h="1000" aria-label="군산대학교 — 학력 · 학사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 컴퓨터정보공학 · 영어영문학 · Tacoma Community College 연수(2009) — 확대 보기">
+          <img src="assets/img/gallery/career-kunsan-card.webp" srcset="assets/img/gallery/career-kunsan-card.webp 800w, assets/img/gallery/career-kunsan.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="군산대학교 — 학력 · 학사. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 컴퓨터정보공학 · 영어영문학 · Tacoma Community College 연수(2009)" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 학력 · 학사</span><span class="i-en">Archive card · 학사</span></div>
+          <h3><span class="i-ko">군산대학교</span><span class="i-en">Kunsan National University</span></h3>
+          <div class="sg-meta"><span class="i-ko">컴퓨터정보공학 · 영어영문학 · Tacoma Community College 연수(2009)</span><span class="i-en">Computer Information Engineering and English Language & Literature · Tacoma CC (2009)</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-lecture.webp" data-w="1600" data-h="1000" aria-label="기록융합 강연회 — 사업 · 직접 기획·운영. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2024.05 — 09 · 5회 · 수료 205명(계획 대비 1.7배) · 행안부 보도자료 — 확대 보기">
+          <img src="assets/img/gallery/career-lecture-card.webp" srcset="assets/img/gallery/career-lecture-card.webp 800w, assets/img/gallery/career-lecture.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="기록융합 강연회 — 사업 · 직접 기획·운영. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2024.05 — 09 · 5회 · 수료 205명(계획 대비 1.7배) · 행안부 보도자료" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 사업 · 직접 기획·운영</span><span class="i-en">Archive card · 직접 기획·운영</span></div>
+          <h3><span class="i-ko">기록융합 강연회</span><span class="i-en">Records Convergence Lectures</span></h3>
+          <div class="sg-meta"><span class="i-ko">2024.05 — 09 · 5회 · 수료 205명(계획 대비 1.7배) · 행안부 보도자료</span><span class="i-en">May–Sep 2024 · five sessions · 205 completions (1.7× plan) · MOIS press release</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-rms.webp" data-w="1600" data-h="1000" aria-label="RMS 실습교구 대학 개방 — 사업 · 직접 기획·운영. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2024.03 — 05 · 3기 88명 · 6개 기관 공동활용 · 행안부 보도자료 — 확대 보기">
+          <img src="assets/img/gallery/career-rms-card.webp" srcset="assets/img/gallery/career-rms-card.webp 800w, assets/img/gallery/career-rms.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="RMS 실습교구 대학 개방 — 사업 · 직접 기획·운영. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 2024.03 — 05 · 3기 88명 · 6개 기관 공동활용 · 행안부 보도자료" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 사업 · 직접 기획·운영</span><span class="i-en">Archive card · 직접 기획·운영</span></div>
+          <h3><span class="i-ko">RMS 실습교구 대학 개방</span><span class="i-en">RMS Lab Opened to Universities</span></h3>
+          <div class="sg-meta"><span class="i-ko">2024.03 — 05 · 3기 88명 · 6개 기관 공동활용 · 행안부 보도자료</span><span class="i-en">Mar–May 2024 · three cohorts, 88 students · six institutions · MOIS press release</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="career">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/career-awards.webp" data-w="1600" data-h="1000" aria-label="표창과 상 — 상훈. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 행정안전부 장관표창(2022.12.30) · NIA 우수상(2021.10.15) — 확대 보기">
+          <img src="assets/img/gallery/career-awards-card.webp" srcset="assets/img/gallery/career-awards-card.webp 800w, assets/img/gallery/career-awards.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="표창과 상 — 상훈. 공개 이력을 옮긴 포트폴리오 아카이브 카드(발급 기관의 증명서가 아님). 행정안전부 장관표창(2022.12.30) · NIA 우수상(2021.10.15)" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">아카이브 카드 · 상훈</span><span class="i-en">Archive card · 상훈</span></div>
+          <h3><span class="i-ko">표창과 상</span><span class="i-en">Honours</span></h3>
+          <div class="sg-meta"><span class="i-ko">행정안전부 장관표창(2022.12.30) · NIA 우수상(2021.10.15)</span><span class="i-en">Minister's commendation (30 Dec 2022) · NIA excellence award (15 Oct 2021)</span></div>
+        <a class="sg-link" href="index.html#career"><span class="i-ko">이력에서 보기</span><span class="i-en">See the career section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b1-ko-ai300.webp" data-w="480" data-h="768" aria-label="저서 표지 — 『AI, 300년 전의 일기를 펼치다』. 국문 · 116쪽 · 역사 교양 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b1-ko-ai300.webp" width="480" height="768" alt="저서 표지 — 『AI, 300년 전의 일기를 펼치다』. 국문 · 116쪽 · 역사 교양 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 국문</span><span class="i-en">Book · Korean</span></div>
+          <h3><span class="i-ko">『AI, 300년 전의 일기를 펼치다』</span><span class="i-en">AI Opens a Diary from 300 Years Ago</span></h3>
+          <div class="sg-meta"><span class="i-ko">국문 · 116쪽 · 역사 교양 · 부크크 심사 중</span><span class="i-en">Korean · 116 pp. · history · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b1-en-joseon.webp" data-w="480" data-h="768" aria-label="저서 표지 — The Secret Diaries of Old Joseon. 영문 · 140쪽 · Amazon KDP 판매 중 ($3.99) — 확대 보기">
+          <img src="assets/img/books/b1-en-joseon.webp" width="480" height="768" alt="저서 표지 — The Secret Diaries of Old Joseon. 영문 · 140쪽 · Amazon KDP 판매 중 ($3.99)" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 영문</span><span class="i-en">Book · English</span></div>
+          <h3><span class="i-ko">The Secret Diaries of Old Joseon</span><span class="i-en">The Secret Diaries of Old Joseon</span></h3>
+          <div class="sg-meta"><span class="i-ko">영문 · 140쪽 · Amazon KDP 판매 중 ($3.99)</span><span class="i-en">English · 140 pp. · live on Amazon KDP ($3.99)</span></div>
+        <a class="sg-link" href="https://www.amazon.com/dp/B0HVBWFRCX" target="_blank" rel="noopener"><span class="i-ko">Amazon KDP — Kindle</span><span class="i-en">Preview — books.html</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b2-ko-secretary.webp" data-w="480" data-h="768" aria-label="저서 표지 — 『내 책상 위 조용한 천재 비서』. 국문 · 84쪽 · 공공 AI 실무 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b2-ko-secretary.webp" width="480" height="768" alt="저서 표지 — 『내 책상 위 조용한 천재 비서』. 국문 · 84쪽 · 공공 AI 실무 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 국문</span><span class="i-en">Book · Korean</span></div>
+          <h3><span class="i-ko">『내 책상 위 조용한 천재 비서』</span><span class="i-en">A Quiet Genius on My Desk</span></h3>
+          <div class="sg-meta"><span class="i-ko">국문 · 84쪽 · 공공 AI 실무 · 부크크 심사 중</span><span class="i-en">Korean · 84 pp. · public-sector AI · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b2-en-zeroleak.webp" data-w="480" data-h="768" aria-label="저서 표지 — The Zero-Leak AI Playbook. 영문 · 96쪽 · Amazon KDP 판매 중 ($3.99) — 확대 보기">
+          <img src="assets/img/books/b2-en-zeroleak.webp" width="480" height="768" alt="저서 표지 — The Zero-Leak AI Playbook. 영문 · 96쪽 · Amazon KDP 판매 중 ($3.99)" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 영문</span><span class="i-en">Book · English</span></div>
+          <h3><span class="i-ko">The Zero-Leak AI Playbook</span><span class="i-en">The Zero-Leak AI Playbook</span></h3>
+          <div class="sg-meta"><span class="i-ko">영문 · 96쪽 · Amazon KDP 판매 중 ($3.99)</span><span class="i-en">English · 96 pp. · live on Amazon KDP ($3.99)</span></div>
+        <a class="sg-link" href="https://www.amazon.com/dp/B0HVBTM4DJ" target="_blank" rel="noopener"><span class="i-ko">Amazon KDP — Kindle</span><span class="i-en">Preview — books.html</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b3-ko-solo.webp" data-w="480" data-h="768" aria-label="저서 표지 — 『혼자서 28개 서비스를 만들었다』. 국문 · 66쪽 · 1인 개발 실전 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b3-ko-solo.webp" width="480" height="768" alt="저서 표지 — 『혼자서 28개 서비스를 만들었다』. 국문 · 66쪽 · 1인 개발 실전 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 국문</span><span class="i-en">Book · Korean</span></div>
+          <h3><span class="i-ko">『혼자서 28개 서비스를 만들었다』</span><span class="i-en">I Built 28 Services Alone</span></h3>
+          <div class="sg-meta"><span class="i-ko">국문 · 66쪽 · 1인 개발 실전 · 부크크 심사 중</span><span class="i-en">Korean · 66 pp. · solo shipping · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b3-en-solo.webp" data-w="480" data-h="768" aria-label="저서 표지 — Solo Ship. 영문 · 50쪽 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b3-en-solo.webp" width="480" height="768" alt="저서 표지 — Solo Ship. 영문 · 50쪽 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 영문</span><span class="i-en">Book · English</span></div>
+          <h3><span class="i-ko">Solo Ship</span><span class="i-en">Solo Ship</span></h3>
+          <div class="sg-meta"><span class="i-ko">영문 · 50쪽 · 부크크 심사 중</span><span class="i-en">English · 50 pp. · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b4-ko-airgap.webp" data-w="480" data-h="768" aria-label="저서 표지 — 『108만 건의 의심거래, AI로 30분』. 국문 · 76쪽 · 금융 컴플라이언스 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b4-ko-airgap.webp" width="480" height="768" alt="저서 표지 — 『108만 건의 의심거래, AI로 30분』. 국문 · 76쪽 · 금융 컴플라이언스 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 국문</span><span class="i-en">Book · Korean</span></div>
+          <h3><span class="i-ko">『108만 건의 의심거래, AI로 30분』</span><span class="i-en">1.08 Million Suspicious Trades in 30 Minutes</span></h3>
+          <div class="sg-meta"><span class="i-ko">국문 · 76쪽 · 금융 컴플라이언스 · 부크크 심사 중</span><span class="i-en">Korean · 76 pp. · financial compliance · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b4-en-airgap.webp" data-w="480" data-h="768" aria-label="저서 표지 — Air-Gapped Finance. 영문 · 52쪽 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b4-en-airgap.webp" width="480" height="768" alt="저서 표지 — Air-Gapped Finance. 영문 · 52쪽 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 영문</span><span class="i-en">Book · English</span></div>
+          <h3><span class="i-ko">Air-Gapped Finance</span><span class="i-en">Air-Gapped Finance</span></h3>
+          <div class="sg-meta"><span class="i-ko">영문 · 52쪽 · 부크크 심사 중</span><span class="i-en">English · 52 pp. · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b5-ko-mcp43.webp" data-w="480" data-h="768" aria-label="저서 표지 — 『43개 국가 기록을 내 AI 비서에게 연결하는 법』. 국문 · 68쪽 · 기록 연동 실무 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b5-ko-mcp43.webp" width="480" height="768" alt="저서 표지 — 『43개 국가 기록을 내 AI 비서에게 연결하는 법』. 국문 · 68쪽 · 기록 연동 실무 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 국문</span><span class="i-en">Book · Korean</span></div>
+          <h3><span class="i-ko">『43개 국가 기록을 내 AI 비서에게 연결하는 법』</span><span class="i-en">Connecting 43 National Archives to My AI Assistant</span></h3>
+          <div class="sg-meta"><span class="i-ko">국문 · 68쪽 · 기록 연동 실무 · 부크크 심사 중</span><span class="i-en">Korean · 68 pp. · records integration · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="books">
+        <button class="gal-shot" type="button" data-full="assets/img/books/b5-en-mcp43.webp" data-w="480" data-h="768" aria-label="저서 표지 — MCP in the Real World. 영문 · 46쪽 · 부크크 심사 중 — 확대 보기">
+          <img src="assets/img/books/b5-en-mcp43.webp" width="480" height="768" alt="저서 표지 — MCP in the Real World. 영문 · 46쪽 · 부크크 심사 중" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">저서 · 영문</span><span class="i-en">Book · English</span></div>
+          <h3><span class="i-ko">MCP in the Real World</span><span class="i-en">MCP in the Real World</span></h3>
+          <div class="sg-meta"><span class="i-ko">영문 · 46쪽 · 부크크 심사 중</span><span class="i-en">English · 46 pp. · at Bookk for review</span></div>
+        <a class="sg-link" href="books.html"><span class="i-ko">미리보기 — books.html</span><span class="i-en">Preview — books.html</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/bma-01-proposal.webp" data-w="1600" data-h="781" aria-label="비 마이 에이전트 공모전 제출 화면 — 필수 3건 완료, 접수번호 0381 — 확대 보기">
+          <img src="assets/img/submissions/bma-01-proposal-card.webp" srcset="assets/img/submissions/bma-01-proposal-card.webp 800w, assets/img/submissions/bma-01-proposal.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="390" alt="비 마이 에이전트 공모전 제출 화면 — 필수 3건 완료, 접수번호 0381" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">비 마이 에이전트 · 0381</span><span class="i-en">Be My Agent · 0381</span></div>
+          <h3><span class="i-ko">archive-tools — MCP 공모전 출품</span><span class="i-en">archive-tools — MCP competition entry</span></h3>
+          <div class="sg-meta"><span class="i-ko">2026.12.04 제출 · 접수번호 0381 · 기획서 25쪽 · 시연 4분 14초</span><span class="i-en">Filed 4 Dec 2026 · entry 0381 · 25-page proposal · 4 min 14 s demo</span></div>
+        <a class="sg-link" href="https://archive-tools-web.archives.ai.kr/presentation/" target="_blank" rel="noopener"><span class="i-ko">MCP 연결 안내</span><span class="i-en">MCP guide</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/codegeist-live-panel-1209.webp" data-w="1600" data-h="788" aria-label="Codegeist 제출용 Jira 라이브 패널 화면 — Provenance for Jira v2.1.0 — 확대 보기">
+          <img src="assets/img/submissions/codegeist-live-panel-1209-card.webp" srcset="assets/img/submissions/codegeist-live-panel-1209-card.webp 800w, assets/img/submissions/codegeist-live-panel-1209.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="394" alt="Codegeist 제출용 Jira 라이브 패널 화면 — Provenance for Jira v2.1.0" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">Codegeist 2026 · Devpost</span><span class="i-en">Codegeist 2026 · Devpost</span></div>
+          <h3><span class="i-ko">Provenance for Jira</span><span class="i-en">Provenance for Jira</span></h3>
+          <div class="sg-meta"><span class="i-ko">2026.12.09 제출 · v2.1.0 · Jira 안에서 보존·폐기를 해시 사슬로</span><span class="i-en">Filed 9 Dec 2026 · v2.1.0 · retention and disposition sealed by a hash chain inside Jira</span></div>
+        <a class="sg-link" href="index.html#submissions"><span class="i-ko">증빙 섹션에서 보기</span><span class="i-en">See the evidence section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/festa-01-final.webp" data-w="1600" data-h="1000" aria-label="바이브 코딩 페스타 작품 1 최종 저장 화면, 2026년 12월 7일 — 확대 보기">
+          <img src="assets/img/submissions/festa-01-final-card.webp" srcset="assets/img/submissions/festa-01-final-card.webp 800w, assets/img/submissions/festa-01-final.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="바이브 코딩 페스타 작품 1 최종 저장 화면, 2026년 12월 7일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">바이브 코딩 페스타 2026 · 작품 1</span><span class="i-en">Vibe Coding Festa 2026 · entry 1</span></div>
+          <h3><span class="i-ko">제출 저장 완료 · 마감일 최신판</span><span class="i-en">Final version saved on closing day</span></h3>
+          <div class="sg-meta"><span class="i-ko">2026.12.07 13:44 저장 · 마감 23:59</span><span class="i-en">Saved 7 Dec 2026 at 13:44 · closes 23:59</span></div>
+        <a class="sg-link" href="index.html#submissions"><span class="i-ko">증빙 섹션에서 보기</span><span class="i-en">See the evidence section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/festa-02-final.webp" data-w="1600" data-h="1000" aria-label="바이브 코딩 페스타 작품 2 최종 저장 화면, 2026년 12월 7일 — 확대 보기">
+          <img src="assets/img/submissions/festa-02-final-card.webp" srcset="assets/img/submissions/festa-02-final-card.webp 800w, assets/img/submissions/festa-02-final.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="바이브 코딩 페스타 작품 2 최종 저장 화면, 2026년 12월 7일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">바이브 코딩 페스타 2026 · 작품 2</span><span class="i-en">Vibe Coding Festa 2026 · entry 2</span></div>
+          <h3><span class="i-ko">제출 저장 완료 · 마감일 최신판</span><span class="i-en">Final version saved on closing day</span></h3>
+          <div class="sg-meta"><span class="i-ko">2026.12.07 13:43 저장 · 마감 23:59</span><span class="i-en">Saved 7 Dec 2026 at 13:43 · closes 23:59</span></div>
+        <a class="sg-link" href="index.html#submissions"><span class="i-ko">증빙 섹션에서 보기</span><span class="i-en">See the evidence section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/publicax-uc137.webp" data-w="1600" data-h="828" aria-label="공공AX 언컨퍼런스 참가번호 UC137 발제 화면 — 확대 보기">
+          <img src="assets/img/submissions/publicax-uc137-card.webp" srcset="assets/img/submissions/publicax-uc137-card.webp 800w, assets/img/submissions/publicax-uc137.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="공공AX 언컨퍼런스 참가번호 UC137 발제 화면" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">공공AX 언컨퍼런스 · UC137</span><span class="i-en">Public AX Unconference · UC137</span></div>
+          <h3><span class="i-ko">발제 2주제 — 경험 나눔 · 고민 상담</span><span class="i-en">Two talks — a field report and a clinic</span></h3>
+          <div class="sg-meta"><span class="i-ko">2026.12.18 13:00–18:00 · #t/56 · #t/58</span><span class="i-en">18 Dec 2026, 13:00–18:00 · #t/56 · #t/58</span></div>
+        <a class="sg-link" href="public-ax.html"><span class="i-ko">발제 허브 — public-ax.html</span><span class="i-en">Talk hub</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/film-shining-record-poster.webp" data-w="1024" data-h="1536" aria-label="《그 빛나는 기록》 AI 영화 공식 포스터(세로) — 2026년 11월 14일 — 확대 보기">
+          <img src="assets/img/gallery/film-shining-record-poster-card.webp" srcset="assets/img/gallery/film-shining-record-poster-card.webp 800w, assets/img/gallery/film-shining-record-poster.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="1200" alt="《그 빛나는 기록》 AI 영화 공식 포스터(세로) — 2026년 11월 14일" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">AI 영화 · 2026.11</span><span class="i-en">AI film · Nov 2026</span></div>
+          <h3><span class="i-ko">《그 빛나는 기록》</span><span class="i-en">That Shining Record</span></h3>
+          <div class="sg-meta"><span class="i-ko">공식 포스터 · 블로그 원작 27편 · SVAIFF 18분 경쟁부문</span><span class="i-en">Official poster · 27 blog essays behind it · 18-minute SVAIFF competition cut</span></div>
+        <a class="sg-link" href="https://blog.naver.com/chgsong" target="_blank" rel="noopener"><span class="i-ko">원작 에세이 — blog.naver.com/chgsong</span><span class="i-en">Source essays</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/submissions/omni-presskit-1207.webp" data-w="1600" data-h="828" aria-label="《마지막 음이 오기 전에 / Before the Last Note》 한국어·영어 공식 포스터 두 장 — 확대 보기">
+          <img src="assets/img/submissions/omni-presskit-1207-card.webp" srcset="assets/img/submissions/omni-presskit-1207-card.webp 800w, assets/img/submissions/omni-presskit-1207.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="《마지막 음이 오기 전에 / Before the Last Note》 한국어·영어 공식 포스터 두 장" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">AI 영화 · OMNI TOKYO TYO2048</span><span class="i-en">AI film · OMNI TOKYO TYO2048</span></div>
+          <h3><span class="i-ko">《마지막 음이 오기 전에》</span><span class="i-en">Before the Last Note</span></h3>
+          <div class="sg-meta"><span class="i-ko">한국어·영어 포스터 · 9분 53초판 별도 접수</span><span class="i-en">Korean and English posters · the 9 min 53 s cut filed separately</span></div>
+        <a class="sg-link" href="index.html#film"><span class="i-ko">필름 섹션</span><span class="i-en">Film section</span></a>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/gallery/film-photo-absent.webp" data-w="1600" data-h="1000" aria-label="《사진에 없는 사람》 제목 카드 — 포스터가 나오기 전 임시 판 — 확대 보기">
+          <img src="assets/img/gallery/film-photo-absent-card.webp" srcset="assets/img/gallery/film-photo-absent-card.webp 800w, assets/img/gallery/film-photo-absent.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="500" alt="《사진에 없는 사람》 제목 카드 — 포스터가 나오기 전 임시 판" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">AI 영화 · 제작 중</span><span class="i-en">AI film · in production</span></div>
+          <h3><span class="i-ko">《사진에 없는 사람》</span><span class="i-en">A Person Not in the Photograph</span></h3>
+          <div class="sg-meta"><span class="i-ko">제목 카드(포스터 제작 전) · ChatGPT 닷 「푸름이」가 제작</span><span class="i-en">Title plate, poster not yet made · produced in Poreumi, the user's ChatGPT dot</span></div>
+        </div>
+      </article>
+      <article class="sg-card gal-card" data-cat="works">
+        <button class="gal-shot" type="button" data-full="assets/img/poster.webp" data-w="1280" data-h="720" aria-label="《하루의 기록》 메이킹 필름 포스터 — 2026 비 마이 에이전트와 바이브 코딩 페스타 두 무대에 하루 만에 제출한 과정 — 확대 보기">
+          <img src="assets/img/poster.webp" width="1280" height="720" alt="《하루의 기록》 메이킹 필름 포스터 — 2026 비 마이 에이전트와 바이브 코딩 페스타 두 무대에 하루 만에 제출한 과정" loading="lazy" decoding="async">
+          <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <div class="sg-body">
+          <div class="sg-tag"><span class="i-ko">메이킹 필름 · 51.6초</span><span class="i-en">Making film · 51.6 s</span></div>
+          <h3><span class="i-ko">《하루의 기록》</span><span class="i-en">A Day's Record</span></h3>
+          <div class="sg-meta"><span class="i-ko">15컷 · 1920×1080 · −18.4 LUFS · 2026.12.04</span><span class="i-en">15 shots · 1920×1080 · −18.4 LUFS · 4 Dec 2026</span></div>
+        <a class="sg-link" href="index.html#film"><span class="i-ko">필름 섹션에서 재생</span><span class="i-en">Play in the film section</span></a>
+        </div>
+      </article>
+      </div>
+      <p class="sg-none" id="galNone" hidden><span class="i-ko">이 분류에는 아직 증빙이 없습니다.</span><span class="i-en">No evidence in this category yet.</span></p>
+
+      <div class="gal-note">
+        <p><b><span class="i-ko">무엇이 원본이고, 무엇이 카드인지.</span><span class="i-en">What is an original, and what is a card.</span></b></p>
+        <p><span class="i-ko">수료증·자격증·접수증·포스터는 원본 화면을 그대로 옮겼고, 민감한 값은 가렸습니다. 경력·학력 일곱 장은 실제 수료증과 나란히 걸기 위해 이 사이트가 직접 만든 <b>아카이브 기록 카드</b>입니다 — 발급 기관의 증명서가 아니며, 원본 증서는 기관에서 확인합니다. 저서 표지는 조판 PDF의 표지이고, 《사진에 없는 사람》은 포스터가 나오기 전이라 제목 카드로 걸었습니다.</span><span class="i-en">Certificates, receipts and posters are the original screens, with sensitive values masked. The seven career and education pieces are <b>archive record cards</b> made here so they can stand beside real certificates — they are not certificates issued by those institutions, whose originals are checked with the institution. Book covers are the typeset covers; 《A Person Not in the Photograph》 hangs as a title plate until its poster exists.</span></p>
+        <div class="gal-jump">
+          <a href="index.html#credentials"><span class="i-ko">자격 섹션에서 자세히</span><span class="i-en">Credentials in detail</span></a>
+          <a href="index.html#career"><span class="i-ko">이력·경력기술서</span><span class="i-en">Career record</span></a>
+          <a href="books.html"><span class="i-ko">저서 10권 미리보기</span><span class="i-en">Books preview</span></a>
+          <a href="index.html#submissions"><span class="i-ko">지원 증빙 18장</span><span class="i-en">Submission evidence</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
+      <div><b><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span></b><p><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea · AI</span></p></div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html"><span class="i-ko">포트폴리오</span><span class="i-en">Portfolio</span></a>
+      <a href="index.html#credentials"><span class="i-ko">자격</span><span class="i-en">Credentials</span></a>
+      <a href="index.html#submissions"><span class="i-ko">증빙</span><span class="i-en">Evidence</span></a>
+      <a href="books.html"><span class="i-ko">저서</span><span class="i-en">Books</span></a>
+      <a href="books-exhibition.html"><span class="i-ko">저서 특별전</span><span class="i-en">Book exhibition</span></a>
+      <a href="public-ax.html"><span class="i-ko">공공AX UC137</span><span class="i-en">Public AX UC137</span></a>
+      <a href="https://github.com/changgi" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:warpies@gmail.com">warpies@gmail.com</a>
+    </div>
+    <div class="foot-source">
+      <b><span class="i-ko">출처 · 갱신</span><span class="i-en">Sources</span></b>
+      <span><span class="i-ko">수료증 화면은 각 기관의 공개 검증 페이지와 계정에서, 접수증은 공모전 사이트에서, 표지는 조판 PDF에서 옮겼습니다.</span><span class="i-en">Certificate screens come from each provider's public verification page or the account; receipts from the competition sites; covers from the typeset PDFs.</span></span>
+      <span><span class="i-ko">버전 v2026.12.10 · 최종 갱신 2026-12-10 · 카드 34점(수료·자격 8 · 경력·학력 7 · 저서 10 · 작품 9)</span><span class="i-en">Version v2026.12.10 · updated 10 Dec 2026 · 34 cards (8 certificates, 7 career, 10 books, 9 works)</span></span>
+    </div>
+    <p class="foot-legal">© 2026 <span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span> · changgi.archives.ai.kr — <span class="i-ko">경력·학력 카드는 포트폴리오용 기록 카드이며 발급 기관의 증명서가 아닙니다.</span><span class="i-en">The career and education pieces are portfolio record cards, not certificates issued by the institutions.</span></p>
+  </div>
+</footer>
+
+<div class="sg-lb" id="galLb" role="dialog" aria-modal="true" aria-label="증빙 이미지 확대 보기" hidden>
+  <div class="sg-lb-panel">
+    <div class="sg-lb-view">
+      <div class="sg-lb-stage" id="galLbStage">
+        <img id="galLbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1600" height="1000" decoding="async">
+      </div>
+      <button class="sg-lb-btn sg-lb-prev" type="button" id="galLbPrev" aria-label="이전 증빙 (←)">‹</button>
+      <button class="sg-lb-btn sg-lb-next" type="button" id="galLbNext" aria-label="다음 증빙 (→)">›</button>
+    </div>
+    <aside class="sg-lb-side">
+      <div class="sg-lb-body" id="galLbBody"></div>
+      <p class="sg-lb-foot"><span class="i-ko">← → 이동 · ESC 닫기</span><span class="i-en">← → move · ESC close</span><b id="galLbCount">1 / 34</b></p>
+    </aside>
+  </div>
+  <button class="sg-lb-btn sg-lb-close" type="button" id="galLbClose" aria-label="닫기 (ESC)">✕</button>
+</div>
+
+<script src="assets/gallery.js" defer></script>
+</body>
+</html>

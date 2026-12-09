@@ -870,3 +870,8 @@ html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
   .cr-body h3{font-size:18px}
   .cr-text{font-size:14px}
 }
+
+/* ── 섹션 머리 아래의 보조 버튼 (증빙 갤러리 연결) ─────────────── */
+.sec-more{margin:-10px 0 24px}
+.sec-more .btn{min-height:44px;font-size:13px}
+@media (max-width:560px){.sec-more{margin:-6px 0 18px}}
