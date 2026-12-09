@@ -374,7 +374,7 @@ tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규
 - 검증(2026-12-09 09:42~09:46 KST, 라이브): 56개 주소 **HTTP 200 56/56** · 전시장 56장·`catalog.json` 56건·`hub-nav` 56건 1:1 ·
   `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12 OK** · `ui-craft strict` **12/12 PASS 100.0** · 390px 넘침 0px ·
   EN 딥링크 5종 카드 인뷰 + 클립보드 `?lang=en#w-<slug>` · `/hub/` 56점(G1 13·G2 15·G3 12·G4 14·G5 2).
-- 검증(2026-12-09 11:2x KST, 06 자격·수료 반영 후): 56개 주소 **HTTP 200 56/56** · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12** ·
+- 검증(2026-12-09 11:28~11:45 KST, 06 자격·수료 반영 후 — `0d21052`): 56개 주소 **HTTP 200 56/56** · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12** ·
   `ui-craft strict` **6면 전부 100.0 A+(core 6/6 · ext 9/9)** · 390px 넘침 0px · 콘솔 오류 0 · 자격 확대 보기 4장(키보드 ← → · ESC) ·
   공개 검증 3주소 라이브 200(OpenAI Accredible·Claude Academy verify·Google Skills 공개 프로필).
 - 판독 데스크·소장처 권리 안내소는 Open Agentic Web 규격(외부 요청 0)을 지키려고 공통 내비(`hub-nav.js`)를 넣지 않았습니다 —
