@@ -254,7 +254,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
 | korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
-| 이 사이트 링크 | 카탈로그 88개 주소 전수 **HTTP 200** — 2026-12-09 17:26 KST 실측 88/88 · 저장소 87/87 (urllib GET) |
+| 이 사이트 링크 | 카탈로그 92개 주소 전수 **HTTP 200** — 2026-12-09 17:40 KST 실측 92/92 · 저장소 91/91 (urllib GET) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
@@ -666,7 +666,11 @@ V그룹(`Eracheck`·`Anoncheck`)과 W그룹(`Lineage`·`Metricfit`)에서 라이
 - 89 `Eracheck`는 날짜가 어느 해인지 확정하는 **앞단**을, 91 `Lineage`는 폴더 안에서 어느 파일이 최종인지 가리는 **뒤단**을 맡습니다 — 같은 기록의 시간 축을 양끝에서 다룹니다. 90 `Anoncheck`는 개인정보 표의 **재식별 위험**을, 92 `Metricfit`은 성과계획서 표의 **측정 가능성**을 봅니다.
 
 - 네 사이트 모두 배치를 **G4 · 기록·고문서**로 통일했습니다 — 89는 Unseal(71)·Cadence(73)와 연대·주기 계열, 90은 Sunset(85)·NoticeWatch(70)와 개인정보 계열, 91은 Fixity(65)·Formatcheck(78)·Packcheck(67)와 이관 정리 계열, 92는 Baseline(74)·TopBox(69)와 성과·측정 계열입니다.
-- 썸네일은 네 사이트의 라이브 첫 화면에 표본 판정을 띄운 1920×1208 화면을 1/2로 줄인 **960×604 WebP** 4장(32.2KB·34.3KB·36.8KB·35.0KB)입니다.
+- 썸네일은 네 사이트의 라이브 첫 화면에 표본 판정을 띄운 1920×1208 화면을 1/2로 줄인 **960×604 WebP** 4장(31.4KB·34.3KB·36.8KB·35.0KB)입니다.
 - 카드·`hub/catalog.json`(92건)·`hub/hub-nav.js`(92건) 세 곳에 같은 주소로 넣고, 개수 표기(88 → 92)와 칩 개수(G4 45 → 49, 기록·고문서 40 → 44)를 함께 맞췄습니다. `catalog.json` 92건은 schema v1.0(jsonschema) 검증을 통과했습니다(요약 120자 제한 포함, id 중복 0, 카드 앵커 92 = 카탈로그 92).
 - 배포 전 로컬 실측: `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12**(넘침 1920/390 0px, 콘솔·페이지 오류 0) · `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · 갤러리 카드 **92장**·칩 13/15/13/**49**/2 일치 · 딥링크 `?lang=ko|en#w-eracheck|anoncheck|lineage|metricfit`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지, EN 카드에 보이는 국문 0.
+- 검증(2026-12-09 17:39~17:43 KST, 라이브 — `01715a9`, Pages 배포 17:39): 카탈로그 **92/92 HTTP 200**(저장소 91/91, urllib GET) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12**(넘침 1920/390 모두 0px, 콘솔·페이지 오류 0, 타이포·푸터·모션·터치 44px·대비 100%) ·
+  `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · EN 카드에 보이는 국문 **0** ·
+  딥링크 `?lang=ko|en#w-eracheck|anoncheck|lineage|metricfit`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390 전부), `/hub/?lang=ko|en#w-…` 동일 ·
+  `/hub/` 카드 **92장**·칩 13/15/13/**49**/2 일치 · 라이브 띠 실조작 **92/92 응답**(그리드 92칸, HTTP 코드 확인 90·배포 시각 확인 88/92 — 미확인 2곳은 provenance-records-for-jira·archive-keeper의 배포 시각 비공개). 원본: `deliverables/portfolio-92-20261209/`(design-17 감사 JSON·MD 2벌, 스크린샷 36장, catalog-http.json, deeplink-ko/en.json, livebar.json).
 - 히어로 「여든여덟 점」→「아흔두 점」(EN "Eighty-eight → Ninety-two works"), 갤러리 제목·부제, 라이브 확인 띠 「여든여덟 주소 → 아흔두 주소」, 사실 띠·A4 요약서 라벨(88 → 92개 작품), `/hub/` G4 칩 정적 값(45 → 49)도 함께 동기화했습니다.
