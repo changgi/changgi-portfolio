@@ -119,6 +119,7 @@
   transition:border-color .28s var(--ease),color .28s var(--ease)}
 .bay-links a:hover{border-color:var(--gold);color:var(--gold)}
 .bay-links .is-ready{border-color:rgba(224,98,42,.55);color:#f0b48c}
+.bay-links .is-live{border-color:rgba(212,175,55,.62);color:var(--gold)}
 .bay-links .st{font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted);
   border-left:1px solid var(--line2);padding-left:7px;margin-left:2px}
 .bay-links a:hover .st{color:inherit;border-color:currentColor}

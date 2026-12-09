@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 136점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 142점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -155,7 +155,13 @@
       ['revoke', 'https://changgi.github.io/revoke/', '퇴직·전출자 계정·권한 회수 판정 8신호', 'account revocation'],
       ['followup', 'https://changgi.github.io/followup/', '감사 지적 조치 판정 8신호', 'audit follow-up'],
       ['tally', 'https://changgi.github.io/tally/', '기록물 생산현황 대장 판정 8신호', 'production tally'],
-      ['replay', 'https://changgi.github.io/replay/', 'AI 실행 재현성 판정 8신호', 'AI replay']
+      ['replay', 'https://changgi.github.io/replay/', 'AI 실행 재현성 판정 8신호', 'AI replay'],
+      ['hearing', 'https://changgi.github.io/hearing/', '행정처분 절차 판정 8신호', 'decision procedure'],
+      ['deed', 'https://changgi.github.io/deed/', '기록물 수집·기증 권리 판정 8신호', 'acquisition rights'],
+      ['veil', 'https://changgi.github.io/veil/', '공개 전 개인정보 14유형 가림', 'mask before release'],
+      ['chronicle', 'https://changgi.github.io/chronicle/', '기관 연혁 타임라인·기술문 초안', 'history timeline'],
+      ['aigate', 'https://changgi.github.io/aigate/', '외부 AI 서비스 이용 통제 판정 8신호', 'external AI gate'],
+      ['pseudonym', 'https://changgi.github.io/pseudonym/', '가명정보 처리·결합·반출 판정 8신호', 'pseudonymisation']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
