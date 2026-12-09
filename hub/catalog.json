@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 100점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 102점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -3339,6 +3339,80 @@
       "evidence": {
         "tests": "vitest — 25 passed (2026-12-09)",
         "gate": "Playwright 36/36 · 라이브 17/17 (2026-12-09)"
+      }
+    },
+    {
+      "id": "consentcheck",
+      "title": {
+        "ko": "Consentcheck — 이 동의서는 효력이 있는가",
+        "en": "Consentcheck — is this consent form valid?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/consentcheck/",
+      "repo": "changgi/consentcheck",
+      "summary": {
+        "ko": "개인정보 수집·이용 동의서를 여덟 신호로 심사해 빠진 문장과 그 자리에 붙일 초안을 낸다.",
+        "en": "Judges a consent form on eight signals and drafts the sentence that is missing."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 12
+      },
+      "evidence": {
+        "tests": "node --test — 12 passed (2026-12-09)",
+        "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "custody",
+      "title": {
+        "ko": "Custody — 이 인수인계는 끊기지 않았는가",
+        "en": "Custody — was this handover ever broken?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/custody/",
+      "repo": "changgi/custody",
+      "summary": {
+        "ko": "기록물 이관·인수인계 대장의 사슬과 책임 공백을 여덟 신호로 행 번호까지 짚는다.",
+        "en": "Marks broken links and gaps in responsibility in a transfer ledger on eight signals."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 11
+      },
+      "evidence": {
+        "tests": "node --test — 11 passed (2026-12-09)",
+        "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
       }
     }
   ]
