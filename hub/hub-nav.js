@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 116점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 120점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -135,7 +135,11 @@
       ['revline', 'https://changgi.github.io/revline/', '문서 판본·배포 판정 8신호', 'document revisions'],
       ['policyline', 'https://changgi.github.io/policyline/', '처리방침 법정 항목 판정', 'policy items'],
       ['pialine', 'https://changgi.github.io/pialine/', '영향평가 대상·이행 판정', 'impact assessment'],
-      ['accesscheck', 'https://changgi.github.io/accesscheck/', '공공 웹 접근성 판정 8신호', 'web accessibility']
+      ['accesscheck', 'https://changgi.github.io/accesscheck/', '공공 웹 접근성 판정 8신호', 'web accessibility'],
+      ['mailstamp', 'https://changgi.github.io/mailstamp/', '업무 메일 기록화 판정 8신호', 'work email records'],
+      ['disposalline', 'https://changgi.github.io/disposalline/', '평가·폐기 절차 판정 8신호', 'disposal procedure'],
+      ['webline', 'https://changgi.github.io/webline/', '웹기록물 수집·재현 판정 8신호', 'web records'],
+      ['impactline', 'https://changgi.github.io/impactline/', '고영향 AI 판정·영향평가 8신호', 'high-impact AI']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
