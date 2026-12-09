@@ -254,7 +254,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
 | korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
-| 이 사이트 링크 | 카탈로그 68개 주소 전수 **HTTP 200** — 2026-12-09 15:16 실측 66/66 → 같은 날 밤 68/68·저장소 67/67 (urllib GET) |
+| 이 사이트 링크 | 카탈로그 68개 주소 전수 **HTTP 200** — 2026-12-09 15:30 KST 실측 68/68 · 저장소 67/67 (urllib GET) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
@@ -520,4 +520,8 @@ K그룹에서 라이브 배포·100.0 A+ 검증을 마친 2종을 그대로 걸�
 
 - 썸네일은 두 사이트의 라이브 첫 화면(1920×1208)을 1/2로 줄인 **960×604 WebP**(29.0KB·32.0KB)입니다. 화면은 G4 · 개발·도구(Packcheck) · G4 · 기록·고문서(Carryover)로 배치했습니다.
 - 카드·`hub/catalog.json`(68건)·`hub/hub-nav.js`(68건) 세 곳에 같은 주소로 넣고, 개수 표기(66 → 68)와 칩 개수(G4 23 → 25, 기록·고문서 20 → 21, 개발·도구 15 → 16)를 함께 맞췄습니다. `catalog.json` 68건은 schema v1.0(jsonschema) 검증을 통과했습니다(요약 120자 제한 포함).
+- 검증(2026-12-09 15:29~15:33 KST, 라이브 — `a7f34f8`): 카탈로그 **68/68 HTTP 200**(저장소 67/67) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12** ·
+  `ui-craft strict` **12/12 PASS 100.0** · 1920/390 넘침 **0px** · 콘솔·페이지 오류 **0** · EN 카드에 보이는 국문 **0** ·
+  딥링크 `?lang=ko|en#w-packcheck|carryover`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390), `/hub/?lang=ko|en#w-packcheck|carryover` 동일 · `/hub/` 카드 68장·칩 13/15/13/25/2 일치.
+  원본: `deliverables/portfolio-68-20261209/`(감사 JSON·MD 2벌, 스크린샷 16장, catalog-http.json, deeplink.json, uicraft-live.json).
 - 히어로 「예순여섯 점」→「예순여덟 점」(EN "Sixty-six → Sixty-eight works"), 갤러리 제목·부제, 라이브 확인 띠 「예순여섯 주소 → 예순여덟 주소」, 사실 띠·A4 요약서 라벨, `/hub/` G4 칩 정적 값(23 → 25)도 함께 동기화했습니다.
