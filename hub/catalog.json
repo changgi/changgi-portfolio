@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 74점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 76점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2377,6 +2377,80 @@
       "evidence": {
         "tests": "vitest — 30 passed (2026-12-09)",
         "gate": "Playwright 29/29 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "hygro",
+      "title": {
+        "ko": "Hygro — 서고 온·습도 일지에서 보존 위험을 꺼낸다",
+        "en": "Hygro — a storage-climate verdict from one log"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/hygro/",
+      "repo": "changgi/hygro",
+      "summary": {
+        "ko": "측정마다 법정 기준과 견주어 이탈·하루 변동·곰팡이 위험·빈 날을 서고별로 판정하고 보고 문장을 만든다.",
+        "en": "Weighs each storage reading against the legal standard and marks departures, swings, mould risk and blank days."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 34
+      },
+      "evidence": {
+        "tests": "vitest — 34 passed (2026-12-09)",
+        "gate": "Playwright 36/36 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "spellbook",
+      "title": {
+        "ko": "Spellbook — 표기 하나가 백 년의 기록을 가른다",
+        "en": "Spellbook — one spelling changes a century of records"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/spellbook/",
+      "repo": "changgi/spellbook",
+      "summary": {
+        "ko": "낱말의 표기 후보와 7개 기관 검색 링크·발견 대장으로 해외 소장 한국 기록 조사의 빈 곳을 가린다.",
+        "en": "Turns a word’s spelling candidates and seven archive links into a ledger of how far a search has gone."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "Playwright 37/37 · 라이브 17/17 (2026-12-09)"
       }
     }
   ]

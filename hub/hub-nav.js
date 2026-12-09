@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 74점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 76점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -93,7 +93,9 @@
       ['unseal', 'https://changgi.github.io/unseal/', '비공개 기록물 공개 재분류 심사 8신호', 'release review, 8 signals'],
       ['formcheck', 'https://changgi.github.io/formcheck/', '공문서 서식·표기 점검 8신호', 'document form check, 8 signals'],
       ['cadence', 'https://changgi.github.io/preservation-cadence/', '정수점검·상태검사 일정 8신호', 'inspection cadence, 8 signals'],
-      ['baseline', 'https://changgi.github.io/records-baseline/', '기록관리표 관리항목 점검 8신호', 'records schedule, 8 signals']
+      ['baseline', 'https://changgi.github.io/records-baseline/', '기록관리표 관리항목 점검 8신호', 'records schedule, 8 signals'],
+      ['hygro', 'https://changgi.github.io/hygro/', '서고 온·습도 보존 위험 4축 판정', 'storage climate, 4 axes'],
+      ['spellbook', 'https://changgi.github.io/spellbook/', '해외 기록 표기 탐색·발견 대장', 'spelling search, 7 archives']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
