@@ -195,7 +195,7 @@ COPY = dict(
             ("43-channel board", "live status, eight countries"), ("Schedules demo", "retention, transfer, disposal")],
         nums=[("45", "", "MCP tools in total", "three servers · read-only"),
               ("28", "", "exhibition pages, all pass", "26 at 100.0 A+ · avg 99.5"),
-              ("10", "vols", "5 titles, KO+EN · 582 pp.", "epubcheck 5.4.0 · 8 plates"),
+              ("10", "vols", "5 titles, KO+EN · 794 pp.", "epubcheck 5.4.0 · 8 plates"),
               ("43", "", "channels, eight countries", "20 domestic · 21 overseas")],
         f1="Figures verified by each repository’s tests and live calls, 4–7 December 2026. Session times and order are confirmed with the 11 December programme.",
         f2="warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · sheet 1.2 · 7 Dec 2026",
