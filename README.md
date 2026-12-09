@@ -478,7 +478,7 @@ I그룹(Claude 백업) 자산 2종을 제품화해 걸었습니다. 둘 다 정�
 - 카드·`hub/catalog.json`(64건)·`hub/hub-nav.js`(64건) 세 곳에 같은 주소로 넣고, 개수 표기(62 → 64)와 칩 개수(G4 19 → 21, 기록·고문서 18 → 19, 개발·도구 13 → 14)를 함께 맞췄습니다.
   `catalog.json` 64건은 schema v1.0(jsonschema) 검증을 통과했습니다(요약 120자 제한 포함).
 - 히어로의 **「쉰여덟 점 → 예순네 점」**과 사실 띠의 라이브 서비스 수, A4 요약서 영문 라벨(`58 works → 64 works`)처럼 이전 확장에서 남아 있던 표기도 함께 바로잡았습니다.
-- 검증(2026-12-09 14:55~14:59 KST, 라이브 — `3306893`): 카탈로그 **64/64 HTTP 200**(저장소 63/63) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12 · P0/P1 0건**(P2 제안만 4면) ·
+- 검증(2026-12-09 14:55~14:59 KST, 라이브 — `3306893`): 카탈로그 **64/64 HTTP 200**(저장소 63/63) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12 · P0/P1 0건**(P2 제안 8건 — 4면 × KO/EN) ·
   `ui-craft strict` **6면 × KO/EN 12/12 PASS 100.0**(core 6/6 · ext 9/9) · 1920/390 넘침 **0px** · 콘솔·페이지 오류 **0** · EN 카드에 보이는 국문 **0** ·
   딥링크 `?lang=ko|en#w-auditrail|rightmark`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390), `/hub/?lang=ko|en#w-auditrail|rightmark` 동일.
   원본: `deliverables/portfolio-64-20261209/`(감사 JSON·MD, 스크린샷, catalog-http.json, deeplink.json).
