@@ -254,7 +254,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
 | korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
-| 이 사이트 링크 | 카탈로그 74개 주소 전수 **HTTP 200** — 2026-12-09 16:20 KST 실측 74/74 · 저장소 73/73 (urllib GET) |
+| 이 사이트 링크 | 카탈로그 74개 주소 전수 **HTTP 200** — 2026-12-09 16:11 KST 실측 74/74 · 저장소 73/73 (urllib GET) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
@@ -559,4 +559,8 @@ M그룹(`Unseal`·`Formcheck`)과 N그룹(`Cadence`·`Baseline`)에서 라이브
 - 네 사이트 모두 배치를 **G4 · 기록·고문서**로 통일했습니다 — 공문서 서식·표기 점검은 같은 성격의 Proofmark(59)·NoticeWatch(70)와 같은 분류입니다.
 - 썸네일은 네 사이트의 라이브 첫 화면(1920×1208)을 1/2로 줄인 **960×604 WebP** 4장(43.2KB·29.2KB·38.6KB·42.5KB)입니다.
 - 카드·`hub/catalog.json`(74건)·`hub/hub-nav.js`(74건) 세 곳에 같은 주소로 넣고, 개수 표기(70 → 74)와 칩 개수(G4 27 → 31, 기록·고문서 22 → 26)를 함께 맞췄습니다. `catalog.json` 74건은 schema v1.0(jsonschema) 검증을 통과했습니다(요약 120자 제한 포함).
+- 검증(2026-12-09 16:11~16:15 KST, 라이브 — `09ed34d`): 카탈로그 **74/74 HTTP 200**(저장소 73/73) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12** ·
+  `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · 1920/390 넘침 **0px** · 콘솔·페이지 오류 **0** · EN 카드에 보이는 국문 **0** ·
+  딥링크 `?lang=ko|en#w-unseal|formcheck|cadence|baseline`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390), `/hub/?lang=ko|en#w-…` 동일 ·
+  `/hub/` 카드 74장·칩 13/15/13/31/2 일치 · 라이브 띠 실조작 **74/74 응답**(그리드 74칸). 원본: `deliverables/portfolio-74-20261209/`(감사 JSON·MD 2벌, 스크린샷 29장, catalog-http.json, deeplink.json, uicraft-live.json).
 - 히어로 「일흔 점」→「일흔네 점」(EN "Seventy → Seventy-four works"), 갤러리 제목·부제, 라이브 확인 띠 「일흔 주소 → 일흔네 주소」, 사실 띠·A4 요약서 라벨, `/hub/` G4 칩 정적 값(27 → 31)도 함께 동기화했습니다.
