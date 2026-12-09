@@ -70,7 +70,7 @@ CNAME                      changgi.archives.ai.kr
   업무 목록의 업무마다 기록물인지 가르고 여덟 신호(업무 기록 8 · 의사결정 흔적 14 · 권리·의무·처분 14 · 예산·계약 12 · 감사·분쟁 대응 14 · 이력·재현 10 · 등록 18 · 보존·보관 10)로
   기록물이어야 하는데 등록되지 않은 업무를 행 번호로 짚습니다. 근거는 「공공기록물 관리에 관한 법률」 제3조제2호·제16~19조입니다.
   표본은 가상 기관 한빛구청 기획조정실의 목록 — 미등록이 남은 목록 **70.3 C(지적 10건, 가장 낮은 행 64.0)**, 갖춘 목록 **100.0 A+**. 단위 시험 **26 passed**, 하네스 **12/12**, 라이브 실조작 **23/23**.
-- **개수 동기화** — 카드 130 · `hub/catalog.json` 130건 · `hub/hub-nav.js` 130항목 · `assets/img/shots/` 130장 · SUITE 130/13/15/13/**87**/2 · FIELD 130/**73**/**12**/8/1/10/7/19 · 히어로 «130점» · 허브 지도 제목·설명 · 다운로드 요약서 문구까지.
+- **개수 동기화** — 카드 130장(백서른 점, «백서른 점, 전부 지금 열려 있습니다») · `hub/catalog.json` 130건 · `hub/hub-nav.js` 130항목 · `assets/img/shots/` 130장 · SUITE 130/13/15/13/**87**/2 · FIELD 130/**73**/**12**/8/1/10/7/19 · 히어로 «130점» · 허브 지도 제목·설명 · 다운로드 요약서 문구까지.
 - **AI 자격·수료 55 → 57건** — `#credentials`의 Hugging Face 카드를 4건으로 넓혔습니다(Agents Course Unit 1 · Agents Course **Certificate of Excellence**(최종 프로젝트 75.0% · 15/20 · 리더보드 #2007) · MCP Course Unit 1 · MCP Course **Unit 3 — MCP for Production Automation**(100%)). 증빙 그림도 네 장을 모은 `assets/img/credentials/huggingface-4-certificates.webp`로 교체했습니다.
 - **이력서·경력기술서** — `assets/docs/build-resume.py`의 작품 수 지표를 128점 → 130점, 자격을 55 → 57건으로 올리고 KO/EN PDF·.doc를 다시 만들었습니다(이력서 A4 1쪽, 경력기술서 A4 4쪽).
 - **검증** — 기록은 `deliverables/portfolio-130-20261209/VERIFY.md`.
