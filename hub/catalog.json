@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 130점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 132점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4449,6 +4449,80 @@
       "evidence": {
         "tests": "vitest — 26 passed (2026-12-09)",
         "gate": "라이브 실조작 — 표본 70.3 C(지적 10) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "oralline",
+      "title": {
+        "ko": "Oralline — 이 구술, 기록으로 남길 수 있나",
+        "en": "Oralline — can this oral history be kept?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/oralline/",
+      "repo": "changgi/oralline",
+      "summary": {
+        "ko": "구술채록 대장의 구술마다 구술자·채록 정보, 동의·권리, 원본·기술, 전사, 화자·시간, 사실 확인, 이용 조건, 보존·연계를 여덟 신호로 견주어 동의서 없는 녹음과 끝나지 않은 전사를 행 번호로 짚는다.",
+        "en": "Weighs each oral-history entry on eight signals — interviewer data, consent and rights, master and backup, transcript, speaker and timecodes, verification, reuse terms and retention — marking recordings without consent and unfinished transcripts."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 24
+      },
+      "evidence": {
+        "tests": "vitest — 24 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 73.6 C(지적 18) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "evalbook",
+      "title": {
+        "ko": "Evalbook — 이 자체평가, 근거가 있나",
+        "en": "Evalbook — does this self-evaluation hold its evidence?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/evalbook/",
+      "repo": "changgi/evalbook",
+      "summary": {
+        "ko": "기록관리 평가 자체평가표의 지표마다 지표 구조·실적값·근거자료·자체점수·목표·감점·검토·공개를 여덟 신호로 견주어 근거자료 없는 지표와 배점을 넘는 자체점수를 행 번호로 짚는다.",
+        "en": "Weighs each indicator of a records-management self-evaluation on eight signals — structure, results, evidence, self-score, target, deductions, review and disclosure — marking indicators without evidence and scores above the weight."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 23
+      },
+      "evidence": {
+        "tests": "vitest — 23 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 72.0 C(지적 19) · 100.0 A+ (2026-12-09)"
       }
     }
   ]

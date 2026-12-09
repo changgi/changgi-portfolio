@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 130점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 132점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -149,7 +149,9 @@
       ['classmark', 'https://changgi.github.io/classmark/', '비밀문서 등급 관리 판정 8신호', 'secret-document grading'],
       ['entrustcheck', 'https://changgi.github.io/entrustcheck/', '개인정보 처리 위탁 관리 판정 8신호', 'processing entrustment'],
       ['replyby', 'https://changgi.github.io/replyby/', '민원 처리기한 관리 판정 8신호', 'petition deadlines'],
-      ['recordable', 'https://changgi.github.io/recordable/', '업무 기록화 대상 판별 8신호', 'record duty']
+      ['recordable', 'https://changgi.github.io/recordable/', '업무 기록화 대상 판별 8신호', 'record duty'],
+      ['oralline', 'https://changgi.github.io/oralline/', '구술채록 동의·전사 판정 8신호', 'oral history consent'],
+      ['evalbook', 'https://changgi.github.io/evalbook/', '기록관리 자체평가 근거 판정 8신호', 'self-evaluation evidence']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
