@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-09).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-09의 전시장 124점·AI 자격 40건을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-09의 전시장 124점·AI 자격 55건을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -444,19 +444,19 @@ WORKS_KO = ("공개 작품 124점 — 2026-12-09 전수 HTTP 200 확인. 기록�
 WORKS_EN = ("124 public works, every address answering on 9 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 archive channels, four judging tools (121–124) and five books (794 pages)")
 
-CRED_KO = ("AI 자격·수료 40건 (2026.12.09) — AWS Skill Builder 10(수료증 9) · Google Skills 8 · Microsoft Learn 배지 16(트로피 9 · 22,900 XP · 수준 6) · "
-           "Kaggle Learn 3 · Hugging Face Agents Unit 1 · OpenAI Academy AI Foundations · Claude Academy AI Fluency. "
+CRED_KO = ("AI 자격·수료 55건 (2026.12.09) — Microsoft Learn 배지 30(트로피 17 · 41,150 XP · 수준 7) · AWS Skill Builder 10(수료증 9) · Google Skills 8 · "
+           "Kaggle Learn 3 · Hugging Face 2(Agents Unit 1 · MCP Course Unit 1) · OpenAI Academy AI Foundations · Claude Academy AI Fluency. "
            "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle")
-CRED_EN = ("40 AI credentials (9 Dec 2026) — AWS Skill Builder 10 (nine certificates), Google Skills 8, Microsoft Learn 16 badges "
-           "(9 trophies, 22,900 XP, level 6), Kaggle Learn 3, Hugging Face Agents Unit 1, OpenAI Academy AI Foundations and "
-           "Claude Academy AI Fluency. Public verification: OpenAI, Anthropic, Google and Kaggle")
+CRED_EN = ("55 AI credentials (9 Dec 2026) — Microsoft Learn 30 badges (17 trophies, 41,150 XP, level 7) · AWS Skill Builder 10 "
+           "(9 certificates) · Google Skills 8 · Kaggle Learn 3 · Hugging Face 2 · OpenAI 1 · Claude 1. "
+           "Public verification: OpenAI, Anthropic, Google, Kaggle")
 
 CRED_TABLE = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials(13시간) · AI 비즈니스 전략가(최종평가 100) · 생성형 AI 솔루션 개발 · 프롬프트 엔지니어링 3종 · 머신러닝·AI 기초 · 기초 퀴즈 2종", "수료증 9장 · 2026.12.09"),
     ("Google Skills", "8", "생성형 AI·LLM·트랜스포머·어텐션·인코더-디코더·이미지 생성·캡셔닝·책임 있는 AI — 퀴즈 8/8 만점", "798 XP · 공개 프로필"),
-    ("Microsoft Learn", "16", "Azure App Service · Terraform · AI 네트워크 접근 · API 통합 · Static Web Apps · Copilot Studio 에이전트 · Copilot 생산성 · AI 개념", "트로피 9 · 22,900 XP · 수준 6"),
+    ("Microsoft Learn", "30", "AI 네트워크 접근 · API 통합 · Static Web Apps · Terraform · App Service · Copilot Studio 연결·지속가능성 에이전트 · GitHub Copilot 에이전트 · Azure Cosmos DB · VPN·ExpressRoute · AI 인증·RBAC · AI 거버넌스·DLP · Azure ML 생성 AI", "트로피 17 · 41,150 XP · 수준 7"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "인증서 3장 · 공개 검증"),
-    ("Hugging Face", "1", "Agents Course Unit 1 — Fundamentals of Agents", "인증서 1장 · 2026.12.09"),
+    ("Hugging Face", "2", "Agents Course Unit 1 — Fundamentals of Agents · The MCP Course Unit 1 — Fundamentals of MCP", "인증서 2장 · 2026.12.09"),
     ("OpenAI Academy", "1", "AI Foundations — 14레슨, 평가 19/20(95%)", "공개 검증 · 2027.06까지"),
     ("Claude Academy", "1", "AI Fluency: Framework and Foundations — 4D 프레임워크, 퀴즈 10/10", "공개 검증 · 검증 코드"),
 ]
@@ -480,7 +480,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-09 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 124점·AI 자격 40건 반영",
+            "2026-12-09 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 124점·AI 자격 55건 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -540,7 +540,7 @@ def build_onepage(path, en):
     # AI 자격·수료 — 2026-12-09
     d.rect(x0, d.y - 2, CW, 0.7, fill=LINE)
     d.y -= 8
-    d.text(L("AI 자격 · 수료 40건", "40 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
+    d.text(L("AI 자격 · 수료 55건", "55 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
     d.rtext("2026.12.09", xr, d.y, "MONO", 6.2, MUTED)
     d.y -= 9
     for ln in wrap(CRED_KO if not en else CRED_EN, "KR", 6.9, CW):
@@ -709,7 +709,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-09 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 124점·AI 자격 40건 + 학술·강연·보도 기록 반영",
+            "2026-12-09 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 124점·AI 자격 55건 + 학술·강연·보도 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -988,7 +988,7 @@ def build_career(path, en):
     # 12. AI 자격·수료
     d.y -= 6
     d.ensure(150)
-    d.text(L("12. AI 자격·수료 — 2026-12-09, 마흔 건", "12. AI credentials — forty, 9 December 2026"), x0, d.y, "SR", 13, INK)
+    d.text(L("12. AI 자격·수료 — 2026-12-09, 쉰다섯 건", "12. AI credentials — fifty-five, 9 December 2026"), x0, d.y, "SR", 13, INK)
     d.rtext(L("모두 본인 명의 · 무료 과정", "all in his own name · free courses"), xr, d.y, "MONO", 6.3, MUTED)
     d.y -= 8
     d.line(x0, d.y, xr, INK, 0.8)
@@ -1257,7 +1257,7 @@ def build_doc_html(path, en):
         "발행 준비 — 부크크(국문·영문)와 Amazon KDP, ISBN 발급 전. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
         "In preparation with Bookk (Korean and English editions) and Amazon KDP, pre-ISBN. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
-    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09, 마흔 건", "AI credentials — forty, 9 December 2026") + '</h2>')
+    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09, 쉰다섯 건", "AI credentials — fifty-five, 9 December 2026") + '</h2>')
     g.append('<table><tr><th style="width:20%">' + L("기관", "Provider") + '</th><th style="width:8%">' + L("건수", "Count") + '</th><th>' + L("들은 것", "What was studied") + '</th><th style="width:22%">' + L("증빙", "Evidence") + '</th></tr>')
     for (prov, n, what, ev) in CRED_TABLE:
         g.append('<tr><td><b>' + prov + '</b></td><td style="text-align:center;color:#8a6528"><b>' + n + '</b></td><td>' + what + '</td><td class="d">' + ev + '</td></tr>')
