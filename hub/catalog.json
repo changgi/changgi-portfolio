@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 106점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 112점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -3561,6 +3561,228 @@
       "evidence": {
         "tests": "node --test — 22 passed (2026-12-09)",
         "gate": "Playwright 33/33 · H1~H7 13/13 (2026-12-09)"
+      }
+    },
+    {
+      "id": "gazette",
+      "title": {
+        "ko": "Gazette — 이 공고는 기간을 채웠나",
+        "en": "Gazette — did this notice serve its period?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/gazette/",
+      "repo": "changgi/gazette",
+      "summary": {
+        "ko": "공고·예고 대장을 여덟 신호로 견주어 기간이 짧은 공고와 결과 없는 공고를 짚는다.",
+        "en": "Weighs a notice ledger on eight signals and marks each short period and missing result."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 27
+      },
+      "evidence": {
+        "tests": "vitest — 27 passed (2026-12-09)",
+        "gate": "Playwright E2E 41/41 (2026-12-09)"
+      }
+    },
+    {
+      "id": "onloan",
+      "title": {
+        "ko": "Onloan — 이 기록물은 지금 어디에 있나",
+        "en": "Onloan — where is this record now?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/onloan/",
+      "repo": "changgi/onloan",
+      "summary": {
+        "ko": "대여·반출 대장을 여덟 신호로 견주어 아직 돌아오지 않은 기록물을 짚는다.",
+        "en": "Weighs a loan ledger on eight signals and marks the records still outside."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "vitest — 21 passed (2026-12-09)",
+        "gate": "Playwright E2E 40/40 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sealbook",
+      "title": {
+        "ko": "Sealbook — 관인은 사용보다 기록이 먼저다",
+        "en": "Sealbook — a seal answers to its ledger"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sealbook/",
+      "repo": "changgi/sealbook",
+      "summary": {
+        "ko": "관인·날인 대장을 네 축 여덟 신호로 견주어 설명되지 않는 날인을 짚는다.",
+        "en": "Weighs a seal and impression ledger on eight signals and marks each unexplained stamp."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 48
+      },
+      "evidence": {
+        "tests": "vitest — 48 passed (2026-12-09)",
+        "gate": "Playwright E2E 45/45 · H1~H7 15/15 (2026-12-09)"
+      }
+    },
+    {
+      "id": "breachline",
+      "title": {
+        "ko": "Breachline — 유출은 알게 된 때부터 72시간",
+        "en": "Breachline — the clock starts when you know"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/breachline/",
+      "repo": "changgi/breachline",
+      "summary": {
+        "ko": "유출 사고 대장을 여덟 자리로 견주어 72시간 통지와 신고 대상을 짚는다.",
+        "en": "Weighs a breach ledger on eight checks and marks late notice and missing reports."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 39
+      },
+      "evidence": {
+        "tests": "vitest — 39 passed (2026-12-09)",
+        "gate": "Playwright E2E 50/50 · H1~H7 15/15 (2026-12-09)"
+      }
+    },
+    {
+      "id": "minutebook",
+      "title": {
+        "ko": "Minutebook — 이 회의록은 결정을 남겼는가",
+        "en": "Minutebook — did this minute hold a decision?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/minutebook/",
+      "repo": "changgi/minutebook",
+      "summary": {
+        "ko": "회의록 대장을 여덟 신호로 견주어 결정과 할 일이 빈 회의를 짚는다.",
+        "en": "Weighs a minutes ledger on eight signals and marks each meeting left without a decision."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 13
+      },
+      "evidence": {
+        "tests": "node --test — 13 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · H1~H7 12/12 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sunlight",
+      "title": {
+        "ko": "Sunlight — 이 청구는 제때 답해졌는가",
+        "en": "Sunlight — was this request answered on time?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sunlight/",
+      "repo": "changgi/sunlight",
+      "summary": {
+        "ko": "정보공개 청구 대장을 여덟 신호로 견주어 늦은 결정과 근거 없는 비공개를 짚는다.",
+        "en": "Weighs a disclosure ledger on eight signals and marks late decisions and groundless closures."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 13
+      },
+      "evidence": {
+        "tests": "node --test — 13 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · H1~H7 12/12 (2026-12-09)"
       }
     }
   ]

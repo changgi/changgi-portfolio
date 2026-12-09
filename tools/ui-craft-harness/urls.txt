@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 106개 라이브 주소
+# changgi.archives.ai.kr 전시장 112개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -114,3 +114,9 @@
 104 https://changgi.github.io/approvalcheck/                            # approvalcheck · 결재선 순서 판정 8신호 (12.09 추가)
 105 https://changgi.github.io/rota/                                    # rota · 당직·교대 편성 판정 8신호 (12.09 추가)
 106 https://changgi.github.io/recert/                                  # recert · 교육 이수 유효성 8신호 (12.09 추가)
+107 https://changgi.github.io/gazette/                                 # gazette · 공고 법정 기간 판정 8신호 (12.09 추가)
+108 https://changgi.github.io/onloan/                                  # onloan · 대여·반출 소재 판정 8신호 (12.09 추가)
+109 https://changgi.github.io/sealbook/                                # sealbook · 관인·날인 대장 판정 8신호 (12.09 추가)
+110 https://changgi.github.io/breachline/                              # breachline · 유출 통보·신고 판정 8신호 (12.09 추가)
+111 https://changgi.github.io/minutebook/                              # minutebook · 회의록 결정 판정 8신호 (12.09 추가)
+112 https://changgi.github.io/sunlight/                                # sunlight · 정보공개 청구 기한 8신호 (12.09 추가)

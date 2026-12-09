@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 106점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 112점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -125,7 +125,13 @@
       ['findaid', 'https://changgi.github.io/findaid/', '다계층 목록 판정 8신호', 'finding aid'],
       ['approvalcheck', 'https://changgi.github.io/approvalcheck/', '결재선 순서 판정 8신호', 'approval line'],
       ['rota', 'https://changgi.github.io/rota/', '당직·교대 편성 판정 8신호', 'duty roster'],
-      ['recert', 'https://changgi.github.io/recert/', '교육 이수 유효성 8신호', 'training validity']
+      ['recert', 'https://changgi.github.io/recert/', '교육 이수 유효성 8신호', 'training validity'],
+      ['gazette', 'https://changgi.github.io/gazette/', '공고 법정 기간 판정 8신호', 'notice period'],
+      ['onloan', 'https://changgi.github.io/onloan/', '대여·반출 소재 판정 8신호', 'loan whereabouts'],
+      ['sealbook', 'https://changgi.github.io/sealbook/', '관인·날인 대장 판정 8신호', 'seal ledger'],
+      ['breachline', 'https://changgi.github.io/breachline/', '유출 통보·신고 판정 8신호', 'breach notice'],
+      ['minutebook', 'https://changgi.github.io/minutebook/', '회의록 결정 판정 8신호', 'minutes decision'],
+      ['sunlight', 'https://changgi.github.io/sunlight/', '정보공개 청구 기한 8신호', 'disclosure deadline']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
