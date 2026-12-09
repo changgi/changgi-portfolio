@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 128점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 130점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4375,6 +4375,80 @@
       "evidence": {
         "tests": "vitest — 22 passed (2026-12-09)",
         "gate": "라이브 실조작 — 표본 73.4 C(지적 13) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "replyby",
+      "title": {
+        "ko": "ReplyBy — 이 민원, 기한 안에 답했나",
+        "en": "ReplyBy — was this petition answered in time?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/replyby/",
+      "repo": "changgi/replyby",
+      "summary": {
+        "ko": "민원 처리대장의 민원마다 기한을 다시 세고, 기한 산정·연장·보완·준수·통지·접수를 여덟 신호로 견주어 손볼 민원을 행 번호로 짚는다.",
+        "en": "Reckons each petition’s statutory clock and weighs the register on eight signals — period, extension, correction, compliance, notice and intake — marking the rows to fix."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 70.7 C(지적 9) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "recordable",
+      "title": {
+        "ko": "Recordable — 이 업무, 기록으로 남겨야 하나",
+        "en": "Recordable — should this work become a record?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/recordable/",
+      "repo": "changgi/recordable",
+      "summary": {
+        "ko": "업무 목록의 업무마다 기록물인지 아닌지를 가르고, 기록물이어야 하는데 등록되지 않은 업무를 여덟 신호로 행 번호와 함께 짚는다.",
+        "en": "Decides which tasks must become records and weighs a work list on eight signals — decision trail, rights, budget, audit risk, registration and retention — marking unregistered tasks by row."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 26
+      },
+      "evidence": {
+        "tests": "vitest — 26 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 70.3 C(지적 10) · 100.0 A+ (2026-12-09)"
       }
     }
   ]
