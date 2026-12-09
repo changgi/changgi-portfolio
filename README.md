@@ -11,7 +11,7 @@
 ## 구성
 
 ```
-index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 51점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1 + 미분양 분석 스튜디오 1 + 처리방침 대조표 1 + 설문 다지표 스튜디오 1 + 기록물·지식 AI 워크스페이스 1 + 기록물 사무 도구함 1 + 소장현황 대장 진단 1 + Databrief 1 + Reading Card 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 56점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1 + 미분양 분석 스튜디오 1 + 처리방침 대조표 1 + 설문 다지표 스튜디오 1 + 기록물·지식 AI 워크스페이스 1 + 기록물 사무 도구함 1 + 소장현황 대장 진단 1 + Databrief 1 + Reading Card 1 + 모로코 법령 비교 1 + 판독 데스크 1 + 소장처 권리 안내소 1 + Provenance for Jira 1 + 기록지기 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · 증빙 15 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
 books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 남보라 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
 assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 남보라+주황 · 게이트 그라디언트·격자 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
@@ -26,7 +26,7 @@ tools/retro-2026/build.py   retro-2026.html 생성기 — 한·영 두 벌 문�
 assets/fonts/fonts.css     글꼴 선언 — Noto Sans KR · Noto Serif KR · JetBrains Mono 세 가족을 저장소 안에서만 씁니다(외부 CDN 요청 0)
 assets/fonts/*.woff2       세 가족 가변(wght) 폰트 3파일 552KB — 6면이 실제로 쓰는 1,169자(한글 825자)만 담았습니다
 tools/fonts/build_fonts.py 폰트 다시 만들기(글자 모으기 → 서브셋 → woff2) · tools/fonts/check_glyphs.py 빠진 글자 검사
-assets/exhibit.css         전시회 도록 스타일 — 다크 전시장 / 한지 라이트 · KO/EN 표시 전환 · 51점 카드 그리드 · G 배지·제품군 필터
+assets/exhibit.css         전시회 도록 스타일 — 다크 전시장 / 한지 라이트 · KO/EN 표시 전환 · 56점 카드 그리드 · G 배지·제품군 필터
 assets/app.js              테마 · KO/EN 전환 · 맞춤 커리큘럼 제안기 · 의뢰 초안 생성/복사 · 영상 재생(메이킹 필름·44초 소개 모달: ESC·배경 클릭·포커스 트랩·스크롤 잠금) · 스크롤 등장 · 카탈로그 서비스 분야 칩·키워드 필터(기술 유형과 함께 걸러지고 현재 언어의 글자에서 찾음) · 카탈로그 라이브 상태 확인(방문자 브라우저가 카탈로그 44개 주소에 직접 요청해 HTTP 코드·Last-Modified 배포 시각 확인, GitHub API·서버 미사용) · 제품군(G1~G5) 칩 필터 · 웹세션 아카이브 10선 분야 칩 필터
 assets/portfolio-summary.js 「📄 포트폴리오·성과 요약서(.doc)」 생성 — 핵심 12대 + 웹세션 16선(공개 28개)·신간 4종·공모전/KoFIU/공공AX 지표·12.05 밤 기능 4종·12.06 오전 문서·캘린더 4종·오후 3종·저녁 6점·밤 5건(두 서비스의 A4 1장 브리핑 포함)을 A4 Word 호환 HTML(UTF-8 BOM)로 브라우저에서 생성, 화면 언어 KO/EN 대응, 외부 전송 0건
 assets/portfolio-package.js 「📦 원클릭 패키지(.zip)」 생성 — 요약서(.doc, UTF-8 BOM)·28개 서비스 카탈로그(CSV, UTF-8 BOM)·연락처(vCard 3.0)·A4 1쪽 이력서(PDF, 같은 출처에서 읽어 담음)·A4 1장 브리핑 안내(고문서·마켓의 받는 곳·파일명·실측·커밋)·안내문을 브라우저 안에서 무압축(store) ZIP으로 묶음(UTF-8 파일명 플래그 0x0800, 외부 전송 0B), 화면 언어에 따라 파일명·안내문 KO/EN 대응
@@ -48,31 +48,31 @@ assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 �
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 44개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 51점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 51점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 56점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 56점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 51점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 56점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          51개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 51장)
+assets/img/shots/          56개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 56장)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
 
-## 제품군 51점 · 공통 허브 (2026-12-09)
+## 제품군 56점 · 공통 허브 (2026-12-09)
 
 전시장을 **28점 → 44점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트이고, 같은 날 족보 트리 뷰어(43)와 미분양 분석 스튜디오(44)를 더했습니다 —
 `aic` · `pdf-batch-analyzer` · `regional-balance-finder` · `seoul-subway-live` · `nara-discovery-repro` · `econ-math-atlas` ·
 `sms-send-console` · `whisper-subtitle-kit` · `cbi-reel-scanner` · `pptxformoroco` · `powerlingo` · `champion_green` ·
 `semi-dashboard` · `archive-tools-next`.
 
-- **다섯 제품군** — G1 발굴(10) · G2 망분리 워크벤치(13) · G3 교육·미디어(12) · G4 개발 유틸(12) · G5 허브(2). 카드마다 G 배지가 붙고,
+- **다섯 제품군** — G1 발굴(13) · G2 망분리 워크벤치(15) · G3 교육·미디어(12) · G4 개발 유틸(14) · G5 허브(2). 카드마다 G 배지가 붙고,
   `SUITE` 줄에서 군 단위로 거릅니다. 분야 칩·기술 유형·키워드와 **함께** 걸러지고, KO/EN 어느 화면에서도 개수와 문구가 함께 바뀝니다.
 - **2차 트랙 4점의 주소** — `cbi-reel-scanner`는 `cbi.archives.ai.kr`(Vercel), `whisper-subtitle-kit`은 `whisper.archives.ai.kr`(Vercel),
   `aic`는 `aic.archives.ai.kr`(Vercel)에서 200을 확인했고, `pptxformoroco`는 도메인 `pptxformoroco.archives.ai.kr`이 TLS에 응답하지 않아
   실제로 열리는 `pptxformoroco.vercel.app`으로 연결했습니다.
-- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 51점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
-  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 51` 하나로 같은 목록을 씁니다.
+- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 56점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
+  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 56` 하나로 같은 목록을 씁니다.
   `/hub/`는 `catalog.json` 하나를 읽어 그리는 제품군 지도입니다.
 
 ## 외부 CDN 0 · 43번째 전시 (2026-12-08 오후)
@@ -338,3 +338,35 @@ tools/ui-craft-harness $ python3 tests/test_rules.py                       # 규
 - 공공AX 언컨퍼런스 2026: 참가번호 UC137, 발제 주제 2건 등록(세션 편성은 12-11 발표 예정)
 - Be My Agent Builder v1.0: 2026-12-04 18:05 KST 배포·운영 중 — `archive-tools-7cf830.agent.be-myagent.ai`(`/health` 무인증 200), MCP 도구 13종(읽기 전용), 대표 질의 10건 실호출 모두 성공·평균 16.7초, 공식 시연 영상 4분 14초(Google Drive 공개 링크)
 - 바이브 코딩 페스타 2026: 2작품 접수(접수증 16:06·16:10) — ① `fe_1c36641e…` ② `fe_402744d1…`. 2026 비 마이 에이전트 MCP 공모전 접수번호 0381
+
+## 52~56번째 전시 — 오늘 만든 해커톤·글로벌 5점 (2026-12-09 아침)
+
+오늘 새로 만든 다섯 점을 걸었습니다. G1에 셋(법령 비교·판독 데스크·권리 안내소), G2에 둘(Provenance for Jira·기록지기)이고,
+셋은 주소가 열리는 웹사이트, 둘은 아직 배포 전이라 **저장소와 검증 기록**으로 겁니다(카드 배지 `REPO`).
+
+- **52 `morocco-records-law-compare` — 모로코 법령 비교 스튜디오** (`https://changgi.github.io/morocco-records-law-compare/`, MIT)
+  모로코 「기록물에 관한 법률」 제69-99호 **41조**와 시행령 제2-14-267호 **26조**를 조문 단위로 읽고, 튀니지·알제리·한국·일본·중국과
+  **20개 쟁점 × 6개국**으로 대조합니다. 4국 15항목 대조, 프랑스어 원어 기준 용어 24건, 생산연도로 30·60·100년 공개 연도를 계산하는 공개 시계.
+  데이터 무결성 **D1~D8 8/8 PASS**, KO/EN 두 벌·조문 딥링크(`#art-16`), 외부 CDN 0·서버 전송 0.
+- **53 `reading-desk` — 판독 데스크** (`https://changgi.github.io/reading-desk/`, MIT · Open Agentic Web MVP 0.3)
+  726건 공개 고문서 중 한 장을 올려 판독·번역·해제를 나란히 읽고, 빈칸(□) 후보는 공개 MCP(`curation_lacuna`)가 근거·신뢰도와 함께
+  **가설로만** 돌려줍니다. 인용을 모아 카드를 조립하고, 소장처 이용 조건은 다른 출처의 짝 사이트 에이전트에 물어 기록하며,
+  확정할 때 SHA-256 해시로 앞 봉인에 잇습니다. 사이트 액션 **7종**(확정 1종만 되돌릴 수 없음)·에이전트 **3**·단위 시험 **12/12**.
+  커뮤니티 PR은 `cognizant-ai-labs/agentic-web#174`(open)입니다.
+- **54 `holding-rights` — 소장처 권리 안내소** (`https://holding-rights.vercel.app/`, MIT)
+  소장처 **7곳**의 이용 조건과 출처 표기를 게시하고, 다른 출처의 에이전트가 그 조건을 규칙으로 적용해 답합니다. 텍스트는 출처를 밝히면
+  CC BY 4.0, 이미지는 소장처 동의가 필요하다는 판정을 **코드**가 내리고 모델은 이유만 설명합니다. 게시하지 않은 124곳(데이터셋 131곳)도 숨기지 않습니다.
+  사이트 액션 3종·단위 시험 **7/7**, 판독 데스크의 교차 출처 피어입니다.
+- **55 `provenance-records-for-jira` — Provenance for Jira** (`https://github.com/changgi/provenance-records-for-jira`, MIT · Codegeist 2026)
+  Jira 이슈를 보존기간표에 맞춰 분류하고 폐기 가능 여부를 근거 조문과 함께 계산합니다. 법적 보류·기간 전 파기는 거부하고, 결정은 규칙을 인용한
+  이슈 댓글과 해시 사슬 감사 원장에 남깁니다. 같은 **9개 작업**을 `rovo:mcp` 도구·에이전트·스킬로도 노출합니다. 테스트 **17/17**, 7건 레코드 프리뷰.
+  Forge 배포는 Atlassian 계정 단계로 남아 있어 카드에서 `REPO`로 표시합니다.
+- **56 `archive-keeper` — 기록지기** (`https://github.com/changgi/archive-keeper` · 2026 LangChain Personal Agent Hackathon)
+  기록관의 하루 **7건**을 대신 읽어 결재 요청서·변경점 ICS·체크리스트·회신 초안을 만들고, 메일 발송과 일정 확정은 사람의 승인 관문을 통과해야 합니다.
+  Deep Agents(Python) + LangSmith run tree 형식 trace, 도구 **16**, 규칙 테스트 **11/11**. 코드 라이선스는 저장소 소유자 문의입니다.
+
+- 썸네일은 52~54 라이브 화면을 **960×604**로 캡처(공통 내비 칩 제거), 55는 저장소의 프리뷰(`preview/provenance-preview.html`, 실제 엔진 출력 7건),
+  56은 시연 영상(`docs/기록지기_시연영상.mp4`) 40초 프레임에서 16:10으로 잘라 **960×604 WebP**로 만들었습니다.
+- 카드·`hub/catalog.json`(56건)·`hub/hub-nav.js` 세 곳에 같은 주소로 넣고, 개수 표기(51 → 56)와 군·분야 칩 개수
+  (G1 10 → 13, G2 13 → 15, 기록·고문서 13 → 15, 공공·법령 7 → 8, 해외·연구 7 → 8, AI·에이전트 6 → 7)를 함께 맞췄습니다.
+- `?lang=ko|en#w-<slug>` 원클릭 딥링크·「이 작품 링크 복사」는 카드에 `data-share-slug`만 붙이면 그대로 동작합니다.

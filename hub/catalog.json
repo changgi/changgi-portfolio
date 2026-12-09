@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 51점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 56점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1533,6 +1533,186 @@
       "updated": "2026-12-09",
       "stats": {
         "tests": 52
+      }
+    },
+    {
+      "id": "morocco-records-law-compare",
+      "title": {
+        "ko": "모로코 법령 비교 스튜디오 — 기록물법 41조 × 6개국",
+        "en": "Morocco Law Comparison Desk — 41 articles, six countries"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/morocco-records-law-compare/",
+      "repo": "changgi/morocco-records-law-compare",
+      "summary": {
+        "ko": "모로코 기록물법 41조·시행령 26조를 6개국 20개 쟁점으로 대조하고 30·60·100년 공개 연도를 계산한다.",
+        "en": "Morocco’s 41 articles and 26 decree articles set against six countries on 20 issues, with release-year clocks."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 8
+      },
+      "evidence": {
+        "tests": "python3 tests/test_data_integrity.py — D1–D8 8/8 PASS (2026-12-09); E2E E1–E14 not run here"
+      }
+    },
+    {
+      "id": "reading-desk",
+      "title": {
+        "ko": "판독 데스크 — 읽고, 빈칸을 추정하고, 해시로 봉인",
+        "en": "Reading Desk — read, infer the gaps, seal with a hash"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/reading-desk/",
+      "repo": "changgi/reading-desk",
+      "summary": {
+        "ko": "726건 고문서를 읽고 공개 MCP로 빈칸을 가설로 받아 인용 카드를 SHA-256으로 봉인한다.",
+        "en": "Reads 726 documents, takes gap hypotheses from a public MCP, and seals a quote card with SHA-256."
+      },
+      "caps": {
+        "export": [
+          "print"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": [
+          "https://archive-tools.archives.ai.kr/api/mcp"
+        ]
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 12
+      },
+      "evidence": {
+        "tests": "node --test tests/desk.test.mjs — 12/12 pass (2026-12-09)"
+      }
+    },
+    {
+      "id": "holding-rights",
+      "title": {
+        "ko": "소장처 권리 안내소 — 무엇을 실어도 되는지 규칙으로",
+        "en": "Holding Rights Desk — what may be printed, by rule"
+      },
+      "group": "discovery",
+      "suite": "g1",
+      "kind": "web",
+      "status": "live",
+      "url": "https://holding-rights.vercel.app/",
+      "repo": "changgi/holding-rights",
+      "summary": {
+        "ko": "소장처 7곳의 이용 조건과 출처 표기를 게시하고 다른 출처의 에이전트에 규칙으로 답한다.",
+        "en": "Publishes reuse terms for seven holders and answers another origin’s agent by rule."
+      },
+      "caps": {
+        "export": [
+          "json"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 7
+      },
+      "evidence": {
+        "tests": "node --test tests/rights.test.mjs — 7/7 pass (2026-12-09)"
+      }
+    },
+    {
+      "id": "provenance-records-for-jira",
+      "title": {
+        "ko": "Provenance for Jira — 보존·폐기 판정과 해시 사슬",
+        "en": "Provenance for Jira — retention, disposition and a hash chain"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "web",
+      "status": "live",
+      "url": "https://github.com/changgi/provenance-records-for-jira",
+      "repo": "changgi/provenance-records-for-jira",
+      "summary": {
+        "ko": "Jira 이슈를 보존기간표로 분류하고 폐기를 근거 조문·해시 사슬 감사로 남긴다.",
+        "en": "Classifies Jira issues against a retention schedule and keeps disposition decisions in a hash chain."
+      },
+      "caps": {
+        "export": [
+          "json"
+        ],
+        "i18n": [
+          "en"
+        ],
+        "offline": false,
+        "api": [
+          "rovo:mcp"
+        ]
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tools": 9,
+        "tests": 17
+      },
+      "evidence": {
+        "tests": "node --test tests/*.test.js — 17/17 pass (2026-12-09)"
+      }
+    },
+    {
+      "id": "archive-keeper",
+      "title": {
+        "ko": "기록지기 — 기록관의 하루를 읽는 Deep Agents",
+        "en": "Archive Keeper — a Deep Agents reader of the records officer’s day"
+      },
+      "group": "public",
+      "suite": "g2",
+      "kind": "cli",
+      "status": "live",
+      "url": "https://github.com/changgi/archive-keeper",
+      "repo": "changgi/archive-keeper",
+      "summary": {
+        "ko": "하루 7건을 읽어 결재 요청서·ICS·초안을 만들고 승인 관문과 trace를 남긴다.",
+        "en": "Reads seven events of a day into approval papers, ICS and drafts, behind an approval gate and a trace."
+      },
+      "caps": {
+        "export": [
+          "doc",
+          "ics",
+          "json"
+        ],
+        "i18n": [
+          "ko"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tools": 16,
+        "tests": 11
+      },
+      "evidence": {
+        "tests": "pytest -q tests — 11/11 pass (2026-12-09)"
       }
     }
   ]

@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 51점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 56점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -25,7 +25,10 @@
       ['kara-project', 'https://kara-project.archives.ai.kr/', '500만 페이지 발굴', '5m pages, re-catalogued'],
       ['cbi-reel-scanner', 'https://cbi.archives.ai.kr/', '필름 릴 원격 판독', 'film reel scanning'],
       ['korea-records-paper-v20', 'https://korea-records-paper-v20.archives.ai.kr/', 'SCI 논문·정본 수치', 'paper & fixed figures'],
-      ['jokbo-tree-viewer', 'https://changgi.github.io/jokbo-tree-viewer/', '족보 CD 계보 열람', 'genealogy tree from a CD']
+      ['jokbo-tree-viewer', 'https://changgi.github.io/jokbo-tree-viewer/', '족보 CD 계보 열람', 'genealogy tree from a CD'],
+      ['morocco-records-law-compare', 'https://changgi.github.io/morocco-records-law-compare/', '모로코 법령 6개국 대조', 'Morocco law, six countries'],
+      ['reading-desk', 'https://changgi.github.io/reading-desk/', '판독·빈칸 추정·봉인', 'read, infer gaps, seal'],
+      ['holding-rights', 'https://holding-rights.vercel.app/', '소장처 이용 조건', 'holder reuse terms']
     ] },
     { id: 'g2', ko: 'G2 · 망분리 공공기록 워크벤치', en: 'G2 · Air-gapped records workbench', items: [
       ['kofiu-harness', 'https://kofiu.archives.ai.kr/harness/', '0바이트 분석기', 'zero-byte harness'],
@@ -40,7 +43,9 @@
       ['project-eun', 'https://project-eun.archives.ai.kr/', '기관변천사', 'institutional history'],
       ['records-ai-workspace', 'https://records-ai-workspace.vercel.app/', '기록물·지식 AI 워크스페이스', 'records AI workspace'],
       ['records-office-toolkit', 'https://changgi.github.io/records-office-toolkit/', '문서번호 추출·명단 대조', 'document numbers & rosters'],
-      ['collection-inventory-audit', 'https://changgi.github.io/collection-inventory-audit/', '소장현황 대장 진단', 'inventory audit']
+      ['collection-inventory-audit', 'https://changgi.github.io/collection-inventory-audit/', '소장현황 대장 진단', 'inventory audit'],
+      ['provenance-records-for-jira', 'https://github.com/changgi/provenance-records-for-jira', 'Jira 보존·폐기 판정', 'retention in Jira'],
+      ['archive-keeper', 'https://github.com/changgi/archive-keeper', '기록관의 하루 에이전트', 'records-officer agent']
     ] },
     { id: 'g3', ko: 'G3 · 교육·강연·미디어', en: 'G3 · Teaching & media', items: [
       ['chosen-joseon-lecture', 'https://chosen-joseon-lecture.archives.ai.kr/', '조선 강연 덱', 'lecture deck'],

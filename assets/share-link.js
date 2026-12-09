@@ -1,4 +1,4 @@
-/* share-link.js — 51점 카드·허브 목록의 「이 작품 링크 복사」 (2026-12-08)
+/* share-link.js — 56점 카드·허브 목록의 「이 작품 링크 복사」 (2026-12-09)
  *
  * 복사하는 주소는 지금 화면의 언어를 그대로 담는다.
  *   전시장  https://changgi.archives.ai.kr/?lang=en#w-archive-tools
