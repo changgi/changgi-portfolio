@@ -254,7 +254,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 | 기록·공공 5곳 | A4 1장 결재용 브리핑(.doc) 1쪽 · 전 문서 KO/EN |
 | korea-archive-mcp | 골든 **180/180**, 오류 0·경고 0, 열린 이슈 0 (#532 종료) — 2026-12-07 |
 | 고문서·마켓 A4 1장 브리핑 | `archive-tools` 10,042/9,909B·전시관 10,907/10,599B · `korea-archive-marketplace` 9,573/9,194B — 모두 Chromium A4 **1쪽**·UTF-8 BOM·외부 전송 0B |
-| 이 사이트 링크 | 카탈로그 102개 주소 전수 **HTTP 200** — 2026-12-09 18:29 KST 실측 102/102 · 저장소 101/101 (urllib GET·gh) |
+| 이 사이트 링크 | 카탈로그 106개 주소 전수 **HTTP 200** — 2026-12-09 18:53 KST 실측 106/106 · 저장소 105/105 (urllib GET·gh) |
 
 결과물: `reports/d17-pf-1206-night/`, 스크린샷 `screenshots/pf-night-1206/`.
 
@@ -755,3 +755,7 @@ AD그룹(`Findaid`·`Approvalcheck`)과 AE그룹(`Rota`·`Recert`)에서 라이�
 - 썸네일은 네 사이트의 라이브 첫 화면에 표본 판정(**58.6 F / 32.6 F / 52.6 F / 59.7 F**)이 뜬 1920×1208 화면을 1/2로 줄인 **960×604 WebP** 4장(38,564B·33,240B·30,812B·32,734B)입니다.
 - 카드·`hub/catalog.json`(106건)·`hub/hub-nav.js`(106항목) 세 곳에 같은 주소로 넣고, 개수 표기(102 → 106)와 히어로·사실 띠·라이브 띠·갤러리 제목(「백둘 점」→「**백여섯 점**」, EN "One hundred and two → One hundred and six works")·A4 요약서 라벨·`/hub/` 정적 칩까지 함께 맞췄습니다. `catalog.json` 106건은 schema v1.0(jsonschema) 검증을 통과했습니다(요약 120자 제한 포함, id 중복 0, 카드 앵커 106 = 카탈로그 106 = 내비 106).
 - 배포 전 로컬 실측: `design-17` **8면(6면 + KO/EN) 100.0 A+ · P0 게이트 8/8** · `ui-craft strict` **8/8 PASS 100.0**(CORE 6/6 · EXT 9/9) · 갤러리 카드 **106장**·칩 106/13/15/13/**63**/2 일치 · 딥링크 `?lang=ko|en#w-findaid|approvalcheck|rota|recert`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390 전부) · EN 카드에 보이는 국문 **0**.
+- 검증(2026-12-09 18:53~18:59 KST, 라이브 — `53d2111`, Pages 배포 18:55:11): 카탈로그 **106/106 HTTP 200**(저장소 **105/105** — 카탈로그 항목 1건은 저장소 없이 주소만 등재, urllib GET·gh) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12**(넘침 1920/390 모두 0px, 콘솔·페이지 오류 0) ·
+  `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · EN 카드에 보이는 국문 **0** ·
+  딥링크 `?lang=ko|en#w-findaid|approvalcheck|rota|recert`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390 전부), `/hub/?lang=ko|en#w-…` 동일 · `/hub/` 카드 **106장**·칩 106/13/15/13/**63**/2 일치 · 라이브 띠 실조작 **106/106 응답**(그리드 106칸, HTTP 코드 확인 104·배포 시각 확인 102/106 — 미확인 2곳 provenance-records-for-jira·archive-keeper는 GitHub 저장소 페이지라 CORS로 직접 확인 불가, 둘 다 연결됨) · 새 네 작품의 라이브 주소도 KO/EN **100.0 A+ · P0 게이트 4/4**(8조합).
+  원본: `deliverables/portfolio-106-20261209/`(design-17 감사 JSON·MD 2벌(12조합·8조합)과 24장 감사 스크린샷, 카드·딥링크·라이브 띠 캡처 17장, catalog-http.json, repos.json, deeplink-live.json, uicraft-live.json, uicraft-apps.json, livebar.json).
