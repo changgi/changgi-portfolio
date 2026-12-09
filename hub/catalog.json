@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 112점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 116점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -3782,6 +3782,154 @@
       },
       "evidence": {
         "tests": "node --test — 13 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · H1~H7 12/12 (2026-12-09)"
+      }
+    },
+    {
+      "id": "revline",
+      "title": {
+        "ko": "Revline — 이 문서는 어느 판이 유효한가",
+        "en": "Revline — which revision of this document governs?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/revline/",
+      "repo": "changgi/revline",
+      "summary": {
+        "ko": "문서 개정·배포 대장을 여덟 신호로 견주어 유효한 판을 말할 수 없는 문서와 회수되지 않은 구본을 짚는다.",
+        "en": "Weighs a document revision ledger on eight signals and marks the revision that governs and copies left out."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 17
+      },
+      "evidence": {
+        "tests": "node --test — 17 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · 라이브 실조작 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "policyline",
+      "title": {
+        "ko": "Policyline — 이 방침은 법이 정한 것을 말하는가",
+        "en": "Policyline — does this policy say what the law requires?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/policyline/",
+      "repo": "changgi/policyline",
+      "summary": {
+        "ko": "처리방침에서 법정 기재 항목 16개를 네 축으로 세어 비어 있는 조항을 줄 번호로 짚는다.",
+        "en": "Counts the sixteen statutory items of a privacy policy across four axes and marks each empty clause by line."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 11
+      },
+      "evidence": {
+        "tests": "node --test — 11 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · 라이브 실조작 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "pialine",
+      "title": {
+        "ko": "Pialine — 이 시스템은 영향평가를 받았는가",
+        "en": "Pialine — has this system had its assessment?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/pialine/",
+      "repo": "changgi/pialine",
+      "summary": {
+        "ko": "영향평가 대장을 여덟 신호로 견주어 대상인데 빠졌거나 늦게 평가한 시스템을 행 번호로 짚는다.",
+        "en": "Weighs an impact-assessment ledger on eight signals and marks systems left unassessed or assessed late."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 15
+      },
+      "evidence": {
+        "tests": "node --test — 15 passed (2026-12-09)",
+        "gate": "Playwright E2E 33/33 · H1~H7 12/12 (2026-12-09)"
+      }
+    },
+    {
+      "id": "accesscheck",
+      "title": {
+        "ko": "Accesscheck — 이 화면은 누구에게나 닿는가",
+        "en": "Accesscheck — does this page reach everyone?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/accesscheck/",
+      "repo": "changgi/accesscheck",
+      "summary": {
+        "ko": "공공 화면의 HTML을 여덟 신호로 세어 보조기술이 닿지 않는 자리를 줄 번호로 짚는다.",
+        "en": "Counts a public page’s markup on eight signals and marks by line where assistive technology cannot reach."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 19
+      },
+      "evidence": {
+        "tests": "node --test — 19 passed (2026-12-09)",
         "gate": "Playwright E2E 33/33 · H1~H7 12/12 (2026-12-09)"
       }
     }
