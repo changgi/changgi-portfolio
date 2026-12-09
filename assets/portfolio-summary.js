@@ -1046,7 +1046,12 @@
     g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:17%"><col style="width:30%"><col style="width:48%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('작품', 'Work')) + '</th><th>' + esc(L('무엇을 보는가', 'What it judges')) + '</th><th>' + esc(L('실측', 'Measured')) + '</th></tr>');
     [
-ROWS
+      ['Feeview', L('이 청구서의 수수료가 맞는가', 'Is this invoice’s fee right?'), L('대상·방법·수량·규격·열람 시간·변환·감면·매체·100원 절사·기재 일치 여덟 항목 · 단위 시험 30 · 표본 78.6 B(지적 10) · 100.0 A+', 'Subject, quantity, reading time, conversion, reduction, medium, 100-won rounding, match with the invoice — 30 unit tests, sample 78.6 B (10 findings) against 100.0 A+')],
+      ['Modelcard', L('이 모델을 문서만 보고 도입해도 되는가', 'Can the model be adopted on its card alone?'), L('용도·금지 용도·학습데이터·권리·평가·성능·한계·실패·편향·버전·모니터링·문서 여덟 신호 · 단위 시험 21 · 표본 67.6 C(지적 20) · 100.0 A+', 'Purpose, training data and rights, evaluation, limits, bias, version, monitoring, accountability — 21 unit tests, sample 67.6 C (20 findings) against 100.0 A+')],
+      ['Luxline', L('이 전시품이 석 달을 버티는가', 'Will the exhibit last three months?'), L('식별·재질·조도·적산조도·온습도·공기질·차단·측정 여덟 신호 · 단위 시험 44 · 표본 61.1 C(지적 20) · 100.0 A+', 'Identity, material, illuminance, cumulative exposure, climate, air, UV and case, measurement — 44 unit tests, sample 61.1 C (20 findings) against 100.0 A+')],
+      ['Coursecheck', L('이 연수에서 배운 사람이 남는가', 'Does anyone leave the course able?'), L('학습목표·시간·실습·활동·평가·수료기준·교재·강사·환류 여덟 신호 · 단위 시험 44 · 표본 61.2 C(지적 25) · 100.0 A+', 'Objectives, hours and practice, activities, assessment, completion, materials, instructor, feedback — 44 unit tests, sample 61.2 C (25 findings) against 100.0 A+')],
+      ['Contractcheck', L('이 계약에서 검사 없이 돈이 나갔는가', 'Did money leave without inspection?'), L('근거·상대방·기간·변경·검사·지급·지체·하자 여덟 신호 · 단위 시험 32 · 표본 70.1 C(지적 30) · 100.0 A+', 'Ground, counterparty, period, change, inspection, payment, delay, defects — 32 unit tests, sample 70.1 C (30 findings) against 100.0 A+')],
+      ['Authoritycheck', L('한 사람이 두 이름으로 검색되는가', 'Is one person found under two names?'), L('통제어휘·이형·동명이인·기관 변천·참조·표기·색인 범위·갱신 여덟 신호 · 단위 시험 32 · 표본 68.1 C(지적 16) · 100.0 A+', 'Controlled vocabulary, variants, namesakes, body succession, references, spelling, scope, currency — 32 unit tests, sample 68.1 C (16 findings) against 100.0 A+')]
     ].forEach(function (k, i) {
       g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k[0]) + '</td><td><b>' + esc(k[1]) + '</b></td><td>' + esc(k[2]) + '</td></tr>');
     });
