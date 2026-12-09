@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 76개 라이브 주소
+# changgi.archives.ai.kr 전시장 80개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -84,3 +84,7 @@
 74 https://changgi.github.io/records-baseline/                            # baseline · 기록관리표 관리항목 점검 8신호 (12.09 추가)
 75 https://changgi.github.io/hygro/                                       # hygro · 서고 온·습도 보존 위험 4축 판정 (12.09 추가)
 76 https://changgi.github.io/spellbook/                                   # spellbook · 해외 기록 표기 탐색·발견 대장 (12.09 추가)
+77 https://changgi.github.io/recode/                                      # recode · 깨진 한글 복원·손실 표시 3유형 (12.09 추가)
+78 https://changgi.github.io/formatcheck/                                 # formatcheck · 이관 포맷 위험 5등급 (12.09 추가)
+79 https://changgi.github.io/metafit/                                     # metafit · 이관 목록 규격 검증 8신호 (12.09 추가)
+80 https://changgi.github.io/shelfplan/                                   # shelfplan · 서가 수용·포화 연도 8신호 (12.09 추가)

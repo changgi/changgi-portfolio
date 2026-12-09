@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 76점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 80점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2451,6 +2451,154 @@
       "evidence": {
         "tests": "vitest — 30 passed (2026-12-09)",
         "gate": "Playwright 37/37 · 라이브 17/17 (2026-12-09)"
+      }
+    },
+    {
+      "id": "recode",
+      "title": {
+        "ko": "Recode — 깨진 한글, 어디서 어긋났는지부터",
+        "en": "Recode — where a broken Korean text slipped"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/recode/",
+      "repo": "changgi/recode",
+      "summary": {
+        "ko": "손상 유형 세 가지를 바이트로 가려 줄마다 되살리고, 버려진 바이트로 남은 줄은 손실로 표시해 UTF-8로 내보낸다.",
+        "en": "Sorts three kinds of byte-level damage, restores line by line and marks lines whose bytes were lost, saving UTF-8."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 22
+      },
+      "evidence": {
+        "tests": "vitest — 22 passed (2026-12-09)",
+        "gate": "Playwright 38/38 · 라이브 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "formatcheck",
+      "title": {
+        "ko": "Formatcheck — 이관 전에, 열리는 파일인지부터",
+        "en": "Formatcheck — before the transfer, whether it opens"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/formatcheck/",
+      "repo": "changgi/formatcheck",
+      "summary": {
+        "ko": "약 50종이 넘는 포맷 지식으로 폐기·독점·손실 압축·암호·확장자 불일치를 가려 이관 순서와 대상 포맷을 세운다.",
+        "en": "Marks disposal risk, proprietary formats, lossy compression, encryption and extension mismatch to order a migration."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 24
+      },
+      "evidence": {
+        "tests": "vitest — 24 passed (2026-12-09)",
+        "gate": "Playwright 39/39 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "metafit",
+      "title": {
+        "ko": "Metafit — 이관 목록이 규격에 맞는가",
+        "en": "Metafit — does the transfer list hold to the schema"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/metafit/",
+      "repo": "changgi/metafit",
+      "summary": {
+        "ko": "이관 목록을 여덟 신호로 검증해 문제 레코드를 행 번호와 함께 가리고, 고칠 자리를 셋으로 줄인다.",
+        "en": "Checks a transfer list on eight signals, marks failing records by row number and narrows the fixes to three."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 27
+      },
+      "evidence": {
+        "tests": "vitest — 27 passed (2026-12-09)",
+        "gate": "Playwright 41/41 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "shelfplan",
+      "title": {
+        "ko": "Shelfplan — 서가가 버티는가",
+        "en": "Shelfplan — will the shelves hold"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/shelfplan/",
+      "repo": "changgi/shelfplan",
+      "summary": {
+        "ko": "서가마다 여유율·포화 연도·적재 균형·하중을 판정하고 5년 포화 곡선과 서고 내 재배치를 제안한다.",
+        "en": "Judges headroom, the year each shelf fills, load balance and weight, then proposes rearrangements within a room."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "vitest — 21 passed (2026-12-09)",
+        "gate": "Playwright 40/40 · 라이브 18/18 (2026-12-09)"
       }
     }
   ]
