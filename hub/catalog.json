@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 124점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 126점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4227,6 +4227,80 @@
       "evidence": {
         "tests": "vitest — 32 passed (2026-12-09)",
         "gate": "라이브 실조작 — 표본 68.0 C(지적 16) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "genmark",
+      "title": {
+        "ko": "Genmark — 이 결과물은 AI가 만들었다고 밝혔나",
+        "en": "Genmark — does this work say AI made it?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/genmark/",
+      "repo": "changgi/genmark",
+      "summary": {
+        "ko": "AI 생성물 표시·고지 대장을 여덟 신호로 판정해 표시가 빠진 결과물을 행 번호와 고칠 순서로 짚는다.",
+        "en": "Weighs an AI-disclosure ledger on eight signals and marks, by row, the works that never say AI made them."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 35
+      },
+      "evidence": {
+        "tests": "vitest — 35 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 62.8 C(지적 16) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "groundcheck",
+      "title": {
+        "ko": "Groundcheck — 이 답변은 무엇을 근거로 했나",
+        "en": "Groundcheck — what is this answer grounded in?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/groundcheck/",
+      "repo": "changgi/groundcheck",
+      "summary": {
+        "ko": "AI 답변의 문장마다 근거를 대조해 원문에 없는 수치·고유명사·날짜를 행 번호로 짚는다.",
+        "en": "Sets each answer sentence against its source and marks the numbers, names and dates the source never held."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 34
+      },
+      "evidence": {
+        "tests": "vitest — 34 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 71.0 C(지적 12) · 100.0 A+ (2026-12-09)"
       }
     }
   ]
