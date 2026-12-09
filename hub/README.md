@@ -47,7 +47,7 @@
 
 - `group`은 스키마 v1.0의 다섯 값(`discovery`·`public`·`media`·`lab`·`hub`)을 그대로 씁니다.
   화면의 G 번호와의 대응은 `suite` 필드(`g1`~`g5`)에 적었습니다 — `discovery`=G1, `public`=G2, `media`=G3, `lab`=G4, `hub`=G5.
-- `status`는 `live`·`dead`·`private`·`unpublished`. 64점 전부 2026-12-09에 HTTP 200을 확인했습니다.
+- `status`는 `live`·`dead`·`private`·`unpublished`. 64점 전부 2026-12-09 14:55 KST에 HTTP 200을 확인했습니다.
 - `stats`의 수치는 저장소가 스스로 밝힌 값이며, 검증 경로는 `evidence`에 적습니다.
 
 ## 3. 검사
