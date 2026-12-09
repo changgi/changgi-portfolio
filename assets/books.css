@@ -221,6 +221,8 @@ html[data-lang="en"] .toc-ko{display:none!important}
 .plate img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:2px;background:var(--well)}
 .plate figcaption{margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .plate .credit{font:500 9.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.plate .credit.long{display:block;margin-top:4px;white-space:normal;font:500 10px/1.55 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.plate-tall img{max-height:min(78vh,760px);width:auto;margin-inline:auto}
 
 .box{margin:1.9em 0;padding:16px 18px;border:1px solid var(--line);border-radius:2px;
   background:rgba(230,189,114,.05)}

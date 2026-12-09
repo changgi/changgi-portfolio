@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 60점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 62점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -1861,6 +1861,80 @@
       "evidence": {
         "tests": "vitest — 32 passed (2026-12-09)",
         "gate": "Playwright 32/32 · 라이브 실조작 17/17 (2026-12-09)"
+      }
+    },
+    {
+      "id": "vaultcheck",
+      "title": {
+        "ko": "Vaultcheck — 내 노트는 서로를 찾아갈 수 있나",
+        "en": "Vaultcheck — can your notes still find each other?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/vaultcheck/",
+      "repo": "changgi/vaultcheck",
+      "summary": {
+        "ko": "노트 묶음의 링크를 세어 끊긴 링크·고아·막다른 노트를 여덟 신호로 진단하고, 방사형 연결 지도와 오늘 고칠 세 가지를 만든다.",
+        "en": "Counts a note vault’s links, finds broken links, orphans and dead ends, and draws the map with the three fixes."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 26
+      },
+      "evidence": {
+        "tests": "vitest — 26 passed (2026-12-09)",
+        "gate": "Playwright 30/30 · 라이브 실조작 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "chartcheck",
+      "title": {
+        "ko": "Chartcheck — 이 표에 이 그래프가 맞나",
+        "en": "Chartcheck — is this the right chart for this table?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/chartcheck/",
+      "repo": "changgi/chartcheck",
+      "summary": {
+        "ko": "붙여넣은 표의 모양·0 기준·조각 합·시간 간격을 여덟 신호로 판정하고, 차트 라이브러리 없이 SVG로 그리며 자른 축의 배율을 계산한다.",
+        "en": "Judges a pasted table on eight signals, draws the chart in SVG and computes what a clipped axis magnifies."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 28
+      },
+      "evidence": {
+        "tests": "vitest — 28 passed (2026-12-09)",
+        "gate": "Playwright 32/32 · 라이브 실조작 19/19 (2026-12-09)"
       }
     }
   ]
