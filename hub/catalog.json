@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 68점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 70점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2155,6 +2155,80 @@
       "evidence": {
         "tests": "vitest — 32 passed (2026-12-09)",
         "gate": "Playwright 31/31 · 라이브 실조작 (2026-12-09)"
+      }
+    },
+    {
+      "id": "topbox",
+      "title": {
+        "ko": "TopBox — 설문 한 장에서 만족도 판정을 꺼낸다",
+        "en": "TopBox — a satisfaction verdict from one survey table"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/topbox/",
+      "repo": "changgi/topbox",
+      "summary": {
+        "ko": "문항별 Top-2 Box·NSS·NPS와 일렬·중복·빠른 응답을 행 번호까지 세어 만족도 판정과 보고 문장을 만든다.",
+        "en": "Counts Top-2 Box, NSS and NPS and flags straight-lined or rushed rows, then writes the verdict and report."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 33
+      },
+      "evidence": {
+        "tests": "vitest — 33 passed (2026-12-09)",
+        "gate": "Playwright 34/34 · 라이브 실조작 (2026-12-09)"
+      }
+    },
+    {
+      "id": "noticewatch",
+      "title": {
+        "ko": "NoticeWatch — 두 판을 겹쳐 놓으면 빠진 조항이 보인다",
+        "en": "NoticeWatch — overlay two versions and the missing clause shows"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/noticewatch/",
+      "repo": "changgi/noticewatch",
+      "summary": {
+        "ko": "개정 전후 처리방침을 조항별로 맞대어 신설·삭제·강화·완화와 빠진 법정 고지 항목을 찾는다.",
+        "en": "Sets two privacy-policy versions against each other clause by clause for added, dropped and tightened text."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 33
+      },
+      "evidence": {
+        "tests": "vitest — 33 passed (2026-12-09)",
+        "gate": "Playwright 30/30 · 라이브 실조작 (2026-12-09)"
       }
     }
   ]
