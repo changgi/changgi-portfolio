@@ -825,3 +825,23 @@ AJ그룹(`Mailstamp`·`Disposalline`)과 AK그룹(`Webline`·`Impactline`)에서
 - 배포 전 로컬 실측: `design-17` **4면(`/`·`/hub/` × KO/EN) 100.0 A+ · P0 게이트 4/4** · `ui-craft strict` `index.html`·`hub/index.html` **2/2 PASS 100.0**(CORE 6/6 · EXT 9/9) · 갤러리 카드 **120장**·칩 120/13/15/13/**77**/2·분야 120/70/8/8/1/7/7/19 일치 · 딥링크 `?lang=ko|en#w-mailstamp|disposalline|webline|impactline`가 카드 인뷰·`is-share-target`·썸네일 376px로 착지(1920·390 전부) · EN 카드에 보이는 국문 **0** · 넘침 0px · 콘솔 오류 0.
 - 검증(2026-12-09 20:36~20:47 KST, 라이브 — `03676a3`, Pages 배포 20:34 KST): 카탈로그 **120/120 HTTP 200**(저장소 **119/119**, urllib GET·gh) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12**(넘침 1920/390 모두 0px, 콘솔·페이지 오류 0) · `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · EN 카드에 보이는 국문 **0** · 딥링크 네 개(8조합)가 `is-share-target`으로 표시되고 썸네일 376px(390에서는 350px)로 착지 · `/hub/` 카드 **120장**·칩 120 · 라이브 띠 실조작 **120/120 응답**(`#liveCheckBadge` "120/120 응답", 셀 120칸) · 네 작품의 라이브 주소도 KO/EN **8조합 design-17 100.0 A+ · P0 게이트 8/8**·`ui-craft strict` **8/8 PASS 100.0**, 넘침 0px·콘솔 오류 0(표본 점수 57.7/53.6/53.6/50.1 재현, 단위 테스트 15/15/15/15 PASS).
   원본: `deliverables/portfolio-120-20261209/`(design-17 감사 JSON·MD 2벌(전시장 12조합·네 작품 8조합)과 감사 스크린샷, `hero-ko-1920.png`·`gallery-117-120-ko-1920.png`·카드·딥링크·라이브 띠 캡처 20장, catalog-http.json, repos.json, dom.json, livebar.json, uicraft-live.json, uicraft-apps.json).
+
+## 121~124번째 전시 — 보조금·데이터·권한·진본성 4점 + AI 자격 55건 (2026-12-09 밤)
+
+같은 날 밤에 라이브로 올린 판정 도구 네 점을 걸고, `#credentials`를 마흔 건에서 **쉰다섯 건**으로 넓혔습니다. 이력서·경력기술서·요약서도 이 수치로 다시 만들었습니다.
+
+- **121 `grantcheck` — Grantcheck, 이 보조금은 정산될 수 있는가** (`https://changgi.github.io/grantcheck/`, MIT · G4 · 공공·법령)
+  보조금 집행·정산 대장을 **여덟 신호** — 교부 결정 12, 용도·변경 16, 증빙 14, 집행·기한 12, 자부담 10, 이자·잔액 12, 정산 14, 기본·종료 10 — 으로 견주고, 교부일과 집행기한의 앞뒤·용도 외 사용·변경 승인·증빙·초과 집행·기한 후 집행·자부담·미처리 이자·2개월 정산·1억원 이상 검증을 봅니다. 근거는 「보조금 관리에 관한 법률」과 같은 법 시행령 제12조·제12조의2.
+- **122 `datafit` — Datafit, 이 데이터는 쓸 수 있게 공개됐는가** (`https://changgi.github.io/datafit/`, MIT · G4 · 공공·법령)
+  공공데이터 개방 대장을 **형식 12 · 인코딩 10 · 결측 16 · 키 고유 12 · 메타데이터 16 · 갱신 14 · 이용허락 12 · 개인정보 8**로 판정합니다. 근거는 「공공데이터의 제공 및 이용 활성화에 관한 법률」 제22조·제23조·제24조.
+- **123 `scopecheck` — Scopecheck, 이 에이전트는 무엇까지 할 수 있는가** (`https://changgi.github.io/scopecheck/`, MIT · G4 · AI·에이전트)
+  MCP 도구 권한 대장을 **최소 권한 14 · 파괴적 동작 14 · 외부 전송 14 · 비밀 접근 12 · 승인 관문 14 · 범위 한정 12 · 기록·감사 10 · 선언 정합 10**으로 판정합니다. 근거는 MCP 사양(2025-11-25) 보안·신뢰 절, OWASP MCP Security Cheat Sheet, OWASP LLM06.
+- **124 `attest` — Attest, 이 전자기록은 지금도 진본인가** (`https://changgi.github.io/attest/`, MIT · G4 · 기록·고문서)
+  전자기록 진본성 대장을 **전자서명 14 · 서명 검증 14 · 해시·무결성 14 · 시점확인 10 · 변환·이관 14 · 보관 매체 12 · 통제·기록 12 · 재검증 10**으로 판정합니다. 근거는 「전자문서 및 전자거래 기본법」 제5조·제6조, 「전자서명법」 제3조, ISO 15489-1:2016.
+
+- **자체 검증(2026-12-09)** — 각 저장소의 출시 하네스(`python3 harness/check.py`)가 **12/12 통과**, 단위 시험은 **35 · 31 · 29 · 32개 전부 passed**(H4). 라이브 화면에서 표본을 직접 눌러 손볼 곳이 많은 대장 **73.1 · 71.3 · 71.6 · 68.0 C**, 요건을 갖춘 대장 **모두 100.0 A+**를 확인했습니다. 네 사이트 × KO/EN **8조합 design-17 100.0 A+ · 게이트 8/8**(`deliverables/portfolio-124-20261209/d17-apps/`).
+- **#credentials — 마흔 → 쉰다섯 건, 7기관.** Microsoft Learn을 **배지 30 · 트로피 17 · 41,150 XP · 수준 7**(2차 스윕에서 트로피 8개 추가: GitHub Copilot 에이전트 · Azure 네트워크 보안 · Copilot Studio 연결 에이전트 · Azure Cosmos DB · VPN·ExpressRoute · AI 인증·RBAC · AI 거버넌스·DLP · Azure ML 생성 AI)로, Hugging Face를 **Agents Course Unit 1 + The MCP Course Unit 1 두 인증서**로 갱신했습니다. MS Learn 공개 프로필은 로그아웃 상태에서 0으로 보이므로 카드에 그 사실과 확인 시각(21:27)을 적었습니다.
+- **문서** — 이력서(A4 1쪽, KO/EN)는 지표 띠 **794쪽 · 124점**과 `AI 자격 · 수료 55건` 띠를 넣어 재생성했고, 경력기술서(A4 **4쪽**, KO/EN PDF·.doc)에는 **12. AI 자격·수료** 절을 새로 넣었습니다. 렌더 검증(여백·상자 겹침) 문제 0.
+- **개수 동기화** — 카드 124 · `hub/catalog.json` 124건 · `hub/hub-nav.js` 124항목 · SUITE 124/13/15/13/**81**/2 · FIELD 124/**71**/**10**/8/1/**8**/7/19 · 히어로 «124점» · 갤러리 제목 «백스물네 점».
+- **검증(2026-12-09 21:27~21:38 KST, 라이브 — `3a9e92f`, Pages 배포 21:37 KST)**: 카탈로그 **124/124 HTTP 200**(저장소 **123/123** — 저장소 없이 주소만 있는 `records-ai-workspace` 1건 제외) · `design-17` **12조합 100.0 A+ · P0 게이트 12/12**(1920/390 넘침 0px, 콘솔·페이지 오류 0) · `ui-craft strict` **12/12 PASS 100.0**(CORE 6/6 · EXT 9/9) · 390px 가로 넘침 0px.
+  원본: `deliverables/portfolio-124-20261209/` — `hero-ko-1920.png` · `gallery-121-124-ko.png`(네 카드 2×2) · `credentials-ko-1920.png`/`credentials-en-1920.png` · `resume-20261209-ko-preview.png`·`-en-preview.png` · `career-20261209-ko-p3-credentials.png` · `d17-final/`·`d17-apps/` 감사 JSON·MD · `catalog-http.json` · `repos.json` · `uicraft-final.json`.
