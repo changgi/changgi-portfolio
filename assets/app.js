@@ -770,20 +770,20 @@
     });
   }
 
-  /* ── 지원이력·증빙 갤러리 ──────────────── */
-  var sgGrid = document.getElementById('sgGrid');
-  if (sgGrid) {
-    var sgLb = document.getElementById('sgLb');
-    var sgLbImg = document.getElementById('sgLbImg');
-    var sgLbBody = document.getElementById('sgLbBody');
-    var sgLbCount = document.getElementById('sgLbCount');
-    var sgLbStage = document.getElementById('sgLbStage');
-    var sgLbClose = document.getElementById('sgLbClose');
-    var sgLbPrev = document.getElementById('sgLbPrev');
-    var sgLbNext = document.getElementById('sgLbNext');
-    var sgNone = document.getElementById('sgNone');
-    var sgCards = Array.prototype.slice.call(sgGrid.querySelectorAll('.sg-card'));
-    var sgFilters = Array.prototype.slice.call(document.querySelectorAll('.sg-filter'));
+  /* ── 확대 보기 — 지원이력·증빙 갤러리와 AI 자격·수료가 같은 동작을 각자 쓴다 ──
+     그리드마다 상태·키 이벤트를 따로 두어, 한쪽 창이 열려 있을 때 다른 쪽이 함께 움직이지 않는다. */
+  function initShotLightbox(grid, ids, filterSel) {
+    var sgLb = document.getElementById(ids.lb);
+    var sgLbImg = document.getElementById(ids.img);
+    var sgLbBody = document.getElementById(ids.body);
+    var sgLbCount = document.getElementById(ids.count);
+    var sgLbStage = document.getElementById(ids.stage);
+    var sgLbClose = document.getElementById(ids.close);
+    var sgLbPrev = document.getElementById(ids.prev);
+    var sgLbNext = document.getElementById(ids.next);
+    var sgNone = ids.none ? document.getElementById(ids.none) : null;
+    var sgCards = Array.prototype.slice.call(grid.querySelectorAll('.sg-card'));
+    var sgFilters = filterSel ? Array.prototype.slice.call(document.querySelectorAll(filterSel)) : [];
     var sgVisible = sgCards.slice();
     var sgIndex = 0;
     var sgLastFocus = null;
@@ -906,6 +906,17 @@
         }
       }
     });
+  }
+
+  var sgGridEl = document.getElementById('sgGrid');
+  if (sgGridEl) {
+    initShotLightbox(sgGridEl, { lb: 'sgLb', img: 'sgLbImg', body: 'sgLbBody', count: 'sgLbCount',
+      stage: 'sgLbStage', close: 'sgLbClose', prev: 'sgLbPrev', next: 'sgLbNext', none: 'sgNone' }, '.sg-filter');
+  }
+  var credGridEl = document.getElementById('credGrid');
+  if (credGridEl) {
+    initShotLightbox(credGridEl, { lb: 'credLb', img: 'credLbImg', body: 'credLbBody', count: 'credLbCount',
+      stage: 'credLbStage', close: 'credLbClose', prev: 'credLbPrev', next: 'credLbNext' });
   }
 
   /* ── 프로젝트 카탈로그 필터 — 기술 유형 × 서비스 분야 × 키워드 ─────────── */

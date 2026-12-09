@@ -68,6 +68,12 @@
     {"@type": "Award", "name": "행정안전부 장관표창 (혁신행정 유공)", "dateReceived": "2022-12-30", "awarder": {"@type": "GovernmentOrganization", "name": "행정안전부"}},
     {"@type": "Award", "name": "2021년 공공 빅데이터 분석·시각화 교육과정 우수상", "dateReceived": "2021-10-15", "awarder": {"@type": "Organization", "name": "한국지능정보사회진흥원"}}
   ],
+  "hasCredential": [
+    {"@type": "EducationalOccupationalCredential", "name": "AI Foundations — OpenAI Academy", "credentialCategory": "배지 · badge", "url": "https://oaiacademy.credential.net/972fc599-3f41-40a4-9d90-a797b6bdd77b", "dateCreated": "2026-12-09", "recognizedBy": {"@type": "Organization", "name": "OpenAI Academy"}},
+    {"@type": "EducationalOccupationalCredential", "name": "AI Fluency: Framework and Foundations — Claude Academy", "credentialCategory": "수료 배지 · completion badge", "url": "https://academy.claude.com/verify/8c99229f8ceb20d9755b33f53578cb84", "dateCreated": "2026-12-09", "recognizedBy": {"@type": "Organization", "name": "Anthropic · Claude Academy"}},
+    {"@type": "EducationalOccupationalCredential", "name": "Generative AI skill badges (8) — Google Skills", "credentialCategory": "배지 8개 · eight badges", "url": "https://www.skills.google/public_profiles/bce8e56f-a60a-4b6a-bb5d-6c15b997cf75", "dateCreated": "2026-12-09", "recognizedBy": {"@type": "Organization", "name": "Google Skills"}},
+    {"@type": "EducationalOccupationalCredential", "name": "AWS Skill Builder completion certificates (8)", "credentialCategory": "수료증 8장 · eight certificates", "dateCreated": "2026-12-09", "recognizedBy": {"@type": "Organization", "name": "AWS Skill Builder"}}
+  ],
   "email": "warpies@gmail.com",
   "url": "https://changgi.archives.ai.kr/",
   "inLanguage": ["ko", "en"],
@@ -104,6 +110,7 @@
       <a href="#film"><span class="i-ko">필름</span><span class="i-en">Film</span></a>
       <a href="#offer"><span class="i-ko">의뢰</span><span class="i-en">Services</span></a>
       <a href="#career"><span class="i-ko">이력</span><span class="i-en">Career</span></a>
+      <a href="#credentials"><span class="i-ko">자격</span><span class="i-en">Credentials</span></a>
       <a href="#books"><span class="i-ko">저서</span><span class="i-en">Books</span></a>
       <a href="retro-2026.html"><span class="i-ko">2026 회고</span><span class="i-en">2026 Retro</span></a>
       <a href="#submissions"><span class="i-ko">증빙</span><span class="i-en">Evidence</span></a>
@@ -1450,12 +1457,12 @@
             <p class="ex-tag"><span class="ex-g">G2</span><span class="i-ko">공공·법령</span><span class="i-en">Public &amp; law</span></p>
             <h3 class="cat-name">provenance-records-for-jira</h3>
             <p class="ex-copy"><span class="i-ko">파기 결정에, 근거와 사슬을 답니다.</span><span class="i-en">A destruction decision with its rule and its chain.</span></p>
-            <p class="cat-desc"><span class="i-ko">Jira 이슈를 보존기간표에 맞춰 분류하고, 폐기 가능 여부를 근거 조문과 함께 계산합니다. 법적 보류가 걸려 있거나 기간 전 파기는 거부하고, 결정은 규칙을 인용한 이슈 댓글과 해시 사슬 감사 원장에 남깁니다. 같은 9개 작업을 rovo:mcp 도구·에이전트·스킬로도 노출해 Rovo에서 묻습니다 — Codegeist 2026 출품, 17/17 테스트 통과.</span><span class="i-en">Classify a Jira issue against the retention schedule and compute its disposition from cited rules. Legal holds and early destruction are refused outright, and every decision lands as an issue comment quoting the rule plus a hash-chained audit trail. The same nine operations are exposed as rovo:mcp tools, an agent and a skill for Rovo — a Codegeist 2026 entry with 17/17 tests passing.</span></p>
+            <p class="cat-desc"><span class="i-ko">Jira 이슈를 보존기간표에 맞춰 분류하고, 폐기 가능 여부를 근거 조문과 함께 계산합니다. 법적 보류·기간 전 파기는 거부하고, 결정은 규칙을 인용한 이슈 댓글과 해시 사슬 감사 원장에 남깁니다. 2026.12.09 프로덕션 v2.1.0을 Atlassian 데모 사이트(one-atlas-aoyb)에 설치해 실검증했습니다 — HRM-03 분류(기한 2033-12-08) → 법적 보류 → 파기·이관 거부 → RETAIN 기록과 댓글 1건, 5항목 감사 사슬 검증, 대장 2건·분류율 50%. 테스트 17/17, 심사관용 서명 설치 링크도 발급했습니다.</span><span class="i-en">Classify a Jira issue against the retention schedule and compute its disposition from cited rules. Legal holds and early destruction are refused outright, and every decision lands as an issue comment quoting the rule plus a hash-chained audit trail. On 9 December 2026 production v2.1.0 was installed on an Atlassian demo site (one-atlas-aoyb) and verified live — HRM-03 classified (due 2033-12-08), a legal hold placed, destruction and transfer refused, RETAIN recorded with one issue comment, a five-entry audit chain verified, and the register showing two records at 50% classified. 17/17 tests, and a signed installation link for judges.</span></p>
             <ul class="ex-qr"><li>MIT</li><li>FORGE MCP</li><li>ROVO</li></ul>
-            <ul class="ex-chips"><li><b>9</b><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></li><li><b>17</b><span class="i-ko">테스트</span><span class="i-en">tests</span></li><li><b>7</b><span class="i-ko">시연 레코드</span><span class="i-en">demo records</span></li></ul>
+            <ul class="ex-chips"><li><b>9</b><span class="i-ko">MCP 도구</span><span class="i-en">MCP tools</span></li><li><b>17</b><span class="i-ko">테스트</span><span class="i-en">tests</span></li><li><b>v2.1.0</b><span class="i-ko">라이브 검증</span><span class="i-en">live</span></li></ul>
             <div class="ex-links">
               <a class="ex-live" href="https://github.com/changgi/provenance-records-for-jira" target="_blank" rel="noopener"><span class="i-ko">저장소 열기</span><span class="i-en">Open the repository</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              <a class="ex-gh" href="https://github.com/changgi/provenance-records-for-jira/blob/main/docs/VERIFICATION.md" target="_blank" rel="noopener">검증 기록<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="ex-gh" href="https://github.com/changgi/provenance-records-for-jira/blob/main/docs/DEPLOY.md#live-deployment-2026-12-09" target="_blank" rel="noopener"><span class="i-ko">라이브 배포 기록</span><span class="i-en">Live deployment</span><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
         </article>
@@ -2130,11 +2137,153 @@
     </div>
   </section>
 
-  <!-- ───────────── 06 · 저서 ───────────── -->
+  <!-- ───────────── 06 · AI 자격·수료 ───────────── -->
+  <section class="section" id="credentials">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span class="i-ko">06 — AI 자격·수료 · CREDENTIALS</span><span class="i-en">06 — Credentials</span></p>
+        <h2 class="sec-title"><span class="i-ko">하루에 열여덟 건.<br>무엇을 들었고, 무엇이 가능해졌는지.</span><span class="i-en">Eighteen in a day —<br>what was studied, and what it now makes possible.</span></h2>
+        <p class="sec-sub"><span class="i-ko">2026.12.09 — OpenAI Academy·Claude Academy·Google Skills·AWS Skill Builder에서 받은 수료·배지 18건입니다. 네 곳 모두 무료 과정이고, 공개 검증 주소가 있는 세 곳은 지금 열리는 링크로 확인됩니다. 카드마다 실제 수료증 화면, 들은 내용, 그리고 이 수료로 가능해진 일을 적었습니다.</span><span class="i-en">9 December 2026 — eighteen completions and badges from OpenAI Academy, Claude Academy, Google Skills and AWS Skill Builder. All four are free, and three publish a public verification address that opens right now. Each card carries the real credential, what was studied, and what it now makes possible.</span></p>
+      </header>
+
+      <ul class="cr-facts">
+        <li><b>18</b><span class="i-ko">수료·배지</span><span class="i-en">completions</span></li>
+        <li><b>4</b><span class="i-ko">기관</span><span class="i-en">providers</span></li>
+        <li><b>0원</b><span class="i-ko">수강료</span><span class="i-en">cost</span></li>
+        <li><b>2026.12.09</b><span class="i-ko">취득일</span><span class="i-en">earned</span></li>
+      </ul>
+
+      <div class="cr-grid" id="credGrid">
+
+        <article class="sg-card cr-card">
+          <button class="sg-open cr-shot" type="button" data-full="assets/img/credentials/openai-ai-foundations.webp" data-w="1600" data-h="910" aria-label="OpenAI Academy AI Foundations 배지 화면 확대 보기 — Chang-gi Song, 2026년 12월 9일 발급">
+            <img src="assets/img/credentials/openai-ai-foundations-card.webp" srcset="assets/img/credentials/openai-ai-foundations-card.webp 800w, assets/img/credentials/openai-ai-foundations.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="455" alt="OpenAI Academy 「AI Foundations」 공개 검증 화면 — Chang-gi Song 이름으로 발급된 배지, 2026년 12월 9일" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body cr-body">
+            <p class="sg-tag"><span>OpenAI Academy</span><span class="cr-sep">·</span><span>2026.12.09</span></p>
+            <h3><span class="i-ko">AI Foundations <em>평가 95%</em></span><span class="i-en">AI Foundations <em>95% assessment</em></span></h3>
+            <ul class="ex-chips cr-chips">
+              <li><b>14</b><span class="i-ko">레슨</span><span class="i-en">lessons</span></li>
+              <li><b>19/20</b><span class="i-ko">평가 문항</span><span class="i-en">correct</span></li>
+              <li><b>2027.06</b><span class="i-ko">배지 유효</span><span class="i-en">valid to</span></li>
+            </ul>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">들은 것</span><span class="i-en">What was studied</span></p>
+              <p class="cr-text"><span class="i-ko">AI와 대규모 언어모델이 무엇이고 어디서 틀리는지, 분명한 지시문을 쓰고 맥락을 붙이는 법, 결과를 검토하고 책임 있게 쓰는 법. 14개 레슨을 마치고 매일 반복하는 실제 업무 하나를 골라 다시 써 보는 실습으로 끝납니다.</span><span class="i-en">What AI and large language models are and where they fail; how to write clear instructions and add the context that changes the answer; how to review outputs and use AI responsibly. Fourteen lessons, ending with a real recurring task rewritten by hand.</span></p>
+            </div>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">가능해진 것</span><span class="i-en">What it makes possible</span></p>
+              <p class="cr-text"><span class="i-ko">모델에 맡길 일과 사람이 판단할 일을 가르는 감각, 근거를 붙여 지시하고 산출물을 검증하는 습관 — 요약·계획·회의 준비 같은 공공 업무에 바로 붙는 기본기입니다.</span><span class="i-en">A working sense of what to delegate and what to keep, and the habit of instructing with evidence and checking the output — the baseline for public-sector work such as summarising, planning and preparing meetings.</span></p>
+            </div>
+            <a class="sg-link" href="https://oaiacademy.credential.net/972fc599-3f41-40a4-9d90-a797b6bdd77b" target="_blank" rel="noopener"><span class="i-ko">공개 검증 — oaiacademy.credential.net</span><span class="i-en">Public verification — oaiacademy.credential.net</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="sg-card cr-card">
+          <button class="sg-open cr-shot" type="button" data-full="assets/img/credentials/anthropic-ai-fluency.webp" data-w="1600" data-h="900" aria-label="Claude Academy AI Fluency 수료 배지 화면 확대 보기 — Chang-gi Song, 검증 코드 8c99229f">
+            <img src="assets/img/credentials/anthropic-ai-fluency-card.webp" srcset="assets/img/credentials/anthropic-ai-fluency-card.webp 800w, assets/img/credentials/anthropic-ai-fluency.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="Claude Academy 「AI Fluency: Framework and foundations」 수료 배지 — Presented to Chang-gi Song, 2026년 12월 9일 발급, 검증 코드 표시" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body cr-body">
+            <p class="sg-tag"><span>Claude Academy</span><span class="cr-sep">·</span><span>2026.12.09</span></p>
+            <h3><span class="i-ko">AI Fluency: Framework and Foundations <em>퀴즈 100%</em></span><span class="i-en">AI Fluency: Framework and Foundations <em>quiz 100%</em></span></h3>
+            <ul class="ex-chips cr-chips">
+              <li><b>13</b><span class="i-ko">레슨</span><span class="i-en">lessons</span></li>
+              <li><b>10/10</b><span class="i-ko">퀴즈</span><span class="i-en">quiz</span></li>
+              <li><b>4D</b><span class="i-ko">프레임워크</span><span class="i-en">framework</span></li>
+            </ul>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">들은 것</span><span class="i-en">What was studied</span></p>
+              <p class="cr-text"><span class="i-ko">AI 역량의 4D 프레임워크 — 위임(Delegation)·설명(Description)·분별(Discernment)·책임(Diligence). 생성형 AI의 기초와 한계, 효과적인 프롬프팅, 그리고 ‘설명-분별 루프’로 결과를 다시 검토하는 법을 13개 레슨으로 다룹니다.</span><span class="i-en">The 4D framework of AI fluency — Delegation, Description, Discernment, Diligence — over thirteen lessons: the basics and limits of generative AI, effective prompting, and the description–discernment loop that sends a result back for a second look.</span></p>
+            </div>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">가능해진 것</span><span class="i-en">What it makes possible</span></p>
+              <p class="cr-text"><span class="i-ko">무엇을 AI에 맡기고 무엇을 남길지 정하고(위임), 맥락·형식·제약을 갖춰 지시하며(설명), 그럴듯한 오류와 편향을 골라내고(분별), 결과의 책임 소재를 기록으로 남기는(책임) 판단 틀 — 에이전트와 자동화를 설계할 때 먼저 쓰는 기준입니다.</span><span class="i-en">Deciding what to hand over and what to keep, instructing with context, format and constraints, catching plausible errors and bias, and leaving a record of who answers for the result — the frame used before any agent or automation is designed.</span></p>
+            </div>
+            <a class="sg-link" href="https://academy.claude.com/verify/8c99229f8ceb20d9755b33f53578cb84" target="_blank" rel="noopener"><span class="i-ko">공개 검증 — academy.claude.com</span><span class="i-en">Public verification — academy.claude.com</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="sg-card cr-card">
+          <button class="sg-open cr-shot" type="button" data-full="assets/img/credentials/google-skills-8-badges.webp" data-w="1600" data-h="932" aria-label="Google Skills 자격 화면 확대 보기 — Completions 8개, 798 XP">
+            <img src="assets/img/credentials/google-skills-8-badges-card.webp" srcset="assets/img/credentials/google-skills-8-badges-card.webp 800w, assets/img/credentials/google-skills-8-badges.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="466" alt="Google Skills 자격 화면 — Completions 8개, 누적 798 XP, 이미지 캡셔닝·이미지 생성·인코더-디코더 아키텍처 배지" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body cr-body">
+            <p class="sg-tag"><span>Google Skills</span><span class="cr-sep">·</span><span>2026.12.09</span></p>
+            <h3><span class="i-ko">생성형 AI 배지 8개 <em>798 XP</em></span><span class="i-en">Eight generative-AI badges <em>798 XP</em></span></h3>
+            <ul class="ex-chips cr-chips">
+              <li><b>8</b><span class="i-ko">배지</span><span class="i-en">badges</span></li>
+              <li><b>798</b><span class="i-ko">누적 XP</span><span class="i-en">XP</span></li>
+              <li><b>8/8</b><span class="i-ko">퀴즈 만점</span><span class="i-en">perfect quizzes</span></li>
+            </ul>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">들은 것</span><span class="i-en">What was studied</span></p>
+              <p class="cr-text"><span class="i-ko">생성형 AI 소개 · 대규모 언어모델 소개 · 트랜스포머와 BERT · 어텐션 메커니즘 · 인코더-디코더 아키텍처 · 이미지 생성 소개 · 이미지 캡셔닝 모델 · 책임 있는 AI(Google Cloud AI 원칙). 여덟 과정의 퀴즈를 모두 만점으로 통과했습니다.</span><span class="i-en">Introduction to Generative AI, to Large Language Models, Transformer models and BERT, the attention mechanism, encoder–decoder architecture, image generation, image captioning models, and Responsible AI with Google Cloud principles — every course quiz passed at 100%.</span></p>
+            </div>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">가능해진 것</span><span class="i-en">What it makes possible</span></p>
+              <p class="cr-text"><span class="i-ko">모델 안에서 벌어지는 일(토큰·어텐션·인코더-디코더)을 알고 모델과 프롬프트, 비용을 고르는 힘. 이미지 생성·캡셔닝 파이프라인을 세우고, 책임 있는 AI 원칙을 클라우드 서비스에 얹는 기준까지 — 망분리 현장에서 모델을 고를 때 쓰는 눈입니다.</span><span class="i-en">Knowing what happens inside a model — tokens, attention, encoder–decoder — and choosing a model, a prompt and a budget on that basis; building image generation and captioning pipelines; applying responsible-AI principles to a cloud service. The eye used when picking a model for an air-gapped site.</span></p>
+            </div>
+            <a class="sg-link" href="https://www.skills.google/public_profiles/bce8e56f-a60a-4b6a-bb5d-6c15b997cf75" target="_blank" rel="noopener"><span class="i-ko">공개 프로필 — skills.google</span><span class="i-en">Public profile — skills.google</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="sg-card cr-card">
+          <button class="sg-open cr-shot" type="button" data-full="assets/img/credentials/aws-skillbuilder-certificates.webp" data-w="1600" data-h="900" aria-label="AWS Skill Builder 수료증 확대 보기 — Song Chang-gi 이름으로 발급된 수료증 두 장">
+            <img src="assets/img/credentials/aws-skillbuilder-certificates-card.webp" srcset="assets/img/credentials/aws-skillbuilder-certificates-card.webp 800w, assets/img/credentials/aws-skillbuilder-certificates.webp 1600w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="450" alt="AWS Skill Builder 수료증 두 장 — 프롬프트 엔지니어링 기초와 AWS AI 비즈니스 전략가, 모두 Awarded to Song Chang-gi, 2026년 12월 9일" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body cr-body">
+            <p class="sg-tag"><span>AWS Skill Builder</span><span class="cr-sep">·</span><span>2026.12.09</span></p>
+            <h3><span class="i-ko">수료증 8장 <em>모두 Song Chang-gi</em></span><span class="i-en">Eight certificates <em>all Song Chang-gi</em></span></h3>
+            <ul class="ex-chips cr-chips">
+              <li><b>8</b><span class="i-ko">수료증</span><span class="i-en">certificates</span></li>
+              <li><b>100</b><span class="i-ko">최종평가</span><span class="i-en">final score</span></li>
+              <li><b>10/10</b><span class="i-ko">에이전틱 퀴즈</span><span class="i-en">agentic quiz</span></li>
+            </ul>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">들은 것</span><span class="i-en">What was studied</span></p>
+              <p class="cr-text"><span class="i-ko">생성형 AI — 가능성의 기술 · 프롬프트 엔지니어링 기초 · Claude로 배우는 프롬프트 엔지니어링 · 생성형 AI 솔루션 개발 · 머신러닝·AI 기초 · AWS AI 비즈니스 전략가(최종평가 100) · 생성형 AI 기초 퀴즈(100%) · 에이전틱 AI 기초 퀴즈(10/10). 수료증 여덟 장 모두 영문 이름 Song Chang-gi로 재발급했습니다.</span><span class="i-en">Introduction to Generative AI — Art of the Possible; Essentials of Prompt Engineering; Fundamentals of Prompt Engineering with Claude; Developing Generative AI Solutions; Fundamentals of Machine Learning and AI; AWS AI Business Strategist (final assessment 100); Generative AI Fundamentals quiz (100%); Agentic AI Fundamentals quiz (10/10). All eight certificates were reissued in the printed name Song Chang-gi.</span></p>
+            </div>
+            <div class="cr-block">
+              <p class="cr-label"><span class="i-ko">가능해진 것</span><span class="i-en">What it makes possible</span></p>
+              <p class="cr-text"><span class="i-ko">Bedrock 계열 클라우드에서 생성형 AI 워크로드를 설계·개발하는 기본기, Claude 프롬프트 설계, 에이전틱 AI의 개념과 위험 관리, 그리고 조직의 AI 도입을 비용·규제·역량으로 평가하는 비즈니스 판단. 기관에 AI를 들일 때 ‘무엇으로, 얼마에, 어디까지’를 말할 수 있는 근거입니다.</span><span class="i-en">The grounding to design and build generative-AI workloads on AWS Bedrock-class services, to write Claude prompts, to name the risks of agentic AI, and to judge an organisation’s adoption on cost, regulation and capability — the basis for answering “with what, at what price, up to where” when an institution introduces AI.</span></p>
+            </div>
+            <p class="cr-fine"><span class="i-ko">공개 검증 주소 없음 — 수료증 PDF 8장은 계정(Skill Builder)에서 로그인해 확인합니다. 그림은 그중 두 장입니다.</span><span class="i-en">No public verification link — the eight certificate PDFs live behind the Skill Builder account. Two of them are shown here.</span></p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="cr-note"><span class="i-ko">18건 모두 결제 없이 받을 수 있는 과정입니다. 유료 구독이 필요한 과정과 응시자 본인 서약이 있는 시험은 대신하지 않았습니다 — 적힌 것은 실제로 들은 것뿐입니다.</span><span class="i-en">All eighteen were free. Courses needing a paid subscription, and exams that carry the candidate’s own honesty pledge, were left alone — what is written here is only what was actually studied.</span></p>
+    </div>
+  </section>
+
+  <!-- 자격·수료 확대 보기 -->
+  <div class="sg-lb" id="credLb" role="dialog" aria-modal="true" aria-label="수료증 이미지 확대 보기" hidden>
+    <div class="sg-lb-panel">
+      <div class="sg-lb-view">
+        <div class="sg-lb-stage" id="credLbStage">
+          <img id="credLbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1600" height="900" decoding="async">
+        </div>
+        <button class="sg-lb-btn sg-lb-prev" type="button" id="credLbPrev" aria-label="이전 수료증">‹</button>
+        <button class="sg-lb-btn sg-lb-next" type="button" id="credLbNext" aria-label="다음 수료증">›</button>
+      </div>
+      <aside class="sg-lb-side">
+        <div class="sg-lb-body" id="credLbBody"></div>
+        <p class="sg-lb-foot"><span class="i-ko">← → 이동 · ESC 닫기</span><span class="i-en">← → move · ESC close</span><b id="credLbCount">1 / 4</b></p>
+      </aside>
+    </div>
+    <button class="sg-lb-btn sg-lb-close" type="button" id="credLbClose" aria-label="닫기">✕</button>
+  </div>
+
+  <!-- ───────────── 07 · 저서 ───────────── -->
   <section class="section sec-alt" id="books">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">06 — 저서 · BOOKS</span><span class="i-en">06 — Books</span></p>
+        <p class="sec-no"><span class="i-ko">07 — 저서 · BOOKS</span><span class="i-en">07 — Books</span></p>
         <h2 class="sec-title"><span class="i-ko">다섯 종, 열 권을 세웠습니다.</span><span class="i-en">Five titles, ten volumes.</span></h2>
         <p class="sec-sub"><span class="i-ko">2026.12.05–06 — 기획·집필·조판·전자책·영문판까지 직접 했습니다. 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점, 합계 649쪽(12.07 국문 증보판 기준).</span><span class="i-en">5–6 December 2026 — planned, written, typeset and translated here. All ten volumes pass epubcheck 5.4.0 with zero errors and warnings; eight plates per volume; 649 pages in all (Korean editions expanded 7 Dec).</span></p>
       </header>
@@ -2256,11 +2405,11 @@
     </div>
   </section>
 
-  <!-- ───────────── 07 · 아카이브 ───────────── -->
+  <!-- ───────────── 08 · 아카이브 ───────────── -->
   <section class="section" id="archive">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">07 — 저장소 · ARCHIVE</span><span class="i-en">07 — Repositories</span></p>
+        <p class="sec-no"><span class="i-ko">08 — 저장소 · ARCHIVE</span><span class="i-en">08 — Repositories</span></p>
         <h2 class="sec-title"><span class="i-ko">공개 저장소 37개.</span><span class="i-en">Thirty-seven public repositories.</span></h2>
         <p class="sec-sub"><span class="i-ko">전시장에 걸지 않은 실험과 도구까지, 전부 공개되어 있습니다. 12.07에 37곳 가운데 34곳의 소개·공식 주소·토픽을 실제 값으로 정비했습니다.</span><span class="i-en">Including experiments and tools not on the wall — all public. On 7 December, 34 of the 37 had their description, official address and topics brought in line with what is actually there.</span></p>
       </header>
@@ -2303,11 +2452,11 @@
     </div>
   </section>
 
-  <!-- ───────────── 08 · 자료 ───────────── -->
+  <!-- ───────────── 09 · 자료 ───────────── -->
   <section class="section sec-alt" id="gallery">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">08 — 자료 · DOCUMENTS</span><span class="i-en">08 — Documents</span></p>
+        <p class="sec-no"><span class="i-ko">09 — 자료 · DOCUMENTS</span><span class="i-en">09 — Documents</span></p>
         <h2 class="sec-title"><span class="i-ko">한 장으로 보는 이력서.</span><span class="i-en">The résumé on one page.</span></h2>
         <p class="sec-sub"><span class="i-ko">A4 1쪽 이력서 · A4 3쪽 경력기술서 · .doc · 실제 운영 화면 기록.</span><span class="i-en">A one-page résumé, a three-page career record, .doc versions and records of screens in use.</span></p>
       </header>
@@ -2359,21 +2508,21 @@
     </div>
   </section>
 
-  <!-- ───────────── 09 · 증빙 ───────────── -->
+  <!-- ───────────── 10 · 증빙 ───────────── -->
   <section class="section" id="submissions">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span class="i-ko">09 — 증빙 · EVIDENCE</span><span class="i-en">09 — Evidence</span></p>
+        <p class="sec-no"><span class="i-ko">10 — 증빙 · EVIDENCE</span><span class="i-en">10 — Evidence</span></p>
         <h2 class="sec-title"><span class="i-ko">말 대신 캡처.</span><span class="i-en">Captures, not claims.</span></h2>
         <p class="sec-sub"><span class="i-ko">공모전 접수증·제출 화면, 검증 기록, 출품 화면. 민감한 값은 가렸고, 카드를 누르면 원본 크기로 열립니다.</span><span class="i-en">Competition receipts and submission screens, verification records and festival material; sensitive values masked. Press a card to open it full size.</span></p>
       </header>
 
       <div class="sg-filters" role="group" aria-label="행사별 필터">
-        <button class="sg-filter" type="button" data-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="sg-count" data-count="all">15</span></button>
+        <button class="sg-filter" type="button" data-filter="all" aria-pressed="true"><span class="i-ko">전체</span><span class="i-en">All</span><span class="sg-count" data-count="all">18</span></button>
         <button class="sg-filter" type="button" data-filter="bma" aria-pressed="false"><span class="i-ko">비 마이 에이전트 0381</span><span class="i-en">Be My Agent 0381</span><span class="sg-count" data-count="bma">5</span></button>
         <button class="sg-filter" type="button" data-filter="festa" aria-pressed="false"><span class="i-ko">바이브 코딩 페스타</span><span class="i-en">Vibe Coding Festa</span><span class="sg-count" data-count="festa">2</span></button>
         <button class="sg-filter" type="button" data-filter="publicax" aria-pressed="false"><span class="i-ko">공공AX UC137</span><span class="i-en">Public AX UC137</span><span class="sg-count" data-count="publicax">1</span></button>
-        <button class="sg-filter" type="button" data-filter="devpost" aria-pressed="false"><span class="i-ko">Devpost 2종</span><span class="i-en">Devpost two</span><span class="sg-count" data-count="devpost">2</span></button>
+        <button class="sg-filter" type="button" data-filter="devpost" aria-pressed="false"><span class="i-ko">Devpost 2작품</span><span class="i-en">Devpost 2 entries</span><span class="sg-count" data-count="devpost">5</span></button>
         <button class="sg-filter" type="button" data-filter="credit" aria-pressed="false"><span class="i-ko">OSS 크레딧</span><span class="i-en">OSS credits</span><span class="sg-count" data-count="credit">1</span></button>
         <button class="sg-filter" type="button" data-filter="film" aria-pressed="false"><span class="i-ko">영화제·영상</span><span class="i-en">Film</span><span class="sg-count" data-count="film">3</span></button>
         <button class="sg-filter" type="button" data-filter="making" aria-pressed="false"><span class="i-ko">메이킹</span><span class="i-en">Making</span><span class="sg-count" data-count="making">1</span></button>
@@ -2397,7 +2546,7 @@
         </li>
         <li>
           <b><span class="i-ko">Devpost 2종</span><span class="i-en">Two Devpost entries</span></b>
-          <span><span class="i-ko">Open Agentic Web — 라이브 35/35 완료, 2분 영상만 남음 · Codegeist — Forge 앱 구축 완료(배포·영상 남음)</span><span class="i-en">Open Agentic Web — live at 35/35, only the 2-minute film left · Codegeist — Forge app built (deploy and film remain)</span></span>
+          <span><span class="i-ko">Open Agentic Web — 라이브 35/35 완료, 2분 영상만 남음 · Codegeist — v2.1.0 배포·설치 실검증 완료(데모 영상 남음)</span><span class="i-en">Open Agentic Web — live at 35/35, only the 2-minute film left · Codegeist — v2.1.0 deployed and verified on Jira (demo film remaining)</span></span>
           <span class="sg-when"><span class="i-ko">마감 2027-01-12 / 12-23</span><span class="i-en">closes 12 Jan 2027 / 23 Dec</span></span>
         </li>
         <li>
@@ -2557,6 +2706,45 @@
           </div>
         </article>
 
+        <article class="sg-card" data-cat="devpost">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/codegeist-live-panel-1209.webp" data-w="1600" data-h="788" aria-label="Provenance 패널 라이브 화면 확대 보기 — HRM-03 분류, 기한 2033-12-08">
+            <img src="assets/img/submissions/codegeist-live-panel-1209-card.webp" srcset="assets/img/submissions/codegeist-live-panel-1209-card.webp 800w, assets/img/submissions/codegeist-live-panel-1209.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="394" alt="Jira 이슈 화면의 Provenance 패널 — Workplace grievance case file, HRM-03, 7년 보존, 기한 2033-12-08, 2,556일 남음, 분류 기록됨" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Codegeist 2026 · Provenance for Jira</span><span class="i-en">Codegeist 2026 · Provenance for Jira</span></p>
+            <h3><span class="i-ko">Jira 안에서 — HRM-03, 기한 2033-12-08</span><span class="i-en">Inside Jira — HRM-03, due 2033-12-08</span></h3>
+            <p class="sg-meta"><span class="i-ko">2026.12.09 · 프로덕션 v2.1.0 · one-atlas-aoyb.atlassian.net · 이슈 CLSD-6</span><span class="i-en">9 Dec 2026 · production v2.1.0 · one-atlas-aoyb.atlassian.net · issue CLSD-6</span></p>
+            <a class="sg-link" href="https://github.com/changgi/provenance-records-for-jira/blob/main/docs/live-panel-classified.png" target="_blank" rel="noopener"><span class="i-ko">원본 화면</span><span class="i-en">Original capture</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="devpost">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/codegeist-live-refusal-1209.webp" data-w="1600" data-h="788" aria-label="기간 전 파기 거부 라이브 화면 확대 보기 — EARLY_DESTRUCTION, 기록되지 않음">
+            <img src="assets/img/submissions/codegeist-live-refusal-1209-card.webp" srcset="assets/img/submissions/codegeist-live-refusal-1209-card.webp 800w, assets/img/submissions/codegeist-live-refusal-1209.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="394" alt="Jira 이슈 화면 — 기간 전 파기 요청이 EARLY_DESTRUCTION 사유와 함께 거부되어 기록되지 않음, 감사 사슬 3항목 검증" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Codegeist 2026 · Provenance for Jira</span><span class="i-en">Codegeist 2026 · Provenance for Jira</span></p>
+            <h3><span class="i-ko">거부가 기능입니다 — EARLY_DESTRUCTION</span><span class="i-en">Refusal is the feature — EARLY_DESTRUCTION</span></h3>
+            <p class="sg-meta"><span class="i-ko">파기 요청이 기록되지 않음 · 사유 문구와 함께 거부 · 감사 사슬 3항목 verified</span><span class="i-en">The destroy decision is not recorded · refused with the reason · audit chain of 3 entries verified</span></p>
+            <a class="sg-link" href="https://github.com/changgi/provenance-records-for-jira/blob/main/docs/live-refusal-early-destruction.png" target="_blank" rel="noopener"><span class="i-ko">원본 화면</span><span class="i-en">Original capture</span></a>
+          </div>
+        </article>
+
+        <article class="sg-card" data-cat="devpost">
+          <button class="sg-open" type="button" data-full="assets/img/submissions/codegeist-live-register-1209.webp" data-w="1600" data-h="788" aria-label="기록 대장 라이브 화면 확대 보기 — 2건 추적, 분류율 50%, 감사 깨짐 0">
+            <img src="assets/img/submissions/codegeist-live-register-1209-card.webp" srcset="assets/img/submissions/codegeist-live-register-1209-card.webp 800w, assets/img/submissions/codegeist-live-register-1209.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="394" alt="Jira 기록 대장 화면 — 추적 2건, 분류 50%, 기한 도래 0, 보류 0, 감사 깨짐 0, CLSD-6 HRM-03 Active" loading="lazy" decoding="async">
+            <span class="sg-zoom"><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+          </button>
+          <div class="sg-body">
+            <p class="sg-tag"><span class="i-ko">Codegeist 2026 · Provenance for Jira</span><span class="i-en">Codegeist 2026 · Provenance for Jira</span></p>
+            <h3><span class="i-ko">대장 2건 · 분류율 50%</span><span class="i-en">Register: 2 records, 50% classified</span></h3>
+            <p class="sg-meta"><span class="i-ko">기한 도래 0 · 보류 0 · 폐기 0 · 감사 깨짐 0 · 심사관용 서명 설치 링크 발급</span><span class="i-en">0 due · 0 on hold · 0 disposed · 0 audit breaks · signed installation link issued</span></p>
+            <a class="sg-link" href="https://developer.atlassian.com/console/install/aa1e7d77-822d-4376-9e07-1343686cf029?signature=AYABeEpoovu0mVjUu7SsaS3DmpEAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB3HadLqxYiIMfCGp6%2F%2Fed2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKKx6FhSqxOnb9%2FvyAIBEIA7TmEcMs1DoK%2BOZHgr7d7FI4TEU7jODZA6Pr7kDhS34fZ381CYOqTXRC99%2FdFfEtDx6uwjv6uJl7rOvMYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHXU7HytocmvZHYSAM3iovyAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTy9yY1o%2BKZaDPAfkAgEQgDvXGICy3OVFrwK0rO0HKWz3oUa6N9UUvJXGX%2F3cPRJghRDfU2caMaGTErVizJ1%2F68s%2FnsmLvQMdOUmEOAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvhLn2%2Bnl5DuYpevUThhGYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAylHfSADY8ytSxwzHICARCAO1oaluZmS9l2p1X1o9qli5%2FLdMLJIW3PowOeUreqlOslYK8UkB8hNtH79i73LonJeztVXoF%2BYXihE3HRAgAAAAAMAAAQAAAAAAAAAAAAAAAAAKORQyNY%2BCkd24Ep6%2BjbO3D%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJHysKQtNonnp0757tWus5CsSvfaucqve2ZSoOUAEy1boexCUNHLC5bXj02qyTdBsti2J5rDqpRoCrVR5duTbn0UBs%3D&amp;product=jira" target="_blank" rel="noopener"><span class="i-ko">심사관용 설치 링크</span><span class="i-en">Judge installation link</span></a>
+          </div>
+        </article>
+
         <article class="sg-card" data-cat="credit">
           <button class="sg-open" type="button" data-full="assets/img/submissions/cloudflare-alexandria-1207.webp" data-w="1600" data-h="828" aria-label="Cloudflare Project Alexandria 제출 완료 화면 확대 보기">
             <img src="assets/img/submissions/cloudflare-alexandria-1207-card.webp" srcset="assets/img/submissions/cloudflare-alexandria-1207-card.webp 800w, assets/img/submissions/cloudflare-alexandria-1207.webp 1600w" sizes="(max-width:560px) 92vw, (max-width:1080px) 46vw, 30vw" width="800" height="414" alt="Cloudflare Project Alexandria 제출 완료 화면 — Thank You, someone from Cloudflare will be in touch" loading="lazy" decoding="async">
@@ -2654,11 +2842,11 @@
     </div>
   </div>
 
-  <!-- ───────────── 10 · 의뢰 ───────────── -->
+  <!-- ───────────── 11 · 의뢰 ───────────── -->
   <section class="section sec-alt contact" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-copy">
-        <p class="sec-no"><span class="i-ko">10 — 의뢰 · ENQUIRY</span><span class="i-en">10 — Enquiry</span></p>
+        <p class="sec-no"><span class="i-ko">11 — 의뢰 · ENQUIRY</span><span class="i-en">11 — Enquiry</span></p>
         <h2 class="sec-title"><span class="i-ko">메일 한 통으로<br>시작합니다.</span><span class="i-en">It starts with<br>one email.</span></h2>
         <p class="sec-sub"><span class="i-ko">분야를 고르면 초안이 만들어집니다. 그대로 보내도, 고쳐 보내도 됩니다. 영업일 기준 2일 안에 회신드립니다.</span><span class="i-en">Pick a field and a draft appears — send it as it is, or edit it. A reply within two business days.</span></p>
         <a class="contact-mail" href="mailto:warpies@gmail.com"><span>warpies@gmail.com</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
