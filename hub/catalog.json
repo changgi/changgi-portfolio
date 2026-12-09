@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 96점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 100점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -3191,6 +3191,154 @@
       "evidence": {
         "tests": "vitest — 19 passed (2026-12-09)",
         "gate": "Playwright 40/40 · 라이브 20/20 (2026-12-09)"
+      }
+    },
+    {
+      "id": "quorum",
+      "title": {
+        "ko": "Quorum — 이 안건은 적법하게 의결됐는가",
+        "en": "Quorum — was this decision validly made?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/quorum/",
+      "repo": "changgi/quorum",
+      "summary": {
+        "ko": "위원회 의결 대장의 정족수·표 산술·회피·공고 7일·회의록 공개 14일을 여덟 신호로 판정한다.",
+        "en": "Judges a committee ledger's quorum, vote arithmetic, recusal, notice and minutes release on eight signals."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "Playwright 37/37 · 라이브 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "headroom",
+      "title": {
+        "ko": "Headroom — 5년 뒤 이 저장소는 버티는가",
+        "en": "Headroom — will this repository hold in five years?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/headroom/",
+      "repo": "changgi/headroom",
+      "summary": {
+        "ko": "보존 용량 계획의 5년 뒤 필요량·3-2-1 복제·매체 수명·5년 비용을 여덟 신호로 판정하고 포화 연도를 짚는다.",
+        "en": "Judges a preservation plan's five-year need, 3-2-1 copies, media life and cost, and names the year it fills."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 25
+      },
+      "evidence": {
+        "tests": "vitest — 25 passed (2026-12-09)",
+        "gate": "Playwright 39/39 · 라이브 19/19 (2026-12-09)"
+      }
+    },
+    {
+      "id": "sightline",
+      "title": {
+        "ko": "Sightline — 이 카메라는 적법하게 설치됐는가",
+        "en": "Sightline — was this camera lawfully installed?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/sightline/",
+      "repo": "changgi/sightline",
+      "summary": {
+        "ko": "CCTV 대장의 설치 목적·안내판 5항목·보관 30일·열람 10일을 여덟 신호로 판정한다.",
+        "en": "Judges a CCTV ledger's purpose, five signage items, 30-day retention and 10-day requests on eight signals."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "Playwright 36/36 · 라이브 17/17 (2026-12-09)"
+      }
+    },
+    {
+      "id": "casefile",
+      "title": {
+        "ko": "Casefile — 이 철은 제대로 묶였는가",
+        "en": "Casefile — was this file properly assembled?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/casefile/",
+      "repo": "changgi/casefile",
+      "summary": {
+        "ko": "기록물철 대장의 철명·편철 원칙·건번호 연속·매체 혼재를 여덟 신호로 판정한다.",
+        "en": "Judges a records-file ledger's title, assembly rules, item-number continuity and mixed media."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 25
+      },
+      "evidence": {
+        "tests": "vitest — 25 passed (2026-12-09)",
+        "gate": "Playwright 36/36 · 라이브 17/17 (2026-12-09)"
       }
     }
   ]
