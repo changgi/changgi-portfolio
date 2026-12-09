@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 66점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 68점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -85,7 +85,9 @@
       ['auditrail', 'https://changgi.github.io/auditrail/', '접속기록 월 점검 8신호', 'access-log review, 8 signals'],
       ['rightmark', 'https://changgi.github.io/rightmark/', '게재 권리·출처 8신호', 'rights and provenance, 8 signals'],
       ['fixity', 'https://changgi.github.io/fixity/', '파일 무결성 8신호', 'file integrity, 8 signals'],
-      ['captioncheck', 'https://changgi.github.io/captioncheck/', '자막 읽기 속도 8신호', 'subtitle timing, 8 signals']
+      ['captioncheck', 'https://changgi.github.io/captioncheck/', '자막 읽기 속도 8신호', 'subtitle timing, 8 signals'],
+      ['packcheck', 'https://changgi.github.io/packcheck/', '패키지 제출 전 점검 8신호', 'package manifest check, 8 signals'],
+      ['carryover', 'https://changgi.github.io/carryover/', '회의 결정 이행 8신호', 'meeting decisions, 8 signals']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
