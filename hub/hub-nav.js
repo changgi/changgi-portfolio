@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 148점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 154점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -167,7 +167,13 @@
       ['luxline', 'https://changgi.github.io/luxline/', '전시 조도·적산조도·온습도 판정 8신호', 'exhibit light budget'],
       ['coursecheck', 'https://changgi.github.io/coursecheck/', '교육과정 설계 정합성 판정 8신호', 'course design check'],
       ['contractcheck', 'https://changgi.github.io/contractcheck/', '계약 이행·검사·대가지급 판정 8신호', 'contract execution'],
-      ['authoritycheck', 'https://changgi.github.io/authoritycheck/', '색인어·전거·동명이인 판정 8신호', 'authority control']
+      ['authoritycheck', 'https://changgi.github.io/authoritycheck/', '색인어·전거·동명이인 판정 8신호', 'authority control'],
+      ['yearplan', 'https://changgi.github.io/yearplan/', '연간 업무계획 24개 표준 대조 판정', 'annual plan vs 24 duties'],
+      ['chatkeep', 'https://changgi.github.io/chatkeep/', '업무 메신저 대화 보존 판정 8신호', 'chat preservation'],
+      ['datasetcheck', 'https://changgi.github.io/datasetcheck/', '행정정보 데이터세트 등록·선별 판정', 'dataset selection'],
+      ['brmcheck', 'https://changgi.github.io/brmcheck/', 'BRM 단위과제·보존기간 대장 판정', 'unit tasks & retention'],
+      ['vendorpack', 'https://changgi.github.io/vendorpack/', '위탁·용역 산출물 인수·반납 판정', 'contractor handover'],
+      ['holdcheck', 'https://changgi.github.io/holdcheck/', '보존정지(Legal Hold) 관리 대장 판정', 'legal hold']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

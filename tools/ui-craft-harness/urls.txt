@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 148개 라이브 주소
+# changgi.archives.ai.kr 전시장 154개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -139,15 +139,21 @@
 134 https://changgi.github.io/followup/                        # followup
 135 https://changgi.github.io/tally/                           # tally
 136 https://changgi.github.io/replay/                          # replay
-137 https://changgi.github.io/hearing/                         # hearing (12.10 추가)
-138 https://changgi.github.io/deed/                            # deed (12.10 추가)
-139 https://changgi.github.io/veil/                            # veil (12.10 추가)
-140 https://changgi.github.io/chronicle/                       # chronicle (12.10 추가)
-141 https://changgi.github.io/aigate/                          # aigate (12.10 추가)
-142 https://changgi.github.io/pseudonym/                       # pseudonym (12.10 추가)
+137 https://changgi.github.io/hearing/                         # hearing
+138 https://changgi.github.io/deed/                            # deed
+139 https://changgi.github.io/veil/                            # veil
+140 https://changgi.github.io/chronicle/                       # chronicle
+141 https://changgi.github.io/aigate/                          # aigate
+142 https://changgi.github.io/pseudonym/                       # pseudonym
 143 https://changgi.github.io/feeview/                         # feeview (12.10 추가)
 144 https://changgi.github.io/modelcard/                       # modelcard (12.10 추가)
 145 https://changgi.github.io/luxline/                         # luxline (12.10 추가)
 146 https://changgi.github.io/coursecheck/                     # coursecheck (12.10 추가)
 147 https://changgi.github.io/contractcheck/                   # contractcheck (12.10 추가)
 148 https://changgi.github.io/authoritycheck/                  # authoritycheck (12.10 추가)
+149 https://changgi.github.io/yearplan/                        # yearplan (12.10 추가)
+150 https://changgi.github.io/chatkeep/                        # chatkeep (12.10 추가)
+151 https://changgi.github.io/datasetcheck/                    # datasetcheck (12.10 추가)
+152 https://changgi.github.io/brmcheck/                        # brmcheck (12.10 추가)
+153 https://changgi.github.io/vendorpack/                      # vendorpack (12.10 추가)
+154 https://changgi.github.io/holdcheck/                       # holdcheck (12.10 추가)
