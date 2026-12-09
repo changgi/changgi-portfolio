@@ -523,5 +523,5 @@ K그룹에서 라이브 배포·100.0 A+ 검증을 마친 2종을 그대로 걸�
 - 검증(2026-12-09 15:29~15:33 KST, 라이브 — `a7f34f8`): 카탈로그 **68/68 HTTP 200**(저장소 67/67) · `design-17` **12조합(6면 × KO/EN) 100.0 A+ · P0 게이트 12/12** ·
   `ui-craft strict` **12/12 PASS 100.0** · 1920/390 넘침 **0px** · 콘솔·페이지 오류 **0** · EN 카드에 보이는 국문 **0** ·
   딥링크 `?lang=ko|en#w-packcheck|carryover`가 카드 인뷰·`is-share-target`·썸네일 960px로 착지(1920·390), `/hub/?lang=ko|en#w-packcheck|carryover` 동일 · `/hub/` 카드 68장·칩 13/15/13/25/2 일치.
-  원본: `deliverables/portfolio-68-20261209/`(감사 JSON·MD 2벌, 스크린샷 16장, catalog-http.json, deeplink.json, uicraft-live.json).
+  원본: `deliverables/portfolio-68-20261209/`(감사 JSON·MD 2벌, 스크린샷 18장, catalog-http.json, deeplink.json, uicraft-live.json).
 - 히어로 「예순여섯 점」→「예순여덟 점」(EN "Sixty-six → Sixty-eight works"), 갤러리 제목·부제, 라이브 확인 띠 「예순여섯 주소 → 예순여덟 주소」, 사실 띠·A4 요약서 라벨, `/hub/` G4 칩 정적 값(23 → 25)도 함께 동기화했습니다.
