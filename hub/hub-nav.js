@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 58점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 60점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -59,7 +59,8 @@
       ['telegram-hwp-bot', 'https://telegram-hwp-bot.archives.ai.kr/', '대화→한글 문서', 'chat to HWPX'],
       ['whisper-subtitle-kit', 'https://whisper.archives.ai.kr/', '자막 4종 생성', 'four subtitle formats'],
       ['pptxformoroco', 'https://pptxformoroco.vercel.app/', '모로코 연수 패키지', 'Morocco training pack'],
-      ['eduzoom', 'https://eduzoom.archives.ai.kr/', '강의 화면 확대', 'lecture zoom overlay']
+      ['eduzoom', 'https://eduzoom.archives.ai.kr/', '강의 화면 확대', 'lecture zoom overlay'],
+      ['rundown', 'https://changgi.github.io/rundown/', '연수 시간 설계 8신호', 'training day, 8 signals']
     ] },
     { id: 'g4', ko: 'G4 · 개발·데이터 유틸', en: 'G4 · Developer & data utilities', items: [
       ['nextsast', 'https://nextsast.archives.ai.kr/', 'SAST 검사', 'source-code SAST'],
@@ -77,7 +78,8 @@
       ['databrief', 'https://changgi.github.io/databrief/', '표→분석 보고서', 'table to report'],
       ['reading-card-studio', 'https://changgi.github.io/reading-card-studio/', '판독 카드·검사 22종', 'reading card, 22 checks'],
       ['citeready', 'https://changgi.github.io/citeready/', '인용 준비도 8신호', 'citation readiness, 8 signals'],
-      ['fieldwalk', 'https://changgi.github.io/fieldwalk/', '답사 동선 2-opt', 'survey route, 2-opt']
+      ['fieldwalk', 'https://changgi.github.io/fieldwalk/', '답사 동선 2-opt', 'survey route, 2-opt'],
+      ['proofmark', 'https://changgi.github.io/proofmark/', '원고 정합 교정대', 'manuscript consistency']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

@@ -127,7 +127,7 @@ html[data-lang="en"] .toc-ko{display:none!important}
 .rail-foot{margin:12px 2px 0;padding-top:10px;border-top:1px solid var(--line2);font-size:10.5px;line-height:1.55;color:var(--muted)}
 
 /* 목차 행(레일) */
-.toc .trow{display:flex;align-items:baseline;gap:5px;padding:3px 2px;font-size:12px;line-height:1.45;color:var(--ink2)}
+.toc .trow{display:flex;align-items:baseline;gap:5px;padding:3px 2px;font-size:13px;line-height:1.45;color:var(--ink2)}
 .toc .trow.l1{color:var(--ink);font-weight:600;margin-top:5px}
 .toc .trow.l2{padding-left:10px}
 .toc .trow .t{min-width:0}
@@ -171,7 +171,7 @@ html[data-lang="en"] .toc-ko{display:none!important}
 .tgrid{column-count:2;column-gap:clamp(20px,3vw,44px)}
 .tgrp{break-inside:avoid;margin:0 0 14px}
 .tgrp .th{display:flex;align-items:baseline;gap:6px;padding:0 0 6px;border-bottom:1px solid var(--line2);
-  font:600 14.5px/1.45 var(--serif);color:var(--ink)}
+  font:600 15px/1.45 var(--serif);color:var(--ink)}
 .tgrp ol{margin-top:6px}
 .tgrp li{display:flex;align-items:baseline;gap:6px;padding:3px 0;font-size:15px;line-height:1.5;color:var(--ink2)}
 .tgrp li .t{min-width:0}

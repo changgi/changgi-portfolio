@@ -887,8 +887,8 @@
 
     /* 6. 저서 4종 */
     g.push('<h2 class="sec">6. ' + esc(L('저서·출판 원고 5종 한·영 10권', 'Books and manuscripts — five titles, ten editions')) + '</h2>');
-    g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었고, 12-07에는 국문판 세 종(③④⑤)을 부록 E~H로 증보해 56·60·58쪽이 되었습니다. 합계 649쪽(국문 337·영문 312), 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
-      'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, and on 7 December the three Korean editions ③–⑤ gained appendices E–H (56, 60 and 58 pages). That makes 649 pages in all (337 Korean, 312 English). Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
+    g.push('<p class="body">' + esc(L('2026-12-05~06 이틀에 걸쳐 다섯 종을 한국어로 완고하고 영문판까지 갖춰 10권을 만들었고, 12-07에는 국문판 세 종(③④⑤)을 부록 E~H로 증보해 56·60·58쪽이 되었습니다. 12월 9일 개정판에서 합계 794쪽(국문 410·영문 384), 전 10권 epubcheck 5.4.0 오류·경고 0, 권당 삽화 8점. 아마존 KDP·애플 북스 규격(표지 1600×2560)이며 ISBN은 아직 발급 전으로 어느 스토어에도 등록하지 않았습니다.',
+      'Five titles were finished in Korean over 5–6 December 2026, with English editions alongside — ten volumes, and on 7 December the three Korean editions ③–⑤ gained appendices E–H (56, 60 and 58 pages). The 9 December edition makes 794 pages in all (410 Korean, 384 English). Every volume passes epubcheck 5.4.0 with zero errors and warnings and carries eight plates. All are built to Amazon KDP and Apple Books spec (cover 1600×2560); no ISBN has been issued and none is registered in a store yet.')) + '</p>');
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:46%"><col style="width:14%"><col style="width:36%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('제목', 'Title')) + '</th><th>' + esc(L('판', 'Edition')) + '</th><th>' + esc(L('규격', 'Specification')) + '</th></tr>');
     BOOKS.forEach(function (b, i) {
