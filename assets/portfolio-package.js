@@ -5,10 +5,10 @@
 (function () {
   'use strict';
 
-  var STAMP = '20261208';
+  var STAMP = '20261209';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
-  var PDF_SRC = 'assets/송창기_이력서_20261208.pdf';
+  var PDF_SRC = 'assets/송창기_이력서_20261209.pdf';
 
   function isEn() {
     return document.documentElement.getAttribute('data-lang') === 'en';
@@ -113,14 +113,15 @@
         '',
         'WHAT IS IN THIS FOLDER',
         '  01  SongChanggi_Portfolio_Summary_' + STAMP + '.doc',
-        '      Twelve core live services plus sixteen published web-session projects (28 public),',
-        '      four books, the competition, lectures and talks, and every addition of 5–6 December —',
+        '      Twelve core live services plus sixteen published web-session projects (28 core),',
+        '      five books in ten volumes, the AI credentials earned on 9 December, the competition,',
+        '      lectures and talks, and every addition of 5–6 December —',
         '      including the night of 6 December: eight FIU portal pages, six Korean/English packages,',
         '      one-page approval briefs in five records services, and one-page research and savings',
         '      briefs in the old-document studio and the records AI marketplace.',
         '      Word-compatible HTML with a UTF-8 BOM.',
         '  02  28-services-catalog.csv',
-        '      All 28 public services in one table: group, service, what it is, key figures,',
+        '      The 28 core services in one table: group, service, what it is, key figures,',
         '      address and repository. UTF-8 BOM, CRLF, ready for Excel.',
         '  03  contact.vcf',
         '      A vCard 3.0 with name, organisation, email and address for your address book.',
@@ -155,11 +156,11 @@
       '',
       '이 폴더에 든 것',
       '  01  송창기_포트폴리오_성과요약서_' + STAMP + '.doc',
-      '      핵심 12대 라이브 서비스 + 웹세션 16선(공개 28개), 신간 4종, 공모전·강의·발제,',
+      '      핵심 12대 라이브 서비스 + 웹세션 16선(핵심 28개), 신간 5종 10권, 12.09 AI 자격 40건, 공모전·강의·발제,',
       '      12.05~12.06 새벽·오전·오후·저녁·밤에 더한 기능 — 고문서·마켓의 A4 1장 브리핑까지 — 을',
       '      담은 A4 공문서형 요약서(UTF-8 BOM).',
       '  02  28개-서비스-카탈로그.csv',
-      '      28개 공개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
+      '      핵심 28개 서비스를 구분·서비스·내용·핵심 수치·주소·저장소로 정리한 표.',
       '      UTF-8 BOM·CRLF, 엑셀에서 바로 열립니다.',
       '  03  문의-연락처.vcf',
       '      이름·소속·메일·주소를 담은 vCard 3.0 — 주소록에 한 번에 저장됩니다.',
@@ -353,8 +354,8 @@
           files.push({
             name: names[4],
             data: u8((en
-              ? 'The one-page A4 résumé is at ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261208.pdf') + '\r\n'
-              : 'A4 1쪽 이력서: ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261208.pdf') + '\r\n'))
+              ? 'The one-page A4 résumé is at ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261209.pdf') + '\r\n'
+              : 'A4 1쪽 이력서: ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261209.pdf') + '\r\n'))
           });
         }
         files.push({ name: names[5], data: u8('\ufeff' + briefsText(lang)) });

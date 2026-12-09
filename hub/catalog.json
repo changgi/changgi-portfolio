@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 120점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 124점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4079,6 +4079,154 @@
       "evidence": {
         "tests": "node --test — 15 passed (2026-12-09)",
         "gate": "Playwright E2E 33/33 · 라이브 실조작 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "grantcheck",
+      "title": {
+        "ko": "Grantcheck — 이 보조금은 정산될 수 있는가",
+        "en": "Grantcheck — can this grant be settled?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/grantcheck/",
+      "repo": "changgi/grantcheck",
+      "summary": {
+        "ko": "보조금 집행·정산 대장을 여덟 신호로 견주어 용도·증빙·기한·자부담·정산이 어긋난 사업을 행 번호로 짚는다.",
+        "en": "Weighs a grant ledger on eight signals and marks projects whose purpose, evidence, deadline or settlement broke."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 35
+      },
+      "evidence": {
+        "tests": "vitest — 35 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 73.1 C(지적 19) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "datafit",
+      "title": {
+        "ko": "Datafit — 이 데이터셋은 공개할 수 있게 정리됐는가",
+        "en": "Datafit — is this dataset ready to publish?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/datafit/",
+      "repo": "changgi/datafit",
+      "summary": {
+        "ko": "공공데이터 개방 대장을 여덟 신호로 견주어 형식·결측·갱신·이용허락이 어긋난 데이터셋을 행 번호로 짚는다.",
+        "en": "Weighs a public-data register on eight signals and marks datasets whose format, gaps or licence fall short."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 31
+      },
+      "evidence": {
+        "tests": "vitest — 31 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 71.3 C(지적 18) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "scopecheck",
+      "title": {
+        "ko": "Scopecheck — 이 에이전트는 무엇까지 할 수 있는가",
+        "en": "Scopecheck — how far can this agent reach?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/scopecheck/",
+      "repo": "changgi/scopecheck",
+      "summary": {
+        "ko": "AI 에이전트 도구 권한 대장을 여덟 신호로 견주어 과권한·외부 전송·승인 없는 삭제를 행 번호로 짚는다.",
+        "en": "Weighs an agent's tool rights on eight signals; marks over-reach, egress and deletion without approval."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 29
+      },
+      "evidence": {
+        "tests": "vitest — 29 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 71.6 C(지적 15) · 100.0 A+ (2026-12-09)"
+      }
+    },
+    {
+      "id": "attest",
+      "title": {
+        "ko": "Attest — 이 전자기록은 지금도 진본인가",
+        "en": "Attest — is this record still authentic?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/attest/",
+      "repo": "changgi/attest",
+      "summary": {
+        "ko": "전자기록 진본성 대장을 여덟 신호로 견주어 오래된 검증·취약 해시·재서명 없는 변환을 행 번호로 짚는다.",
+        "en": "Weighs an authenticity ledger on eight signals; marks stale checks, weak hashes and unsigned conversions."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 32
+      },
+      "evidence": {
+        "tests": "vitest — 32 passed (2026-12-09)",
+        "gate": "라이브 실조작 — 표본 68.0 C(지적 16) · 100.0 A+ (2026-12-09)"
       }
     }
   ]

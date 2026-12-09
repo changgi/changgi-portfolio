@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  var STAMP = '20261208';
-  var DOC_NO = 'PORT-2026-1206-01';
+  var STAMP = '20261209';
+  var DOC_NO = 'PORT-2026-1209-01';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
 
@@ -783,8 +783,8 @@
     g.push('<div class="doc-top">');
     g.push('<p class="agency">SONG CHANGGI · PORTFOLIO SUMMARY · ' + STAMP + '</p>');
     g.push('<p class="doc-title">' + esc(L('송창기 — 포트폴리오·성과 요약서', 'Song Chang-gi — Portfolio and Results Summary')) + '</p>');
-    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 핵심 12대 + 웹세션 16선 = 공개 28개 서비스 · 신간 5종 10권 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 오전 네 가지·낮 다섯 가지·오후 다섯 가지',
-      'National Archives of Korea · Records Management Education Center · Senior Researcher | 12 core services plus 16 from web sessions, 28 in all · 5 titles in 10 editions · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four in the morning, five at midday and five in the afternoon on 7 Dec')) + '</p>');
+    g.push('<p class="doc-sub">' + esc(L('국가기록원 기록관리교육센터 · 공업연구사 | 전시장 124점 · 핵심 12대 + 웹세션 16선 · 신간 5종 10권 · AI 자격·수료 40건 · 공모전·특강·발제 · 12.06 새벽 3건·오전 4건·오후 3건·저녁 6점·밤 5건 · 12.07 오전 네 가지·낮 다섯 가지·오후 다섯 가지 · 12.09 밤 판정 도구 네 점',
+      'National Archives of Korea · Records Management Education Center · Senior Researcher | 124 works · 12 core services plus 16 from web sessions · 5 titles in 10 editions · 40 credentials · competition, lectures and talks · three small-hours, four morning, three afternoon, six evening and five late-night additions on 6 Dec · four in the morning, five at midday and five in the afternoon on 7 Dec · four judging tools on the night of 9 Dec')) + '</p>');
     g.push('</div>');
 
     g.push('<table class="t info">');
@@ -994,7 +994,23 @@
     });
     g.push('</table>');
 
-    g.push('<h2 class="sec">16. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
+        /* 16. 2026-12-09 — 전시장 124점과 마흔 건의 자격 */
+    g.push('<h2 class="sec">16. ' + esc(L('2026-12-09 — 전시장 124점과 마흔 건의 자격', '9 December 2026 — 124 works and forty credentials')) + '</h2>');
+    g.push('<p class="body">' + esc(L('12.09 21시에 전시장에 네 점을 더 걸었습니다 — Grantcheck(121)·Datafit(122)·Scopecheck(123)·Attest(124). 넷 다 여덟 신호로 대장을 판정하는 정적 페이지이고, 라이브에서 표본을 직접 눌러 손볼 곳이 많은 대장이 73.1·71.3·71.6·68.0 C, 요건을 갖춘 대장이 모두 100.0 A+임을 확인했습니다. 저장소의 단위 시험은 35·31·29·32개가 전부 통과했고 출시 하네스 H1~H7도 각 12/12입니다. 같은 날 받은 AI 자격·수료는 마흔 건입니다 — OpenAI Academy 1 · Claude Academy 1 · Google Skills 8 · AWS Skill Builder 10(수료증 9장) · Kaggle Learn 3 · Hugging Face 1 · Microsoft Learn 배지 16(트로피 9 · 22,900 XP · 수준 6). 공개 검증 주소가 있는 곳은 OpenAI·Anthropic·Google·Kaggle 네 곳입니다.', 'At 21:00 on 9 December four works joined the gallery — Grantcheck (121), Datafit (122), Scopecheck (123) and Attest (124). All four are static pages that judge a ledger on eight signals; operated live, their flawed samples score 73.1, 71.3, 71.6 and 68.0 (C) and every complete sample 100.0 A+. Their unit tests — 35, 31, 29 and 32 — all pass, and the release harness H1–H7 passes 12/12 in each. Forty AI credentials were earned the same day: OpenAI Academy 1, Claude Academy 1, Google Skills 8, AWS Skill Builder 10 (nine certificates), Kaggle Learn 3, Hugging Face 1 and Microsoft Learn 16 badges (9 trophies, 22,900 XP, level 6). Four publish a public verification address: OpenAI, Anthropic, Google and Kaggle.')) + '</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:17%"><col style="width:30%"><col style="width:48%"></colgroup>');
+    g.push('<tr><th class="c">#</th><th>' + esc(L('작품', 'Work')) + '</th><th>' + esc(L('무엇을 보는가', 'What it judges')) + '</th><th>' + esc(L('실측', 'Measured')) + '</th></tr>');
+    [
+      ['Grantcheck', L('보조금이 정산될 수 있는가', 'Can the grant be settled?'), L('교부 결정·용도와 변경·증빙·집행기한·자부담·이자·정산 2개월·기본 정보 여덟 신호 · 단위 시험 35 · 하네스 12/12', 'The award, purpose and change, evidence, deadline, own share, interest, the two-month settlement and identity — 35 unit tests, harness 12/12')],
+      ['Datafit', L('데이터셋이 공개 요건을 갖췄는가', 'Is the dataset fit to publish?'), L('형식·인코딩·결측·키 고유·메타데이터·갱신·이용허락·개인정보 여덟 신호 · 단위 시험 31 · 하네스 12/12', 'Format, encoding, completeness, key uniqueness, metadata, freshness, licence and personal data — 31 unit tests, harness 12/12')],
+      ['Scopecheck', L('에이전트 도구 권한이 어디까지 닿는가', 'How far do the agent’s tool rights reach?'), L('최소 권한·파괴적 동작·외부 전송·비밀 접근·승인 관문·범위·기록·선언 여덟 신호 · 단위 시험 29 · 하네스 12/12', 'Least privilege, destructive action, egress, secrets, human approval, scope, logging and declared behaviour — 29 unit tests, harness 12/12')],
+      ['Attest', L('전자기록이 지금도 진본인가', 'Is the record still authentic?'), L('전자서명·검증·해시·시점확인·변환·매체·통제·재검증 여덟 신호 · 단위 시험 32 · 하네스 12/12', 'Signature, verification, hash, timestamp, conversion, storage, control and re-verification — 32 unit tests, harness 12/12')]
+    ].forEach(function (k, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(k[0]) + '</td><td><b>' + esc(k[1]) + '</b></td><td>' + esc(k[2]) + '</td></tr>');
+    });
+    g.push('</table>');
+    g.push('<p class="body">' + esc(L('대회·오픈소스도 같은 날 마무리됐습니다. Codegeist 2026(Atlassian)의 Provenance for Jira는 v2.1.0을 Jira에 실제로 설치해 검증하고 3분 07초 데모로 Devpost에 최종 제출했으며, Open Agentic Web은 cognizant-ai-labs/agentic-web의 PR #174가 2026-12-09 02:28 UTC에 main으로 머지됐습니다. LinkedIn 프로필(linkedin.com/in/changgi-song-b2914466)도 영문 경력·자격으로 갱신했고, 이 요약서와 함께 사이트의 이력서(A4 1쪽)와 경력기술서(A4 3쪽, KO/EN PDF·.doc)를 124점·마흔 건 기준으로 다시 만들었습니다.', 'The competition and open-source lines closed the same day. Provenance for Jira (Codegeist 2026, Atlassian) was installed on a real Jira instance at v2.1.0, shown in a 3 min 07 s demo and submitted to Devpost, and PR #174 of cognizant-ai-labs/agentic-web was merged to main on 9 December 2026 at 02:28 UTC. The LinkedIn profile (linkedin.com/in/changgi-song-b2914466) now carries the English career and credentials, and the one-page résumé and three-page career record (KO/EN, PDF and .doc) were rebuilt to the 124-work, forty-credential figures.')) + '</p>');
+
+g.push('<h2 class="sec">17. ' + esc(L('확인 기준과 한계', 'Basis and limitations')) + '</h2>');
     g.push('<ul class="lim">');
     if (en) {
       g.push('<li>All earlier figures were checked on 6 December 2026 against each service’s live screen and public repository; no figure was copied from a plan. The 7 December figures were checked the same day — golden 180/180 (run 47718619556), the law chatbot /health (version 11.1, 57 articles, 305 paragraphs) and the ui-craft v1.2.1 strict audits of the ticket roll, this portfolio and the public-ax hub.</li>');
@@ -1011,7 +1027,7 @@
       g.push('<li>For the FIU intro film only its length, codec and full-length decode were checked; the audio itself was not listened through. Its file length is 42.458 seconds, not the 41.40 seconds of the earlier cut.</li>');
       g.push('<li>The two one-page briefs are in commits 5f3627a/349a97f (archive-tools) and 9f18741/8015609 (korea-archive-marketplace). Both were downloaded from their live sites and printed to A4 in Chromium: one page each, UTF-8 BOM, 0 bytes sent out while they were made. Setting them in Microsoft Word or Hangul was not tested here.</li>');
       g.push('<li>The midday figures of 7 December were measured the same day: paper v20’s ./verify.sh was run here (15 PASS / 0 FAIL; eight submission links present; reproduction file count 14), EduZoom’s static checks ran 16/16, the three semi-dashboard option endpoints answered 200 live with 95,457 B, 4,693 B and 2,708 B, and nextsast’s 1,031 passed / 5 skipped figure is the repository’s own pytest record. The 1 min 54 s film’s length (114.0 s) was read from the file with ffprobe; its audio was not listened through here.</li>');
-      g.push('<li>The afternoon figures of 7 December were measured the same day. The agentic layer was checked against the deployed base https://korea-archive-mcp.vercel.app at 15:09 KST — 35 of 35 checks passed across seventeen spec paths, an MCP handshake and tool call, the runtime, both viewports and the bridge frame — and the golden set of 181 is the case count in tests/golden.json. Retention Keeper’s 83 passed, zero type errors, zero secret findings and the manifest’s zero errors are the repository’s recorded verification (its devDependencies are not installed here, so the suite was not re-run). The Cloudflare application is evidenced by its completion screen; no confirmation mail had arrived. Both films’ length, resolution and loudness were read with ffprobe and loudnorm, but their audio was not listened through, and the press kit’s six pages were confirmed from its page previews.</li>');
+      g.push('<li>The afternoon figures of 7 December were measured the same day. The agentic layer was checked against the deployed base https://korea-archive-mcp.vercel.app at 15:09 KST — 35 of 35 checks passed across seventeen spec paths, an MCP handshake and tool call, the runtime, both viewports and the bridge frame — and the golden set of 181 is the case count in tests/golden.json. Retention Keeper’s 83 passed, zero type errors, zero secret findings and the manifest’s zero errors are the repository’s recorded verification (its devDependencies are not installed here, so the suite was not re-run). The Cloudflare application is evidenced by its completion screen; no confirmation mail had arrived. Both films’ length, resolution and loudness were read with ffprobe and loudnorm, but their audio was not listened through, and the press kit’s six pages were confirmed from its page previews. The four new works’ unit tests ran through each repository’s own harness (35/31/29/32 passed, H1–H7 12/12 each); Microsoft Learn’s public profile shows zero badges when signed out, so its figures come from the signed-in screen of 9 December 20:58.</li>');
 
     } else {
       g.push('<li>2026-12-06 이전의 모든 수치는 그날 각 서비스의 라이브 화면과 공개 저장소에서 확인한 값이며, 기획서의 예정치를 옮기지 않았습니다.</li>');
@@ -1029,12 +1045,12 @@
       g.push('<li>두 1장 브리핑은 커밋 5f3627a·349a97f(archive-tools), 9f18741·8015609(korea-archive-marketplace)에 있습니다. 둘 다 라이브에서 실제로 내려받아 Chromium A4 인쇄로 각 1쪽, UTF-8 BOM, 생성 중 외부 전송 0B를 확인했으며, 워드·한글 실기 조판은 이 환경에서 열어 보지 못했습니다.</li>');
       g.push('<li>12-07 수치는 같은 날 라이브 화면·워크플로 실행·커밋으로 확인했습니다 — 골든 180/180(run 47718619556), health.yml v5.2(run 47724541574), 법령 챗봇 /health(version 11.1·57조문·305항), 회고 페이지·이 사이트·발제 허브의 ui-craft v1.2.1 strict 감사입니다. 회고 메모는 이 브라우저의 localStorage에만 남고, .json 복원은 스키마 검증 후 확인을 거칩니다.</li>');
       g.push('<li>12-07 낮의 수치는 같은 날 실측했습니다 — 논문 v20의 ./verify.sh를 이 환경에서 직접 돌려 15 PASS / 0 FAIL과 투고 부속 8종 링크·재현 저장소 14파일을 확인했고, EduZoom 정적 검사 16/16, semi-dashboard 옵션 3종의 라이브 200(95,457B·4,693B·2,708B)을 직접 호출해 확인했습니다. nextsast의 1,031 passed·5 skipped는 저장소가 기록한 pytest 결과이며, 1분 54초 영상의 길이는 ffprobe로 114.0초를 읽어 확인했을 뿐 오디오 내용을 들어 보지는 않았습니다.</li>');
-      g.push('<li>12-07 오후의 수치도 같은 날 실측했습니다 — 에이전트 웹은 배포 주소(https://korea-archive-mcp.vercel.app)를 기준으로 15:09 KST에 35/35를 통과했고(17경로·MCP 핸드셰이크·런타임·1920/390·브리지), 골든 181은 tests/golden.json의 케이스 수입니다. Retention Keeper의 83 passed·타입 오류 0·시크릿 0·매니페스트 오류 0은 저장소가 기록한 검증 결과이며(이 환경에는 devDependencies가 없어 재실행하지 않았습니다), Cloudflare 접수는 완료 화면으로만 확인했고 확인 메일은 받지 못했습니다. 두 영상의 길이·해상도·음량은 ffprobe·loudnorm으로 읽었을 뿐 오디오 내용을 들어 보지는 않았고, 프레스킷 6쪽은 페이지 미리보기로 확인했습니다.</li>');
+      g.push('<li>12-07 오후의 수치도 같은 날 실측했습니다 — 에이전트 웹은 배포 주소(https://korea-archive-mcp.vercel.app)를 기준으로 15:09 KST에 35/35를 통과했고(17경로·MCP 핸드셰이크·런타임·1920/390·브리지), 골든 181은 tests/golden.json의 케이스 수입니다. Retention Keeper의 83 passed·타입 오류 0·시크릿 0·매니페스트 오류 0은 저장소가 기록한 검증 결과이며(이 환경에는 devDependencies가 없어 재실행하지 않았습니다), Cloudflare 접수는 완료 화면으로만 확인했고 확인 메일은 받지 못했습니다. 두 영상의 길이·해상도·음량은 ffprobe·loudnorm으로 읽었을 뿐 오디오 내용을 들어 보지는 않았고, 프레스킷 6쪽은 페이지 미리보기로 확인했습니다. 새 네 점의 단위 시험은 각 저장소 하네스로 직접 돌려 35·31·29·32개 전부 통과(H1~H7 12/12)를 확인했고, Microsoft Learn 공개 프로필은 로그인하지 않으면 배지가 0으로 보여 수치는 12-09 20:58 로그인 화면에서 확인한 값입니다.</li>');
 
     }
     g.push('</ul>');
 
-    g.push('<p class="sig"><b>송창기</b><br>2026-12-07<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
+    g.push('<p class="sig"><b>송창기</b><br>2026-12-09<br><span class="stamp">' + esc(L('위와 같이 포트폴리오·성과를 정리합니다. · 국가기록원 기록관리교육센터', 'The portfolio and results above are submitted as summarised. · National Archives of Korea, Records Management Education Center')) + '</span></p>');
 
     g.push('</div></body></html>');
     return g.join('\n');
