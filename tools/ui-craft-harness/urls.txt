@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 92개 라이브 주소
+# changgi.archives.ai.kr 전시장 96개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -100,3 +100,7 @@
 90 https://changgi.github.io/anoncheck/                                   # anoncheck · 재식별·k-익명성 4축 판정 (12.09 추가)
 91 https://changgi.github.io/lineage/                                     # lineage · 판본 계보·최종본 8신호 (12.09 추가)
 92 https://changgi.github.io/metricfit/                                   # metricfit · 성과지표 측정 가능성 8신호 (12.09 추가)
+93 https://changgi.github.io/colophon/                                    # colophon · 간행물 발간등록 8신호 (12.09 추가)
+94 https://changgi.github.io/licensecheck/                                # licensecheck · 의존성 라이선스 의무 8신호 (12.09 추가)
+95 https://changgi.github.io/termcheck/                                   # termcheck · 저작권 만료·공유 전환일 (12.09 추가)
+96 https://changgi.github.io/exifguard/                                   # exifguard · 사진 메타데이터 잔존 4축 (12.09 추가)
