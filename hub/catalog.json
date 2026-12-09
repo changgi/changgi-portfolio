@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-10",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 142점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 148점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4909,6 +4909,242 @@
       },
       "nav_ko": "가명정보 처리·결합·반출 판정 8신호",
       "nav_en": "pseudonymisation"
+    },
+    {
+      "id": "feeview",
+      "title": {
+        "ko": "Feeview — 이 청구서, 수수료가 맞나",
+        "en": "Feeview — is this disclosure fee right?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/feeview/",
+      "repo": "changgi/feeview",
+      "summary": {
+        "ko": "정보공개 청구서의 열람·복사 수수료를 시행규칙 별표 단가로 다시 계산해 기재액과 견주고 차액을 행 번호로 짚는다.",
+        "en": "Recomputes a disclosure invoice at the Enforcement Rule’s unit prices and marks the gap with the amount charged."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 78.6 B(12청구·지적 10) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "정보공개 수수료 계산·검산 8항목",
+      "nav_en": "disclosure fee check",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "modelcard",
+      "title": {
+        "ko": "Modelcard — 이 AI 모델, 문서만 보고 도입해도 되나",
+        "en": "Modelcard — can this model be adopted on its card alone?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/modelcard/",
+      "repo": "changgi/modelcard",
+      "summary": {
+        "ko": "도입 검토 중인 AI 모델의 카드에서 답이 없는 칸을 여덟 신호로 견주어 모델 행 번호로 짚는다.",
+        "en": "Weighs a model card on eight signals and marks the empty fields by model row."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 21
+      },
+      "evidence": {
+        "tests": "vitest — 21 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 67.6 C(10모델·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "AI 모델·데이터 카드 판정 8신호",
+      "nav_en": "model card review",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "luxline",
+      "title": {
+        "ko": "Luxline — 이 전시품, 3개월을 버티는가",
+        "en": "Luxline — will this exhibit survive three months?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/luxline/",
+      "repo": "changgi/luxline",
+      "summary": {
+        "ko": "전시품마다 조도와 적산조도·온습도·공기질·차단·측정을 견주어 연 한도를 넘는 조명을 행 번호로 짚는다.",
+        "en": "Weighs each exhibit’s light, cumulative exposure, climate and record and marks lighting over the yearly limit."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 44
+      },
+      "evidence": {
+        "tests": "vitest — 44 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 61.1 C(12전시품·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "전시 조도·적산조도·온습도 판정 8신호",
+      "nav_en": "exhibit light budget",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "coursecheck",
+      "title": {
+        "ko": "Coursecheck — 이 연수, 배운 사람이 남는가",
+        "en": "Coursecheck — does anyone leave this course able?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/coursecheck/",
+      "repo": "changgi/coursecheck",
+      "summary": {
+        "ko": "교육과정마다 목표·활동·평가·수료·환류를 견주어 어긋난 설계를 과정 행 번호로 짚는다.",
+        "en": "Weighs each course’s objectives, activities, assessment and feedback and marks the design that disagrees."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 44
+      },
+      "evidence": {
+        "tests": "vitest — 44 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 61.2 C(10과정·지적 25) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "교육과정 설계 정합성 판정 8신호",
+      "nav_en": "course design check",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "contractcheck",
+      "title": {
+        "ko": "Contractcheck — 이 계약, 검사 없이 돈이 나갔나",
+        "en": "Contractcheck — did money leave without inspection?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/contractcheck/",
+      "repo": "changgi/contractcheck",
+      "summary": {
+        "ko": "계약마다 검사·지급·지체·증액을 견주어 검사 없이 나간 돈과 근거 없는 증액을 행 번호로 짚는다.",
+        "en": "Weighs each contract’s inspection, payment, delay and increase and marks money paid without inspection."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 32
+      },
+      "evidence": {
+        "tests": "vitest — 32 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 70.1 C(14계약·지적 30) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "계약 이행·검사·대가지급 판정 8신호",
+      "nav_en": "contract execution",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "authoritycheck",
+      "title": {
+        "ko": "Authoritycheck — 한 사람이, 두 이름으로 검색된다",
+        "en": "Authoritycheck — one person, two names in the index"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/authoritycheck/",
+      "repo": "changgi/authoritycheck",
+      "summary": {
+        "ko": "색인 항목마다 통제어휘·이형·동명이인·참조를 견주어 갈라진 이름과 섞인 사람을 행 번호로 짚는다.",
+        "en": "Weighs each heading’s vocabulary, variants, namesakes and references and marks a split name or merged persons."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 32
+      },
+      "evidence": {
+        "tests": "vitest — 32 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 68.1 C(13색인·지적 16) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "색인어·전거·동명이인 판정 8신호",
+      "nav_en": "authority control",
+      "updated": "2026-12-10"
     }
   ]
 }
