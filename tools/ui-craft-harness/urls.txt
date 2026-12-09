@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 56개 라이브 주소
+# changgi.archives.ai.kr 전시장 58개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -64,3 +64,5 @@
 54 https://holding-rights.vercel.app/                                           # holding-rights · 소장처 권리 안내소 (12.09 아침 추가)
 55 https://github.com/changgi/provenance-records-for-jira                        # provenance-records-for-jira · Jira 보존·폐기 판정 (12.09 아침 추가, Forge 앱)
 56 https://github.com/changgi/archive-keeper                                     # archive-keeper · 기록지기 Deep Agents (12.09 아침 추가)
+57 https://changgi.github.io/citeready/                                          # citeready · 인용 준비도 8신호 GEO 점검기 (12.09 낮 추가)
+58 https://changgi.github.io/fieldwalk/                                          # fieldwalk · 답사 동선 2-opt 플래너 (12.09 낮 추가)
