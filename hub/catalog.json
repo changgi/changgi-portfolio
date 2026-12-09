@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-09",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 70점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 74점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -2229,6 +2229,154 @@
       "evidence": {
         "tests": "vitest — 33 passed (2026-12-09)",
         "gate": "Playwright 30/30 · 라이브 실조작 (2026-12-09)"
+      }
+    },
+    {
+      "id": "unseal",
+      "title": {
+        "ko": "Unseal — 30년이 지난 비공개 기록물, 열 준비가 되었나",
+        "en": "Unseal — closed records past thirty years, ready to open?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/unseal/",
+      "repo": "changgi/unseal",
+      "summary": {
+        "ko": "30년 경과·5년 재분류·사유·근거 누락을 행 번호로 찾아 기록별 공개 판정과 심사 조서를 만든다.",
+        "en": "Finds closed records past 30 years or due for review and drafts a release decision for each."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 42
+      },
+      "evidence": {
+        "tests": "vitest — 42 passed (2026-12-09)",
+        "gate": "Playwright 37/37 · 라이브 실조작 (2026-12-09)"
+      }
+    },
+    {
+      "id": "formcheck",
+      "title": {
+        "ko": "Formcheck — 공문 한 장, 서식부터 맞춘다",
+        "en": "Formcheck — get the form of an official document right"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/formcheck/",
+      "repo": "changgi/formcheck",
+      "summary": {
+        "ko": "항목 부호·날짜·금액·붙임·끝 표시를 줄 번호로 짚고 고친 미리보기와 점검표를 만든다.",
+        "en": "Marks numbering, dates, amounts, attachments and closing marks by line, returns a fixed draft."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 41
+      },
+      "evidence": {
+        "tests": "vitest — 41 passed (2026-12-09)",
+        "gate": "Playwright 40/40 · 라이브 실조작 (2026-12-09)"
+      }
+    },
+    {
+      "id": "cadence",
+      "title": {
+        "ko": "Cadence — 다음 정수점검·상태검사는 언제인가",
+        "en": "Cadence — when is the next stock check and condition inspection"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/preservation-cadence/",
+      "repo": "changgi/preservation-cadence",
+      "summary": {
+        "ko": "법정 주기로 다음 정수점검·상태검사 연도를 계산해 올해 계획과 서고별 조서를 만든다.",
+        "en": "Computes the next stock check and condition inspection year from the legal cycle and plans the year."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "Playwright 29/29 · 라이브 18/18 (2026-12-09)"
+      }
+    },
+    {
+      "id": "baseline",
+      "title": {
+        "ko": "Baseline — 기록관리표, 빠진 칸과 바뀐 칸",
+        "en": "Baseline — the records schedule, blanks and changes"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/records-baseline/",
+      "repo": "changgi/records-baseline",
+      "summary": {
+        "ko": "기록관리표 관리항목 여덟을 채점하고 작년 표와 맞대어 고시 대상 초안을 만든다.",
+        "en": "Scores eight management fields in a records schedule and drafts the items to gazette."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "updated": "2026-12-09",
+      "stats": {
+        "tests": 30
+      },
+      "evidence": {
+        "tests": "vitest — 30 passed (2026-12-09)",
+        "gate": "Playwright 29/29 · 라이브 18/18 (2026-12-09)"
       }
     }
   ]
