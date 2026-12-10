@@ -11,7 +11,7 @@
 ## 구성
 
 ```
-index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 168점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1 + 미분양 분석 스튜디오 1 + 처리방침 대조표 1 + 설문 다지표 스튜디오 1 + 기록물·지식 AI 워크스페이스 1 + 기록물 사무 도구함 1 + 소장현황 대장 진단 1 + Databrief 1 + Reading Card 1 + 모로코 법령 비교 1 + 판독 데스크 1 + 소장처 권리 안내소 1 + Provenance for Jira 1 + 기록지기 1 + CiteReady 1 + Fieldwalk 1 + Proofmark 1 + Rundown 1 + Vaultcheck 1 + Chartcheck 1 + Auditrail 1 + Rightmark 1 + Fixity 1 + Captioncheck 1 + Packcheck 1 + Carryover 1 + TopBox 1 + NoticeWatch 1 + Hygro 1 + Spellbook 1 + Recode 1 + Formatcheck 1 + Metafit 1 + Shelfplan 1 + Colophon 1 + Licensecheck 1 + Termcheck 1 + Exifguard 1 + Quorum 1 + Headroom 1 + Sightline 1 + Casefile 1 + Consentcheck 1 + Custody 1 + Findaid 1 + Approvalcheck 1 + Rota 1 + Recert 1 + Gazette 1 + Onloan 1 + Sealbook 1 + Breachline 1 + Minutebook 1 + Sunlight 1 + Revline 1 + Policyline 1 + Pialine 1 + Accesscheck 1 + Mailstamp 1 + Disposalline 1 + Webline 1 + Impactline 1 + Genmark 1 + Groundcheck 1 + Classmark 1 + Entrustcheck 1 + Oralline 1 + Evalbook 1 + Revoke 1 + Followup 1 + Tally 1 + Replay 1 + Hearing 1 + Deed 1 + Veil 1 + Chronicle 1 + AIGate 1 + Pseudonym 1 + Feeview 1 + Modelcard 1 + Luxline 1 + Coursecheck 1 + Contractcheck 1 + Authoritycheck 1 + Yearplan 1 + Chatkeep 1 + Datasetcheck 1 + Brmcheck 1 + Vendorpack 1 + Holdcheck 1 + Staffcheck 1 + TDRcheck 1 + Microcheck 1 + Fumeline 1 + Keycheck 1 + Assetcheck 1 + Shelfmark 1 + Reachline 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · AI 자격·수료 06(수료·배지 18건 — OpenAI AI Foundations·Claude AI Fluency 4D·Google Skills 8배지·AWS 수료증 8장, 실제 수료증 화면·이수 내용·역량·공개 검증 링크) · 증빙 18 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
+index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 172점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1 + 미분양 분석 스튜디오 1 + 처리방침 대조표 1 + 설문 다지표 스튜디오 1 + 기록물·지식 AI 워크스페이스 1 + 기록물 사무 도구함 1 + 소장현황 대장 진단 1 + Databrief 1 + Reading Card 1 + 모로코 법령 비교 1 + 판독 데스크 1 + 소장처 권리 안내소 1 + Provenance for Jira 1 + 기록지기 1 + CiteReady 1 + Fieldwalk 1 + Proofmark 1 + Rundown 1 + Vaultcheck 1 + Chartcheck 1 + Auditrail 1 + Rightmark 1 + Fixity 1 + Captioncheck 1 + Packcheck 1 + Carryover 1 + TopBox 1 + NoticeWatch 1 + Hygro 1 + Spellbook 1 + Recode 1 + Formatcheck 1 + Metafit 1 + Shelfplan 1 + Colophon 1 + Licensecheck 1 + Termcheck 1 + Exifguard 1 + Quorum 1 + Headroom 1 + Sightline 1 + Casefile 1 + Consentcheck 1 + Custody 1 + Findaid 1 + Approvalcheck 1 + Rota 1 + Recert 1 + Gazette 1 + Onloan 1 + Sealbook 1 + Breachline 1 + Minutebook 1 + Sunlight 1 + Revline 1 + Policyline 1 + Pialine 1 + Accesscheck 1 + Mailstamp 1 + Disposalline 1 + Webline 1 + Impactline 1 + Genmark 1 + Groundcheck 1 + Classmark 1 + Entrustcheck 1 + Oralline 1 + Evalbook 1 + Revoke 1 + Followup 1 + Tally 1 + Replay 1 + Hearing 1 + Deed 1 + Veil 1 + Chronicle 1 + AIGate 1 + Pseudonym 1 + Feeview 1 + Modelcard 1 + Luxline 1 + Coursecheck 1 + Contractcheck 1 + Authoritycheck 1 + Yearplan 1 + Chatkeep 1 + Datasetcheck 1 + Brmcheck 1 + Vendorpack 1 + Holdcheck 1 + Staffcheck 1 + TDRcheck 1 + Microcheck 1 + Fumeline 1 + Keycheck 1 + Assetcheck 1 + Shelfmark 1 + Reachline 1 + Memorymark 1 + Ocrproof 1 + Cascade 1 + Perdiem 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · AI 자격·수료 06(수료·배지 18건 — OpenAI AI Foundations·Claude AI Fluency 4D·Google Skills 8배지·AWS 수료증 8장, 실제 수료증 화면·이수 내용·역량·공개 검증 링크) · 증빙 18 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
 books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 남보라 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
 assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 남보라+주황 · 게이트 그라디언트·격자 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
@@ -45,20 +45,31 @@ assets/docs/song-changgi-career-record-20261210-en.doc 영문 .doc
 assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 168개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 172개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 168점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 168점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 172점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 172점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 168점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 172점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          168개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 168장)
+assets/img/shots/          172개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 172장)
 assets/img/credentials/    AI 자격·수료 7기관의 실제 수료증·배지 화면 WebP 14장(1600w + 800w) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 169~172번째 전시 — 세계기록유산 등재·디지털화 OCR·비상연락망·여비 정산 판정 4점 (2026-12-10 오전, 이어서)
+
+- **169 `memorymark` — Memorymark, 그 유산, 왜 세계의 기억인가** (`https://changgi.github.io/memorymark/`, MIT · G4 · 기록·고문서) 여덟 신호(후보·식별 10 · 진정성·출처 14 · 완전성·상태 12 · 세계적 중요성 16 · 희소성·비교 12 · 보존·위험·관리 14 · 접근·활용 12 · 신청·동의·심의 10), 유네스코 「세계의 기억 프로그램 일반지침」(2021) 8.3·8.3.7·8.4·10.0과 부적격 대상. 28열 대장, 부적격 사유가 한 행이라도 있으면 등재 신청 게이트를 닫습니다. 표본 **76.1 B**(12행·28열·지적 21 — 높음 9·보통 7·낮음 5, 부적격 2·관리계획 없음 3·동의 미확보 2, 행 평균 84.3, 최저 11번 66.0) / **100.0 A+**, 단위 시험 **51**.
+- **170 `ocrproof` — Ocrproof, 글자는 읽혔는데, 그대로 쓸 수 있나** (`https://changgi.github.io/ocrproof/`, MIT · G4 · 기록·고문서) 여덟 신호(대상·식별 10 · 언어·엔진 12 · 정확도 18 · 줄·문단 14 · 표·각주 12 · 신뢰도·후보정 12 · 검수·재작업 12 · 보존·공개 10), 국가기록원 디지털화·검수 관행과 문자오류율(CER) 정의, PDF/A(ISO 19005)·ALTO XML. 표본문자수·오류수에서 CER을 직접 계산하고 인쇄 2%·필사·고문서 5%를 기본 기준으로 둡니다. 표본 **75.2 B**(12행·24열·지적 20 — 12/7/1, 기준 초과 3·후보정 미완 3·개인정보 미확인 3, 산출 CER 평균 2.89%, 최저 8번 34.0) / **100.0 A+**, 단위 시험 **55**.
+- **171 `cascade` — Cascade, 이 연락이, 닿는가** (`https://changgi.github.io/cascade/`, MIT · G4 · 기록·고문서) 여덟 신호(번호·성명 10 · 연락처 14 · 보조·대체 12 · 연락 사슬 18 · 역할·시간대 12 · 최신성 12 · 동의·개인정보 10 · 모의훈련 12), 「재난 및 안전관리 기본법」·시행령, 「국가기록원 기록물 재난대응 지침」, 「개인정보 보호법」. 다음 대상이 없으면 끊김·자기 참조·순환을 높음으로, 시작점·끝이 여럿이면 보통으로 남깁니다. 표본 **65.7 C**(12명·14열·지적 20 — 높음 6·보통 13·낮음 1, 끊김 1·순환 2·확인 오래됨 1, 시작점 3·끝 2·가장 긴 사슬 6명) / 사슬이 한 줄로 선 명단 **100.0 A+**(라이브에서 두 표본 직접 확인), 단위 시험 **57**.
+- **172 `perdiem` — Perdiem, 이 여비, 맞는가** (`https://changgi.github.io/perdiem/`, MIT · G4 · 기록·고문서) 여덟 신호(근거·기록 12 · 기간·시간 14 · 운임 12 · 숙박 12 · 일비·식비 16 · 겹침·중복 12 · 정산 기한 10 · 증빙·서식 12), 「공무원 여비 규정」의 운임·일비·숙박비·식비와 4시간·8시간 구간·숙박 상한·감액·정산 기한. 표본 **81.0 B**(12건·16열·지적 15 — 높음 5·보통 7·낮음 3, 청구 1,646,000원 · 기준 1,480,000원 · **초과 135,000원**, 행 평균 91.8, 최저 11번 82.0) / 단가·시간 구간을 맞춘 대장 **100.0 A+**(라이브에서 두 표본 직접 확인), 단위 시험 **53**.
+- **썸네일** — 네 도구의 라이브 화면을 1920×1208로 찍어 960×604 WebP로 줄였습니다(`assets/img/shots/memorymark.webp` 36,214B · `ocrproof.webp` 36,610B · `cascade.webp` 34,410B · `perdiem.webp` 31,878B).
+- **개수 동기화** — 카드 172장(«백일흔두 점, 전부 지금 열려 있습니다») · `hub/catalog.json` **172건**(jsonschema 오류 0) · `hub/hub-nav.js` **172항목** · `assets/img/shots/` **172장** · `urls.txt` **172줄** · SUITE 172/13/15/13/**129**/2 · FIELD 172/**102**/**22**/8/1/13/7/19 · 히어로 «172점» · 허브 지도 제목·설명 · 요약서 23절 신설·이력서·경력기술서 2026.12.10판까지.
+- **이력서·경력기술서** — `assets/docs/build-resume.py`의 작품 수 지표를 164점 → 172점으로 올리고 판정 도구 목록을 121~172(52종, Memorymark·Ocrproof·Cascade·Perdiem 추가)로 넓혀 KO/EN PDF·.doc를 다시 만들었고, 문서 안 옛 작품 수 표기는 0건입니다.
+- **검증** — 172/172 HTTP 200 · 7면 × KO/EN 14조합 design-17 100.0 A+ · ui-craft strict 100.0 · 요약서 .doc 빌드 확인.
 
 ## 165~168번째 전시 — 서고 출입·열쇠·순찰, 공공 물품·자산, 서고·서가 배치·이동, 기록물 활용 실적 판정 4점 (2026-12-10 오전, 마지막)
 
@@ -66,10 +77,10 @@ CNAME                      changgi.archives.ai.kr
 - **166 `assetcheck` — Assetcheck, 이 물품, 아직 있는가** (`https://changgi.github.io/assetcheck/`, MIT · G4 · 공공·법령) 여덟 신호(식별·번호 12 · 취득·가액 14 · 부서·소재·관리자 14 · 내용연수·경과 12 · 라벨·표시 10 · 실사·확인 14 · 불용·처분 12 · 감가·이력 12), 「물품관리법」 제8조·제12조(정수 조사 연 1회 이상)·제25조 이하와 「공유재산 및 물품 관리법」. 표본 **79.8 B**(12행·19열·지적 16 — 7/9, 내용연수 초과 3·라벨 미부착 1·처분 미비 1) / **100.0 A+**, 단위 시험 **48**.
 - **167 `shelfmark` — Shelfmark, 그 기록물, 지금 어느 서가에 있나** (`https://changgi.github.io/shelfmark/`, MIT · G4 · 기록·고문서) 여덟 신호(기록물·식별 12 · 서가·위치 12 · 사유·승인 12 · 일시·작업자 10 · 수량·대조 14 · 상태·손상 12 · 대장·위치 갱신 14 · 확인·보고 14), 「공공기록물법 시행령」 제38조·별표 6(서고 배치·기준)과 국가기록원 기록관 업무 절차(서가배치·반출입 통제·정수점검). 표본 **77.8 B**(12행·24열·지적 21 — 9/9/3, 위치 미갱신 1·수량 불일치 2·반출 미반입 1) / **100.0 A+**, 단위 시험 **54**.
 - **168 `reachline` — Reachline, 그 기록, 몇 사람에게 닿았나** (`https://changgi.github.io/reachline/`, MIT · G4 · 기록·고문서) 여덟 신호(사업·식별 12 · 일시·장소 10 · 활용 기록물 14 · 권리·공개 16 · 참여·접근 14 · 해설·자료 10 · 평가·만족 12 · 확산·환류 12), 「공공기록물법」 제9조·시행령 제63조(기록관리 평가의 기록정보서비스 지표)·제35조·시행령 제72조와 공공누리 출처 표기. 표본 **78.5 B**(12행·28열·지적 20 — 10/10, 참여자 15,271명·기록물 183점·만족도 4.5) / **100.0 A+**, 단위 시험 **50**.
-- **개수 동기화** — 카드 168장(«백예순여덟 점, 전부 지금 열려 있습니다») · `hub/catalog.json` **168건** · `hub/hub-nav.js` **168항목** · `assets/img/shots/` **168장** · SUITE 168/13/15/13/**125**/2 · FIELD 168/**98**/**22**/8/1/13/7/19 · 히어로 «168점» · 허브 지도 제목·설명 · 요약서·이력서·경력기술서 문구까지.
-- **스키마 정리** — `hub/catalog.json`의 `summary` 120자 초과 17건(ko 1·en 16)을 뜻을 그대로 둔 채 120자 이내로 줄이고, `veil`(csv·json·txt·md)·`chronicle`(csv·json·md)이 실제로 내보내는 `txt`·`md`를 `catalog.schema.json`의 export enum에 더해 **168건 전수 jsonschema 오류 0**을 확인했습니다.
-- **이력서·경력기술서** — `assets/docs/build-resume.py`의 작품 수 지표를 164점 → 168점으로 올리고 판정 도구 목록을 121~168(48종, Keycheck·Assetcheck·Shelfmark·Reachline 추가)로 넓혀 KO/EN PDF·.doc를 다시 만들었습니다.
-- **검증** — 168/168 HTTP 200 · 7면 × KO/EN 14조합 design-17 100.0 A+ · ui-craft strict 100.0 · 요약서 .doc 빌드 확인.
+- **개수 동기화** — 그때 네 점을 더해 카드·`hub/catalog.json`·`hub/hub-nav.js`·`assets/img/shots/`·`urls.txt`·SUITE·FIELD·히어로·허브 지도·요약서·이력서·경력기술서를 한꺼번에 맞췄고, 지금은 169~172를 더한 **172점** 기준입니다.
+- **스키마 정리** — `hub/catalog.json`의 `summary` 120자 초과 17건(ko 1·en 16)을 뜻을 그대로 둔 채 120자 이내로 줄이고, `veil`(csv·json·txt·md)·`chronicle`(csv·json·md)이 실제로 내보내는 `txt`·`md`를 `catalog.schema.json`의 export enum에 더해 그때 카탈로그 전수 jsonschema 오류 0**을 확인했습니다.
+- **이력서·경력기술서** — `assets/docs/build-resume.py`의 작품 수 지표를 그때의 작품 수로 올리고 판정 도구 목록을 넓혀 KO/EN PDF·.doc를 다시 만들었고, 지금 판은 172점·52종 기준입니다.
+- **검증** — 그때 전 주소 HTTP 200 · 7면 × KO/EN 14조합 design-17 100.0 A+ · ui-craft strict 100.0 · 요약서 .doc 빌드 확인(지금은 172/172 확인).
 
 ## 159~164번째 전시 — 이용 요청 로그·규제영향분석서·행정박물·소방설비·사전정보공표·재난대비 계획 판정 6점 (2026-12-10 오전, 다시 이어서)
 
@@ -239,7 +250,7 @@ CNAME                      changgi.archives.ai.kr
 - **개수 동기화** — 카드 126 · `hub/catalog.json` 126건 · `hub/hub-nav.js` 126항목 · SUITE 126/13/15/13/**83**/2 · FIELD 126/**71**/10/8/1/**10**/7/19 · 히어로 «126점» · 다운로드 요약서 문구까지.
 - **검증** — 기록은 `deliverables/portfolio-126-20261209/VERIFY.md`.
 
-## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 168점)
+## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 172점)
 
 전시장을 **28점 → 44점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트이고, 같은 날 족보 트리 뷰어(43)와 미분양 분석 스튜디오(44)를 더했습니다 —
 `aic` · `pdf-batch-analyzer` · `regional-balance-finder` · `seoul-subway-live` · `nara-discovery-repro` · `econ-math-atlas` ·
@@ -251,8 +262,8 @@ CNAME                      changgi.archives.ai.kr
 - **2차 트랙 4점의 주소** — `cbi-reel-scanner`는 `cbi.archives.ai.kr`(Vercel), `whisper-subtitle-kit`은 `whisper.archives.ai.kr`(Vercel),
   `aic`는 `aic.archives.ai.kr`(Vercel)에서 200을 확인했고, `pptxformoroco`는 도메인 `pptxformoroco.archives.ai.kr`이 TLS에 응답하지 않아
   실제로 열리는 `pptxformoroco.vercel.app`으로 연결했습니다.
-- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 168점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
-  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 168` 하나로 같은 목록을 씁니다.
+- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 172점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
+  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 172` 하나로 같은 목록을 씁니다.
   `/hub/`는 `catalog.json` 하나를 읽어 그리는 제품군 지도입니다.
 
 ## 외부 CDN 0 · 43번째 전시 (2026-12-08 오후)

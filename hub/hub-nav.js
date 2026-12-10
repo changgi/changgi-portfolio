@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 168점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 172점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -187,7 +187,11 @@
       ['keycheck', 'https://changgi.github.io/keycheck/', '서고 출입·열쇠·순찰 대장 판정', 'door, key and patrol log'],
       ['assetcheck', 'https://changgi.github.io/assetcheck/', '공공 물품·자산 대장 판정', 'public asset register'],
       ['shelfmark', 'https://changgi.github.io/shelfmark/', '서고·서가 배치·이동 대장 판정', 'shelf movement ledger'],
-      ['reachline', 'https://changgi.github.io/reachline/', '기록물 활용 실적 대장 판정', 'outreach record']
+      ['reachline', 'https://changgi.github.io/reachline/', '기록물 활용 실적 대장 판정', 'outreach record'],
+      ['memorymark', 'https://changgi.github.io/memorymark/', '세계기록유산 등재 후보 대장 판정', 'nomination ledger'],
+      ['ocrproof', 'https://changgi.github.io/ocrproof/', '디지털화 OCR 검수 대장 판정', 'OCR inspection ledger'],
+      ['cascade', 'https://changgi.github.io/cascade/', '기관 비상연락망 연락 사슬 판정', 'emergency call chain'],
+      ['perdiem', 'https://changgi.github.io/perdiem/', '출장 여비 정산 대장 판정', 'travel claim']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-10",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 168점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 172점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -5940,6 +5940,166 @@
       },
       "nav_ko": "기록물 활용 실적 대장 판정",
       "nav_en": "outreach record",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "memorymark",
+      "title": {
+        "ko": "Memorymark — 그 유산, 왜 세계의 기억인가",
+        "en": "Memorymark — why is that heritage the world’s memory?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/memorymark/",
+      "repo": "changgi/memorymark",
+      "summary": {
+        "ko": "등재 신청서와 후보 대장에서 진정성·중요성·관리계획·동의를 견주어 부적격 사유가 한 행이라도 있으면 신청 게이트를 닫는다.",
+        "en": "Weighs a Memory of the World nomination by eight signals and closes the gate on any exclusion ground."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 51
+      },
+      "evidence": {
+        "tests": "vitest — 51 passed (저장소 실행 기록, 2026-12-10)",
+        "gate": "라이브 실조작 — 표본 76.1 B(12행·28열·지적 21) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "세계기록유산 등재 후보 대장 판정",
+      "nav_en": "nomination ledger",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "ocrproof",
+      "title": {
+        "ko": "Ocrproof — 글자는 읽혔는데, 그대로 쓸 수 있나",
+        "en": "Ocrproof — read is not the same as ready"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/ocrproof/",
+      "repo": "changgi/ocrproof",
+      "summary": {
+        "ko": "OCR 검수 대장에서 문자오류율·줄·표·신뢰도·PDF/A·ALTO를 견주어 공개해도 되는 텍스트인지 짚는다.",
+        "en": "Weighs an OCR delivery by character error rate, structure, confidence and PDF/A-ALTO before release."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 55
+      },
+      "evidence": {
+        "tests": "vitest — 55 passed (저장소 실행 기록, 2026-12-10)",
+        "gate": "라이브 실조작 — 표본 75.2 B(12행·24열·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "디지털화 OCR 검수 대장 판정",
+      "nav_en": "OCR inspection ledger",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "cascade",
+      "title": {
+        "ko": "Cascade — 이 연락이, 닿는가",
+        "en": "Cascade — will this call reach anyone?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/cascade/",
+      "repo": "changgi/cascade",
+      "summary": {
+        "ko": "비상연락망에서 끊김·순환·시작과 끝·확인일·동의·모의훈련을 견주어 재난의 밤에 닿지 않을 사람을 짚는다.",
+        "en": "Weighs an emergency call chain for breaks, loops, consent and drills before a disaster night."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 57
+      },
+      "evidence": {
+        "tests": "vitest — 57 passed (저장소 실행 기록, 2026-12-10)",
+        "gate": "라이브 실조작 — 표본 65.7 C(12행·14열·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "기관 비상연락망 연락 사슬 판정",
+      "nav_en": "emergency call chain",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "perdiem",
+      "title": {
+        "ko": "Perdiem — 이 여비, 맞는가",
+        "en": "Perdiem — does this travel claim add up?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/perdiem/",
+      "repo": "changgi/perdiem",
+      "summary": {
+        "ko": "여비 정산 대장에서 시간 구간·숙박 상한·겹침·기한을 견주어 결재 전에 다시 볼 자리와 초과액을 센다.",
+        "en": "Weighs a travel claim by time bands, lodging ceiling, overlap and deadline, and counts the excess."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 53
+      },
+      "evidence": {
+        "tests": "vitest — 53 passed (저장소 실행 기록, 2026-12-10)",
+        "gate": "라이브 실조작 — 표본 81.0 B(12행·16열·지적 15) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "출장 여비 정산 대장 판정",
+      "nav_en": "travel claim",
       "updated": "2026-12-10"
     }
   ]
