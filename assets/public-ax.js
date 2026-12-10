@@ -538,7 +538,7 @@
       sub: '고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기, 그리고 이어지는 고민 상담',
       meta: '2026-12-18(금) 13:00–18:00 · 스페이스쉐어 서울역3센터 · UC137 · #t/56 경험 나눔 30분 · #t/58 고민 상담 30분',
       who: '송창기 · 국가기록원 기록관리교육센터 공업연구사 · warpies@gmail.com',
-      prov: '이 요약서는 changgi.archives.ai.kr/public-ax.html 이 브라우저 안에서 직접 만들었습니다 — 서버로 보낸 내용은 0건. 수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 470회)·12-07(도구 12종) 실측.',
+      prov: '이 요약서는 changgi.archives.ai.kr/public-ax.html 이 브라우저 안에서 직접 만들었습니다 — 서버로 보낸 내용은 0건. 수치는 2026-12-04(도구 3종)·12-05(Opus 5.5 470회)·12-07(실호출 2,927회)·12-10(크레딧 598,339원·전시장 210점) 실측.',
       no: '번호', content: '내용',
       s1: '표지', s1t: '기획서가 아니라 오늘 접속되는 주소로 말합니다 — 옛 문서 726건 · 8개국 43개 채널 · 법정 보존기간 10,084건, 셋 다 공개 원격 MCP.',
       s2: '두 자리 — 각 30분',
@@ -550,11 +550,11 @@
       s3rows: [
         ['archive-tools', '13', '200편 · 726건 · 소장처 131 · 빈칸 후보 373 / 미해결 383 · 라이브 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
         ['korea-archive-mcp', '20', '43채널(국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2', 'https://korea.archives.ai.kr/api/mcp'],
-        ['archive-bm-tools', '12', '법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 시험 176/176 · 일괄 41/41', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+        ['archive-bm-tools', '12', '법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 시험 183/183 · 정적 136/136 · 라이브 22/22', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
       ],
       s3note: '합계 45개 도구 · 세 서버 모두 읽기 전용(쓰기·삭제 0개). 12번째는 archive-bm-tools의 다건 일괄 판정 bm_batch_judge(50건 0.30초).',
-      s3live: '12-05 실측 — 배포한 에이전트를 Claude Opus 5.5로 470회 호출(08:24–08:41), 성공률 100%·실패 0. EP.01–EP.200 전 편에 3줄 해설 600줄·발문 400개·원문↔현대어 200쌍, □ 문서 188건 전부와 대표 82건 = 270건 코퍼스 교차검증.',
-      s3credit: '지원 크레딧 60만 원 중 457,534원(76.3%) 집행 · 142,466원(23.7%) 심사 보존 (12-05 23:47 실잔액 실측) — ① 벤치마크 14회·② Opus 470회 118,665원은 10:45 실잔액, ③·④ 987·797회는 두 회차 합계 338,869원을 콜 수로 배분(건당 평균 약 202원). 잔여는 12-11 15:00까지 심사용(약 705회분) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s3live: '실전 운영 — 배포한 에이전트를 12-04~12-07에 2,927회 호출해 실패 0(성공률 100%, 12-07 23:22 기준). 12-05 Opus 5.5 470회가 EP.01–EP.200 전 편에 3줄 해설 600줄·발문 400개·원문↔현대어 200쌍을 붙였고, □ 문서 188건 전부와 대표 82건 = 270건을 코퍼스와 교차검증했습니다. 이어 도슨트 987회·수업·소장처·어휘 797회·심사 전 심층 509회(빈칸 659자리·대표 110편·Q&A 24장)를 더했습니다.',
+      s3credit: '지원 크레딧 — 12-10 09:00 빌더 모니터링 실측 집행 598,339원 · 잔여 601,661원(추가 지원 반영, 1회 실측 72원). 12-07 23:22까지 2,927회·실패 0. ① 벤치마크 14회 · ② Opus 470회 · ③ 987회 · ④ 797회 · ⑤ 심사 전 509회의 산출물(해설 600줄·발문 400개·번역 200쌍·빈칸 659자리·대표 110편·Q&A 24장)이 전부 이 호출의 결과입니다 · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: '운영 원칙 · 배포',
       s4rows: [
         ['01', '원문은 고치지 않는다 — □는 한 글자도 덮지 않고, 추정은 별도 가설 층에 둡니다.'],
@@ -570,7 +570,7 @@
         ['정확성', '후보 373자리에 근거 9종·신뢰도 동시 제시, 383자리는 이유 6종 공개', '‘낮음’ 후보 327자리 검토 우선순위 / 결재에 올릴 최소 조건'],
         ['망분리', '브라우저 안에서만 계산(0B · 검사 417/417), 개인정보 0바이트 마스킹+3단계 원클릭 복호화, MCP는 질의만', 'MCP 허용 범위 / 0바이트 검사 주체 / 가명↔원본 키 보관']
       ],
-      s5cases: '사례 — kofiu-harness #masker(0바이트 마스킹·복호화) · changgi.github.io/nara-ai-project/#batch(다건 일괄 판정) · changgi.github.io/open-go-kr-archive/#verdict(공개여부 5단계)',
+      s5cases: '사례 넷 — kofiu-harness #masker(0바이트 마스킹·복호화) · changgi.github.io/veil/(공개 전 문서 가림·원본 무전송) · changgi.github.io/nara-ai-project/#batch(다건 일괄 판정) · changgi.github.io/open-go-kr-archive/#verdict(공개여부 5단계)',
       s6: '현장 자료 — 주소와 QR',
       s6rows: [
         ['01', '이 페이지 · 발제 허브', 'https://changgi.archives.ai.kr/public-ax.html'],
@@ -589,7 +589,7 @@
         '망분리 · 모델만 밖에, 데이터는 안에 두는 구조로 충분한가?',
         '망분리 · 0바이트 전송을 누가 검사해야 하는가 — 자체 모니터인가, 제3자 감사인가?'
       ],
-      foot: '송창기 · 국가기록원 · UC137 · #t/56 경험 나눔 / #t/58 고민 상담 · 수치는 2026-12-04~05 실측이며 수상·선정은 확정된 것만 표기합니다.'
+      foot: '송창기 · 국가기록원 · UC137 · #t/56 경험 나눔 / #t/58 고민 상담 · 수치는 2026-12-04·05·07·10 실측이며 수상·선정은 확정된 것만 표기합니다.'
     },
     en: {
       file: 'UC137_talk-sheet_2026-12-18.doc',
@@ -598,7 +598,7 @@
       sub: 'From old documents to retention schedules — three records MCPs in production, followed by a clinic.',
       meta: '18 Dec 2026 (Fri), 13:00–18:00 · SpaceShare Seoul Station 3 Center · UC137 · #t/56 sharing 30 min · #t/58 clinic 30 min',
       who: 'Song Chang-gi · Senior Researcher, National Archives of Korea · warpies@gmail.com',
-      prov: 'Generated inside the browser by changgi.archives.ai.kr/public-ax.html — nothing was sent to a server. Figures measured on 4 December (three servers), 5 December (470 live Opus 5.5 calls) and 7 December 2026 (twelve tools).',
+      prov: 'Generated inside the browser by changgi.archives.ai.kr/public-ax.html — nothing was sent to a server. Figures measured on 4 December (three servers), 5 December (470 Opus 5.5 calls), 7 December (2,927 live calls) and 10 December 2026 (598,339 won of credit, 210 works).',
       no: 'No.', content: 'Content',
       s1: 'Cover', s1t: 'Not a proposal — addresses you can open today: 726 old documents, 43 channels in eight countries, 10,084 statutory retention periods, all public remote MCP servers.',
       s2: 'Two sessions — 30 minutes each',
@@ -610,11 +610,11 @@
       s3rows: [
         ['archive-tools', '13', '200 volumes · 726 documents · 131 holdings · 373 gap candidates / 383 open · live 39/39', 'https://archive-tools.archives.ai.kr/api/mcp'],
         ['korea-archive-mcp', '20', '43 channels in eight countries (20 · 21 · 2 own) · 6 prompts · 2 resources', 'https://korea.archives.ai.kr/api/mcp'],
-        ['archive-bm-tools', '12', '10,084 retention periods · 28 statutes · 11,805 delegation rows · tests 176/176 · batch 41/41', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
+        ['archive-bm-tools', '12', '10,084 retention periods · 28 statutes · 11,805 delegation rows · tests 183/183 · live 22/22', 'https://archive-bm-tools-mcp.vercel.app/api/mcp']
       ],
       s3note: '45 tools in total; all three servers are read-only (zero write or delete tools). The twelfth is the batch judge bm_batch_judge on archive-bm-tools (50 rows in 0.30 s).',
-      s3live: 'Measured 5 Dec — 470 calls to the deployed agent on Claude Opus 5.5 (08:24–08:41), 100% success. A three-line commentary (600 lines), 400 prompts and 200 source-to-modern pairs across EP.01–EP.200, plus 270 documents cross-checked against the corpus.',
-      s3credit: 'Of the 600,000 won support credit, 457,534 won (76.3%) spent and 142,466 won (23.7%) held for review (builder balance at 23:47 KST, 5 Dec) — 118,665 won for ① the 14 benchmark calls and ② the 470 Opus calls (balance at 10:45); ③ and ④ (987 and 797 calls) are the two rounds’ measured total of 338,869 won split by call count (about 202 won each on average). The remainder is kept for review calls until 11 Dec 15:00 (about 705 calls) · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
+      s3live: 'In production — 2,927 calls to the deployed agent between 4 and 7 December with zero failures (100%, as of 23:22 on 7 December). The 470 Opus 5.5 calls of 5 December put a three-line commentary (600 lines), 400 prompts and 200 source-to-modern pairs on every volume EP.01–EP.200 and cross-checked 270 documents, all 188 containing a □ among them. Docent (987), class, holding and glossary (797) and pre-review deep (509) calls followed — 659 gaps, 110 volumes, 24 Q&A cards.',
+      s3credit: 'Support credit — 598,339 won spent and 601,661 won left, read from the builder monitor at 09:00 on 10 December (additional support reflected; 72 won per call measured). 2,927 calls with zero failures by 23:22 on 7 December. The 14 benchmark calls, 470 Opus calls, 987 docent calls, 797 class calls and 509 pre-review calls produced the 600 commentary lines, 400 prompts, 200 translation pairs, 659 gaps, 110 curated volumes and 24 Q&A cards · archive-tools-web.archives.ai.kr/presentation/credit-report.html',
       s4: 'Operating rules · deployment',
       s4rows: [
         ['01', 'The source is never rewritten — not one □ is overwritten; inference sits in a hypothesis layer.'],
@@ -630,7 +630,7 @@
         ['Accuracy', '373 candidates with nine evidence types and confidence; 383 slots publish six reasons', 'Priority among 327 low-confidence slots / the minimum for an approval'],
         ['Air gap', 'Browser-only computation (0 B · 417/417 checks), zero-byte PII masking with three-step one-click re-identification, MCP gets queries only', 'MCP scope / who verifies the zero / who holds the pseudonym key']
       ],
-      s5cases: 'Cases — kofiu-harness #masker (masking and re-identification) · changgi.github.io/nara-ai-project/#batch (batch documents) · changgi.github.io/open-go-kr-archive/#verdict (five-step disclosure decision)',
+      s5cases: 'Four cases — kofiu-harness #masker (masking and re-identification) · changgi.github.io/veil/ (redaction before publication, original never sent) · changgi.github.io/nara-ai-project/#batch (batch documents) · changgi.github.io/open-go-kr-archive/#verdict (five-step disclosure decision)',
       s6: 'Materials — addresses and QR',
       s6rows: [
         ['01', 'This page · talk hub', 'https://changgi.archives.ai.kr/public-ax.html'],
@@ -649,7 +649,7 @@
         'Air gap · Is keeping the model outside and the data inside enough?',
         'Air gap · Who should verify the zero — self-monitoring or a third-party audit?'
       ],
-      foot: 'Song Chang-gi · National Archives of Korea · UC137 · #t/56 sharing / #t/58 clinic · figures measured 4–5 December 2026; awards only once confirmed.'
+      foot: 'Song Chang-gi · National Archives of Korea · UC137 · #t/56 sharing / #t/58 clinic · figures measured 4, 5, 7 and 10 December 2026; awards only once confirmed.'
     }
   };
 

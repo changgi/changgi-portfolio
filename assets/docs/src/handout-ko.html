@@ -33,7 +33,7 @@ h1 .thin{font-weight:400;color:#3f362b}
 .lead b{color:#191510}
 
 /* ── 섹션 ───────────────────────────────── */
-h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:3mm 0 1.3mm;
+h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:2.6mm 0 1.2mm;
    padding-bottom:1mm;border-bottom:.7pt solid #c9a05a;display:flex;align-items:baseline;gap:2mm;font-weight:700}
 h2 i{font-style:normal;font-size:7.6pt;letter-spacing:.06em;color:#7d5a20}
 h2 em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:7.6pt;font-weight:400;color:#5d5546;margin-left:auto}
@@ -56,7 +56,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 /* QR */
 .qrrow{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:1mm 0 0}
 .qr{text-align:center;border:.5pt solid #d6cab6;padding:1.5mm 1.2mm 1.4mm}
-.qr svg{display:block;width:18mm;height:18mm;margin:0 auto .9mm}
+.qr svg{display:block;width:17.2mm;height:17.2mm;margin:0 auto .9mm}
 .qr b{display:block;font-size:8pt;font-family:"Noto Serif KR","Noto Serif CJK KR",serif}
 .qr span{display:block;font-size:6.8pt;color:#5d5546;line-height:1.32;margin-top:.4mm;word-break:keep-all}
 
@@ -66,7 +66,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .endpoints code{font-size:6.5pt;word-break:break-all}
 
 /* 숫자 띠 */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:2.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:1.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
 .nums div{padding:1.4mm 2mm 1.6mm;border-right:.4pt solid #d6cab6}
 .nums div:last-child{border-right:0}
 .nums b{display:block;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:13.4pt;line-height:1;color:#7d5a20}
@@ -74,12 +74,12 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .nums span{display:block;font-size:6.9pt;color:#3a3228;margin-top:.9mm;line-height:1.3}
 .nums em{display:block;font-style:normal;font-size:6.3pt;color:#5d5546;margin-top:.3mm;line-height:1.28}
 
-.foot{margin-top:2.4mm;padding-top:1.4mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
+.foot{margin-top:1.0mm;padding-top:1.0mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
   font-size:6.7pt;color:#5d5546;line-height:1.42}
 .foot .r{margin-left:auto;text-align:right;white-space:nowrap}
-.lang-en .qr svg{width:18mm;height:18mm}
-.lang-en .live{padding:1.1mm 2mm}
-.lang-en table th,.lang-en table td{line-height:1.32;padding:.9mm 1.3mm}
+.lang-en .qr svg{width:17.2mm;height:17.2mm}
+.lang-en .live{padding:.8mm 1.8mm;font-size:7.2pt}
+.lang-en table th,.lang-en table td{line-height:1.28;padding:.75mm 1.2mm}
 </style></head>
 <body class="lang-ko">
 <div class="head">
@@ -98,16 +98,16 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 <p class="lead">기획서가 아니라 <b>오늘 접속되는 주소</b>로 말합니다. 세 서버 모두 공개 원격 MCP이고 쓰기·삭제 도구는 0개입니다. 옛 문서 726건, 8개국 43개 채널, 법정 보존기간 10,084건이 지금 이 주소에서 응답합니다.</p>
 
 <h2><i>①</i>세 서버 한눈에<em>#t/56 · 경험 나눔 30분</em></h2>
-<table><colgroup><col style="width:17%"><col style="width:6%"><col style="width:50%"><col style="width:27%"></colgroup><thead><tr><th>서버</th><th>도구</th><th>규모 · 검증</th><th>접속 (클라이언트 POST)</th></tr></thead><tbody><tr><td class="k">archive-tools</td><td><span class="n">13</span></td><td>고문서 200편 · 문서 726건 · 소장처 131곳 · 판독 한자 44,093자 · 인용 763곳<br>라이브 39/39 · 골든 20/20 · 엣지 84/84 · Python↔JS 불일치 0</td><td class="mono">archive-tools.archives.ai.kr/api/mcp</td></tr><tr><td class="k">korea-archive-mcp</td><td><span class="n">20</span></td><td>8개국 43채널 (국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2<br>랜딩·콘솔·안내·i18n 정합(CI 재발 검사) · 골든 180케이스 오류 0</td><td class="mono">korea.archives.ai.kr/api/mcp</td></tr><tr><td class="k">archive-bm-tools</td><td><span class="n">12</span></td><td>법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 연혁 216행<br>시험 176/176 · 일괄 41/41 · 라이브 18/18 · SDK 12/12</td><td class="mono">archive-bm-tools-mcp.vercel.app/api/mcp</td></tr></tbody></table>
+<table><colgroup><col style="width:17%"><col style="width:6%"><col style="width:50%"><col style="width:27%"></colgroup><thead><tr><th>서버</th><th>도구</th><th>규모 · 검증</th><th>접속 (클라이언트 POST)</th></tr></thead><tbody><tr><td class="k">archive-tools</td><td><span class="n">13</span></td><td>고문서 200편 · 문서 726건 · 소장처 131곳 · 판독 한자 44,093자 · 인용 763곳<br>라이브 39/39 · 골든 20/20 · 엣지 84/84 · Python↔JS 불일치 0</td><td class="mono">archive-tools.archives.ai.kr/api/mcp</td></tr><tr><td class="k">korea-archive-mcp</td><td><span class="n">20</span></td><td>8개국 43채널 (국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2<br>랜딩·콘솔·안내·i18n 정합(CI 재발 검사) · 골든 181케이스 오류 0</td><td class="mono">korea.archives.ai.kr/api/mcp</td></tr><tr><td class="k">archive-bm-tools</td><td><span class="n">12</span></td><td>법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 연혁 216행<br>시험 183/183 · 정적 136/136 · 라이브 22/22 · 데이터 지문 health 고정</td><td class="mono">archive-bm-tools-mcp.vercel.app/api/mcp</td></tr></tbody></table>
 <p class="note">합계 <b>45개 도구</b>. archive-bm-tools의 12번째가 다건 일괄 판정 <b>bm_batch_judge</b>(50건 0.30초)이고, 데이터 지문(SHA-256)은 health 응답에 고정돼 있습니다.</p>
 
 <h2><i>②</i>지켜 온 네 가지<em>같은 원칙 위의 세 서버</em></h2>
 <div class="rules"><div class="rule"><b>01</b><p><i>원문은 고치지 않는다</i> — 훼손된 □를 한 글자도 덮지 않고, 추정은 별도 가설 층에 후보·신뢰도·근거로 둡니다.</p></div><div class="rule"><b>02</b><p><i>모르면 모른다고 답한다</i> — 후보가 없는 383자리에 이유 6종을 붙여 공개합니다. 억지 추측은 0건입니다.</p></div><div class="rule"><b>03</b><p><i>읽기 전용으로 좁게 연다</i> — 쓰기·삭제 도구 0개. 밖으로 나가면 안 되는 계산은 브라우저 안에서 끝냅니다.</p></div><div class="rule"><b>04</b><p><i>같은 질문에는 같은 답</i> — 같은 질의 5회 39/39 바이트 일치, Python↔JS 808자리 불일치 0 — 감사할 수 있는 시스템.</p></div></div>
-<p class="live"><b>실전 운영</b> — 12-05 Claude Opus 5.5로 같은 주소를 470회 호출해 실패 0. EP.01–200 전 편에 3줄 해설 600줄 · 수업 발문 400개 · 원문↔현대어 200쌍을 붙이고, □가 있는 문서 188건을 포함한 270건을 코퍼스와 교차검증했습니다.</p>
+<p class="live"><b>실전 운영</b> — 배포한 에이전트를 12-04~07에 <b>2,927회</b> 호출해 실패 0(성공률 100%). 12-05 Opus 5.5 470회가 EP.01–200 전 편에 3줄 해설 600줄 · 발문 400개 · 원문↔현대어 200쌍을 붙이고 270건을 교차검증했으며, 도슨트 987회 · 수업·소장처·어휘 797회 · 심사 전 509회(빈칸 659자리 · 대표 110편 · Q&amp;A 24장)를 더했습니다. 지원 크레딧은 12-10 09:00 실측 <b>598,339원</b> 집행 · <b>601,661원</b> 잔여(1회 72원).</p>
 
 <h2><i>③</i>저작권 · 정확성 · 망분리<em>#t/58 · 고민 상담 30분</em></h2>
 <table><thead><tr><th>쟁점</th><th>우리가 정한 것</th><th>아직 정하지 못한 것</th></tr></thead><tbody><tr><td class="k">저작권 · 공개 범위</td><td>텍스트 CC BY 4.0 · 코드 MIT, 원문 인용 763곳 검증, 이미지 권리는 소장처(IIIF로 연결)</td><td>AI 요약문이 2차적저작물인지 / 기관 협약을 어디까지 표준화할지</td></tr><tr><td class="k">정확성</td><td>후보 373자리에 근거 9종·신뢰도, 383자리는 이유 6종 공개. 결재 문서에는 근거 조문을 함께 남김</td><td>저신뢰 327자리의 우선순위 / AI 초안이 결재에 오를 최소 조건</td></tr><tr><td class="k">망분리</td><td>브라우저 무전송 계산(0바이트 · 417/417), 0바이트 개인정보 마스킹과 3단계 재식별, MCP는 질의만 받음</td><td>MCP 허용 범위 / 0바이트를 누가 검증하나 / 가명키 관리 주체</td></tr></tbody></table>
-<p class="note">사례 셋 — kofiu-harness #masker (마스킹·재식별) · nara-ai-project #batch (다건 문서) · open-go-kr-archive #verdict (5단계 공개 판정)</p>
+<p class="note">사례 넷 — kofiu-harness #masker (마스킹·재식별) · veil (공개 전 문서 가림·원본 무전송) · nara-ai-project #batch (다건 문서) · open-go-kr-archive #verdict (5단계 공개 판정)</p>
 
 <h2><i>④</i>현장에서 바로<em>찍으면 열립니다</em></h2>
 <div class="qrrow"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m4 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h5m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h2m2 0h5m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m4 0h1m1 0h1m4 0h2m-23 1h3m1 0h2m4 0h2m1 0h2m1 0h2m2 0h1m1 0h1m6 0h2m-31 1h1m6 0h5m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-30 1h3m1 0h1m1 0h1m2 0h5m2 0h1m3 0h2m1 0h2m1 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h4m1 0h2m3 0h2m2 0h4m1 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h2m3 0h2m5 0h1m1 0h1m2 0h2m3 0h1m1 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m-29 1h1m2 0h1m5 0h1m3 0h3m1 0h1m1 0h3m2 0h3m1 0h2m-30 1h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m3 0h2m1 0h3m-31 1h1m3 0h1m5 0h2m2 0h1m1 0h2m2 0h1m1 0h5m1 0h2m1 0h2m-31 1h6m2 0h4m2 0h3m1 0h2m5 0h2m1 0h1m-31 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h3m1 0h2m2 0h1m1 0h1m2 0h1m-32 1h4m1 0h2m1 0h1m2 0h1m2 0h1m4 0h3m5 0h1m1 0h3m-32 1h1m1 0h1m1 0h1m3 0h1m1 0h2m4 0h2m1 0h2m1 0h2m1 0h2m5 0h1m-30 1h1m1 0h5m1 0h3m4 0h1m1 0h4m2 0h3m2 0h2m-32 1h2m1 0h1m2 0h2m3 0h1m1 0h2m3 0h1m2 0h2m2 0h1m-27 1h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m3 0h2m1 0h1m-32 1h7m3 0h1m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m3 0h2m1 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h2m1 0h1m1 0h1m4 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m1 0h3m5 0h3m2 0h1m4 0h2m-28 1h1m5 0h1m1 0h1m1 0h3m5 0h2m2 0h7m3 0h1m-33 1h7m2 0h4m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1"/></svg>
@@ -117,10 +117,10 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 <b>04 · 기준표 1클릭 체험</b><span>보존기간·폐기/이관 판정</span></div></div>
 <div class="endpoints"><div><b>archive-tools</b><code>https://archive-tools.archives.ai.kr/api/mcp</code></div><div><b>korea-archive-mcp</b><code>https://korea.archives.ai.kr/api/mcp</code></div><div><b>archive-bm-tools</b><code>https://archive-bm-tools-mcp.vercel.app/api/mcp</code></div></div>
 
-<div class="nums"><div><b>45<small></small></b><span>MCP 도구 합계</span><em>3서버 · 전부 읽기 전용</em></div><div><b>28<small>곳</small></b><span>전시장 전수 PASS</span><em>26곳 100.0 A+ · 평균 99.5</em></div><div><b>10<small>권</small></b><span>저서 5종 한·영 · 794쪽</span><em>epubcheck 5.4.0 오류·경고 0 · 삽화 8점</em></div><div><b>43<small>채널</small></b><span>8개국 연합검색</span><em>국내 20 · 국외 21 · 자체 2</em></div></div>
+<div class="nums"><div><b>45<small></small></b><span>MCP 도구 합계</span><em>3서버 · 전부 읽기 전용</em></div><div><b>210<small>점</small></b><span>전시장 · 14조합 100.0 A+</span><em>210/210 HTTP 200 · 공공·행정 167종</em></div><div><b>10<small>권</small></b><span>저서 5종 한·영 · 794쪽</span><em>삽화 40점 신규 · epubcheck 0 · Kindle 2종 공개</em></div><div><b>43<small>채널</small></b><span>8개국 연합검색</span><em>국내 20 · 국외 21 · 자체 2</em></div></div>
 
 <div class="foot">
-  <p style="margin:0;max-width:120mm">수치는 2026-12-04 ~ 12-07 각 저장소의 시험·실호출로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.</p>
-  <p class="r" style="margin:0">문의 warpies@gmail.com · changgi.archives.ai.kr<br>UC137 · 판 1.2 · 2026-12-07</p>
+  <p style="margin:0;max-width:120mm">수치는 2026-12-04 ~ 12-10 각 저장소의 시험·실호출과 빌더 모니터링 실측으로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.</p>
+  <p class="r" style="margin:0">문의 warpies@gmail.com · changgi.archives.ai.kr<br>UC137 · 판 1.3 · 2026-12-10</p>
 </div>
 </body></html>

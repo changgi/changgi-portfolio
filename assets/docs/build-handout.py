@@ -68,7 +68,7 @@ h1 .thin{font-weight:400;color:#3f362b}
 .lead b{color:#191510}
 
 /* ── 섹션 ───────────────────────────────── */
-h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:3mm 0 1.3mm;
+h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:2.6mm 0 1.2mm;
    padding-bottom:1mm;border-bottom:.7pt solid #c9a05a;display:flex;align-items:baseline;gap:2mm;font-weight:700}
 h2 i{font-style:normal;font-size:7.6pt;letter-spacing:.06em;color:#7d5a20}
 h2 em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:7.6pt;font-weight:400;color:#5d5546;margin-left:auto}
@@ -91,7 +91,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 /* QR */
 .qrrow{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:1mm 0 0}
 .qr{text-align:center;border:.5pt solid #d6cab6;padding:1.5mm 1.2mm 1.4mm}
-.qr svg{display:block;width:18mm;height:18mm;margin:0 auto .9mm}
+.qr svg{display:block;width:17.2mm;height:17.2mm;margin:0 auto .9mm}
 .qr b{display:block;font-size:8pt;font-family:"Noto Serif KR","Noto Serif CJK KR",serif}
 .qr span{display:block;font-size:6.8pt;color:#5d5546;line-height:1.32;margin-top:.4mm;word-break:keep-all}
 
@@ -101,7 +101,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .endpoints code{font-size:6.5pt;word-break:break-all}
 
 /* 숫자 띠 */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:2.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:1.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
 .nums div{padding:1.4mm 2mm 1.6mm;border-right:.4pt solid #d6cab6}
 .nums div:last-child{border-right:0}
 .nums b{display:block;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:13.4pt;line-height:1;color:#7d5a20}
@@ -109,12 +109,12 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .nums span{display:block;font-size:6.9pt;color:#3a3228;margin-top:.9mm;line-height:1.3}
 .nums em{display:block;font-style:normal;font-size:6.3pt;color:#5d5546;margin-top:.3mm;line-height:1.28}
 
-.foot{margin-top:2.4mm;padding-top:1.4mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
+.foot{margin-top:1.0mm;padding-top:1.0mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
   font-size:6.7pt;color:#5d5546;line-height:1.42}
 .foot .r{margin-left:auto;text-align:right;white-space:nowrap}
-.lang-en .qr svg{width:18mm;height:18mm}
-.lang-en .live{padding:1.1mm 2mm}
-.lang-en table th,.lang-en table td{line-height:1.32;padding:.9mm 1.3mm}
+.lang-en .qr svg{width:17.2mm;height:17.2mm}
+.lang-en .live{padding:.8mm 1.8mm;font-size:7.2pt}
+.lang-en table th,.lang-en table td{line-height:1.28;padding:.75mm 1.2mm}
 """
 
 COPY = dict(
@@ -129,8 +129,8 @@ COPY = dict(
         th=["서버", "도구", "규모 · 검증", "접속 (클라이언트 POST)"],
         rows=[
             ["archive-tools", "13", "고문서 200편 · 문서 726건 · 소장처 131곳 · 판독 한자 44,093자 · 인용 763곳<br>라이브 39/39 · 골든 20/20 · 엣지 84/84 · Python↔JS 불일치 0", "archive-tools.archives.ai.kr/api/mcp"],
-            ["korea-archive-mcp", "20", "8개국 43채널 (국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2<br>랜딩·콘솔·안내·i18n 정합(CI 재발 검사) · 골든 180케이스 오류 0", "korea.archives.ai.kr/api/mcp"],
-            ["archive-bm-tools", "12", "법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 연혁 216행<br>시험 176/176 · 일괄 41/41 · 라이브 18/18 · SDK 12/12", "archive-bm-tools-mcp.vercel.app/api/mcp"],
+            ["korea-archive-mcp", "20", "8개국 43채널 (국내 20 · 국외 21 · 자체 2) · 프롬프트 6 · 리소스 2<br>랜딩·콘솔·안내·i18n 정합(CI 재발 검사) · 골든 181케이스 오류 0", "korea.archives.ai.kr/api/mcp"],
+            ["archive-bm-tools", "12", "법정 보존기간 10,084건 · 28법령 · 위임 11,805행 · 연혁 216행<br>시험 183/183 · 정적 136/136 · 라이브 22/22 · 데이터 지문 health 고정", "archive-bm-tools-mcp.vercel.app/api/mcp"],
         ],
         total="합계 <b>45개 도구</b>. archive-bm-tools의 12번째가 다건 일괄 판정 <b>bm_batch_judge</b>(50건 0.30초)이고, 데이터 지문(SHA-256)은 health 응답에 고정돼 있습니다.",
         s2="지켜 온 네 가지", s2m="같은 원칙 위의 세 서버",
@@ -140,7 +140,7 @@ COPY = dict(
             ("03", "읽기 전용으로 좁게 연다", "쓰기·삭제 도구 0개. 밖으로 나가면 안 되는 계산은 브라우저 안에서 끝냅니다."),
             ("04", "같은 질문에는 같은 답", "같은 질의 5회 39/39 바이트 일치, Python↔JS 808자리 불일치 0 — 감사할 수 있는 시스템."),
         ],
-        live="<b>실전 운영</b> — 12-05 Claude Opus 5.5로 같은 주소를 470회 호출해 실패 0. EP.01–200 전 편에 3줄 해설 600줄 · 수업 발문 400개 · 원문↔현대어 200쌍을 붙이고, □가 있는 문서 188건을 포함한 270건을 코퍼스와 교차검증했습니다.",
+        live="<b>실전 운영</b> — 배포한 에이전트를 12-04~07에 <b>2,927회</b> 호출해 실패 0(성공률 100%). 12-05 Opus 5.5 470회가 EP.01–200 전 편에 3줄 해설 600줄 · 발문 400개 · 원문↔현대어 200쌍을 붙이고 270건을 교차검증했으며, 도슨트 987회 · 수업·소장처·어휘 797회 · 심사 전 509회(빈칸 659자리 · 대표 110편 · Q&amp;A 24장)를 더했습니다. 지원 크레딧은 12-10 09:00 실측 <b>598,339원</b> 집행 · <b>601,661원</b> 잔여(1회 72원).",
         s3="저작권 · 정확성 · 망분리", s3m="#t/58 · 고민 상담 30분",
         s3h=["쟁점", "우리가 정한 것", "아직 정하지 못한 것"],
         s3rows=[
@@ -148,16 +148,16 @@ COPY = dict(
             ["정확성", "후보 373자리에 근거 9종·신뢰도, 383자리는 이유 6종 공개. 결재 문서에는 근거 조문을 함께 남김", "저신뢰 327자리의 우선순위 / AI 초안이 결재에 오를 최소 조건"],
             ["망분리", "브라우저 무전송 계산(0바이트 · 417/417), 0바이트 개인정보 마스킹과 3단계 재식별, MCP는 질의만 받음", "MCP 허용 범위 / 0바이트를 누가 검증하나 / 가명키 관리 주체"],
         ],
-        cases="사례 셋 — kofiu-harness #masker (마스킹·재식별) · nara-ai-project #batch (다건 문서) · open-go-kr-archive #verdict (5단계 공개 판정)",
+        cases="사례 넷 — kofiu-harness #masker (마스킹·재식별) · veil (공개 전 문서 가림·원본 무전송) · nara-ai-project #batch (다건 문서) · open-go-kr-archive #verdict (5단계 공개 판정)",
         s4="현장에서 바로", s4m="찍으면 열립니다",
         qr=[("발제 허브", "이 페이지 · 수치·토론 카드·메모"), ("고문서 1분 체험실", "문서 한 장 → 빈칸 추정 → A4 카드"),
             ("43채널 상태판", "8개국 43곳 실시간 상태"), ("기준표 1클릭 체험", "보존기간·폐기/이관 판정")],
         nums=[("45", "", "MCP 도구 합계", "3서버 · 전부 읽기 전용"),
-              ("28", "곳", "전시장 전수 PASS", "26곳 100.0 A+ · 평균 99.5"),
-              ("10", "권", "저서 5종 한·영 · 582쪽", "epubcheck 5.4.0 오류·경고 0 · 삽화 8점"),
+              ("210", "점", "전시장 · 14조합 100.0 A+", "210/210 HTTP 200 · 공공·행정 167종"),
+              ("10", "권", "저서 5종 한·영 · 794쪽", "삽화 40점 신규 · epubcheck 0 · Kindle 2종 공개"),
               ("43", "채널", "8개국 연합검색", "국내 20 · 국외 21 · 자체 2")],
-        f1="수치는 2026-12-04 ~ 12-07 각 저장소의 시험·실호출로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.",
-        f2="문의 warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · 판 1.2 · 2026-12-07",
+        f1="수치는 2026-12-04 ~ 12-10 각 저장소의 시험·실호출과 빌더 모니터링 실측으로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.",
+        f2="문의 warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · 판 1.3 · 2026-12-10",
     ),
     en=dict(
         who="Song Chang-gi · Senior Researcher, National Archives of Korea",
@@ -170,8 +170,8 @@ COPY = dict(
         th=["Server", "Tools", "Scale · verification", "Endpoint (POST, for a client)"],
         rows=[
             ["archive-tools", "13", "200 volumes · 726 documents · 131 holdings · 44,093 characters<br>live 39/39 · golden 20/20 · edge 84/84", "archive-tools.archives.ai.kr/api/mcp"],
-            ["korea-archive-mcp", "20", "43 channels · 8 countries (20 domestic, 21 overseas, 2 own)<br>landing, console, help and i18n reconciled · golden 180, zero errors", "korea.archives.ai.kr/api/mcp"],
-            ["archive-bm-tools", "12", "10,084 retention periods · 28 statutes · 11,805 delegation rows<br>tests 176/176 · batch 41/41 · live 18/18 · SDK 12/12", "archive-bm-tools-mcp.vercel.app/api/mcp"],
+            ["korea-archive-mcp", "20", "43 channels · 8 countries (20 domestic, 21 overseas, 2 own)<br>landing, console, help and i18n reconciled · golden 181, zero errors", "korea.archives.ai.kr/api/mcp"],
+            ["archive-bm-tools", "12", "10,084 retention periods · 28 statutes · 11,805 delegation rows<br>tests 183/183 · static 136/136 · live 22/22 · fingerprint in health", "archive-bm-tools-mcp.vercel.app/api/mcp"],
         ],
         total="<b>45 tools</b> in total. The twelfth on archive-bm-tools is the batch judge <b>bm_batch_judge</b> (50 rows in 0.30 s); its data fingerprint sits in the health response.",
         s2="Four rules kept", s2m="one foundation for three servers",
@@ -181,7 +181,7 @@ COPY = dict(
             ("03", "A narrow, read-only door", "no write or delete tools; work that must not leave the PC runs inside the browser."),
             ("04", "The same question, the same answer", "39/39 byte-identical over five calls; zero mismatch across 808 Python↔JS slots."),
         ],
-        live="<b>In production</b> — 470 calls on Claude Opus 5.5 with zero failures (5 Dec): 600 commentary lines, 400 class prompts and 200 source-to-modern pairs on every volume EP.01–200, and 270 documents cross-checked, all 188 containing a □ among them.",
+        live="<b>In production</b> — <b>2,927</b> calls to the deployed agent, 4–7 Dec, zero failures (100%). The 470 Opus 5.5 calls of 5 Dec put 600 commentary lines, 400 prompts and 200 source-to-modern pairs on every volume EP.01–200 and cross-checked 270 documents; docent (987), class/holding/glossary (797) and pre-review (509) calls followed — 659 gaps, 110 volumes, 24 Q&amp;A cards. Support credit: <b>598,339 won</b> spent, <b>601,661 won</b> left (monitor, 10 Dec 09:00; 72 won per call).",
         s3="Copyright · accuracy · air gap", s3m="#t/58 · clinic · 30 min",
         s3h=["Issue", "What we settled", "What remains open"],
         s3rows=[
@@ -189,16 +189,16 @@ COPY = dict(
             ["Accuracy", "373 candidates with nine evidence types and confidence; 383 slots publish six reasons; the statute goes up with the approval", "Priority among 327 low-confidence slots / the minimum for an AI draft to enter an approval"],
             ["Air gap", "Browser-only computation (0 bytes · 417/417), zero-byte PII masking with three-step re-identification, MCP receives queries only", "MCP scope / who verifies the zero / who holds the pseudonym key"],
         ],
-        cases="Cases — kofiu-harness #masker (masking) · nara-ai-project #batch (batch documents) · open-go-kr-archive #verdict (disclosure decision)",
+        cases="Four cases — kofiu-harness #masker (masking) · veil (redaction, original never sent) · nara-ai-project #batch (batch documents) · open-go-kr-archive #verdict (disclosure decision)",
         s4="From the room", s4m="one scan away",
         qr=[("Talk hub", "figures, debate cards, notes"), ("One-minute studio", "a document → gaps → A4 card"),
             ("43-channel board", "live status, eight countries"), ("Schedules demo", "retention, transfer, disposal")],
         nums=[("45", "", "MCP tools in total", "three servers · read-only"),
-              ("28", "", "exhibition pages, all pass", "26 at 100.0 A+ · avg 99.5"),
-              ("10", "vols", "5 titles, KO+EN · 794 pp.", "epubcheck 5.4.0 · 8 plates"),
+              ("210", "", "works · 14 combos at A+", "210/210 HTTP 200 · 167 public-admin"),
+              ("10", "vols", "5 titles, KO+EN · 794 pp.", "40 new plates · epubcheck 0 · 2 on Kindle"),
               ("43", "", "channels, eight countries", "20 domestic · 21 overseas")],
-        f1="Figures verified by each repository’s tests and live calls, 4–7 December 2026. Session times and order are confirmed with the 11 December programme.",
-        f2="warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · sheet 1.2 · 7 Dec 2026",
+        f1="Figures verified by each repository’s tests, live calls and the builder monitor, 4–10 December 2026. Session times and order are confirmed with the 11 December programme.",
+        f2="warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · sheet 1.3 · 10 Dec 2026",
     ),
 )
 

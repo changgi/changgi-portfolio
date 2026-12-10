@@ -33,7 +33,7 @@ h1 .thin{font-weight:400;color:#3f362b}
 .lead b{color:#191510}
 
 /* ── 섹션 ───────────────────────────────── */
-h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:3mm 0 1.3mm;
+h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;margin:2.6mm 0 1.2mm;
    padding-bottom:1mm;border-bottom:.7pt solid #c9a05a;display:flex;align-items:baseline;gap:2mm;font-weight:700}
 h2 i{font-style:normal;font-size:7.6pt;letter-spacing:.06em;color:#7d5a20}
 h2 em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:7.6pt;font-weight:400;color:#5d5546;margin-left:auto}
@@ -56,7 +56,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 /* QR */
 .qrrow{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:1mm 0 0}
 .qr{text-align:center;border:.5pt solid #d6cab6;padding:1.5mm 1.2mm 1.4mm}
-.qr svg{display:block;width:18mm;height:18mm;margin:0 auto .9mm}
+.qr svg{display:block;width:17.2mm;height:17.2mm;margin:0 auto .9mm}
 .qr b{display:block;font-size:8pt;font-family:"Noto Serif KR","Noto Serif CJK KR",serif}
 .qr span{display:block;font-size:6.8pt;color:#5d5546;line-height:1.32;margin-top:.4mm;word-break:keep-all}
 
@@ -66,7 +66,7 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .endpoints code{font-size:6.5pt;word-break:break-all}
 
 /* 숫자 띠 */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:2.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:1.6mm 0 0;border-top:.7pt solid #c9a05a;border-bottom:.7pt solid #c9a05a}
 .nums div{padding:1.4mm 2mm 1.6mm;border-right:.4pt solid #d6cab6}
 .nums div:last-child{border-right:0}
 .nums b{display:block;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:13.4pt;line-height:1;color:#7d5a20}
@@ -74,12 +74,12 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 .nums span{display:block;font-size:6.9pt;color:#3a3228;margin-top:.9mm;line-height:1.3}
 .nums em{display:block;font-style:normal;font-size:6.3pt;color:#5d5546;margin-top:.3mm;line-height:1.28}
 
-.foot{margin-top:2.4mm;padding-top:1.4mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
+.foot{margin-top:1.0mm;padding-top:1.0mm;border-top:.6pt solid #b8ab97;display:flex;gap:4mm;
   font-size:6.7pt;color:#5d5546;line-height:1.42}
 .foot .r{margin-left:auto;text-align:right;white-space:nowrap}
-.lang-en .qr svg{width:18mm;height:18mm}
-.lang-en .live{padding:1.1mm 2mm}
-.lang-en table th,.lang-en table td{line-height:1.32;padding:.9mm 1.3mm}
+.lang-en .qr svg{width:17.2mm;height:17.2mm}
+.lang-en .live{padding:.8mm 1.8mm;font-size:7.2pt}
+.lang-en table th,.lang-en table td{line-height:1.28;padding:.75mm 1.2mm}
 </style></head>
 <body class="lang-en">
 <div class="head">
@@ -98,16 +98,16 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 <p class="lead">Not a proposal — <b>addresses you can open today</b>. All three are public remote MCP servers, read-only with zero write or delete tools: 726 old documents, 43 channels in eight countries, and 10,084 statutory retention periods.</p>
 
 <h2><i>①</i>Three servers at a glance<em>#t/56 · sharing · 30 min</em></h2>
-<table><colgroup><col style="width:17%"><col style="width:6%"><col style="width:50%"><col style="width:27%"></colgroup><thead><tr><th>Server</th><th>Tools</th><th>Scale · verification</th><th>Endpoint (POST, for a client)</th></tr></thead><tbody><tr><td class="k">archive-tools</td><td><span class="n">13</span></td><td>200 volumes · 726 documents · 131 holdings · 44,093 characters<br>live 39/39 · golden 20/20 · edge 84/84</td><td class="mono">archive-tools.archives.ai.kr/api/mcp</td></tr><tr><td class="k">korea-archive-mcp</td><td><span class="n">20</span></td><td>43 channels · 8 countries (20 domestic, 21 overseas, 2 own)<br>landing, console, help and i18n reconciled · golden 180, zero errors</td><td class="mono">korea.archives.ai.kr/api/mcp</td></tr><tr><td class="k">archive-bm-tools</td><td><span class="n">12</span></td><td>10,084 retention periods · 28 statutes · 11,805 delegation rows<br>tests 176/176 · batch 41/41 · live 18/18 · SDK 12/12</td><td class="mono">archive-bm-tools-mcp.vercel.app/api/mcp</td></tr></tbody></table>
+<table><colgroup><col style="width:17%"><col style="width:6%"><col style="width:50%"><col style="width:27%"></colgroup><thead><tr><th>Server</th><th>Tools</th><th>Scale · verification</th><th>Endpoint (POST, for a client)</th></tr></thead><tbody><tr><td class="k">archive-tools</td><td><span class="n">13</span></td><td>200 volumes · 726 documents · 131 holdings · 44,093 characters<br>live 39/39 · golden 20/20 · edge 84/84</td><td class="mono">archive-tools.archives.ai.kr/api/mcp</td></tr><tr><td class="k">korea-archive-mcp</td><td><span class="n">20</span></td><td>43 channels · 8 countries (20 domestic, 21 overseas, 2 own)<br>landing, console, help and i18n reconciled · golden 181, zero errors</td><td class="mono">korea.archives.ai.kr/api/mcp</td></tr><tr><td class="k">archive-bm-tools</td><td><span class="n">12</span></td><td>10,084 retention periods · 28 statutes · 11,805 delegation rows<br>tests 183/183 · static 136/136 · live 22/22 · fingerprint in health</td><td class="mono">archive-bm-tools-mcp.vercel.app/api/mcp</td></tr></tbody></table>
 <p class="note"><b>45 tools</b> in total. The twelfth on archive-bm-tools is the batch judge <b>bm_batch_judge</b> (50 rows in 0.30 s); its data fingerprint sits in the health response.</p>
 
 <h2><i>②</i>Four rules kept<em>one foundation for three servers</em></h2>
 <div class="rules"><div class="rule"><b>01</b><p><i>The source is never rewritten</i> — not one damaged □ is overwritten; inference sits in a separate layer with candidates, confidence and evidence.</p></div><div class="rule"><b>02</b><p><i>“I don’t know” is an answer</i> — the 383 slots with no candidate carry one of six published reasons. Forced guesses: zero.</p></div><div class="rule"><b>03</b><p><i>A narrow, read-only door</i> — no write or delete tools; work that must not leave the PC runs inside the browser.</p></div><div class="rule"><b>04</b><p><i>The same question, the same answer</i> — 39/39 byte-identical over five calls; zero mismatch across 808 Python↔JS slots.</p></div></div>
-<p class="live"><b>In production</b> — 470 calls on Claude Opus 5.5 with zero failures (5 Dec): 600 commentary lines, 400 class prompts and 200 source-to-modern pairs on every volume EP.01–200, and 270 documents cross-checked, all 188 containing a □ among them.</p>
+<p class="live"><b>In production</b> — <b>2,927</b> calls to the deployed agent, 4–7 Dec, zero failures (100%). The 470 Opus 5.5 calls of 5 Dec put 600 commentary lines, 400 prompts and 200 source-to-modern pairs on every volume EP.01–200 and cross-checked 270 documents; docent (987), class/holding/glossary (797) and pre-review (509) calls followed — 659 gaps, 110 volumes, 24 Q&amp;A cards. Support credit: <b>598,339 won</b> spent, <b>601,661 won</b> left (monitor, 10 Dec 09:00; 72 won per call).</p>
 
 <h2><i>③</i>Copyright · accuracy · air gap<em>#t/58 · clinic · 30 min</em></h2>
 <table><thead><tr><th>Issue</th><th>What we settled</th><th>What remains open</th></tr></thead><tbody><tr><td class="k">Copyright & disclosure</td><td>Text CC BY 4.0 · code MIT; 763 quotations checked; image rights stay with the holding institution (linked by IIIF)</td><td>Whether an AI summary is a derivative work / how far to standardise institutional agreements</td></tr><tr><td class="k">Accuracy</td><td>373 candidates with nine evidence types and confidence; 383 slots publish six reasons; the statute goes up with the approval</td><td>Priority among 327 low-confidence slots / the minimum for an AI draft to enter an approval</td></tr><tr><td class="k">Air gap</td><td>Browser-only computation (0 bytes · 417/417), zero-byte PII masking with three-step re-identification, MCP receives queries only</td><td>MCP scope / who verifies the zero / who holds the pseudonym key</td></tr></tbody></table>
-<p class="note">Cases — kofiu-harness #masker (masking) · nara-ai-project #batch (batch documents) · open-go-kr-archive #verdict (disclosure decision)</p>
+<p class="note">Four cases — kofiu-harness #masker (masking) · veil (redaction, original never sent) · nara-ai-project #batch (batch documents) · open-go-kr-archive #verdict (disclosure decision)</p>
 
 <h2><i>④</i>From the room<em>one scan away</em></h2>
 <div class="qrrow"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m4 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h5m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h2m2 0h5m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m4 0h1m1 0h1m4 0h2m-23 1h3m1 0h2m4 0h2m1 0h2m1 0h2m2 0h1m1 0h1m6 0h2m-31 1h1m6 0h5m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-30 1h3m1 0h1m1 0h1m2 0h5m2 0h1m3 0h2m1 0h2m1 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h4m1 0h2m3 0h2m2 0h4m1 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h2m3 0h2m5 0h1m1 0h1m2 0h2m3 0h1m1 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m-29 1h1m2 0h1m5 0h1m3 0h3m1 0h1m1 0h3m2 0h3m1 0h2m-30 1h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m3 0h2m1 0h3m-31 1h1m3 0h1m5 0h2m2 0h1m1 0h2m2 0h1m1 0h5m1 0h2m1 0h2m-31 1h6m2 0h4m2 0h3m1 0h2m5 0h2m1 0h1m-31 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h3m1 0h2m2 0h1m1 0h1m2 0h1m-32 1h4m1 0h2m1 0h1m2 0h1m2 0h1m4 0h3m5 0h1m1 0h3m-32 1h1m1 0h1m1 0h1m3 0h1m1 0h2m4 0h2m1 0h2m1 0h2m1 0h2m5 0h1m-30 1h1m1 0h5m1 0h3m4 0h1m1 0h4m2 0h3m2 0h2m-32 1h2m1 0h1m2 0h2m3 0h1m1 0h2m3 0h1m2 0h2m2 0h1m-27 1h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m3 0h2m1 0h1m-32 1h7m3 0h1m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m3 0h2m1 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h2m1 0h1m1 0h1m4 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m1 0h3m5 0h3m2 0h1m4 0h2m-28 1h1m5 0h1m1 0h1m1 0h3m5 0h2m2 0h7m3 0h1m-33 1h7m2 0h4m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1"/></svg>
@@ -117,10 +117,10 @@ td .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:10.2pt;fon
 <b>04 · Schedules demo</b><span>retention, transfer, disposal</span></div></div>
 <div class="endpoints"><div><b>archive-tools</b><code>https://archive-tools.archives.ai.kr/api/mcp</code></div><div><b>korea-archive-mcp</b><code>https://korea.archives.ai.kr/api/mcp</code></div><div><b>archive-bm-tools</b><code>https://archive-bm-tools-mcp.vercel.app/api/mcp</code></div></div>
 
-<div class="nums"><div><b>45<small></small></b><span>MCP tools in total</span><em>three servers · read-only</em></div><div><b>28<small></small></b><span>exhibition pages, all pass</span><em>26 at 100.0 A+ · avg 99.5</em></div><div><b>10<small>vols</small></b><span>5 titles, KO+EN · 794 pp.</span><em>epubcheck 5.4.0 · 8 plates</em></div><div><b>43<small></small></b><span>channels, eight countries</span><em>20 domestic · 21 overseas</em></div></div>
+<div class="nums"><div><b>45<small></small></b><span>MCP tools in total</span><em>three servers · read-only</em></div><div><b>210<small></small></b><span>works · 14 combos at A+</span><em>210/210 HTTP 200 · 167 public-admin</em></div><div><b>10<small>vols</small></b><span>5 titles, KO+EN · 794 pp.</span><em>40 new plates · epubcheck 0 · 2 on Kindle</em></div><div><b>43<small></small></b><span>channels, eight countries</span><em>20 domestic · 21 overseas</em></div></div>
 
 <div class="foot">
-  <p style="margin:0;max-width:120mm">Figures verified by each repository’s tests and live calls, 4–7 December 2026. Session times and order are confirmed with the 11 December programme.</p>
-  <p class="r" style="margin:0">warpies@gmail.com · changgi.archives.ai.kr<br>UC137 · sheet 1.2 · 7 Dec 2026</p>
+  <p style="margin:0;max-width:120mm">Figures verified by each repository’s tests, live calls and the builder monitor, 4–10 December 2026. Session times and order are confirmed with the 11 December programme.</p>
+  <p class="r" style="margin:0">warpies@gmail.com · changgi.archives.ai.kr<br>UC137 · sheet 1.3 · 10 Dec 2026</p>
 </div>
 </body></html>
