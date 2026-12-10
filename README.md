@@ -45,20 +45,29 @@ assets/docs/song-changgi-career-record-20261210-en.doc 영문 .doc
 assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 180개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 182개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 180점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 180점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 182점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 182점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 180점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 182점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          180개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 180장)
-assets/img/credentials/    AI 자격·수료 7기관의 실제 수료증·배지 화면 WebP 14장(1600w + 800w) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
+assets/img/shots/          182개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 182장)
+assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지 화면 WebP 16장(1600w + 800w) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · IBM SkillsBuild Credly 배지(2026-12-10) · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 181~182번째 전시 — 수해 기록물 응급구조·강사료 지급 검산 2점 + IBM 배지 (2026-12-10 낮, 이어서)
+
+- **181 `salvage` — Salvage, 물에 젖은 기록물, 48시간** (`https://changgi.github.io/salvage/`, MIT · G4 · 공공·법령) 여덟 신호(사건·위치 12 · 신고·초동 12 · 재질 분류 12 · 48시간 18 · 동결·건조 14 · 곰팡이 12 · 기록·안전 10 · 검토·보고 10)로 수해·침수 기록물의 응급구조 대장을 판정합니다. 발견일시에서 포장·동결 가운데 이른 시각까지를 직접 세어 48시간 초과와 기록 없음을 나누고, 재질이 처리 방법을 가르며(종이·사진·필름·가죽·직물·양피지는 동결, 자기·광매체는 48시간 안 상온 건조), 곰팡이가 동결 전에 났는지·격리·보호구가 있는지를 함께 봅니다. 48시간 초과·동결 오류·곰팡이가 있으면 응급처리 게이트를 닫습니다. 근거는 국가기록원 「기록물 재난 대응 매뉴얼」과 수해 기록물 응급처리 지침입니다. 표본 12건·17열에서 **82.2 B**(지적 15 — 높음 6·보통 9·낮음 0, 행 평균 92.1, 최저 8번 "S-008" 73.0), 갖춘 표본 **100.0 A+**. 단위 시험 23 · E2E 45.
+- **182 `honorline` — Honorline, 이 강사료, 기준 안인가** (`https://changgi.github.io/honorline/`, MIT · G4 · 공공·법령) 여덟 신호(지급·식별 12 · 등급·근거 12 · 시간 산정 12 · 단가 상한 14 · 강사료 산정 16 · 원고료 14 · 중복·수정 10 · 지급·검토 10)로 강사료·원고료 지급 대장을 검산합니다. 등급별 최초 1시간액·초과 매시간액(특별 30·20만, 1급 23·12만, 2급 12·10만, 3급 10·8만, 보조 4만)과 30분 규칙(1시간 초과 30분 이상=1시간), 적힌 강사료를 기본단가 + 초과시간 × 초과단가로 1원까지 재계산, 원고료 A4 1매 13,000원·시간당 6매 한도·수정비율(80% 이상 전액 / 50~80% 절반 / 50% 미만 없음), 같은 강사·같은 날 중복 지급, 지급액 합계와 원천징수 8.8%를 봅니다. 근거는 인사혁신처 예규 「강사수당 및 원고료 등 지급기준」입니다. 표본 12건·21열에서 **84.3 B**(지적 14 — 높음 7·보통 5·낮음 2, 행 평균 93.3, 최저 4번 "최민수" 86.0, 강사료 312만·원고료 77.4만·지급 389.4만·원천징수 308,682원), 갖춘 표본 **100.0 A+**. 단위 시험 22 · E2E 44.
+- **IBM SkillsBuild 배지** — 2026-12-10 발급된 Credly 디지털 배지 「Getting Started with Generative AI」(공개 URL `https://www.credly.com/badges/db6048ef-66f1-4688-9c47-e79791b01c9b/public_url`)를 `index.html` `#credentials`와 `gallery.html` 증빙 갤러리에 걸었습니다. 수료·인증 57 → **58건**, 기관 7 → **8곳**, 증빙 카드 34 → **35장**. 자격 섹션 제목·머리 지표·각주, JSON-LD `hasCredential`, 갤러리 분류 개수(cred 8 → 9)까지 맞췄습니다.
+- **썸네일** — 두 도구의 라이브 화면을 1920×1208로 찍어(도구별 격리 컨텍스트, KO 화면) 960×604 WebP로 줄였습니다(`assets/img/shots/salvage.webp` 36,514B · `honorline.webp` 36,342B). IBM 배지는 Credly 공개 배지 페이지를 1600×900으로 찍어 `assets/img/credentials/ibm-generative-ai-badge.webp`(1600w)·`-card.webp`(800w)로 넣었습니다.
+- **개수 동기화** — 카드 182장 · `hub/catalog.json` **182건**(jsonschema 오류 0) · `hub/hub-nav.js` **182항목** · `assets/img/shots/` **182장** · `urls.txt` **182줄**(1~182 결번 0) · SUITE **182·13·15·13·139·2** · FIELD **182·103·31** · 히어로 «182점, 지금 열림» · 허브 지도 182 · 요약서 26절(한계 27절) · 이력서·경력기술서 182점.
+- **검증** — 182/182 HTTP 200 · 7면 × KO/EN 14조합 design-17 100.0 A+ · ui-craft strict 100.0 · 요약서 .doc 빌드 확인.
 
 ## 177~180번째 전시 — 원가계산서·이해충돌·복무·징계 판정 4점 (2026-12-10 낮)
 
@@ -272,7 +281,7 @@ CNAME                      changgi.archives.ai.kr
 - **개수 동기화** — 카드 126 · `hub/catalog.json` 126건 · `hub/hub-nav.js` 126항목 · SUITE 126/13/15/13/**83**/2 · FIELD 126/**71**/10/8/1/**10**/7/19 · 히어로 «126점» · 다운로드 요약서 문구까지.
 - **검증** — 기록은 `deliverables/portfolio-126-20261209/VERIFY.md`.
 
-## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 180점)
+## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 182점)
 
 전시장을 **28점 → 44점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트이고, 같은 날 족보 트리 뷰어(43)와 미분양 분석 스튜디오(44)를 더했습니다 —
 `aic` · `pdf-batch-analyzer` · `regional-balance-finder` · `seoul-subway-live` · `nara-discovery-repro` · `econ-math-atlas` ·
@@ -284,8 +293,8 @@ CNAME                      changgi.archives.ai.kr
 - **2차 트랙 4점의 주소** — `cbi-reel-scanner`는 `cbi.archives.ai.kr`(Vercel), `whisper-subtitle-kit`은 `whisper.archives.ai.kr`(Vercel),
   `aic`는 `aic.archives.ai.kr`(Vercel)에서 200을 확인했고, `pptxformoroco`는 도메인 `pptxformoroco.archives.ai.kr`이 TLS에 응답하지 않아
   실제로 열리는 `pptxformoroco.vercel.app`으로 연결했습니다.
-- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 180점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
-  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 180` 하나로 같은 목록을 씁니다.
+- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 182점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
+  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 182` 하나로 같은 목록을 씁니다.
   `/hub/`는 `catalog.json` 하나를 읽어 그리는 제품군 지도입니다.
 
 ## 외부 CDN 0 · 43번째 전시 (2026-12-08 오후)
