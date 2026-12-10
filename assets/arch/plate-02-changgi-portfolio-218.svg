@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1203.7" viewBox="0 0 1440 1203.7" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="arrow0" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1f6feb"/></marker>
+    <marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2ea043"/></marker>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#30363d"/></marker>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8957e5"/></marker>
+  </defs>
+  <rect width="1440" height="1203.7" fill="#0d1117"/>
+  <rect x="44" y="157.5" width="1352" height="239.4" rx="12" fill="#0d1729" stroke="#1f6feb" stroke-width="1"/>
+  <rect x="44" y="424.9" width="1352" height="159" rx="12" fill="#12101d" stroke="#8957e5" stroke-width="1"/>
+  <rect x="44" y="611.9" width="1352" height="104.2" rx="12" fill="#0f1a15" stroke="#2ea043" stroke-width="1"/>
+  <rect x="44" y="744.1" width="1352" height="59.5" rx="12" fill="#0d1729" stroke="#1f6feb" stroke-width="1"/>
+  <rect x="44" y="831.6" width="666" height="259" rx="12" fill="#101820" stroke="#30363d" stroke-width="1"/>
+  <rect x="730" y="831.6" width="666" height="259" rx="12" fill="#101820" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="232.1" width="316" height="64.4" rx="8" fill="#16233a" stroke="#1f6feb" stroke-width="1.5"/>
+  <rect x="396" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="728" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1060" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="396" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="728" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1060" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="499.5" width="249.6" height="64.4" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="329.6" y="499.5" width="249.6" height="64.4" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="595.2" y="499.5" width="249.6" height="64.4" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="860.8" y="499.5" width="249.6" height="64.4" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1.5"/>
+  <rect x="1126.4" y="499.5" width="249.6" height="64.4" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="64" y="664.5" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="329.6" y="664.5" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="595.2" y="664.5" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="860.8" y="664.5" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1126.4" y="664.5" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <line x1="720" y1="399.9" x2="720" y2="421.9" stroke="#8957e5" stroke-width="1.5" marker-end="url(#arrow3)"/>
+  <line x1="720" y1="586.9" x2="720" y2="608.9" stroke="#2ea043" stroke-width="1.5" marker-end="url(#arrow1)"/>
+  <line x1="720" y1="719.1" x2="720" y2="741.1" stroke="#1f6feb" stroke-width="1.5" marker-end="url(#arrow0)"/>
+  <line x1="377" y1="806.6" x2="377" y2="828.6" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="44" y1="1102.6" x2="1396" y2="1102.6" stroke="#30363d" stroke-width="1"/>
+  <text x="44" y="57.1" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="page:eyebrow#0">changgi.archives.ai.kr · 2026-12-10 실측 218/218</text>
+  <text x="44" y="100.7" fill="#e6edf3" font-size="30" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:title#0">changgi-portfolio — 218점 전시장이 한 몸으로 도는 구조</text>
+  <text x="44" y="131.3" fill="#8b949e" font-size="14" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:subtitle#0">화면마다 따로 만든 사이트가 아니라, 하나의 catalog.json과 하나의 발행 게이트를 공유하는 한 시스템이다.</text>
+  <text x="64" y="193.3" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:badge#0">①</text>
+  <text x="89" y="193.3" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:title#0">표면 — 전시장에서 갈라지는 여덟 갈래</text>
+  <text x="64" y="214.6" fill="#8b949e" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:sub#0">전 작품이 걸린 전시장에서 시작해, 제품군·증빙·저서·회고·발제로 갈라진다.</text>
+  <text x="78" y="259.6" fill="#e6edf3" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:exhibition:title#0">전시장 index — 218점</text>
+  <text x="78" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:exhibition:meta#0">카드 218장 · 제품군 필터 · KO/EN</text>
+  <text x="410" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:hub:title#0">허브 /hub/</text>
+  <text x="410" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:hub:meta#0">hub-nav 218항목 · catalog.json 직결</text>
+  <text x="742" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:gallery:title#0">증빙 갤러리</text>
+  <text x="742" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:gallery:meta#0">자격·수료 102건 · 라이트박스</text>
+  <text x="1074" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:books:title#0">저서 #books</text>
+  <text x="1074" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:books:meta#0">5종 10권 · 794쪽 · EPUB/PDF</text>
+  <text x="78" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:booksex:title#0">저서 특별전</text>
+  <text x="78" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:booksex:meta#0">3D 서가 · 서랍 속 애장품</text>
+  <text x="410" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:retro:title#0">회고 티켓 롤</text>
+  <text x="410" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:retro:meta#0">홀로그램 12장 · #m07 딥링크</text>
+  <text x="742" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:publicax:title#0">공공AX 발제</text>
+  <text x="742" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:publicax:meta#0">UC137 · A4 핸드아웃 KO/EN</text>
+  <text x="1074" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:intro:title#0">소개 영상 44초</text>
+  <text x="1074" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:intro:meta#0">Range 스트리밍 · ESC · 자막</text>
+  <text x="64" y="460.7" fill="#a371f7" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:badge#0">②</text>
+  <text x="89" y="460.7" fill="#a371f7" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:title#0">5대 제품군 — 합계가 전시장 수와 1:1</text>
+  <text x="64" y="482" fill="#8b949e" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:sub#0">13 + 15 + 13 + 175 + 2 = 218. 어느 날엔가 카드가 늘면 이 표부터 고친다.</text>
+  <text x="78" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g1:title#0">G1 발굴</text>
+  <text x="78" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g1:meta#0">13점 · 검색→근거→인용</text>
+  <text x="343.6" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g2:title#0">G2 망분리</text>
+  <text x="343.6" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g2:meta#0">15점 · 0바이트·감사로그</text>
+  <text x="609.2" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g3:title#0">G3 교육·미디어</text>
+  <text x="609.2" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g3:meta#0">13점 · 덱→카드→영상</text>
+  <text x="874.8" y="527" fill="#e6edf3" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g4:title#0">G4 개발 유틸</text>
+  <text x="874.8" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g4:meta#0">175점 · 로컬 우선·PWA</text>
+  <text x="1140.4" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g5:title#0">G5 허브</text>
+  <text x="1140.4" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g5:meta#0">2점 · 전시·이력서</text>
+  <text x="64" y="647.7" fill="#3fb950" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:assets:badge#0">③</text>
+  <text x="89" y="647.7" fill="#3fb950" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:assets:title#0">공통 자산 — 새로 만들지 않고 옆으로 옮긴다</text>
+  <text x="78" y="685" fill="#e6edf3" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:catalog:title#0">catalog.json — 단일 원천</text>
+  <text x="343.6" y="685" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:gate:title#0">release_gate.py — 발행 게이트</text>
+  <text x="609.2" y="685" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:nav:title#0">hub-nav.js — 제품군 내비</text>
+  <text x="874.8" y="685" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:og:title#0">OG · JSON-LD · canonical</text>
+  <text x="1140.4" y="685" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:koen:title#0">KO/EN · 내장 폰트</text>
+  <text x="720" y="780.4" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" text-anchor="middle" xml:space="preserve" data-id="layer:handoff:title#0">핸드오프 계약 — ?q= 검색어 인계 · ?lang= 언어 · ?inspect= 근거 보기 · ?format= 내보내기</text>
+  <text x="64" y="867.4" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:publish:badge#0">④</text>
+  <text x="89" y="867.4" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:publish:title#0">발행 — 한 번에 한 방향으로만</text>
+  <text x="64" y="899.1" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p1:title#0">main 푸시 → Pages 빌드</text>
+  <text x="64" y="919.6" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p1:meta#0">built 확인 뒤에만 라이브 판정 (CNAME + HTTPS)</text>
+  <text x="64" y="948.2" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p2:title#0">카드 · 카탈로그 · 썸네일 동기</text>
+  <text x="64" y="968.7" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p2:meta#0">218장 960×604 WebP · urls.txt 218줄 결번 0</text>
+  <text x="64" y="997.3" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p3:title#0">이력서 · 경력기술서 재생성</text>
+  <text x="64" y="1017.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p3:meta#0">KO/EN PDF 4종 — 이력서 1쪽 · 경력 4쪽</text>
+  <text x="64" y="1046.3" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p4:title#0">드라이브 · 배포 패키지</text>
+  <text x="64" y="1066.9" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p4:meta#0">MD5 대조 후 교체</text>
+  <text x="750" y="867.4" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:verify:badge#0">⑤</text>
+  <text x="775" y="867.4" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:verify:title#0">검증 — 숫자는 실측값만 적는다</text>
+  <text x="750" y="899.1" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v1:title#0">HTTP 200 전수</text>
+  <text x="750" y="919.6" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v1:meta#0">218/218 · 1.9초 · 결번·중복 0</text>
+  <text x="750" y="948.2" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v2:title#0">디자인 감사</text>
+  <text x="750" y="968.7" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v2:meta#0">7면 × KO/EN · 넘침 0 · 콘솔 오류 0</text>
+  <text x="750" y="997.3" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v3:title#0">발행 게이트</text>
+  <text x="750" y="1017.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v3:meta#0">OG · canonical · 390px 넘침 0</text>
+  <text x="750" y="1046.3" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v4:title#0">외부 요청</text>
+  <text x="750" y="1066.9" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v4:meta#0">폰트 내장(1,167자 woff2) — 0건</text>
+  <text x="44" y="1131.2" fill="#3fb950" font-size="12" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="metrics:label#0">실측 —</text>
+  <text x="93" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item0#0">전시 218/218</text>
+  <text x="181" y="1131.2" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep1#0">·</text>
+  <text x="194" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item1#0">감사 100.0 A+</text>
+  <text x="288" y="1131.2" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep2#0">·</text>
+  <text x="301" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item2#0">카탈로그 218건</text>
+  <text x="398" y="1131.2" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep3#0">·</text>
+  <text x="411" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item3#0">썸네일 218장</text>
+  <text x="497" y="1131.2" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep4#0">·</text>
+  <text x="510" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item4#0">결번 0</text>
+  <text x="562" y="1131.2" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep5#0">·</text>
+  <text x="575" y="1131.2" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item5#0">외부 요청 0</text>
+  <text x="44" y="1156.2" fill="#7d8590" font-size="11" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:footer#0">출처 — changgi/changgi-portfolio main · 라이브 2026-12-10 실측(218/218 HTTP 200 · design-17 7면×KO/EN 100.0 A+).</text>
+</svg>

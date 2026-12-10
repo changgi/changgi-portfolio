@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 하네스의 구조 — 도판 3장 · 송창기</title>
+<meta name="description" content="archive-tools MCP v1.3.1 · 218점 전시장 · kofiu-harness — 세 시스템의 계층과 그 계층이 실제로 통과한 시험 수치를 도판 세 장으로 그렸습니다. 클릭하면 원본 크기로 열립니다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/architecture.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/architecture.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/architecture.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://changgi.archives.ai.kr/architecture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="송창기 — 기록관리 × AI">
+<meta property="og:title" content="세 하네스의 구조 — 도판 3장">
+<meta property="og:description" content="archive-tools MCP v1.3.1 · 218점 전시장 · kofiu-harness. 계층과 시험 수치를 한 장씩 그린 구조도 세 장.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/architecture.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/og.png">
+<link rel="preload" href="assets/fonts/noto-sans-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/exhibit.css">
+<script>
+/* 언어·테마는 화면을 그리기 전에 정한다(깜빡임·재요청 없음) — index.html과 같은 규칙 */
+(function () {
+  try {
+    var q = location.search.match(/[?&]lang=(en|ko)\b/);
+    var saved = null;
+    try { saved = localStorage.getItem('song-lang'); } catch (e) {}
+    var lang = q ? q[1] : (saved === 'en' || saved === 'ko') ? saved : 'ko';
+    if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    var theme = 'dark';
+    try { theme = localStorage.getItem('song-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "세 하네스의 구조 — 도판 3장",
+  "url": "https://changgi.archives.ai.kr/architecture.html",
+  "description": "archive-tools MCP v1.3.1, 218점 전시장, kofiu-harness의 계층 구조와 시험 수치를 담은 구조도 세 장.",
+  "inLanguage": ["ko", "en"],
+  "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"},
+  "isPartOf": {"@type": "WebSite", "name": "송창기 — 기록관리 × AI", "url": "https://changgi.archives.ai.kr/"}
+}
+</script>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   구조 도판 페이지 — 도록형 다크 에디토리얼 (2026.12.11)
+   전시장과 같은 토큰을 쓰고, 이 면에서만 쓰는 조판만 더한다.
+   ───────────────────────────────────────────────────────────── */
+
+.arch-eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+.arch-eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block}
+
+.arch-hero{padding:clamp(38px,6vw,80px) 0 clamp(26px,4vw,44px);border-bottom:1px solid var(--line2)}
+.arch-h1{font:600 clamp(31px,5vw,64px)/1.13 var(--serif);letter-spacing:-.028em;max-width:22ch;margin:0 0 22px;word-break:keep-all}
+.arch-h1 em{font-style:normal;color:var(--gold)}
+.arch-lead{max-width:46em;color:var(--ink2);font-size:clamp(15.5px,1.3vw,17.5px);line-height:1.75}
+.arch-lead b{color:var(--ink);font-weight:600}
+.arch-hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
+.arch-facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.arch-facts li{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--line2);border-radius:2px;
+  padding:9px 12px;font:500 12px/1 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.arch-facts b{font-size:14px;color:var(--gold);letter-spacing:0}
+
+/* 도판 차례 — 관람 안내판처럼 */
+.contents{margin:clamp(30px,4vw,52px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line2)}
+.contents li{border-bottom:1px solid var(--line2)}
+.contents a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,2.4vw,28px);
+  min-height:64px;padding:12px 4px;text-decoration:none;transition:background-color .24s var(--ease),color .24s var(--ease)}
+.contents a:hover{background:var(--card);color:var(--gold)}
+.contents .cnum{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--gold)}
+.contents .cname{font:600 clamp(15px,1.7vw,19px)/1.35 var(--serif);letter-spacing:-.01em}
+.contents .cname small{display:block;font:400 13.5px/1.55 var(--sans);letter-spacing:0;color:var(--muted);margin-top:4px}
+.contents .cmeta{font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.contents a:hover .cmeta{color:var(--gold)}
+
+/* 읽는 법 — 색의 뜻 */
+.legend{margin:clamp(34px,5vw,60px) 0 0;padding:clamp(18px,2.6vw,26px);border:1px solid var(--line2);border-radius:2px;background:var(--card)}
+.legend h2{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.legend ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 22px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.legend .sw{flex:none;width:11px;height:11px;margin-top:5px;border-radius:1px;border:1px solid currentColor}
+.sw-blue{color:#58a6ff;background:rgba(88,166,255,.22)}
+.sw-green{color:#3fb950;background:rgba(63,185,80,.2)}
+.sw-violet{color:#b18cf5;background:rgba(177,140,245,.2)}
+.sw-red{color:#f87171;background:rgba(248,113,113,.2)}
+.sw-gold{color:var(--gold);background:rgba(230,189,114,.22)}
+
+/* 도판 하나 */
+.plate{padding:clamp(44px,7vw,92px) 0 0}
+.plate-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.6vw,30px);align-items:start;
+  padding-top:22px;border-top:1px solid var(--line);position:relative}
+.plate-head::before{content:"";position:absolute;left:0;top:-1px;width:74px;height:2px;background:var(--pa,var(--gold))}
+.plate[data-accent="blue"]{--pa:#58a6ff}
+.plate[data-accent="violet"]{--pa:#b18cf5}
+.plate[data-accent="red"]{--pa:#f87171}
+.plate-no{display:flex;align-items:baseline;gap:6px;font:400 clamp(40px,5.4vw,64px)/1 var(--serif);color:var(--pa,var(--gold));letter-spacing:-.03em}
+.plate-no .pof{font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);letter-spacing:.06em}
+.plate-kicker{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.plate h2{font:600 clamp(23px,3.1vw,38px)/1.24 var(--serif);letter-spacing:-.022em;margin:0 0 12px;word-break:keep-all}
+.plate-lead{max-width:52em;color:var(--ink2);font-size:clamp(15.5px,1.2vw,17px);line-height:1.75;margin:0}
+.plate-links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line2);
+  border-radius:2px;font:500 12.5px/1 var(--sans);color:var(--ink2);text-decoration:none;
+  transition:border-color .24s var(--ease),color .24s var(--ease)}
+.chip-link:hover{border-color:var(--gold);color:var(--gold)}
+.chip-link svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.para-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;margin:26px 0 0;padding:0;
+  list-style:none;background:var(--line2);border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.para-facts li{background:var(--bg);padding:14px 15px}
+.para-facts b{display:block;font:600 clamp(17px,1.8vw,21px)/1.1 var(--mono);letter-spacing:-.01em;color:var(--gold);overflow-wrap:anywhere}
+.para-facts span{display:block;margin-top:6px;font:500 10.5px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* 그림 — 누르면 원본 크기 */
+.plate-fig{margin:26px 0 0}
+.zoom-btn{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:2px;background:var(--bg2);
+  cursor:zoom-in;position:relative;overflow:hidden;transition:border-color .24s var(--ease)}
+.zoom-btn:hover{border-color:var(--gold)}
+.zoom-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.zoom-btn img{display:block;width:100%;height:auto}
+.zoom-cue{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 11px;border:1px solid var(--line);border-radius:2px;background:rgba(20,17,15,.86);color:var(--gold);
+  font:500 11px/1 var(--mono);letter-spacing:.08em;pointer-events:none}
+html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--gold)}
+.zoom-cue svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.plate-fig figcaption{margin-top:11px;font-size:13px;color:var(--muted);line-height:1.65}
+.plate-fig figcaption code{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+
+/* 계층 요약 */
+.layers{margin:clamp(28px,4vw,44px) 0 0}
+.layers h3{font:600 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.layers .layers-note{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.layers dl{margin:0;border-top:1px solid var(--line2)}
+.layers .lyr{display:grid;grid-template-columns:minmax(150px,236px) 1fr;gap:8px clamp(14px,2.4vw,32px);
+  padding:15px 2px;border-bottom:1px solid var(--line2)}
+.layers dt{display:flex;gap:9px;align-items:baseline;font:600 15px/1.45 var(--sans);color:var(--ink)}
+.layers dt .badge{font:500 13px/1 var(--mono);color:var(--pa,var(--gold));flex:none}
+.layers dd{margin:0;font-size:15.5px;line-height:1.72;color:var(--ink2);overflow-wrap:anywhere}
+.layers dd code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line2);border-radius:2px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* 만든 방법 */
+.method{margin:clamp(56px,9vw,120px) 0 0;padding:clamp(26px,4vw,48px) 0 clamp(30px,4vw,52px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.method-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
+.method h2{font:600 clamp(24px,3.2vw,38px)/1.24 var(--serif);letter-spacing:-.022em;margin:0 0 16px;word-break:keep-all}
+.method p{color:var(--ink2);font-size:15.5px;line-height:1.78;margin:0 0 14px}
+.method p:last-child{margin-bottom:0}
+.method-steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.method-steps li{counter-increment:st;position:relative;padding:0 0 18px 44px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+.method-steps li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.method-steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--gold)}
+.method-steps b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}
+.method-steps span{display:block;font-size:14px;line-height:1.7;color:var(--ink2)}
+.method-facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.method-facts li{border:1px solid var(--line2);border-radius:2px;padding:8px 11px;font:500 11.5px/1 var(--mono);
+  letter-spacing:.03em;color:var(--gold)}
+
+/* 의뢰 */
+.arch-cta{display:grid;grid-template-columns:1fr auto;gap:clamp(18px,3vw,40px);align-items:center;
+  margin:clamp(44px,7vw,76px) 0 0;padding:clamp(24px,3.6vw,40px);border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.arch-cta h2{font:600 clamp(21px,2.6vw,30px)/1.3 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.arch-cta p{color:var(--ink2);font-size:15.5px;line-height:1.72;margin:0;max-width:48em}
+.arch-cta .cta-btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* 확대 창 */
+.lb{width:min(96vw,1600px);max-width:none;height:min(94vh,1080px);max-height:none;padding:0;border:1px solid var(--line);
+  border-radius:2px;background:var(--bg);color:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.lb::backdrop{background:rgba(8,7,6,.86)}
+.lb-bar{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line2);background:var(--bg2);flex:none}
+.lb-title{margin:0;font:600 13px/1.3 var(--sans);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-tools{display:flex;align-items:center;gap:6px;flex:none}
+.lb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;
+  border:1px solid var(--line2);border-radius:2px;color:var(--ink2);font:500 12.5px/1 var(--sans);
+  transition:border-color .2s var(--ease),color .2s var(--ease)}
+.lb-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lb-btn[disabled]{opacity:.45;cursor:default}
+.lb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--bg2);display:block;padding:0}
+.lb-body img{display:block;width:100%;height:auto;max-width:none;margin:0 auto}
+.lb-hint{margin:0;padding:8px 12px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2);background:var(--bg2);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:none}
+.lb-hint span{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+
+@media (max-width:820px){
+  .layers .lyr{grid-template-columns:1fr;gap:4px}
+  .method-grid{grid-template-columns:1fr}
+  .arch-cta{grid-template-columns:1fr}
+  .contents a{grid-template-columns:auto 1fr;row-gap:4px}
+  .contents .cmeta{display:none}
+  .lb-bar{flex-wrap:wrap}
+  .lb-title{flex-basis:100%}
+  .lb{height:auto;max-height:90vh;top:4vh;bottom:auto;margin:0 auto}
+  .lb-body{flex:0 1 auto;max-height:calc(90vh - 180px)}
+}
+@media (max-width:520px){
+  .plate-head{grid-template-columns:1fr;gap:8px}
+  .plate-no{font-size:38px}
+  .para-facts{grid-template-columns:1fr 1fr}
+  .arch-facts li{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .contents a,.chip-link,.zoom-btn,.lb-btn{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="i-ko">본문으로 바로 가기</span><span class="i-en">Skip to content</span></a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="송창기 — 전시장으로">
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
+      <span class="brand-text"><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span><em><span class="i-ko">기록관리 × AI</span><span class="i-en">Records × AI</span></em></span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="주요 섹션">
+      <a href="index.html#catalog"><span class="i-ko">전시장</span><span class="i-en">Gallery</span></a>
+      <a href="hub/"><span class="i-ko">허브</span><span class="i-en">Hub</span></a>
+      <a href="architecture.html" aria-current="page"><span class="i-ko">구조도</span><span class="i-en">Architecture</span></a>
+      <a href="index.html#career"><span class="i-ko">이력</span><span class="i-en">Career</span></a>
+      <a href="index.html#books"><span class="i-ko">저서</span><span class="i-en">Books</span></a>
+      <a href="gallery.html"><span class="i-ko">증빙 갤러리</span><span class="i-en">Evidence</span></a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang-toggle" role="group" id="langToggle" aria-label="Language">
+        <button type="button" data-lang-set="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="밝은 화면으로 전환" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      </button>
+      <a class="btn btn-gold btn-sm" href="index.html#contact"><span class="i-ko">의뢰하기</span><span class="i-en">Enquire</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="arch-main">
+  <div class="wrap">
+
+    <section class="arch-hero" aria-labelledby="arch-title">
+      <p class="arch-eyebrow">Architecture · <span class="i-ko">도판 3장</span><span class="i-en">three plates</span></p>
+      <h1 class="arch-h1" id="arch-title">
+        <span class="i-ko">세 개의 시스템을, <em>세 장의 도판</em>으로.</span>
+        <span class="i-en">Three systems, <em>three plates</em>.</span>
+      </h1>
+      <p class="arch-lead">
+        <span class="i-ko">설명은 짧게, 구조는 한 장으로. <b>archive-tools MCP v1.3.1</b> · <b>218점 전시장</b> · <b>kofiu-harness</b> — 세 시스템의 계층과, 그 계층이 실제로 통과한 시험 수치를 도판에 담았습니다. 도판을 누르면 원본 크기로 열립니다. 숫자는 지어내지 않고 각 저장소가 스스로 잰 값만 적었습니다.</span>
+        <span class="i-en">Short on description, exact in structure. Three systems — <b>archive-tools MCP v1.3.1</b>, the <b>218-work gallery</b> and <b>kofiu-harness</b> — drawn as layers, each labelled with the tests it actually passes. Click any plate to open it at full size. No figure here is estimated: each comes from the repository’s own measurements.</span>
+      </p>
+      <div class="arch-hero-cta">
+        <a class="btn btn-gold" href="#plate-01"><span class="i-ko">도판 01부터 보기</span><span class="i-en">Start with plate 01</span></a>
+        <a class="btn btn-line" href="index.html#catalog"><span class="i-ko">전시장 218점</span><span class="i-en">The 218 works</span></a>
+      </div>
+      <ul class="arch-facts">
+        <li><b>3</b> <span class="i-ko">도판</span><span class="i-en">plates</span></li>        <li><b>20</b> <span class="i-ko">감사 항목</span><span class="i-en">audit checks</span></li>
+        <li><b>37/37</b> <span class="i-ko">하네스 시험</span><span class="i-en">harness tests</span></li>
+        <li><b>0</b> <span class="i-ko">외부 요청</span><span class="i-en">external calls</span></li>
+      </ul>
+
+      <ol class="contents" aria-label="도판 차례">
+        <li>
+          <a href="#plate-01">
+            <span class="cnum">01</span>
+            <span class="cname"><span class="i-ko">archive-tools MCP v1.3.1 — 하나의 정의, 세 개의 입구</span><span class="i-en">archive-tools MCP v1.3.1 — one definition, three entrances</span>
+              <small><span class="i-ko">스킬 12종 · 스크립트 8종 · 하네스 8단계/3게이트</span><span class="i-en">12 skills · 8 scripts · an 8-step harness with three gates</span></small></span>
+            <span class="cmeta">MCP · 16 TOOLS</span>
+          </a>
+        </li>
+        <li>
+          <a href="#plate-02">
+            <span class="cnum">02</span>
+            <span class="cname"><span class="i-ko">changgi.archives.ai.kr — 218점이 한 몸으로 도는 구조</span><span class="i-en">changgi.archives.ai.kr — 218 works running as one system</span>
+              <small><span class="i-ko">표면 8갈래 · 5대 제품군 · 하나의 catalog.json</span><span class="i-en">eight surfaces · five suites · one catalog.json</span></small></span>
+            <span class="cmeta">SITE · 218 WORKS</span>
+          </a>
+        </li>
+        <li>
+          <a href="#plate-03">
+            <span class="cnum">03</span>
+            <span class="cname"><span class="i-ko">kofiu-harness — 파일이 서버로 가지 않는 판정 워크벤치</span><span class="i-en">kofiu-harness — a verdict workbench where files never leave</span>
+              <small><span class="i-ko">R1~R13 판정 · 0바이트 경계 · STR 의견서</span><span class="i-en">rules R1–R13 · a zero-byte boundary · STR drafts</span></small></span>
+            <span class="cmeta">FIU · 0 BYTES</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="legend">
+        <h2><span class="i-ko">도판 읽는 법 — 색의 뜻</span><span class="i-en">How to read a plate — what the colours mean</span></h2>
+        <ul>
+          <li><span class="sw sw-blue" aria-hidden="true"></span><span><span class="i-ko"><b>파랑</b> — 실행 입구와 표면. 사용자가 실제로 닿는 곳.</span><span class="i-en"><b>Blue</b> — execution entrances and surfaces the user touches.</span></span></li>
+          <li><span class="sw sw-green" aria-hidden="true"></span><span><span class="i-ko"><b>초록</b> — 엔진·규칙·공통 자산. 안에서 일이 일어나는 곳.</span><span class="i-en"><b>Green</b> — engines, rules and shared assets, where the work happens.</span></span></li>
+          <li><span class="sw sw-violet" aria-hidden="true"></span><span><span class="i-ko"><b>보라</b> — 스킬과 제품군. 같은 정의를 나눠 쓰는 단위.</span><span class="i-en"><b>Violet</b> — skills and suites that share one definition.</span></span></li>
+          <li><span class="sw sw-red" aria-hidden="true"></span><span><span class="i-ko"><b>빨강</b> — 경계와 게이트. 넘으면 배포하지 않는 선.</span><span class="i-en"><b>Red</b> — boundaries and gates: cross them and nothing ships.</span></span></li>
+          <li><span class="sw sw-gold" aria-hidden="true"></span><span><span class="i-ko"><b>금색</b> — 도판 아래 실측 줄. 시험으로 확인한 수치.</span><span class="i-en"><b>Gold</b> — the measured line under each plate: figures proven by tests.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── 도판 01 ───────────── -->
+    <section class="plate" id="plate-01" data-accent="blue" aria-labelledby="p1-title">
+      <div class="plate-head">
+        <p class="plate-no" aria-hidden="true">01<span class="pof">/03</span></p>
+        <div>
+          <p class="plate-kicker">Plate 01 · <span class="i-ko">MCP 서버</span><span class="i-en">MCP server</span></p>
+          <h2 id="p1-title"><span class="i-ko">archive-tools MCP v1.3.1 — 하나의 정의, 세 개의 입구</span><span class="i-en">archive-tools MCP v1.3.1 — one definition, three entrances</span></h2>
+          <p class="plate-lead"><span class="i-ko">스킬 12종 · 스크립트 8종 · 하네스 8단계/3게이트를 <b>한 정의</b>로 묶고, Vercel·플랫폼 컨테이너·로컬 CI <b>세 입구</b>가 같은 도구를 부릅니다. 계층을 나눠 두었기 때문에 입구가 늘어도 규칙은 한 곳에서만 고칩니다.</span><span class="i-en">Twelve skills, eight scripts and an eight-step harness with three gates are declared <b>once</b>; three entrances — Vercel, a platform container and local CI — call the same tools. Because the layers are separated, adding an entrance never means editing the rules in two places.</span></p>
+          <div class="plate-links">
+            <a class="chip-link" href="https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              <span class="i-ko">라이브 체험실</span><span class="i-en">Live studio</span>
+            </a>
+            <a class="chip-link" href="assets/arch/plate-01-archive-tools-mcp.svg" download>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+              <span class="i-ko">SVG 원본</span><span class="i-en">SVG original</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="para-facts">
+        <li><b>16 / 13</b><span><span class="i-ko">도구 (Vercel / 플랫폼)</span><span class="i-en">tools (Vercel / platform)</span></span></li>
+        <li><b>100/100</b><span><span class="i-ko">자기검증</span><span class="i-en">self-test</span></span></li>
+        <li><b>30/30</b><span><span class="i-ko">골든 문항</span><span class="i-en">golden cases</span></span></li>
+        <li><b>60/60</b><span><span class="i-ko">정적·엔드포인트</span><span class="i-en">static &amp; endpoint</span></span></li>
+      </ul>
+
+      <figure class="plate-fig">
+        <button type="button" class="zoom-btn" data-plate="0"
+          aria-label="도판 01 확대 보기">
+          <img src="assets/arch/plate-01-archive-tools-mcp.webp" width="1280" height="1024" decoding="async"
+            alt="archive-tools MCP v1.3.1의 계층 구조도 — 실행 입구, 하네스 계층, 스킬 12종, 스크립트 8종, 다건 모드, 기반 도구 16종, 데이터가 일곱 층으로 놓여 있다."
+            data-alt-ko="archive-tools MCP v1.3.1의 계층 구조도 — 실행 입구, 하네스 계층, 스킬 12종, 스크립트 8종, 다건 모드, 기반 도구 16종, 데이터가 일곱 층으로 놓여 있다."
+            data-alt-en="Layered diagram of archive-tools MCP v1.3.1: execution entrances, the harness layer, twelve skills, eight scripts, batch modes, sixteen base tools and the dataset, in seven layers.">
+          <span class="zoom-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <figcaption><span class="i-ko">누르면 원본 해상도로 열립니다 · 화면용 WebP 1280×1024 · 확대용 PNG 1280×1024 · 벡터 원본은 위의 <code>SVG</code></span><span class="i-en">Press to open at full resolution · WebP 1280×1024 on the page · PNG 1280×1024 for zoom · the vector original is the <code>SVG</code> above</span></figcaption>
+      </figure>
+
+      <div class="layers">
+        <h3><span class="i-ko">계층별 핵심 수치</span><span class="i-en">Layer by layer</span></h3>
+        <p class="layers-note"><span class="i-ko">도판의 일곱 층을 위에서 아래로 읽습니다.</span><span class="i-en">The seven layers, read top to bottom.</span></p>
+        <dl>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">①</span><span class="i-ko">실행 입구</span><span class="i-en">Execution entrances</span></dt>
+            <dd><span class="i-ko"><code>Vercel /api/mcp</code> — 도구 16 · 프롬프트 16 · 리소스 4 · 플랫폼 v130 컨테이너 — 도구 13 · 로컬·CI — <code>local-mcp-server.mjs</code> 점검 60건</span><span class="i-en"><code>Vercel /api/mcp</code> — 16 tools, 16 prompts, 4 resources · platform v130 container — 13 tools · local &amp; CI — <code>local-mcp-server.mjs</code>, 60 checks</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">②</span><span class="i-ko">등록 계약</span><span class="i-en">Registration contract</span></dt>
+            <dd><span class="i-ko"><code>registerLayers(server)</code> — 세 계층을 같은 <code>server.tool</code> 레지스트리에 올립니다. readOnly · idempotent · 24KB · 결정성.</span><span class="i-en"><code>registerLayers(server)</code> puts all three layers on one <code>server.tool</code> registry: readOnly, idempotent, 24KB, deterministic.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">③</span><span class="i-ko">하네스 계층</span><span class="i-en">Harness layer</span></dt>
+            <dd><span class="i-ko">계획 → 탐색 → 전문 → 빈칸 → 스크립트 → 근거 → 게이트 → 고지, 8단계를 강제합니다. 게이트는 셋 — 근거(규칙 ID·코퍼스 인용), 환각(보고서의 모든 한자가 데이터셋 안인가), 안전(민감 패턴·역할 0).</span><span class="i-en">Forces eight steps: plan → search → expertise → gaps → script → evidence → gate → disclosure. Three gates: evidence (rule IDs, corpus citations), hallucination (every glyph inside the 44,093-character dataset), safety (no sensitive patterns, no role injection).</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">④</span><span class="i-ko">스킬 12종</span><span class="i-en">Twelve skills</span></dt>
+            <dd><span class="i-ko"><code>doc-read</code> · <code>lacuna-restore</code> · <code>exhibit-plan</code> · <code>rights-check</code> … 여섯 칸 규격(언제·입력·도구 체인·출력 규격·금지·자기 점검)으로 정의하고, <code>curation_skill</code> 도구와 프롬프트 12종이 같은 정의를 읽습니다.</span><span class="i-en"><code>doc-read</code>, <code>lacuna-restore</code>, <code>exhibit-plan</code>, <code>rights-check</code> and eight more, each defined in six fields (when, input, tool chain, output spec, prohibitions, self-check). The <code>curation_skill</code> tool and twelve prompts read the same definitions.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑤</span><span class="i-ko">스크립트 8종</span><span class="i-en">Eight scripts</span></dt>
+            <dd><span class="i-ko"><code>normalize</code> · <code>cite</code> · <code>era_calendar_convert</code> · <code>provenance</code> … 순수 함수입니다. 같은 입력이면 같은 출력이 나오고, 점수·경계 계산이 모델의 기분에 흔들리지 않습니다.</span><span class="i-en"><code>normalize</code>, <code>cite</code>, <code>era_calendar_convert</code>, <code>provenance</code> and four more are pure functions: the same input yields the same output, so scores and boundaries never drift with the model’s mood.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑥</span><span class="i-ko">다건 모드</span><span class="i-en">Batch modes</span></dt>
+            <dd><span class="i-ko"><code>batch_synthesis</code>(문서 2~8건) — 공통 인물·소장처·유형·연도 범위·근거 밀도. <code>exhibition_pack</code> — 제목안·90자 도슨트·연표·출처·권리·내보내기 검사까지.</span><span class="i-en"><code>batch_synthesis</code> (two to eight documents) — shared people, holders, types, year range, evidence density. <code>exhibition_pack</code> adds title options, 90-character docent notes, a timeline, sources, rights and export checks.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑦</span><span class="i-ko">기반 도구 · 데이터</span><span class="i-en">Base tools &amp; data</span></dt>
+            <dd><span class="i-ko">기반 도구 13 + 계층 3 = 16종. 데이터는 고문서 200편 · 726건 · 소장처 131곳 · 인용 763 · 인물 258 · 한자 44,093자이고, <code>aks_*</code> 3종은 한국고문서자료관을 실시간으로 조회합니다.</span><span class="i-en">Thirteen base tools plus three layer tools make sixteen. The dataset holds 200 documents, 726 records, 131 holding institutions, 763 citations, 258 people and 44,093 distinct Chinese characters; the three <code>aks_*</code> tools query the Korean Old Documents archive live.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── 도판 02 ───────────── -->
+    <section class="plate" id="plate-02" data-accent="violet" aria-labelledby="p2-title">
+      <div class="plate-head">
+        <p class="plate-no" aria-hidden="true">02<span class="pof">/03</span></p>
+        <div>
+          <p class="plate-kicker">Plate 02 · <span class="i-ko">전시장</span><span class="i-en">The gallery</span></p>
+          <h2 id="p2-title"><span class="i-ko">changgi.archives.ai.kr — 218점이 한 몸으로 도는 구조</span><span class="i-en">changgi.archives.ai.kr — 218 works running as one system</span></h2>
+          <p class="plate-lead"><span class="i-ko">화면마다 따로 만든 사이트가 아니라, <b>하나의 catalog.json</b>과 <b>하나의 발행 게이트</b>를 공유하는 한 시스템입니다. 카드가 하나 늘면 카탈로그·썸네일·내비게이션이 같은 커밋에서 함께 늘어납니다.</span><span class="i-en">Not a pile of separately built sites, but one system sharing <b>a single catalog.json</b> and <b>a single release gate</b>. When a card is added, its catalogue entry, thumbnail and navigation entry move in the same commit.</span></p>
+          <div class="plate-links">
+            <a class="chip-link" href="index.html">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>
+              <span class="i-ko">전시장 218점</span><span class="i-en">The 218 works</span>
+            </a>
+            <a class="chip-link" href="assets/arch/plate-02-changgi-portfolio-218.svg" download>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+              <span class="i-ko">SVG 원본</span><span class="i-en">SVG original</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="para-facts">
+        <li><b>218/218</b><span><span class="i-ko">라이브 응답</span><span class="i-en">live responses</span></span></li>
+        <li><b>100.0 A+</b><span><span class="i-ko">감사 점수</span><span class="i-en">audit score</span></span></li>
+        <li><b>218</b><span><span class="i-ko">카탈로그·썸네일</span><span class="i-en">catalogue &amp; thumbnails</span></span></li>
+        <li><b>0</b><span><span class="i-ko">외부 요청</span><span class="i-en">external calls</span></span></li>
+      </ul>
+
+      <figure class="plate-fig">
+        <button type="button" class="zoom-btn" data-plate="1"
+          aria-label="도판 02 확대 보기">
+          <img src="assets/arch/plate-02-changgi-portfolio-218.webp" width="1600" height="1337" decoding="async"
+            alt="changgi-portfolio 218점 전시장 구조도 — 표면 8갈래, 5대 제품군 218점, 공통 자산, 핸드오프 계약, 발행과 검증이 다섯 층으로 놓여 있다."
+            data-alt-ko="changgi-portfolio 218점 전시장 구조도 — 표면 8갈래, 5대 제품군 218점, 공통 자산, 핸드오프 계약, 발행과 검증이 다섯 층으로 놓여 있다."
+            data-alt-en="Architecture of the 218-work gallery: eight surfaces, five suites totalling 218 works, shared assets, the handoff contract, and publication and verification, in five layers.">
+          <span class="zoom-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <figcaption><span class="i-ko">누르면 원본 해상도로 열립니다 · 화면용 WebP 1600×1337 · 확대용 PNG 2880×2407(2배) · 기준 2026-12-10 실측</span><span class="i-en">Press to open at full resolution · WebP 1600×1337 on the page · PNG 2880×2407 (2×) for zoom · measured 10 Dec 2026</span></figcaption>
+      </figure>
+
+      <div class="layers">
+        <h3><span class="i-ko">계층별 핵심 수치</span><span class="i-en">Layer by layer</span></h3>
+        <p class="layers-note"><span class="i-ko">표면에서 검증까지 다섯 층입니다.</span><span class="i-en">Five layers, from surface to verification.</span></p>
+        <dl>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">①</span><span class="i-ko">표면 8갈래</span><span class="i-en">Eight surfaces</span></dt>
+            <dd><span class="i-ko">전시장 218점 · 허브 <code>/hub/</code> · 증빙 갤러리 · 저서 <code>#books</code> · 저서 특별전 · 회고 티켓 롤 · 공공AX 발제 · 소개 영상 44초 — 한 저장소, 한 주소에서 갈라집니다.</span><span class="i-en">The 218-work gallery, the <code>/hub/</code> map, the evidence gallery, <code>#books</code>, the book exhibition, the 2026 retro ticket roll, the Public AX talk and a 44-second introduction — eight surfaces from one repository and one address.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">②</span><span class="i-ko">5대 제품군 = 218</span><span class="i-en">Five suites = 218</span></dt>
+            <dd><span class="i-ko"><b>G1 발굴 13 · G2 망분리 15 · G3 교육·미디어 13 · G4 개발 유틸 175 · G5 허브 2</b> — 합계가 전시장 수와 1:1로 맞습니다. 어느 날 카드가 늘면 이 합계도 같이 늘어야 합니다.</span><span class="i-en"><b>G1 discovery 13 · G2 air-gapped 15 · G3 teaching &amp; media 13 · G4 utilities 175 · G5 hub 2</b> — the sum matches the gallery one to one. If a card is added, this sum has to grow with it.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">③</span><span class="i-ko">공통 자산</span><span class="i-en">Shared assets</span></dt>
+            <dd><span class="i-ko"><code>catalog.json</code>(단일 원천) · <code>release_gate.py</code>(발행 게이트) · <code>hub-nav.js</code>(제품군 내비) · OG·JSON-LD·canonical · KO/EN 내장 폰트 — 새로 만들지 않고 옆으로 옮겨 씁니다.</span><span class="i-en"><code>catalog.json</code> as the single source, <code>release_gate.py</code> as the release gate, <code>hub-nav.js</code> for suite navigation, OG/JSON-LD/canonical tags, and embedded KO/EN fonts — carried across rather than rebuilt.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">④</span><span class="i-ko">핸드오프 계약</span><span class="i-en">Handoff contract</span></dt>
+            <dd><span class="i-ko"><code>?q=</code> 검색어 인계 · <code>?lang=</code> 언어 · <code>?inspect=</code> 근거 보기 · <code>?format=</code> 내보내기 — 사이트 사이를 넘어갈 때 사용자가 보던 것을 그대로 넘깁니다.</span><span class="i-en"><code>?q=</code> carries the query, <code>?lang=</code> the language, <code>?inspect=</code> opens the evidence, <code>?format=</code> exports — what the visitor was looking at travels with them.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑤</span><span class="i-ko">발행</span><span class="i-en">Publication</span></dt>
+            <dd><span class="i-ko"><code>main</code> 푸시 → GitHub Pages 빌드 → <b>빌드 완료를 확인한 뒤</b> 라이브 판정. 배포 버튼을 누른 시각이 아니라 사이트가 실제로 바뀐 시각을 근거로 씁니다.</span><span class="i-en">Push to <code>main</code> → GitHub Pages builds → the live check runs <b>after the build completes</b>. The evidence is when the site actually changed, not when the button was pressed.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑥</span><span class="i-ko">검증</span><span class="i-en">Verification</span></dt>
+            <dd><span class="i-ko">HTTP 218/218 · 1.9초 · 결번 0 · 디자인 감사 7면 × KO/EN 100.0 A+ · 썸네일 218장 · 콘솔 오류 0 · 외부 요청 0. 이 페이지도 같은 게이트를 지나 등재됩니다.</span><span class="i-en">HTTP 218/218 within 1.9 seconds, no gaps, design audit 100.0 A+ across seven surfaces in both languages, 218 thumbnails, zero console errors, zero external requests. This page passed the same gate before it was listed.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── 도판 03 ───────────── -->
+    <section class="plate" id="plate-03" data-accent="red" aria-labelledby="p3-title">
+      <div class="plate-head">
+        <p class="plate-no" aria-hidden="true">03<span class="pof">/03</span></p>
+        <div>
+          <p class="plate-kicker">Plate 03 · <span class="i-ko">망분리 워크벤치</span><span class="i-en">Air-gapped workbench</span></p>
+          <h2 id="p3-title"><span class="i-ko">kofiu-harness — 파일이 서버로 가지 않는 판정 워크벤치</span><span class="i-en">kofiu-harness — a verdict workbench where files never leave</span></h2>
+          <p class="plate-lead"><span class="i-ko">엑셀을 올리면 브라우저 안에서 R1~R13 규칙이 돌고, 판정 근거와 결재용 문서까지 그 자리에서 나옵니다. <b>외부 전송은 0바이트</b>입니다 — 그 사실을 화면이 스스로 실측해 보여 줍니다.</span><span class="i-en">Upload a spreadsheet and rules R1–R13 run inside the browser; the reasoning and the documents a reviewer signs come out on the same screen. <b>Nothing is transmitted</b> — and the screen measures that claim in front of you instead of asking you to trust it.</span></p>
+          <div class="plate-links">
+            <a class="chip-link" href="https://kofiu.archives.ai.kr/harness/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              <span class="i-ko">하네스 열기</span><span class="i-en">Open the harness</span>
+            </a>
+            <a class="chip-link" href="assets/arch/plate-03-kofiu-harness.svg" download>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+              <span class="i-ko">SVG 원본</span><span class="i-en">SVG original</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="para-facts">
+        <li><b>417/417</b><span><span class="i-ko">회귀</span><span class="i-en">regression</span></span></li>
+        <li><b>588/588</b><span><span class="i-ko">경계 동기화</span><span class="i-en">boundary parity</span></span></li>
+        <li><b>0 bytes</b><span><span class="i-ko">외부 전송</span><span class="i-en">transmitted</span></span></li>
+        <li><b>52 → 23</b><span><span class="i-ko">표본 → 경보</span><span class="i-en">sample → alerts</span></span></li>
+      </ul>
+
+      <figure class="plate-fig">
+        <button type="button" class="zoom-btn" data-plate="2"
+          aria-label="도판 03 확대 보기">
+          <img src="assets/arch/plate-03-kofiu-harness.webp" width="1600" height="1436" decoding="async"
+            alt="kofiu-harness 구조도 — 네 화면, 판정 엔진 네 단계와 되돌림, 규칙·법령, 산출물, 0바이트 경계, 배포와 게이트가 여섯 층으로 놓여 있다."
+            data-alt-ko="kofiu-harness 구조도 — 네 화면, 판정 엔진 네 단계와 되돌림, 규칙·법령, 산출물, 0바이트 경계, 배포와 게이트가 여섯 층으로 놓여 있다."
+            data-alt-en="kofiu-harness architecture: four screens, a four-step verdict engine with a loop, rules and statutes, deliverables, the zero-byte boundary, and deployment and gates, in six layers.">
+          <span class="zoom-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="i-ko">확대</span><span class="i-en">Zoom</span></span>
+        </button>
+        <figcaption><span class="i-ko">누르면 원본 해상도로 열립니다 · 화면용 WebP 1600×1436 · 확대용 PNG 2880×2585(2배) · 기준 2026-12-08 실측</span><span class="i-en">Press to open at full resolution · WebP 1600×1436 on the page · PNG 2880×2585 (2×) for zoom · measured 8 Dec 2026</span></figcaption>
+      </figure>
+
+      <div class="layers">
+        <h3><span class="i-ko">계층별 핵심 수치</span><span class="i-en">Layer by layer</span></h3>
+        <p class="layers-note"><span class="i-ko">화면에서 경계까지 여섯 층입니다.</span><span class="i-en">Six layers, from screen to boundary.</span></p>
+        <dl>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">①</span><span class="i-ko">표면 4화면</span><span class="i-en">Four screens</span></dt>
+            <dd><span class="i-ko">무전송 분석기 <code>#analyzer</code>(v12 · 3단 민감도 · 6기관 통합 시연) · 0B 마스킹기 <code>#masker</code> · 강연자 콘솔 <code>/presenter/</code> · 퀴즈·확인서 <code>/quiz/</code> — 모두 정적 파일입니다.</span><span class="i-en">The non-transmitting analyzer <code>#analyzer</code> (v12, three sensitivity levels, six agencies), the 0-byte masker <code>#masker</code>, the presenter console <code>/presenter/</code> and the quiz and certificate screen <code>/quiz/</code> — all static files.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">②</span><span class="i-ko">판정 엔진</span><span class="i-en">Verdict engine</span></dt>
+            <dd><span class="i-ko">표 읽기 → 정규화 → R1~R13 판정 → 근거·문서, 네 단계. 되돌림이 하나 있습니다 — <b>근거 조문이 비면 판정을 다시 합니다.</b> 조항 없는 경보는 내보내지 않습니다.</span><span class="i-en">Read the table → normalise → apply R1–R13 → reason and document. There is one loop: <b>if the grounding article is empty, the verdict runs again.</b> An alert without a statute does not leave the screen.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">③</span><span class="i-ko">규칙·법령</span><span class="i-en">Rules &amp; statutes</span></dt>
+            <dd><span class="i-ko">R1~R13 · <code>detection_rules.json</code>(룰 16종 · 임계값 25개 · 3단 프리셋) · <code>kofiu_legal_db.json</code>(7대 금융법 · 63조문) · 생애주기 추적(입금 → 분산 → 출금 → 해외이전).</span><span class="i-en">R1–R13, <code>detection_rules.json</code> (16 rules, 25 thresholds, three presets), <code>kofiu_legal_db.json</code> (seven finance statutes, 63 articles) and lifecycle tracing from deposit through dispersal and withdrawal to a transfer abroad.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">④</span><span class="i-ko">산출물</span><span class="i-en">Deliverables</span></dt>
+            <dd><span class="i-ko">STR 검토 의견서 <code>.doc</code>(16KB · 조항 매칭 · 원문 실명 0) · 비식별 <code>.xlsx</code>+복원본 · 적용 계획서 68KB · 이수 확인서 A4(워드·한글·PDF) — 사람이 결재할 수 있는 형태입니다.</span><span class="i-en">An STR review opinion as <code>.doc</code> (16KB, articles matched, no real names), a de-identified <code>.xlsx</code> with its restore copy, a 68KB application plan and an A4 completion certificate in Word, Hangul and PDF — the shapes a reviewer can sign.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑤</span><span class="i-ko">0바이트 경계</span><span class="i-en">Zero-byte boundary</span></dt>
+            <dd><span class="i-ko"><code>fetch</code> · <code>XMLHttpRequest</code> · <code>sendBeacon</code> 호출 0건을 화면에서 실측해 보여 줍니다. 말로 하는 보안이 아니라, 세어서 0인 것을 확인하는 방식입니다.</span><span class="i-en">Zero calls to <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code>, measured and shown on the screen. Security stated as a count that comes out zero, not as a promise.</span></dd>
+          </div>
+          <div class="lyr">
+            <dt><span class="badge" aria-hidden="true">⑥</span><span class="i-ko">배포·게이트</span><span class="i-en">Deployment &amp; gates</span></dt>
+            <dd><span class="i-ko">ANA 스탠드얼론 ZIP 3종(2,131파일 · 60.7MiB · OS별) · Windows 네이티브 실행 · 망분리 QA 155/155 · 포털 QA 137/137. 회귀 417/417과 경계 588/588을 통과하지 못하면 배포하지 않습니다.</span><span class="i-en">Three standalone ANA archives (2,131 files, 60.7MiB, per OS), native Windows launch, 155/155 air-gap QA and 137/137 portal QA. Nothing ships without 417/417 regression and 588/588 boundary parity.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── 만든 방법 ───────────── -->
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="method-grid">
+        <div>
+          <h2 id="method-title"><span class="i-ko">도판은 손으로 그리지 않았습니다</span><span class="i-en">These plates were not drawn by hand</span></h2>
+          <p><span class="i-ko">구조도는 보기 좋으라고 있는 그림이 아닙니다. 어긋난 것을 찾아내는 도구입니다. 그래서 조판도 <b>명세 → 렌더 → 감사</b>의 세 단계를 거치게 만들었습니다.</span><span class="i-en">A diagram is not decoration; it is an instrument for finding what is out of place. So even the layout runs through three steps: <b>spec, render, audit</b>.</span></p>
+          <p><span class="i-ko">글자 폭을 실측해 줄을 바꾸고, 접힌 줄 수가 카드 높이를 정하며, 페이지 높이는 마지막 요소에서 끝납니다. 그래서 넘침·겹침·잘림이 구조적으로 생길 수 없습니다. SVG와 2배 PNG는 같은 좌표 모델을 쓰고, 같은 명세면 매번 같은 파일이 나옵니다.</span><span class="i-en">Lines break against measured glyph widths, the number of folded lines sets each card’s height, and the page ends where the last element ends — so overflow, overlap and clipping cannot structurally occur. The SVG and the 2× PNG share one coordinate model, and the same spec produces byte-identical files every time.</span></p>
+          <p><span class="i-ko">감사는 20항목입니다 — 글자 넘침 1px, 겹침, 상자 이탈, 폰트에 없는 글자(□), 보이지 않는 글자, 잘린 테두리, 허공을 가리키는 화살표까지 잡습니다. 시험은 결함 17건을 일부러 만들어 그 검사만 실패하는지 확인했고, 37건이 모두 통과합니다.</span><span class="i-en">The audit has twenty checks: a single pixel of overflow, overlaps, text escaping its box, glyphs missing from the font, invisible text, clipped borders, arrows pointing at nothing. The test suite deliberately breaks seventeen things to prove each check fails alone — and all thirty-seven assertions pass.</span></p>
+          <ul class="method-facts">
+            <li>20/20 × 5</li>
+            <li>37/37 PASS</li>
+            <li><span class="i-ko">결정론 렌더</span><span class="i-en">deterministic render</span></li>
+            <li><span class="i-ko">외부 요청 0</span><span class="i-en">0 external calls</span></li>
+          </ul>
+        </div>
+        <ol class="method-steps">
+          <li>
+            <b><span class="i-ko">명세 — 다섯 키</span><span class="i-en">Spec — five keys</span></b>
+            <span><span class="i-ko"><code>layers</code> · <code>nodes</code> · <code>flows</code> · <code>metrics</code> · <code>footer</code>. 층·카드·화살표·지표·출처만 적으면 조판은 엔진이 정합니다.</span><span class="i-en"><code>layers</code>, <code>nodes</code>, <code>flows</code>, <code>metrics</code>, <code>footer</code>. Describe layers, cards, arrows, figures and sources; the engine owns the layout.</span></span>
+          </li>
+          <li>
+            <b><span class="i-ko">렌더 — 실측 조판</span><span class="i-en">Render — measured typesetting</span></b>
+            <span><span class="i-ko">일곱 가지 층 모양(줄·격자·연쇄·목록·배너·주석·분할)으로 SVG와 2배 PNG를 같은 좌표로 뽑습니다.</span><span class="i-en">Seven layer shapes (row, grid, chain, list, pill, note, split) produce an SVG and a 2× PNG from one coordinate model.</span></span>
+          </li>
+          <li>
+            <b><span class="i-ko">감사 — 통과해야 씁니다</span><span class="i-en">Audit — nothing is used until it passes</span></b>
+            <span><span class="i-ko">20항목 게이트를 통과한 도판만 페이지에 올립니다. 세 도판 모두 20/20입니다.</span><span class="i-en">Only plates that clear all twenty checks go on the page. All three here score 20/20.</span></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="arch-cta" aria-labelledby="cta-title">
+      <div>
+        <h2 id="cta-title"><span class="i-ko">이런 구조를 함께 만들 사람을 찾고 있습니다.</span><span class="i-en">Looking for people to build structures like this together.</span></h2>
+        <p><span class="i-ko">기록관리 현장의 문제를 AI로 풀고, 그 결과를 시험 수치로 증명하는 일 — 강의·자문·구축 모두 이 방식으로 합니다.</span><span class="i-en">Solving records-management problems with AI and proving the result with test figures — in talks, advice and build work alike.</span></p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-gold" href="index.html#contact"><span class="i-ko">의뢰하기</span><span class="i-en">Enquire</span></a>
+        <a class="btn btn-line" href="hub/"><span class="i-ko">제품군 218점</span><span class="i-en">All 218 works</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><span class="i-ko">송</span><span class="i-en">S</span></span>
+      <div><b><span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span></b><p><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea · AI</span></p></div>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:warpies@gmail.com">warpies@gmail.com</a>
+      <a href="https://github.com/changgi" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html"><span class="i-ko">전시장 218점</span><span class="i-en">Gallery</span></a>
+      <a href="hub/"><span class="i-ko">제품군 허브</span><span class="i-en">Suite hub</span></a>
+      <a href="architecture.html" aria-current="page"><span class="i-ko">구조도 3장</span><span class="i-en">Architecture</span></a>
+      <a href="books-exhibition.html"><span class="i-ko">저서 특별전</span><span class="i-en">Book exhibition</span></a>
+      <a href="gallery.html"><span class="i-ko">증빙 갤러리</span><span class="i-en">Evidence gallery</span></a>
+      <a href="retro-2026.html"><span class="i-ko">2026 회고 티켓</span><span class="i-en">2026 Retro Ticket</span></a>
+      <a href="assets/송창기_이력서_20261210.pdf" download="송창기_이력서_20261210.pdf"><span class="i-ko">이력서 PDF</span><span class="i-en">Résumé PDF</span></a>
+    </div>
+    <div class="foot-source">
+      <b><span class="i-ko">출처 · 갱신</span><span class="i-en">Sources</span></b>
+      <span><span class="i-ko">각 저장소의 시험·측정 결과 — archive-tools MCP v1.3.1(2026-12-10) · 전시장 218점(2026-12-10) · kofiu-harness(2026-12-08)</span><span class="i-en">Each repository’s own tests — archive-tools MCP v1.3.1 (10 Dec 2026), the gallery (10 Dec 2026), kofiu-harness (8 Dec 2026)</span></span>
+      <span><span class="i-ko">버전 v2026.12.11 · 최종 갱신 2026-12-11</span><span class="i-en">Version v2026.12.11 · updated 11 Dec 2026</span></span>
+    </div>
+    <p class="foot-legal">© 2026 <span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span> · changgi.archives.ai.kr — <span class="i-ko">이 페이지의 수치는 각 저장소의 시험·측정 결과입니다.</span><span class="i-en">Every figure comes from the repositories’ own tests.</span></p>
+  </div>
+</footer>
+
+<dialog class="lb" id="plateDialog" aria-labelledby="lbTitle">
+  <div class="lb-bar">
+    <p class="lb-title" id="lbTitle">—</p>
+    <div class="lb-tools">
+      <button class="lb-btn" type="button" data-z="out" aria-label="축소"><span aria-hidden="true">−</span><span class="i-ko">축소</span><span class="i-en">Out</span></button>
+      <button class="lb-btn" type="button" data-z="fit" aria-label="맞춤"><span class="i-ko">맞춤</span><span class="i-en">Fit</span></button>
+      <button class="lb-btn" type="button" data-z="in" aria-label="확대"><span aria-hidden="true">+</span><span class="i-ko">확대</span><span class="i-en">In</span></button>
+      <a class="lb-btn" id="lbSvg" href="assets/arch/plate-01-archive-tools-mcp.svg" download>
+        <span class="i-ko">SVG</span><span class="i-en">SVG</span>
+      </a>
+      <button class="lb-btn" type="button" data-close id="lbClose" autofocus>
+        <span class="i-ko">닫기</span><span class="i-en">Close</span>
+      </button>
+    </div>
+  </div>
+  <div class="lb-body" id="lbBody">
+    <img id="lbImg" src="assets/arch/plate-01-archive-tools-mcp.png" width="1280" height="1024" alt="">
+  </div>
+  <p class="lb-hint">
+    <span><span class="i-ko">확대·축소는 브라우저 확대가 아니라 원본 해상도로 다시 그립니다. <kbd>Esc</kbd> 닫기 · <kbd>←</kbd> <kbd>→</kbd> 도판 이동 · <kbd>+</kbd> <kbd>−</kbd> 배율</span><span class="i-en">Zoom re-renders at the original resolution, not the browser’s. <kbd>Esc</kbd> closes · <kbd>←</kbd> <kbd>→</kbd> move between plates · <kbd>+</kbd> <kbd>−</kbd> zoom</span></span>
+    <span id="lbScale">100%</span>
+  </p>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var PLATES = [
+    { src: 'assets/arch/plate-01-archive-tools-mcp.png', svg: 'assets/arch/plate-01-archive-tools-mcp.svg',
+      w: 1280, h: 1024, ko: '도판 01 — archive-tools MCP v1.3.1', en: 'Plate 01 — archive-tools MCP v1.3.1' },
+    { src: 'assets/arch/plate-02-changgi-portfolio-218.png', svg: 'assets/arch/plate-02-changgi-portfolio-218.svg',
+      w: 2880, h: 2407, ko: '도판 02 — changgi.archives.ai.kr 218점', en: 'Plate 02 — changgi.archives.ai.kr, 218 works' },
+    { src: 'assets/arch/plate-03-kofiu-harness.png', svg: 'assets/arch/plate-03-kofiu-harness.svg',
+      w: 2880, h: 2585, ko: '도판 03 — kofiu-harness', en: 'Plate 03 — kofiu-harness' }
+  ];
+  var STEPS = [100, 150, 200, 300, 400];
+  var idx = 0, zoom = 0;
+
+  function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'ko'; }
+
+  /* 언어 — 표시 전환과 함께 alt·제목·버튼 이름도 같은 말로 바꾼다 */
+  function applyLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('[data-alt-' + l + ']').forEach(function (img) {
+      img.setAttribute('alt', img.getAttribute('data-alt-' + l));
+    });
+    document.querySelectorAll('[data-lang-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-set') === l));
+    });
+    if (dialog && dialog.open) paint();
+    try { localStorage.setItem('song-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang-set');
+      applyLang(l);
+      try {
+        var u = new URL(location.href);
+        if (l === 'en') { u.searchParams.set('lang', 'en'); } else { u.searchParams.delete('lang'); }
+        history.replaceState(null, '', u);
+      } catch (e) {}
+    });
+  });
+  applyLang(lang());
+
+  /* 테마 — index.html과 같은 저장 키를 쓴다 */
+  var tBtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (tBtn) {
+      tBtn.setAttribute('aria-pressed', String(t === 'light'));
+      tBtn.setAttribute('aria-label', t === 'light' ? '어두운 화면으로 전환' : '밝은 화면으로 전환');
+    }
+    try { localStorage.setItem('song-theme', t); } catch (e) {}
+  }
+  if (tBtn) {
+    tBtn.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  }
+
+  /* 확대 창 */
+  var dialog = document.getElementById('plateDialog');
+  var img = document.getElementById('lbImg');
+  var body = document.getElementById('lbBody');
+  var title = document.getElementById('lbTitle');
+  var svgLink = document.getElementById('lbSvg');
+  var scaleOut = document.getElementById('lbScale');
+  var opener = null;
+
+  function paint() {
+    var p = PLATES[idx];
+    img.src = p.src;
+    img.setAttribute('width', String(p.w));
+    img.setAttribute('height', String(p.h));
+    var main = document.querySelectorAll('.zoom-btn img')[idx];
+    img.alt = main ? main.getAttribute('alt') : '';
+    title.textContent = p[lang()];
+    svgLink.setAttribute('href', p.svg);
+    svgLink.setAttribute('download', p.svg.split('/').pop());
+    scaleOut.textContent = STEPS[zoom] + '%';
+    img.style.width = STEPS[zoom] + '%';
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+  }
+  function open(i) {
+    opener = document.activeElement;
+    idx = i; zoom = 0;
+    paint();
+    dialog.showModal();
+  }
+  function close() {
+    dialog.close();
+  }
+  document.querySelectorAll('.zoom-btn').forEach(function (b) {
+    b.addEventListener('click', function () { open(Number(b.getAttribute('data-plate')) || 0); });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+  dialog.addEventListener('close', function () {
+    img.removeAttribute('src');
+    if (opener && opener.focus) { opener.focus(); }
+  });
+  document.querySelectorAll('[data-z]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = b.getAttribute('data-z');
+      if (d === 'in') zoom = Math.min(STEPS.length - 1, zoom + 1);
+      else if (d === 'out') zoom = Math.max(0, zoom - 1);
+      else zoom = 0;
+      paint();
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
+  dialog.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      var n = e.key === 'ArrowRight' ? 1 : -1;
+      idx = (idx + n + PLATES.length) % PLATES.length;
+      zoom = 0; paint(); e.preventDefault();
+    } else if (e.key === '+' || e.key === '=') {
+      zoom = Math.min(STEPS.length - 1, zoom + 1); paint(); e.preventDefault();
+    } else if (e.key === '-' || e.key === '_') {
+      zoom = Math.max(0, zoom - 1); paint(); e.preventDefault();
+    } else if (e.key === 'Home') {
+      zoom = 0; paint(); e.preventDefault();
+    }
+  });
+
+  /* 이미지가 늦게 도착해도 자리를 미리 잡아 둔다(CLS 0) */
+  document.querySelectorAll('.zoom-btn img').forEach(function (im) {
+    im.addEventListener('error', function () {
+      im.closest('.zoom-btn').setAttribute('data-broken', '1');
+    });
+  });
+})();
+</script>
+</body>
+</html>
