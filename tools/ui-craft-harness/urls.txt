@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 184개 라이브 주소
+# changgi.archives.ai.kr 전시장 186개 라이브 주소
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -187,3 +187,5 @@
 182 https://changgi.github.io/honorline/                     # honorline (12.10 추가)
 183 https://changgi.github.io/giftgate/                      # giftgate (12.10 추가)
 184 https://changgi.github.io/cardline/                      # cardline (12.10 추가)
+185 https://changgi.github.io/policyfile/                    # policyfile (12.10 추가)
+186 https://changgi.github.io/dueline/                       # dueline (12.10 추가)

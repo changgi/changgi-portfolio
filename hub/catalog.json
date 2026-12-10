@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 184점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 186점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6604,6 +6604,90 @@
    },
    "nav_ko": "업무추진비·법인카드 집행·분할/중복/심야/부적정업종 점검",
    "nav_en": "corporate card spending",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "policyfile",
+   "title": {
+    "ko": "Policyfile — 정책은 이름으로 남는다",
+    "en": "Policyfile — a policy stays by its name"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/policyfile/",
+   "repo": "changgi/policyfile",
+   "summary": {
+    "ko": "정책실명제 관리 대장을 실명·근거·대상·결정·일지·점검·성과·공개에 견줘 정책별로 짚는다.",
+    "en": "Checks a policy-file ledger on names, basis, decision, journal, checks, results and disclosure."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 33
+   },
+   "evidence": {
+    "tests": "vitest — 33 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 79.6 B(15건·22열·지적 25, 높음 10·보통 11·낮음 4, 부적정 6) · 기준안 9건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "정책실명제 대장 점검·책임관/일지/성과/공개 판정",
+   "nav_en": "policy file ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "dueline",
+   "title": {
+    "ko": "Dueline — 이 고지서, 납기 안인가",
+    "en": "Dueline — is this notice inside its due date?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/dueline/",
+   "repo": "changgi/dueline",
+   "summary": {
+    "ko": "세외수입 부과·징수 대장을 근거·산정·고지·납기·체납·유예·결손·대사에 견줘 징수율까지 보여 준다.",
+    "en": "Checks a non-tax revenue ledger on basis, arithmetic, notice, due date, arrears, deferral and reconciliation."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 33
+   },
+   "evidence": {
+    "tests": "vitest — 33 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 80.8 B(17건·19열·지적 26, 높음 12·보통 9·낮음 5, 징수율 70.5%) · 기준안 9건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "세외수입 부과·고지·납기·체납·결손·수납 대사 점검",
+   "nav_en": "non-tax revenue ledger",
    "updated": "2026-12-10"
   }
  ]
