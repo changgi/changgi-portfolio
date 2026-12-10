@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <ns0:defs>
+    <ns0:marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <ns0:path d="M0,0 L8,3 L0,6 Z" fill="#58a6ff" />
+    </ns0:marker>
+    <ns0:marker id="arrowG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <ns0:path d="M0,0 L8,3 L0,6 Z" fill="#3fb950" />
+    </ns0:marker>
+    <ns0:marker id="arrowR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <ns0:path d="M0,0 L8,3 L0,6 Z" fill="#f85149" />
+    </ns0:marker>
+  </ns0:defs>
+
+  <ns0:rect width="1280" height="1024" fill="#0b1017" />
+  <ns0:text x="40" y="52" fill="#e6edf3" font-size="26" font-weight="700">archive-tools MCP v1.3.1 — skills, scripts and harness as one structure</ns0:text>
+  <ns0:text x="40" y="80" fill="#8b949e" font-size="14">One definition (12 skills · 8 scripts · harness of 8 steps / 3 gates) shared by three entrances · 16 tools (Vercel) / 13 (platform v130)</ns0:text>
+
+  
+  <ns0:text x="40" y="120" fill="#58a6ff" font-size="13" font-weight="700">① Execution entrances</ns0:text>
+  <ns0:g>
+    <ns0:rect x="40" y="132" width="360" height="66" rx="8" fill="#131a24" stroke="#1f6feb" />
+    <ns0:text x="58" y="158" fill="#e6edf3" font-size="14" font-weight="700">Vercel /api/mcp</ns0:text>
+    <ns0:text x="58" y="180" fill="#8b949e" font-size="11">route.js · mcp-handler · 16 tools · 16 prompts · 4 resources</ns0:text>
+
+    <ns0:rect x="420" y="132" width="360" height="66" rx="8" fill="#131a24" stroke="#1f6feb" />
+    <ns0:text x="438" y="158" fill="#e6edf3" font-size="14" font-weight="700">Platform v130 container /mcp</ns0:text>
+    <ns0:text x="438" y="180" fill="#8b949e" font-size="12">server.mjs (node:http) · instant snapshot · 13 tools</ns0:text>
+
+    <ns0:rect x="800" y="132" width="440" height="66" rx="8" fill="#131a24" stroke="#30363d" />
+    <ns0:text x="818" y="158" fill="#e6edf3" font-size="14" font-weight="700">Local dev · CI</ns0:text>
+    <ns0:text x="818" y="180" fill="#8b949e" font-size="12">next start · local-mcp-server.mjs · 60 checks</ns0:text>
+  </ns0:g>
+  <ns0:line x1="640" y1="198" x2="640" y2="226" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <ns0:rect x="140" y="228" width="1000" height="44" rx="8" fill="#0d1d33" stroke="#1f6feb" />
+  <ns0:text x="640" y="256" fill="#79c0ff" font-size="13" text-anchor="middle" font-weight="700">Registration contract — registerLayers(server): three layers on one server.tool wrapper (readOnly · idempotent · 24KB · deterministic)</ns0:text>
+  <ns0:line x1="640" y1="272" x2="640" y2="296" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <ns0:rect x="40" y="298" width="1200" height="196" rx="10" fill="#101a17" stroke="#2ea043" />
+  <ns0:text x="60" y="326" fill="#3fb950" font-size="15" font-weight="700">② Harness layer — mcp/harness (engine · batch · gate · register · selftest)</ns0:text>
+  <ns0:text x="60" y="348" fill="#8b949e" font-size="12">curation_harness — no step can be skipped, and a verdict is complete only after all three gates pass. Tool coverage is printed as a table every time.</ns0:text>
+
+  <ns0:g font-size="12" fill="#e6edf3" text-anchor="middle">
+    <ns0:g>
+      <ns0:rect x="60" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="124" y="391">Plan</ns0:text>
+      <ns0:rect x="204" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="268" y="391">Search</ns0:text>
+      <ns0:rect x="348" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="412" y="391">Expertise</ns0:text>
+      <ns0:rect x="492" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="556" y="391">Gaps</ns0:text>
+      <ns0:rect x="636" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="700" y="391">Script</ns0:text>
+      <ns0:rect x="780" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="844" y="391">Evidence</ns0:text>
+      <ns0:rect x="924" y="366" width="128" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="988" y="391">Gate</ns0:text>
+      <ns0:rect x="1068" y="366" width="152" height="40" rx="6" fill="#132a1c" stroke="#2ea043" /><ns0:text x="1144" y="391">Notice</ns0:text>
+    </ns0:g>
+  </ns0:g>
+  <ns0:g stroke="#2ea043" stroke-width="1.5" marker-end="url(#arrowG)">
+    <ns0:line x1="188" y1="386" x2="202" y2="386" /><ns0:line x1="332" y1="386" x2="346" y2="386" /><ns0:line x1="476" y1="386" x2="490" y2="386" />
+    <ns0:line x1="620" y1="386" x2="634" y2="386" /><ns0:line x1="764" y1="386" x2="778" y2="386" /><ns0:line x1="908" y1="386" x2="922" y2="386" />
+    <ns0:line x1="1052" y1="386" x2="1066" y2="386" />
+  </ns0:g>
+
+  
+  <ns0:g>
+    <ns0:rect x="60" y="420" width="380" height="58" rx="6" fill="#1a1410" stroke="#d29922" />
+    <ns0:text x="74" y="442" fill="#d29922" font-size="12" font-weight="700">Evidence gate</ns0:text>
+    <ns0:text x="74" y="462" fill="#c9d1d9" font-size="11">Rule IDs · corpus snippets · every quote re-checked (0 failures)</ns0:text>
+
+    <ns0:rect x="458" y="420" width="380" height="58" rx="6" fill="#1a1410" stroke="#d29922" />
+    <ns0:text x="472" y="442" fill="#d29922" font-size="12" font-weight="700">Hallucination gate</ns0:text>
+    <ns0:text x="472" y="462" fill="#c9d1d9" font-size="11">Every glyph of the report inside the dataset (44,093) — 0 outside</ns0:text>
+
+    <ns0:rect x="856" y="420" width="364" height="58" rx="6" fill="#241011" stroke="#f85149" />
+    <ns0:text x="870" y="442" fill="#f85149" font-size="12" font-weight="700">Safety gate (AI Safe Evaluator)</ns0:text>
+    <ns0:text x="870" y="462" fill="#c9d1d9" font-size="11">0 hex-64 · 0 reflected input · 0 sensitive patterns · 0 role marks</ns0:text>
+  </ns0:g>
+
+  
+  <ns0:rect x="40" y="512" width="590" height="214" rx="10" fill="#0f1622" stroke="#1f6feb" />
+  <ns0:text x="60" y="540" fill="#58a6ff" font-size="15" font-weight="700">③ Skill layer — mcp/skills/index.mjs (12)</ns0:text>
+  <ns0:text x="60" y="562" fill="#8b949e" font-size="11">Six fields: when · input · tool chain · output · prohibitions · self-check → curation_skill · prompt skill-&lt;id&gt;</ns0:text>
+  <ns0:g font-size="12" fill="#c9d1d9">
+    <ns0:g>
+      <ns0:rect x="60" y="578" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="72" y="598">doc-read — read, translate</ns0:text>
+      <ns0:rect x="248" y="578" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="260" y="598">lacuna-restore — □ restore</ns0:text>
+      <ns0:rect x="436" y="578" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="448" y="598">exhibit-plan — exhibition</ns0:text>
+      <ns0:rect x="60" y="616" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="72" y="636">lesson-plan — lesson</ns0:text>
+      <ns0:rect x="248" y="616" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="260" y="636">rights-check — rights</ns0:text>
+      <ns0:rect x="436" y="616" width="176" height="30" rx="5" fill="#111b2b" stroke="#30363d" /><ns0:text x="448" y="636">cross-check — collation</ns0:text>
+      <ns0:rect x="60" y="654" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="72" y="674">docent_script — docent</ns0:text>
+      <ns0:rect x="248" y="654" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="260" y="674">academic_citation — cite</ns0:text>
+      <ns0:rect x="436" y="654" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="448" y="674">bilingual_edition — parallel</ns0:text>
+      <ns0:rect x="60" y="692" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="72" y="712">quiz_worksheet — quiz</ns0:text>
+      <ns0:rect x="248" y="692" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="260" y="712">rights_clearance_letter</ns0:text>
+      <ns0:rect x="436" y="692" width="176" height="30" rx="5" fill="#0d1d33" stroke="#1f6feb" /><ns0:text x="448" y="712">timeline_chronology</ns0:text>
+    </ns0:g>
+  </ns0:g>
+  <ns0:text x="60" y="744" fill="#6e7681" font-size="11">Bold outline = the 6 added in v1.3.1</ns0:text>
+  <ns0:line x1="340" y1="726" x2="340" y2="756" stroke="#1f6feb" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <ns0:rect x="650" y="512" width="590" height="214" rx="10" fill="#12121c" stroke="#8957e5" />
+  <ns0:text x="670" y="540" fill="#a371f7" font-size="15" font-weight="700">④ Script layer — mcp/scripts/ops (8)</ns0:text>
+  <ns0:text x="670" y="562" fill="#8b949e" font-size="11">Pure functions · same input → same output · tool (curation_script), harness and CLI share one code</ns0:text>
+  <ns0:g font-size="12" fill="#c9d1d9">
+    <ns0:g>
+      <ns0:rect x="670" y="578" width="270" height="30" rx="5" fill="#171223" stroke="#30363d" /><ns0:text x="682" y="598">normalize — Hanja readings</ns0:text>
+      <ns0:rect x="952" y="578" width="270" height="30" rx="5" fill="#171223" stroke="#30363d" /><ns0:text x="964" y="598">score — cross-scoring (8 ch.)</ns0:text>
+      <ns0:rect x="670" y="616" width="270" height="30" rx="5" fill="#171223" stroke="#30363d" /><ns0:text x="682" y="636">cite — 5 citation fields</ns0:text>
+      <ns0:rect x="952" y="616" width="270" height="30" rx="5" fill="#171223" stroke="#30363d" /><ns0:text x="964" y="636">provenance — IIIF · RIS</ns0:text>
+      <ns0:rect x="670" y="654" width="270" height="30" rx="5" fill="#1b1230" stroke="#8957e5" /><ns0:text x="682" y="674">era_calendar_convert — era↔CE</ns0:text>
+      <ns0:rect x="952" y="654" width="270" height="30" rx="5" fill="#1b1230" stroke="#8957e5" /><ns0:text x="964" y="674">entity_alias_normalize — aliases</ns0:text>
+      <ns0:rect x="670" y="692" width="270" height="30" rx="5" fill="#1b1230" stroke="#8957e5" /><ns0:text x="682" y="712">multi_doc_cross_check — collation</ns0:text>
+      <ns0:rect x="952" y="692" width="270" height="30" rx="5" fill="#1b1230" stroke="#8957e5" /><ns0:text x="964" y="712">export_bundle_check — export</ns0:text>
+    </ns0:g>
+  </ns0:g>
+  <ns0:text x="670" y="744" fill="#6e7681" font-size="11">Violet outline = the 4 added in v1.3.1</ns0:text>
+  <ns0:line x1="985" y1="726" x2="985" y2="756" stroke="#8957e5" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <ns0:rect x="40" y="756" width="1200" height="74" rx="10" fill="#0f1a24" stroke="#1f6feb" />
+  <ns0:text x="60" y="782" fill="#58a6ff" font-size="14" font-weight="700">⑤ Batch mode — mode="batch_synthesis" · "exhibition_pack"</ns0:text>
+  <ns0:text x="60" y="804" fill="#c9d1d9" font-size="12">2–8 documents → per-document reading, gaps, citations and sources → synthesis (shared people · holders · types · <ns0:tspan fill="#3fb950" font-weight="700">evidence density</ns0:tspan>)</ns0:text>
+
+  
+  <ns0:text x="60" y="822.0" fill="#c9d1d9" font-size="12">→ exhibition pack (outline · docent draft · timeline · rights · export check) · fallback log · timing in meta</ns0:text><ns0:rect x="40" y="846" width="700" height="118" rx="10" fill="#101820" stroke="#30363d" />
+  <ns0:text x="60" y="872" fill="#e6edf3" font-size="14" font-weight="700">⑥ Base tools 13 + layer tools 3 = 16</ns0:text>
+  <ns0:text x="60" y="896" fill="#8b949e" font-size="11">curation_search · curation_item · curation_episode · curation_people · curation_timeline · curation_quotes · doc_type</ns0:text>
+  <ns0:text x="60" y="914" fill="#8b949e" font-size="11.5">curation_lacuna · curation_stats · aks_catalog · aks_find · aks_manifest · health</ns0:text>
+  <ns0:text x="60" y="930.0" fill="#8b949e" font-size="11.5">+ curation_skill · curation_script · curation_harness</ns0:text><ns0:text x="60" y="952" fill="#6e7681" font-size="11">The platform build (v130) drops the three aks_* tools — 13 tools, coverage shown as 10/10</ns0:text>
+
+  <ns0:rect x="760" y="846" width="480" height="118" rx="10" fill="#101820" stroke="#30363d" />
+  <ns0:text x="780" y="872" fill="#e6edf3" font-size="14" font-weight="700">⑦ Data — “One Old Document”</ns0:text>
+  <ns0:text x="780" y="896" fill="#8b949e" font-size="11">200 volumes · 726 records · 131 holders · 763 citations · 258 people · 44,093 Hanja</ns0:text>
+  <ns0:text x="780" y="914" fill="#8b949e" font-size="11.5">archive.aks.ac.kr, live — three aks_* tools (remote=true)</ns0:text>
+  <ns0:text x="780" y="938" fill="#6e7681" font-size="11">Read only · original □ immutable · unreviewed docs marked “draft before collation”</ns0:text>
+
+  
+  <ns0:rect x="40" y="972" width="1200" height="0" fill="none" />
+  <ns0:text x="40" y="1004" fill="#3fb950" font-size="12.5" font-weight="700">Verified — selftest 100/100 · golden 30/30 · ci-verify 60/60 · verify_endpoint 60/60 (node:http · next start) · live v1.3.1, 16 tools · platform v130, 13 tools, 0 reflection</ns0:text>
+</ns0:svg>

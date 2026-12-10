@@ -20,8 +20,8 @@ assets/books.css           미리보기 전용 스타일 — 전시장 토큰 �
 assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코디언(한 번에 한 권) · 넓은 화면에서 첫 권 차례 펼침
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 다크 네이비 섹션 표지 01~04 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 금박 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
-architecture.html          세 하네스 구조 도판 3장 — archive-tools MCP v1.3.1 · 218점 전시장 · kofiu-harness · 계층별 실측 요약 · 누르면 원본 해상도로 열리는 확대 창(dialog, 100~400%·← →·Esc) · KO/EN 전환 · 외부 요청 0
-assets/arch/*              도판 원본 — 확대용 2배 PNG · 벡터 SVG · 화면용 1600px WebP(같은 그림 세 벌, 총 1.1MB)
+architecture.html          세 하네스 구조 도판 3장 — archive-tools MCP v1.3.1 · 218점 전시장 · kofiu-harness · 계층별 실측 요약 · 누르면 원본 해상도로 열리는 확대 창(dialog, 100~400%·← →·Esc) · KO/EN 전환(영어는 도판 그림·SVG까지 영어판으로 바뀜) · 외부 요청 0
+assets/arch/*              도판 원본 — 확대용 2배 PNG · 벡터 SVG · 화면용 WebP(같은 그림 여섯 벌 KO/EN, 총 2.8MB · 영어판은 `-en` 접미사)
 assets/retro.css            티켓 롤 전용 스타일 — 금박 티켓 판(종이 그라데이션+한 줄기 광택) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
 tools/retro-2026/build.py   retro-2026.html 생성기 — 한·영 두 벌 문장 · 월별 기록은 커밋·저장소 메타데이터·공개 행사 안내에서만 채운다(빈 달은 비움)

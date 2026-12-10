@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1221.1" viewBox="0 0 1440 1221.1" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="arrow0" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1f6feb"/></marker>
+    <marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2ea043"/></marker>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#30363d"/></marker>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8957e5"/></marker>
+  </defs>
+  <rect width="1440" height="1221.1" fill="#0d1117"/>
+  <rect x="44" y="157.5" width="1352" height="239.4" rx="12" fill="#0d1729" stroke="#1f6feb" stroke-width="1"/>
+  <rect x="44" y="424.9" width="1352" height="176.4" rx="12" fill="#12101d" stroke="#8957e5" stroke-width="1"/>
+  <rect x="44" y="629.3" width="1352" height="104.2" rx="12" fill="#0f1a15" stroke="#2ea043" stroke-width="1"/>
+  <rect x="44" y="761.5" width="1352" height="59.5" rx="12" fill="#0d1729" stroke="#1f6feb" stroke-width="1"/>
+  <rect x="44" y="849" width="666" height="259" rx="12" fill="#101820" stroke="#30363d" stroke-width="1"/>
+  <rect x="730" y="849" width="666" height="259" rx="12" fill="#101820" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="232.1" width="316" height="64.4" rx="8" fill="#16233a" stroke="#1f6feb" stroke-width="1.5"/>
+  <rect x="396" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="728" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1060" y="232.1" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="396" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="728" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1060" y="312.5" width="316" height="64.4" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="64" y="499.5" width="249.6" height="81.8" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="329.6" y="499.5" width="249.6" height="81.8" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="595.2" y="499.5" width="249.6" height="81.8" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="860.8" y="499.5" width="249.6" height="81.8" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1.5"/>
+  <rect x="1126.4" y="499.5" width="249.6" height="81.8" rx="8" fill="#1f1830" stroke="#8957e5" stroke-width="1"/>
+  <rect x="64" y="681.9" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="329.6" y="681.9" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="595.2" y="681.9" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="860.8" y="681.9" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <rect x="1126.4" y="681.9" width="249.6" height="31.6" rx="8" fill="#131a24" stroke="#30363d" stroke-width="1"/>
+  <line x1="720" y1="399.9" x2="720" y2="421.9" stroke="#8957e5" stroke-width="1.5" marker-end="url(#arrow3)"/>
+  <line x1="720" y1="604.3" x2="720" y2="626.3" stroke="#2ea043" stroke-width="1.5" marker-end="url(#arrow1)"/>
+  <line x1="720" y1="736.5" x2="720" y2="758.5" stroke="#1f6feb" stroke-width="1.5" marker-end="url(#arrow0)"/>
+  <line x1="377" y1="824" x2="377" y2="846" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="44" y1="1120" x2="1396" y2="1120" stroke="#30363d" stroke-width="1"/>
+  <text x="44" y="57.1" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="page:eyebrow#0">changgi.archives.ai.kr · measured 10 Dec 2026, 218/218</text>
+  <text x="44" y="100.7" fill="#e6edf3" font-size="30" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:title#0">changgi-portfolio — how 218 works run as one system</text>
+  <text x="44" y="131.3" fill="#8b949e" font-size="14" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:subtitle#0">Not a site built separately for every screen, but one system sharing a single catalog.json and a single release gate.</text>
+  <text x="64" y="193.3" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:badge#0">①</text>
+  <text x="89" y="193.3" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:title#0">Surfaces — eight branches out of the gallery</text>
+  <text x="64" y="214.6" fill="#8b949e" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:surface:sub#0">It starts at the gallery holding every work, then branches into suites, evidence, books, the retro roll and the talk.</text>
+  <text x="78" y="259.6" fill="#e6edf3" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:exhibition:title#0">Gallery index — 218 works</text>
+  <text x="78" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:exhibition:meta#0">218 cards · suite filter · KO/EN</text>
+  <text x="410" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:hub:title#0">Hub /hub/</text>
+  <text x="410" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:hub:meta#0">hub-nav 218 entries · reads catalog.json</text>
+  <text x="742" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:gallery:title#0">Evidence gallery</text>
+  <text x="742" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:gallery:meta#0">102 credentials · lightbox</text>
+  <text x="1074" y="259.6" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:books:title#0">Books #books</text>
+  <text x="1074" y="280.8" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:books:meta#0">5 titles, 10 volumes · 794 pages · EPUB/PDF</text>
+  <text x="78" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:booksex:title#0">Book exhibition</text>
+  <text x="78" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:booksex:meta#0">3D shelf · keepsakes drawer</text>
+  <text x="410" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:retro:title#0">Retro ticket roll</text>
+  <text x="410" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:retro:meta#0">12 foil tickets · #m07 deep link</text>
+  <text x="742" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:publicax:title#0">Public AX talk</text>
+  <text x="742" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:publicax:meta#0">UC137 · A4 handout KO/EN</text>
+  <text x="1074" y="340" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:intro:title#0">Intro film, 44 s</text>
+  <text x="1074" y="361.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:intro:meta#0">range streaming · ESC · captions</text>
+  <text x="64" y="460.7" fill="#a371f7" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:badge#0">②</text>
+  <text x="89" y="460.7" fill="#a371f7" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:title#0">Five suites — their sum equals the wall, one to one</text>
+  <text x="64" y="482" fill="#8b949e" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:suites:sub#0">13 + 15 + 13 + 175 + 2 = 218. On the day a card is added, this table is edited first.</text>
+  <text x="78" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g1:title#0">G1 Discovery</text>
+  <text x="78" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g1:meta#0">13 works · search → evidence →</text>
+  <text x="78" y="565.6" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g1:meta#1">cite</text>
+  <text x="343.6" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g2:title#0">G2 Air gap</text>
+  <text x="343.6" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g2:meta#0">15 works · zero byte · audit log</text>
+  <text x="609.2" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g3:title#0">G3 Learning · media</text>
+  <text x="609.2" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g3:meta#0">13 works · deck → card → film</text>
+  <text x="874.8" y="527" fill="#e6edf3" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g4:title#0">G4 Dev utilities</text>
+  <text x="874.8" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g4:meta#0">175 works · local first · PWA</text>
+  <text x="1140.4" y="527" fill="#c9d1d9" font-size="14" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:g5:title#0">G5 Hubs</text>
+  <text x="1140.4" y="548.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:g5:meta#0">2 works · gallery · résumé</text>
+  <text x="64" y="665.1" fill="#3fb950" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:assets:badge#0">③</text>
+  <text x="89" y="665.1" fill="#3fb950" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:assets:title#0">Shared assets — moved sideways, never rebuilt</text>
+  <text x="78" y="702.4" fill="#e6edf3" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:catalog:title#0">catalog.json — one source</text>
+  <text x="343.6" y="702.4" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:gate:title#0">release_gate.py — release gate</text>
+  <text x="609.2" y="702.4" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:nav:title#0">hub-nav.js — suite navigation</text>
+  <text x="874.8" y="702.4" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:og:title#0">OG · JSON-LD · canonical</text>
+  <text x="1140.4" y="702.4" fill="#c9d1d9" font-size="12" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:koen:title#0">KO/EN · embedded fonts</text>
+  <text x="720" y="797.8" fill="#58a6ff" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" text-anchor="middle" xml:space="preserve" data-id="layer:handoff:title#0">Handoff contract — ?q= search term · ?lang= language · ?inspect= show evidence · ?format= export</text>
+  <text x="64" y="884.8" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:publish:badge#0">④</text>
+  <text x="89" y="884.8" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:publish:title#0">Publishing — one direction at a time</text>
+  <text x="64" y="916.5" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p1:title#0">Push main → Pages build</text>
+  <text x="64" y="937" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p1:meta#0">judged live only once built (CNAME + HTTPS)</text>
+  <text x="64" y="965.6" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p2:title#0">Cards · catalogue · thumbnails in step</text>
+  <text x="64" y="986.1" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p2:meta#0">218 WebP at 960×604 · urls.txt, 218 lines, no gaps</text>
+  <text x="64" y="1014.7" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p3:title#0">Résumé and career sheet rebuilt</text>
+  <text x="64" y="1035.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p3:meta#0">4 PDFs KO/EN — résumé 1 page · career 4 pages</text>
+  <text x="64" y="1063.8" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:p4:title#0">Drive and release package</text>
+  <text x="64" y="1084.3" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:p4:meta#0">swapped after an MD5 comparison</text>
+  <text x="750" y="884.8" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:verify:badge#0">⑤</text>
+  <text x="775" y="884.8" fill="#c9d1d9" font-size="15" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="layer:verify:title#0">Verification — only measured numbers</text>
+  <text x="750" y="916.5" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v1:title#0">Every URL returns 200</text>
+  <text x="750" y="937" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v1:meta#0">218/218 · 1.9 s · zero gaps, zero duplicates</text>
+  <text x="750" y="965.6" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v2:title#0">Design audit</text>
+  <text x="750" y="986.1" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v2:meta#0">7 pages × KO/EN · no overflow · no console errors</text>
+  <text x="750" y="1014.7" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v3:title#0">Release gate</text>
+  <text x="750" y="1035.2" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v3:meta#0">OG · canonical · no overflow at 390 px</text>
+  <text x="750" y="1063.8" fill="#e6edf3" font-size="13" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="node:v4:title#0">External requests</text>
+  <text x="750" y="1084.3" fill="#8b949e" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="node:v4:meta#0">fonts embedded (1,167 glyphs, woff2) — none</text>
+  <text x="44" y="1148.6" fill="#3fb950" font-size="12" font-weight="700" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="metrics:label#0">Measured —</text>
+  <text x="131" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item0#0">Works 218/218</text>
+  <text x="227" y="1148.6" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep1#0">·</text>
+  <text x="240" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item1#0">Audit 100.0 A+</text>
+  <text x="342" y="1148.6" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep2#0">·</text>
+  <text x="355" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item2#0">Catalogue 218</text>
+  <text x="451" y="1148.6" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep3#0">·</text>
+  <text x="464" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item3#0">Thumbnails 218</text>
+  <text x="566" y="1148.6" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep4#0">·</text>
+  <text x="579" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item4#0">Gaps 0</text>
+  <text x="633" y="1148.6" fill="#7d8590" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:sep5#0">·</text>
+  <text x="646" y="1148.6" fill="#3fb950" font-size="12" font-weight="400" font-family="'NanumGothicCoding','Noto Sans Mono CJK KR','DejaVu Sans Mono',monospace" xml:space="preserve" data-id="metrics:item5#0">External 0</text>
+  <text x="44" y="1173.7" fill="#7d8590" font-size="11" font-weight="400" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" xml:space="preserve" data-id="page:footer#0">Sources — changgi/changgi-portfolio main · measured live on 10 Dec 2026 (218/218 HTTP 200 · design-17, 7 pages × KO/EN, 100.0 A+).</text>
+</svg>
