@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 172점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 176점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -191,7 +191,11 @@
       ['memorymark', 'https://changgi.github.io/memorymark/', '세계기록유산 등재 후보 대장 판정', 'nomination ledger'],
       ['ocrproof', 'https://changgi.github.io/ocrproof/', '디지털화 OCR 검수 대장 판정', 'OCR inspection ledger'],
       ['cascade', 'https://changgi.github.io/cascade/', '기관 비상연락망 연락 사슬 판정', 'emergency call chain'],
-      ['perdiem', 'https://changgi.github.io/perdiem/', '출장 여비 정산 대장 판정', 'travel claim']
+      ['perdiem', 'https://changgi.github.io/perdiem/', '출장 여비 정산 대장 판정', 'travel claim'],
+      ['tenderline', 'https://changgi.github.io/tenderline/', '공공 입찰공고·개찰·낙찰 대장 판정', 'tender and award ledger'],
+      ['budgetline', 'https://changgi.github.io/budgetline/', '세출예산 편성·집행·이월·불용 대장 판정', 'budget execution ledger'],
+      ['propline', 'https://changgi.github.io/propline/', '공유재산 실태조사·대부료·변상금 판정', 'public property register'],
+      ['certline', 'https://changgi.github.io/certline/', '기록물 열람·사본·인증 발급 대장 판정', 'copy issue ledger']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
