@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 190점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 192점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6856,6 +6856,90 @@
    },
    "nav_ko": "정부포상 추천·공적심사 점검",
    "nav_en": "award recommendation ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "docket",
+   "title": {
+    "ko": "Docket — 이 소송, 기한을 넘겼나",
+    "en": "Docket — did this case pass its deadline?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/docket/",
+   "repo": "changgi/docket",
+   "summary": {
+    "ko": "소송·심판 사건대장을 등록·답변 30일·기일·증거·판결·상소 2주·확정·종결 여덟 신호에 견줘 기한이 지난 사건을 짚는다.",
+    "en": "Checks a litigation register on eight signals from the 30-day answer to the fortnight to appeal."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 21
+   },
+   "evidence": {
+    "tests": "vitest — 21 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 71.9 C(12건·22열·지적 17, 높음 5·보통 8·낮음 4) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "소송·심판 사건대장 점검",
+   "nav_en": "litigation case register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "orderline",
+   "title": {
+    "ko": "Orderline — 이 발령, 순서가 맞나",
+    "en": "Orderline — is this appointment in order?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/orderline/",
+   "repo": "changgi/orderline",
+   "summary": {
+    "ko": "인사·발령 대장을 시보 1년·6개월(휴직 제외)·정규임용·승진·전보·복직·인계 여덟 신호에 견줘 순서를 짚는다.",
+    "en": "Checks an appointments register on eight signals from probation to handover."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 22
+   },
+   "evidence": {
+    "tests": "vitest — 22 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 77.0 B(12명·22열·지적 17, 높음 9·보통 6·낮음 2) · 기준안 12명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "인사 발령대장 점검",
+   "nav_en": "appointments register",
    "updated": "2026-12-10"
   }
  ]
