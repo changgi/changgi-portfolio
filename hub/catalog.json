@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 196점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 198점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -7108,6 +7108,90 @@
    },
    "nav_ko": "시설물 안전점검 대장 점검",
    "nav_en": "facilities inspection register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "hireline",
+   "title": {
+    "ko": "Hireline — 채용은 날짜로 남는다",
+    "en": "Hireline — a hire leaves dates"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/hireline/",
+   "repo": "changgi/hireline",
+   "summary": {
+    "ko": "공개채용 대장을 여덟 신호로 견줘 공고가 늦은 줄·위원이 모자란 줄·수수료가 어긋난 줄을 행 번호로 짚는다.",
+    "en": "Weighs a recruitment register on eight signals and marks the late posting, the short panel and the wrong fee by row."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 30
+   },
+   "evidence": {
+    "tests": "vitest — 30 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 75.7 B(12건·24항목·지적 17, 높음 6·보통 7·낮음 4) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "공개채용 절차 대장 점검",
+   "nav_en": "public recruitment register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "revolvingline",
+   "title": {
+    "ko": "Revolvingline — 퇴직 뒤 3년",
+    "en": "Revolvingline — three years after retirement"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/revolvingline/",
+   "repo": "changgi/revolvingline",
+   "summary": {
+    "ko": "퇴직공직자 취업심사 대장을 여덟 신호로 견줘 3년 제한·30일 전 심사·2년 업무취급·1개월 신고를 짚는다.",
+    "en": "Weighs a post-retirement job register on eight signals: the three-year ban, prior review, restricted duties, reporting."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 30
+   },
+   "evidence": {
+    "tests": "vitest — 30 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 75.0 B(12명·18열·지적 16, 높음 6·보통 9·낮음 1) · 기준안 12명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "퇴직공직자 취업심사 대장 점검",
+   "nav_en": "post-retirement employment register",
    "updated": "2026-12-10"
   }
  ]
