@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-10의 전시장 218점·AI 자격 58건, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-10의 전시장 218점·AI 자격 59건, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -444,22 +444,22 @@ WORKS_KO = ("공개 작품 218점 — 2026-12-10 전수 HTTP 200 확인. 기록�
 WORKS_EN = ("218 public works, every address answering on 10 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 archive channels, ninety-eight judging tools (121–218) and five books (794 pages)")
 
-CRED_KO = ("AI 자격·수료 58건 (2026.12.09–10) — Microsoft Learn 배지 30(트로피 17 · 41,150 XP · 수준 7) · AWS Skill Builder 10(수료증 9) · Google Skills 8 · "
-           "Kaggle Learn 3 · Hugging Face 4(Agents Unit 1 · Agents Course Certificate of Excellence 75.0% · MCP Course Unit 1 · Unit 3 100%) · OpenAI Academy AI Foundations · Claude Academy AI Fluency · IBM SkillsBuild 「Getting Started with Generative AI」 Credly 배지(2026.12.10). "
+CRED_KO = ("AI 자격·수료 59건 (2026.12.09–10) — Microsoft Learn 배지 32(트로피 17 · 43,350 XP · 수준 7) · AWS Skill Builder 10(수료증 9) · Google Skills 8 · "
+           "Kaggle Learn 3 · Hugging Face 4(Agents Unit 1 · Agents Course Certificate of Excellence 75.0% · MCP Course Unit 1 · Unit 3 100%) · OpenAI Academy AI Foundations · Claude Academy AI Fluency · IBM SkillsBuild Credly 배지 2장 「Getting Started with Generative AI」·「AI Literacy」(2026.12.10). "
            "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle · Credly")
-CRED_EN = ("58 AI credentials (9–10 Dec 2026) — Microsoft Learn 30 badges (17 trophies, 41,150 XP, level 7) · AWS Skill Builder 10 "
-           "(9 certificates) · Google Skills 8 · Kaggle Learn 3 · Hugging Face 4 · OpenAI 1 · Claude 1 · IBM SkillsBuild 1 (Credly badge, 10 Dec 2026). "
+CRED_EN = ("59 AI credentials — Microsoft Learn 32 badges (17 trophies, 43,350 XP) · AWS Skill Builder 10 · "
+           "Google Skills 8 · Kaggle Learn 3 · Hugging Face 4 · OpenAI 1 · Claude 1 · IBM SkillsBuild 2 (Credly badges “Getting Started with Generative AI”, “AI Literacy”, 10 Dec 2026). "
            "Public verification: OpenAI, Anthropic, Google, Kaggle, Credly")
 
 CRED_TABLE = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials(13시간) · AI 비즈니스 전략가(최종평가 100) · 생성형 AI 솔루션 개발 · 프롬프트 엔지니어링 3종 · 머신러닝·AI 기초 · 기초 퀴즈 2종", "수료증 9장 · 2026.12.09"),
     ("Google Skills", "8", "생성형 AI·LLM·트랜스포머·어텐션·인코더-디코더·이미지 생성·캡셔닝·책임 있는 AI — 퀴즈 8/8 만점", "798 XP · 공개 프로필"),
-    ("Microsoft Learn", "30", "AI 네트워크 접근 · API 통합 · Static Web Apps · Terraform · App Service · Copilot Studio 연결·지속가능성 에이전트 · GitHub Copilot 에이전트 · Azure Cosmos DB · VPN·ExpressRoute · AI 인증·RBAC · AI 거버넌스·DLP · Azure ML 생성 AI", "트로피 17 · 41,150 XP · 수준 7"),
+    ("Microsoft Learn", "32", "AI 네트워크 접근 · API 통합 · Static Web Apps · Terraform · App Service · Copilot Studio 연결·지속가능성 에이전트 · GitHub Copilot 에이전트 · Azure Cosmos DB · VPN·ExpressRoute · AI 인증·RBAC · AI 거버넌스·DLP · Azure ML 생성 AI · 인공지능이란 무엇인가(12.10) · M365 Copilot 및 에이전트(12.10)", "트로피 17 · 43,350 XP · 수준 7"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "인증서 3장 · 공개 검증"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence(최종 프로젝트 75.0% · 15/20 · 리더보드 #2007) · The MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation(100%)", "인증서 4장 · 2026.12.09"),
     ("OpenAI Academy", "1", "AI Foundations — 14레슨, 평가 19/20(95%)", "공개 검증 · 2027.06까지"),
     ("Claude Academy", "1", "AI Fluency: Framework and Foundations — 4D 프레임워크, 퀴즈 10/10", "공개 검증 · 검증 코드"),
-    ("IBM SkillsBuild", "1", "Getting Started with Generative AI — 생성형 AI 기초·AI 윤리·IBM AI Risk Atlas·IBM Granite, 필수 모듈 5/5(100%), 평가 80% 이상", "Credly 공개 배지 · 2026.12.10"),
+    ("IBM SkillsBuild", "2", "Getting Started with Generative AI — 생성형 AI 기초·AI 윤리·IBM AI Risk Atlas·IBM Granite, 모듈 5/5(100%) · AI Literacy — AI 원리·개념·윤리 원칙, 모듈 4/4(100%)", "Credly 공개 배지 2장 · 2026.12.10"),
 ]
 
 
@@ -481,7 +481,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-10 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 218점·AI 자격 58건·KDP 영문 2종 출간 반영",
+            "2026-12-10 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 218점·AI 자격 59건·KDP 영문 2종 출간 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -536,18 +536,18 @@ def build_onepage(path, en):
         f, s = ("KR", 6.6)
         for ln in wrap(lab, f, s, cell - 10)[:1]:
             d.rtext(ln, cx + sw(ln, f, s) / 2, d.y - 26, f, s, MUTED)
-    d.y -= band_h + 16
+    d.y -= band_h + 13
 
     # AI 자격·수료 — 2026-12-09
     d.rect(x0, d.y - 2, CW, 0.7, fill=LINE)
     d.y -= 8
-    d.text(L("AI 자격 · 수료 58건", "58 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
-    d.rtext("2026.12.09", xr, d.y, "MONO", 6.2, MUTED)
+    d.text(L("AI 자격 · 수료 59건", "59 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
+    d.rtext("2026.12.09–10", xr, d.y, "MONO", 6.2, MUTED)
     d.y -= 9
     for ln in wrap(CRED_KO if not en else CRED_EN, "KR", 6.9, CW):
         d.text(ln, x0, d.y, "KR", 6.9, BODY)
         d.y -= 9.2
-    d.y -= 12
+    d.y -= 9
 
     # 직무경력 + 상훈
     colw = CW * 0.585
@@ -685,7 +685,7 @@ def build_onepage(path, en):
     if d.y > BOTTOM + 14:
         d.line(x0, BOTTOM + 12, xr, HAIR, 0.6)
     d.rtext(L("송창기 · 이력서 " + DATE_DOT + " · 수치는 국가기록원 인사·성과 기록과 " + DATE_WORD + " 라이브 실측값",
-              "Song Chang-gi · résumé, 9 Dec 2026 · figures from National Archives records and live measurements"),
+              "Song Chang-gi · résumé, 10 Dec 2026 · figures from National Archives records and live measurements"),
             xr, BOTTOM + 2, "KR", 6.2, MUTED)
     d.finish()
     return d
@@ -710,7 +710,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-10 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 218점·AI 자격 58건·KDP 영문 2종 출간 + 학술·강연·보도 기록 반영",
+            "2026-12-10 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 218점·AI 자격 59건·KDP 영문 2종 출간 + 학술·강연·보도 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -989,7 +989,7 @@ def build_career(path, en):
     # 12. AI 자격·수료
     d.y -= 6
     d.ensure(150)
-    d.text(L("12. AI 자격·수료 — 2026-12-09~10, 쉰여덟 건", "12. AI credentials — fifty-eight, 9–10 December 2026"), x0, d.y, "SR", 13, INK)
+    d.text(L("12. AI 자격·수료 — 2026-12-09~10, 쉰아홉 건", "12. AI credentials — fifty-nine, 9–10 December 2026"), x0, d.y, "SR", 13, INK)
     d.rtext(L("모두 본인 명의 · 무료 과정", "all in his own name · free courses"), xr, d.y, "MONO", 6.3, MUTED)
     d.y -= 8
     d.line(x0, d.y, xr, INK, 0.8)
@@ -1075,7 +1075,7 @@ def build_career(path, en):
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
                      "저서 쪽수는 2026-12-09 개정판(794쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 9 Dec 2026. "
+                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 10 Dec 2026. "
                      "Papers, talks and press are linked to DBpia, dCollection, ministry, Seoul Metropolitan Archives and newsroom originals. "
                      "Book page counts follow the 9 Dec 2026 editions (794 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
@@ -1271,7 +1271,7 @@ def build_doc_html(path, en):
         "발행 준비 — 부크크(국문·영문)와 Amazon KDP, ISBN 발급 전. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
         "In preparation with Bookk (Korean and English editions) and Amazon KDP, pre-ISBN. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
-    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~10, 쉰여덟 건", "AI credentials — fifty-eight, 9–10 December 2026") + '</h2>')
+    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~10, 쉰아홉 건", "AI credentials — fifty-nine, 9–10 December 2026") + '</h2>')
     g.append('<table><tr><th style="width:20%">' + L("기관", "Provider") + '</th><th style="width:8%">' + L("건수", "Count") + '</th><th>' + L("들은 것", "What was studied") + '</th><th style="width:22%">' + L("증빙", "Evidence") + '</th></tr>')
     for (prov, n, what, ev) in CRED_TABLE:
         g.append('<tr><td><b>' + prov + '</b></td><td style="text-align:center;color:#8a6528"><b>' + n + '</b></td><td>' + what + '</td><td class="d">' + ev + '</td></tr>')
@@ -1299,7 +1299,7 @@ def build_doc_html(path, en):
 
     g.append('<p class="note">' + L(
         "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-09 개정판(794쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 9 Dec 2026. Book page counts follow the 9 Dec 2026 editions (794 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025) and live measurements taken on 10 Dec 2026. Book page counts follow the 9 Dec 2026 editions (794 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
     g.append('</div></body></html>')
     data = "\ufeff" + "".join(g)
     path.write_text(data, encoding="utf-8")
