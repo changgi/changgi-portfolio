@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 176점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 180점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6268,6 +6268,174 @@
    },
    "nav_ko": "기록물 열람·사본·인증 발급 대장 판정",
    "nav_en": "copy issue ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "costline",
+   "title": {
+    "ko": "Costline — 그 원가계산서, 숫자가 맞나",
+    "en": "Costline — does that estimate add up?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/costline/",
+   "repo": "changgi/costline",
+   "summary": {
+    "ko": "원가계산서의 비목 산술·관리비·이윤 상한·안전관리비·부가세를 다시 계산해 어긋난 행을 짚는다.",
+    "en": "Recomputes a cost estimate — items, overhead and profit caps, safety cost, VAT — and marks the rows that miss."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 36
+   },
+   "evidence": {
+    "tests": "vitest — 36 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 82.3 B(12장·21열·지적 17, 상한 초과 2) · 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "원가계산서 검산·이윤 재료비 제외 판정",
+   "nav_en": "cost estimate check",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "untangle",
+   "title": {
+    "ko": "Untangle — 그 이해충돌, 어디서 얽혔나",
+    "en": "Untangle — where did that conflict tangle?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/untangle/",
+   "repo": "changgi/untangle",
+   "summary": {
+    "ko": "신고·회피·기관장 조치 대장에서 14·30일 기한과 회피·조치·기록의 빈 자리를 행 번호로 짚는다.",
+    "en": "Weighs a conflict register by the fourteen- and thirty-day clocks, recusal, measures and record."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 30
+   },
+   "evidence": {
+    "tests": "vitest — 30 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 78.9 B(12건·18열·지적 14, 기한 초과 5) · 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "이해충돌 신고·회피·기관장 조치 판정",
+   "nav_en": "conflict-of-interest register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "leaveline",
+   "title": {
+    "ko": "Leaveline — 그 사람, 연가가 남아 있나",
+    "en": "Leaveline — does that person still have leave?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/leaveline/",
+   "repo": "changgi/leaveline",
+   "summary": {
+    "ko": "재직기간으로 연가를 만들고 병가 60·180일과 특별휴가 상한을 견주어 초과한 사람을 짚는다.",
+    "en": "Builds leave from the service period and weighs the sick-leave limits and special-leave caps."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 22
+   },
+   "evidence": {
+    "tests": "vitest — 22 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 76.2 B(12명·20열·지적 16, 초과 사용 3) · 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "공무원 연가·병가·특별휴가 복무 대장 판정",
+   "nav_en": "leave and service register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "reprimand",
+   "title": {
+    "ko": "Reprimand — 그 징계, 절차가 서 있나",
+    "en": "Reprimand — does that sanction stand?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/reprimand/",
+   "repo": "changgi/reprimand",
+   "summary": {
+    "ko": "징계시효 10·5·3년과 정족수·의결 30·60일·처분 15일·소명서·소청 30일을 대장과 견준다.",
+    "en": "Weighs a sanction file by limitation, quorum, the decision and execution clocks, statement and appeal."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 23
+   },
+   "evidence": {
+    "tests": "vitest — 23 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 83.8 B(12건·23열·지적 14, 시효 만료 1) · 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "공무원 징계 의결·집행·시효 대장 판정",
+   "nav_en": "disciplinary register",
    "updated": "2026-12-10"
   }
  ]

@@ -195,7 +195,11 @@
       ['tenderline', 'https://changgi.github.io/tenderline/', '공공 입찰공고·개찰·낙찰 대장 판정', 'tender and award ledger'],
       ['budgetline', 'https://changgi.github.io/budgetline/', '세출예산 편성·집행·이월·불용 대장 판정', 'budget execution ledger'],
       ['propline', 'https://changgi.github.io/propline/', '공유재산 실태조사·대부료·변상금 판정', 'public property register'],
-      ['certline', 'https://changgi.github.io/certline/', '기록물 열람·사본·인증 발급 대장 판정', 'copy issue ledger']
+      ['certline', 'https://changgi.github.io/certline/', '기록물 열람·사본·인증 발급 대장 판정', 'copy issue ledger'],
+      ['costline', 'https://changgi.github.io/costline/', '원가계산서 검산·이윤 재료비 제외 판정', 'cost estimate check'],
+      ['untangle', 'https://changgi.github.io/untangle/', '이해충돌 신고·회피·기관장 조치 판정', 'conflict-of-interest register'],
+      ['leaveline', 'https://changgi.github.io/leaveline/', '공무원 연가·병가·특별휴가 복무 대장 판정', 'leave and service register'],
+      ['reprimand', 'https://changgi.github.io/reprimand/', '공무원 징계 의결·집행·시효 대장 판정', 'disciplinary register'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
