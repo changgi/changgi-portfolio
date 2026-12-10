@@ -619,7 +619,7 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026, 열두 장의 티켓 — 송창기 회고</title>
-<meta name="description" content="2026년 1월부터 12월까지, 확인되는 기록만 담은 회고 티켓 롤. 홀로그램 티켓을 아래로 당겨 찢으면 다음 달이 열립니다. 공개 커밋·저장소 생성일·공개 행사 안내로 확인한 사실만 적었습니다. 회고는 이 브라우저에 저장되고 .md·.json으로 내려받을 수 있습니다.">
+<meta name="description" content="2026년 1월부터 12월까지, 확인되는 기록만 담은 회고 티켓 롤. 금박 티켓을 아래로 당겨 찢으면 다음 달이 열립니다. 공개 커밋·저장소 생성일·공개 행사 안내로 확인한 사실만 적었습니다. 회고는 이 브라우저에 저장되고 .md·.json으로 내려받을 수 있습니다.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/retro-2026.html">
 <link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/retro-2026.html">
@@ -796,9 +796,9 @@ def main():
         "__NAV1__": bare("포트폴리오", "Portfolio"),
         "__H1__": bare("2026, 열두 장의 티켓.", "2026, twelve tickets."),
         "__LEAD__": bare(
-            "홀로그램 티켓을 아래로 당겨 찢으면 다음 달이 열립니다. 기록이 있는 달은 채웠고, 확인되지 않는 달은 "
+            "금박 티켓을 아래로 당겨 찢으면 다음 달이 열립니다. 기록이 있는 달은 채웠고, 확인되지 않는 달은 "
             "비워 두었습니다. 열두 장을 다 찢으면 이 해의 회고가 남습니다.",
-            "Drag a holographic ticket down and tear it, and the next month opens. Months with a record are "
+            "Drag a gold-foil ticket down and tear it, and the next month opens. Months with a record are "
             "filled in; months I cannot verify are left empty. Tear all twelve and the year's retrospective "
             "remains."),
         "__F_MONTHS__": bare("개월", "months"),
