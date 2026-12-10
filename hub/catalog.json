@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 200점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 202점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -7276,6 +7276,90 @@
    },
    "nav_ko": "보수 지급 대장 검산",
    "nav_en": "payroll register recount",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "postline",
+   "title": {
+    "ko": "Postline — 보냈다는 기록에, 닿았다는 증거를",
+    "en": "Postline — the sending and the arrival"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/postline/",
+   "repo": "changgi/postline",
+   "summary": {
+    "ko": "우편·등기 발송 대장을 여덟 신호로 판정해 등기번호·배달 확인·반송·증빙이 빈 우편물을 행 번호로 짚는다.",
+    "en": "Weighs a mailing register on eight signals and marks each item missing a number, delivery proof, return or evidence."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 22
+   },
+   "evidence": {
+    "tests": "vitest — 22 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 81.3 B(14건·22열·지적 16, 높음 6·보통 7·낮음 3) · 기준안 14건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "우편·등기 발송 대장 판정",
+   "nav_en": "mailing register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "infogate",
+   "title": {
+    "ko": "Infogate — 꺼내 본 이유가, 남아 있는가",
+    "en": "Infogate — the reason a record was opened"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/infogate/",
+   "repo": "changgi/infogate",
+   "summary": {
+    "ko": "행정정보 공동이용 대장을 여덟 신호로 판정해 승인·근거·동의·범위·보존이 빈 기록을 행 번호로 짚는다.",
+    "en": "Weighs a shared-data register on eight signals and marks each record missing approval, consent, scope or retention."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 22
+   },
+   "evidence": {
+    "tests": "vitest — 22 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 84.0 B(14건·22열·지적 15, 높음 4·보통 10·낮음 1) · 기준안 14건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "행정정보 공동이용 대장 판정",
+   "nav_en": "shared-data register",
    "updated": "2026-12-10"
   }
  ]
