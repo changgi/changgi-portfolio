@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 192점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 196점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6940,6 +6940,174 @@
    },
    "nav_ko": "인사 발령대장 점검",
    "nav_en": "appointments register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "fleetbook",
+   "title": {
+    "ko": "Fleetbook — 차 한 대, 한 달의 운행",
+    "en": "Fleetbook — one car, one month of driving"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/fleetbook/",
+   "repo": "changgi/fleetbook",
+   "summary": {
+    "ko": "공무용 차량 운행일지를 계기판 거리·시각·용무·월 마감 여덟 신호에 견줘 어긋난 행을 짚는다.",
+    "en": "Weighs a month of official car logs on odometer, time, purpose and closing on eight signals."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 26
+   },
+   "evidence": {
+    "tests": "vitest — 26 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 71.5 C(12행·23열·지적 17, 높음 9·보통 6·낮음 2) · 기준안 12행 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "공무용 차량 운행일지 점검",
+   "nav_en": "official vehicle run log",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "afterhours",
+   "title": {
+    "ko": "Afterhours — 한 달 57시간, 그 전에",
+    "en": "Afterhours — before a month reaches 57 hours"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/afterhours/",
+   "repo": "changgi/afterhours",
+   "summary": {
+    "ko": "초과근무 명령·실적을 평일 1시간 공제·휴일 전액 산식으로 다시 세고 월 57시간을 넘은 달을 짚는다.",
+    "en": "Recounts overtime by the weekday-hour and full-holiday rule and marks the month past 57 hours."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 26
+   },
+   "evidence": {
+    "tests": "vitest — 26 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 71.1 C(17행·3명·지적 12, 높음 5·보통 5·낮음 2) · 기준안 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "초과근무 인정시간 검산",
+   "nav_en": "overtime hours recount",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "ratingline",
+   "title": {
+    "ko": "Ratingline — 근평은 점수가 아니라 분포로 남는다",
+    "en": "Ratingline — a rating lives in its distribution"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/ratingline/",
+   "repo": "changgi/ratingline",
+   "summary": {
+    "ko": "근무성적평정 대장을 등급 분포(상위 20%·하위 10%)와 공개·이의·확정 절차 여덟 신호에 견준다.",
+    "en": "Weighs a rating register on its 20/10 distribution and the disclosure, objection and confirmation steps."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 25
+   },
+   "evidence": {
+    "tests": "vitest — 25 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 78.4 B(16명·단위 3곳·지적 16, 높음 10·보통 5·낮음 1) · 기준안 16명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "근무성적평정 대장 점검",
+   "nav_en": "performance-rating register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "structcheck",
+   "title": {
+    "ko": "Structcheck — 점검은 기한 안에, 기록은 등급 옆에",
+    "en": "Structcheck — inspections on time, records beside the grade"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/structcheck/",
+   "repo": "changgi/structcheck",
+   "summary": {
+    "ko": "시설물 안전점검 대장을 등급·종류별 주기로 계산해 정기·정밀·진단·성능평가 기한이 지난 시설을 짚는다.",
+    "en": "Computes each facility’s inspection cycles from grade and kind and marks those past their dates."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 24
+   },
+   "evidence": {
+    "tests": "vitest — 24 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 72.0 C(14곳·지적 16, 높음 8·보통 4·낮음 4) · 기준안 14곳 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "시설물 안전점검 대장 점검",
+   "nav_en": "facilities inspection register",
    "updated": "2026-12-10"
   }
  ]

@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 192점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 196점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -212,6 +212,10 @@
       ['laurel', 'https://changgi.github.io/laurel/', '정부포상 추천·공적심사 점검', 'award recommendation ledger'],
       ['docket', 'https://changgi.github.io/docket/', '소송·심판 사건대장 점검', 'litigation case register'],
       ['orderline', 'https://changgi.github.io/orderline/', '인사 발령대장 점검', 'appointments register'],
+      ['fleetbook', 'https://changgi.github.io/fleetbook/', '공무용 차량 운행일지 점검', 'official vehicle run log'],
+      ['afterhours', 'https://changgi.github.io/afterhours/', '초과근무 인정시간 검산', 'overtime hours recount'],
+      ['ratingline', 'https://changgi.github.io/ratingline/', '근무성적평정 대장 점검', 'performance-rating register'],
+      ['structcheck', 'https://changgi.github.io/structcheck/', '시설물 안전점검 대장 점검', 'facilities inspection register'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
