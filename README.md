@@ -45,20 +45,28 @@ assets/docs/song-changgi-career-record-20261210-en.doc 영문 .doc
 assets/docs/build-resume.py                            위 여섯 파일을 만드는 빌더 — 만든 뒤 여백·겹침을 스스로 잰다
 assets/docs/public-ax-handout-20261218.pdf      UC137 현장 배포용 A4 1쪽 핸드아웃 국문판 (인쇄 여백 반영 · QR 4종 · 벡터 PDF)
 assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 — 화면 언어가 EN이면 이 파일이 열립니다
-tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 182개 주소 목록(urls.txt)
+tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 184개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 182점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 182점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 184점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 184점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 182점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 184점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          182개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 182장)
+assets/img/shots/          184개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 184장)
 assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지 화면 WebP 16장(1600w + 800w) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · IBM SkillsBuild Credly 배지(2026-12-10) · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 183~184번째 전시 — 청탁금지법 금품 수수·업무추진비 집행 판정 2점 (2026-12-10 낮, 마지막)
+
+- **183 `giftgate` — Giftgate, 이 선물, 받아도 되나** (`https://changgi.github.io/giftgate/`, MIT · G4 · 공공·법령) 여덟 신호(관계·직무 15 · 1회 100만원 15 · 연간 300만원 10 · 유형별 가액 20 · 합산 10 · 신고·반환 10 · 명절·시기 10 · 기록 10)로 청탁금지법 금품등 수수 대장을 판정합니다. 직무와 직접 이해관계면 1만원짜리도 받을 수 없고, 직무와 무관해도 같은 사람에게서 1회 100만원·회계연도 300만원을 넘으면 형사 위험으로 표시합니다. 품목별 가액은 시행령 별표 1(음식 5만·선물 5만·농수산물 15만, 설·추석 앞 24일~뒤 5일 30만·축의금 5만·화환 10만)이고, 금액상품권·기프티콘과 현금·유가증권은 액수와 관계없이 받을 수 없으며, 같은 날 같은 사람의 음식·선물·경조사는 가장 높은 한도까지 합산합니다. 명절 기간은 받은 날로 자동 판정하고, 금지인데 신고·반환이 없으면 따로 셉니다. 한 건은 다섯 갈래(허용·검토·금지·형사 위험·신고로 제외)로 바로 판정합니다. 근거는 청탁금지법 제8조·제9조와 시행령 제17조·별표 1(2025.4.9. 개정)입니다. 표본 13건·11열에서 **78.8 B**(지적 28 — 높음 25·보통 1·낮음 2, 허용 4·금지 6·형사 위험 2·신고로 제외 1, 최저 G-13 40점), 갖춘 표본 8건 **100.0 A+**. 단위 시험 29.
+- **184 `cardline` — Cardline, 이 카드값, 설명되나** (`https://changgi.github.io/cardline/`, MIT · G4 · 공공·법령) 여덟 신호(목적·대상 15 · 건당·1인당 한도 20 · 시기 15 · 업종 15 · 인원·단가 10 · 증빙 10 · 분할·중복 10 · 예산 5)로 업무추진비·법인카드 집행 대장을 점검합니다. 건당 10만·1인당 5만·월 예산 70만은 법정 기준이 아니라 기관 지침을 넣는 기본값이고 화면에서 바꾸면 다시 계산합니다. 심야는 22시~6시, 주말은 토·일·휴일, 유흥주점·단란주점·골프장·사행성 업종은 금액과 관계없이 부적정, 3명 이상은 참석자 명단(전표만이면 참고), 같은 날 같은 가맹점 2건 이상은 분할, 같은 가맹점·같은 금액이 일주일 안 반복되면 중복 후보입니다. 월·업종 화면이 예산 대비 집행률과 업종·가맹점 분포를 막대로 보여 줍니다. 표본 16건·12열(2,258,000원)에서 **73.1 C**(지적 33 — 높음 13·보통 9·낮음 11, 정상 2·참고 5·확인 2·문제 2·부적정 5, 6월 1,768,000원은 예산 700,000원의 253%, 최저 K-03 56점), 갖춘 표본 8건(386,000원) **100.0 A+**. 단위 시험 20.
+- **썸네일** — 두 도구의 라이브 화면을 1920×1208로 찍어(도구별 격리 컨텍스트, KO 화면) 960×604 WebP로 줄였습니다(`assets/img/shots/giftgate.webp` 29,788B · `cardline.webp` 31,858B).
+- **개수 동기화** — 카드 184장 · `hub/catalog.json` **184건**(jsonschema 오류 0) · `hub/hub-nav.js` **184항목** · `assets/img/shots/` **184장** · `urls.txt` **184줄**(1~184 결번 0) · SUITE **184·13·15·13·141·2** · FIELD **184·103·33** · 히어로 «184점, 지금 열림» · 허브 지도 184 · 요약서 27절(한계 28절) · 이력서·경력기술서 184점.
+- **검증** — 184/184 HTTP 200 · 7면 × KO/EN 14조합 design-17 100.0 A+ · ui-craft strict 100.0 · 요약서 .doc 빌드 확인.
 
 ## 181~182번째 전시 — 수해 기록물 응급구조·강사료 지급 검산 2점 + IBM 배지 (2026-12-10 낮, 이어서)
 
@@ -281,7 +289,7 @@ CNAME                      changgi.archives.ai.kr
 - **개수 동기화** — 카드 126 · `hub/catalog.json` 126건 · `hub/hub-nav.js` 126항목 · SUITE 126/13/15/13/**83**/2 · FIELD 126/**71**/10/8/1/**10**/7/19 · 히어로 «126점» · 다운로드 요약서 문구까지.
 - **검증** — 기록은 `deliverables/portfolio-126-20261209/VERIFY.md`.
 
-## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 182점)
+## 제품군 132점에서 출발한 공통 허브 (2026-12-09 · 지금은 184점)
 
 전시장을 **28점 → 44점**으로 늘렸습니다. 새로 건 14점은 저장소에는 있었지만 전시장에 없던 공개 프로젝트이고, 같은 날 족보 트리 뷰어(43)와 미분양 분석 스튜디오(44)를 더했습니다 —
 `aic` · `pdf-batch-analyzer` · `regional-balance-finder` · `seoul-subway-live` · `nara-discovery-repro` · `econ-math-atlas` ·
@@ -293,8 +301,8 @@ CNAME                      changgi.archives.ai.kr
 - **2차 트랙 4점의 주소** — `cbi-reel-scanner`는 `cbi.archives.ai.kr`(Vercel), `whisper-subtitle-kit`은 `whisper.archives.ai.kr`(Vercel),
   `aic`는 `aic.archives.ai.kr`(Vercel)에서 200을 확인했고, `pptxformoroco`는 도메인 `pptxformoroco.archives.ai.kr`이 TLS에 응답하지 않아
   실제로 열리는 `pptxformoroco.vercel.app`으로 연결했습니다.
-- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 182점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
-  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 182` 하나로 같은 목록을 씁니다.
+- **공통 허브** — `hub/hub-nav.js`(외부 요청 0, 184점 내장)와 `hub/catalog.json`(schema v1.0)을 `https://changgi.archives.ai.kr/hub/`에 배포했고,
+  이 사이트의 다섯 페이지(index·books·books-exhibition·public-ax·retro-2026) 모두 우하단 `제품군 · 184` 하나로 같은 목록을 씁니다.
   `/hub/`는 `catalog.json` 하나를 읽어 그리는 제품군 지도입니다.
 
 ## 외부 CDN 0 · 43번째 전시 (2026-12-08 오후)

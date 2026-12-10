@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 182점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 184점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6520,6 +6520,90 @@
    },
    "nav_ko": "강사료·원고료 지급기준·원천징수 대장 검산",
    "nav_en": "lecturer fee ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "giftgate",
+   "title": {
+    "ko": "Giftgate — 이 선물, 받아도 되나",
+    "en": "Giftgate — may this gift be taken?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/giftgate/",
+   "repo": "changgi/giftgate",
+   "summary": {
+    "ko": "청탁금지법 금품등 수수 대장을 관계·직무·가액·합산·명절·신고·반환에 견줘 행 번호로 짚는다.",
+    "en": "Weighs a gifts-received ledger on eight signals against the Improper Solicitation Act."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 29
+   },
+   "evidence": {
+    "tests": "vitest — 29 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 78.8 B(13건·11열·지적 28, 가액 초과 3·직무 직접 5·미신고 8) · 기준안 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "청탁금지법 금품등 수수 판정·가액/명절 기간 계산",
+   "nav_en": "gift and money received",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "cardline",
+   "title": {
+    "ko": "Cardline — 이 카드값, 설명되나",
+    "en": "Cardline — can this spend be explained?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/cardline/",
+   "repo": "changgi/cardline",
+   "summary": {
+    "ko": "업무추진비·법인카드 대장을 한도·시기·업종·인원·증빙·분할·예산에 견줘 월·업종 분포까지 보여 준다.",
+    "en": "Checks a corporate-card ledger on limits, timing, industry, evidence and budget."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 20
+   },
+   "evidence": {
+    "tests": "vitest — 20 passed (저장소 실행 기록, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 73.1 C(16건·12열·지적 33, 한도 초과 7·심야·휴일 3·증빙 누락 2) · 기준안 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "업무추진비·법인카드 집행·분할/중복/심야/부적정업종 점검",
+   "nav_en": "corporate card spending",
    "updated": "2026-12-10"
   }
  ]
