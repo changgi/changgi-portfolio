@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 202점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 204점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -222,6 +222,8 @@
       ['payline', 'https://changgi.github.io/payline/', '보수 지급 대장 검산', 'payroll register recount'],
       ['postline', 'https://changgi.github.io/postline/', '우편·등기 발송 대장 판정', 'mailing register'],
       ['infogate', 'https://changgi.github.io/infogate/', '행정정보 공동이용 대장 판정', 'shared-data register'],
+      ['charterline', 'https://changgi.github.io/charterline/', '자치법규 입안·공포 대장 판정', 'charter register'],
+      ['wastebook', 'https://changgi.github.io/wastebook/', '사업장 폐기물 대장 판정', 'waste register'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

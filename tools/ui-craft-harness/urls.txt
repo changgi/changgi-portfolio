@@ -205,3 +205,5 @@
 200 https://changgi.github.io/payline/                       # payline (12.10 밤 마지막)
 201 https://changgi.github.io/postline/                      # postline (12.10 밤을 닫으며)
 202 https://changgi.github.io/infogate/                      # infogate (12.10 밤을 닫으며)
+203 https://changgi.github.io/charterline/                  # charterline (12.10 밤을 닫으며)
+204 https://changgi.github.io/wastebook/                    # wastebook (12.10 밤을 닫으며)

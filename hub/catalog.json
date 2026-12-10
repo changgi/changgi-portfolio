@@ -7361,6 +7361,90 @@
    "nav_ko": "행정정보 공동이용 대장 판정",
    "nav_en": "shared-data register",
    "updated": "2026-12-10"
+  },
+  {
+   "id": "charterline",
+   "title": {
+    "ko": "Charterline — 예고는 스무 날, 공포도 스무 날",
+    "en": "Charterline — twenty days to notice, twenty to promulgate"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/charterline/",
+   "repo": "changgi/charterline",
+   "summary": {
+    "ko": "자치법규 입안·공포 대장을 여덟 신호로 판정해 예고 20일·정족수·이송 5일·공포 20일이 어긋난 법규를 행 번호로 짚는다.",
+    "en": "Weighs a charter register on eight signals and marks ordinances short of their notice, quorum, transfer or promulgation."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 35
+   },
+   "evidence": {
+    "tests": "vitest — 35 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 80.9 B(9건·20열·지적 12, 높음 5·보통 4·낮음 3) · 기준안 9건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "자치법규 입안·공포 대장 판정",
+   "nav_en": "charter register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "wastebook",
+   "title": {
+    "ko": "Wastebook — 보관은 기한 안에, 인계는 번호로",
+    "en": "Wastebook — stored within the limit, handed over by number"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/wastebook/",
+   "repo": "changgi/wastebook",
+   "summary": {
+    "ko": "사업장 폐기물 대장을 여덟 신호로 판정해 보관 기한·인계번호·허가번호·처리량이 어긋난 건을 행 번호로 짚는다.",
+    "en": "Weighs a waste register on eight signals and marks each load past storage or missing a number, permit or quantity."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 34
+   },
+   "evidence": {
+    "tests": "vitest — 34 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 77.8 B(10건·21열·지적 9, 높음 5·보통 3·낮음 1) · 기준안 10건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "사업장 폐기물 대장 판정",
+   "nav_en": "waste register",
+   "updated": "2026-12-10"
   }
  ]
 }
