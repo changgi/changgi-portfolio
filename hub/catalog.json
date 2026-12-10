@@ -5400,7 +5400,6 @@
       },
       "caps": {
         "export": [
-          "txt",
           "csv",
           "json",
           "print"
@@ -5441,7 +5440,6 @@
       },
       "caps": {
         "export": [
-          "txt",
           "csv",
           "json",
           "print"
@@ -5482,8 +5480,6 @@
       },
       "caps": {
         "export": [
-          "txt",
-          "md",
           "csv",
           "json",
           "print"
@@ -5524,8 +5520,6 @@
       },
       "caps": {
         "export": [
-          "txt",
-          "md",
           "csv",
           "json",
           "print"
