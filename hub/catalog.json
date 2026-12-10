@@ -7697,6 +7697,342 @@
    "nav_ko": "옥외광고물 대장 점검",
    "nav_en": "sign register",
    "updated": "2026-12-10"
+  },
+  {
+   "id": "domicile",
+   "title": {
+    "ko": "Domicile — 신고는 열나흘, 통지는 조치한 날부터",
+    "en": "Domicile — fourteen days to report, and to tell"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/domicile/",
+   "repo": "changgi/domicile",
+   "summary": {
+    "ko": "주민등록 정리 대장을 여덟 신호로 점검해 최고 없는 직권조치·늦은 통지·빈 이의 결정을 행 번호로 짚는다.",
+    "en": "Weighs a resident register on eight signals and marks actions taken without notice and notifications left unsent."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 18
+   },
+   "evidence": {
+    "tests": "node --test — 18 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 74.4 C(10건·32열·지적 19, 높음 8·보통 8·낮음 3) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "주민등록 대장 점검",
+   "nav_en": "resident register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "kinship",
+   "title": {
+    "ko": "Kinship — 신고는 한 달, 등록부는 그날",
+    "en": "Kinship — a month to report, the register that day"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/kinship/",
+   "repo": "changgi/kinship",
+   "summary": {
+    "ko": "가족관계등록 신고 대장을 여덟 신호로 점검해 늦은 신고·빈 첨부서류·상한 넘은 과태료를 행 번호로 짚는다.",
+    "en": "Weighs a family register on eight signals and marks late reports, missing attachments and fines past the ceiling."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 15
+   },
+   "evidence": {
+    "tests": "node --test — 15 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 80.2 B(10건·26열·지적 11, 높음 6·보통 4·낮음 1) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "가족관계등록 대장 점검",
+   "nav_en": "family register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "passline",
+   "title": {
+    "ko": "Passline — 사진 여섯 달, 수령 여섯 달",
+    "en": "Passline — six months for the photo, six to collect"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/passline/",
+   "repo": "changgi/passline",
+   "summary": {
+    "ko": "여권 발급·수령 대장을 여덟 신호로 점검해 오래된 사진·별표와 다른 수수료·미수령 여권을 행 번호로 짚는다.",
+    "en": "Weighs a passport register on eight signals and marks stale photos, wrong fees and passports never collected."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 24
+   },
+   "evidence": {
+    "tests": "node --test — 24 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 73.0 C(10건·27열·지적 17, 높음 12·보통 4·낮음 1) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "여권 대장 점검",
+   "nav_en": "passport register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "strata",
+   "title": {
+    "ko": "Strata — 멈추는 데 날짜 없이, 답하는 데 열흘",
+    "en": "Strata — no date to stop, ten days to answer"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/strata/",
+   "repo": "changgi/strata",
+   "summary": {
+    "ko": "매장유산 발견신고·보존조치 대장을 여덟 신호로 점검해 현상변경·늦은 통지·빠진 보고서를 행 번호로 짚는다.",
+    "en": "Weighs a buried-heritage register on eight signals and marks altered sites, late notices and missing reports."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 28
+   },
+   "evidence": {
+    "tests": "node --test — 28 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 74.6 C(10건·33열·지적 21, 높음 12·보통 6·낮음 3) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "매장유산 대장 점검",
+   "nav_en": "buried-heritage register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "brokerline",
+   "title": {
+    "ko": "Brokerline — 서른 날 신고, 상한 안의 보수",
+    "en": "Brokerline — thirty days, a fee within its cap"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/brokerline/",
+   "repo": "changgi/brokerline",
+   "summary": {
+    "ko": "부동산 중개·거래신고 대장을 여덟 신호로 점검해 상한 넘은 보수·늦은 신고·빠진 확인설명을 행 번호로 짚는다.",
+    "en": "Weighs a brokerage register on eight signals and marks fees past the cap, late reports and missing explanations."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 21
+   },
+   "evidence": {
+    "tests": "node --test — 21 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 77.2 B(10건·33열·지적 18, 높음 11·보통 5·낮음 2) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "중개·거래신고 대장 점검",
+   "nav_en": "brokerage register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "wheelline",
+   "title": {
+    "ko": "Wheelline — 유효기간 안의 검사, 끊김 없는 보험",
+    "en": "Wheelline — inspection in term, insurance without a gap"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/wheelline/",
+   "repo": "changgi/wheelline",
+   "summary": {
+    "ko": "자동차 등록·검사·의무보험 대장을 여덟 신호로 점검해 늦은 등록·지난 검사·끊긴 보험을 행 번호로 짚는다.",
+    "en": "Weighs a vehicle register on eight signals and marks late registration, missed inspections and insurance gaps."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 21
+   },
+   "evidence": {
+    "tests": "node --test — 21 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 77.4 B(10대·27열·지적 19, 높음 9·보통 7·낮음 3) · 기준안 8대 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "자동차 등록·검사 대장 점검",
+   "nav_en": "vehicle register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "appealbook",
+   "title": {
+    "ko": "Appealbook — 구십 일 청구, 육십 일 재결",
+    "en": "Appealbook — ninety days to claim, sixty to decide"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/appealbook/",
+   "repo": "changgi/appealbook",
+   "summary": {
+    "ko": "행정심판 청구·재결 대장을 여덟 신호로 점검해 기간 도과·늦은 재결·미송달을 행 번호로 짚는다.",
+    "en": "Weighs an appeal register on eight signals and marks claims out of time, late decisions and unserved decisions."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 19
+   },
+   "evidence": {
+    "tests": "node --test — 19 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 69.4 C(10건·28열·지적 24, 높음 8·보통 11·낮음 5) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "행정심판 대장 점검",
+   "nav_en": "appeal register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "furrow",
+   "title": {
+    "ko": "Furrow — 허가 전 부담금, 예순 날 지목",
+    "en": "Furrow — the charge before the permit, the land class in sixty days"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/furrow/",
+   "repo": "changgi/furrow",
+   "summary": {
+    "ko": "농지전용·농지보전부담금 대장을 여덟 신호로 검산해 산정과 다른 부담금·끝나지 않은 복구를 행 번호로 짚는다.",
+    "en": "Recomputes a farmland register on eight signals and marks charges off their computation and restorations unfinished."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 20
+   },
+   "evidence": {
+    "tests": "node --test — 20 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 83.0 B(10건·30열·지적 13, 높음 8·보통 4·낮음 1) · 기준안 8건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "농지전용 대장 점검",
+   "nav_en": "farmland register",
+   "updated": "2026-12-10"
   }
  ]
 }
