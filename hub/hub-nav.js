@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 158점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 164점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -177,7 +177,13 @@
       ['staffcheck', 'https://changgi.github.io/staffcheck/', '전문요원 배치·정원·업무분장 판정', 'staffing & establishment'],
       ['tdrcheck', 'https://changgi.github.io/tdrcheck/', '디지털 저장소 OAIS·ISO 16363 자가진단', 'OAIS self-check'],
       ['microcheck', 'https://changgi.github.io/microcheck/', '마이크로필름 검수 대장 판정', 'microfilm inspection'],
-      ['fumeline', 'https://changgi.github.io/fumeline/', '서고 방제 일지 판정', 'stack fumigation']
+      ['fumeline', 'https://changgi.github.io/fumeline/', '서고 방제 일지 판정', 'stack fumigation'],
+      ['querygap', 'https://changgi.github.io/querygap/', '이용 요청 로그 0건·반복 수요 판정', 'request log & zero results'],
+      ['regcheck', 'https://changgi.github.io/regcheck/', '규제영향분석서 대장 판정', 'regulatory impact analysis'],
+      ['relicbook', 'https://changgi.github.io/relicbook/', '행정박물 등록·관리 대장 판정', 'administrative artefacts'],
+      ['firecheck', 'https://changgi.github.io/firecheck/', '서고 소방설비 점검 대장 판정', 'stack fire inspection'],
+      ['proclaim', 'https://changgi.github.io/proclaim/', '사전정보공표 대장 판정', 'prior disclosure'],
+      ['evacbook', 'https://changgi.github.io/evacbook/', '재난대비 계획 대장 판정', 'disaster response plan']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

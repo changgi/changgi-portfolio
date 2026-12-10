@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-10",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 158점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 164점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -5540,6 +5540,246 @@
       },
       "nav_ko": "서고 방제 일지 판정",
       "nav_en": "stack fumigation",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "querygap",
+      "title": {
+        "ko": "Querygap — 0건, 정말 없는 기록인가",
+        "en": "Querygap — is an empty result really nothing?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/querygap/",
+      "repo": "changgi/querygap",
+      "summary": {
+        "ko": "이용 요청 로그에서 0건과 소장인데 0건을 갈라 반복 수요·표기 분산을 드러내고 빈 자리를 요청 번호로 짚는다.",
+        "en": "Separates a true zero from a held record never found, shows repeat demand and marks each gap by request number."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 34
+      },
+      "evidence": {
+        "tests": "vitest — 34 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 71.6 C(24행·지적 15가지) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "이용 요청 로그 0건·반복 수요 판정",
+      "nav_en": "request log & zero results",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "regcheck",
+      "title": {
+        "ko": "Regcheck — 이 규제, 근거부터 갖췄는가",
+        "en": "Regcheck — does this rule carry its evidence?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/regcheck/",
+      "repo": "changgi/regcheck",
+      "summary": {
+        "ko": "규제마다 근거·비용·편익·대안·의견수렴·존속기한을 견주어 심사 전에 빈 칸을 규제 행 번호로 짚는다.",
+        "en": "Weighs each rule’s ground, cost, alternatives, consultation and sunset, marking blanks by rule number before review."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 32
+      },
+      "evidence": {
+        "tests": "vitest — 32 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 60.2 D(16행·지적 21가지) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "규제영향분석서 대장 판정",
+      "nav_en": "regulatory impact analysis",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "relicbook",
+      "title": {
+        "ko": "Relicbook — 이 실물, 기록물로 남는가",
+        "en": "Relicbook — does this object survive as a record?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/relicbook/",
+      "repo": "changgi/relicbook",
+      "summary": {
+        "ko": "행정박물마다 등록·소유·재질·상태·보존환경·사진을 견주어 실물을 지키지 못할 자리를 행 번호로 짚는다.",
+        "en": "Weighs each object’s registration, provenance, material, condition and photograph, marking by row what fails to keep it."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 58
+      },
+      "evidence": {
+        "tests": "vitest — 58 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 70.5 C(12행·지적 21) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "행정박물 등록·관리 대장 판정",
+      "nav_en": "administrative artefacts",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "firecheck",
+      "title": {
+        "ko": "Firecheck — 이 서고, 불이 나면 지킬 수 있나",
+        "en": "Firecheck — could this stack survive a fire?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/firecheck/",
+      "repo": "changgi/firecheck",
+      "summary": {
+        "ko": "소방설비마다 점검 시기·작동·압력·감지·피난을 견주어 불이 나면 움직이지 않을 설비를 행 번호로 짚는다.",
+        "en": "Weighs each installation’s timing, operation, pressure, detection and escape, marking the equipment that would not move."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 64
+      },
+      "evidence": {
+        "tests": "vitest — 64 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 73.3 C(12행·지적 23) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "서고 소방설비 점검 대장 판정",
+      "nav_en": "stack fire inspection",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "proclaim",
+      "title": {
+        "ko": "Proclaim — 공표했는데, 찾을 수 있나",
+        "en": "Proclaim — published, but can anyone find it?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/proclaim/",
+      "repo": "changgi/proclaim",
+      "summary": {
+        "ko": "공표 항목마다 주기·갱신일·게시 경로·검색어를 견주어 공표했지만 찾아갈 수 없는 자리를 행 번호로 짚는다.",
+        "en": "Weighs each item’s cycle, refresh, path and search term, marking by row what was published and cannot be reached."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 58
+      },
+      "evidence": {
+        "tests": "vitest — 58 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 79.5 B(12행·지적 23) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "사전정보공표 대장 판정",
+      "nav_en": "prior disclosure",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "evacbook",
+      "title": {
+        "ko": "Evacbook — 물이 들면, 무엇부터 꺼내나",
+        "en": "Evacbook — when water comes in, what comes out first?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/evacbook/",
+      "repo": "changgi/evacbook",
+      "summary": {
+        "ko": "재난대비 항목마다 담당·절차·자원·구난 순위·훈련·복구 목표를 견주어 문서로만 남은 계획을 행 번호로 짚는다.",
+        "en": "Weighs each item’s owner, procedure, resources, rescue order, drills and recovery target, marking the paper-only plan."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 62
+      },
+      "evidence": {
+        "tests": "vitest — 62 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 80.5 B(12행·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "재난대비 계획 대장 판정",
+      "nav_en": "disaster response plan",
       "updated": "2026-12-10"
     }
   ]
