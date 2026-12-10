@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 208점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 210점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -228,6 +228,8 @@
       ['rndsettle', 'https://changgi.github.io/rndsettle/', '연구비 정산 검산', 'grant settlement'],
       ['inspectline', 'https://changgi.github.io/inspectline/', '행정조사 대장 점검', 'inspection register'],
       ['vigilbook', 'https://changgi.github.io/vigilbook/', '감염병 신고 대장 점검', 'notification register'],
+      ['roadhold', 'https://changgi.github.io/roadhold/', '도로점용 대장 점검', 'occupation register'],
+      ['signbook', 'https://changgi.github.io/signbook/', '옥외광고물 대장 점검', 'sign register'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],

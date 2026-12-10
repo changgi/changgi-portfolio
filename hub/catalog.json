@@ -7613,6 +7613,90 @@
    "nav_ko": "감염병 신고 대장 점검",
    "nav_en": "notification register",
    "updated": "2026-12-10"
+  },
+  {
+   "id": "roadhold",
+   "title": {
+    "ko": "Roadhold — 점용은 허가번호로, 복구는 준공확인으로",
+    "en": "Roadhold — the permit before the dig"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/roadhold/",
+   "repo": "changgi/roadhold",
+   "summary": {
+    "ko": "도로점용 대장을 여덟 신호로 점검해 끝난 기간·모자란 점용료·빠진 준공확인과 변상금을 행 번호로 짚는다.",
+    "en": "Weighs a road-occupation register on eight signals and marks expired terms, short fees and missing completion checks."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 66
+   },
+   "evidence": {
+    "tests": "vitest — 66 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 76.2 B(12건·32열·지적 25, 높음 9·보통 13·낮음 3) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "도로점용 대장 점검",
+   "nav_en": "occupation register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "signbook",
+   "title": {
+    "ko": "Signbook — 간판에는 번호를, 점검에는 기한을",
+    "en": "Signbook — the number on the sign"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/signbook/",
+   "repo": "changgi/signbook",
+   "summary": {
+    "ko": "옥외광고물 대장을 여덟 신호로 점검해 빠진 점검대상·늦은 안전점검·명령 없는 강제금을 행 번호로 짚는다.",
+    "en": "Weighs a sign register on eight signals and marks missed targets, late inspections and fines without an order."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 73
+   },
+   "evidence": {
+    "tests": "vitest — 73 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 75.3 B(12건·29열·지적 21, 높음 9·보통 9·낮음 3) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "옥외광고물 대장 점검",
+   "nav_en": "sign register",
+   "updated": "2026-12-10"
   }
  ]
 }
