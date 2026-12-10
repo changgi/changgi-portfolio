@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-10의 전시장 154점·AI 자격 57건, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-10의 전시장 158점·AI 자격 57건, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -425,7 +425,7 @@ KPIS = [
     ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
     ("295명", "295", "2025 전문교육 수료", "trained in 2025"),
     ("794쪽", "794 pp.", "저서 5종·10권", "five books, 10 vols"),
-    ("154점", "154", "공개 작품 · 전수 검증", "public works"),
+    ("158점", "158", "공개 작품 · 전수 검증", "public works"),
 ]
 
 SKILLS_KO = ("기록관리 도메인(해외수집·특수유형 정리·고문서 판독·전시·교육) · 전자기록물 이관·포맷변환·포렌식 지원 · "
@@ -439,10 +439,10 @@ SKILLS_EN = ("Records management (overseas acquisition, special-format arrangeme
 PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
-WORKS_KO = ("공개 작품 154점 — 2026-12-10 전수 HTTP 200 확인. 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 121~154(Grantcheck · Datafit · Scopecheck · Attest · Genmark · Groundcheck · Classmark · Entrustcheck · Replyby · Recordable · Oralline · Evalbook · Revoke · Followup · Tally · Replay · Hearing · Deed · Veil · Chronicle · AIGate · Pseudonym · Feeview · Modelcard · Luxline · Coursecheck · Contractcheck · Authoritycheck · Yearplan · Chatkeep · Datasetcheck · Brmcheck · Vendorpack · Holdcheck) · 저서 5종 10권 794쪽 특별전(books-exhibition)")
-WORKS_EN = ("154 public works, every address answering on 10 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 archive channels, thirty-four judging tools (121–154) and five books (794 pages)")
+WORKS_KO = ("공개 작품 158점 — 2026-12-10 전수 HTTP 200 확인. 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 121~158(Grantcheck · Datafit · Scopecheck · Attest · Genmark · Groundcheck · Classmark · Entrustcheck · Replyby · Recordable · Oralline · Evalbook · Revoke · Followup · Tally · Replay · Hearing · Deed · Veil · Chronicle · AIGate · Pseudonym · Feeview · Modelcard · Luxline · Coursecheck · Contractcheck · Authoritycheck · Yearplan · Chatkeep · Datasetcheck · Brmcheck · Vendorpack · Holdcheck · Staffcheck · TDRcheck · Microcheck · Fumeline) · 저서 5종 10권 794쪽 특별전(books-exhibition)")
+WORKS_EN = ("158 public works, every address answering on 10 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
+            "old-document reading, 43 archive channels, thirty-eight judging tools (121–158) and five books (794 pages)")
 
 CRED_KO = ("AI 자격·수료 57건 (2026.12.09) — Microsoft Learn 배지 30(트로피 17 · 41,150 XP · 수준 7) · AWS Skill Builder 10(수료증 9) · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Unit 1 · Agents Course Certificate of Excellence 75.0% · MCP Course Unit 1 · Unit 3 100%) · OpenAI Academy AI Foundations · Claude Academy AI Fluency. "
@@ -480,7 +480,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-10 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 154점·AI 자격 57건·KDP 영문 2종 출간 반영",
+            "2026-12-10 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 158점·AI 자격 57건·KDP 영문 2종 출간 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -669,8 +669,8 @@ def build_onepage(path, en):
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
-    vlines = wrap(L("라이브 주소 154곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 5종 10권 794쪽",
-                    "154 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 794 pages"),
+    vlines = wrap(L("라이브 주소 158곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 5종 10권 794쪽",
+                    "158 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 794 pages"),
                   "KR", 7.4, CW - 100)
     bh = 20 + len(vlines) * 11
     if d.y - bh - 10 > BOTTOM + 14:
@@ -709,7 +709,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-10 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 154점·AI 자격 57건·KDP 영문 2종 출간 + 학술·강연·보도 기록 반영",
+            "2026-12-10 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 158점·AI 자격 57건·KDP 영문 2종 출간 + 학술·강연·보도 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -856,8 +856,8 @@ def build_career(path, en):
     d.y -= 6
 
     # 1쪽 마무리 띠 — 검증 방식
-    band_lines = wrap(L("라이브 28곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
-                        "154 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured 10 Dec 2026"),
+    band_lines = wrap(L("라이브 158곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
+                        "158 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured 10 Dec 2026"),
                       "KR", 7.6, CW - 92)[:2]
     bh = 20 + len(band_lines) * 11
     by = BOTTOM + 6
@@ -1049,7 +1049,7 @@ def build_career(path, en):
     # 11. 지금 만드는 것
     d.y -= 13
     d.ensure(80)
-    d.text(L("11. 지금 만드는 것 — 공개 작업 154점 전수 검증", "11. Current work — 154 public pieces, all checked"),
+    d.text(L("11. 지금 만드는 것 — 공개 작업 158점 전수 검증", "11. Current work — 158 public pieces, all checked"),
            x0, d.y, "SR", 11, INK)
     d.y -= 6
     d.line(x0, d.y, xr, INK, 0.8)
@@ -1287,7 +1287,7 @@ def build_doc_html(path, en):
         g.append('</ul>')
         g.append('<p class="metric">' + L("지표 ", "Key figures ") + (rec["m"] if not en else rec["m_en"]) + '</p>')
 
-    g.append('<h2>12. ' + L("지금 만드는 것 — 공개 작업 154점 전수 검증", "Current work — 154 public pieces, all checked") + '</h2><table>')
+    g.append('<h2>12. ' + L("지금 만드는 것 — 공개 작업 158점 전수 검증", "Current work — 158 public pieces, all checked") + '</h2><table>')
     for name, desc, url in [
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
         ("kofiu-harness", ("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B", "zero-byte AI harness — 417/417 tests, 0 bytes out"), "https://kofiu.archives.ai.kr/harness/"),

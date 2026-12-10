@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-10",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 154점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 158점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -5380,6 +5380,172 @@
       },
       "nav_ko": "보존정지(Legal Hold) 관리 대장 판정",
       "nav_en": "legal hold",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "staffcheck",
+      "title": {
+        "ko": "Staffcheck — 그 기록관, 사람이 있는가",
+        "en": "Staffcheck — is anyone staffing that records office?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/staffcheck/",
+      "repo": "changgi/staffcheck",
+      "summary": {
+        "ko": "기관마다 전문요원 배치·정원·업무분장을 견주어 이름만 기록관인 자리와 멈춘 결재를 기관 이름으로 짚는다.",
+        "en": "Weighs each agency’s staffing, establishment and duties, marking the office in name only and the stopped approval."
+      },
+      "caps": {
+        "export": [
+          "txt",
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 38
+      },
+      "evidence": {
+        "tests": "vitest — 38 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 53.4 D(10행·지적 18) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "전문요원 배치·정원·업무분장 판정",
+      "nav_en": "staffing & establishment",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "tdrcheck",
+      "title": {
+        "ko": "TDRcheck — 그 저장소, 30년 뒤에도 열리는가",
+        "en": "TDRcheck — will that repository still open in thirty years?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/tdrcheck/",
+      "repo": "changgi/tdrcheck",
+      "summary": {
+        "ko": "저장소마다 수집·보존·접근·무결성·거버넌스를 견주어 문서로 남지 않은 빈칸을 저장소 이름으로 짚는다.",
+        "en": "Weighs a repository’s ingest, preservation, access and fixity, and marks by name the blanks no document fills."
+      },
+      "caps": {
+        "export": [
+          "txt",
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 31
+      },
+      "evidence": {
+        "tests": "vitest — 31 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 52.6 D(8행·지적 23) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "디지털 저장소 OAIS·ISO 16363 자가진단",
+      "nav_en": "OAIS self-check",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "microcheck",
+      "title": {
+        "ko": "Microcheck — 이 필름, 다시 찍어야 하는가",
+        "en": "Microcheck — must this film be shot again?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/microcheck/",
+      "repo": "changgi/microcheck",
+      "summary": {
+        "ko": "롤마다 세대·해상도·농도·프레임·판독을 견주어 원본을 대신할 수 없는 필름을 롤 번호로 짚는다.",
+        "en": "Weighs each reel’s generation, resolution, density and legibility, marking the film that cannot replace the original."
+      },
+      "caps": {
+        "export": [
+          "txt",
+          "md",
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 55
+      },
+      "evidence": {
+        "tests": "vitest — 55 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 68.9 C(12행·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "마이크로필름 검수 대장 판정",
+      "nav_en": "microfilm inspection",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "fumeline",
+      "title": {
+        "ko": "Fumeline — 이 방제, 안전하게 끝났는가",
+        "en": "Fumeline — did that treatment end safely?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/fumeline/",
+      "repo": "changgi/fumeline",
+      "summary": {
+        "ko": "작업마다 방법·약제·농도·밀폐·환기·잔류를 견주어 끝난 것으로 기록할 수 없는 방제를 작업 번호로 짚는다.",
+        "en": "Weighs each treatment’s method, dose, seal, ventilation and residue, marking the work not finished by its number."
+      },
+      "caps": {
+        "export": [
+          "txt",
+          "md",
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 57
+      },
+      "evidence": {
+        "tests": "vitest — 57 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 67.6 C(12행·지적 19) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "서고 방제 일지 판정",
+      "nav_en": "stack fumigation",
       "updated": "2026-12-10"
     }
   ]
