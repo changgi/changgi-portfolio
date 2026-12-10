@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 198점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 200점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -7192,6 +7192,90 @@
    },
    "nav_ko": "퇴직공직자 취업심사 대장 점검",
    "nav_en": "post-retirement employment register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "carbonline",
+   "title": {
+    "ko": "Carbonline — 목표는 숫자에, 온도는 기준 안에",
+    "en": "Carbonline — the target and the thermostat"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/carbonline/",
+   "repo": "changgi/carbonline",
+   "summary": {
+    "ko": "청사 에너지·온실가스 대장을 여덟 신호로 판정해 감축목표·실내온도·보고가 어긋난 건물을 행 번호로 짚는다.",
+    "en": "Weighs a building energy register on eight signals and marks each building off its target, thermostat or report."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 20
+   },
+   "evidence": {
+    "tests": "vitest — 20 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 75.2 B(12동·24열·지적 20, 높음 8·보통 9·낮음 3) · 기준안 12동 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "청사 에너지·온실가스 대장 점검",
+   "nav_en": "building energy register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "payline",
+   "title": {
+    "ko": "Payline — 봉급은 산식대로, 공제는 합계대로",
+    "en": "Payline — the formula and the total"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/payline/",
+   "repo": "changgi/payline",
+   "summary": {
+    "ko": "보수 지급 대장을 여덟 신호로 검산해 수당 산식·57시간·공제 합계·실지급이 어긋난 행을 번호로 짚는다.",
+    "en": "Recounts a payroll register on eight signals and marks each row whose allowance, hours, deductions or net pay disagree."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 21
+   },
+   "evidence": {
+    "tests": "vitest — 21 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 80.3 B(9명·28열·지적 12, 높음 6·보통 6·낮음 0) · 기준안 9명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "보수 지급 대장 검산",
+   "nav_en": "payroll register recount",
    "updated": "2026-12-10"
   }
  ]
