@@ -1,5 +1,38 @@
 # CHANGELOG — ui-craft-harness
 
+## v1.4.0 — 2026-12-10
+
+The Straits Times 「What Singapore loses to the light」(2026-12-07)를 **실측**해 데이터 저널리즘 스크롤리텔링을 흡수했다.
+기사는 Svelte 커스텀 엘리먼트(`svelte-scroller-*`)로 sticky 스테이지를 만들고, 카드 11장짜리 스테이지 하나에
+지구본→위성지도→현장 파노라마→4개 주석까지를 한 화면에서 갈아 끼운다. 그 구조를 의존성 0의 HTML로 재현하고,
+우리가 지키지 못했던 것(reduced-motion 대응)을 게이트로 강제했다.
+
+### 추가
+- `SCROLLYTELLING.md` — 규격 본문. 실측 대조표(스테이지 100vh · 카드 400~432px · 스크림 .60~.64 · 카드 간격 `max(50rem,100vh)` ·
+  연도 라벨 `clamp(2rem,4.5vw,3.25rem)`/weight 200/tabular-nums · 390px 카드 전폭·본문 24px), 11단계 안무표
+  (2012→2016→2025 → 지도 → 마스크 110×79→1240×709 → 주석 4개), 구성 요소 4종, design-17 확장 D18~D22.
+- `scripts/make_scrollytelling.py` — 스펙 JSON → **단일 HTML**(CSS·런타임 인라인). 스펙 검사기 포함
+  (`--check`): 레이어 id·stage 참조·주석 좌표 0~100%·compare 라벨 강제, 420자 초과·출처 누락 경고.
+- `scripts/scrolly_stage.js` — 런타임 3.4KB. `IntersectionObserver(rootMargin:-40%)` 하나로 단계 판정,
+  `data-active`/`data-step`/`data-motion`만 갱신. JS 없이도 카드가 읽히는 progressive enhancement.
+- `scripts/verify_scrollytelling.py` — 실브라우저 게이트 **S1~S13** (1440×900 · 390×844 · reduced-motion).
+  카드 대비는 밝은 사진 위를 가정해 흰 바탕 합성으로 보수 판정. `--min-score`·`--json`.
+- `tests/test_scrollytelling.py` — 자기검증 **25항목**: 좋은 예 13/13 + 규칙 6개를 하나씩 망가뜨린 사본에서
+  해당 항목만 FAIL(과잉 판정 방지 동시 확인) + 스펙 검사기 거부 4건. 네트워크 불필요.
+- `examples/scrollytelling/` — 합성 이미지(밤하늘·위성지도·지상 관측)로 만든 6단계 예제.
+  기사 사진은 쓰지 않았다(저작권). `ui-craft` strict **100.0 A+**, 게이트 **13/13**.
+- `scripts/sandbox_browser.py` — `web-release-gate`와 **같은 사본**(CHROME_LIB_PATH·3회 재시도·lib 경로).
+- design-17 확장 **D18~D22**: 스테이지 고정 · 단계 리듬 · 한 단계 한 변화 · 주석 라벨/출처 · reduced-motion 폴백.
+
+### 실측에서 배운 것(규칙으로 고정)
+- 기사 원본 CSS에는 스크롤리텔링용 `prefers-reduced-motion` 대응이 **없다**(전체 1건은 비디오 플레이어).
+  스크롤 카메라 이동은 멀미·전정기관 장애에 직접 걸리므로 우리 규격은 S10으로 **필수**로 둔다.
+- 390px에서 `documentElement.scrollWidth`는 390=390(넘침 0)인데 뷰포트를 벗어난 요소는 47개였다
+  (조상 `overflow:hidden`이 자르는 중). 넘침 판정은 **문서 폭**으로 하고, 요소 단위 위반은 별도 조사로 남긴다.
+- 카드 간격은 `margin-bottom:max(50rem,100vh)` — 화면 높이가 커지면 간격도 같이 커진다(고정 px 금지).
+- 지도→사진 전환은 페이드가 아니라 **마스크 상자 확대**(110×79 → 1240×709). 시선이 같은 지점에 머문다.
+
+
 ## v1.2.1 — 2026-12-07
 
 E9(`non_blocking_scripts`)의 거짓 양성 1건을 정정하고, 읽기 전용 `archive-tools`를 뺀 전시장 28쪽 전부를 extended 포함 100.0 A+로 재검증했다.

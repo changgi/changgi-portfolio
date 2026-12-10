@@ -36,3 +36,18 @@
 - React/Next 전용 규칙(async 워터폴·번들 분할·rerender 메모)은 **정적 HTML 포트폴리오에 채점 대상이 아니다.** 문서의 체크리스트로만 남겼다.
 - `vercel-optimize`는 Vercel CLI·Observability Plus 전제라 이 저장소에는 이식하지 않았다(측정 우선 원칙만 채택).
 - 외부 사이트 28곳은 소유하지 않았으므로 extended 미통과를 게이트로 삼지 않는다(core 29/29 유지).
+
+## v1.4.0 (2026-12-10) — 스크롤리텔링 흡수 출처
+
+| 규칙 | 출처 | 확인 방법 |
+|---|---|---|
+| S2·S3 스테이지 sticky 100svh | The Straits Times 「What Singapore loses to the light」 `svelte-scroller-background-container{position:sticky!important}` · 1905×945 | Chromium 1440×900에서 computed style + 스크롤 후 `getBoundingClientRect().top` |
+| S4 단계 리듬 | `.scrolly-section{margin-bottom:max(50rem,100vh)}` · 카드 3/11/5장, 스크롤러 4,003/13,430/6,394px | 단계 높이 / viewport |
+| S5·S6 단계→레이어 | 기사 11단계 안무(2012→2016→2025 → 지도 → 마리나 영상 레이어 → 주석) | 스크롤 위치별 `is-on` 레이어 집합 |
+| S7 카드 432px·스크림 .64 | `--scrolly-card-max-width:25rem` · `rgba(0,0,0,0.64)` · 본문 27.52px | computed style + WCAG 대비(흰 바탕 합성) |
+| S8·S9 390px | 실측: scrollWidth 390 = clientWidth 390, 카드 전폭·본문 24px | mobile context(390×844, DPR2) |
+| S10 reduced-motion | **기사에 없음**(우리 추가) — WCAG 2.3.3 애니메이션 상호작용 | `reduced_motion="reduce"` context에서 transitionDuration |
+| S11·S12 라벨·출처 | 기사 주석 4개 전부 라벨(`Street lamp`/`Bench lights`/…) + Methodology 문단 | DOM 검사 |
+| S13 opacity/transform | `60fps.design`(v1.2 C3) 유지 | `transitionProperty` |
+
+design-17 확장: **D18** 스테이지 고정 · **D19** 단계 리듬 · **D20** 한 단계 한 변화 · **D21** 주석 라벨·출처 · **D22** reduced-motion.

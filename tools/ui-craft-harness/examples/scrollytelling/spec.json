@@ -1,0 +1,30 @@
+{
+  "title": "빛이 삼킨 밤 — 위성이 보지 못한 것",
+  "kicker": "데이터 스토리 · ui-craft-harness v1.4.0 예제",
+  "dek": "위성은 도시가 밝다고 말한다. 그러나 바닥에서 잰 밤하늘은 그보다 훨씬 밝다. 두 출처를 겹쳐 놓으면 무엇이 사라지는지 보인다.",
+  "lang": "ko",
+  "theme": { "bg": "#05070c", "fg": "#f5f7fa", "accent": "#e9d66b", "scrim": "rgba(0,0,0,0.66)" },
+  "note": "이 페이지는 Straits Times 「What Singapore loses to the light」(2026-12-07)의 스크롤 구성을 실측해 만든 규격 견본이다. 그림은 예제용 합성 이미지이며 실제 관측값이 아니다.",
+  "source": "출처 예시: VIIRS 연간 야간 조도(2012·2016·2025) · 현장 SQM 측정값(예시 수치) — 실제 기사에서는 원자료·라이선스를 함께 적는다.",
+  "layers": [
+    { "id": "sky", "type": "image", "src": "sky-night.png", "alt": "별이 뜬 밤하늘과 도시 스카이라인 실루엣" },
+    { "id": "sat", "type": "image", "src": "satellite-2025.png", "alt": "2025년 위성 야간 조도 지도 — 밝은 구역이 흰색으로 번진다" },
+    { "id": "ground", "type": "image", "src": "ground-sqm.png", "alt": "지상에서 본 가로등 불빛과 젖은 바닥 반사" }
+  ],
+  "steps": [
+    { "text": "이 별들은 지금도 도시 위에 떠 있다. 다만 우리 눈에는 보이지 않는다.", "stage": "sky", "align": "center", "kick": "01 밤하늘" },
+    { "text": "위성은 2012년과 2025년을 비교해 도시가 더 밝아졌다고 말한다.", "stage": "sat", "align": "center", "kick": "02 탑다운", "source": "VIIRS Annual Nighttime Lights, Earth Observation Group" },
+    { "text": "그러나 위성은 수평으로 퍼지는 빛과 LED의 푸른 파장을 잘 담지 못한다. 고층 건물이 그 아래를 가린다.", "stage": "sat", "align": "center", "kick": "03 한계" },
+    { "text": "바닥에서 잰 밤하늘은 14.62 mag/arcsec². 22에 가까울수록 어둡다. 맨눈으로 별은 하나도 보이지 않았다.", "stage": "ground", "align": "left", "kick": "04 바텀업", "annotation": "lamp" },
+    { "text": "가로등·벤치등·공사등·건물등 — 대부분 자정이 지나도 켜져 있었다.", "stage": "ground", "align": "left", "kick": "05 현장", "annotation": "lamp" },
+    { "text": "두 출처를 나란히 놓으면, 위성이 '밝다'고 말한 곳에서 실제로는 더 밝은 빛이 새어 나온다.", "stage": "ground", "align": "center", "kick": "06 괴리", "compare": true }
+  ],
+  "annotations": [
+    { "id": "lamp", "label": "가로등", "x": 16, "y": 34, "w": 13, "h": 26, "src": "callout-lamp.png", "step": 4 },
+    { "id": "bench", "label": "벤치등", "x": 62, "y": 52, "w": 12, "h": 22, "src": "callout-lamp.png", "step": 5 }
+  ],
+  "compare": {
+    "a": { "label": "위성(탑다운)", "src": "satellite-2025.png" },
+    "b": { "label": "현장 계측(바텀업)", "src": "ground-sqm.png" }
+  }
+}

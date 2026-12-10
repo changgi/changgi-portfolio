@@ -1,13 +1,15 @@
 ---
 name: ui-craft-and-anti-slop
-description: "v1.2.1 (2026-12-07) — E9 `nomodule` 거짓 양성을 정정하고, 전시장 29쪽 중 읽기 전용 archive-tools 1쪽을 제외한 28쪽을 extended 포함 100.0 A+로 실측. Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
+description: "v1.4.0 (2026-12-10) — 스크롤리텔링(데이터 저널리즘) 규격·생성기·실브라우저 게이트 13항목을 흡수하고, v1.2.1 (2026-12-07) — E9 `nomodule` 거짓 양성을 정정하고, 전시장 29쪽 중 읽기 전용 archive-tools 1쪽을 제외한 28쪽을 extended 포함 100.0 A+로 실측. Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
 ---
 
-# UI Craft & Anti-Slop Skill (v1.2.1)
+# UI Craft & Anti-Slop Skill (v1.4.0)
 
 AI-slop 템플릿, 레이아웃 시프트(CLS), 대비 실패, 리플로우 애니메이션을 웹 앱·GitHub Pages 사이트에서 제거한다.
 v1.2는 **"측정 가능한 규칙만 채점한다"**는 원칙을 지키면서, 2026-12-06 HEAD의 글로벌 스킬 7곳에서 뽑은 규칙 9개를 추가했다.
 v1.2.1(2026-12-07)은 E9 판정 하나를 바로잡았다 — `nomodule` 스크립트는 브라우저가 실행하지 않으므로 비블로킹이다.
+v1.4.0(2026-12-10)은 The Straits Times 「What Singapore loses to the light」를 실측해 **스크롤리텔링 규격**을 더했다
+(Sticky Visual Stage + Step Cards · 사진 주석 콜아웃 · 두 출처 비교 · 390px 폴백 · reduced-motion 강제).
 
 ## Core Rules (usedeft.dev + AI Design 17)
 1. **Zero Layout Shift (`fix-layout-shift`)**: 이미지·영상·폰트 자리를 미리 잡는다(`aspect-ratio` / `width`·`height`). 버튼은 hover·데이터 로드로 위치가 바뀌면 안 된다.
@@ -41,6 +43,42 @@ v1.2.1(2026-12-07)은 E9 판정 하나를 바로잡았다 — `nomodule` 스크�
 - **지적은 파일:줄 + 수치**(vercel `web-design-guidelines` 출력 형식).
 - **품질 3기둥**(microsoft `frontend-design-review`): 마찰 없는 행동 · 크래프트 · 신뢰(오류 문구·AI 고지).
 - **스킬은 버전·출처를 고정**(vercel 스킬 메타데이터, NVIDIA `metadata.json`, huggingface `skills.sh.json`): 규칙 스냅샷의 커밋을 문서에 남긴다.
+
+## v1.4.0 스크롤리텔링 (2026-12-10)
+
+데이터 저널리즘형 스크롤 페이지를 **만드는 생성기**와 **실브라우저 게이트 13항목**을 함께 넣었다.
+규격의 근거·실측 수치는 [SCROLLYTELLING.md](SCROLLYTELLING.md)에 있다.
+
+```bash
+# 스펙 → 단일 HTML (의존성 0)
+python3 scripts/make_scrollytelling.py --spec examples/scrollytelling/spec.json --check
+python3 scripts/make_scrollytelling.py --spec examples/scrollytelling/spec.json --out story.html
+
+# 게이트 S1~S13 (1440×900 · 390×844 · reduced-motion)
+python3 scripts/verify_scrollytelling.py --file story.html --json report.json
+
+# 규칙 자기검증 25항목 (Chromium 필요, 네트워크 불필요)
+python3 tests/test_scrollytelling.py
+```
+
+| 키 | 통과 조건 |
+|---|---|
+| S1 | 문서 로드 · 콘솔 오류 0 · 제목 |
+| S2 | 스테이지 `position:sticky` · 높이 90~110svh |
+| S3 | 스크롤 중 스테이지 top ≈ 0 |
+| S4 | 단계 ≥ 2 · 단계 높이 ≥ 70svh |
+| S5 | 스크롤 위치에 `data-active` 단계가 동기 |
+| S6 | 단계에 따라 스테이지 레이어가 실제로 바뀜(≥2 상태) |
+| S7 | 카드 ≤ 432px · 스크림 α ≥ .5 · 텍스트 대비 ≥ 4.5:1 |
+| S8 | 390px 가로 넘침 0 (`scrollWidth == clientWidth`) |
+| S9 | 390px 본문 ≥ 16px · 카드 높이 ≤ 88svh |
+| S10 | `prefers-reduced-motion:reduce` → 전환 0s · `data-motion=reduce` |
+| S11 | 스테이지 그림 라벨 · 단계 live 지역 · 비교 슬라이더 라벨 |
+| S12 | 주석 상자 라벨 · 데이터 출처 표기 |
+| S13 | 전환은 opacity/transform만 (`transition: all` 금지) |
+
+예제: `examples/scrollytelling/` — `ui-craft` strict **100.0 A+**, 스크롤리텔링 **13/13**.
+design-17 확장 항목은 **D18~D22** (스테이지 고정 · 단계 리듬 · 한 단계 한 변화 · 주석 라벨/출처 · reduced-motion).
 
 ## Usage
 ```bash

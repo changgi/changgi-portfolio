@@ -1,4 +1,4 @@
-# ui-craft-harness v1.2.1
+# ui-craft-harness v1.4.0
 
 UI/웹 페이지를 **정적 HTML·CSS만 읽어** 채점하는 감사기와 검증 하네스입니다. Playwright 없이 표준 라이브러리만으로 돌고,
 같은 규칙을 실브라우저(17선 감사)와 함께 쓰면 화면 품질까지 확인할 수 있습니다.
@@ -8,6 +8,7 @@ UI/웹 페이지를 **정적 HTML·CSS만 읽어** 채점하는 감사기와 검
 - 점수(extended 9) — 2026-12-06 글로벌 7개 스킬 저장소에서 흡수한 규칙
   `<html lang>` · 확대 차단 없음 · `img` width/height(CLS) · `font-display` · `:focus-visible` ·
   `transition: all` 없음 · `touch-action` · `theme-color` · 스크립트 `defer`/`async`/`module`/`nomodule`
+- 스크롤리텔링(v1.4.0) — 스펙 JSON → 단일 HTML 생성기 + 실브라우저 게이트 13항목(S1~S13) · 규격 [SCROLLYTELLING.md](SCROLLYTELLING.md)
 - `craft_score` = core 60 + extended 40 = 100점 · 등급 `A+ ≥95` `A ≥85` `B ≥75` `C ≥60` `D <60`
 
 ## 폴더
@@ -18,11 +19,18 @@ ui-craft-harness/
 ├── RULES.md                  저장소별 HEAD 커밋·확인 내용·반영 위치 기록
 ├── README.md                 이 문서
 ├── CHANGELOG.md              v1.1 → v1.2 변경점
+├── SCROLLYTELLING.md         스크롤리텔링 규격(실측 근거·안무표·390 폴백·design-17 D18~D22)
 ├── urls.txt                  감사 대상 목록(전시장 28개, `#` 주석·`01 ` 번호 허용)
 ├── scripts/audit_ui_craft.py 감사 엔진 v1.2.1 (`--url` 또는 `--file`, `--json`)
+├── scripts/make_scrollytelling.py  스크롤리텔링 생성기 (스펙 JSON → 단일 HTML)
+├── scripts/verify_scrollytelling.py 실브라우저 게이트 S1~S13
+├── scripts/scrolly_stage.js  스크롤리텔링 런타임(의존성 0, IntersectionObserver)
+├── scripts/sandbox_browser.py Chromium 안정 실행(web-release-gate와 같은 사본)
+├── examples/scrollytelling/  합성 이미지 예제(100.0 A+ · 13/13)
 └── tests/
     ├── verify_ui_craft.py    한 주소 판정(core 게이트, `--strict`, `--min-score`)
     ├── verify_all.py         목록 전체 판정(등급·점수·extended 집계 표)
+    ├── test_scrollytelling.py 스크롤리텔링 규칙 자기검사 25항목
     └── test_rules.py         규칙 자기검사(네트워크 불필요, good 100.0 / bad 9규칙 검출 / nomodule 예외)
 ```
 

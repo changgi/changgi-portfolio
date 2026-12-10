@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070c">
+<title>빛이 삼킨 밤 — 위성이 보지 못한 것</title>
+<meta name="description" content="위성은 도시가 밝다고 말한다. 그러나 바닥에서 잰 밤하늘은 그보다 훨씬 밝다. 두 출처를 겹쳐 놓으면 무엇이 사라지는지 보인다.">
+<style>
+:root{--sx-bg:#05070c;--sx-fg:#f5f7fa;--sx-accent:#e9d66b;--sx-scrim:rgba(0,0,0,0.66);--sx-max:432px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sx-bg);color:var(--sx-fg);font-family:ui-serif,Georgia,"Nanum Myeongjo","Noto Serif KR",serif;line-height:1.55;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+img,video,canvas{display:block;max-width:100%}
+h1{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-weight:200;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 .6rem}
+.sx-hero{max-width:52rem;margin:0 auto;padding:14vh 1rem 8vh}
+.sx-hero .sx-dek{font-size:clamp(1.05rem,1.6vw,1.3rem);color:#cfd6e2;max-width:38rem}
+.sx-hero .sx-meta{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sx-accent);margin:0 0 1rem}
+.sx{position:relative}
+.sx-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.sx-layer{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.sx-layer.is-on{opacity:1}
+.sx-layer img,.sx-layer video{width:100%;height:100%;object-fit:cover}
+.sx-steps{position:relative;margin-top:-100svh;z-index:2}
+.sx-step{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.sx-align-left{justify-content:flex-start;padding-left:max(1rem,6vw)}
+.sx-align-right{justify-content:flex-end;padding-right:max(1rem,6vw)}
+.sx-card{max-width:var(--sx-max);width:100%;background:var(--sx-scrim);padding:.7rem 1rem 1.1rem;backdrop-filter:blur(2px)}
+.sx-kick{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sx-accent);margin:0 0 .35rem}
+.sx-idx{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;color:#9aa4b2;margin:0 0 .5rem;font-variant-numeric:tabular-nums}
+.sx-text{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.43;letter-spacing:.01em;margin:0}
+.sx-src{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.72rem;color:#9aa4b2;margin:.6rem 0 0}
+.sx-annos{position:absolute;inset:0;pointer-events:none}
+.sx-anno{position:absolute;pointer-events:none;border:2px solid var(--sx-accent);background-size:cover;background-position:center;opacity:0;transition:opacity .45s ease;z-index:3;outline:1px solid rgba(0,0,0,.55)}
+.sx-anno.is-on{opacity:1}
+.sx-anno .sx-anno-label{position:absolute;left:-2px;bottom:100%;transform:translateY(-6px);background:var(--sx-accent);color:#111;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.78rem;line-height:1;padding:.4rem .5rem;white-space:nowrap}
+.sx-anno .sx-anno-label::after{content:"";position:absolute;left:.6rem;top:100%;width:2px;height:6px;background:var(--sx-accent)}
+.sx-compare{position:absolute;inset:8% 6%;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:4;--split:50%}
+.sx-compare.is-on{opacity:1;pointer-events:auto}
+.sx-cmp{position:absolute;inset:0}
+.sx-cmp img{width:100%;height:100%;object-fit:cover}
+.sx-cmp-b{clip-path:inset(0 0 0 var(--split))}
+.sx-tag{position:absolute;bottom:0;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.78rem;letter-spacing:.06em;background:var(--sx-scrim);padding:.35rem .6rem}
+.sx-cmp-a .sx-tag{left:0}
+.sx-cmp-b .sx-tag{right:0}
+.sx-cmp-bar{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--sx-accent);pointer-events:none}
+.sx-compare input[type=range]{position:absolute;left:0;right:0;bottom:-2.2rem;width:100%;margin:0;accent-color:var(--sx-accent)}
+.sx-compare input[type=range]:focus-visible{outline:2px solid var(--sx-accent);outline-offset:4px}
+.sx-footer{max-width:52rem;margin:0 auto;padding:8vh 1rem 14vh;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:.8rem;color:#9aa4b2;border-top:1px solid #1b2230}
+.sx-footer .sx-note{color:#cfd6e2}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--sx-accent);outline-offset:3px}
+@media (max-width:640px){
+  .sx-card{max-width:none;width:100%;background:rgba(0,0,0,.7)}
+  .sx-text{font-size:1.06rem}
+  .sx-compare{inset:14% 0 12%}
+  .sx-compare input[type=range]{bottom:-1.8rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .sx-layer,.sx-anno,.sx-compare{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="sx-hero">
+  <p class="sx-meta">데이터 스토리 · ui-craft-harness v1.4.0 예제</p>
+  <h1>빛이 삼킨 밤 — 위성이 보지 못한 것</h1>
+  <p class="sx-dek">위성은 도시가 밝다고 말한다. 그러나 바닥에서 잰 밤하늘은 그보다 훨씬 밝다. 두 출처를 겹쳐 놓으면 무엇이 사라지는지 보인다.</p>
+</header>
+<main class="sx" data-sx>
+  <div class="sx-stage" data-step="1">
+    <div class="sx-layer is-on" data-layer="sky" role="img" aria-label="별이 뜬 밤하늘과 도시 스카이라인 실루엣"><img src="sky-night.png" alt="별이 뜬 밤하늘과 도시 스카이라인 실루엣" loading="eager" decoding="async" width="1600" height="900"></div><div class="sx-layer" data-layer="sat" role="img" aria-label="2025년 위성 야간 조도 지도 — 밝은 구역이 흰색으로 번진다"><img src="satellite-2025.png" alt="2025년 위성 야간 조도 지도 — 밝은 구역이 흰색으로 번진다" loading="lazy" decoding="async" width="1600" height="900"></div><div class="sx-layer" data-layer="ground" role="img" aria-label="지상에서 본 가로등 불빛과 젖은 바닥 반사"><img src="ground-sqm.png" alt="지상에서 본 가로등 불빛과 젖은 바닥 반사" loading="lazy" decoding="async" width="1600" height="900"></div>
+    <div class="sx-annos"><div class="sx-anno" data-anno="lamp" data-step="4" style="left:16%;top:34%;width:13%;height:26%;background-image:url("callout-lamp.png")"><span class="sx-anno-label">가로등</span></div><div class="sx-anno" data-anno="bench" data-step="5" style="left:62%;top:52%;width:12%;height:22%;background-image:url("callout-lamp.png")"><span class="sx-anno-label">벤치등</span></div></div>
+    
+      <div class="sx-compare" aria-label="두 출처 비교">
+        <div class="sx-cmp sx-cmp-a"><img src="satellite-2025.png" alt="위성(탑다운)" loading="lazy" width="1600" height="900"><span class="sx-tag">A · 위성(탑다운)</span></div>
+        <div class="sx-cmp sx-cmp-b"><img src="ground-sqm.png" alt="현장 계측(바텀업)" loading="lazy" width="1600" height="900"><span class="sx-tag">B · 현장 계측(바텀업)</span></div>
+        <div class="sx-cmp-bar" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="A자료와 B자료 비교 슬라이더" aria-valuetext="50%는 A자료, 50%는 B자료">
+      </div>
+  </div>
+  <div class="sx-steps">
+    <section class="sx-step sx-align-center" data-stage="sky" tabindex="-1" aria-label="1 / 6"><div class="sx-card"><p class="sx-kick">01 밤하늘</p><p class="sx-idx">01 / 06</p><p class="sx-text">이 별들은 지금도 도시 위에 떠 있다. 다만 우리 눈에는 보이지 않는다.</p></div></section><section class="sx-step sx-align-center" data-stage="sat" tabindex="-1" aria-label="2 / 6"><div class="sx-card"><p class="sx-kick">02 탑다운</p><p class="sx-idx">02 / 06</p><p class="sx-text">위성은 2012년과 2025년을 비교해 도시가 더 밝아졌다고 말한다.</p><p class="sx-src">VIIRS Annual Nighttime Lights, Earth Observation Group</p></div></section><section class="sx-step sx-align-center" data-stage="sat" tabindex="-1" aria-label="3 / 6"><div class="sx-card"><p class="sx-kick">03 한계</p><p class="sx-idx">03 / 06</p><p class="sx-text">그러나 위성은 수평으로 퍼지는 빛과 LED의 푸른 파장을 잘 담지 못한다. 고층 건물이 그 아래를 가린다.</p></div></section><section class="sx-step sx-align-left" data-stage="ground" tabindex="-1" aria-label="4 / 6"><div class="sx-card"><p class="sx-kick">04 바텀업</p><p class="sx-idx">04 / 06</p><p class="sx-text">바닥에서 잰 밤하늘은 14.62 mag/arcsec². 22에 가까울수록 어둡다. 맨눈으로 별은 하나도 보이지 않았다.</p></div></section><section class="sx-step sx-align-left" data-stage="ground" tabindex="-1" aria-label="5 / 6"><div class="sx-card"><p class="sx-kick">05 현장</p><p class="sx-idx">05 / 06</p><p class="sx-text">가로등·벤치등·공사등·건물등 — 대부분 자정이 지나도 켜져 있었다.</p></div></section><section class="sx-step sx-align-center" data-stage="ground" data-compare tabindex="-1" aria-label="6 / 6"><div class="sx-card"><p class="sx-kick">06 괴리</p><p class="sx-idx">06 / 06</p><p class="sx-text">두 출처를 나란히 놓으면, 위성이 '밝다'고 말한 곳에서 실제로는 더 밝은 빛이 새어 나온다.</p></div></section>
+  </div>
+  <p class="sr-only" data-sx-status aria-live="polite">1 / 6</p>
+</main>
+<footer class="sx-footer" data-source="출처 예시: VIIRS 연간 야간 조도(2012·2016·2025) · 현장 SQM 측정값(예시 수치) — 실제 기사에서는 원자료·라이선스를 함께 적는다.">
+  <p class="sx-note">이 페이지는 Straits Times 「What Singapore loses to the light」(2026-12-07)의 스크롤 구성을 실측해 만든 규격 견본이다. 그림은 예제용 합성 이미지이며 실제 관측값이 아니다.</p>
+  <p>출처 예시: VIIRS 연간 야간 조도(2012·2016·2025) · 현장 SQM 측정값(예시 수치) — 실제 기사에서는 원자료·라이선스를 함께 적는다.</p>
+</footer>
+<script>/* scrolly_stage.js — ui-craft-harness v1.4.0 스크롤리텔링 런타임 (의존성 0)
+ *
+ * 2026-12-10 The Straits Times 「What Singapore loses to the light」 실측을 바탕으로 만든
+ * Sticky Visual Stage + Step Narrative 규격의 최소 런타임.
+ *
+ * 원칙
+ *  1) JS 없이도 읽힌다 — 카드가 그대로 쌓여 읽히고, 스테이지는 첫 레이어만 보인다.
+ *  2) 단계 판정은 IntersectionObserver 하나. scroll 핸들러로 매 프레임 계산하지 않는다(60fps).
+ *  3) 스테이지 전환은 opacity/transform 만. width·height·top 애니메이션 금지.
+ *  4) prefers-reduced-motion: reduce 에서는 전환 시간 0 + 스테이지 고정(카메라 이동 없음).
+ *  5) 상태는 데이터 속성에만 쓴다(data-active · data-step · data-motion) — CSS가 읽는다.
+ */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-sx]');
+  if (!root) return;
+
+  var stage = root.querySelector('.sx-stage');
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.sx-step'));
+  var layers = Array.prototype.slice.call(root.querySelectorAll('.sx-layer'));
+  var annos = Array.prototype.slice.call(root.querySelectorAll('.sx-anno'));
+  var status = root.querySelector('[data-sx-status]');
+  var compare = root.querySelector('.sx-compare');
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function setMotion() {
+    root.dataset.motion = reduce && reduce.matches ? 'reduce' : 'full';
+  }
+  setMotion();
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', setMotion);
+  else if (reduce && reduce.addListener) reduce.addListener(setMotion);
+
+  function apply(step) {
+    var i = steps.indexOf(step);
+    if (i < 0) return;
+    for (var k = 0; k < steps.length; k++) steps[k].dataset.active = k === i ? 'true' : 'false';
+
+    var ids = (step.getAttribute('data-stage') || '').split(/\s+/).filter(Boolean);
+    if (ids.length && stage) {
+      for (var j = 0; j < layers.length; j++) {
+        var on = ids.indexOf(layers[j].getAttribute('data-layer')) >= 0;
+        layers[j].classList.toggle('is-on', on);
+      }
+      stage.dataset.step = String(i + 1);
+    }
+    var n = String(i + 1);
+    for (var a = 0; a < annos.length; a++) {
+      annos[a].classList.toggle('is-on', annos[a].getAttribute('data-step') === n);
+    }
+    if (compare) compare.classList.toggle('is-on', step.hasAttribute('data-compare'));
+    if (status) status.textContent = (i + 1) + ' / ' + steps.length;
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) apply(e.target); });
+    }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+    steps.forEach(function (s) { io.observe(s); });
+  } else {
+    steps.forEach(function (s) {
+      s.addEventListener('focusin', function () { apply(s); });
+    });
+  }
+
+  if (compare) {
+    var input = compare.querySelector('input[type="range"]');
+    if (input) {
+      var sync = function () {
+        compare.style.setProperty('--split', input.value + '%');
+        input.setAttribute('aria-valuetext', input.value + '%는 A자료, ' + (100 - input.value) + '%는 B자료');
+      };
+      input.addEventListener('input', sync);
+      sync();
+    }
+  }
+
+  if (steps[0]) apply(steps[0]);
+})();
+</script>
+</body>
+</html>
