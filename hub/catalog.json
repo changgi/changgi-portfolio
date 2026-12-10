@@ -2,7 +2,7 @@
   "version": "1.0",
   "updated": "2026-12-10",
   "source": "https://changgi.archives.ai.kr/hub/catalog.json",
-  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 164점과 1:1로 맞춘다.",
+  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 168점과 1:1로 맞춘다.",
   "items": [
     {
       "id": "archive-tools",
@@ -4317,7 +4317,7 @@
       "repo": "changgi/classmark",
       "summary": {
         "ko": "비밀문서 등급 관리 대장을 여덟 신호로 판정해 등급 근거·표시·취급 인가·보관 용기·복제·예고문·재분류·파기를 행 번호로 짚는다.",
-        "en": "Weighs a secret-document ledger on eight signals — grade basis, marking, clearance, container, copying, review date, reclassification and disposal."
+        "en": "Weighs a secret-document ledger on eight signals — grade, marking, clearance, container, copying, review, disposal."
       },
       "caps": {
         "export": [
@@ -4354,7 +4354,7 @@
       "repo": "changgi/entrustcheck",
       "summary": {
         "ko": "개인정보 처리 위탁 대장을 여덟 신호로 판정해 계약 근거·범위·재위탁·교육·보호조치·감독·공개·파기를 행 번호로 짚는다.",
-        "en": "Weighs a processing-entrustment ledger on eight signals — contract, scope, re-entrustment, training, safeguards, supervision, listing and destruction."
+        "en": "Scores an entrustment ledger by eight signals — contract, scope, re-entrustment, training, safeguards — marking gaps."
       },
       "caps": {
         "export": [
@@ -4391,7 +4391,7 @@
       "repo": "changgi/replyby",
       "summary": {
         "ko": "민원 처리대장의 민원마다 기한을 다시 세고, 기한 산정·연장·보완·준수·통지·접수를 여덟 신호로 견주어 손볼 민원을 행 번호로 짚는다.",
-        "en": "Reckons each petition’s statutory clock and weighs the register on eight signals — period, extension, correction, compliance, notice and intake — marking the rows to fix."
+        "en": "Times each petition’s clock by eight signals — extension, correction, compliance, notice — marking the rows to fix."
       },
       "caps": {
         "export": [
@@ -4428,7 +4428,7 @@
       "repo": "changgi/recordable",
       "summary": {
         "ko": "업무 목록의 업무마다 기록물인지 아닌지를 가르고, 기록물이어야 하는데 등록되지 않은 업무를 여덟 신호로 행 번호와 함께 짚는다.",
-        "en": "Decides which tasks must become records and weighs a work list on eight signals — decision trail, rights, budget, audit risk, registration and retention — marking unregistered tasks by row."
+        "en": "Scores a work list by eight signals — decision trail, rights, budget, retention — marking unregistered tasks."
       },
       "caps": {
         "export": [
@@ -4465,7 +4465,7 @@
       "repo": "changgi/oralline",
       "summary": {
         "ko": "구술채록 대장의 구술마다 구술자·채록 정보, 동의·권리, 원본·기술, 전사, 화자·시간, 사실 확인, 이용 조건, 보존·연계를 여덟 신호로 견주어 동의서 없는 녹음과 끝나지 않은 전사를 행 번호로 짚는다.",
-        "en": "Weighs each oral-history entry on eight signals — interviewer data, consent and rights, master and backup, transcript, speaker and timecodes, verification, reuse terms and retention — marking recordings without consent and unfinished transcripts."
+        "en": "Weighs each oral history on eight signals — consent, master, transcript, speaker, verification, reuse — marking gaps."
       },
       "caps": {
         "export": [
@@ -4502,7 +4502,7 @@
       "repo": "changgi/evalbook",
       "summary": {
         "ko": "기록관리 평가 자체평가표의 지표마다 지표 구조·실적값·근거자료·자체점수·목표·감점·검토·공개를 여덟 신호로 견주어 근거자료 없는 지표와 배점을 넘는 자체점수를 행 번호로 짚는다.",
-        "en": "Weighs each indicator of a records-management self-evaluation on eight signals — structure, results, evidence, self-score, target, deductions, review and disclosure — marking indicators without evidence and scores above the weight."
+        "en": "Scores a self-evaluation by eight signals — structure, results, evidence, score, target — marking missing evidence."
       },
       "caps": {
         "export": [
@@ -4539,7 +4539,7 @@
       "repo": "changgi/revoke",
       "summary": {
         "ko": "계정 대장의 사람마다 계정 식별·회수 시한·계정 상태·권한 등급·공용 계정·2단계 인증·자료 이관·정기 검토를 여덟 신호로 견주어 퇴직·전출 뒤에 아직 열려 있는 계정과 늦은 회수를 행 번호로 짚는다.",
-        "en": "Weighs each person in an account roster on eight signals — identity, revocation deadline, account state, privilege, shared accounts, two-factor, data handover and periodic review — marking accounts still open after a departure and late revocations."
+        "en": "Scores an account roster by eight signals — deadline, state, privilege, 2FA — marking accounts still open."
       },
       "caps": {
         "export": [
@@ -4576,7 +4576,7 @@
       "repo": "changgi/followup",
       "summary": {
         "ko": "감사 지적 대장의 지적마다 지적 식별·처분 구분·기한 준수·담당 지정·조치 내용·증빙·재발·보고와 공개를 여덟 신호로 견주어 기한을 넘긴 지적과 증빙 없는 완료를 행 번호로 짚는다.",
-        "en": "Weighs each audit finding on eight signals — identity, disposition, deadline, owner, corrective action, evidence, recurrence, reporting and disclosure — marking findings past deadline and completions without evidence."
+        "en": "Scores each audit finding by eight signals — owner, deadline, action, evidence — marking late or unproven fixes."
       },
       "caps": {
         "export": [
@@ -4613,7 +4613,7 @@
       "repo": "changgi/tally",
       "summary": {
         "ko": "생산현황 대장의 기록물철마다 식별과 담당·생산연도·유형과 매체·등록 시한·건수와 중복·보존기간·비밀과 공개·정리와 철을 여덟 신호로 견주어 전년도 밖의 철·등록 지연·건수 누락을 행 번호로 짚는다.",
-        "en": "Weighs each file in a production-status ledger on eight signals — identity and owner, year, type and medium, registration deadline, counts and duplicates, retention, secrecy and disclosure, arrangement — marking files outside the year, late registrations and missing counts."
+        "en": "Scores a production ledger by eight signals — owner, year, registration, counts — marking late or uncounted files."
       },
       "caps": {
         "export": [
@@ -4649,8 +4649,8 @@
       "url": "https://changgi.github.io/replay/",
       "repo": "changgi/replay",
       "summary": {
-        "ko": "AI 활용 실행 기록의 실행마다 실행 식별·모델 고정·프롬프트·파라미터·입력 고정·출력 고정·재실행 검증·검토와 표시를 여덟 신호로 견주어 “latest”로 적힌 모델·빈 프롬프트·재검증 없는 결과를 행 번호로 짚는다.",
-        "en": "Weighs each AI run on eight signals — identity, model pinned, prompt, parameters, input pinned, output pinned, re-run verification, review and disclosure — marking a model entered as “latest”, an empty prompt and a result never re-checked."
+        "ko": "AI 실행 기록의 실행마다 식별·모델 고정·프롬프트·파라미터·입력·출력 고정·재실행 검증·검토를 여덟 신호로 견주어 “latest” 모델·빈 프롬프트·재검증 없는 결과를 행 번호로 짚는다.",
+        "en": "Weighs each AI run on eight signals — model pinned, prompt, parameters, input, output, re-run — marking “latest” models."
       },
       "caps": {
         "export": [
@@ -4687,7 +4687,7 @@
       "repo": "changgi/hearing",
       "summary": {
         "ko": "행정처분 대장의 처분마다 처분 식별·사전통지·의견청취·이유 제시·처분 방식·불복 안내·처분기준·집행과 기록을 여덟 신호로 견주어 통지 없이 내린 처분과 기한을 주고도 그 전에 내린 처분을 행 번호로 짚는다.",
-        "en": "Weighs each administrative decision on eight signals — identity, prior notice, consultation, reasons, manner, remedy notice, published standards, execution and record — marking decisions made without notice or before the comment period closed."
+        "en": "Scores each decision by eight signals — notice, consultation, reasons, remedy — marking those made without notice."
       },
       "caps": {
         "export": [
@@ -4726,7 +4726,7 @@
       "repo": "changgi/deed",
       "summary": {
         "ko": "수집·기증 대장의 건마다 수집 식별·권리 이전·저작권과 이용·접근 제한·목록과 기술·보존과 상태·재이전과 해지·사후 관리를 여덟 신호로 견주어 협약서 없이 받은 기록물과 소유권이 불명확한 기증을 행 번호로 짚는다.",
-        "en": "Weighs each acquisition on eight signals — identity, transfer of title, copyright and use, access restrictions, listing, condition, re-transfer and termination, donor care — marking records received without an agreement and gifts with unclear title."
+        "en": "Weighs each acquisition on eight signals — title, copyright, access limits, listing, condition — marking unclear title."
       },
       "caps": {
         "export": [
@@ -4765,14 +4765,14 @@
       "repo": "changgi/veil",
       "summary": {
         "ko": "공개·게시 전 문서 한 장에서 개인정보 열네 유형을 찾아 유형마다 전부 가림·부분 가림·그대로를 골라 가린 사본과 변경 대장을 만들고, 남은 항목을 줄과 함께 짚는다.",
-        "en": "Finds fourteen kinds of personal data in a document about to be published, masks each as chosen, and returns a masked copy with a change ledger and the items still left."
+        "en": "Masks fourteen kinds of personal data before publication, each as chosen, and returns a masked copy with a ledger."
       },
       "caps": {
         "export": [
-          "txt",
-          "md",
           "csv",
-          "print"
+          "json",
+          "txt",
+          "md"
         ],
         "i18n": [
           "ko",
@@ -4806,13 +4806,13 @@
       "repo": "changgi/chronicle",
       "summary": {
         "ko": "기관 연혁 한 장을 줄마다 사건으로 읽어 시간 순서·설치와 폐지·명칭 계보·근거 문구·시기 공백을 여섯 축 100점으로 판정하고, 명칭 띠 타임라인과 연혁 대장·기술문 초안을 만든다.",
-        "en": "Reads an institutional history line by line, scores chronology, establishment, name lineage, grounds and gaps on six axes, and draws a name-band timeline with a ledger and a draft description."
+        "en": "Scores an institutional history on order, establishment, name lineage, grounds and gaps, and draws a name-band timeline."
       },
       "caps": {
         "export": [
           "csv",
-          "md",
-          "print"
+          "json",
+          "md"
         ],
         "i18n": [
           "ko",
@@ -4846,7 +4846,7 @@
       "repo": "changgi/aigate",
       "summary": {
         "ko": "외부 AI 서비스 이용 대장의 서비스마다 식별과 목적·입력 등급·약관과 보관·국외 이전·계정과 권한·승인과 재검토·교육과 서약·검수와 기록을 여덟 신호로 견주어 먼저 멈춰야 할 서비스를 행 번호로 짚는다.",
-        "en": "Weighs each external AI service on eight signals — identity, input grade, terms, cross-border transfer, account, approval, training, review — marking which services to stop first."
+        "en": "Scores each external AI service by eight signals — grade, terms, border transfer, approval — marking which to stop."
       },
       "caps": {
         "export": [
@@ -4885,7 +4885,7 @@
       "repo": "changgi/pseudonym",
       "summary": {
         "ko": "가명정보 처리 대장의 처리마다 목적과 근거·처리 기록·결합 경로·반출 승인·재식별 정보 배제·안전조치·재식별 방지·파기와 기간을 여덟 신호로 견주어 먼저 멈춰야 할 처리를 행 번호로 짚는다.",
-        "en": "Weighs each pseudonymisation on eight signals — purpose, processing record, combination, export approval, identifying data removed, safeguards, re-identification, destruction — marking which operations to stop first."
+        "en": "Scores each pseudonymisation by eight signals — purpose, record, combination, export, safeguards — marking what to stop."
       },
       "caps": {
         "export": [
@@ -5780,6 +5780,166 @@
       },
       "nav_ko": "재난대비 계획 대장 판정",
       "nav_en": "disaster response plan",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "keycheck",
+      "title": {
+        "ko": "Keycheck — 그 문, 누가 열고 누가 잠갔나",
+        "en": "Keycheck — who opened that door, and who locked it?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/keycheck/",
+      "repo": "changgi/keycheck",
+      "summary": {
+        "ko": "서고 출입대장에서 출입자·목적·입퇴실·열쇠 반납·순찰·잠금을 견주어 “누가”를 답할 수 없는 자리를 행 번호로 짚는다.",
+        "en": "Weighs a door, key and patrol log on eight signals and marks by row where “who” cannot be answered after an incident."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 52
+      },
+      "evidence": {
+        "tests": "vitest — 52 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 78.2 B(12행·지적 15) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "서고 출입·열쇠·순찰 대장 판정",
+      "nav_en": "door, key and patrol log",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "assetcheck",
+      "title": {
+        "ko": "Assetcheck — 이 물품, 아직 있는가",
+        "en": "Assetcheck — is this item still there?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/assetcheck/",
+      "repo": "changgi/assetcheck",
+      "summary": {
+        "ko": "물품대장에서 식별·가액·관리자·내용연수·라벨·연 1회 실사·처분 승인을 견주어 사라질 물품을 행 번호로 짚는다.",
+        "en": "Weighs an asset register by eight signals — cost, keeper, life, label, count, disposal — marking what goes missing."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 48
+      },
+      "evidence": {
+        "tests": "vitest — 48 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 79.8 B(12행·지적 16) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "공공 물품·자산 대장 판정",
+      "nav_en": "public asset register",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "shelfmark",
+      "title": {
+        "ko": "Shelfmark — 그 기록물, 지금 어느 서가에 있나",
+        "en": "Shelfmark — which shelf holds that record now?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/shelfmark/",
+      "repo": "changgi/shelfmark",
+      "summary": {
+        "ko": "서가 이동대장에서 위치·사유·승인·수량 대조·상태·위치 갱신·인수를 견주어 자리를 잃은 기록물을 행 번호로 짚는다.",
+        "en": "Weighs a shelf-move ledger by eight signals — place, recount, condition, update — marking records lost from their shelf."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 54
+      },
+      "evidence": {
+        "tests": "vitest — 54 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 77.8 B(12행·지적 21) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "서고·서가 배치·이동 대장 판정",
+      "nav_en": "shelf movement ledger",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "reachline",
+      "title": {
+        "ko": "Reachline — 그 기록, 몇 사람에게 닿았나",
+        "en": "Reachline — how many people did that record reach?"
+      },
+      "group": "lab",
+      "suite": "g4",
+      "kind": "web",
+      "status": "live",
+      "url": "https://changgi.github.io/reachline/",
+      "repo": "changgi/reachline",
+      "summary": {
+        "ko": "활용 실적 대장에서 권리·참여·해설·만족·확산을 견주어 “몇 회 열었다”로만 남은 실적을 행 번호로 짚는다.",
+        "en": "Weighs an outreach record by eight signals — rights, reach, satisfaction — marking what cannot be said about reach."
+      },
+      "caps": {
+        "export": [
+          "csv",
+          "json",
+          "print"
+        ],
+        "i18n": [
+          "ko",
+          "en"
+        ],
+        "offline": true,
+        "api": []
+      },
+      "stats": {
+        "tests": 50
+      },
+      "evidence": {
+        "tests": "vitest — 50 passed (2026-12-10)",
+        "gate": "라이브 실조작 — 표본 78.5 B(12행·지적 20) · 100.0 A+ (2026-12-10)"
+      },
+      "nav_ko": "기록물 활용 실적 대장 판정",
+      "nav_en": "outreach record",
       "updated": "2026-12-10"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://changgi.archives.ai.kr/hub/catalog.schema.json",
-  "title": "changgi product catalog — shared schema v1.0 (draft, 2026-12-08)",
+  "title": "changgi product catalog — shared schema v1.0 (draft, 2026-12-08 · 2026-12-10 txt·md 추가)",
   "description": "포트폴리오 전시장·마켓플레이스 플러그인 목록·MCP 도구 목록이 같은 파일 하나를 읽도록 정한 공통 스키마. 사이트는 이 JSON을 fetch해 카드를 그리고, CI는 같은 파일로 죽은 링크·메타 결손을 검사한다.",
   "type": "object",
   "required": ["version", "updated", "items"],
@@ -42,7 +42,7 @@
           "caps": {
             "type": "object",
             "properties": {
-              "export": { "type": "array", "items": { "enum": ["doc", "csv", "json", "ics", "bibtex", "ris", "zip", "pdf", "print", "vcard"] } },
+              "export": { "type": "array", "items": { "enum": ["doc", "csv", "json", "ics", "bibtex", "ris", "zip", "pdf", "print", "vcard", "txt", "md"] } },
               "i18n": { "type": "array", "items": { "enum": ["ko", "en"] } },
               "offline": { "type": "boolean", "description": "외부 CDN·API 없이 동작(망분리)" },
               "api": { "type": "array", "items": { "type": "string" } }

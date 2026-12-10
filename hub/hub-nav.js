@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 164점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 168점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -183,7 +183,11 @@
       ['relicbook', 'https://changgi.github.io/relicbook/', '행정박물 등록·관리 대장 판정', 'administrative artefacts'],
       ['firecheck', 'https://changgi.github.io/firecheck/', '서고 소방설비 점검 대장 판정', 'stack fire inspection'],
       ['proclaim', 'https://changgi.github.io/proclaim/', '사전정보공표 대장 판정', 'prior disclosure'],
-      ['evacbook', 'https://changgi.github.io/evacbook/', '재난대비 계획 대장 판정', 'disaster response plan']
+      ['evacbook', 'https://changgi.github.io/evacbook/', '재난대비 계획 대장 판정', 'disaster response plan'],
+      ['keycheck', 'https://changgi.github.io/keycheck/', '서고 출입·열쇠·순찰 대장 판정', 'door, key and patrol log'],
+      ['assetcheck', 'https://changgi.github.io/assetcheck/', '공공 물품·자산 대장 판정', 'public asset register'],
+      ['shelfmark', 'https://changgi.github.io/shelfmark/', '서고·서가 배치·이동 대장 판정', 'shelf movement ledger'],
+      ['reachline', 'https://changgi.github.io/reachline/', '기록물 활용 실적 대장 판정', 'outreach record']
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
