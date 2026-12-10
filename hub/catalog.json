@@ -2,7 +2,7 @@
  "version": "1.0",
  "updated": "2026-12-10",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 186점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 190점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -6688,6 +6688,174 @@
    },
    "nav_ko": "세외수입 부과·고지·납기·체납·결손·수납 대사 점검",
    "nav_en": "non-tax revenue ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "declarline",
+   "title": {
+    "ko": "Declarline — 재산 신고, 세 개의 기한",
+    "en": "Declarline — property filing, three deadlines"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/declarline/",
+   "repo": "changgi/declarline",
+   "summary": {
+    "ko": "공직자 재산등록 대장을 세 기한·재산 항목·심사·공개 등 여덟 신호에 견줘 늦은 신고와 빈 자리를 행 번호로 짚는다.",
+    "en": "Checks a public servant property ledger on three deadlines, items, review and disclosure."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 26
+   },
+   "evidence": {
+    "tests": "vitest — 26 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 61.3 C(12명·19열·지적 16, 높음 7·보통 8·낮음 1, 늦은 신고 5) · 기준안 12명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "공직자 재산등록 기한·항목·심사·공개 점검",
+   "nav_en": "property register ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "safehold",
+   "title": {
+    "ko": "Safehold — 안전보건, 네 번의 분기",
+    "en": "Safehold — safety and health in four quarters"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/safehold/",
+   "repo": "changgi/safehold",
+   "summary": {
+    "ko": "사업장 안전보건 대장을 위험성평가·교육·위원회·도급·사고·기록 여덟 신호에 견줘 주기를 넘긴 곳을 짚는다.",
+    "en": "Checks a workplace safety ledger on assessment, training, committee, contractors, incidents and records."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 24
+   },
+   "evidence": {
+    "tests": "vitest — 24 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 71.8 C(12곳·20열·지적 16, 높음 5·보통 8·낮음 3) · 기준안 12곳 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "안전보건관리체계·위험성평가·분기별 교육/위원회 점검",
+   "nav_en": "safety and health ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "floorbook",
+   "title": {
+    "ko": "Floorbook — 자료 요구, 열흘 안에",
+    "en": "Floorbook — a request answered in ten days"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/floorbook/",
+   "repo": "changgi/floorbook",
+   "summary": {
+    "ko": "의회 요구자료·질의 한 건은 기한으로, 대장은 여덟 신호로 점검해 오늘 회신할 건과 연장 보고할 건을 가른다.",
+    "en": "Times one parliamentary request and scores a request ledger on eight signals."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 29
+   },
+   "evidence": {
+    "tests": "vitest — 29 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 72.1 C(12건·14열·지적 22, 높음 11·보통 7·낮음 4) · 기준안 6건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "국회·지방의회 요구자료·질의 대응 점검",
+   "nav_en": "house request ledger",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "laurel",
+   "title": {
+    "ko": "Laurel — 이 포상, 추천해도 되나",
+    "en": "Laurel — should this award be recommended?"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/laurel/",
+   "repo": "changgi/laurel",
+   "summary": {
+    "ko": "정부포상 후보를 수공기간·재포상 금지기간·같은 공적·징계로 점검해 추천할 후보와 뺄 후보를 가른다.",
+    "en": "Checks award candidates on years of service, re-award interval, same merit and discipline."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 27
+   },
+   "evidence": {
+    "tests": "vitest — 27 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 84.2 B(12명·16열·지적 17, 높음 10·보통 6·낮음 1) · 기준안 6명 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "정부포상 추천·공적심사 점검",
+   "nav_en": "award recommendation ledger",
    "updated": "2026-12-10"
   }
  ]
