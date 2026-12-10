@@ -140,7 +140,7 @@ COPY = dict(
             ("03", "읽기 전용으로 좁게 연다", "쓰기·삭제 도구 0개. 밖으로 나가면 안 되는 계산은 브라우저 안에서 끝냅니다."),
             ("04", "같은 질문에는 같은 답", "같은 질의 5회 39/39 바이트 일치, Python↔JS 808자리 불일치 0 — 감사할 수 있는 시스템."),
         ],
-        live="<b>실전 운영</b> — 배포한 에이전트를 12-04~07에 <b>2,927회</b> 호출해 실패 0(성공률 100%). 12-05 Opus 5.5 470회가 EP.01–200 전 편에 3줄 해설 600줄 · 발문 400개 · 원문↔현대어 200쌍을 붙이고 270건을 교차검증했으며, 도슨트 987회 · 수업·소장처·어휘 797회 · 심사 전 509회(빈칸 659자리 · 대표 110편 · Q&amp;A 24장)를 더했습니다. 지원 크레딧은 12-10 09:00 실측 <b>598,339원</b> 집행 · <b>601,661원</b> 잔여(1회 72원).",
+        live="<b>실전 운영</b> — 배포한 에이전트를 12-04~10에 <b>3,762회</b> 호출해 실패 0(성공률 100%). 12-05 Opus 5.5 470회가 EP.01–200 전 편에 3줄 해설 600줄 · 발문 400개 · 원문↔현대어 200쌍을 붙이고 270건을 교차검증했으며, 도슨트 987회 · 수업·소장처·어휘 797회 · 심사 전 509회(빈칸 659자리 · 대표 110편 · Q&amp;A 24장)를 더했습니다. 지원 크레딧은 1,200,000원 중 <b>779,585원</b> 집행 · <b>420,415원</b> 잔여(12-10 23:29 실측 · 1회 72원).",
         s3="저작권 · 정확성 · 망분리", s3m="#t/58 · 고민 상담 30분",
         s3h=["쟁점", "우리가 정한 것", "아직 정하지 못한 것"],
         s3rows=[
@@ -157,7 +157,7 @@ COPY = dict(
               ("10", "권", "저서 5종 한·영 · 794쪽", "삽화 40점 신규 · epubcheck 0 · Kindle 2종 공개"),
               ("43", "채널", "8개국 연합검색", "국내 20 · 국외 21 · 자체 2")],
         f1="수치는 2026-12-04 ~ 12-10 각 저장소의 시험·실호출과 빌더 모니터링 실측으로 확인한 값입니다. 세션 시간·순서는 12.11(금) 편성 발표로 확정됩니다.",
-        f2="문의 warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · 판 1.3 · 2026-12-10",
+        f2="문의 warpies@gmail.com · changgi.archives.ai.kr · 구조도 /architecture.html", f3="UC137 · 판 1.4 · 2026-12-11",
     ),
     en=dict(
         who="Song Chang-gi · Senior Researcher, National Archives of Korea",
@@ -181,7 +181,7 @@ COPY = dict(
             ("03", "A narrow, read-only door", "no write or delete tools; work that must not leave the PC runs inside the browser."),
             ("04", "The same question, the same answer", "39/39 byte-identical over five calls; zero mismatch across 808 Python↔JS slots."),
         ],
-        live="<b>In production</b> — <b>2,927</b> calls to the deployed agent, 4–7 Dec, zero failures (100%). The 470 Opus 5.5 calls of 5 Dec put 600 commentary lines, 400 prompts and 200 source-to-modern pairs on every volume EP.01–200 and cross-checked 270 documents; docent (987), class/holding/glossary (797) and pre-review (509) calls followed — 659 gaps, 110 volumes, 24 Q&amp;A cards. Support credit: <b>598,339 won</b> spent, <b>601,661 won</b> left (monitor, 10 Dec 09:00; 72 won per call).",
+        live="<b>In production</b> — <b>3,762</b> calls to the deployed agent, 4–10 Dec, zero failures (100%). The 470 Opus 5.5 calls of 5 Dec put 600 commentary lines, 400 prompts and 200 source-to-modern pairs on every volume EP.01–200 and cross-checked 270 documents; docent (987), class/holding/glossary (797), pre-review (509) and three rounds over the 191 damaged records (573) followed — 659 gaps, 110 volumes, 24 Q&amp;A cards. Support credit: <b>779,585 won</b> spent of <b>1,200,000</b>, <b>420,415 won</b> left (monitor, 10 Dec 23:29; 72 won per call).",
         s3="Copyright · accuracy · air gap", s3m="#t/58 · clinic · 30 min",
         s3h=["Issue", "What we settled", "What remains open"],
         s3rows=[
@@ -198,7 +198,7 @@ COPY = dict(
               ("10", "vols", "5 titles, KO+EN · 794 pp.", "40 new plates · epubcheck 0 · 2 on Kindle"),
               ("43", "", "channels, eight countries", "20 domestic · 21 overseas")],
         f1="Figures verified by each repository’s tests, live calls and the builder monitor, 4–10 December 2026. Session times and order are confirmed with the 11 December programme.",
-        f2="warpies@gmail.com · changgi.archives.ai.kr", f3="UC137 · sheet 1.3 · 10 Dec 2026",
+        f2="warpies@gmail.com · changgi.archives.ai.kr · plates /architecture.html", f3="UC137 · sheet 1.4 · 11 Dec 2026",
     ),
 )
 
