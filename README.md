@@ -13,14 +13,14 @@
 ```
 index.html                 한 페이지 전시회 도록 — 히어로(광고 카피 H1 · 스피커 카드: 올리브 배지·해시태그 필·흑백 프로필 · 실시간 라이브 화면 3점 · 44초 소개 영상 모달) · 실시간 218점 갤러리(핵심 12 + Claude 웹세션 16 + 12.08 미전시 14 + 족보 트리 뷰어 1 + 미분양 분석 스튜디오 1 + 처리방침 대조표 1 + 설문 다지표 스튜디오 1 + 기록물·지식 AI 워크스페이스 1 + 기록물 사무 도구함 1 + 소장현황 대장 진단 1 + Databrief 1 + Reading Card 1 + 모로코 법령 비교 1 + 판독 데스크 1 + 소장처 권리 안내소 1 + Provenance for Jira 1 + 기록지기 1 + CiteReady 1 + Fieldwalk 1 + Proofmark 1 + Rundown 1 + Vaultcheck 1 + Chartcheck 1 + Auditrail 1 + Rightmark 1 + Fixity 1 + Captioncheck 1 + Packcheck 1 + Carryover 1 + TopBox 1 + NoticeWatch 1 + Hygro 1 + Spellbook 1 + Recode 1 + Formatcheck 1 + Metafit 1 + Shelfplan 1 + Colophon 1 + Licensecheck 1 + Termcheck 1 + Exifguard 1 + Quorum 1 + Headroom 1 + Sightline 1 + Casefile 1 + Consentcheck 1 + Custody 1 + Findaid 1 + Approvalcheck 1 + Rota 1 + Recert 1 + Gazette 1 + Onloan 1 + Sealbook 1 + Breachline 1 + Minutebook 1 + Sunlight 1 + Revline 1 + Policyline 1 + Pialine 1 + Accesscheck 1 + Mailstamp 1 + Disposalline 1 + Webline 1 + Impactline 1 + Genmark 1 + Groundcheck 1 + Classmark 1 + Entrustcheck 1 + Oralline 1 + Evalbook 1 + Revoke 1 + Followup 1 + Tally 1 + Replay 1 + Hearing 1 + Deed 1 + Veil 1 + Chronicle 1 + AIGate 1 + Pseudonym 1 + Feeview 1 + Modelcard 1 + Luxline 1 + Coursecheck 1 + Contractcheck 1 + Authoritycheck 1 + Yearplan 1 + Chatkeep 1 + Datasetcheck 1 + Brmcheck 1 + Vendorpack 1 + Holdcheck 1 + Staffcheck 1 + TDRcheck 1 + Microcheck 1 + Fumeline 1 + Keycheck 1 + Assetcheck 1 + Shelfmark 1 + Reachline 1 + Memorymark 1 + Ocrproof 1 + Cascade 1 + Perdiem 1 + Tenderline 1 + Budgetline 1 + Propline 1 + Certline 1 + Fleetbook 1 + Afterhours 1 + Ratingline 1 + Structcheck 1 + Hireline 1 + Revolvingline 1, G1~G5 제품군 배지·제품군/분야 필터·키워드 검색·라이브 상태 확인·실제 화면 썸네일) · 이번 주 신작 24장(A~X: 12.06 아홉 · 12.07 오전·낮 아홉 · 12.07 오후 여섯) · 「2026 회고 티켓 롤」 밴드 · 메이킹 필름 · 의뢰 분야 4 + 맞춤 커리큘럼 제안기 · 경력 소개 판(올리브 배지·흑백 프로필·전문가 3줄 소개)·연도별 성과·상훈·직무경력·학력·논문 · 저서 5종 한·영 10권(서가형 카드, 표지 480×768 WebP) · 저서 특별전 연결 · 공개 저장소 37 · 자료(A4 PDF·요약서 .doc) · AI 자격·수료 06(수료·배지 18건 — OpenAI AI Foundations·Claude AI Fluency 4D·Google Skills 8배지·AWS 수료증 8장, 실제 수료증 화면·이수 내용·역량·공개 검증 링크) · 증빙 18 · 의뢰 폼 + 협업 브리핑(.doc) + 6채널
 books.html                 저서 5종·10권 미리보기 — 왼쪽 고정 전체 차례(부·장·부록·쪽수, 조판 PDF 책갈피에서 뽑음) · 책별 표지 2종·소개·지표·본문 차례 · 국·영 각 1장 전문(①1장 ②1장 ③2장 ④4장 ⑤1장) · KO/EN 전환
-books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 남보라 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
-assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 남보라+주황 · 게이트 그라디언트·격자 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
+books-exhibition.html      「송창기 저서 특별전 · 갤러리 아카이브」 — 먹빛 게이트 표지 · 저자 선언 패널 · 서가 월(5종 10권 표지)+3D 북타워 · 책별 진열(미리보기·부크크·KDP 상태) · 「서랍 속 애장품」 진열장 4점 · PART 1~4 큐레이션 · 독자 질문 보드(localStorage) · KO/EN 전환
+assets/exhibition.css      특별전 전용 스타일 — 전시 아이덴티티 먹빛+주홍 인장 · 괘선 게이트 · 목재 서가 · 3D 북타워(preserve-3d) · 유리 진열장 · PART 판 · 질문 폼
 assets/exhibition.js       특별전 언어 전환(?lang=en·song-lang) · 독자 질문 보드(브라우저 저장소에만 저장·삭제·최근 40건)
 assets/books.css           미리보기 전용 스타일 — 전시장 토큰 재사용 · 읽기 세리프 17px/1.85(36em) · 표 가로 스크롤 · 실측/확인/가정 상자 · prefers-reduced-motion
 assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코디언(한 번에 한 권) · 넓은 화면에서 첫 권 차례 펼침
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 다크 네이비 섹션 표지 01~04 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
-retro-2026.html            2026 회고 티켓 롤 — 12개월 홀로그램 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
-assets/retro.css            티켓 롤 전용 스타일 — 홀로그램 포일(각도 그라디언트+금속 줄무늬) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
+retro-2026.html            2026 회고 티켓 롤 — 12개월 금박 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
+assets/retro.css            티켓 롤 전용 스타일 — 금박 티켓 판(종이 그라데이션+한 줄기 광택) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
 tools/retro-2026/build.py   retro-2026.html 생성기 — 한·영 두 벌 문장 · 월별 기록은 커밋·저장소 메타데이터·공개 행사 안내에서만 채운다(빈 달은 비움)
 assets/fonts/fonts.css     글꼴 선언 — Noto Sans KR · Noto Serif KR · JetBrains Mono 세 가족을 저장소 안에서만 씁니다(외부 CDN 요청 0)
@@ -59,6 +59,16 @@ assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 'AI틱' 제거 · IBM 2호 배지 · 218점 동기화 (2026-12-10 밤)
+
+- **에디토리얼 정리** — 6면에서 이모지 표식 32곳(`🏛️` 31 · `☁️` 1)과 `🖨` 5곳을 걷어내고, 알약 배지 18곳을 각진 칩으로, 헤더·레일의 글래스(backdrop blur)와 상태등 글로우·펄스, 보라 격자·초록 워시를 걷어냈습니다. 특별전 게이트는 남보라 그라디언트에서 먹빛 판 + 2px 주홍 괘선으로, 회고 티켓은 홀로그램 무지개 포일에서 금박 판으로 바꿨습니다.
+- **연대기 접기** — 전시장 머리의 3,858자 한 문장(영문 7,110자)을 두 문장 안내 + 「걸린 순서 — 연대기로 보기」 접기 패널로 옮겼습니다. 사실은 한 줄도 지우지 않았습니다.
+- **IBM 2호 배지** — 「AI Literacy」(Credly 공개, 2026-12-10, 학습 플랜 100%(4/4))를 `#credentials`와 증빙 갤러리에 등재. 수료·인증 58 → **59건**,증빙 카드 35 → **36점**(수료·자격 9 → 10).
+- **Microsoft Learn 최신화** — 배지 30 → **32** · XP 41,150 → **43,350**(트로피 17·수준 7 유지), 프로필 화면을 12.10 캡처로 교체.
+- **public-ax** — 전시장 210 → **218점**, 218/218 HTTP 200. KO/EN A4 핸드아웃 재생성(각 1쪽).
+- **문서** — KO/EN 이력서(A4 1쪽)·경력기술서(A4 4쪽) PDF·.doc 재생성, 겹침 0.
+- **검증** — 6면 + /hub/ KO/EN design-17 100.0 A+ · ui-craft strict 7/7 PASS 100.0 · 콘솔 오류 0 · 넘침 0px(1920/390).
 
 ## 211~218번째 전시 — 기관이 매일 쓰는 대장 여덟 점 (2026-12-10 저녁)
 
@@ -528,7 +538,7 @@ GitHub Pages가 `Accept-Ranges: bytes`로 **206 Partial Content**를 돌려주�
 
 ## 2026 회고 티켓 롤 (`retro-2026.html`)
 
-2026년 열두 달을 홀로그램 티켓 12장으로 세운 회고 페이지입니다. 티켓을 아래로 당겨 찢으면 다음 달이 열리고,
+2026년 열두 달을 금박 티켓 12장으로 세운 회고 페이지입니다. 티켓을 아래로 당겨 찢으면 다음 달이 열리고,
 `←` `→`·`01~12` 바·`#m07` 해시로도 이동합니다. 기록이 없는 달(1·5월)은 채우지 않고 그대로 둡니다.
 
 - **한·영**: 티켓 문구·월별 마일스톤·회고 질문·내보내기 버튼까지 영문으로 함께 전환됩니다(위 「언어」와 같은 방식).
@@ -602,7 +612,7 @@ QR은 외부 라이브러리 없이 페이지 안에서 SVG로 그립니다. 수
 
 12월 7일 하루 동안 끝난 일을 실제 커밋·라이브 실측으로만 적었습니다.
 
-- **「2026 홀로그램 티켓 롤」** (`retro-2026.html`) — 홀로그램 포일 티켓 12장, 끌어서 찢기·`← →`·`01~12` 바·`#m07` 딥링크, 월별 마일스톤과 실제 화면 갤러리, 회고 두 칸(`localStorage`).
+- **「2026 회고 티켓 롤」** (`retro-2026.html`) — 금박 티켓 12장, 끌어서 찢기·`← →`·`01~12` 바·`#m07` 딥링크, 월별 마일스톤과 실제 화면 갤러리, 회고 두 칸(`localStorage`).
   한국어·영어 전환(메인과 같은 `song-lang`)과 회고 `.json` 백업·복원, `.md` 내보내기. 페이지 생성기는 `tools/retro-2026/build.py`.
   검증: `ui-craft-harness` v1.2.1 strict **100.0 A+**, 1920·390 가로 넘침 0, 콘솔 오류 0.
 - **`korea-archive-mcp`** — 이슈 `#532`(서울정보소통광장 0건 표지) 교차 실측 후 종료 (`128a436`·`7b5ab87`), NARA 일시 지연을 「일시 조회 불가」로 분리해

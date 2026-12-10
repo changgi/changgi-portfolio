@@ -275,22 +275,21 @@
     '--hn-cur:rgba(138,101,40,.14);--hn-acc:#8a6528;--hn-sep:rgba(0,0,0,.1)}',
     'html[data-theme="dark"] #hubnav-root{--hn-bg:#14171c;--hn-fg:#f2f3f5;--hn-line:rgba(255,255,255,.18);--hn-hover:rgba(255,255,255,.1);',
     '--hn-cur:rgba(214,178,106,.2);--hn-acc:#d6b26a;--hn-sep:rgba(255,255,255,.14)}',
-    '#hubnav-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;',
-    'border:1px solid var(--hn-line);background:var(--hn-bg);color:var(--hn-fg);font-size:14px;font-weight:700;',
-    'box-shadow:0 8px 28px rgba(0,0,0,.18);cursor:pointer}',
+    '#hubnav-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:3px;',
+    'border:1px solid var(--hn-line);background:var(--hn-bg);color:var(--hn-fg);font-size:13px;font-weight:600;',
+    'letter-spacing:.01em;cursor:pointer}',
     '#hubnav-btn:hover{border-color:var(--hn-acc);color:var(--hn-acc)}',
     '#hubnav-btn:focus-visible{outline:2px solid var(--hn-acc);outline-offset:2px}',
-    '#hubnav-btn span.hubnav-dot{width:8px;height:8px;border-radius:50%;background:#0b7a4b;display:inline-block}',
     '#hubnav-root{transition:opacity .2s ease,transform .2s ease}',
     '#hubnav-root[data-off="1"]{opacity:0;pointer-events:none;transform:translateY(10px)}',
     '#hubnav-panel{position:absolute;right:0;bottom:56px;width:min(90vw,360px);max-height:min(72vh,560px);overflow:auto;',
-    '-webkit-overflow-scrolling:touch;background:var(--hn-bg);color:var(--hn-fg);border:1px solid var(--hn-line);border-radius:16px;',
-    'box-shadow:0 24px 64px rgba(0,0,0,.28);padding:10px 10px 14px;display:none}',
+    '-webkit-overflow-scrolling:touch;background:var(--hn-bg);color:var(--hn-fg);border:1px solid var(--hn-line);border-radius:3px;',
+    'box-shadow:0 18px 40px rgba(0,0,0,.20);padding:10px 10px 14px;display:none}',
     '#hubnav-panel[data-open="1"]{display:block}',
     '#hubnav-panel h4{margin:12px 8px 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;color:var(--hn-fg)}',
     '#hubnav-panel h4.on{opacity:1;color:var(--hn-acc)}',
     '#hubnav-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 8px;',
-    'border-radius:10px;text-decoration:none;color:inherit;font-size:13px;line-height:1.25}',
+    'border-radius:2px;text-decoration:none;color:inherit;font-size:13px;line-height:1.25}',
     '#hubnav-panel a:hover,#hubnav-panel a:focus-visible{background:var(--hn-hover)}',
     '#hubnav-panel a:focus-visible{outline:2px solid var(--hn-acc);outline-offset:-2px}',
     '#hubnav-panel a[aria-current="page"]{background:var(--hn-cur);font-weight:700}',
@@ -319,12 +318,8 @@
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'hubnav-panel');
-    var dot = document.createElement('span');
-    dot.className = 'hubnav-dot';
-    dot.setAttribute('aria-hidden', 'true');
     var btnText = document.createElement('span');
     btnText.id = 'hubnav-btn-text';
-    btn.appendChild(dot);
     btn.appendChild(btnText);
 
     var panel = document.createElement('div');

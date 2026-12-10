@@ -2,51 +2,41 @@
    books-exhibition.html — 「송창기 저서 특별전 · 갤러리 아카이브」
    2026.12.07 · books.css의 토큰·머리·푸터·버튼을 그대로 쓰고,
    특별전의 관(게이트)·선언·서가 월·북타워·진열장·PART·질문 보드만 새로 짠다.
-   색: 전시 아이덴티티는 남보라(--vi) + 주황(--or), 본문은 전시장의 먹·한지.
+   색: 전시 아이덴티티는 먹빛(--vi) + 주황 인장(--or), 본문은 전시장의 먹·한지.
    ───────────────────────────────────────────────────────────── */
 
 :root{
-  --vi:#1b1240; --vi2:#2c1e68; --vi3:#3d2a8c; --vi-ink:#cfc6ef;
-  --or:#e0622a; --or2:#f08048;
+  --vi:#241a14; --vi2:#2e211a; --vi3:#3a2a20; --vi-ink:#ddd2c2;
+  --or:#c96a3c; --or2:#d97742;
   --wood:#2a2018; --wood2:#3a2c20;
   --glass:rgba(255,255,255,.06);
 }
 
 /* ── 게이트 (입구 간판) ───────────────────────────────── */
-.gate{position:relative;overflow:hidden;color:#f4f1ff;
-  background:
-    radial-gradient(90% 120% at 8% -10%,#3b2a8c 0%,transparent 58%),
-    radial-gradient(70% 90% at 92% 4%,rgba(224,98,42,.34) 0%,transparent 62%),
-    linear-gradient(118deg,#150e33 0%,#241757 52%,#2f1f6b 100%)}
-.gate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
-  background-size:64px 64px;
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%);
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%)}
-.gate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
-  background:linear-gradient(90deg,var(--or) 0%,var(--or) 26%,rgba(224,98,42,.15) 60%,transparent 100%)}
+.gate{position:relative;overflow:hidden;color:#f4ece0;
+  background:linear-gradient(180deg,#241a14 0%,#1a1310 100%)}
+.gate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--or)}
 .gate-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;
   padding:clamp(54px,7vw,104px) clamp(20px,4vw,48px) clamp(44px,6vw,84px)}
 .gate-kicker{display:flex;align-items:center;gap:10px;font:500 11px/1.4 var(--mono);
-  letter-spacing:.2em;text-transform:uppercase;color:#ffc7a8}
+  letter-spacing:.2em;text-transform:uppercase;color:#c9a05a}
 .gate-kicker span{display:inline-block;width:26px;height:1px;background:var(--or2);flex:none}
-.gate-title{margin-top:18px;font:700 clamp(34px,5.4vw,68px)/1.08 var(--serif);letter-spacing:-.028em;color:#fbf9ff}
+.gate-title{margin-top:18px;font:700 clamp(34px,5.4vw,68px)/1.08 var(--serif);letter-spacing:-.028em;color:#fbf7ec}
 .gate-tag{display:inline-block;vertical-align:.34em;margin-left:clamp(8px,1.4vw,18px);
   padding:.16em .42em .2em;background:var(--or);color:#171016;
   font:700 clamp(13px,1.5vw,20px)/1 var(--sans);letter-spacing:-.01em;border-radius:2px;
   transform:translateY(-.06em)}
-.gate-sub{margin-top:18px;max-width:46ch;font-size:clamp(15.5px,1.35vw,17.5px);line-height:1.72;color:#e2dcfa}
+.gate-sub{margin-top:18px;max-width:46ch;font-size:clamp(15.5px,1.35vw,17.5px);line-height:1.72;color:#ded3c1}
 .gate-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin:30px 0 0;padding-top:22px;
   border-top:1px solid rgba(255,255,255,.18)}
 .gate-meta div{display:flex;flex-direction:column;gap:4px}
-.gate-meta dt{font:500 10px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#b3a7e4}
-.gate-meta dd{margin:0;font-size:15px;font-weight:600;color:#f6f3ff}
+.gate-meta dt{font:500 10px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#b9a98f}
+.gate-meta dd{margin:0;font-size:15px;font-weight:600;color:#f6efe2}
 .gate-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .gate .btn-gold{background:var(--or);border-color:var(--or);color:#1a0f0a}
 .gate .btn-gold:hover{background:var(--or2);border-color:var(--or2);color:#1a0f0a}
 .gate .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;
-  border:1px solid rgba(255,255,255,.34);border-radius:2px;color:#f4f1ff;font-size:14.5px;font-weight:600;
+  border:1px solid rgba(242,236,223,.34);border-radius:2px;color:#f4ece0;font-size:14.5px;font-weight:600;
   transition:border-color .28s var(--ease),background-color .28s var(--ease),transform .28s var(--ease)}
 .gate .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px)}
 .gate .btn-ghost svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -146,19 +136,17 @@
 
 /* ── PART 큐레이션 ────────────────────────────────────── */
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,20px);list-style:none}
-.part{position:relative;padding:clamp(18px,2.2vw,28px);border:1px solid var(--line2);border-radius:2px;
-  background:linear-gradient(160deg,var(--vi) 0%,#201650 58%,#1a1240 100%);overflow:hidden}
-.part::before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
-  background:radial-gradient(circle,rgba(224,98,42,.4),transparent 68%)}
+.part{position:relative;padding:clamp(18px,2.2vw,28px);border:1px solid var(--line2);border-left:2px solid var(--or);border-radius:2px;
+  background:var(--card);overflow:hidden}
 .part-no{position:relative;font:700 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--or2)}
 .part h3{position:relative;margin:12px 0 10px;font:600 clamp(18px,1.9vw,23px)/1.34 var(--serif);
-  letter-spacing:-.018em;color:#f6f3ff}
+  letter-spacing:-.018em;color:var(--ink)}
 .part ul{position:relative;display:grid;gap:7px;margin:0}
-.part li{position:relative;padding-left:14px;font-size:15.5px;line-height:1.7;color:var(--vi-ink)}
+.part li{position:relative;padding-left:14px;font-size:15.5px;line-height:1.7;color:var(--ink2)}
 .part li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--or2)}
-.part li b{color:#fff;font-weight:600}
-.part-books{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
-  font-size:13px;line-height:1.62;color:#cdc4f2}
+.part li b{color:var(--ink);font-weight:600}
+.part-books{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);
+  font-size:13px;line-height:1.62;color:var(--muted)}
 
 /* ── 독자 질문 보드 ───────────────────────────────────── */
 .board-sec{background:var(--bg2)}
@@ -197,11 +185,11 @@
 /* ── 전시 안내 띠 ─────────────────────────────────────── */
 .ex-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
   margin-top:clamp(40px,5vw,64px);padding:18px 20px;border:1px solid var(--line);border-radius:2px;
-  background:linear-gradient(100deg,rgba(27,18,64,.9),rgba(44,30,104,.55) 60%,transparent)}
-.ex-band p{font-size:15px;line-height:1.65;color:#e6e0fb}
-.ex-band b{color:#fff}
-.ex-band a{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:600;color:#fff;
-  border-bottom:1px solid rgba(255,255,255,.4)}
+  background:var(--card)}
+.ex-band p{font-size:15px;line-height:1.65;color:var(--ink2)}
+.ex-band b{color:var(--ink)}
+.ex-band a{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--line)}
 .ex-band a:hover{border-color:var(--or2);color:var(--or2)}
 
 /* ── 반응형 ───────────────────────────────────────────── */
