@@ -207,3 +207,7 @@
 202 https://changgi.github.io/infogate/                      # infogate (12.10 밤을 닫으며)
 203 https://changgi.github.io/charterline/                  # charterline (12.10 밤을 닫으며)
 204 https://changgi.github.io/wastebook/                    # wastebook (12.10 밤을 닫으며)
+205 https://changgi.github.io/siteplan/                      # siteplan (12.10 밤 늦게)
+206 https://changgi.github.io/rndsettle/                     # rndsettle (12.10 밤 늦게)
+207 https://changgi.github.io/inspectline/                  # inspectline (12.10 밤 늦게)
+208 https://changgi.github.io/vigilbook/                    # vigilbook (12.10 밤 늦게)

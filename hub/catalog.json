@@ -7445,6 +7445,174 @@
    "nav_ko": "사업장 폐기물 대장 판정",
    "nav_en": "waste register",
    "updated": "2026-12-10"
+  },
+  {
+   "id": "siteplan",
+   "title": {
+    "ko": "Siteplan — 땅 한 장에, 얼마나 지을 수 있나",
+    "en": "Siteplan — what one lot will carry"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/siteplan/",
+   "repo": "changgi/siteplan",
+   "summary": {
+    "ko": "대지 표를 여덟 신호로 검산해 상한을 넘은 건폐율·용적률과 나올 수 없는 층수를 행 번호로 짚는다.",
+    "en": "Weighs a site table on eight signals and marks coverage, ratio or floor counts past the limits."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 25
+   },
+   "evidence": {
+    "tests": "vitest — 25 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 81.1 B(12필지·20열·지적 18, 높음 11·보통 4·낮음 3) · 기준안 12필지 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "대지 규모 검산",
+   "nav_en": "site plan",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "rndsettle",
+   "title": {
+    "ko": "Rndsettle — 연구비는 남기고, 잔액은 돌려준다",
+    "en": "Rndsettle — keep the research, return the balance"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/rndsettle/",
+   "repo": "changgi/rndsettle",
+   "summary": {
+    "ko": "연구개발 과제 표를 여덟 신호로 검산해 상한 넘은 수당·늦은 보고·돌아오지 않은 잔액을 짚는다.",
+    "en": "Weighs an R&D project table on eight signals and marks allowances over cap, late reports and unpaid balances."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 24
+   },
+   "evidence": {
+    "tests": "vitest — 24 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 66.7 C(10과제·27열·지적 20, 높음 13·보통 6·낮음 1) · 기준안 10과제 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "연구비 정산 검산",
+   "nav_en": "grant settlement",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "inspectline",
+   "title": {
+    "ko": "Inspectline — 통보는 칠 일 전에, 결과는 확정 뒤 칠 일 안에",
+    "en": "Inspectline — seven days' notice, seven days to report"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/inspectline/",
+   "repo": "changgi/inspectline",
+   "summary": {
+    "ko": "행정조사 발송확인·운영 대장을 여덟 신호로 점검해 사전통지·결과 통지·발송대장 누락을 짚는다.",
+    "en": "Weighs an inspection register on eight signals and marks missing notice, late results and dispatch-ledger gaps."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 50
+   },
+   "evidence": {
+    "tests": "vitest — 50 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 82.7 B(12건·30열·지적 17, 높음 6·보통 9·낮음 2) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "행정조사 대장 점검",
+   "nav_en": "inspection register",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "vigilbook",
+   "title": {
+    "ko": "Vigilbook — 신고가 하루를 넘기면, 조사도 하루를 잃는다",
+    "en": "Vigilbook — a report a day late costs a day of tracing"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/vigilbook/",
+   "repo": "changgi/vigilbook",
+   "summary": {
+    "ko": "법정감염병 신고·역학조사 대장을 여덟 신호로 점검해 급별 기한·선구두신고·격리 해제를 짚는다.",
+    "en": "Weighs a notifiable-disease register on eight signals and marks missed class deadlines, advance calls and releases."
+   },
+   "caps": {
+    "export": [
+     "csv",
+     "json",
+     "txt",
+     "md",
+     "print"
+    ],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "stats": {
+    "tests": 58
+   },
+   "evidence": {
+    "tests": "vitest — 58 passed (이 환경 실행, 2026-12-10)",
+    "gate": "라이브 실조작 — 표본 75.7 B(12건·27열·지적 19, 높음 6·보통 9·낮음 4) · 기준안 12건 100.0 A+ (2026-12-10)"
+   },
+   "nav_ko": "감염병 신고 대장 점검",
+   "nav_en": "notification register",
+   "updated": "2026-12-10"
   }
  ]
 }
