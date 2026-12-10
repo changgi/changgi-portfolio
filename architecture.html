@@ -35,7 +35,15 @@
     var q = location.search.match(/[?&]lang=(en|ko)\b/);
     var saved = null;
     try { saved = localStorage.getItem('song-lang'); } catch (e) {}
-    var lang = q ? q[1] : (saved === 'en' || saved === 'ko') ? saved : 'ko';
+    var lang = q ? q[1] : (saved === 'en' || saved === 'ko') ? saved : (function () {
+      /* 둘 다 없으면 접속 환경으로 정한다 — index.html과 같은 규칙(시간대 Asia/Seoul 또는 브라우저 언어 ko*) */
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        var nl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) return 'ko';
+      } catch (e) {}
+      return 'en';
+    })();
     if (q) { try { localStorage.setItem('song-lang', lang); } catch (e) {} }
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
