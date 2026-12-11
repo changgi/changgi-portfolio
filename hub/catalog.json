@@ -1206,7 +1206,7 @@
   {
    "id": "public-ax-uc137",
    "title": {
-    "ko": "공공AX 언컨퍼런스 UC137 발제 허브",
+    "ko": "공공AX 언컨퍼런스 UC137 발제 제안 허브",
     "en": "Public AX unconference — UC137"
    },
    "group": "hub",
@@ -1215,7 +1215,7 @@
    "status": "live",
    "url": "https://changgi.archives.ai.kr/public-ax.html",
    "summary": {
-    "ko": "공공AX 언컨퍼런스 발제 ①의 슬라이드·핸드아웃·세 서버 화면을 한 페이지에 모았다.",
+    "ko": "공공AX 언컨퍼런스 발제 ①을 제안하며 만든 슬라이드·핸드아웃·세 서버 화면 — 2026.12.11 결과 미선정, 자료는 공개.",
     "en": "Slides, handout and live screens of the three servers for the public-AX talk, in one page."
    },
    "caps": {
