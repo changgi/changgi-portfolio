@@ -714,6 +714,15 @@
       en2: 'Two works — the zero-byte AI harness and “One Old Document” · closes 7 Dec, 23:59',
       ko3: '2작품 · 12.07 13:44 · 13:43 마감일 최신판 저장',
       en3: 'Two works · final save 7 Dec, 13:44 / 13:43'
+    },
+    {
+      d: '2026-10-09',
+      ko: '한강버스 AI 영상 공모전 출품',
+      en: 'Hangang Bus AI Film Competition',
+      ko2: '한강버스 1주년 기념 공모전 AI영상 부문 주제 2 「AI로 상상하는 한강버스의 10년 뒤 모습」 · 개인 참가 · 이메일 접수 (결과 미발표)',
+      en2: 'The operator’s first-anniversary competition, AI film category, topic 2 — a Hangang Bus ten years from now · solo entry filed by email (result not announced)',
+      ko3: '《강 위의 하루》 · 59.5초 · 9:16(1080×1920) · 전 시각 장면 생성형 AI',
+      en3: '“A Day on the River” · 59.5 s · 9:16 (1080×1920) · every scene generated'
     }
   ];
 
@@ -825,6 +834,7 @@
     g.push('<tr><td class="c">2021-10-15</td><td>' + esc(L('한국지능정보사회진흥원(NIA) 우수상', 'Excellence award, NIA')) + '</td><td>' + esc(L('2021년 공공 빅데이터 분석·시각화 교육과정 우수상', '2021 public big-data analysis and visualisation course')) + '</td></tr>');
     g.push('</table>');
     var CYY = en ? [
+      ['2026', 'Three of nineteen professional courses rebuilt as AI-only courses (six sessions, 191 completions, satisfaction 92.0/91.4/90.3); AI modules in four courses, 135 completions; AI policy hackathon, 18 — 11 sessions, 94.5 hours, 326 trained (344 with the hackathon); students built tools for their own offices'],
       ['2025', 'Restored the training system stopped by the data-centre fire in two days, though it was third-grade in the recovery queue; built e-learning captions and query tuning in-house; 231 tickets; 8 courses, 295 completions, satisfaction 93.5'],
       ['2024', 'Completion-hours script and a new Q&A screen: 301 tickets in H1 fell to 96 in H2; new restoration lab rated 100 (content efficacy 97.5); 205 completions in convergence lectures (1.7x plan); equipment shared with six institutions; training for four countries'],
       ['2023', 'Analysed 2,785,544 records collected abroad since 2000 and checked recovery of 203 damaged media; answered 34 FOI requests; 177 maintenance items, 85 security patches; 61 graduate interns (88.3 to 90.4)'],
@@ -832,6 +842,7 @@
       ['2021', 'Analysed 6,272 audiovisual series from 26 ministries; format conversion for 40 institutions; forensic transfer tooling for air-gapped bodies; 1,025 volumes from seven institutions; NIA award'],
       ['2020', 'Technical support for transferring 2.7 million electronic records from 101 institutions; forensic transfer for air-gapped bodies']
     ] : [
+      ['2026', '전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성 — 인공지능 기술의 이해·생성형 인공지능 역량 강화·인공지능 기록관리 역량 강화, 6회 191명·만족도 92.0·91.4·90.3점 · AI 교과목 4과정 135명 · AI 정책해커톤 18명 = AI 교육 11회·94.5시간·326명(해커톤 포함 344명) · 수강생이 임실교육지원청 학교앨범 수집도구·국가유산진흥원 국회 요구자료 프로그램·태백시 기록물 안내 챗봇을 직접 개발'],
       ['2025', '국정자원 화재로 멈춘 교육훈련시스템(복구 3등급)을 2일 만에 자체 복구 — 외부 연계 기능까지 자체 구현 · 이러닝 자막·DB 쿼리 튜닝 자체 개발, Q&A 231건 · 전문교육 8개 과정 295명 수료, 평균 만족도 93.5점'],
       ['2024', '관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건 · 대학(원)생 복원·보존 실습 만족도 100점(효과점수 97.5점) · 기록융합강연회 205명(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수'],
       ['2023', '2000~2023년 해외수집기록물 2,785,544점 수집 내역·연혁 분석, 손상매체 203개 복구 점검 · 정보공개청구 34건 대응 · 교육훈련시스템 유지보수 177건·SW 보안약점 85개 패치 · 대학원 실습 61명(만족도 88.3→90.4점)'],
