@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 202점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 218점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -46,10 +46,10 @@
    "suite": "g1",
    "kind": "mcp",
    "status": "live",
-   "url": "https://korea-archive-mcp.vercel.app/channels",
+   "url": "https://korea.archives.ai.kr/channels",
    "summary": {
-    "ko": "8개국 43채널(국내 20·국외 21·자체 2)을 한 문장으로 동시 검색하고 원문·이용 권리·3종 인용까지 정리한다.",
-    "en": "One sentence searches 43 channels in eight countries, returning originals, rights and three citation styles."
+    "ko": "8개국 43채널(국내 20·국외 21·자체 2)을 한 문장으로 동시 검색하고 원문·이용 권리·3종 인용까지 정리한다. 도구 20종, 같은 배포에 Open Agentic Web 계층을 올렸다.",
+    "en": "One sentence searches 43 channels in eight countries, returning originals, rights and three citation styles; twenty tools, with an Open Agentic Web layer on the same deployment."
    },
    "caps": {
     "export": [
@@ -65,7 +65,7 @@
      "/api/mcp"
     ]
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/korea-archive-mcp",
    "stats": {
     "channels": 43,
@@ -84,8 +84,8 @@
    "status": "live",
    "url": "https://korea-archive-marketplace.archives.ai.kr/",
    "summary": {
-    "ko": "검색 도구 20종과 전문 스킬 11종을 플러그인 매니페스트 하나로 묶어 설치 한 번에 붙인다.",
-    "en": "Twenty search tools and eleven skills behind one plugin manifest."
+    "ko": "검색 도구 20종과 전문 스킬 11종을 플러그인 매니페스트 하나로 묶어 설치 한 번에 붙인다. 같은 플러그인에서 43채널 검색을 부른다(v1.13.0).",
+    "en": "Twenty search tools and eleven skills behind one plugin manifest, 43-channel search included (v1.13.0)."
    },
    "caps": {
     "export": [],
@@ -96,10 +96,11 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/korea-archive-marketplace",
    "stats": {
-    "tools": 20
+    "tools": 20,
+    "skills": 11
    }
   },
   {
@@ -114,8 +115,8 @@
    "status": "live",
    "url": "https://global-archive.archives.ai.kr/",
    "summary": {
-    "ko": "Europeana 6,300만 건으로 해외 기록 연구 동향을 실시간 추적하고 CSV·BibTeX·RIS·A4 .doc으로 내보낸다.",
-    "en": "Tracks 63m Europeana records live and exports CSV, BibTeX, RIS and an A4 .doc."
+    "ko": "Europeana 6,336만 건(47개국)으로 해외 기록 연구 동향을 추적하고 CSV·BibTeX·RIS·A4 .doc으로 내보낸다(v3.7.1).",
+    "en": "Tracks 63.36 million Europeana records across 47 countries and exports CSV, BibTeX, RIS and an A4 .doc (v3.7.1)."
    },
    "caps": {
     "export": [
@@ -133,8 +134,12 @@
      "Europeana"
     ]
    },
-   "updated": "2026-12-08",
-   "repo": "changgi/global-archive-research-monitor"
+   "updated": "2026-12-11",
+   "repo": "changgi/global-archive-research-monitor",
+   "stats": {
+    "records": 63360000,
+    "countries": 47
+   }
   },
   {
    "id": "nara-ai-project",
@@ -148,8 +153,8 @@
    "status": "live",
    "url": "https://nara-ai-project.archives.ai.kr/",
    "summary": {
-    "ko": "국가기록물 지능형 검색·분류·활용 11단계와 MCP 5개 서버 47도구, BRM 17,634노드를 라이브 데모로 보인다.",
-    "en": "An eleven-stage pipeline with five MCP servers, 47 tools and a 17,634-node BRM, shown live."
+    "ko": "국가기록물 지능형 검색·분류·활용 11단계와 MCP 5개 서버 47도구, BRM 17,634노드를 라이브 데모로 보인다. 질의 게이트가 관련도 0인 문서를 채우지 않고 0건을 밝힌다.",
+    "en": "An eleven-stage pipeline with five MCP servers, 47 tools and a 17,634-node BRM, shown live; a query gate keeps unrelated documents out and says so when nothing matches."
    },
    "caps": {
     "export": [
@@ -166,7 +171,7 @@
      "/api/mcp"
     ]
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/nara-ai-project",
    "stats": {
     "tools": 47
@@ -294,8 +299,8 @@
    "status": "live",
    "url": "https://kofiu.archives.ai.kr/harness/",
    "summary": {
-    "ko": "브라우저 안에서만 개인정보를 마스킹하고 R1~R13 이상거래 규칙으로 분석하는 망분리 하네스.",
-    "en": "Masks personal data inside the browser and runs R1–R13 rules — nothing leaves the machine."
+    "ko": "브라우저 안에서만 개인정보를 마스킹하고 R1~R13 이상거래 규칙으로 분석하는 망분리 하네스 v1.2.0 — 7대 금융법 63조문, 회귀 시험 417/417, 외부 전송 0바이트.",
+    "en": "Masks personal data inside the browser and runs R1–R13 rules — nothing leaves the machine. v1.2.0: 63 articles from seven finance laws, 417 of 417 regression tests, zero bytes sent."
    },
    "caps": {
     "export": [
@@ -307,8 +312,11 @@
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-08",
-   "repo": "changgi/kofiu-ai-lecture-2026"
+   "updated": "2026-12-11",
+   "repo": "changgi/kofiu-ai-lecture-2026",
+   "stats": {
+    "tests": 417
+   }
   },
   {
    "id": "archive-bm-tools",
@@ -322,8 +330,8 @@
    "status": "live",
    "url": "https://archive-bm-tools-web.archives.ai.kr/promo/",
    "summary": {
-    "ko": "생산·이관·평가·폐기까지 스킬 45종과 법정 보존기간 10,084행을 판정 근거와 함께 돌려준다.",
-    "en": "Forty-five skills and 10,084 retention rows from production to disposal, each with its legal basis."
+    "ko": "생산·이관·평가·폐기까지 스킬 45종과 법정 보존기간 10,084행을 판정 근거와 함께 돌려준다. MCP 도구 12종이 0.2초 안에 답하고, 라이브 실호출 22/22가 통과한다.",
+    "en": "Forty-five skills and 10,084 retention rows from production to disposal, each with its legal basis; twelve MCP tools answer in about 0.2 s and 22 of 22 live calls pass."
    },
    "caps": {
     "export": [
@@ -338,10 +346,11 @@
      "/api/mcp"
     ]
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/archive-bm-tools",
    "stats": {
-    "skills": 45
+    "skills": 45,
+    "tools": 12
    }
   },
   {
@@ -445,8 +454,8 @@
    "status": "live",
    "url": "https://open-go-kr-archive.archives.ai.kr/",
    "summary": {
-    "ko": "원문정보 공개 목록을 수집해 공개 여부 판정과 정보공개 청구서까지 잇는 대시보드.",
-    "en": "Collects disclosure listings and carries them through to a disclosure request."
+    "ko": "원문정보 공개 목록 112만 건을 수집해 공개 여부 판정과 정보공개 청구서까지 잇는 대시보드(v1.1.0) — 판정 프리셋 5종, CSV·.doc 내보내기.",
+    "en": "Collects 1.12 million disclosure listings and carries them through to a disclosure request (v1.1.0), with five decision presets and CSV/.doc export."
    },
    "caps": {
     "export": [
@@ -462,7 +471,7 @@
      "Supabase"
     ]
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/open-go-kr-archive"
   },
   {
@@ -535,8 +544,8 @@
    "status": "live",
    "url": "https://archives-restore-kr.archives.ai.kr/",
    "summary": {
-    "ko": "Before/After 슬라이더와 2009–2025 타임라인으로 복원 사례를 보여주는 인터랙티브 탐색기.",
-    "en": "Restoration cases with a before/after slider and a 2009–2025 timeline."
+    "ko": "Before/After 슬라이더와 2009–2025 타임라인으로 복원 사례 45건을 보여주고, 사례마다 국가기록원 원문 검색으로 질의를 넘긴다(v2.4.0).",
+    "en": "45 restoration cases with a before/after slider and a 2009–2025 timeline, each handing its query to the national archives search (v2.4.0)."
    },
    "caps": {
     "export": [
@@ -551,7 +560,7 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/archives-restore-kr"
   },
   {
@@ -791,8 +800,8 @@
   {
    "id": "council-hub",
    "title": {
-    "ko": "12 에이전트 Council Hub",
-    "en": "Twelve-agent council hub"
+    "ko": "41 에이전트 Council Hub",
+    "en": "41-agent Council Hub"
    },
    "group": "media",
    "suite": "g3",
@@ -800,8 +809,8 @@
    "status": "live",
    "url": "https://council-hub.archives.ai.kr/",
    "summary": {
-    "ko": "12명 에이전트가 토론·회의를 시뮬레이션하는 다중 에이전트 허브 v9.5.",
-    "en": "A multi-agent hub where twelve agents simulate a debate or a meeting, v9.5."
+    "ko": "기록관리 조직을 닮은 41개 에이전트가 다섯 그룹으로 나뉘어 네 가지 방식으로 토론하고 판정 근거를 남기는 다중 에이전트 허브 v9.5 — 백엔드 19모듈·REST API 97개.",
+    "en": "A multi-agent hub where 41 agents in five groups debate in four modes and leave their reasoning, v9.5 — nineteen backend modules and 97 REST APIs."
    },
    "caps": {
     "export": [],
@@ -813,8 +822,14 @@
      "/api"
     ]
    },
-   "updated": "2026-12-08",
-   "repo": "changgi/council-hub"
+   "updated": "2026-12-11",
+   "repo": "changgi/council-hub",
+   "stats": {
+    "agents": 41,
+    "groups": 5,
+    "modules": 19,
+    "apis": 97
+   }
   },
   {
    "id": "telegram-hwp-bot",
@@ -941,8 +956,8 @@
    "status": "live",
    "url": "https://nextsast.archives.ai.kr/",
    "summary": {
-    "ko": "규칙 154·API 213·테스트 1,031로 세운 정적 분석(SAST) 도구 v7.1.0.",
-    "en": "A static analysis tool with 154 rules, 213 APIs and 1,031 tests, v7.1.0."
+    "ko": "규칙 154·HTTP API 213·테스트 1,034로 세운 정적 분석(SAST) 도구 v7.1.0 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었다.",
+    "en": "A static analysis tool with 154 rules, HTTP API 213 and 1,034 tests, v7.1.0 — SAST, 99 ISMS-P controls, forensics and SBOM in one place."
    },
    "caps": {
     "export": [
@@ -955,10 +970,12 @@
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/nextsast",
    "stats": {
-    "tests": 1031
+    "tests": 1034,
+    "rules": 154,
+    "apis": 213
    }
   },
   {
@@ -1028,8 +1045,8 @@
    "status": "live",
    "url": "https://semi-dashboard.vercel.app/",
    "summary": {
-    "ko": "NVDA·TSM·AVGO 등 15종목 이상을 Finnhub 실시간으로 받는 블룸버그풍 터미널.",
-    "en": "A Bloomberg-style terminal tracking NVDA, TSM, AVGO and more in real time via Finnhub."
+    "ko": "NVDA·TSM·AVGO 등 15종목 이상을 Finnhub 실시간으로 받는 블룸버그풍 터미널. 개인 자산 API를 잠근 뒤로는 소유자 키(/api/owner-login)로 들어가고, 키 없는 방문자는 안내면(/welcome)을 본다.",
+    "en": "A Bloomberg-style terminal tracking NVDA, TSM, AVGO and more in real time via Finnhub. Since the personal-asset APIs were locked it opens with an owner key at /api/owner-login, and visitors without one see a welcome page."
    },
    "caps": {
     "export": [],
@@ -1042,7 +1059,7 @@
      "Supabase"
     ]
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/semi-dashboard"
   },
   {
@@ -1128,8 +1145,8 @@
   {
    "id": "powerlingo",
    "title": {
-    "ko": "업무 영어 단어장",
-    "en": "Work English phrasebook"
+    "ko": "업무 영어 단어장 · 원서 서재",
+    "en": "Work English deck & classics reader"
    },
    "group": "lab",
    "suite": "g4",
@@ -1137,8 +1154,8 @@
    "status": "live",
    "url": "https://powerlingo.vercel.app/",
    "summary": {
-    "ko": "표현을 저장·청취(ElevenLabs)하고 AI가 대화 문장으로 늘려 주는 업무 영어 단어장, PWA.",
-    "en": "Stores and plays work phrases and has an AI expand them into dialogue — an installable PWA."
+    "ko": "표현을 저장·청취(ElevenLabs)하고 AI가 대화 문장으로 늘려 주는 업무 영어 PWA. 같은 배포의 확장판(v3.0.0)은 저작권이 끝난 원서 37권을 탭 해설·LibriVox 낭독·받아쓰기로 읽게 하고, 사전 2,735항목·숙어 90종을 갖췄다.",
+    "en": "A work-English PWA that stores and plays phrases and has an AI expand them into dialogue; the same deployment adds a v3.0.0 reader over 37 public-domain books with tap glosses, LibriVox audio and dictation, backed by 2,735 dictionary entries and 90 idioms."
    },
    "caps": {
     "export": [],
@@ -1151,8 +1168,12 @@
      "ElevenLabs"
     ]
    },
-   "updated": "2026-12-08",
-   "repo": "changgi/powerlingo"
+   "updated": "2026-12-11",
+   "repo": "changgi/powerlingo",
+   "stats": {
+    "books": 37,
+    "dictionary": 2735
+   }
   },
   {
    "id": "champion-green",
