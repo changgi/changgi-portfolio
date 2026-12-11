@@ -163,7 +163,24 @@
     '그 발표 자료 — 12.06에 488장 덱으로 공개. 화면은 12.06 촬영.': 'That deck — released as 488 slides on 6 Dec. Screen captured 6 Dec.',
     '비 마이 에이전트 ①기획서 — 12.04 제출본.': 'Be My Agent ① proposal — the version submitted 4 Dec.',
     '『고문서 한 장으로 읽는 조선의 일상』 표지 — 12.05 완고.': 'Cover of 『고문서 한 장으로 읽는 조선의 일상』 — final proof, 5 Dec.',
-    '『공무원을 위한 망분리·0바이트 AI 업무 하네스』 표지 — 12.05 완고.': 'Cover of 『공무원을 위한 망분리·0바이트 AI 업무 하네스』 — final proof, 5 Dec.'
+    '『공무원을 위한 망분리·0바이트 AI 업무 하네스』 표지 — 12.05 완고.': 'Cover of 『공무원을 위한 망분리·0바이트 AI 업무 하네스』 — final proof, 5 Dec.',
+    /* ── 눌러 둔 것들 · 압화 표본 특별전 (2026-12-11) ───────── */
+    '느티나무(추정) 압화 앞면 — 톱니 잎 두 장이 붙은 잔가지, 짙은 갈색': 'Pressed Zelkova (probable), face — two toothed leaves on a twig, dark brown',
+    '느티나무(추정) 압화 뒷면 — 같은 잎의 잎맥이 도드라진 연한 회록색': 'Pressed Zelkova (probable), reverse — the same leaves, pale grey-green with standing veins',
+    '느릅나무류(추정) 압화 앞면 — 길쭉한 잎 세 장, 붉은 기운이 도는 갈색': 'Pressed elm group (probable), face — three long leaves, red-tinged brown',
+    '느릅나무류(추정) 압화 뒷면 — 같은 잎 세 장의 누런 황갈색 뒷면': 'Pressed elm group (probable), reverse — the same three leaves, yellow-tan',
+    '단풍나무(추정) 압화 앞면 — 가지째 눌러 붙인 잎 다섯 장, 황금빛에서 진홍까지': 'Pressed Japanese maple (probable), face — five leaves pressed with the branch, gold to scarlet',
+    '단풍나무(추정) 압화 뒷면 — 같은 가지의 잎맥과 옅은 살구빛 뒷면': 'Pressed Japanese maple (probable), reverse — the same shoot, veins and pale apricot',
+    '홍단풍(추정) 압화 앞면 — 긴 잎자루 끝의 진홍 잎 두 장': 'Pressed red Japanese maple (probable), face — two scarlet leaves on long petioles',
+    '홍단풍(추정) 압화 뒷면 — 붉은 기운이 조금 옅어진 잎 두 장': 'Pressed red Japanese maple (probable), reverse — two leaves, the red a little faded',
+    '정리 전 원본 스캔 — 종이의 조명 얼룩과 가장자리 스캔 선이 보이는 A4 한 장': 'The raw scan before cleaning — one A4 sheet with lighting gradients and an edge scan line',
+    '정리 전 원본 스캔 — A3로 넓게 받은 단풍 가지 한 장': 'The raw scan before cleaning — one wide A3 sheet of a maple branch',
+    '북마크 네 점 목업 — 리넨 위에 부채꼴로 놓인 압화 북마크': 'A mock-up of four bookmarks — pressed leaves fanned out on linen',
+    '엽서 네 장 목업 — 앞면 세 장과 주소를 적는 뒷면 한 장이 겹쳐 놓여 있다': 'A mock-up of four postcards — three fronts and one address side, overlapping',
+    '북마크 인쇄 도면 A4 앞면 — 네 점과 재단 표시, 콜로폰': 'The bookmark print sheet, A4 front — four designs with trim marks and a colophon',
+    '엽서 인쇄 도면 — 단풍나무 표본 앞면, 재단 표시': 'The postcard print sheet — a maple specimen front, with trim marks',
+    '표본 뒤집기': 'Turn the specimen over'
+
   };
 
   var MONTHS = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
