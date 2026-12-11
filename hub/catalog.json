@@ -8067,7 +8067,7 @@
    "suite": "g3",
    "kind": "skill",
    "status": "live",
-   "url": "https://github.com/changgi/ai-dev-toolkit/tree/main/skills/ranking-cardnews",
+   "url": "assets/img/samples/ranking-cardnews-sheet.webp",
    "summary": {
     "ko": "표지와 7위→1위 카운트다운을 1080×1350으로 렌더하고 게이트 9종이 스스로 검사한다. 표본 8장.",
     "en": "Renders a cover and a countdown from seventh to first at 1080×1350; nine gates check it. Eight-card sample."
@@ -8096,7 +8096,7 @@
    "suite": "g3",
    "kind": "skill",
    "status": "live",
-   "url": "https://github.com/changgi/ai-dev-toolkit/tree/main/skills/product-guide-cardnews",
+   "url": "assets/img/samples/product-guide-cardnews-sheet.webp",
    "summary": {
     "ko": "한 가지 변화를 표지와 다섯 레이아웃 8장으로 설명한다. 폰 크기 화면 캡처 앵커와 R1~R8 게이트.",
     "en": "Explains one product change in eight cards and five layouts, with phone-size capture anchors and gates R1–R8."
@@ -8126,7 +8126,7 @@
    "suite": "g3",
    "kind": "skill",
    "status": "live",
-   "url": "https://github.com/changgi/ai-dev-toolkit/tree/main/skills/brand-campaign-cardnews",
+   "url": "assets/img/samples/brand-campaign-cardnews-sheet.webp",
    "summary": {
     "ko": "누끼 표지·필 배지·현장컷·2×3 그리드 네 타입을 4:5·1:1로 렌더하고 게이트 11종이 감사한다.",
     "en": "Four campaign types — cut-out cover, pill badge, field cut, 2×3 grid — at 4:5 or 1:1, audited by eleven gates."
@@ -8156,7 +8156,7 @@
    "suite": "g3",
    "kind": "skill",
    "status": "live",
-   "url": "https://github.com/changgi/ai-dev-toolkit/tree/main/skills/parallax-25d-reel",
+   "url": "https://changgi.archives.ai.kr/nature-archive.html#book",
    "summary": {
     "ko": "정지 이미지를 여섯 층으로 쪼개 60fps H.264 세로 영상으로. 재합성 PSNR 44.52dB·72자세 프리플라이트.",
     "en": "Splits a still into six layers and renders a 60 fps vertical film; PSNR 44.52 dB and a 72-pose preflight."
@@ -8173,35 +8173,6 @@
    "repo": "changgi/ai-dev-toolkit",
    "stats": {
     "skills": 1
-   }
-  },
-  {
-   "id": "ai-dev-toolkit",
-   "title": {
-    "ko": "AI 개발환경 툴킷 v3.44.0",
-    "en": "AI development toolkit v3.44.0"
-   },
-   "group": "lab",
-   "suite": "g4",
-   "kind": "cli",
-   "status": "live",
-   "url": "https://github.com/changgi/ai-dev-toolkit",
-   "summary": {
-    "ko": "Windows VS Code에서 기획→배포를 AI와 돌리는 환경. 스킬 22종·시작 틀 5종·preflight·setup.",
-    "en": "A Windows VS Code environment running plan to deploy with AI: 22 skills, five stacks, preflight and setup."
-   },
-   "caps": {
-    "export": [],
-    "i18n": [
-     "ko"
-    ],
-    "offline": true,
-    "api": []
-   },
-   "updated": "2026-12-11",
-   "repo": "changgi/ai-dev-toolkit",
-   "stats": {
-    "skills": 22
    }
   }
  ]

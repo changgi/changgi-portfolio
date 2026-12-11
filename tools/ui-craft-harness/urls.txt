@@ -4,225 +4,224 @@
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
 
 1 https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1 # archive-tools
-2 https://kofiu.archives.ai.kr/harness/                      # kofiu-harness
-3 https://archive-bm-tools-web.archives.ai.kr/promo/         # archive-bm-tools
-4 https://korea-archive-mcp.vercel.app/channels              # korea-archive-mcp
-5 public-ax.html                                             # public-ax-uc137
-6 https://global-archive.archives.ai.kr/                     # global-archive-research-monitor
-7 https://open-go-kr-archive.archives.ai.kr/                 # open-go-kr-archive
-8 https://project-eun.archives.ai.kr/                        # project-eun
-9 https://nara-ai-project.archives.ai.kr/                    # nara-ai-project
-10 https://archives-restore-kr.archives.ai.kr/                # archives-restore-kr
-11 https://korea-archive-marketplace.archives.ai.kr/          # korea-archive-marketplace
-12 https://insta-carousel-skill.archives.ai.kr/               # insta-carousel-skill
-13 https://kara-project.archives.ai.kr/                       # kara-project
-14 https://kamp-records-collab.archives.ai.kr/                # kamp-records-collab
-15 https://council-hub.archives.ai.kr/                        # council-hub
-16 https://openclaw-serverless.archives.ai.kr/                # openclaw-serverless
-17 https://cardnews-studio.archives.ai.kr/                    # cardnews-studio
-18 https://schedule-video-maker.archives.ai.kr/               # schedule-video-maker
-19 https://design-studio.archives.ai.kr/                      # design-studio
-20 https://telegram-hwp-bot.archives.ai.kr/                   # telegram-hwp-bot
-21 https://nextsast.archives.ai.kr/                           # nextsast
-22 https://eduzoom.archives.ai.kr/                            # eduzoom
-23 https://chosen-joseon-lecture.archives.ai.kr/              # chosen-joseon-lecture
-24 https://korea-records-paper-v20.archives.ai.kr/            # korea-records-paper-v20
-25 https://meeting-copilot.archives.ai.kr/                    # meeting-copilot
-26 https://discord-ai-assistant.archives.ai.kr/               # discord-ai-assistant
-27 https://openclaw.archives.ai.kr/                           # openclaw-framework
-28 https://socialos.archives.ai.kr/                           # socialos
-29 https://aic.archives.ai.kr/                                # aic
-30 https://pdf-batch-analyzer.archives.ai.kr/                 # pdf-batch-analyzer
-31 https://regional-balance-finder.archives.ai.kr/            # regional-balance-finder
-32 https://seoul-subway-live.archives.ai.kr/                  # seoul-subway-live
-33 https://changgi.github.io/nara-discovery-repro/            # nara-discovery-repro
-34 https://changgi.github.io/econ-math-atlas/                 # econ-math-atlas
-35 https://changgi.github.io/sms-send-console/                # sms-send-console
-36 https://whisper.archives.ai.kr/                            # whisper-subtitle-kit
-37 https://cbi.archives.ai.kr/                                # cbi-reel-scanner
-38 https://pptxformoroco.vercel.app/                          # pptxformoroco
-39 https://powerlingo.vercel.app/                             # powerlingo
-40 https://champion-green-eight.vercel.app/                              # champion-green
-41 https://semi-dashboard.vercel.app/                         # semi-dashboard
-42 https://archive-tools-web.archives.ai.kr/examples/         # archive-tools-next
-43 https://changgi.github.io/jokbo-tree-viewer/               # jokbo-tree-viewer
-44 https://changgi.github.io/unsold-housing-analyzer/         # unsold-housing-analyzer
-45 https://changgi.github.io/privacy-policy-redline/          # privacy-policy-redline
-46 https://changgi.github.io/survey-metric-studio/            # survey-metric-studio
-47 https://records-ai-workspace.vercel.app/                   # records-ai-workspace
-48 https://changgi.github.io/records-office-toolkit/          # records-office-toolkit
-49 https://changgi.github.io/collection-inventory-audit/      # collection-inventory-audit
-50 https://changgi.github.io/databrief/                       # databrief
-51 https://changgi.github.io/reading-card-studio/             # reading-card-studio
-52 https://changgi.github.io/morocco-records-law-compare/     # morocco-records-law-compare
-53 https://changgi.github.io/reading-desk/                    # reading-desk
-54 https://holding-rights.vercel.app/                         # holding-rights
-55 https://github.com/changgi/provenance-records-for-jira     # provenance-records-for-jira
-56 https://github.com/changgi/archive-keeper                  # archive-keeper
-57 https://changgi.github.io/citeready/                       # citeready
-58 https://changgi.github.io/fieldwalk/                       # fieldwalk
-59 https://changgi.github.io/proofmark/                       # proofmark
-60 https://changgi.github.io/rundown/                         # rundown
-61 https://changgi.github.io/vaultcheck/                      # vaultcheck
-62 https://changgi.github.io/chartcheck/                      # chartcheck
-63 https://changgi.github.io/auditrail/                       # auditrail
-64 https://changgi.github.io/rightmark/                       # rightmark
-65 https://changgi.github.io/fixity/                          # fixity
-66 https://changgi.github.io/captioncheck/                    # captioncheck
-67 https://changgi.github.io/packcheck/                       # packcheck
-68 https://changgi.github.io/carryover/                       # carryover
-69 https://changgi.github.io/topbox/                          # topbox
-70 https://changgi.github.io/noticewatch/                     # noticewatch
-71 https://changgi.github.io/unseal/                          # unseal
-72 https://changgi.github.io/formcheck/                       # formcheck
-73 https://changgi.github.io/preservation-cadence/            # cadence
-74 https://changgi.github.io/records-baseline/                # baseline
-75 https://changgi.github.io/hygro/                           # hygro
-76 https://changgi.github.io/spellbook/                       # spellbook
-77 https://changgi.github.io/recode/                          # recode
-78 https://changgi.github.io/formatcheck/                     # formatcheck
-79 https://changgi.github.io/metafit/                         # metafit
-80 https://changgi.github.io/shelfplan/                       # shelfplan
-81 https://changgi.github.io/openclock/                       # openclock
-82 https://changgi.github.io/sampler/                         # sampler
-83 https://changgi.github.io/lifeboat/                        # lifeboat
-84 https://changgi.github.io/sampleplan/                      # sampleplan
-85 https://changgi.github.io/sunset/                          # sunset
-86 https://changgi.github.io/plaincheck/                      # plaincheck
-87 https://changgi.github.io/scanproof/                       # scanproof
-88 https://changgi.github.io/mend/                            # mend
-89 https://changgi.github.io/eracheck/                        # eracheck
-90 https://changgi.github.io/anoncheck/                       # anoncheck
-91 https://changgi.github.io/lineage/                         # lineage
-92 https://changgi.github.io/metricfit/                       # metricfit
-93 https://changgi.github.io/colophon/                        # colophon
-94 https://changgi.github.io/licensecheck/                    # licensecheck
-95 https://changgi.github.io/termcheck/                       # termcheck
-96 https://changgi.github.io/exifguard/                       # exifguard
-97 https://changgi.github.io/quorum/                          # quorum
-98 https://changgi.github.io/headroom/                        # headroom
-99 https://changgi.github.io/sightline/                       # sightline
-100 https://changgi.github.io/casefile/                        # casefile
-101 https://changgi.github.io/consentcheck/                    # consentcheck
-102 https://changgi.github.io/custody/                         # custody
-103 https://changgi.github.io/findaid/                         # findaid
-104 https://changgi.github.io/approvalcheck/                   # approvalcheck
-105 https://changgi.github.io/rota/                            # rota
-106 https://changgi.github.io/recert/                          # recert
-107 https://changgi.github.io/gazette/                         # gazette
-108 https://changgi.github.io/onloan/                          # onloan
-109 https://changgi.github.io/sealbook/                        # sealbook
-110 https://changgi.github.io/breachline/                      # breachline
-111 https://changgi.github.io/minutebook/                      # minutebook
-112 https://changgi.github.io/sunlight/                        # sunlight
-113 https://changgi.github.io/revline/                         # revline
-114 https://changgi.github.io/policyline/                      # policyline
-115 https://changgi.github.io/pialine/                         # pialine
-116 https://changgi.github.io/accesscheck/                     # accesscheck
-117 https://changgi.github.io/mailstamp/                       # mailstamp
-118 https://changgi.github.io/disposalline/                    # disposalline
-119 https://changgi.github.io/webline/                         # webline
-120 https://changgi.github.io/impactline/                      # impactline
-121 https://changgi.github.io/grantcheck/                      # grantcheck
-122 https://changgi.github.io/datafit/                         # datafit
-123 https://changgi.github.io/scopecheck/                      # scopecheck
-124 https://changgi.github.io/attest/                          # attest
-125 https://changgi.github.io/genmark/                         # genmark
-126 https://changgi.github.io/groundcheck/                     # groundcheck
-127 https://changgi.github.io/classmark/                       # classmark
-128 https://changgi.github.io/entrustcheck/                    # entrustcheck
-129 https://changgi.github.io/replyby/                         # replyby
-130 https://changgi.github.io/recordable/                      # recordable
-131 https://changgi.github.io/oralline/                        # oralline
-132 https://changgi.github.io/evalbook/                        # evalbook
-133 https://changgi.github.io/revoke/                          # revoke
-134 https://changgi.github.io/followup/                        # followup
-135 https://changgi.github.io/tally/                           # tally
-136 https://changgi.github.io/replay/                          # replay
-137 https://changgi.github.io/hearing/                         # hearing
-138 https://changgi.github.io/deed/                            # deed
-139 https://changgi.github.io/veil/                            # veil
-140 https://changgi.github.io/chronicle/                       # chronicle
-141 https://changgi.github.io/aigate/                          # aigate
-142 https://changgi.github.io/pseudonym/                       # pseudonym
-143 https://changgi.github.io/feeview/                         # feeview (12.10 추가)
-144 https://changgi.github.io/modelcard/                       # modelcard (12.10 추가)
-145 https://changgi.github.io/luxline/                         # luxline (12.10 추가)
-146 https://changgi.github.io/coursecheck/                     # coursecheck (12.10 추가)
-147 https://changgi.github.io/contractcheck/                   # contractcheck (12.10 추가)
-148 https://changgi.github.io/authoritycheck/                  # authoritycheck (12.10 추가)
-149 https://changgi.github.io/yearplan/                        # yearplan (12.10 추가)
-150 https://changgi.github.io/chatkeep/                        # chatkeep (12.10 추가)
-151 https://changgi.github.io/datasetcheck/                    # datasetcheck (12.10 추가)
-152 https://changgi.github.io/brmcheck/                        # brmcheck (12.10 추가)
-153 https://changgi.github.io/vendorpack/                      # vendorpack (12.10 추가)
-154 https://changgi.github.io/holdcheck/                       # holdcheck (12.10 추가)
-155 https://changgi.github.io/staffcheck/                     # staffcheck (12.10 추가)
-156 https://changgi.github.io/tdrcheck/                       # tdrcheck (12.10 추가)
-157 https://changgi.github.io/microcheck/                    # microcheck (12.10 추가)
-158 https://changgi.github.io/fumeline/                      # fumeline (12.10 추가)
-159 https://changgi.github.io/querygap/                     # querygap (12.10 추가)
-160 https://changgi.github.io/regcheck/                     # regcheck (12.10 추가)
-161 https://changgi.github.io/relicbook/                    # relicbook (12.10 추가)
-162 https://changgi.github.io/firecheck/                    # firecheck (12.10 추가)
-163 https://changgi.github.io/proclaim/                     # proclaim (12.10 추가)
-164 https://changgi.github.io/evacbook/                     # evacbook (12.10 추가)
-165 https://changgi.github.io/keycheck/                        # keycheck (12.10 추가)
-166 https://changgi.github.io/assetcheck/                      # assetcheck (12.10 추가)
-167 https://changgi.github.io/shelfmark/                       # shelfmark (12.10 추가)
-168 https://changgi.github.io/reachline/                       # reachline (12.10 추가)
-169 https://changgi.github.io/memorymark/                     # memorymark (12.10 추가)
-170 https://changgi.github.io/ocrproof/                       # ocrproof (12.10 추가)
-171 https://changgi.github.io/cascade/                        # cascade (12.10 추가)
-172 https://changgi.github.io/perdiem/                        # perdiem (12.10 추가)
-173 https://changgi.github.io/tenderline/                     # tenderline (12.10 추가)
-174 https://changgi.github.io/budgetline/                     # budgetline (12.10 추가)
-175 https://changgi.github.io/propline/                       # propline (12.10 추가)
-176 https://changgi.github.io/certline/                       # certline (12.10 추가)
-177 https://changgi.github.io/costline/                      # costline (12.10 추가)
-178 https://changgi.github.io/untangle/                      # untangle (12.10 추가)
-179 https://changgi.github.io/leaveline/                     # leaveline (12.10 추가)
-180 https://changgi.github.io/reprimand/                     # reprimand (12.10 추가)
-181 https://changgi.github.io/salvage/                       # salvage (12.10 추가)
-182 https://changgi.github.io/honorline/                     # honorline (12.10 추가)
-183 https://changgi.github.io/giftgate/                      # giftgate (12.10 추가)
-184 https://changgi.github.io/cardline/                      # cardline (12.10 추가)
-185 https://changgi.github.io/policyfile/                    # policyfile (12.10 추가)
-186 https://changgi.github.io/dueline/                       # dueline (12.10 추가)
-187 https://changgi.github.io/declarline/                    # declarline (12.10 추가)
-188 https://changgi.github.io/safehold/                      # safehold (12.10 추가)
-189 https://changgi.github.io/floorbook/                     # floorbook (12.10 추가)
-190 https://changgi.github.io/laurel/                        # laurel (12.10 추가)
-191 https://changgi.github.io/docket/                        # docket (12.10 추가)
-192 https://changgi.github.io/orderline/                     # orderline (12.10 추가)
-193 https://changgi.github.io/fleetbook/                     # fleetbook (12.10 밤 추가)
-194 https://changgi.github.io/afterhours/                    # afterhours (12.10 밤 추가)
-195 https://changgi.github.io/ratingline/                    # ratingline (12.10 밤 추가)
-196 https://changgi.github.io/structcheck/                   # structcheck (12.10 밤 추가)
-197 https://changgi.github.io/hireline/                      # hireline (12.10 밤 이어서)
-198 https://changgi.github.io/revolvingline/                 # revolvingline (12.10 밤 이어서)
-199 https://changgi.github.io/carbonline/                    # carbonline (12.10 밤 마지막)
-200 https://changgi.github.io/payline/                       # payline (12.10 밤 마지막)
-201 https://changgi.github.io/postline/                      # postline (12.10 밤을 닫으며)
-202 https://changgi.github.io/infogate/                      # infogate (12.10 밤을 닫으며)
-203 https://changgi.github.io/charterline/                  # charterline (12.10 밤을 닫으며)
-204 https://changgi.github.io/wastebook/                    # wastebook (12.10 밤을 닫으며)
-205 https://changgi.github.io/siteplan/                      # siteplan (12.10 밤 늦게)
-206 https://changgi.github.io/rndsettle/                     # rndsettle (12.10 밤 늦게)
-207 https://changgi.github.io/inspectline/                  # inspectline (12.10 밤 늦게)
-208 https://changgi.github.io/vigilbook/                    # vigilbook (12.10 밤 늦게)
-209 https://changgi.github.io/roadhold/                     # roadhold (12.10 저녁)
-210 https://changgi.github.io/signbook/                     # signbook (12.10 저녁)
-211 https://changgi.github.io/domicile/                     # domicile (12.10 저녁)
-212 https://changgi.github.io/kinship/                      # kinship (12.10 저녁)
-213 https://changgi.github.io/passline/                     # passline (12.10 저녁)
-214 https://changgi.github.io/strata/                       # strata (12.10 저녁)
-215 https://changgi.github.io/brokerline/                   # brokerline (12.10 저녁)
-216 https://changgi.github.io/wheelline/                    # wheelline (12.10 저녁)
-217 https://changgi.github.io/appealbook/                   # appealbook (12.10 저녁)
-218 https://changgi.github.io/furrow/                       # furrow (12.10 저녁)
-219 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/ranking-cardnews   # ranking-cardnews (12.11 밤)
-220 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/product-guide-cardnews # product-guide-cardnews (12.11 밤)
-221 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/brand-campaign-cardnews # brand-campaign-cardnews (12.11 밤)
-222 https://changgi.archives.ai.kr/nature-archive.html#book                      # parallax-25d-reel (12.11 밤)
-223 https://github.com/changgi/ai-dev-toolkit                                     # ai-dev-toolkit v3.44.0 (12.11 밤)
+2 https://kofiu.archives.ai.kr/harness/ # kofiu-harness
+3 https://archive-bm-tools-web.archives.ai.kr/promo/ # archive-bm-tools
+4 https://korea-archive-mcp.vercel.app/channels # korea-archive-mcp
+5 public-ax.html # public-ax-uc137
+6 https://global-archive.archives.ai.kr/ # global-archive-research-monitor
+7 https://open-go-kr-archive.archives.ai.kr/ # open-go-kr-archive
+8 https://project-eun.archives.ai.kr/ # project-eun
+9 https://nara-ai-project.archives.ai.kr/ # nara-ai-project
+10 https://archives-restore-kr.archives.ai.kr/ # archives-restore-kr
+11 https://korea-archive-marketplace.archives.ai.kr/ # korea-archive-marketplace
+12 https://insta-carousel-skill.archives.ai.kr/ # insta-carousel-skill
+13 https://kara-project.archives.ai.kr/ # kara-project
+14 https://kamp-records-collab.archives.ai.kr/ # kamp-records-collab
+15 https://council-hub.archives.ai.kr/ # council-hub
+16 https://openclaw-serverless.archives.ai.kr/ # openclaw-serverless
+17 https://cardnews-studio.archives.ai.kr/ # cardnews-studio
+18 https://schedule-video-maker.archives.ai.kr/ # schedule-video-maker
+19 https://design-studio.archives.ai.kr/ # design-studio
+20 https://telegram-hwp-bot.archives.ai.kr/ # telegram-hwp-bot
+21 https://nextsast.archives.ai.kr/ # nextsast
+22 https://eduzoom.archives.ai.kr/ # eduzoom
+23 https://chosen-joseon-lecture.archives.ai.kr/ # chosen-joseon-lecture
+24 https://korea-records-paper-v20.archives.ai.kr/ # korea-records-paper-v20
+25 https://meeting-copilot.archives.ai.kr/ # meeting-copilot
+26 https://discord-ai-assistant.archives.ai.kr/ # discord-ai-assistant
+27 https://openclaw.archives.ai.kr/ # openclaw-framework
+28 https://socialos.archives.ai.kr/ # socialos
+29 https://aic.archives.ai.kr/ # aic
+30 https://pdf-batch-analyzer.archives.ai.kr/ # pdf-batch-analyzer
+31 https://regional-balance-finder.archives.ai.kr/ # regional-balance-finder
+32 https://seoul-subway-live.archives.ai.kr/ # seoul-subway-live
+33 https://changgi.github.io/nara-discovery-repro/ # nara-discovery-repro
+34 https://changgi.github.io/econ-math-atlas/ # econ-math-atlas
+35 https://changgi.github.io/sms-send-console/ # sms-send-console
+36 https://whisper.archives.ai.kr/ # whisper-subtitle-kit
+37 https://cbi.archives.ai.kr/ # cbi-reel-scanner
+38 https://pptxformoroco.vercel.app/ # pptxformoroco
+39 https://powerlingo.vercel.app/ # powerlingo
+40 https://champion-green-eight.vercel.app/ # champion-green
+41 https://semi-dashboard.vercel.app/ # semi-dashboard
+42 https://archive-tools-web.archives.ai.kr/examples/ # archive-tools-next
+43 https://changgi.github.io/jokbo-tree-viewer/ # jokbo-tree-viewer
+44 https://changgi.github.io/unsold-housing-analyzer/ # unsold-housing-analyzer
+45 https://changgi.github.io/privacy-policy-redline/ # privacy-policy-redline
+46 https://changgi.github.io/survey-metric-studio/ # survey-metric-studio
+47 https://records-ai-workspace.vercel.app/ # records-ai-workspace
+48 https://changgi.github.io/records-office-toolkit/ # records-office-toolkit
+49 https://changgi.github.io/collection-inventory-audit/ # collection-inventory-audit
+50 https://changgi.github.io/databrief/ # databrief
+51 https://changgi.github.io/reading-card-studio/ # reading-card-studio
+52 https://changgi.github.io/morocco-records-law-compare/ # morocco-records-law-compare
+53 https://changgi.github.io/reading-desk/ # reading-desk
+54 https://holding-rights.vercel.app/ # holding-rights
+55 https://github.com/changgi/provenance-records-for-jira # provenance-records-for-jira
+56 https://github.com/changgi/archive-keeper # archive-keeper
+57 https://changgi.github.io/citeready/ # citeready
+58 https://changgi.github.io/fieldwalk/ # fieldwalk
+59 https://changgi.github.io/proofmark/ # proofmark
+60 https://changgi.github.io/rundown/ # rundown
+61 https://changgi.github.io/vaultcheck/ # vaultcheck
+62 https://changgi.github.io/chartcheck/ # chartcheck
+63 https://changgi.github.io/auditrail/ # auditrail
+64 https://changgi.github.io/rightmark/ # rightmark
+65 https://changgi.github.io/fixity/ # fixity
+66 https://changgi.github.io/captioncheck/ # captioncheck
+67 https://changgi.github.io/packcheck/ # packcheck
+68 https://changgi.github.io/carryover/ # carryover
+69 https://changgi.github.io/topbox/ # topbox
+70 https://changgi.github.io/noticewatch/ # noticewatch
+71 https://changgi.github.io/unseal/ # unseal
+72 https://changgi.github.io/formcheck/ # formcheck
+73 https://changgi.github.io/preservation-cadence/ # cadence
+74 https://changgi.github.io/records-baseline/ # baseline
+75 https://changgi.github.io/hygro/ # hygro
+76 https://changgi.github.io/spellbook/ # spellbook
+77 https://changgi.github.io/recode/ # recode
+78 https://changgi.github.io/formatcheck/ # formatcheck
+79 https://changgi.github.io/metafit/ # metafit
+80 https://changgi.github.io/shelfplan/ # shelfplan
+81 https://changgi.github.io/openclock/ # openclock
+82 https://changgi.github.io/sampler/ # sampler
+83 https://changgi.github.io/lifeboat/ # lifeboat
+84 https://changgi.github.io/sampleplan/ # sampleplan
+85 https://changgi.github.io/sunset/ # sunset
+86 https://changgi.github.io/plaincheck/ # plaincheck
+87 https://changgi.github.io/scanproof/ # scanproof
+88 https://changgi.github.io/mend/ # mend
+89 https://changgi.github.io/eracheck/ # eracheck
+90 https://changgi.github.io/anoncheck/ # anoncheck
+91 https://changgi.github.io/lineage/ # lineage
+92 https://changgi.github.io/metricfit/ # metricfit
+93 https://changgi.github.io/colophon/ # colophon
+94 https://changgi.github.io/licensecheck/ # licensecheck
+95 https://changgi.github.io/termcheck/ # termcheck
+96 https://changgi.github.io/exifguard/ # exifguard
+97 https://changgi.github.io/quorum/ # quorum
+98 https://changgi.github.io/headroom/ # headroom
+99 https://changgi.github.io/sightline/ # sightline
+100 https://changgi.github.io/casefile/ # casefile
+101 https://changgi.github.io/consentcheck/ # consentcheck
+102 https://changgi.github.io/custody/ # custody
+103 https://changgi.github.io/findaid/ # findaid
+104 https://changgi.github.io/approvalcheck/ # approvalcheck
+105 https://changgi.github.io/rota/ # rota
+106 https://changgi.github.io/recert/ # recert
+107 https://changgi.github.io/gazette/ # gazette
+108 https://changgi.github.io/onloan/ # onloan
+109 https://changgi.github.io/sealbook/ # sealbook
+110 https://changgi.github.io/breachline/ # breachline
+111 https://changgi.github.io/minutebook/ # minutebook
+112 https://changgi.github.io/sunlight/ # sunlight
+113 https://changgi.github.io/revline/ # revline
+114 https://changgi.github.io/policyline/ # policyline
+115 https://changgi.github.io/pialine/ # pialine
+116 https://changgi.github.io/accesscheck/ # accesscheck
+117 https://changgi.github.io/mailstamp/ # mailstamp
+118 https://changgi.github.io/disposalline/ # disposalline
+119 https://changgi.github.io/webline/ # webline
+120 https://changgi.github.io/impactline/ # impactline
+121 https://changgi.github.io/grantcheck/ # grantcheck
+122 https://changgi.github.io/datafit/ # datafit
+123 https://changgi.github.io/scopecheck/ # scopecheck
+124 https://changgi.github.io/attest/ # attest
+125 https://changgi.github.io/genmark/ # genmark
+126 https://changgi.github.io/groundcheck/ # groundcheck
+127 https://changgi.github.io/classmark/ # classmark
+128 https://changgi.github.io/entrustcheck/ # entrustcheck
+129 https://changgi.github.io/replyby/ # replyby
+130 https://changgi.github.io/recordable/ # recordable
+131 https://changgi.github.io/oralline/ # oralline
+132 https://changgi.github.io/evalbook/ # evalbook
+133 https://changgi.github.io/revoke/ # revoke
+134 https://changgi.github.io/followup/ # followup
+135 https://changgi.github.io/tally/ # tally
+136 https://changgi.github.io/replay/ # replay
+137 https://changgi.github.io/hearing/ # hearing
+138 https://changgi.github.io/deed/ # deed
+139 https://changgi.github.io/veil/ # veil
+140 https://changgi.github.io/chronicle/ # chronicle
+141 https://changgi.github.io/aigate/ # aigate
+142 https://changgi.github.io/pseudonym/ # pseudonym
+143 https://changgi.github.io/feeview/ # feeview (12.10 추가)
+144 https://changgi.github.io/modelcard/ # modelcard (12.10 추가)
+145 https://changgi.github.io/luxline/ # luxline (12.10 추가)
+146 https://changgi.github.io/coursecheck/ # coursecheck (12.10 추가)
+147 https://changgi.github.io/contractcheck/ # contractcheck (12.10 추가)
+148 https://changgi.github.io/authoritycheck/ # authoritycheck (12.10 추가)
+149 https://changgi.github.io/yearplan/ # yearplan (12.10 추가)
+150 https://changgi.github.io/chatkeep/ # chatkeep (12.10 추가)
+151 https://changgi.github.io/datasetcheck/ # datasetcheck (12.10 추가)
+152 https://changgi.github.io/brmcheck/ # brmcheck (12.10 추가)
+153 https://changgi.github.io/vendorpack/ # vendorpack (12.10 추가)
+154 https://changgi.github.io/holdcheck/ # holdcheck (12.10 추가)
+155 https://changgi.github.io/staffcheck/ # staffcheck (12.10 추가)
+156 https://changgi.github.io/tdrcheck/ # tdrcheck (12.10 추가)
+157 https://changgi.github.io/microcheck/ # microcheck (12.10 추가)
+158 https://changgi.github.io/fumeline/ # fumeline (12.10 추가)
+159 https://changgi.github.io/querygap/ # querygap (12.10 추가)
+160 https://changgi.github.io/regcheck/ # regcheck (12.10 추가)
+161 https://changgi.github.io/relicbook/ # relicbook (12.10 추가)
+162 https://changgi.github.io/firecheck/ # firecheck (12.10 추가)
+163 https://changgi.github.io/proclaim/ # proclaim (12.10 추가)
+164 https://changgi.github.io/evacbook/ # evacbook (12.10 추가)
+165 https://changgi.github.io/keycheck/ # keycheck (12.10 추가)
+166 https://changgi.github.io/assetcheck/ # assetcheck (12.10 추가)
+167 https://changgi.github.io/shelfmark/ # shelfmark (12.10 추가)
+168 https://changgi.github.io/reachline/ # reachline (12.10 추가)
+169 https://changgi.github.io/memorymark/ # memorymark (12.10 추가)
+170 https://changgi.github.io/ocrproof/ # ocrproof (12.10 추가)
+171 https://changgi.github.io/cascade/ # cascade (12.10 추가)
+172 https://changgi.github.io/perdiem/ # perdiem (12.10 추가)
+173 https://changgi.github.io/tenderline/ # tenderline (12.10 추가)
+174 https://changgi.github.io/budgetline/ # budgetline (12.10 추가)
+175 https://changgi.github.io/propline/ # propline (12.10 추가)
+176 https://changgi.github.io/certline/ # certline (12.10 추가)
+177 https://changgi.github.io/costline/ # costline (12.10 추가)
+178 https://changgi.github.io/untangle/ # untangle (12.10 추가)
+179 https://changgi.github.io/leaveline/ # leaveline (12.10 추가)
+180 https://changgi.github.io/reprimand/ # reprimand (12.10 추가)
+181 https://changgi.github.io/salvage/ # salvage (12.10 추가)
+182 https://changgi.github.io/honorline/ # honorline (12.10 추가)
+183 https://changgi.github.io/giftgate/ # giftgate (12.10 추가)
+184 https://changgi.github.io/cardline/ # cardline (12.10 추가)
+185 https://changgi.github.io/policyfile/ # policyfile (12.10 추가)
+186 https://changgi.github.io/dueline/ # dueline (12.10 추가)
+187 https://changgi.github.io/declarline/ # declarline (12.10 추가)
+188 https://changgi.github.io/safehold/ # safehold (12.10 추가)
+189 https://changgi.github.io/floorbook/ # floorbook (12.10 추가)
+190 https://changgi.github.io/laurel/ # laurel (12.10 추가)
+191 https://changgi.github.io/docket/ # docket (12.10 추가)
+192 https://changgi.github.io/orderline/ # orderline (12.10 추가)
+193 https://changgi.github.io/fleetbook/ # fleetbook (12.10 밤 추가)
+194 https://changgi.github.io/afterhours/ # afterhours (12.10 밤 추가)
+195 https://changgi.github.io/ratingline/ # ratingline (12.10 밤 추가)
+196 https://changgi.github.io/structcheck/ # structcheck (12.10 밤 추가)
+197 https://changgi.github.io/hireline/ # hireline (12.10 밤 이어서)
+198 https://changgi.github.io/revolvingline/ # revolvingline (12.10 밤 이어서)
+199 https://changgi.github.io/carbonline/ # carbonline (12.10 밤 마지막)
+200 https://changgi.github.io/payline/ # payline (12.10 밤 마지막)
+201 https://changgi.github.io/postline/ # postline (12.10 밤을 닫으며)
+202 https://changgi.github.io/infogate/ # infogate (12.10 밤을 닫으며)
+203 https://changgi.github.io/charterline/ # charterline (12.10 밤을 닫으며)
+204 https://changgi.github.io/wastebook/ # wastebook (12.10 밤을 닫으며)
+205 https://changgi.github.io/siteplan/ # siteplan (12.10 밤 늦게)
+206 https://changgi.github.io/rndsettle/ # rndsettle (12.10 밤 늦게)
+207 https://changgi.github.io/inspectline/ # inspectline (12.10 밤 늦게)
+208 https://changgi.github.io/vigilbook/ # vigilbook (12.10 밤 늦게)
+209 https://changgi.github.io/roadhold/ # roadhold (12.10 저녁)
+210 https://changgi.github.io/signbook/ # signbook (12.10 저녁)
+211 https://changgi.github.io/domicile/ # domicile (12.10 저녁)
+212 https://changgi.github.io/kinship/ # kinship (12.10 저녁)
+213 https://changgi.github.io/passline/ # passline (12.10 저녁)
+214 https://changgi.github.io/strata/ # strata (12.10 저녁)
+215 https://changgi.github.io/brokerline/ # brokerline (12.10 저녁)
+216 https://changgi.github.io/wheelline/ # wheelline (12.10 저녁)
+217 https://changgi.github.io/appealbook/ # appealbook (12.10 저녁)
+218 https://changgi.github.io/furrow/ # furrow (12.10 저녁)
+219 assets/img/samples/ranking-cardnews-sheet.webp # ranking-cardnews (12.11 밤)
+220 assets/img/samples/product-guide-cardnews-sheet.webp # product-guide-cardnews (12.11 밤)
+221 assets/img/samples/brand-campaign-cardnews-sheet.webp # brand-campaign-cardnews (12.11 밤)
+222 https://changgi.archives.ai.kr/nature-archive.html#book # parallax-25d-reel (12.11 밤)
