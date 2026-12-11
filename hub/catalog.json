@@ -1160,7 +1160,8 @@
    "caps": {
     "export": [],
     "i18n": [
-     "ko"
+     "ko",
+     "en"
     ],
     "offline": false,
     "api": [
@@ -1185,7 +1186,7 @@
    "suite": "g4",
    "kind": "web",
    "status": "live",
-   "url": "https://champion-green-eight.vercel.app/policy-notice-finder.html",
+   "url": "https://champion-green-eight.vercel.app/",
    "summary": {
     "ko": "정책 공지를 제목·분야로 걸러 담당과·연락처를 한 화면에서 보는 단일 HTML 도구.",
     "en": "A single HTML tool that filters policy notices and shows the owning desk and number."
@@ -1193,12 +1194,13 @@
    "caps": {
     "export": [],
     "i18n": [
-     "ko"
+     "ko",
+     "en"
     ],
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-11",
    "repo": "changgi/champion_green"
   },
   {

@@ -71,7 +71,7 @@
       ['econ-math-atlas', 'https://changgi.github.io/econ-math-atlas/', '3D 경제·수학', '3D economics atlas'],
       ['regional-balance-finder', 'https://regional-balance-finder.archives.ai.kr/', '지역균형 사업검색', 'regional projects'],
       ['powerlingo', 'https://powerlingo.vercel.app/', '업무 영어 · 원서 서재', 'work English & classics'],
-      ['champion_green', 'https://champion-green-eight.vercel.app/policy-notice-finder.html', '정책 공지 찾기', 'policy notice finder'],
+      ['champion_green', 'https://champion-green-eight.vercel.app/', '정책 공지 찾기', 'policy notice finder'],
       ['unsold-housing-analyzer', 'https://changgi.github.io/unsold-housing-analyzer/', '미분양 분석 스튜디오', 'unsold-housing studio'],
       ['privacy-policy-redline', 'https://changgi.github.io/privacy-policy-redline/', '처리방침 신·구 대조', 'privacy-policy redline'],
       ['survey-metric-studio', 'https://changgi.github.io/survey-metric-studio/', '설문 다지표 분석', 'survey metric studio'],
