@@ -165,13 +165,13 @@
       leadKo: '기록과 원고를, 인용할 수 있는 원천과 함께 넘깁니다. 사진·문서마다 출처와 라이선스를 적어 두고, 한글과 영문을 같은 구조로 조판합니다.',
       leadEn: 'Records and manuscripts handed over together with sources that can be cited. Every photograph and document carries its source and licence, and Korean and English are typeset to the same structure.',
       scopeKo: [
-        ['저서 원고·감수', '『고문서 한 장으로 읽는 조선의 일상』 A4 65쪽(영문 84쪽), 『공무원을 위한 망분리·0바이트 AI 업무 하네스』 A4 47쪽(영문 54쪽)'],
+        ['저서 원고·감수', '『AI, 300년 전의 일기를 펼치다』 A4 132쪽(영문 146쪽), 『내 책상 위 조용한 천재 비서』 A4 94쪽(영문 110쪽) — 2026.12 압화 장식 개정판'],
         ['기록 기반 콘텐츠', '고문서·사진·복원 사례를 카드뉴스·릴스·전시 화면으로'],
         ['해설·인터뷰', '기록관리·AI 실무 해설, 사진과 함께 쓰는 짧은 글'],
         ['데이터 시각화', '분포·연표·비교표를 편집 가능한 형태로']
       ],
       scopeEn: [
-        ['Manuscripts and editorial review', '"Reading Joseon Daily Life Through a Single Old Document" (A4 65 pp., EN 84 pp.) and "An Air-Gapped, Zero-Byte AI Work Harness for Public Officials" (A4 47 pp., EN 54 pp.)'],
+        ['Manuscripts and editorial review', '"The Secret Diaries of Old Joseon" (A4 132 pp., EN 146 pp.) and "The Zero-Leak AI Playbook" (A4 94 pp., EN 110 pp.) — December 2026 pressed-leaf edition'],
         ['Records-based content', 'Old documents, photographs and restoration cases as card news, reels and exhibition screens'],
         ['Commentary and interviews', 'Plain-language notes on records management and AI, and short essays beside photographs'],
         ['Data visualisation', 'Distributions, timelines and comparison tables in editable form']

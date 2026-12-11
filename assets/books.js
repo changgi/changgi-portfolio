@@ -8,11 +8,11 @@
   var META = {
     ko: {
       title: '저서 5종·10권 — 한 장씩 미리 읽기 · 송창기',
-      desc: '한국어판과 영문판 다섯 종, 열 권 862쪽(12.11 압화 장식 개정판). 책마다 한 장을 그대로 펼쳐 읽고, 차례와 원문·번역·해설의 출처까지 확인할 수 있습니다.'
+      desc: '한국어판과 영문판 다섯 종, 열 권 886쪽(12.11 압화 장식 개정판). 책마다 한 장을 그대로 펼쳐 읽고, 차례와 원문·번역·해설의 출처까지 확인할 수 있습니다.'
     },
     en: {
       title: 'Five titles, ten volumes — read a page at a time · Song Chang-gi',
-      desc: 'Five titles in Korean and English, ten volumes and 862 pages (11 December 2026 editions, with pressed-leaf ornaments). Read a spread from each book, with its table of contents and the sources behind every transcription and translation.'
+      desc: 'Five titles in Korean and English, ten volumes and 886 pages (11 December 2026 editions, with pressed-leaf ornaments). Read a spread from each book, with its table of contents and the sources behind every transcription and translation.'
     }
   };
 
