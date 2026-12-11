@@ -1208,3 +1208,38 @@ AJ그룹(`Mailstamp`·`Disposalline`)과 AK그룹(`Webline`·`Impactline`)에서
 - **#credentials 리스트 뷰 — 글자 표식(OA·CA·GS…)을 실제 뱃지·로고 이미지로 교체(2026-12-10).** 창기님 지적("이미지가 없는뎅?? 뱃지들이 있아야지")대로 각 줄 왼쪽 60×60(모바일 46×46) 자리에 `<img>` 8장을 넣었습니다 — OpenAI Academy는 12.09에 발급된 실제 원형 배지(검증 화면에서 원형 크롭), Claude Academy는 Claude 표식(#D97757), Google Skills는 Google G, AWS Skill Builder는 `aws` 워드마크+스마일, Kaggle Learn은 파란 `kaggle`, Hugging Face는 🤗 표식, Microsoft Learn은 4색 사각 로고, IBM SkillsBuild는 8-bar 로고. 표식은 전부 공식 벡터를 240×240 한지색 타일로 렌더했고(외부 요청 0, 저장소 안 파일만), OpenAI·IBM은 이미 있는 실제 발급 화면에서 잘라 썼습니다. CSS는 `.cl-seal`을 이미지 상자로 바꾸고 글자 크기 규칙과 `data-l` 변형을 지웠습니다.
 - **검증(2026-12-10 23:5x KST, 로컬 실측 — `?lang=ko|en` × `/`·`/gallery.html`)**: `design-17` **4조합 100.0 A+ · P0 게이트 4/4**(1920·390 모두 가로 넘침 0px, 콘솔·페이지 오류 0) · `ui-craft strict` **4/4 PASS 100.0**(CORE 6/6 · EXT 9/9) · 줄 8/줄마다 이미지 8장 `naturalWidth>0`(깨짐 0) · 타일 58px(1920)·44px(390) · 다크·라이트 두 테마 확인.
   원본: `deliverables/portfolio-creds-list/`(`creds-badges-1920.png`·`creds-badges-390.png`·영문판 2장·`d17/` 감사 JSON·MD).
+
+## 2026-12-11 최신화 — 12점의 실측을 카탈로그·허브·전시 카드에 동기화
+
+12월 10일 밤부터 11일 아침까지 각 저장소에서 끝난 전수 감사·편집 작업의 **실측값**을 전시장의 기계용 목록(`hub/catalog.json`)과 화면 문구에 반영했습니다. 수치는 각 사이트의 라이브 화면·저장소 시험에서 확인한 값만 썼습니다.
+
+| 점 | 바뀐 내용(실측) |
+|---|---|
+| `council-hub` | 12명 → **41명(5그룹)** · 백엔드 19모듈 · REST API **97** · 19,771줄 (v9.5) |
+| `powerlingo` | 확장판 **v3.0.0** — 원서 **37권**(초급7·중급17·고급13) · 사전 **2,735항목** · 숙어 90종 · LibriVox 낭독 |
+| `archive-bm-tools` | MCP 도구 **12종** · 라이브 실호출 **22/22** · 0.2초 응답 · 스킬 45 · 10,084행 |
+| `korea-archive-mcp` | 대표 주소를 **korea.archives.ai.kr/channels**로(구 vercel.app) · 43채널·도구 20종 |
+| `kofiu-harness` | **v1.2.0** · 7대 금융법 **63조문** · 회귀 **417/417** · 외부 전송 0바이트 |
+| `semi-dashboard` | 개인 자산 API 잠금 뒤 **소유자 키**(`/api/owner-login`)로 열고, 키 없는 방문자는 안내면(`/welcome`) — 47.0 F 오류 화면에서 100.0 A+로 복구 |
+| `nextsast` | 테스트 **1,034**(1,036 수집·2 skip) · 규칙 154 · HTTP API 213 (v7.1.0) |
+| `nara-ai-project` | 질의 게이트(관련도 0 문서를 채우지 않음) · 11단계·도구 47 |
+| `archives-restore-kr` | **v2.4.0** · 복원 사례 45건 · 사례마다 `?q=`로 국가기록원 원문 검색에 인계 |
+| `open-go-kr-archive` | **v1.1.0** · 원문정보 공개 목록 **112만 건** |
+| `korea-archive-marketplace` | **v1.13.0** · 도구 20종 + 스킬 11종 + 43채널 검색 |
+| `global-archive-research-monitor` | **v3.7.1** · Europeana **6,336만 건** · 47개국 |
+
+- **`hub/catalog.json`** — `updated` 2026-12-11, `note`의 «전시장 202점»→**218점**, 위 12점의 제목·요약·stats·갱신일. 218건 그대로(추가·삭제 0).
+- **`hub/hub-nav.js`** — `council-hub` «12 에이전트 회의»→**«41 에이전트 회의»**, `powerlingo` «업무 영어 단어장»→**«업무 영어 · 원서 서재»**.
+- **`index.html`** — 카드 칩 정정: council-hub **97 REST API**, nextsast **1,034 테스트**, archive-bm-tools **12 MCP 도구 · 22/22 실호출**, powerlingo **37 원서 · 2,735 사전 항목**. semi-dashboard·kofiu-harness 설명에 소유자 키·v1.2.0 반영. 바닥글에 **«제품군 지도 · 218»**(hub/) 링크 신설. 긴 설명이 3줄 클램프에서 «…»로 끊기지 않게 powerlingo·semi-dashboard 문장을 3줄 안으로 다듬었습니다.
+- **썸네일 2장 재촬영** — `assets/img/shots/council-hub.webp`(12명·100개가 찍혀 있던 옛 화면), `nextsast.webp`(520 테스트)를 오늘 라이브 화면(1920×1208 → 960×604 WebP)으로 교체했습니다. 카드 문구와 그림의 숫자가 이제 같습니다.
+- **`hub/index.html`** — 알약 `border-radius:999px` 9곳→**2px**, 머리말 유리(backdrop blur)→**불투명 바탕**, 공유 표시 그림자→**outline**. 장식 이모지 0 유지.
+- **`public-ax.html`** — 6계층 행 hover의 그림자·부양 제거(테두리만 금색으로), 흐림 그라데이션 연결선→**단색 1px**, 바닥글에 **«구조 도판»**(architecture.html)·**«제품군 지도 · 218»**(hub/) 추가, 버전 **v1.4.1**·갱신 2026-12-11.
+- **`architecture.html`** — 출처의 kofiu-harness 기준일을 **v1.2.0(2026-12-11)**로, 바닥글에 **«공공AX 발제»**(public-ax.html) 링크 추가.
+
+검증(라이브 실측, 2026-12-11 09:34~09:36 KST · `69b08cc` + Pages build `built`):
+- **카탈로그 218/218 HTTP 200** (6워커, 7.4초 · `_pf_sync/urls-218.json`)
+- **`design-17` 8조합 100.0 A+** — `/`·`/hub/`·`architecture.html`·`public-ax.html` × KO/EN, 1920·390 · **P0 게이트 4/4 × 8**, 가로 넘침 0px, 콘솔·페이지 오류 0
+- **`ui-craft --strict` 4/4 100.0 PASS** — CORE 6/6 · EXT 9/9 · 발행 게이트 실패 0 · 390px 실브라우저 넘침 0 · `?lang=en` 영문 전환 PASS
+- 렌더 확인 — 전시장 카드 **218장**, 허브 카드 **218장**(G1 13 · G2 15 · G3 13 · G4 175 · G5 2), 카드·허브 카드의 41/97·1,034·37·2,735·22/22 문구가 실시간 화면에 표시됨.
+
+원본: `deliverables/portfolio-sync-20261211/` — `live/`(감사 MD·JSON 8조합 스크린샷 16장) · `cards/`(바뀐 카드 12장·허브 카드·바닥글) · `live/uicraft-*.json`.
