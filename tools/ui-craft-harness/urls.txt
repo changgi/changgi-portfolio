@@ -1,4 +1,4 @@
-# changgi.archives.ai.kr 전시장 218개 라이브 주소
+# changgi.archives.ai.kr 전시장 219개 페이지 주소 (+ 표본 시트 3장은 이미지라 아래에 주석으로)
 # index.html 의 <article class="ex-card" data-live="…"> 와 1:1로 맞춘 목록입니다.
 # 상대 경로(public-ax.html)는 --base(기본 https://changgi.archives.ai.kr/)로 풀립니다.
 # 카탈로그 카드를 고치면 이 파일도 같이 고친 뒤 `python3 tests/verify_all.py`로 다시 재세요.
@@ -221,7 +221,7 @@
 216 https://changgi.github.io/wheelline/ # wheelline (12.10 저녁)
 217 https://changgi.github.io/appealbook/ # appealbook (12.10 저녁)
 218 https://changgi.github.io/furrow/ # furrow (12.10 저녁)
-219 assets/img/samples/ranking-cardnews-sheet.webp # ranking-cardnews (12.11 밤)
-220 assets/img/samples/product-guide-cardnews-sheet.webp # product-guide-cardnews (12.11 밤)
-221 assets/img/samples/brand-campaign-cardnews-sheet.webp # brand-campaign-cardnews (12.11 밤)
+# 219 assets/img/samples/ranking-cardnews-sheet.webp # ranking-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
+# 220 assets/img/samples/product-guide-cardnews-sheet.webp # product-guide-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
+# 221 assets/img/samples/brand-campaign-cardnews-sheet.webp # brand-campaign-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
 222 https://changgi.archives.ai.kr/nature-archive.html#book # parallax-25d-reel (12.11 밤)
