@@ -221,3 +221,8 @@
 216 https://changgi.github.io/wheelline/                    # wheelline (12.10 저녁)
 217 https://changgi.github.io/appealbook/                   # appealbook (12.10 저녁)
 218 https://changgi.github.io/furrow/                       # furrow (12.10 저녁)
+219 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/ranking-cardnews   # ranking-cardnews (12.11 밤)
+220 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/product-guide-cardnews # product-guide-cardnews (12.11 밤)
+221 https://github.com/changgi/ai-dev-toolkit/tree/main/skills/brand-campaign-cardnews # brand-campaign-cardnews (12.11 밤)
+222 https://changgi.archives.ai.kr/nature-archive.html#book                      # parallax-25d-reel (12.11 밤)
+223 https://github.com/changgi/ai-dev-toolkit                                     # ai-dev-toolkit v3.44.0 (12.11 밤)

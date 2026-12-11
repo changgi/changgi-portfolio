@@ -20,7 +20,7 @@ assets/books.css           미리보기 전용 스타일 — 전시장 토큰 �
 assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코디언(한 번에 한 권) · 넓은 화면에서 첫 권 차례 펼침
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 다크 네이비 섹션 표지 01~04 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 금박 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
-architecture.html          세 하네스 구조 도판 3장 — archive-tools MCP v1.3.1 · 218점 전시장 · kofiu-harness · 계층별 실측 요약 · 누르면 원본 해상도로 열리는 확대 창(dialog, 100~400%·← →·Esc) · KO/EN 전환(영어는 도판 그림·SVG까지 영어판으로 바뀜) · 외부 요청 0
+architecture.html          세 하네스 구조 도판 3장 — archive-tools MCP v1.3.1 · 218점 전시장(12-10 도판) · kofiu-harness · 계층별 실측 요약 · 누르면 원본 해상도로 열리는 확대 창(dialog, 100~400%·← →·Esc) · KO/EN 전환(영어는 도판 그림·SVG까지 영어판으로 바뀜) · 외부 요청 0
 assets/arch/*              도판 원본 — 확대용 2배 PNG · 벡터 SVG · 화면용 WebP(같은 그림 여섯 벌 KO/EN, 총 2.8MB · 영어판은 `-en` 접미사)
 assets/retro.css            티켓 롤 전용 스타일 — 금박 티켓 판(종이 그라데이션+한 줄기 광택) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
@@ -51,17 +51,25 @@ assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 �
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 218개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 218점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 218점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 223점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 223점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
-hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 218점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
+hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 223점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
-assets/img/shots/          218개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 218장)
+assets/img/shots/          223개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 223장)
 assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지 화면 WebP 16장(1600w + 800w) · 리스트 뷰용 기관 뱃지 타일 8장(badge-openai·claude·google·aws·kaggle·hf·ms·ibm.webp, 240×240 — OpenAI는 발급 배지 원형 크롭, IBM은 8-bar, 나머지는 기관 공식 표식) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · IBM SkillsBuild Credly 배지(2026-12-10) · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 219~223번째 전시 · MS Learn 947배지 124.8만 XP · 아차상 · 이력서 12.12판 (2026-12-12 00:30)
+
+- **전시장 218 → 223점** — 오늘 만든 스킬 다섯을 벽에 걸었습니다. `ranking-cardnews`(219, TOP-N 카운트다운 4:5 · 게이트 9종), `product-guide-cardnews`(220, 폰 목업·콜아웃 6레이아웃 · R1~R8), `brand-campaign-cardnews`(221, 캠페인 4타입 · 게이트 11종), `parallax-25d-reel`(222, 여섯 층 60fps · 재합성 PSNR 44.52dB), `ai-dev-toolkit`(223, v3.44.0 · 스킬 22종). 카드 썸네일은 모두 오늘 실제로 렌더한 표본(컨택트시트·영상 키프레임)을 960×604 WebP로 줄여 넣었고, 카탈로그(`hub/catalog.json`)·허브 내비(`hub/hub-nav.js`)·감사 목록(`tools/ui-craft-harness/urls.txt`)도 223으로 맞췄습니다.
+- **MS Learn 947배지 · 트로피 95 · 1,248,350 / 1,481,099 XP · 수준 16**(2026-12-12 00:10 공개 프로필 실측) — 12.10 저녁 130,825 XP·배지 73에서 12.11 하루에 874배지를 더해 수준 10 → 16이 됐습니다. 카드의 프로필 화면도 그 시각 로그인 없이 다시 찍어 1600×900·800×450 WebP로 교체했고, `#credentials` 합계는 **268 → 976건**으로 정합했습니다(947 + 나머지 일곱 기관 29).
+- **아차상 반영 확인** — 「2026년 말하는대로, 바이브 코딩 페스타」 예선 아차상(5~8위 · 상품 10만 원 상당 · 2026.12.11 통보)은 이미 JSON-LD `Award` 1건, `#career` 상훈·수상 6건, `#submissions` 지원 현황에 들어 있습니다. 이번 판에서 문구가 실제 결과(본선 6팀 미진출·10만 원 상당)와 맞는지 다시 대조했습니다.
+- **이력서·경력기술서 20261212판** — `build-resume.py`의 수치를 976건·947배지·223점·저서 6종 12권 1,053쪽으로 올려 KO/EN 4종을 다시 뽑았습니다(자체 검증 문제 0). 옛 주소(20261204·09·10·11)는 같은 바이트 사본으로 남겨 끊기지 않고, 새 파일은 `assets/*_20261212.pdf`·`assets/docs/*_20261212.*`입니다.
+- **검증** — 9면 정적 감사 `core 6/6 · ext 9/9 · 100.0 A+`, 로컬 실브라우저 1920×1080·390×844에서 지수·갤러리·허브 **100.0 A+**(콘솔 오류 0 · 가로 넘침 0), 사이트 내부 상대 경로 결번 0. 캠코(KAMCO) 지원 관련 내용과 개인 증빙은 싣지 않았습니다.
 
 ## 시집 『계절이 남긴 흔적』 사이트 통합 · 2.5D 릴스 (2026-12-11 밤)
 
