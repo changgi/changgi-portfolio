@@ -681,12 +681,12 @@
   var TALKS = [
     {
       d: '2026-12-18',
-      ko: '공공AX 언컨퍼런스 2026 · UC137',
-      en: 'Public AX Unconference 2026 · UC137',
-      ko2: '발제 「고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기」와 고민 상담',
-      en2: 'Talk, “From old documents to retention schedules — three records MCPs built by a civil servant”, plus a clinic',
-      ko3: 'MCP 3종 · 45도구',
-      en3: '3 MCPs · 45 tools'
+      ko: '공공AX 언컨퍼런스 2026 · UC137 발제 제안',
+      en: 'Public AX Unconference 2026 · UC137 proposal',
+      ko2: '「고문서부터 기록물관리기준표까지 — 공무원이 만든 기록관리 MCP 3종 실전 운영기」와 고민 상담 제안 — 2026.12.11 예선 결과 미선정',
+      en2: 'Proposed “From old documents to retention schedules — three records MCPs built by a civil servant” and a clinic — not selected, result 11 December 2026',
+      ko3: 'MCP 3종 · 45도구 · 제안 자료 공개',
+      en3: '3 MCPs · 45 tools · proposal public'
     },
     {
       d: '2026-12-21',
@@ -707,13 +707,13 @@
       en3: 'Entry 0381 · 2,268 live calls, no failures · /health 200 (7 Dec)'
     },
     {
-      d: '2026-12',
-      ko: '바이브 코딩 페스타 2026',
-      en: 'Vibe Coding Festa 2026',
-      ko2: '2작품 접수 — 「0바이트 AI 업무 하네스」·「고문서 한 장」 · 마감 12-07 23:59',
-      en2: 'Two works — the zero-byte AI harness and “One Old Document” · closes 7 Dec, 23:59',
-      ko3: '2작품 · 12.07 13:44 · 13:43 마감일 최신판 저장',
-      en3: 'Two works · final save 7 Dec, 13:44 / 13:43'
+      d: '2026-12-11',
+      ko: '바이브 코딩 페스타 2026 — 예선 아차상(5~8위)',
+      en: 'Vibe Coding Festa 2026 — runner-up (5th-8th)',
+      ko2: '2작품 접수 — 「0바이트 AI 업무 하네스」·「고문서 한 장」 · 예선 심사 5~8위, 상품 10만 원 상당 · 본선 6팀에는 들지 못함',
+      en2: 'Two works — the zero-byte AI harness and “One Old Document” · 5th to 8th in the preliminary round, prize worth KRW 100,000; not among the six finalists',
+      ko3: '아차상 · 결과 통보 2026.12.11',
+      en3: 'Runner-up · result 11 December 2026'
     },
     {
       d: '2026-10-09',
@@ -831,20 +831,24 @@
     g.push('</table>');
     g.push('<table class="t"><tr><th style="width:14%">' + esc(L('포상일', 'Date')) + '</th><th style="width:30%">' + esc(L('포상', 'Award')) + '</th><th>' + esc(L('내용', 'Citation')) + '</th></tr>');
     g.push('<tr><td class="c">2022-12-30</td><td>' + esc(L('행정안전부 장관표창', "Minister's commendation, Ministry of the Interior and Safety")) + '</td><td>' + esc(L('혁신행정 유공 · 국가기록원 기록관리부 특수기록과 재직 중', 'For innovation in administration, while at the special records division')) + '</td></tr>');
-    g.push('<tr><td class="c">2021-10-15</td><td>' + esc(L('한국지능정보사회진흥원(NIA) 우수상', 'Excellence award, NIA')) + '</td><td>' + esc(L('2021년 공공 빅데이터 분석·시각화 교육과정 우수상', '2021 public big-data analysis and visualisation course')) + '</td></tr>');
+    g.push('<tr><td class="c">2021-10-15</td><td>' + esc(L('한국지능정보사회진흥원(NIA) 우수상', 'Excellence award, NIA')) + '</td><td>' + esc(L('2021년 공공 빅데이터 분석·시각화 교육과정 우수상 · 2조 5인 팀 수상 · 상장 제2021-D1015002호', '2021 public big-data analysis and visualisation course · team of five, team 2 · certificate No. 2021-D1015002')) + '</td></tr>');
+    g.push('<tr><td class="c">2026-12-11</td><td>' + esc(L('아차상(5~8위) — 행안부 「2026 말하는대로, 바이브 코딩 페스타」', 'Runner-up (5th-8th), MOIS Vibe Coding Festa 2026')) + '</td><td>' + esc(L('예선 심사 5~8위 · 본선 6팀에는 들지 못함 · 상품 10만 원 상당', 'Fifth to eighth in the preliminary round; not among the six finalists; prize worth KRW 100,000')) + '</td></tr>');
+    g.push('<tr><td class="c">2013-06-27</td><td>' + esc(L('한국정보과학회 우수논문상', 'Outstanding paper award, KIISE')) + '</td><td>' + esc(L('Xen 가상화 I/O 전달 개선을 통한 SSD 성능향상(석사학위논문, 최대 40.45% 향상)', 'Improving SSD performance under Xen virtualisation — master\'s thesis, up to 40.45% faster')) + '</td></tr>');
+    g.push('<tr><td class="c">2011-11-18</td><td>' + esc(L('서울특별시장상 장려상 (앱 개발)', 'Seoul Mayor\'s prize — encouragement award')) + '</td><td>' + esc(L('제2회 서울시 공공앱 개발 및 아이디어 공모전 · 작품 EcoSeed · 팀 6인 · 상장 제1346호', 'Second Seoul public-app competition · entry EcoSeed · team of six · certificate No. 1346')) + '</td></tr>');
+    g.push('<tr><td class="c">2009-01-29</td><td>' + esc(L('군산대학교 튜터상', 'Kunsan National University tutoring award')) + '</td><td>' + esc(L('2008년 제1회 황룡 튜터링 · 팀 Lusia · 상장 제8호', 'First Hwangnyong tutoring programme, 2008 · team Lusia · certificate No. 8')) + '</td></tr>');
     g.push('</table>');
     var CYY = en ? [
-      ['2026', 'Three of nineteen professional courses rebuilt as AI-only courses (six sessions, 191 completions, satisfaction 92.0/91.4/90.3); AI modules in four courses, 135 completions; AI policy hackathon, 18 — 11 sessions, 94.5 hours, 326 trained (344 with the hackathon); students built tools for their own offices'],
+      ['2026', 'Three of nineteen professional courses rebuilt as AI-only courses (six sessions, 190 completions, satisfaction 92.0/91.4/90.3); AI modules in four courses, 135 completions; AI policy hackathon, 18 — 11 sessions, 94.5 hours, 325 trained (343 with the hackathon); 15 cohorts and 468 people since 2024 (154 / 124 / 190); students built tools for their own offices'],
       ['2025', 'Restored the training system stopped by the data-centre fire in two days, though it was third-grade in the recovery queue; built e-learning captions and query tuning in-house; 231 tickets; 8 courses, 295 completions, satisfaction 93.5'],
-      ['2024', 'Completion-hours script and a new Q&A screen: 301 tickets in H1 fell to 96 in H2; new restoration lab rated 100 (content efficacy 97.5); 205 completions in convergence lectures (1.7x plan); equipment shared with six institutions; training for four countries'],
+      ['2024', 'Completion-hours script and a new Q&A screen: 301 tickets in H1 fell to 96 in H2; student practicum across three cohorts, 54 people (8 / 32 / 14), cohort 1 rated 100 (content efficacy 97.5), cohorts 2-3 efficacy 92.1; 205 completions in convergence lectures (1.7x plan); equipment shared with six institutions; training for four countries'],
       ['2023', 'Analysed 2,785,544 records collected abroad since 2000 and checked recovery of 203 damaged media; answered 34 FOI requests; 177 maintenance items, 85 security patches; 61 graduate interns (88.3 to 90.4)'],
       ['2022', '116,078 items acquired (NARA Korean War film and photographs, Oriental Development Company papers, Hungarian diplomatic documents); 144,054 special-format items arranged; Minister\'s commendation'],
       ['2021', 'Analysed 6,272 audiovisual series from 26 ministries; format conversion for 40 institutions; forensic transfer tooling for air-gapped bodies; 1,025 volumes from seven institutions; NIA award'],
       ['2020', 'Technical support for transferring 2.7 million electronic records from 101 institutions; forensic transfer for air-gapped bodies']
     ] : [
-      ['2026', '전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성 — 인공지능 기술의 이해·생성형 인공지능 역량 강화·인공지능 기록관리 역량 강화, 6회 191명·만족도 92.0·91.4·90.3점 · AI 교과목 4과정 135명 · AI 정책해커톤 18명 = AI 교육 11회·94.5시간·326명(해커톤 포함 344명) · 수강생이 임실교육지원청 학교앨범 수집도구·국가유산진흥원 국회 요구자료 프로그램·태백시 기록물 안내 챗봇을 직접 개발'],
+      ['2026', '전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성 — 인공지능 기술의 이해·생성형 인공지능 역량 강화·인공지능 기록관리 역량 강화, 6회 190명·만족도 92.0·91.4·90.3점 · AI 교과목 4과정 135명 · AI 정책해커톤 18명 = AI 교육 11회·94.5시간·325명(해커톤 포함 343명) · 2024년부터 공공AI 과정 누적 15개 기수 468명(154·124·190) · 수강생이 임실교육지원청 학교앨범 수집도구·국가유산진흥원 국회 요구자료 프로그램·태백시 기록물 안내 챗봇을 직접 개발'],
       ['2025', '국정자원 화재로 멈춘 교육훈련시스템(복구 3등급)을 2일 만에 자체 복구 — 외부 연계 기능까지 자체 구현 · 이러닝 자막·DB 쿼리 튜닝 자체 개발, Q&A 231건 · 전문교육 8개 과정 295명 수료, 평균 만족도 93.5점'],
-      ['2024', '관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건 · 대학(원)생 복원·보존 실습 만족도 100점(효과점수 97.5점) · 기록융합강연회 205명(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수'],
+      ['2024', '관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건 · 대학(원)생 복원·보존 실습 3기 54명(1기 8·2기 32·3기 14) — 1기 만족도 100점·효과 97.5점, 2·3기 효과 92.1점 · 기록융합강연회 205명(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수'],
       ['2023', '2000~2023년 해외수집기록물 2,785,544점 수집 내역·연혁 분석, 손상매체 203개 복구 점검 · 정보공개청구 34건 대응 · 교육훈련시스템 유지보수 177건·SW 보안약점 85개 패치 · 대학원 실습 61명(만족도 88.3→90.4점)'],
       ['2022', '해외기록물 116,078매·점 수집(미국 NARA 6·25 영상·사진, 일본 동양척식주식회사 문서, 헝가리 외교문서 등) · 특수유형 기록물 정리사업 144,054매 완수 · 행정안전부 장관표창'],
       ['2021', '26개 중앙행정기관 6,272철 시청각기록물 분석 · 40개 기관 전자기록물 포맷변환 관리 · 폐쇄망 기관 포렌식 이관도구 기술지원, 7개 기관 1,025권 이관 · NIA 우수상'],

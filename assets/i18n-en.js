@@ -7,6 +7,15 @@
   'use strict';
 
   var EN = {
+    /* ── 2026-12-11 상장 실물 두 점 ───────────────────── */
+    '서울특별시장상 상장 원본 — 제 1346 호, 2011년 11월 18일, 장려상(앱 개발 부문), 작품 EcoSeed, 팀 6인 가운데 송창기. 동료 다섯 이름은 가렸습니다 — 확대 보기':
+      'Certificate of the Seoul Metropolitan City Mayor\'s prize — No. 1346, 18 November 2011, encouragement award in app development, entry EcoSeed, team of six, Song Chang-gi; five teammates\' names are masked — open larger',
+    '서울특별시장상 상장 — 제 1346 호, 2011년 11월 18일, 장려상 앱 개발 부문, 작품 EcoSeed, 수상자 송창기, 동료 다섯 이름은 가림':
+      'Seoul Mayor\'s prize certificate — No. 1346, 18 November 2011, encouragement award in app development, entry EcoSeed, awarded to Song Chang-gi, five teammates\' names masked',
+    '군산대학교 교수·학습지원센터 튜터상 상장 원본 — 제 8 호, 2009년 1월 29일, 2008년 제1회 황룡 튜터링, 팀 Lusia, 컴퓨터정보공학과 송창기 — 확대 보기':
+      'Tutoring award certificate, Kunsan National University Center for Teaching and Learning — No. 8, 29 January 2009, first Hwangnyong tutoring programme 2008, team Lusia, Song Chang-gi, computer information engineering — open larger',
+    '군산대학교 교수·학습지원센터 튜터상 상장 — 제 8 호, 2009년 1월 29일, 2008년 제1회 황룡 튜터링, 팀 Lusia, 송창기':
+      'Tutoring award certificate, Kunsan National University — No. 8, 29 January 2009, first Hwangnyong tutoring programme 2008, team Lusia, Song Chang-gi',
     /* ── 화면 낭독기 · 공통 ───────────────────────────── */
     '송창기 — 처음으로': 'Song Chang-gi — home',
     '발표자 소개 — 송창기': 'About the speaker — Song Chang-gi',

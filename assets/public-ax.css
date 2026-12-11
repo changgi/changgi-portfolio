@@ -37,6 +37,11 @@ html[data-theme="light"]{
   --muted-2:#655c4c; /* WCAG AA: #f4efe5 위 5.75:1 — 이전 #746a5b는 4.2:1 */
   --shadow:0 24px 50px -30px rgba(60,45,20,.35);
 }
+/* ── 발제 제안 상태 띠 (2026.12.11 미선정) ─────────────── */
+.status-strip{background:var(--surface-2);border-bottom:1px solid var(--line);}
+.status-strip .wrap{padding:10px 0;display:flex;gap:10px;align-items:baseline;font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.status-strip b{color:var(--gold-2);font-weight:700}
+@media(max-width:640px){.status-strip .wrap{padding:9px 16px;font-size:12px}}
 /* 금색 바탕 위 어두운 글자는 대비가 모자라므로 라이트 테마에서는 크림색 글자 */
 html[data-theme="light"] .skip,
 html[data-theme="light"] .btn-gold,

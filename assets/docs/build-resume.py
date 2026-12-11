@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(5종 10권 794쪽)과 2026-12-11의 전시장 218점·AI 자격 268건, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(5종 10권 862쪽, 12-11 압화 장식 재조판)과 2026-12-11의 전시장 218점·AI 자격 268건, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -226,6 +226,16 @@ AWARDS = [
      "2021 public big-data analysis and visualisation course"),
 ]
 
+AWARDS_MORE = (
+    "그 밖의 수상 — 2026.12.11 행정안전부 「2026년 말하는대로, 바이브 코딩 페스타」 예선 아차상(5~8위, 상품 10만 원 상당) · 2013.06.27 한국정보과학회 우수논문상(Xen 가상화 I/O 개선, 최대 40.45% 향상) · 2011.11.18 서울특별시장상 장려상 제1346호(제2회 서울시 공공앱 공모전, 작품 EcoSeed · 팀 6인) · 2009.01.29 군산대학교 교수·학습지원센터 튜터상 제8호(팀 Lusia)",
+    "Also — runner-up, 5th to 8th, in MOIS “Vibe Coding Festa 2026” on 11 Dec 2026 · KIISE outstanding paper award, 27 Jun 2013 (Xen I/O work, up to 40.45% faster) · Seoul Mayor\'s encouragement prize No. 1346, 18 Nov 2011 (second Seoul public-app competition, entry EcoSeed, team of six) · Kunsan National University tutoring award No. 8, 29 Jan 2009 (team Lusia)",
+)
+
+AWARDS_MORE_SHORT = (
+    "그 밖에 4건 — 2026 말하는대로 바이브 코딩 페스타 아차상(5~8위) · 2013 한국정보과학회 우수논문상 · 2011 서울특별시장상 장려상 · 2009 군산대 튜터상",
+    "Four more — Vibe Coding Festa runner-up 2026 · KIISE paper award 2013 · Seoul Mayor's prize 2011 · Kunsan tutoring award 2009",
+)
+
 CAREER_ALL = [
     ("2017.03.06 — 현재",
      "국가기록원 · 공업연구사",
@@ -312,10 +322,10 @@ PRESS_ALL = [
      "“Building capability with generative AI” — 120 minutes, two accredited hours; lecture portal, harness and presenter console built in-house",
      [("kofiu.archives.ai.kr", "https://kofiu.archives.ai.kr/")]),
     ("2026.12.18",
-     "공공AX 언컨퍼런스 · UC137 발제",
-     "Public AX Unconference · UC137 talk",
-     "「공무원이 만든 기록관리 MCP 3종 실전 운영기」 · 고민 상담 세션 (참가번호 UC137)",
-     "“Three records MCPs built by a civil servant, in operation” · clinic session",
+     "공공AX 언컨퍼런스 · UC137 발제 제안 (2026.12.11 미선정)",
+     "Public AX Unconference · UC137 proposal (not selected, 11 Dec 2026)",
+     "「공무원이 만든 기록관리 MCP 3종 실전 운영기」와 고민 상담 세션을 제안(참가번호 UC137) — 예선 결과 미선정, 제안 자료는 public-ax.html에 공개",
+     "Proposed “Three records MCPs built by a civil servant, in operation” and a clinic (attendee UC137) — not selected; the proposal stays public at public-ax.html",
      [("changgi.archives.ai.kr/public-ax.html", "https://changgi.archives.ai.kr/public-ax.html")]),
     ("2026.10.23",
      "제7회 서울기록페어 초청 강연 · 서울기록원",
@@ -342,8 +352,8 @@ PRESS_ALL = [
     ("2024.03 — 05",
      "국가기록관리 실습교구(RMS) 대학 개방 · 대학(원)생 실습 과정 — 직접 기획·운영 총괄",
      "RMS teaching kit opened to universities · student practicum — planned and ran end to end",
-     "RMS 실습교구를 예비기록인에게 개방하고 대학(원)생 실습 과정을 3기 총 88명 규모로 직접 기획·운영 총괄(2024.03·05). 실습교구·실습장 6개 기관 공동활용. 행정안전부 보도자료(2024.03.21)·전북대 기록관리연구소 공고.",
-     "Opened the records-management teaching kit and ran the student practicum for three cohorts, 88 people; kit and lab shared with six institutions. Ministry release of 21 Mar 2024.",
+     "RMS 실습교구를 예비기록인에게 개방하고 대학(원)생 실습 과정을 3기 총 54명(1기 8·2기 32·3기 14) 규모로 직접 기획·운영 총괄(2024.03·05). 실습교구·실습장 6개 기관 공동활용. 행정안전부 보도자료(2024.03.21)·전북대 기록관리연구소 공고.",
+     "Opened the records-management teaching kit and ran the student practicum across three cohorts, 54 people (8, 32 and 14); kit and lab shared with six institutions. Ministry release of 21 Mar 2024.",
      [("행안부 보도자료", "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=107970"),
       ("전북대 공고", "https://top.jbnu.ac.kr/bbs/archinst/5131/330177/artclView.do")]),
     ("2022.03.15",
@@ -371,15 +381,15 @@ CAREER_SUMMARY = [
 YEARS = [
     dict(y="2026", ko_t="전문교육 19개 가운데 3개를 AI 단독 과정으로 열었습니다",
          en_t="Three of nineteen professional courses became AI-only courses",
-         ko=("AI 단독 과정 3종(인공지능 기술의 이해·생성형 인공지능 역량 강화·인공지능 기록관리 역량 강화) 기획·구성 — 6회 191명 수료, 만족도 92.0·91.4·90.3점",
-             "AI 교과목 4과정 135명 · AI 정책해커톤 18명 — 2026년 AI 교육 11회·94.5시간·326명(해커톤 포함 344명)",
+         ko=("AI 단독 과정 3종(인공지능 기술의 이해·생성형 인공지능 역량 강화·인공지능 기록관리 역량 강화) 기획·구성 — 6회 190명 수료, 만족도 92.0·91.4·90.3점",
+             "AI 교과목 4과정 135명 · AI 정책해커톤 18명 — 2026년 AI 교육 11회·94.5시간·325명(해커톤 포함 343명) · 2024년부터 공공AI 과정 누적 15개 기수 468명(154·124·190)",
              "수강생이 자기 기관 도구를 직접 개발 — 임실교육지원청 학교앨범 수집도구 · 국가유산진흥원 국회 요구자료 작성 프로그램 · 태백시 AI 기록물 정보 안내 챗봇"),
-         en=("Planned and built three AI-only courses (understanding AI, generative-AI capability, AI capability for records management) — six sessions, 191 completions, satisfaction 92.0 / 91.4 / 90.3",
-             "Four courses carried AI modules for 135 completions, and an AI policy hackathon for 18 — 11 sessions, 94.5 hours and 326 trained in 2026 (344 with the hackathon)",
+         en=("Planned and built three AI-only courses (understanding AI, generative-AI capability, AI capability for records management) — six sessions, 190 completions, satisfaction 92.0 / 91.4 / 90.3",
+             "Four courses carried AI modules for 135 completions, and an AI policy hackathon for 18 — 11 sessions, 94.5 hours and 325 trained in 2026 (343 with the hackathon); 15 cohorts and 468 people since 2024 (154, 124, 190)",
              "Students built tools for their own offices — a school-album collector (Imsil), a National Assembly request-document tool (Korea Heritage Service) and an AI records chatbot (Taebaek City)"),
-         m="191명 · 94.5시간 · 326명", m_en="191 · 94.5 h · 326",
-         short_ko="AI 단독 과정 3종 6회 191명(만족도 92.0·91.4·90.3점) · AI 교과목 4과정 135명 · 정책해커톤 18명 — AI 교육 11회·94.5시간·326명",
-         short_en="Three AI-only courses, six sessions, 191 completions (satisfaction 92.0/91.4/90.3); AI modules in four courses, 135; policy hackathon, 18 — 11 sessions, 94.5 hours, 326 trained"),
+         m="190명 · 94.5시간 · 325명", m_en="190 · 94.5 h · 325",
+         short_ko="AI 단독 과정 3종 6회 190명(만족도 92.0·91.4·90.3점) · AI 교과목 4과정 135명 · 정책해커톤 18명 — AI 교육 11회·94.5시간·325명 · 공공AI 누적 468명(15기수)",
+         short_en="Three AI-only courses, six sessions, 190 completions (satisfaction 92.0/91.4/90.3); AI modules in four courses, 135; policy hackathon, 18 — 11 sessions, 94.5 hours, 325 trained; 468 people over 15 cohorts since 2024"),
     dict(y="2025", ko_t="불난 뒤 이틀, 3등급을 가장 먼저 되살렸습니다",
          en_t="Two days after the fire, the lowest-priority system came back first",
          ko=("국정자원 화재로 멈춘 교육훈련시스템(복구 3등급)을 2일 만에 자체 복구 — 외부 연계 기능까지 자체 구현",
@@ -392,10 +402,10 @@ YEARS = [
     dict(y="2024", ko_t="같은 질문을 세 번 줄인 자동화",
          en_t="Automation that cut repeated questions by three",
          ko=("관리자 이수시간 자동화 스크립트·Q&A 화면 자체 개발 — 상반기 301건 → 하반기 96건(약 3배 감소)",
-             "대학(원)생 복원·보존 실습 신규 과정 만족도 100점 · 교육내용 효과점수 97.5점",
+             "대학(원)생 복원·보존 실습 3기 54명(8·32·14) — 1기 만족도 100·효과 97.5점, 2·3기 효과 92.1점",
              "기록융합강연회 205명 수료(계획 대비 1.7배) · 실습교구·실습장 6개 기관 공동활용 · 4개국 국제연수"),
          en=("Wrote the completion-hours script and a new Q&A screen — 301 tickets in H1 fell to 96 in H2",
-             "New restoration and preservation lab for students: satisfaction 100, content efficacy 97.5",
+             "New restoration lab for students, three cohorts of 54 (8, 32, 14): cohort 1 satisfaction 100, efficacy 97.5; cohorts 2-3 efficacy 92.1",
              "205 completions in records-convergence lectures (1.7× plan); lab equipment shared with six institutions; training for four countries"),
          m="301→96 / 100점", m_en="301→96 / 100"),
     dict(y="2023", ko_t="278만 점의 해외기록을 세다",
@@ -440,8 +450,8 @@ KPIS = [
     ("9년 9개월", "9 yrs 9 mo", "국가기록원 공직", "public service"),
     ("2,785,544", "2,785,544", "해외수집기록물 분석", "records analysed"),
     ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
-    ("326명", "326", "2026 AI 교육 수료", "trained in AI, 2026"),
-    ("794쪽", "794 pp.", "저서 5종·10권", "five books, 10 vols"),
+    ("325명", "325", "2026 AI 교육 수료", "trained in AI, 2026"),
+    ("862쪽", "862 pp.", "저서 5종·10권", "five books, 10 vols"),
     ("218점", "218", "공개 작품 · 전수 검증", "public works"),
 ]
 
@@ -457,9 +467,9 @@ PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출�
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
 WORKS_KO = ("공개 작품 218점 — 2026-12-11 전수 HTTP 200 확인. 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 121~218(Grantcheck·Datafit·Scopecheck·Attest·Genmark·Groundcheck·Classmark·Entrustcheck·Replyby·Recordable·Oralline·Evalbook·Revoke·Followup·Tally·Replay·Hearing·Deed·Veil·Chronicle·AIGate·Pseudonym·Feeview·Modelcard·Luxline·Coursecheck·Contractcheck·Authoritycheck·Yearplan·Chatkeep·Datasetcheck·Brmcheck·Vendorpack·Holdcheck·Staffcheck·TDRcheck·Microcheck·Fumeline·Querygap·Regcheck·Relicbook·Firecheck·Proclaim·Evacbook·Keycheck·Assetcheck·Shelfmark·Reachline·Memorymark·Ocrproof·Cascade·Perdiem·Tenderline·Budgetline·Propline·Certline·Costline·Untangle·Leaveline·Reprimand·Salvage·Honorline·Giftgate·Cardline·Policyfile·Dueline·Declarline·Safehold·Floorbook·Laurel·Docket·Orderline·Fleetbook·Afterhours·Ratingline·Structcheck·Hireline·Revolvingline·Carbonline·Payline·Postline·Infogate·Charterline·Wastebook·Siteplan·Rndsettle·Inspectline·Vigilbook·Roadhold·Signbook·Domicile·Kinship·Passline·Strata·Brokerline·Wheelline·Appealbook·Furrow) · 저서 5종 10권 794쪽 특별전(books-exhibition)")
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 저서 5종 10권 862쪽 특별전(books-exhibition)")
 WORKS_EN = ("218 public works, every address answering on 11 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 archive channels, ninety-eight judging tools (121–218) and five books (794 pages)")
+            "old-document reading, 43 archive channels, ninety-eight judging tools (121–218) and five books (862 pages)")
 
 CRED_KO = ("AI 자격·수료 268건 (2026.12.09–11) — Microsoft Learn 배지 239(트로피 49 · 386,900 / 483,199 XP · 수준 13) · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
@@ -482,15 +492,15 @@ CRED_TABLE = [
 
 BOOKS = [
     ("『AI, 300년 전의 일기를 펼치다』", "The Secret Diaries of Old Joseon",
-     "역사 교양 · 5부 20장 · 고문서 20장 해설", "History · five parts, 20 chapters of old documents", "KO 95 · EN 122 pp."),
+     "역사 교양 · 5부 20장 · 고문서 20장 해설", "History · five parts, 20 chapters of old documents", "KO 130 · EN 144 pp."),
     ("『내 책상 위 조용한 천재 비서』", "The Zero-Leak AI Playbook",
-     "공공 AI 실무 · 4부 16장 · 417/417 회귀 시험", "Public-sector AI · four parts, 16 chapters · 417/417 tests", "KO 68 · EN 77 pp."),
+     "공공 AI 실무 · 4부 16장 · 417/417 회귀 시험", "Public-sector AI · four parts, 16 chapters · 417/417 tests", "KO 92 · EN 106 pp."),
     ("『혼자서 28개 서비스를 만들었다』", "Solo Ship",
-     "1인 개발 실전 · 10장 · 라이브 28점", "Solo shipping · 10 chapters · 28 live works", "KO 56 · EN 40 pp."),
+     "1인 개발 실전 · 10장 · 라이브 28점", "Solo shipping · 10 chapters · 28 live works", "KO 74 · EN 56 pp."),
     ("『108만 건의 의심거래, AI로 30분』", "Air-Gapped Finance",
-     "금융 컴플라이언스 · 10장 · R1–R13 · 7대 금융법 63조문", "Finance compliance · 10 chapters · 13 rules · 63 statutory clauses", "KO 60 · EN 37 pp."),
+     "금융 컴플라이언스 · 10장 · R1–R13 · 7대 금융법 63조문", "Finance compliance · 10 chapters · 13 rules · 63 statutory clauses", "KO 82 · EN 54 pp."),
     ("『43개 국가 기록을 내 AI 비서에게 연결하는 법』", "MCP in the Real World",
-     "기록 연동 실무 · 10장 · 8개국 43채널", "Records integration · 10 chapters · 43 channels in eight countries", "KO 58 · EN 36 pp."),
+     "기록 연동 실무 · 10장 · 8개국 43채널", "Records integration · 10 chapters · 43 channels in eight countries", "KO 72 · EN 52 pp."),
 ]
 
 
@@ -525,8 +535,8 @@ def build_onepage(path, en):
     d.y -= 13
 
     # 신상 한 줄
-    ident = L("국가기록원 기록관리교육센터 · 인공지능 담당 · 공업연구사  |  공직 9년 9개월 (2017.03.06~)  |  상훈 2건",
-              "National Archives of Korea · AI, Records Management Education Center · Senior Researcher  |  9 yrs 9 mo in public service  |  2 national awards")
+    ident = L("국가기록원 기록관리교육센터 · 인공지능 담당 · 공업연구사  |  공직 9년 9개월 (2017.03.06~)  |  상훈·수상 6건",
+              "National Archives of Korea · AI, Records Management Education Center · Senior Researcher  |  9 yrs 9 mo in public service  |  six awards and prizes")
     d.fit(ident, x0, d.y, CW)
     d.y -= 11.5
     d.fit(L("고려대 임베디드SW 석사 · 군산대 컴퓨터정보공학·영어영문학  |  前 한국저작권위원회 5급",
@@ -534,8 +544,8 @@ def build_onepage(path, en):
           x0, d.y, CW, "KR", (7.6, 7.2, 6.9, 6.6), SOFT)
     d.y -= 15
 
-    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명하고, 그 과정을 책 다섯 종(794쪽)과 온라인 특별전으로도 펼쳤습니다.",
-              "The person who knows the records builds the AI. Nine years and nine months at the National Archives — electronic records transfer, overseas acquisition, professional training — and now turning those records into something an AI can read and cite. Proven by addresses you can open and by measured numbers, and laid out in five books (794 pages) and an online exhibition.")
+    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명하고, 그 과정을 책 다섯 종(862쪽)과 온라인 특별전으로도 펼쳤습니다.",
+              "The person who knows the records builds the AI. Nine years and nine months at the National Archives — electronic records transfer, overseas acquisition, professional training — and now turning those records into something an AI can read and cite. Proven by addresses you can open and by measured numbers, and laid out in five books (862 pages) and an online exhibition.")
     for ln in wrap(intro, "KR", 7.8, CW):
         d.text(ln, x0, d.y, "KR", 7.8, BODY)
         d.y -= 11.6
@@ -597,8 +607,8 @@ def build_onepage(path, en):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     ry -= 2
-    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 공공AX UC137 발제(2026.12.18)",
-                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · public AX UC137 talk (18 Dec 2026)"), "KR", 6.6, colw):
+    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 공공AX UC137 발제 제안(2026.12.18 · 미선정)",
+                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · public AX UC137 talk proposal (18 Dec 2026, not selected)"), "KR", 6.6, colw):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     left_end = ry
@@ -607,8 +617,8 @@ def build_onepage(path, en):
     rx = x0 + colw + 26
     rw = xr - rx
     y2 = d.y
-    d.text(L("상훈", "Awards"), rx, y2, "SR", 11.5, INK)
-    d.rtext("2", rx + rw, y2, "SR", 11.5, ACC)
+    d.text(L("상훈 · 수상", "Awards"), rx, y2, "SR", 11.5, INK)
+    d.rtext("6", rx + rw, y2, "SR", 11.5, ACC)
     y2 -= 7
     d.line(rx, y2, rx + rw, INK, 0.9)
     y2 -= 11
@@ -622,7 +632,11 @@ def build_onepage(path, en):
             d.text(ln, rx, y2, "KR", 6.4, SOFT)
             y2 -= 7.4
         y2 -= 4
-    y2 -= 10
+    y2 -= 1
+    for ln in wrap(L(AWARDS_MORE_SHORT[0], AWARDS_MORE_SHORT[1]), "KR", 6.0, rw):
+        d.text(ln, rx, y2, "KR", 6.0, MUTED)
+        y2 -= 6.6
+    y2 -= 8
     d.text(L("학력", "Education"), rx, y2, "SR", 11.5, INK)
     y2 -= 7
     d.line(rx, y2, rx + rw, INK, 0.9)
@@ -636,8 +650,8 @@ def build_onepage(path, en):
     y2 -= 7
     d.line(rx, y2, rx + rw, INK, 0.9)
     y2 -= 11
-    for ln in wrap(L("저서 5종 10권 794쪽(2026.12) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크·Amazon KDP 발행 준비, ISBN 발급 전 · 온라인 특별전 books-exhibition.html",
-                     "Five titles, ten volumes, 794 pages (Dec 2026). With Bookk and Amazon KDP, pre-ISBN · exhibition at books-exhibition.html"), "KR", 6.5, rw):
+    for ln in wrap(L("저서 5종 10권 862쪽(2026.12.11 압화 장식 재조판) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크·Amazon KDP 발행 준비, ISBN 발급 전 · 온라인 특별전 books-exhibition.html",
+                     "Five titles, ten volumes, 862 pages (11 Dec 2026 re-typeset, with pressed-leaf ornaments). With Bookk and Amazon KDP, pre-ISBN · exhibition at books-exhibition.html"), "KR", 6.5, rw):
         d.text(ln, rx, y2, "KR", 6.5, SOFT)
         y2 -= 7.6
     right_end = y2
@@ -688,8 +702,8 @@ def build_onepage(path, en):
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
-    vlines = wrap(L("라이브 주소 218곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 5종 10권 794쪽",
-                    "218 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 794 pages"),
+    vlines = wrap(L("라이브 주소 218곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 5종 10권 862쪽",
+                    "218 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 862 pages"),
                   "KR", 7.4, CW - 100)
     bh = 20 + len(vlines) * 11
     if d.y - bh - 10 > BOTTOM + 14:
@@ -760,8 +774,8 @@ def build_career(path, en):
                                     "National Archives of Korea, Records Service Bureau, Records Management Education Center — AI · Senior Researcher · Seongnam")),
         (L("공직 기간", "Service"), L("2017.03.06 — 현재 · 9년 9개월 (공업연구사)",
                                     "6 Mar 2017 — now · 9 years 9 months")),
-        (L("상훈", "Awards"), L("행정안전부 장관표창(2022) · 한국지능정보사회진흥원 우수상(2021)",
-                              "Minister's commendation (2022) · NIA excellence award (2021)")),
+        (L("상훈·수상", "Awards"), L("행정안전부 장관표창(2022) · NIA 우수상(2021) · 그 밖에 4건 — 2026 바이브 코딩 페스타 아차상 · 2013 논문상 · 2011 서울시장상 · 2009 튜터상",
+                              "Minister's commendation (2022) · NIA award (2021) · four more, 2009–2026 (see 3)")),
         (L("학력", "Education"), L("고려대학교 임베디드소프트웨어 석사(2013) · 군산대학교 컴퓨터정보공학·영어영문학 학사 · Tacoma Community College 연수(2009)",
                                  "M.S. Embedded Software, Korea University (2013) · B.S. Kunsan National University · Tacoma Community College (2009)")),
         (L("논문", "Papers"), L("석사학위논문(2013, 고려대) · 한국정보과학회 2012 한국컴퓨터종합학술대회 1편",
@@ -825,6 +839,7 @@ def build_career(path, en):
     for (date, ko_a, en_a, ko_d, en_d) in AWARDS:
         a = ko_a if not en else en_a
         dd = ko_d if not en else en_d
+        d.ensure(46)
         d.text(date, x0, d.y - 5, "MONO", 7.1, ACC)
         d.text(a, x0 + 74, d.y - 5, "KR-M", 8.6, INK)
         d.y -= 12
@@ -832,6 +847,11 @@ def build_career(path, en):
             d.text(ln, x0 + 74, d.y - 3, "KR", 7.6, SOFT)
             d.y -= 9.8
         d.y -= 2.5
+    d.y -= 1
+    for ln in wrap(L(AWARDS_MORE[0], AWARDS_MORE[1]), "KR", 7.2, CW):
+        d.ensure(10)
+        d.text(ln, x0, d.y, "KR", 7.2, MUTED)
+        d.y -= 9.4
     d.y -= 2
 
     # 4. 한눈에 보는 숫자
@@ -974,7 +994,7 @@ def build_career(path, en):
     # 9. 저서 · 특별전
     d.y -= 8
     d.ensure(150)
-    d.text(L("9. 저서 · 특별전 — 다섯 종, 열 권 794쪽", "9. Books and exhibition — five titles, ten volumes, 794 pages"),
+    d.text(L("9. 저서 · 특별전 — 다섯 종, 열 권 862쪽", "9. Books and exhibition — five titles, ten volumes, 862 pages"),
            x0, d.y, "SR", 12, INK)
     d.rtext(L("2026.12 집필·조판", "written Dec 2026"), xr, d.y, "MONO", 6.0, MUTED)
     d.y -= 6
@@ -1094,10 +1114,10 @@ def build_career(path, en):
     d.y -= 8
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
-                     "저서 쪽수는 2026-12-09 개정판(794쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
+                     "저서 쪽수는 2026-12-11 압화 장식 재조판본(862쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
                      "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 11 Dec 2026. "
                      "Papers, talks and press are linked to DBpia, dCollection, ministry, Seoul Metropolitan Archives and newsroom originals. "
-                     "Book page counts follow the 9 Dec 2026 editions (794 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr"),
+                     "Book page counts follow the 11 Dec 2026 re-typeset editions with pressed-leaf ornaments (862 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
         d.ensure(9)
         d.text(ln, x0, d.y, "KR", 6.6, MUTED)
@@ -1232,7 +1252,7 @@ def build_doc_html(path, en):
     g.append('<tr><th style="width:16%">' + L("성명", "Name") + '</th><td>' + L("송창기 · Song Chang-gi (@songchanggi9)", "Song Chang-gi (@songchanggi9)") + '</td></tr>')
     g.append('<tr><th>' + L("소속·직위", "Position") + '</th><td>' + L("국가기록원 기록서비스부 기록관리교육센터 · 인공지능 담당 · 공업연구사 · 경기 성남(성남분원)", "National Archives of Korea, Records Service Bureau, Records Management Education Center — AI · Senior Researcher · Seongnam, Korea") + '</td></tr>')
     g.append('<tr><th>' + L("공직 기간", "Service") + '</th><td>' + L("2017.03.06 — 현재 · 9년 9개월", "6 Mar 2017 — now · 9 years 9 months") + '</td></tr>')
-    g.append('<tr><th>' + L("상훈", "Awards") + '</th><td>' + L("행정안전부 장관표창(2022.12.30) · 한국지능정보사회진흥원 우수상(2021.10.15)", "Minister's commendation (30 Dec 2022) · NIA excellence award (15 Oct 2021)") + '</td></tr>')
+    g.append('<tr><th>' + L("상훈", "Awards") + '</th><td>' + L("행정안전부 장관표창(2022.12.30) · 한국지능정보사회진흥원 우수상(2021.10.15) · 그 밖에 4건(2026 바이브 코딩 페스타 아차상 · 2013 한국정보과학회 우수논문상 · 2011 서울특별시장상 장려상 · 2009 군산대 튜터상)", "Minister's commendation (30 Dec 2022) · NIA excellence award (15 Oct 2021) · four more: Vibe Coding Festa runner-up 2026, KIISE paper award 2013, Seoul Mayor's prize 2011, Kunsan tutoring award 2009") + '</td></tr>')
     g.append('<tr><th>' + L("학력", "Education") + '</th><td>' + L("고려대학교 임베디드소프트웨어 석사(2013) · 군산대학교 컴퓨터정보공학·영어영문학 학사 · Tacoma Community College 연수(2009)", "M.S. Embedded Software, Korea University (2013) · B.S. Computer Information Engineering & English, Kunsan National University · Tacoma Community College (2009)") + '</td></tr>')
     g.append('<tr><th>' + L("논문", "Papers") + '</th><td>' + L("석사학위논문(2013, 고려대) · 한국정보과학회 2012 한국컴퓨터종합학술대회 1편", "M.S. thesis (Korea University, 2013) · one KIISE 2012 conference paper") + '</td></tr>')
     g.append('<tr><th>' + L("연락", "Contact") + '</th><td>warpies@gmail.com · github.com/changgi · <a href="https://changgi.archives.ai.kr/">changgi.archives.ai.kr</a></td></tr>')
@@ -1243,8 +1263,8 @@ def build_doc_html(path, en):
 
     g.append('<h2>1. ' + L("한 줄 요약", "In one paragraph") + '</h2>')
     g.append('<p class="body">' + L(
-        "전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. 장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다. 2026년에는 전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성해 6회 191명(만족도 92.0·91.4·90.3점)을 교육했고, 교과목·해커톤까지 합쳐 AI 교육 11회·94.5시간·326명입니다.",
-        "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses. In 2026 three of the nineteen professional courses were rebuilt as AI-only courses — six sessions, 191 completions, satisfaction 92.0 / 91.4 / 90.3 — and AI teaching across courses and a hackathon came to 11 sessions, 94.5 hours and 326 people.") + '</p>')
+        "전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. 장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다. 2026년에는 전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성해 6회 190명(만족도 92.0·91.4·90.3점)을 교육했고, 교과목·해커톤까지 합쳐 AI 교육 11회·94.5시간·325명입니다(공공AI 누적 15개 기수 468명).",
+        "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses. In 2026 three of the nineteen professional courses were rebuilt as AI-only courses — six sessions, 190 completions, satisfaction 92.0 / 91.4 / 90.3 — and AI teaching across courses and a hackathon came to 11 sessions, 94.5 hours and 325 people (15 cohorts and 468 people since 2024).") + '</p>')
 
     g.append('<h2>2. ' + L("직무경력 — 여덟 자리", "Service record — eight postings") + '</h2>')
     g.append('<table><tr><th style="width:24%">' + L("기간", "Period") + '</th><th style="width:40%">' + L("부서", "Office") + '</th><th>' + L("담당", "Responsibility") + '</th></tr>')
@@ -1256,6 +1276,7 @@ def build_doc_html(path, en):
     for (date, ko_a, en_a, ko_d, en_d) in AWARDS:
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_a if not en else en_a) + '</td><td>' + (ko_d if not en else en_d) + '</td></tr>')
     g.append('</table>')
+    g.append('<p class="body" style="color:#6f6555">' + (AWARDS_MORE[0] if not en else AWARDS_MORE[1]) + '</p>')
 
     g.append('<h2>4. ' + L("한눈에 보는 숫자", "The numbers at a glance") + '</h2>')
     g.append('<table><tr>')
@@ -1288,7 +1309,7 @@ def build_doc_html(path, en):
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_t if not en else en_t) + '</td><td>' + (ko_d if not en else en_d) + ('<br>' + lk if lk else '') + '</td></tr>')
     g.append('</table>')
 
-    g.append('<h2>9. ' + L("저서 · 특별전 — 다섯 종, 열 권 794쪽", "Books and exhibition — five titles, ten volumes, 794 pages") + '</h2>')
+    g.append('<h2>9. ' + L("저서 · 특별전 — 다섯 종, 열 권 862쪽", "Books and exhibition — five titles, ten volumes, 862 pages") + '</h2>')
     g.append('<table><tr><th style="width:6%">#</th><th style="width:44%">' + L("책", "Title") + '</th><th style="width:38%">' + L("구성", "Contents") + '</th><th>' + L("쪽수", "Pages") + '</th></tr>')
     for i, (ko_t, en_t, ko_d, en_d, pp) in enumerate(BOOKS, 1):
         g.append('<tr><td class="d">%02d</td><td>%s</td><td>%s</td><td class="d">%s</td></tr>' % (
@@ -1325,8 +1346,8 @@ def build_doc_html(path, en):
     g.append('</table>')
 
     g.append('<p class="note">' + L(
-        "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-09 개정판(794쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 11 Dec 2026. Book page counts follow the 9 Dec 2026 editions (794 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
+        "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-11 압화 장식 재조판본(862쪽) 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 11 Dec 2026. Book page counts follow the 11 Dec 2026 re-typeset editions with pressed-leaf ornaments (862 pages). Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
     g.append('</div></body></html>')
     data = "\ufeff" + "".join(g)
     path.write_text(data, encoding="utf-8")
