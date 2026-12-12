@@ -956,6 +956,8 @@ html[data-lang="en"] .hv-count{font-size:9.5px;letter-spacing:.12em}
   border:1px solid var(--line);background:var(--card);
   display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:clamp(24px,3.4vw,48px);align-items:center;
 }
+.kbot--wide{grid-template-columns:minmax(0,1fr)}
+.kbot--wide .kbot-pts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kbot-kicker{
   margin:0 0 16px;display:flex;align-items:center;gap:12px;
   font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);

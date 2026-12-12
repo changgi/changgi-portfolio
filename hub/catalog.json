@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 218점과 1:1로 맞춘다.",
  "items": [
@@ -8169,6 +8169,38 @@
    "updated": "2026-12-11",
    "stats": {
     "skills": 1
+   }
+  },
+  {
+   "id": "lecture-qna-kakao",
+   "title": {
+    "ko": "강연 실시간 Q&A — 카톡 스킬 API·웹 보드",
+    "en": "Live lecture Q&A — Kakao skill API and web board"
+   },
+   "group": "media",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://qna.archives.ai.kr/",
+   "repo": "changgi/lecture-qna-kakao",
+   "summary": {
+    "ko": "청중 질문에 AI가 3초 안에 1차 답변, 강사가 콘솔에서 추가 답변. 실제 카톡 UI 보드·프로젝터 모드.",
+    "en": "AI answers within three seconds and the lecturer adds a follow-up; a real KakaoTalk board with projector mode."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": false,
+    "api": [
+     "kakao-skill"
+    ]
+   },
+   "updated": "2026-12-12",
+   "stats": {
+    "topics": 4,
+    "prepared": 24
    }
   }
  ]

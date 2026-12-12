@@ -3,7 +3,7 @@
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
  *
- * - 외부 요청 0 — 222점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
+ * - 외부 요청 0 — 223점 목록을 이 파일에 내장(망분리·오프라인에서도 동작)
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
@@ -64,7 +64,8 @@
       ['ranking-cardnews', 'assets/img/samples/ranking-cardnews-sheet.webp', '랭킹 카드뉴스 스킬', 'ranking card news'],
       ['product-guide-cardnews', 'assets/img/samples/product-guide-cardnews-sheet.webp', '가이드 카드뉴스 스킬', 'guide card news'],
       ['brand-campaign-cardnews', 'assets/img/samples/brand-campaign-cardnews-sheet.webp', '캠페인 카드뉴스 스킬', 'campaign card news'],
-      ['parallax-25d-reel', 'https://changgi.archives.ai.kr/nature-archive.html#book', '2.5D 패럴랙스 릴스', '2.5D parallax reel']
+      ['parallax-25d-reel', 'https://changgi.archives.ai.kr/nature-archive.html#book', '2.5D 패럴랙스 릴스', '2.5D parallax reel'],
+      ['lecture-qna-kakao', 'https://qna.archives.ai.kr/', '강연 실시간 Q&A — 카톡 스킬·웹 보드', 'Live lecture Q&A — Kakao skill & web board']
     ] },
     { id: 'g4', ko: 'G4 · 개발·데이터 유틸', en: 'G4 · Developer & data utilities', items: [
       ['nextsast', 'https://nextsast.archives.ai.kr/', 'SAST 검사', 'source-code SAST'],
