@@ -71,7 +71,7 @@ UI = {
         "rss": "RSS", "lang": "KO", "langtitle": "Korean edition",
         "skip": "Skip to content", "theme_dark": "Switch to dark", "theme_light": "Switch to light",
         "all": "All", "search": "Search titles and tags", "empty": "No posts match that filter.",
-        "read": "min", "read_suffix": " min read",
+        "read": " min", "read_suffix": " min read",
         "foot_tag": "AI built by someone who knows records. Notes on what actually runs between public archives and AI.",
         "foot_all": "All writing", "rights": "© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.",
         "built": "Hand-built static site — zero external requests.",
@@ -79,7 +79,7 @@ UI = {
         "copy": "Copy link", "prev": "Previous", "next": "Next",
         "author_role": "Industrial Research Officer, National Archives of Korea · Archives × AI",
         "author_bio": "Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.",
-        "readtime": "min read", "back": "Blog home", "portfolio": "Portfolio",
+        "readtime": " min read", "back": "Blog home", "portfolio": "Portfolio",
         "blog_name": "Records & Reasoning",
     },
 }
