@@ -1,0 +1,39 @@
+/* 기록과 추론 — giscus 댓글 상자 테마 (밝은 종이)
+   giscus 기본 light 테마를 그대로 받고, 블로그 팔레트(blog.css :root)만 덮어쓴다.
+   build_blog.py 의 GISCUS['theme_light'] 가 이 파일의 절대 주소를 iframe 에 넘긴다. */
+
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-canvas-default: #fbf8f1;
+  --color-canvas-overlay: #fbf8f1;
+  --color-canvas-inset: #f4eee3;
+  --color-canvas-subtle: #f4eee3;
+  --color-border-default: #d3c6ae;
+  --color-border-muted: #e3d9c7;
+  --color-fg-default: #17140e;
+  --color-fg-muted: #635c4d;
+  --color-fg-subtle: #6b6353;
+  --color-accent-fg: #8a5715;
+  --color-accent-emphasis: #a96c1d;
+  --color-accent-subtle: #f3e6cd;
+  --color-accent-muted: #a96c1d55;
+  --color-btn-text: #3c362b;
+  --color-btn-bg: #f4eee3;
+  --color-btn-border: #d3c6ae;
+  --color-btn-hover-bg: #efe7d9;
+  --color-btn-hover-border: #a96c1d;
+  --color-btn-active-bg: #efe7d9;
+  --color-btn-active-border: #a96c1d;
+  --color-btn-primary-bg: #1d6444;
+  --color-btn-primary-hover-bg: #1a5a3d;
+  --color-btn-primary-border: #1d6444;
+  --color-btn-primary-hover-border: #1a5a3d;
+  --color-segmented-control-bg: #f4eee3;
+  --color-segmented-control-button-bg: #fbf8f1;
+  --color-segmented-control-button-selected-border: #a96c1d;
+  --color-neutral-muted: #d3c6ae66;
+  --color-social-reaction-bg-hover: #efe7d9;
+  --color-social-reaction-bg-reacted-hover: #f3e6cd;
+  --color-primer-shadow-inset: inset 0 1px 0 #ffffff66;
+}

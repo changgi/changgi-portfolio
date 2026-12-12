@@ -183,11 +183,17 @@
 
   /* ── 댓글 (giscus · GitHub Discussions) ─────────────────── */
   var holder = doc.querySelector('[data-giscus]');
+  var themeFor = function (dark) {
+    if (!holder) return dark ? 'dark' : 'light';
+    var light = holder.getAttribute('data-theme');
+    var night = holder.getAttribute('data-theme-dark');
+    return dark ? (night || 'dark') : (light || 'light');
+  };
   var postTheme = function () {
     var frame = doc.querySelector('iframe.giscus-frame');
     if (!frame || !frame.contentWindow) return;
-    var theme = doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+    var dark = doc.documentElement.getAttribute('data-theme') === 'dark';
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: themeFor(dark) } } }, 'https://giscus.app');
   };
   if (themeBtn) {
     themeBtn.addEventListener('click', function () { window.setTimeout(postTheme, 80); });
@@ -202,7 +208,7 @@
       s.src = 'https://giscus.app/client.js';
       s.async = true;
       s.setAttribute('crossorigin', 'anonymous');
-      s.setAttribute('data-theme', doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      s.setAttribute('data-theme', themeFor(doc.documentElement.getAttribute('data-theme') === 'dark'));
       GKEYS.forEach(function (k) {
         var v = holder.getAttribute('data-' + k);
         if (v !== null) { s.setAttribute('data-' + k, v); }

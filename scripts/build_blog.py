@@ -57,6 +57,9 @@ GISCUS = {
     "mapping": "pathname",
     "reactions": "1",
     "category_url": "https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments",
+    # giscus 는 사용자 지정 테마를 URL 로 받는다 — blog/theme/*.css 가 블로그 팔레트로 덮어쓴다.
+    "theme_light": SITE + "/blog/theme/giscus-light.css",
+    "theme_dark": SITE + "/blog/theme/giscus-dark.css",
 }
 
 UI = {
@@ -155,7 +158,7 @@ def comments_block(lang: str) -> str:
           data-category="{g['category']}" data-category-id="{g['category_id']}"
           data-mapping="{g['mapping']}" data-strict="0"
           data-reactions-enabled="{g['reactions']}" data-emit-metadata="0"
-          data-input-position="top" data-theme="light" data-lang="{lang}"
+          data-input-position="top" data-theme="{g['theme_light']}" data-theme-dark="{g['theme_dark']}" data-lang="{lang}"
           data-loading="lazy">
           <noscript><p class="comments__note">{u['comments_noscript']} <a href="{g['category_url']}" rel="noopener">{u['comments_open']}</a></p></noscript>
         </div>

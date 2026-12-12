@@ -96,9 +96,11 @@ python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new
 | 매핑 | `data-mapping="pathname"` — 국문 `/blog/posts/x.html` 과 영문 `/blog/en/posts/x.html` 이 각각 별 토론 |
 | 리액션 | `data-reactions-enabled="1"` |
 | 언어 | 글의 `lang` 그대로 (`ko` / `en`) |
-| 테마 | 라이트/다크 토글에 맞춰 `postMessage({giscus:{setConfig:{theme}}})` 로 동기화 |
+| 테마 | `blog/theme/giscus-light.css` · `giscus-dark.css` — giscus 기본 테마를 `@import` 하고 블로그 팔레트로 덮어씀. 라이트/다크 토글에 맞춰 `postMessage({giscus:{setConfig:{theme}}})` 로 동기화 |
 
 - 값은 `scripts/build_blog.py` 의 `GISCUS` 상수 한 곳에만 있습니다. 저장소·카테고리를 바꾸면 그곳만 고칩니다.
+- 테마 파일은 공개 주소로 열려야 giscus 가 읽습니다(`https://changgi.archives.ai.kr/blog/theme/*.css`).
+  색을 바꾸려면 두 파일의 `main{…}` 변수만 블로그 `blog.css` 팔레트에 맞춰 고칩니다. 읽지 못하면 giscus 기본 light 로 떨어집니다.
 - **giscus GitHub App 이 저장소에 설치돼 있어야 댓글 상자가 뜹니다.** 설치: https://github.com/apps/giscus →
   계정 `changgi` → Only select repositories 에서 `changgi-portfolio` 만 선택.
   미설치 상태에서는 iframe 에 `giscus is not installed on this repository` 라는 오류 문구가 뜹니다
