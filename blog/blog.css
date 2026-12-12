@@ -195,7 +195,8 @@ a,button,input,summary,[role="button"]{touch-action:manipulation}
 
 /* ── 글: 머리 ────────────────────────────────────────────── */
 .article__head{padding:clamp(1.8rem,5vw,3.4rem) 0 0;max-width:50rem}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.75rem;color:var(--faint);margin-bottom:1.1rem}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.78rem;color:var(--faint);margin-bottom:1.1rem}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .1rem;margin:-.55rem -.1rem}
 .crumbs a:hover{color:var(--accent)}
 .crumbs span[aria-hidden]{opacity:.5}
 .article__head h1{font-family:var(--serif);font-weight:600;letter-spacing:-.033em;line-height:1.18;
@@ -287,7 +288,7 @@ a,button,input,summary,[role="button"]{touch-action:manipulation}
   font-family:var(--mono);font-size:.72rem;color:#b9ac93;letter-spacing:.02em}
 .code__bar .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .code__bar .lang{margin-left:auto;color:#9a8f79;text-transform:lowercase}
-.code__copy{min-height:32px;padding:0 .55rem;border:1px solid #3a3325;border-radius:2px;color:#d9ccb4;font-size:.72rem;background:transparent}
+.code__copy{min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid #3a3325;border-radius:2px;color:#d9ccb4;font-size:.76rem;background:transparent}
 .code__copy:hover{border-color:#8a5715;color:#f0d9b0}
 .code pre{margin:0;padding:1rem 1rem 1.15rem;overflow-x:auto;font:400 .82rem/1.7 var(--mono);color:var(--code-ink);
   -webkit-overflow-scrolling:touch}
@@ -330,7 +331,7 @@ html[lang="ko"] .toc__title{letter-spacing:.02em;text-transform:none;font-family
 .author h3{font-family:var(--serif);font-size:1.02rem;font-weight:600}
 .author p{font-size:.86rem;color:var(--muted);margin-top:.3rem;line-height:1.7}
 .author__links{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.55rem;font-size:.78rem}
-.author__links a{color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
+.author__links a{color:var(--accent);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 .2rem}
 .article__nav{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:1.6rem 0 0;max-width:var(--measure)}
 .article__nav a{background:var(--paper);padding:1rem 1.1rem;display:block}
 .article__nav a:hover{background:var(--paper-2)}
