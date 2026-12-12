@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_blog_og.py — 기술 블로그 공유 카드(1200×627) 생성
+"""make_blog_og.py — 기술 블로그 공유 카드(1200×630) 생성
 
   python3 scripts/make_blog_og.py            # blog/og/*.png 전부 다시 만든다
   python3 scripts/make_blog_og.py --only zero-leak-en
 
 폰트는 저장소의 woff2를 base64로 인라인해 외부 요청 없이 렌더한다.
-카드 한 장은 1200×627 픽셀 — LinkedIn·X가 쓰는 1.91:1 규격과 메타 선언값이 일치한다.
+카드 한 장은 1200×630 픽셀 — LinkedIn·X가 쓰는 1.91:1 규격과 메타 선언값이 일치한다.
 """
 from __future__ import annotations
 
@@ -94,8 +94,8 @@ def build_html(card: dict) -> str:
 <style>
 {faces}
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:1200px;height:627px;background:#14110f}}
-.desk{{position:relative;width:1200px;height:627px;overflow:hidden;background:
+html,body{{width:1200px;height:630px;background:#14110f}}
+.desk{{position:relative;width:1200px;height:630px;overflow:hidden;background:
   radial-gradient(90% 70% at 78% -10%, rgba(230,189,114,.16), transparent 60%),
   radial-gradient(70% 60% at 4% 110%, rgba(168,174,90,.10), transparent 60%),
   #14110f;color:#f2ecdf;font-family:"Noto Sans KR",sans-serif}}
@@ -142,12 +142,12 @@ def main() -> int:
     cards = [c for c in CARDS if args.only is None or c["name"] == args.only]
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--font-render-hinting=none"])
-        page = browser.new_page(viewport={"width": 1200, "height": 627}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
         for card in cards:
             page.set_content(build_html(card), wait_until="load")
             page.wait_for_timeout(350)
             path = OUT / f"{card['name']}.png"
-            page.screenshot(path=str(path), clip={"x": 0, "y": 0, "width": 1200, "height": 627})
+            page.screenshot(path=str(path), clip={"x": 0, "y": 0, "width": 1200, "height": 630})
             print(f"og  {path.relative_to(ROOT)}")
         browser.close()
     return 0

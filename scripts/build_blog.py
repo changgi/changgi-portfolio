@@ -378,7 +378,7 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US'}">
 <meta property="article:published_time" content="{post['date']}">
 <meta property="article:section" content="{html.escape(cat)}">
