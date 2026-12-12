@@ -319,6 +319,8 @@ html[lang="ko"] .toc__title{letter-spacing:.02em;text-transform:none;font-family
 .article__nav span{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.35rem}
 .article__nav b{font-family:var(--serif);font-size:.95rem;font-weight:600;line-height:1.45;display:block}
 .article__nav .next{text-align:right}
+.article__nav--single{grid-template-columns:1fr}
+.article__nav--single .next{text-align:left}
 @media (max-width:560px){.article__nav{grid-template-columns:1fr}}
 
 /* ── 댓글 (giscus) ───────────────────────────────────────── */

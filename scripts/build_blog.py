@@ -321,7 +321,7 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
     if idx - 1 >= 0:
         next_post = same[idx - 1]
         nav.append(f'<a class="next" href="../posts/{next_post["slug"]}.html"><span>{u["next"]}</span><b>{html.escape(next_post["title"])}</b></a>')
-    nav_html = f'<nav class="article__nav" aria-label="{u["prev"]} / {u["next"]}">{"".join(nav)}</nav>' if nav else ""
+    nav_html = f'<nav class="article__nav{" article__nav--single" if len(nav) == 1 else ""}" aria-label="{u["prev"]} / {u["next"]}">{"".join(nav)}</nav>' if nav else ""
 
     cat = CATS[post["category"]][lang]
     tags = "".join(f'<span class="tagline">{html.escape(t)}</span>' for t in post.get("tags", []))

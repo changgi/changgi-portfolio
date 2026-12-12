@@ -91,13 +91,21 @@ def main() -> int:
             elif "sign in" in low or "로그인" in flat or "comment" in low:
                 state = "ok"
             giscus_reqs = [u for u in reqs if "giscus.app" in u]
+            over = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            frame_box = page.evaluate("() => { const f = document.querySelector('iframe.giscus-frame'); const c = document.querySelector('section.comments'); return f && c ? [Math.round(f.getBoundingClientRect().width), Math.round(c.getBoundingClientRect().width)] : null; }")
             page.screenshot(path=str(OUT / f"comments-{name}.png"))
-            print(f"{name:12} iframe_before={before} state={state} giscus_req={len(giscus_reqs)}")
+            print(f"{name:12} iframe_before={before} state={state} giscus_req={len(giscus_reqs)} overflow={over} frame/box={frame_box}")
             print(f"             {flat!r}")
             if logs:
-                print(f"             console: {logs[:3]}")
+                ok_logs = [l for l in logs if "404" not in l and "Failed to load resource" not in l]
+                if ok_logs:
+                    print(f"             console: {ok_logs[:3]}")
             if before:
                 problems.append(f"스크롤 전에 iframe이 이미 있음 — {path}")
+            if over > 1:
+                problems.append(f"댓글 로드 후 가로 넘침 {over}px — {path}")
+            if frame_box and frame_box[0] > frame_box[1] + 1:
+                problems.append(f"iframe이 구역보다 넓음 {frame_box} — {path}")
         ctx.close()
         browser.close()
     if httpd:
