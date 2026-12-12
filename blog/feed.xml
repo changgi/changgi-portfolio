@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 12 Dec 2026 09:42:53 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 09:45:52 +0900</lastBuildDate>
     <item>
       <title>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</title>
       <link>https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html</link>

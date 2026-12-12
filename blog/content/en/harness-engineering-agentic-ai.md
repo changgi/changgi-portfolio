@@ -19,7 +19,7 @@ linkedin_lesson: "Reducing decisions is not the same as removing boundaries. Sta
 hashtags: ["#AIAgents", "#HarnessEngineering", "#MCP", "#LLMOps", "#PublicSectorAI"]
 ---
 
-On 5 December I read *Freehand: The Bitter Lesson Comes to Agent Harnesses* from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and **a cage for frontier models**. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.
+In early December I read *Freehand: The Bitter Lesson Comes to Agent Harnesses* from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and **a cage for frontier models**. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.
 
 The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea's Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing. Who is right?
 

@@ -19,7 +19,7 @@ linkedin_lesson: "The most useful lesson came from a block that arrived as HTTP 
 hashtags: ["#MCP", "#AIAgents", "#PublicSectorAI", "#PrivacyEngineering", "#Archives"]
 ---
 
-On the night of 3 December I loaded a synthetic transaction file of 20,000 rows into a browser while rehearsing a lecture for Korea's Financial Intelligence Unit. Alerts for 231 cases appeared 1.3 seconds later. The network panel showed zero requests. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as **HTTP 200**, not 403.
+Load a synthetic transaction file of 20,000 rows in a browser and alerts for 231 cases appear 1.3 seconds later. The network panel stays empty. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as **HTTP 200**, not 403.
 
 Both incidents answer one question. Before public-sector AI can be deployed, you have to decide **how far the data may travel**. Answering "no cloud, ever" leaves the field with nothing. What it needs is a design in which the original never has a route out.
 
