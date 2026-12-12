@@ -63,6 +63,12 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 고문서 AI 카카오톡 챗봇 배너 — 전시장·허브·기술블로그 (2026-12-12 낮)
+
+- **`@archive100` 카톡 챗봇을 네 면에** — `index.html` 의뢰 절(`#kakao`), `hub/` 하단(`#kakao`), `blog/`·`blog/en/` 글 아래 띠(`#kakao`). 1:1 채팅 `http://pf.kakao.com/_PwNWX/chat`·채널 추가 `/friend` 링크와, 카카오가 발급한 채널 QR(`assets/img/kakao-archive100-chat.png`, 375×382) 하나만 씁니다 — 외부 요청 0건 유지.
+- **문구의 근거** — 200편 726건·131컬렉션은 스킬 서버 헬스 응답(`https://archive-tools.archives.ai.kr/api/kakao/skill`, 2026-12-12 조회)의 실측값이고, 문서·연도 찾기·빈칸(□) 추정·용어 풀이는 같은 서버 자체 시험이 확인한 의도만 적었습니다.
+- **검증** — 4면 `ui-craft` 100.0 A+, `build_blog.py --check` 한글 잔존 0·깨진 링크 0, 390px 가로 넘침 0.
+
 ## 219~222번째 전시 · MS Learn 947배지 124.8만 XP · 아차상 · 이력서 12.12판 (2026-12-12 00:30)
 
 - **전시장 218 → 222점** — 오늘 만든 스킬 넷을 벽에 걸었습니다. `ranking-cardnews`(219, TOP-N 카운트다운 4:5 · 게이트 9종), `product-guide-cardnews`(220, 폰 목업·콜아웃 6레이아웃 · R1~R8), `brand-campaign-cardnews`(221, 캠페인 4타입 · 게이트 11종), `parallax-25d-reel`(222, 여섯 층 60fps · 재합성 PSNR 44.52dB). 넷은 모두 오늘 v3.44.0이 된 AI 개발환경 툴킷의 스킬이고, 그 저장소는 사내 Windows 환경이라 **비공개**여서 카드는 결과물(표본 시트·영상)로만 겁니다. 카드 썸네일은 모두 오늘 실제로 렌더한 표본(컨택트시트·영상 키프레임)을 960×604 WebP로 줄여 넣었고, 카탈로그(`hub/catalog.json`)·허브 내비(`hub/hub-nav.js`)·감사 목록(`tools/ui-craft-harness/urls.txt`)도 222로 맞췄습니다.

@@ -113,6 +113,21 @@
   @media (max-width:560px){.top-right{gap:6px}.back{padding:0 10px}}
   /* 좁은 화면에서는 머리말의 구조도 링크를 접는다 — 본문·바닥글에 같은 링크가 있다 */
   @media (max-width:480px){.top-right a.back[href="../architecture.html"]{display:none}}
+  /* 고문서 AI 카카오톡 챗봇 (@archive100) — QR은 카카오가 발급한 공식 이미지 하나뿐, 외부 요청 0건 */
+  .kbot{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:clamp(16px,3vw,36px);align-items:center;
+    border:1px solid var(--line2);border-radius:2px;background:var(--card);padding:clamp(18px,3vw,28px);margin:36px 0 12px}
+  .kbot-k{font:600 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin:0 0 12px}
+  .kbot h2{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.5vw,27px);line-height:1.32;letter-spacing:-.02em;margin:0 0 10px;word-break:keep-all}
+  .kbot p{margin:0 0 15px;color:var(--ink2);font-size:14px;line-height:1.78;max-width:52ch;word-break:keep-all}
+  .kbot .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+  .kbot .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:2px;text-decoration:none;font-weight:700;font-size:13.5px;border:1px solid var(--gold);background:var(--gold);color:#171208}
+  .kbot .acts a:hover{background:var(--gold2);border-color:var(--gold2);color:#fff}
+  .kbot .acts a.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .kbot .acts a.ghost:hover{border-color:var(--gold);color:var(--gold2);background:transparent}
+  .kbot figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:9px;background:#f5f5f5;border:1px solid var(--line2);border-radius:2px;padding:12px}
+  .kbot figure img{display:block;width:150px;height:auto}
+  .kbot figcaption{font-size:11px;line-height:1.5;color:#4a4438;text-align:center}
+  @media (max-width:640px){.kbot{grid-template-columns:1fr}.kbot figure{flex-direction:row;justify-self:start;gap:14px}.kbot figure img{width:110px}.kbot figcaption{text-align:left}}
 </style>
 </head>
 <body>
@@ -165,6 +180,22 @@
   <div id="groups" data-hubnav-hide></div>
 
   <noscript><p class="status">catalog.json을 읽으려면 자바스크립트가 필요합니다. 목록은 <a href="catalog.json">hub/catalog.json</a>에 그대로 있습니다. · This list is drawn from catalog.json and needs JavaScript; the file itself is <a href="catalog.json">hub/catalog.json</a>.</p></noscript>
+
+  <section class="kbot" id="kakao" aria-labelledby="kbotTitle">
+    <div>
+      <p class="kbot-k">고문서 AI · KAKAO TALK</p>
+      <h2 id="kbotTitle" data-ko="이 주소들 가운데 하나는 카톡방에서 만납니다." data-en="One of these addresses lives in your KakaoTalk chat list.">이 주소들 가운데 하나는 카톡방에서 만납니다.</h2>
+      <p data-ko="『서랍 속의 고문서』 조사 봇 @archive100 — 200편 726건에서 문서와 연도를 찾고, 한자 낱말을 풀고, 원문 빈칸(□) 후보를 신뢰도와 함께 붙입니다. 앱 설치 없이 카카오톡 채널에서 바로 답합니다." data-en="@archive100, the research bot behind The Old Documents in the Drawer — it finds records and years across 200 episodes and 726 documents, unpacks Sino-Korean terms and proposes candidates for the missing characters, each with a confidence score. No app to install; it answers inside a KakaoTalk channel.">『서랍 속의 고문서』 조사 봇 @archive100 — 200편 726건에서 문서와 연도를 찾고, 한자 낱말을 풀고, 원문 빈칸(□) 후보를 신뢰도와 함께 붙입니다. 앱 설치 없이 카카오톡 채널에서 바로 답합니다.</p>
+      <p class="acts">
+        <a href="http://pf.kakao.com/_PwNWX/chat" target="_blank" rel="noopener" data-ko="카톡으로 물어보기 ↗" data-en="Ask on KakaoTalk ↗">카톡으로 물어보기 ↗</a>
+        <a class="ghost" href="http://pf.kakao.com/_PwNWX/friend" target="_blank" rel="noopener" data-ko="채널 추가" data-en="Add the channel">채널 추가</a>
+      </p>
+    </div>
+    <figure>
+      <img src="../assets/img/kakao-archive100-chat.png" width="375" height="382" alt="archive100 KakaoTalk channel QR code">
+      <figcaption data-ko="휴대폰 카메라로 스캔 · @archive100" data-en="Scan with your phone camera · @archive100">휴대폰 카메라로 스캔 · @archive100</figcaption>
+    </figure>
+  </section>
 </main>
 
 <footer>

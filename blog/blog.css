@@ -164,6 +164,24 @@ a,button,input,summary,[role="button"]{touch-action:manipulation}
 .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
 .btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 @media (max-width:760px){.band__grid{grid-template-columns:1fr}}
+/* ── 고문서 AI 카톡 (@archive100) — 글 아래 안내 띠 2026.12.12 ──────
+   QR은 카카오가 발급한 공식 이미지 하나. 외부 요청 0 원칙 그대로. */
+.kbot{border-top:1px solid var(--line);background:var(--paper-2);padding:clamp(1.6rem,4vw,2.6rem) 0}
+.kbot__in{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:clamp(1.2rem,3vw,2.4rem);align-items:center}
+.kbot__k{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+.kbot h2{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;line-height:1.4;letter-spacing:-.02em;margin:0 0 .55rem}
+.kbot p{margin:0 0 .95rem;color:var(--ink-2);font-size:.92rem;line-height:1.72;max-width:40rem}
+.kbot__acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.kbot__qr{margin:0;padding:.7rem;background:#f5f5f5;border:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.kbot__qr img{display:block;width:100%;max-width:146px;height:auto}
+.kbot__qr figcaption{font-size:.68rem;line-height:1.5;color:#4a4438;text-align:center}
+@media (max-width:640px){
+  .kbot__in{grid-template-columns:1fr}
+  .kbot__qr{flex-direction:row;justify-self:start;gap:.9rem}
+  .kbot__qr img{width:104px}
+  .kbot__qr figcaption{text-align:left}
+}
+
 
 /* ── 바닥 ───────────────────────────────────────────────── */
 .foot{padding:2.6rem 0 3.2rem;font-size:.82rem;color:var(--muted)}
