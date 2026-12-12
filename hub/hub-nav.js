@@ -1,4 +1,4 @@
-/*! hub-nav.js v1.0 — 송창기 제품군 공통 내비게이션 (2026-12-08 · 배포판)
+/*! hub-nav.js v1.1 — 송창기 제품군 공통 내비게이션 (2026-12-12 · 상대 경로 정정)
  *
  * 각 사이트에 한 줄:
  *   <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
@@ -7,6 +7,11 @@
  * - 5대 제품군 G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브
  * - 한국어/영어: data-lang 속성 → <html lang> → 문서 html[data-lang] 변화 감지
  * - 44px 터치, 하단 안전영역, ESC·바깥 클릭 닫기, prefers-reduced-motion·다크/라이트
+ *
+ * v1.1 (2026-12-12)
+ *   상대 경로 항목(카드뉴스 표본 3장)이 **불러온 사이트의 주소**로 풀려 404가 났습니다
+ *   (예: /nara-ai-project/assets/img/samples/...). 이 파일이 실린 출처(script.src)를
+ *   기준 주소로 삼아 상대 경로를 절대 주소로 바꿔 답니다 — 허브·부속 사이트 모두 같은 링크.
  */
 (function () {
   'use strict';
@@ -261,6 +266,21 @@
   if (myGroup === 'hub') myGroup = 'g5';
   var fixedLang = (script && script.getAttribute('data-lang')) || '';
 
+  /* 기준 주소 — 상대 경로 항목을 "이 파일이 실린 사이트" 것이 아니라
+     "이 파일이 내려온 허브" 기준으로 풉니다. script.src 를 못 읽는 환경(엄격 CSP·인라인 주입)은
+     공식 허브 주소를 기본값으로 씁니다. */
+  var SELF_BASE = 'https://changgi.archives.ai.kr/';
+  try {
+    var srcUrl = (script && script.src) || '';
+    if (/^https?:\/\//.test(srcUrl)) SELF_BASE = srcUrl.replace(/[^/]*$/, '');
+  } catch (e) { /* 기본값 유지 */ }
+
+  function absUrl(u) {
+    if (!u) return u;
+    if (/^(https?:|mailto:|tel:|#)/.test(u)) return u;
+    return SELF_BASE + u.replace(/^\.?\/+/, '');
+  }
+
   function pickLang() {
     if (fixedLang === 'ko' || fixedLang === 'en') return fixedLang;
     var attrs = (document.documentElement.getAttribute('data-lang') || '').slice(0, 2);
@@ -355,8 +375,9 @@
         panel.appendChild(h);
         g.items.forEach(function (it) {
           var a = document.createElement('a');
-          a.href = it[1];
-          var target = it[1].replace(/^https?:\/\//, '');
+          var href = absUrl(it[1]);
+          a.href = href;
+          var target = href.replace(/^https?:\/\//, '');
           var cut = target.indexOf('?');
           if (cut >= 0) target = target.slice(0, cut);
           if (target === here || (target === location.hostname + '/' && here === location.hostname + '/')) {
