@@ -154,25 +154,31 @@
 
   /* ── 목차 따라가기 ─────────────────────────────────────── */
   var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.toc a[href^="#"]'));
-  if (tocLinks.length && 'IntersectionObserver' in window) {
-    var map = {};
-    tocLinks.forEach(function (a) {
-      var id = a.getAttribute('href').slice(1);
+  if (tocLinks.length) {
+    var items = tocLinks.map(function (a) {
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
       var target = doc.getElementById(id);
-      if (target) { map[id] = a; }
-    });
-    var current = null;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var a = map[en.target.id];
-        if (!a || a === current) return;
-        if (current) { current.classList.remove('is-active'); }
-        a.classList.add('is-active');
-        current = a;
-      });
-    }, { rootMargin: '-88px 0px -70% 0px', threshold: 0 });
-    Object.keys(map).forEach(function (id) { observer.observe(doc.getElementById(id)); });
+      return target ? { a: a, el: target } : null;
+    }).filter(Boolean);
+    var active = null;
+    var mark = function () {
+      var found = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el.getBoundingClientRect().top <= 120) { found = items[i]; }
+        else { break; }
+      }
+      if (!found) { found = items[0]; }
+      if (found && found.a !== active) {
+        if (active) { active.classList.remove('is-active'); }
+        found.a.classList.add('is-active');
+        active = found.a;
+      }
+    };
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (!pending) { pending = true; window.requestAnimationFrame(function () { mark(); pending = false; }); }
+    }, { passive: true });
+    mark();
   }
 
   /* ── 해마다 바뀌는 것 ──────────────────────────────────── */
