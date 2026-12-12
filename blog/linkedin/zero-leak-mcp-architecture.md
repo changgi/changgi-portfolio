@@ -6,7 +6,7 @@ lang: en
 article: https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html
 image: https://changgi.archives.ai.kr/blog/og/zero-leak-en.png
 status: drafted
-generated_at: '2026-12-12T09:28:44+09:00'
+generated_at: '2026-12-13T08:47:08+09:00'
 ---
 
 Twice in December a public official asked me whether it was safe to paste an Excel sheet into an AI chat.

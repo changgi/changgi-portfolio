@@ -15,7 +15,7 @@ linkedin_points:
   - "In 10,084 rows of legal minimums, the parser reads 10,083. The one row it cannot read is left unread rather than guessed, and it surfaces as 'period unverified' on screen."
   - "A single ranking table once put '40 years' above 'permanent' because the scale mixed grade numbers with year counts. The fix moved permanent to 10^6 and put years, months, days and hours on one real-number scale."
   - "50 records judged in one batch take 0.37 ms at the median over 200 runs; six repeated runs produce exactly one SHA-256 for the CSV export and one for the document export."
-linkedin_lesson: "The expensive lesson is ordering. When the statutory-minimum comparison ran after the length test, a record below the legal minimum passed through as a normal appraisal case. In an adjudication path, order is priority."
+linkedin_lesson: "The expensive lesson is ordering. Run the statutory-minimum comparison after the length test and a record below the legal minimum passes through as an ordinary appraisal case. In an adjudication path, order is priority."
 hashtags: ["#RecordsManagement", "#PublicSectorAI", "#Determinism", "#Archives", "#DataQuality"]
 ---
 
