@@ -272,7 +272,10 @@
   var SELF_BASE = 'https://changgi.archives.ai.kr/';
   try {
     var srcUrl = (script && script.src) || '';
-    if (/^https?:\/\//.test(srcUrl)) SELF_BASE = srcUrl.replace(/[^/]*$/, '');
+    /* 상대 경로는 사이트 루트 기준입니다 — 스크립트가 /hub/ 아래 있어도 기준은 루트(origin)입니다.
+       (2026-12-12: 첫 수정은 스크립트 폴더(/hub/)를 기준으로 삼아 /hub/assets/… 로 풀렸고
+        그 경로는 404였습니다. 실제 이미지는 루트 /assets/img/samples/ 에 있습니다.) */
+    if (/^https?:\/\//.test(srcUrl)) SELF_BASE = new URL(srcUrl).origin + '/';
   } catch (e) { /* 기본값 유지 */ }
 
   function absUrl(u) {
