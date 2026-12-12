@@ -17,6 +17,7 @@
     '군산대학교 교수·학습지원센터 튜터상 상장 — 제 8 호, 2009년 1월 29일, 2008년 제1회 황룡 튜터링, 팀 Lusia, 송창기':
       'Tutoring award certificate, Kunsan National University — No. 8, 29 January 2009, first Hwangnyong tutoring programme 2008, team Lusia, Song Chang-gi',
     /* ── 화면 낭독기 · 공통 ───────────────────────────── */
+    '카카오톡 채널 archive100 1:1 채팅 QR 코드': 'archive100 KakaoTalk channel — 1:1 chat QR code',
     '송창기 — 처음으로': 'Song Chang-gi — home',
     '발표자 소개 — 송창기': 'About the speaker — Song Chang-gi',
     '흑백 인물 사진 — 국가기록원 공업연구사 송창기': 'Black-and-white portrait — Song Chang-gi, senior researcher at the National Archives of Korea',
