@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>기록과 추론</title>
+    <link>https://changgi.archives.ai.kr/blog/</link>
+    <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 09:28:44 +0900</lastBuildDate>
+    <item>
+      <title>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.</description>
+    </item>
+    <item>
+      <title>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.</description>
+    </item>
+  </channel>
+</rss>

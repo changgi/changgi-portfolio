@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""make_blog_og.py — 기술 블로그 공유 카드(1200×627) 생성
+
+  python3 scripts/make_blog_og.py            # blog/og/*.png 전부 다시 만든다
+  python3 scripts/make_blog_og.py --only zero-leak-en
+
+폰트는 저장소의 woff2를 base64로 인라인해 외부 요청 없이 렌더한다.
+카드 한 장은 1200×627 픽셀 — LinkedIn·X가 쓰는 1.91:1 규격과 메타 선언값이 일치한다.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import pathlib
+
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+FONTS = ROOT / "assets" / "fonts"
+OUT = ROOT / "blog" / "og"
+OUT.mkdir(parents=True, exist_ok=True)
+
+CARDS = [
+    dict(name="home-ko", lang="ko", kicker="Technical notes · 2026",
+         title="기록과 추론", sub="공공 기록과 AI 사이에서 실제로 돌아가는 것",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="home-en", lang="en", kicker="Technical notes · 2026",
+         title="Records & Reasoning", sub="What actually runs between public archives and AI",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="zero-leak-ko", lang="ko", kicker="아키텍처 & 보안 · 8분",
+         title="공공 폐쇄망과 LLM의\n충돌을 푸는 법",
+         sub="0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="zero-leak-en", lang="en", kicker="Architecture & Security · 8 min",
+         title="Zero-Leak Architecture\nfor Public-Sector AI",
+         sub="Bridging air-gapped systems with the Model Context Protocol",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="harness-ko", lang="ko", kicker="에이전트 & 하네스 · 8분",
+         title="대규모 AI 에이전트\n오케스트레이션과\n하네스 엔지니어링", size=48,
+         sub="모델은 생각하고, 하네스는 일하게 하라",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="harness-en", lang="en", kicker="Agents & Harnesses · 8 min",
+         title="Harness Engineering for\nAutonomous AI Agents",
+         sub="Moving beyond prompt chains to deterministic control",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="tracker-ko", lang="ko", kicker="Community contributions · 2026.12.12",
+         title="공개 기여 기록",
+         sub="강연 · 집필 · 오픈소스 · Microsoft 학습",
+         foot="changgi.archives.ai.kr/blog/mvp-tracker.html"),
+    dict(name="tracker-en", lang="en", kicker="Community contributions · 2026.12.12",
+         title="Public Contribution Record",
+         sub="Talks · writing · open source · Microsoft learning",
+         foot="changgi.archives.ai.kr/blog/en/mvp-tracker.html"),
+]
+
+FONT_FACE = """
+@font-face{font-family:"Noto Serif KR";font-weight:200 900;font-display:block;
+  src:url(data:font/woff2;base64,__SERIF__) format("woff2");}
+@font-face{font-family:"Noto Sans KR";font-weight:100 900;font-display:block;
+  src:url(data:font/woff2;base64,__SANS__) format("woff2");}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:block;
+  src:url(data:font/woff2;base64,__MONO__) format("woff2");}
+"""
+
+
+def data_uri(p: pathlib.Path) -> str:
+    return base64.b64encode(p.read_bytes()).decode("ascii")
+
+
+def title_size(text: str) -> int:
+    n = max(len(line) for line in text.split("\n"))
+    if n <= 14:
+        return 96
+    if n <= 24:
+        return 82
+    if n <= 40:
+        return 66
+    if n <= 56:
+        return 56
+    return 48
+
+
+def build_html(card: dict) -> str:
+    ko = card["lang"] == "ko"
+    mark = "기록과 추론" if ko else "RECORDS &amp; REASONING"
+    sub_mark = "RECORDS &amp; REASONING" if ko else "ARCHIVES × AI"
+    size = card.get("size") or title_size(card["title"])
+    faces = (FONT_FACE
+             .replace("__SERIF__", data_uri(FONTS / "noto-serif-kr.woff2"))
+             .replace("__SANS__", data_uri(FONTS / "noto-sans-kr.woff2"))
+             .replace("__MONO__", data_uri(FONTS / "jetbrains-mono.woff2")))
+    return f"""<!DOCTYPE html><html lang="{card['lang']}"><head><meta charset="utf-8">
+<style>
+{faces}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:1200px;height:627px;background:#14110f}}
+.desk{{position:relative;width:1200px;height:627px;overflow:hidden;background:
+  radial-gradient(90% 70% at 78% -10%, rgba(230,189,114,.16), transparent 60%),
+  radial-gradient(70% 60% at 4% 110%, rgba(168,174,90,.10), transparent 60%),
+  #14110f;color:#f2ecdf;font-family:"Noto Sans KR",sans-serif}}
+.frame{{position:absolute;inset:28px;border:1px solid rgba(230,189,114,.28)}}
+.grid{{position:absolute;right:-60px;top:-40px;width:520px;height:520px;opacity:.5}}
+.grid circle{{fill:none;stroke:rgba(230,189,114,.18)}}
+.grid line{{stroke:rgba(230,189,114,.12)}}
+.content{{position:absolute;left:76px;right:76px;top:86px}}
+.brand{{display:flex;align-items:baseline;gap:18px}}
+.brand b{{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#f2ecdf}}
+.brand span{{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:#aa9f8c}}
+.kicker{{margin-top:64px;font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:.16em;
+  text-transform:uppercase;color:#e6bd72}}
+h1{{margin-top:18px;max-width:960px;white-space:pre-line;font-family:"Noto Serif KR",serif;font-weight:600;
+  font-size:{size}px;line-height:1.18;letter-spacing:-.035em;color:#f7f1e4}}
+.sub{{margin-top:20px;max-width:820px;font-size:22px;line-height:1.5;color:#c9bfad}}
+.rule{{margin-top:34px;width:132px;height:2px;background:#e6bd72}}
+.foot{{position:absolute;left:76px;right:76px;bottom:58px;display:flex;align-items:center;
+  justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:14px;color:#aa9f8c}}
+.foot .who{{color:#e6bd72}}
+</style></head>
+<body><div class="desk">
+  <svg class="grid" viewBox="0 0 520 520" aria-hidden="true">
+    <circle cx="300" cy="240" r="250"/><circle cx="300" cy="240" r="196"/>
+    <circle cx="300" cy="240" r="142"/><circle cx="300" cy="240" r="88"/>
+    <line x1="0" y1="240" x2="520" y2="240"/><line x1="300" y1="0" x2="300" y2="520"/>
+  </svg>
+  <div class="frame"></div>
+  <div class="content">
+    <div class="brand"><b>{mark}</b><span>{sub_mark}</span></div>
+    <div class="kicker">{card['kicker']}</div>
+    <h1>{card['title']}</h1>
+    <p class="sub">{card['sub']}</p>
+    <div class="rule"></div>
+  </div>
+  <div class="foot"><span class="who">{'송창기 · 국가기록원' if ko else 'CHANG-GI SONG · NATIONAL ARCHIVES OF KOREA'}</span><span>{card['foot']}</span></div>
+</div></body></html>"""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default=None)
+    args = ap.parse_args()
+    cards = [c for c in CARDS if args.only is None or c["name"] == args.only]
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--font-render-hinting=none"])
+        page = browser.new_page(viewport={"width": 1200, "height": 627}, device_scale_factor=1)
+        for card in cards:
+            page.set_content(build_html(card), wait_until="load")
+            page.wait_for_timeout(350)
+            path = OUT / f"{card['name']}.png"
+            page.screenshot(path=str(path), clip={"x": 0, "y": 0, "width": 1200, "height": 627})
+            print(f"og  {path.relative_to(ROOT)}")
+        browser.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

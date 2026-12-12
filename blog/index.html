@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기록과 추론 — 송창기 기술 블로그</title>
+<meta name="description" content="공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 0바이트 마스킹, 43채널 MCP 게이트웨이, 결정론적 에이전트 하네스 — 만든 것을 수치와 주소로 증명하는 기술 노트.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="기록과 추론 — 기록관리 × AI 기술 블로그">
+<meta property="og:description" content="공공 기록과 AI 사이에서 실제로 돌아가는 것만 씁니다. 0바이트 마스킹, 43채널 MCP, 결정론적 하네스.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/home-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "기록과 추론",
+  "description": "공공 기록과 AI 사이에서 실제로 돌아가는 것을 쓰는 기술 블로그",
+  "url": "https://changgi.archives.ai.kr/blog/",
+  "inLanguage": "ko",
+  "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"},
+  "blogPost": [
+    {"@type": "BlogPosting", "headline": "공공 폐쇄망과 LLM의 충돌을 푸는 법", "url": "https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html"},
+    {"@type": "BlogPosting", "headline": "대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링", "url": "https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="주요">
+      <a href="index.html#posts" aria-current="page">글</a>
+      <a href="mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../index.html">포트폴리오</a>
+      <a class="nav__rss" href="feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="en/index.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="어둡게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Technical notes</span>
+        <span>·</span>
+        <span>송창기 · 국가기록원 공업연구사</span>
+        <span>·</span>
+        <span>2026년 12월</span>
+      </div>
+      <h1>기록과 <em>추론</em></h1>
+      <p class="hero__lede">공공 기록과 AI 사이에서 <strong>실제로 돌아가는 것</strong>만 씁니다. 폐쇄망에서 0바이트로 끝나는 마스킹, 43개 채널을 한 문장으로 묶는 MCP, 모델에게 전략을 주고 경계를 코드로 고정하는 하네스 — 만든 것을 수치와 주소로 증명하는 기술 노트입니다.</p>
+      <div class="hero__meta">
+        <span><b>글 2편</b> · 국문·영문 독립판</span>
+        <span><b>매일 2편</b> 발행</span>
+        <span><b>RSS</b> 구독 가능</span>
+        <span><b>외부 요청 0건</b> 정적 사이트</span>
+      </div>
+      <div class="hero__rule" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap posts" id="posts" aria-labelledby="posts-title">
+    <div class="listhead">
+      <h2 id="posts-title">최근 글</h2>
+      <div class="chips" role="group" aria-label="분류">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <span>2</span></button>
+        <button type="button" class="chip" data-filter="architecture" aria-pressed="false">아키텍처 &amp; 보안 <span>1</span></button>
+        <button type="button" class="chip" data-filter="agents" aria-pressed="false">에이전트 &amp; 하네스 <span>1</span></button>
+        <button type="button" class="chip" data-filter="publicax" aria-pressed="false">공공 AX <span>0</span></button>
+        <button type="button" class="chip" data-filter="cloud" aria-pressed="false">Microsoft Cloud <span>0</span></button>
+      </div>
+      <div class="search">
+        <label class="sr" for="q">제목·태그 검색</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="제목·태그 검색" autocomplete="off" data-search>
+      </div>
+    </div>
+
+    <div data-post-list>
+    <!-- POSTS:START -->
+    <article class="post" data-post data-cat="architecture" data-search-text="공공 폐쇄망과 llm의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 mcp 게이트웨이 아키텍처 원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 mcp 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다. mcp 0바이트 마스킹 공공 ax 가명처리 아키텍처 아키텍처 &amp; 보안">
+      <div class="post__meta">
+        <span class="post__cat">아키텍처 &amp; 보안</span>
+        <span class="post__no">No. 01</span>
+        <span>2026.12.12</span>
+        <span class="post__read">· 8분</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/zero-leak-mcp-architecture.html">공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</a></h3>
+        <p class="post__dek">원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.</p>
+        <div class="post__tags"><span>MCP</span><span>0바이트 마스킹</span><span>공공 AX</span><span>가명처리</span><span>아키텍처</span></div>
+      </div>
+    </article>
+    <article class="post" data-post data-cat="agents" data-search-text="대규모 ai 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라 프롬프트 체이닝은 왜 조용히 실패하는가. microsoft research의 freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다. ai 에이전트 하네스 엔지니어링 mcp 결정론 회귀 시험 에이전트 &amp; 하네스">
+      <div class="post__meta">
+        <span class="post__cat">에이전트 &amp; 하네스</span>
+        <span class="post__no">No. 02</span>
+        <span>2026.12.12</span>
+        <span class="post__read">· 8분</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/harness-engineering-agentic-ai.html">대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</a></h3>
+        <p class="post__dek">프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.</p>
+        <div class="post__tags"><span>AI 에이전트</span><span>하네스 엔지니어링</span><span>MCP</span><span>결정론</span><span>회귀 시험</span></div>
+      </div>
+    </article>
+    <!-- POSTS:END -->
+    </div>
+    <p class="post post--empty" data-empty hidden>조건에 맞는 글이 없습니다.</p>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="wrap band__grid">
+      <div>
+        <h2 id="band-title">매일 두 편, 같은 기준으로</h2>
+        <p>국문과 영문을 따로 씁니다. 같은 사실을 서로 다른 독자에게 맞춰 쓰되, 수치와 주소는 양쪽이 같습니다. 영문판에는 한글을 한 자도 남기지 않습니다 — 글로벌 독자가 링크를 열었을 때 메뉴부터 저자 소개까지 전부 영어여야 하기 때문입니다.</p>
+        <div class="band__links" style="margin-top:1.1rem">
+          <a class="btn" href="feed.xml">RSS로 구독</a>
+          <a class="btn btn--ghost" href="en/index.html" hreflang="en" lang="en">English edition</a>
+          <a class="btn btn--ghost" href="mvp-tracker.html">MVP 기여 트래커</a>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>실측만 씁니다</b><p>돌려 본 수치, 열리는 주소, 통과한 시험만 적습니다. 확인하지 못한 것은 확인하지 못했다고 씁니다.</p></li>
+        <li><b>실패를 숨기지 않습니다</b><p>차단·지연·한계는 본문의 일부입니다. 우회하지 않은 이유까지 함께 남깁니다.</p></li>
+        <li><b>두 언어가 같은 뼈대</b><p>국문판과 영문판은 같은 도해·같은 표·같은 출처를 씁니다. 번역이 아니라 다시 쓰는 것입니다.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="index.html#posts">글 전체</a>
+        <a href="mvp-tracker.html">MVP 트래커</a>
+        <a href="../index.html">포트폴리오</a>
+        <a href="feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 외부 요청 0건.</span>
+    </div>
+  </div>
+</footer>
+<script src="blog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control — Records & Reasoning</title>
+<meta name="description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control">
+<meta property="og:description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/harness-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control">
+<meta name="twitter:description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/harness-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control", "description": "Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-en.png", "keywords": "AI agents, harness engineering, MCP, determinism, regression testing", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/harness-engineering-agentic-ai.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</h1>
+      <p class="article__dek">The model reasons; the harness works. In regulated domains you cannot ask the model what it is allowed to do. Reducing decisions is not the same as removing boundaries — that difference, written as five layers and 1,322 checks.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 12, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">AI agents</span><span class="tagline">harness engineering</span><span class="tagline">MCP</span><span class="tagline">determinism</span><span class="tagline">regression testing</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On 5 December I read <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em> from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and <strong>a cage for frontier models</strong>. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.</p>
+<p>The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea&rsquo;s Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing. Who is right?</p>
+<p>Both are. But <strong>reducing decisions is not the same as removing boundaries</strong>. This article explains the difference through a structure that runs in production.</p>
+<h2 id="three-ways-prompt-chains-fail-quietly"><span class="num">01</span>Three ways prompt chains fail quietly</h2>
+<p>Most agents start as chained prompts. &ldquo;Read the file, then summarize, then write the report.&rdquo; Demos work. Production fails in three ways.</p>
+<p><strong>Wrong numbers inside fluent prose.</strong> Ask a model to compute 150 transfers, 722 disposals and 170 holds out of 1,042 records and it will produce plausible ratios. Nothing in the paragraph signals that the sum is not 1,042. Readers do not recompute arithmetic while reading.</p>
+<p><strong>The wrong tool at the wrong moment.</strong> Given 20 search tools, a model picks one. The failure is not picking badly; it is picking when it should not — calling an institution it has no permission for, or retrying a channel that has already blocked us.</p>
+<p><strong>Partial failure reported as success.</strong> If five of 43 channels time out but 38 answer, the result looks like success. It is an answer missing five institutions. That is the most expensive failure mode because it leaves no trace.</p>
+<aside class="callout callout--pitfall">
+<div class="callout__label">What prompts cannot fix</div>
+<p>&ldquo;Calculate accurately&rdquo; is an instruction, not a guarantee. To guarantee arithmetic you move it <strong>outside the model</strong>. Prompts change probabilities; code changes outcomes.</p>
+</aside>
+<h2 id="what-freehand-actually-showed"><span class="num">02</span>What Freehand actually showed</h2>
+<p>Each turn of an agent loop resolves three questions: what to do next (strategy), how to act and how long to wait (execution), and what to carry forward (memory). Mainstream harnesses answer all three in advance. Freehand returns them to the model and leaves the host with <strong>boundaries only</strong>: permissions, sandboxing and total budgets.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Typical harness</th>
+<th>Freehand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>Rules, workflows and reminders in a long system prompt</td>
+<td>A ~200-word descriptive runtime prompt</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Dozens of wrapped tools, fixed timeouts</td>
+<td>One shell; the model sets each command&rsquo;s timeout</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Compaction triggered at a fixed threshold</td>
+<td>The model edits <code>transcript.json</code> directly</td>
+</tr>
+<tr>
+<td>Cost awareness</td>
+<td>None</td>
+<td>A one-line status footer per turn</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Across Terminal-Bench 4, Terminal-Bench Science, Agents&rsquo; Last Exam, OSWorld 2.1 and AutomationBench — 11 model–benchmark settings — the reported gain was +5.1 points on average and 45% lower cost per task. The interpretation: the stronger the model, the more a preset gets in the way.</p>
+<p>Keep the caveat in view. The authors evaluated their own harness, the paper is arXiv v1, and there is no independent replication yet. &ldquo;Freehand is best&rdquo; does not follow. The <strong>direction</strong> does: where a model can judge for itself, a human-fixed procedure becomes a cost.</p>
+<h2 id="why-we-do-not-reduce-every-decision"><span class="num">03</span>Why we do not reduce every decision</h2>
+<p>Our domain mixes two kinds of questions. Writing the report is a language task; models are good at it. Deciding whether a transaction matches R1 (split withdrawals across banks and ATMs) is arithmetic against thresholds. Deciding whether a record may be disposed of is a question about Article 27 of the Public Records Act and Article 43 of its enforcement decree. Hand those to a model and, when it is wrong, nobody owns the error.</p>
+<p>So our harness is a hybrid.</p>
+<ul>
+<li><strong>Code owns the boundary</strong> — what may be called, what is computed, which legal basis is attached.</li>
+<li><strong>The model owns strategy</strong> — what to ask next, how to explain, what to emphasize.</li>
+</ul>
+<p>Freehand&rsquo;s authors also keep boundaries with the host: permissions, sandboxing, budgets. We add <strong>statutes, arithmetic and network separation</strong> to that list. We did not reduce decisions; we moved the decisions that must not be delegated into code.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="Five-layer harness diagram: input, calculation, evidence, execution and output boundaries surround the model. Each boundary is owned by code; the model handles strategy and prose inside them.">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a5715"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans KR, sans-serif" font-size="13">
+    <rect x="150" y="210" width="600" height="80" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="450" y="240" text-anchor="middle" font-weight="600" fill="#1d6444">Model — strategy, explanation, prose</text>
+    <text x="450" y="264" text-anchor="middle" font-size="12" fill="#3c362b">The model decides what to ask next and how to say it</text>
+
+    <rect x="110" y="140" width="680" height="30" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="126" y="160" font-size="12" fill="#8a5715">05 OUTPUT — approval block · zero originals check · export format</text>
+    <rect x="90" y="110" width="720" height="30" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="106" y="130" font-size="12" fill="#8a5715">04 EXECUTION — 12 tools · 12 s timebox · 60 req/min · 1 MB cap</text>
+    <rect x="70" y="80" width="760" height="30" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="86" y="100" font-size="12" fill="#8a5715">03 EVIDENCE — 16 rules · 43 articles attached automatically</text>
+    <rect x="50" y="50" width="800" height="30" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="66" y="70" font-size="12" fill="#8a5715">02 CALCULATION — R1–R13 deterministic engine (no model arithmetic)</text>
+    <rect x="30" y="20" width="840" height="30" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="46" y="40" font-size="12" fill="#8a5715">01 INPUT — schema · column mapper · institution profile</text>
+
+    <path d="M450 190 V208" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar3)"/>
+    <path d="M450 292 V330" stroke="#8a5715" stroke-width="1.5" fill="none"/>
+    <text x="450" y="352" text-anchor="middle" font-size="12" fill="#6d6455">Model output is validated on the way out — what fails the boundary is not shipped</text>
+    <rect x="250" y="380" width="400" height="60" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="450" y="406" text-anchor="middle" font-weight="600">1,322 regression checks</text>
+    <text x="450" y="426" text-anchor="middle" font-size="12" fill="#6d6455">417 + 588 + 180 + 137 — one failure stops the deploy</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The boundaries widen outward. The model is free at the centre; code inspects everything on the way out.</figcaption></figure>
+
+<h2 id="five-deterministic-boundaries"><span class="num">04</span>Five deterministic boundaries</h2>
+<p>Each layer is a promise: if the model errs, the failure stops here.</p>
+<h3 id="input-fix-the-shape-of-the-table-first">Input — fix the shape of the table first</h3>
+<p>Every institution names its columns differently: <code>timestamp</code>, <code>trade date</code>, <code>datetime</code>. Telling the model to &ldquo;map them&rdquo; is right 90% of the time and quietly wrong the rest. A conversational column mapper stores the mapping per institution in <code>agency_profile.json</code>, so the next file from that institution applies it automatically.</p>
+<p>The key property of this boundary is the <strong>ability to refuse</strong>. If required columns are missing, analysis does not start. Empty cells are not filled with zero.</p>
+<h3 id="calculation-arithmetic-outside-the-model">Calculation — arithmetic outside the model</h3>
+<p>R1–R13 are Python functions: split withdrawals across banks and ATMs, mule accounts, virtual-account and open-banking circumvention, sudden activity in new or dormant accounts, split overseas remittances, late CTR reporting, missing CDD. Thirteen rules, sixteen policies, twenty-five thresholds. The model receives results and writes around them.</p>
+<div class="code"><div class="code__bar"><span class="fname">kofiu_core.py (excerpt)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>def r1b_atm_split(rows, threshold=3, window_hours=24):
+    &quot;&quot;&quot;Alert when one account withdraws from several ATMs within 24 hours.&quot;&quot;&quot;
+    buckets = {}
+    for r in rows:
+        if r[&quot;channel&quot;] != &quot;ATM&quot; or r[&quot;direction&quot;] != &quot;OUT&quot;:
+            continue
+        key = (r[&quot;account&quot;], r[&quot;ts&quot;].date())
+        buckets.setdefault(key, []).append(r)
+    alerts = []
+    for (account, day), items in buckets.items():
+        machines = {i[&quot;atm_id&quot;] for i in items}
+        if len(machines) &gt;= threshold:
+            alerts.append({&quot;rule&quot;: &quot;R1b&quot;, &quot;account&quot;: account, &quot;day&quot;: day,
+                           &quot;evidence&quot;: sorted(machines), &quot;severity&quot;: &quot;CRITICAL&quot;})
+    return alerts
+</code></pre></div>
+<p>The same logic exists in browser JavaScript, so the person who uploads a spreadsheet and the person who runs the CLI get the same answer. On 20,000 synthetic rows the two engines agreed <strong>231/231</strong>; after synchronizing regular expressions and date rules, boundary tests passed <strong>588/588</strong>. Without those numbers, &ldquo;it also runs in the browser&rdquo; is a claim, not a fact.</p>
+<h3 id="evidence-never-ask-the-model-for-an-article-number">Evidence — never ask the model for an article number</h3>
+<p>A report that cites Article 27(1) of the Public Records Act incorrectly is a discarded document, however elegant the prose. Statute matching runs against a database of seven laws and 63 articles, with a rule-to-article map. The model does not <strong>choose</strong> the basis; it <strong>explains</strong> the basis code attached.</p>
+<p>The side effect was welcome. When the evidence is filled in automatically, hallucination has less room. Hallucination grows in blanks. Fill the blanks with code and it has nowhere to grow.</p>
+<h3 id="execution-twelve-tools-twelve-seconds">Execution — twelve tools, twelve seconds</h3>
+<p>More tools make models wander. Retention and disposal adjudication exposes 12 tools. <code>bm_batch_judge</code> processes 50 records in 0.30 seconds and returns 20,950 bytes. The same input is called six times and the response SHA must match — <strong>idempotency is a test case</strong>.</p>
+<p>External calls carry timeboxes: 12 seconds per source, 20 seconds overall. Rate limit 60 per minute; CSV cap 1 MB. These are not performance settings. They are <strong>boundaries</strong> that keep the service alive when a model loops.</p>
+<h3 id="output-down-to-whether-the-document-can-be-signed">Output — down to whether the document can be signed</h3>
+<p>Reports leave as <code>.doc</code> with an empty approval block. If any original personal data survives, the export fails. A rescan runs immediately before writing the file: 16,195 bytes of STR review, zero original names or account numbers, verified mechanically.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Model</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order of retrieval</td>
+<td>●</td>
+<td></td>
+</tr>
+<tr>
+<td>Article numbers, threshold decisions</td>
+<td></td>
+<td>●</td>
+</tr>
+<tr>
+<td>Report prose, summaries</td>
+<td>●</td>
+<td></td>
+</tr>
+<tr>
+<td>Original-data residue, export format</td>
+<td></td>
+<td>●</td>
+</tr>
+<tr>
+<td>Whether a tool call is permitted</td>
+<td></td>
+<td>●</td>
+</tr>
+<tr>
+<td>Explaining exceptions, suggesting next questions</td>
+<td>●</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="the-regression-loop-do-not-let-failure-go-quiet"><span class="num">05</span>The regression loop: do not let failure go quiet</h2>
+<p>Harness quality is maintained by test suites, not prompts. We hold four lines.</p>
+<ul>
+<li><strong>417/417</strong> — workflow regression: rules, statutes, masking, reports.</li>
+<li><strong>588/588</strong> — browser engine versus Python CLI boundary parity.</li>
+<li><strong>180/180</strong> — 43-channel search golden cases.</li>
+<li><strong>137/137</strong> — portal package QA.</li>
+</ul>
+<p>These are not trophies. They are <strong>contracts</strong>. Any failure blocks the deploy. The contract also shortens diagnosis: during the 22.1-second latency incident, the golden output showed which case failed and why, which is how we learned the cause was a source&rsquo;s latency rather than a code regression.</p>
+<div class="code"><div class="code__bar"><span class="fname">test_golden_contract.py (excerpt)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>def test_golden_never_regresses(golden):
+    &quot;&quot;&quot;Golden is a contract, not a score — no deploy unless errors are zero.&quot;&quot;&quot;
+    failures = [c for c in golden if c[&quot;result&quot;][&quot;kind&quot;] == &quot;error&quot;]
+    assert not failures, f&quot;{len(failures)} golden cases errored: {failures[:3]}&quot;
+
+def test_no_silent_zero(golden):
+    &quot;&quot;&quot;A block or timeout is never reported as zero results.&quot;&quot;&quot;
+    for c in golden:
+        if c[&quot;result&quot;][&quot;kind&quot;] == &quot;waf&quot;:
+            assert c[&quot;reported&quot;] == &quot;unverified&quot;, c[&quot;id&quot;]
+</code></pre></div>
+<h2 id="orchestration-is-the-sum-of-boundaries"><span class="num">06</span>Orchestration is the sum of boundaries</h2>
+<p>As of December, 222 live surfaces run on this structure: archive search MCP, 12 retention and disposal tools, old-document gap inference, the public-sector AX harness, and their demos. The number is not the point. The point is that they <strong>share the same boundaries</strong>. Adding a service does not mean redesigning permissions, timeouts, cache and rate limits.</p>
+<p>Deployment follows the same rule. Prebuilt static output means near-zero build CPU: the artifact an agent produces is the deployment unit, and a failed deploy rolls back to the previous one immediately. Operations are decided less by &ldquo;did the model do well&rdquo; than by &ldquo;what remains when it fails&rdquo;.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. Generating 20,000 synthetic records took 1.1–1.45 seconds; browser and CLI agreement was 231/231. The 12 disposal tools processed a 50-record batch in 0.30 seconds at 20,950 bytes, with identical SHA across six calls. Archive search golden cases passed 180/180, with one blocked channel separated as an explicit warning.</p>
+</aside>
+<h2 id="six-anti-patterns"><span class="num">07</span>Six anti-patterns</h2>
+<ol>
+<li><strong>Giving more tools.</strong> More options do not raise accuracy; they multiply failure modes. Cap the suite and hide the rest behind a gateway.</li>
+<li><strong>One timeout for everything.</strong> A single slow source dominates. Split by source.</li>
+<li><strong>Returning an empty array on failure.</strong> &ldquo;Zero results&rdquo; and &ldquo;unverified&rdquo; are different. Hide the difference and the report lies.</li>
+<li><strong>Letting the model do arithmetic.</strong> Sums, ratios and threshold comparisons belong in code.</li>
+<li><strong>Building security out of prompts.</strong> &ldquo;Do not output personal data&rdquo; is an instruction. Output inspection is security.</li>
+<li><strong>Unbounded retries.</strong> Retries hide latency and amplify incidents. Cap them, back off, and record the failure.</li>
+</ol>
+<h2 id="harness-checklist"><span class="num">08</span>Harness checklist</h2>
+<ul>
+<li>Is the boundary written in code or in a prompt?</li>
+<li>Is the model calculating, adjudicating or citing on its own?</li>
+<li>Are tool count and timeouts set as numbers?</li>
+<li>Does failure ever become &ldquo;zero results&rdquo;?</li>
+<li>Does the same input produce the same output?</li>
+<li>Can the regression suite block a deploy?</li>
+<li>Can a human trace the evidence in the final document?</li>
+</ul>
+<p>Frontier models keep getting stronger, and every procedure a harness fixes in advance becomes a cost. <strong>Boundaries are different.</strong> Statutes do not get stronger with the model, and network separation does not disappear. So our harness reduces decisions where it can, and moves the undecidable ones into code. The model reasons; the harness works. When that division holds, autonomy grows together with accountability.</p>
+<aside class="callout">
+<div class="callout__label">References</div>
+<ul>
+<li>Freehand: The Bitter Lesson Comes to Agent Harnesses — https://arxiv.org/abs/2612.02442</li>
+<li>MCP specification — https://modelcontextprotocol.io/specification/2025-06-18</li>
+<li>Workflow harness demo — https://kofiu.archives.ai.kr/harness/</li>
+<li>12 retention and disposal tools — https://archive-bm-tools-web.archives.ai.kr/</li>
+</ul>
+</aside>
+<p><em>Freehand&rsquo;s figures are the paper&rsquo;s reported values and have not been independently replicated. Our figures were produced by running the systems on 12 December 2026.</em></p>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <div class="toc__title">On this page</div>
+  <ol><li><a href="#three-ways-prompt-chains-fail-quietly">Three ways prompt chains fail quietly</a></li><li><a href="#what-freehand-actually-showed">What Freehand actually showed</a></li><li><a href="#why-we-do-not-reduce-every-decision">Why we do not reduce every decision</a></li><li><a href="#five-deterministic-boundaries">Five deterministic boundaries</a></li><li><a href="#the-regression-loop-do-not-let-failure-go-quiet">The regression loop: do not let failure go quiet</a></li><li><a href="#orchestration-is-the-sum-of-boundaries">Orchestration is the sum of boundaries</a></li><li><a href="#six-anti-patterns">Six anti-patterns</a></li><li><a href="#harness-checklist">Harness checklist</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html&text=Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a class="next" href="../posts/zero-leak-mcp-architecture.html"><span>Next</span><b>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</b></a></nav>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — zero external requests.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

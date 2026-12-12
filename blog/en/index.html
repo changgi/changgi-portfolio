@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records &amp; Reasoning — Chang-gi Song's engineering blog</title>
+<meta name="description" content="Engineering notes on what actually runs between public archives and AI: zero-byte masking for air-gapped networks, a 43-channel MCP gateway, and deterministic agent harnesses.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/">
+<link rel="alternate" type="application/rss+xml" title="Records &amp; Reasoning" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Records &amp; Reasoning">
+<meta property="og:title" content="Records &amp; Reasoning — engineering notes on archives and AI">
+<meta property="og:description" content="Zero-byte masking for air-gapped networks, a 43-channel MCP gateway, and deterministic agent harnesses. Written from production, with measurements.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Records & Reasoning",
+  "description": "Engineering notes on what actually runs between public archives and AI",
+  "url": "https://changgi.archives.ai.kr/blog/en/",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"},
+  "blogPost": [
+    {"@type": "BlogPosting", "headline": "Zero-Leak Architecture for Public-Sector AI", "url": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html"},
+    {"@type": "BlogPosting", "headline": "Harness Engineering for Autonomous AI Agents", "url": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="index.html" aria-label="Records &amp; Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Main">
+      <a href="index.html#posts" aria-current="page">Writing</a>
+      <a href="mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../index.html">Portfolio</a>
+      <a class="nav__rss" href="feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../index.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Technical notes</span>
+        <span>·</span>
+        <span>Chang-gi Song · National Archives of Korea</span>
+        <span>·</span>
+        <span>December 2026</span>
+      </div>
+      <h1>Records &amp; <em>Reasoning</em></h1>
+      <p class="hero__lede">Notes on what <strong>actually runs</strong> between public archives and AI. Masking that ends at zero bytes inside an air-gapped network, an MCP gateway that folds 43 institutions into one sentence, and harnesses that hand strategy to the model while pinning the boundary in code — every claim tied to a number or a live URL.</p>
+      <div class="hero__meta">
+        <span><b>2 posts</b> · separate English edition</span>
+        <span><b>2 posts a day</b> cadence</span>
+        <span><b>RSS</b> available</span>
+        <span><b>0 external requests</b> static site</span>
+      </div>
+      <div class="hero__rule" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap posts" id="posts" aria-labelledby="posts-title">
+    <div class="listhead">
+      <h2 id="posts-title">Latest writing</h2>
+      <div class="chips" role="group" aria-label="Categories">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>2</span></button>
+        <button type="button" class="chip" data-filter="architecture" aria-pressed="false">Architecture &amp; Security <span>1</span></button>
+        <button type="button" class="chip" data-filter="agents" aria-pressed="false">Agents &amp; Harnesses <span>1</span></button>
+        <button type="button" class="chip" data-filter="publicax" aria-pressed="false">Public AX <span>0</span></button>
+        <button type="button" class="chip" data-filter="cloud" aria-pressed="false">Microsoft Cloud <span>0</span></button>
+      </div>
+      <div class="search">
+        <label class="sr" for="q">Search titles and tags</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search titles and tags" autocomplete="off" data-search>
+      </div>
+    </div>
+
+    <div data-post-list>
+    <!-- POSTS:START -->
+    <article class="post" data-post data-cat="architecture" data-search-text="zero-leak architecture for public-sector ai: bridging air-gapped legacy systems with model context protocol (mcp) the answer to air-gapped ai is not to ban the cloud. it is to remove the path the data would take. a zero-byte masking pipeline that never leaves the browser, a 43-institution mcp gateway, and a design that reports blocking honestly — with the measurements behind each claim. mcp zero-byte masking public sector pseudonymization architecture architecture &amp; security">
+      <div class="post__meta">
+        <span class="post__cat">Architecture &amp; Security</span>
+        <span class="post__no">No. 01</span>
+        <span>Dec 12, 2026</span>
+        <span class="post__read">· 8min</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/zero-leak-mcp-architecture.html">Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</a></h3>
+        <p class="post__dek">The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.</p>
+        <div class="post__tags"><span>MCP</span><span>zero-byte masking</span><span>public sector</span><span>pseudonymization</span><span>architecture</span></div>
+      </div>
+    </article>
+    <article class="post" data-post data-cat="agents" data-search-text="harness engineering for autonomous ai agents: moving beyond prompt chains to deterministic control prompt chains fail quietly. freehand, from microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. a five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract. ai agents harness engineering mcp determinism regression testing agents &amp; harnesses">
+      <div class="post__meta">
+        <span class="post__cat">Agents &amp; Harnesses</span>
+        <span class="post__no">No. 02</span>
+        <span>Dec 12, 2026</span>
+        <span class="post__read">· 8min</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/harness-engineering-agentic-ai.html">Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</a></h3>
+        <p class="post__dek">Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.</p>
+        <div class="post__tags"><span>AI agents</span><span>harness engineering</span><span>MCP</span><span>determinism</span><span>regression testing</span></div>
+      </div>
+    </article>
+    <!-- POSTS:END -->
+    </div>
+    <p class="post post--empty" data-empty hidden>No posts match that filter.</p>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="wrap band__grid">
+      <div>
+        <h2 id="band-title">Two posts a day, one standard</h2>
+        <p>The Korean and English editions are written separately, for different readers, from the same facts. Measurements and URLs match on both sides. The English edition carries no Korean at all — a global reader who opens a link should find English in the menu, the byline and the captions, not only in the paragraph.</p>
+        <div class="band__links" style="margin-top:1.1rem">
+          <a class="btn" href="feed.xml">Subscribe by RSS</a>
+          <a class="btn btn--ghost" href="../index.html" hreflang="ko" lang="ko">Korean edition</a>
+          <a class="btn btn--ghost" href="mvp-tracker.html">MVP contribution tracker</a>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Measurements only</b><p>Numbers from runs, URLs that open, suites that passed. What I could not verify is marked as unverified.</p></li>
+        <li><b>Failures stay in</b><p>Blocks, latency and limits are part of the article, including why I did not route around them.</p></li>
+        <li><b>One skeleton, two languages</b><p>Same diagrams, same tables, same sources. Rewritten, not translated.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="index.html#posts">All writing</a>
+        <a href="mvp-tracker.html">MVP tracker</a>
+        <a href="../../index.html">Portfolio</a>
+        <a href="feed.xml">RSS feed</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — zero external requests.</span>
+    </div>
+  </div>
+</footer>
+<script src="../blog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""check_blog_visual.py — 블로그 전 화면 실브라우저 검사 (넘침·콘솔 오류·스크린샷)
+
+  LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_visual.py
+
+정적 서버를 잠시 띄워(외부 요청 없음) 1440·390 두 폭에서
+  · 가로 넘침 (scrollWidth > clientWidth)
+  · 콘솔 오류
+  · h1 개수·제목
+을 확인하고 스크린샷을 .tmp-blog-shots/ 에 남긴다.
+"""
+from __future__ import annotations
+
+import functools
+import http.server
+import pathlib
+import socketserver
+import threading
+
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = pathlib.Path("/workspace/.tmp-blog-shots")
+OUT.mkdir(exist_ok=True)
+
+PAGES = [
+    ("ko-home", "/blog/index.html"),
+    ("ko-zero", "/blog/posts/zero-leak-mcp-architecture.html"),
+    ("ko-harness", "/blog/posts/harness-engineering-agentic-ai.html"),
+    ("ko-tracker", "/blog/mvp-tracker.html"),
+    ("en-home", "/blog/en/index.html"),
+    ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
+    ("en-harness", "/blog/en/posts/harness-engineering-agentic-ai.html"),
+    ("en-tracker", "/blog/en/mvp-tracker.html"),
+]
+
+
+def serve():
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd.allow_reuse_address = True
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    return httpd, httpd.server_address[1]
+
+
+def main() -> int:
+    httpd, port = serve()
+    base = f"http://127.0.0.1:{port}"
+    problems = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for width, height, tag in ((1440, 900, "desk"), (390, 844, "mob")):
+            ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
+            page = ctx.new_page()
+            logs = []
+            page.on("console", lambda m: logs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: logs.append(str(e)))
+            for name, path in PAGES:
+                logs.clear()
+                page.goto(base + path, wait_until="load")
+                page.wait_for_timeout(400)
+                info = page.evaluate(
+                    """() => ({
+                        sw: document.documentElement.scrollWidth,
+                        cw: document.documentElement.clientWidth,
+                        h1: document.querySelectorAll('h1').length,
+                        title: (document.querySelector('h1')||{}).innerText || '',
+                        links: document.querySelectorAll('a[href]').length
+                    })"""
+                )
+                over = info["sw"] - info["cw"]
+                if over > 1:
+                    problems.append(f"[{tag}] 가로 넘침 {over}px — {path}")
+                if info["h1"] != 1:
+                    problems.append(f"[{tag}] h1 {info['h1']}개 — {path}")
+                if logs:
+                    problems.append(f"[{tag}] 콘솔 오류 {logs[:2]} — {path}")
+                shot = OUT / f"{name}-{tag}.png"
+                page.screenshot(path=str(shot), full_page=(tag == "mob"))
+                print(f"{tag:4} {path:52} sw={info['sw']} cw={info['cw']} +{over} h1={info['h1']}")
+            ctx.close()
+        browser.close()
+    httpd.shutdown()
+    print("\n".join(problems) if problems else "OK — 넘침 0 · 콘솔 오류 0 · h1 1개")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

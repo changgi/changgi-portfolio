@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updated": "2026-12-12T09:28:44+09:00",
+  "posts": [
+    {
+      "slug": "harness-engineering-agentic-ai",
+      "title": "Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html",
+      "file": "blog/linkedin/harness-engineering-agentic-ai.md",
+      "status": "drafted",
+      "generated_at": "2026-12-12T09:28:44+09:00",
+      "posted_at": null,
+      "linkedin_url": null,
+      "chars": 1043
+    },
+    {
+      "slug": "zero-leak-mcp-architecture",
+      "title": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html",
+      "file": "blog/linkedin/zero-leak-mcp-architecture.md",
+      "status": "drafted",
+      "generated_at": "2026-12-12T09:28:44+09:00",
+      "posted_at": null,
+      "linkedin_url": null,
+      "chars": 1191
+    }
+  ]
+}

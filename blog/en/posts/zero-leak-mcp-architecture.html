@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP) — Records & Reasoning</title>
+<meta name="description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
+<meta property="og:description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
+<meta name="twitter:description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)", "description": "The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-en.png", "keywords": "MCP, zero-byte masking, public sector, pseudonymization, architecture", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/zero-leak-mcp-architecture.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</h1>
+      <p class="article__dek">In a physically separated network, &#x27;do not use cloud LLMs&#x27; is not an answer. Removing the route that carries the original is. Two December projects — an AML lecture harness and a 43-channel archive search — provide the working structure.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 12, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MCP</span><span class="tagline">zero-byte masking</span><span class="tagline">public sector</span><span class="tagline">pseudonymization</span><span class="tagline">architecture</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the night of 3 December I loaded a synthetic transaction file of 20,000 rows into a browser while rehearsing a lecture for Korea&rsquo;s Financial Intelligence Unit. Alerts for 231 cases appeared 1.3 seconds later. The network panel showed zero requests. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as <strong>HTTP 200</strong>, not 403.</p>
+<p>Both incidents answer one question. Before public-sector AI can be deployed, you have to decide <strong>how far the data may travel</strong>. Answering &ldquo;no cloud, ever&rdquo; leaves the field with nothing. What it needs is a design in which the original never has a route out.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">Premise</div>
+<p>Security is not a question of trusting the model. It is a question of <strong>removing the path</strong>. A well-behaved model still leaks data if an upload button exists. Remove the path and the original stays put no matter what the model does.</p>
+</aside>
+<h2 id="the-leak-has-three-surfaces"><span class="num">01</span>The leak has three surfaces</h2>
+<p>In practice, data escapes through a narrow set of routes: file upload, prompt text, and tool calls with their logs.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What actually leaves</th>
+<th>Common mistake</th>
+<th>Boundary we set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File upload</td>
+<td>Resident registration numbers, account numbers, names in <code>.xlsx</code> / <code>.csv</code></td>
+<td>&ldquo;The AI will redact it for me&rdquo;</td>
+<td>Only a masked copy is ever handled. The original has no upload path</td>
+</tr>
+<tr>
+<td>Prompt text</td>
+<td>Copy-paste, screenshots</td>
+<td>Pasting a whole table and asking for anonymization</td>
+<td>Make the paste unnecessary. Only pseudonymized rows leave</td>
+</tr>
+<tr>
+<td>Tool calls, logs</td>
+<td>Query parameters, vector stores, server logs</td>
+<td>Typing a name and account number into a search box</td>
+<td>The gateway calls allowlisted channels only; query text carries no originals</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The third surface is discovered last. Teams guard the file, then type &ldquo;find transactions for Hong Gil-dong, account 110-552-778811&rdquo; into a search field. The query itself is now the leak. Any search feature therefore needs a step that <strong>rewrites the query without personal data</strong> before it leaves.</p>
+<h2 id="three-design-rules"><span class="num">02</span>Three design rules</h2>
+<p>The rules are short. Break any one and every mechanism downstream becomes decoration.</p>
+<ol class="steps">
+<li><b>The original never crosses the boundary</b><p>Masking, aggregation and adjudication all finish inside. What leaves is a summary that cannot identify a person even when read by a human.</p></li>
+<li><b>Code calculates, the model explains</b><p>Addition, ratios, statute matching and retention decisions belong to deterministic code. The model writes the sentence around the result. Give arithmetic to a model and a wrong number will arrive inside a fluent paragraph.</p></li>
+<li><b>Report blocks honestly; never route around them</b><p>If an institution blocks the crawler, say so. No spoofed browser user agents, no proxy pools. Circumvented collection cannot be reproduced, cited or audited.</p></li>
+</ol>
+
+<h2 id="zero-byte-masking-the-browser-is-the-boundary"><span class="num">03</span>Zero-byte masking: the browser is the boundary</h2>
+<p>The simplest implementation removes the server. Read the file, mask it, write it back — all inside the browser. With no server there is no upload target, no transfer log, and no conflict with network separation policy.</p>
+<p>The rules follow day-to-day practice. Names keep their first and last character (Hong Gil-dong becomes Hong ○-dong). Account numbers keep three leading digits. Resident numbers, phone numbers, email local parts and card numbers lose their middle. What stays matters just as much: corporation names, institution names, ATM locations, timestamps and amounts remain intact. Mask those and the analysis becomes impossible.</p>
+<p>The practical obstacle is identity across files. The same person appears in Bank A&rsquo;s export and Bank B&rsquo;s export. Mask each file independently and the link disappears. So pseudonym codes are assigned consistently per type.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Same original, same code: a name becomes <code>Hong ○-dong #1</code>, an account <code>110-***-****** #A01</code>, a resident number <code>#R01</code>, a phone <code>#P01</code>, an email <code>#E01</code>, a card <code>#C01</code>. Merged files from multiple institutions keep the same person and account linked across sources.</p>
+</aside>
+<div class="code"><div class="code__bar"><span class="fname">mask_pii.py (excerpt)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code># One canonical value, one code — a per-type prefix prevents collisions
+PREFIX = {&quot;name&quot;: &quot;&quot;, &quot;acct&quot;: &quot;A&quot;, &quot;rrn&quot;: &quot;R&quot;, &quot;phone&quot;: &quot;P&quot;, &quot;email&quot;: &quot;E&quot;, &quot;card&quot;: &quot;C&quot;}
+
+def code_for(kind, canonical, table):
+    key = (kind, canonical)
+    if key not in table:
+        table[key] = sum(1 for k in table if k[0] == kind) + 1
+    prefix = PREFIX[kind]
+    return f&quot;#{prefix}{table[key]:02d}&quot; if prefix else f&quot;#{table[key]}&quot;
+
+# Shape plus code: Hong ○-dong #1 keeps the link while hiding the person
+def emit(kind, original, shaped, table):
+    return f&quot;{shaped} {code_for(kind, normalize(original), table)}&quot;
+</code></pre></div>
+<p>Restoration runs the other way. The model returns a report containing pseudonym codes; a mapping table that never leaves the local machine turns them back. That table is marked local-only from the moment it is written. Restoration also runs in the browser, and long tokens are replaced first with boundary checks, so restoring <code>#1</code> never corrupts <code>#10</code>.</p>
+<p>The last step is self-inspection: rescan the entire output and fail if even one original value survived. Saying &ldquo;it is masked&rdquo; and proving it mechanically are different guarantees.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>On 20,000 synthetic rows, the browser engine and the Python CLI agreed <strong>231/231</strong>. After synchronizing regular expressions and date rules, boundary tests passed <strong>588/588</strong>. Generation of 20,000 rows took 1.1–1.45 s. The generated STR review document (<code>.doc</code>, 16,195 bytes) contained <strong>zero</strong> original names or account numbers.</p>
+</aside>
+<h2 id="a-counter-instead-of-a-promise"><span class="num">04</span>A counter instead of a promise</h2>
+<p>The usual way to claim zero transfer is a sentence: &ldquo;This tool does not send your data.&rdquo; To an auditor that sentence is not evidence. So the interface carries a meter. It wraps <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code>, counts calls and bytes, and displays them next to file count, row count and elapsed time.</p>
+<div class="code"><div class="code__bar"><span class="fname">egress-meter.js (excerpt)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// Wrap the transport and expose the real byte count on screen
+let bytesOut = 0;
+const realFetch = window.fetch;
+window.fetch = function (...args) {
+  const body = args[1] &amp;&amp; args[1].body;
+  bytesOut += body ? new Blob([body]).size : 0;
+  return realFetch.apply(this, args);
+};
+// sendBeacon and XHR are counted the same way; the badge shows measured values only
+document.querySelector('#meter').textContent =
+  `${files} files · ${rows} rows · ${ms} ms · ${bytesOut} bytes out`;
+</code></pre></div>
+<p>During a lecture, clicking the badge opens a popover showing &ldquo;external API transfer: 0 bytes&rdquo; as a live measurement. After that change, the audience question shifted from &ldquo;does it really not send?&rdquo; to &ldquo;which paths are you counting?&rdquo; The second question is far better.</p>
+<h2 id="the-mcp-gateway-43-institutions-behind-one-door"><span class="num">05</span>The MCP gateway: 43 institutions behind one door</h2>
+<p>Archive search is the mirror problem. Nothing should leave, but dozens of institutions must be reachable <strong>in one sentence</strong>. Forty-three channels in eight countries (20 domestic, 21 overseas, 2 operated in-house) sit behind 20 tools, and a model calls those tools over the Model Context Protocol — an open JSON-RPC 2.0 specification for hosts, clients and servers exchanging tools, resources and prompts.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="Architecture diagram: inside the browser boundary, masking and deterministic analysis finish with zero bytes sent out. Outside, the MCP gateway wraps 43 institutional channels with an allowlist, per-source timebox, cache and rate limit.">
+  <defs>
+    <marker id="aren" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a5715"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans KR, sans-serif" font-size="13">
+    <rect x="20" y="20" width="420" height="390" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="40" y="48" font-size="12" letter-spacing="2" fill="#8a5715">BROWSER BOUNDARY · 0 BYTES OUT</text>
+    <rect x="45" y="70" width="170" height="74" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="60" y="98" font-weight="600">Source files</text>
+    <text x="60" y="120" fill="#6d6455" font-size="12">xlsx · csv · multi-sheet</text>
+    <rect x="245" y="70" width="170" height="74" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="260" y="98" font-weight="600">Masking engine</text>
+    <text x="260" y="120" fill="#6d6455" font-size="12">consistent codes · restore map</text>
+    <rect x="45" y="180" width="170" height="74" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="60" y="208" font-weight="600">R1–R13 engine</text>
+    <text x="60" y="230" fill="#6d6455" font-size="12">deterministic · code computes</text>
+    <rect x="245" y="180" width="170" height="74" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="260" y="208" font-weight="600">Egress meter</text>
+    <text x="260" y="230" fill="#6d6455" font-size="12">fetch · XHR · beacon</text>
+    <rect x="45" y="300" width="370" height="80" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="60" y="326" font-weight="600" fill="#1d6444">What leaves</text>
+    <text x="60" y="348" fill="#3c362b" font-size="12">pseudonymized tables · aggregates · prose</text>
+    <text x="60" y="367" fill="#6d6455" font-size="12">originals, names, accounts, mapping stay inside</text>
+
+    <rect x="480" y="20" width="400" height="390" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="500" y="48" font-size="12" letter-spacing="2" fill="#8a5715">MCP GATEWAY · ALLOWLIST ONLY</text>
+    <rect x="500" y="70" width="360" height="66" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="516" y="96" font-weight="600">Model / client</text>
+    <text x="516" y="117" fill="#6d6455" font-size="12">JSON-RPC 2.0 · 20 tools</text>
+    <rect x="500" y="160" width="360" height="86" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="516" y="186" font-weight="600">Gateway boundary</text>
+    <text x="516" y="207" fill="#6d6455" font-size="12">allowlist · 12 s timebox · 6 h cache</text>
+    <text x="516" y="227" fill="#6d6455" font-size="12">60 req/min · 1 MB cap · 4-way classification</text>
+    <rect x="500" y="270" width="360" height="110" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="516" y="296" font-weight="600">43 institutional channels</text>
+    <text x="516" y="318" fill="#6d6455" font-size="12">20 domestic · 21 overseas · 2 in-house</text>
+    <text x="516" y="338" fill="#6d6455" font-size="12">National Archives · NARA · TNA · Gallica · Europeana …</text>
+    <text x="516" y="360" fill="#8a5715" font-size="12">Blocks are not bypassed → reported as "unverified"</text>
+
+    <path d="M407 107 H445 V103 H472" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#aren)"/>
+    <path d="M407 217 H472" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#aren)"/>
+    <path d="M680 136 V158" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#aren)"/>
+    <path d="M680 246 V268" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#aren)"/>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Left: a boundary where data does not leave. Right: a boundary where egress is controlled. The same rule — remove the path, or funnel it through one door.</figcaption></figure>
+
+<p>Four controls sit in the gateway. An <strong>allowlist</strong> prevents calls to anything outside the 43 registered channels. A <strong>timebox</strong> gives every source 12 seconds so one slow institution cannot dominate the response. A <strong>cache</strong> reuses identical queries for six hours. A <strong>rate limit</strong> allows 60 requests per minute per client and returns 429 beyond that. A 1 MB cap on CSV input (400 above it) blocks compression bombs.</p>
+<div class="code"><div class="code__bar"><span class="fname">route.js (excerpt)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// One slow source must not dominate total latency — per-source timebox
+const SOURCE_TIMEBOX_MS = 12000;
+
+async function withTimebox(promise, label) {
+  let timer;
+  const timeout = new Promise((resolve) =&gt; {
+    timer = setTimeout(() =&gt; resolve({ label, kind: 'timeout', items: [] }), SOURCE_TIMEBOX_MS);
+  });
+  try {
+    return await Promise.race([promise, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+</code></pre></div>
+<h2 id="three-incidents-worth-more-than-the-diagram"><span class="num">06</span>Three incidents worth more than the diagram</h2>
+<p>The architecture is tidy. The lessons came from things that broke, and none of them were fixed by changing logic. They were fixed by changing <strong>how we classify what we see</strong>.</p>
+<h3 id="a-block-that-arrives-as-http-200">A block that arrives as HTTP 200</h3>
+<p>One day the Korean History Database stopped returning results. Status was 200. The body stopped at 1,751 bytes; the declared length was 1,818. The HTTP client reported a truncated response, and our code interpreted it as &ldquo;zero results&rdquo;.</p>
+<p>The cause was an institutional web application firewall. It returned a block page with status 200, containing the sentence <code>this request was blocked by the web application firewall</code>. Because of the length mismatch, that sentence sometimes never arrived.</p>
+<p>The fix was a four-way classification: ① a result page with a count ② an explicit zero from the institution ③ a WAF block ④ unknown. Only after separating these four did &ldquo;no results&rdquo; stop meaning &ldquo;we were blocked&rdquo;.</p>
+<div class="code"><div class="code__bar"><span class="fname">nedb_waf.js</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// Never read &quot;200 + error page&quot; as zero results
+export const WAF_RX = /this request was blocked by the web application firewall/i;
+
+// Result-page patterns live in one locale module; the shape is what matters here
+export function classify(text, { totalOf, zeroRx }) {
+  if (WAF_RX.test(text)) return { kind: 'waf' };
+  const total = totalOf(text);            // reads the &quot;total N&quot; line if present
+  if (total !== null) return { kind: 'results', total };
+  if (zeroRx.test(text)) return { kind: 'zero', total: 0 };
+  return { kind: 'unknown' };             // unverified — never reported as zero
+}
+</code></pre></div>
+<p>The important decision was not to bypass it. No browser-style user agent, no proxy. The interface says &ldquo;blocked by the institution&rsquo;s WAF&rdquo; and offers an alternative route. Collection that defeats a block cannot be cited in a report, and cannot be explained in an audit.</p>
+<h3 id="when-221-seconds-eats-the-whole-request">When 22.1 seconds eats the whole request</h3>
+<p>The National Library&rsquo;s response time grew to 22.1 seconds and the golden regression suite collapsed. We assumed a code change and traced it, but the structure was untouched. The problem was that <strong>the slowest source governed total latency</strong>.</p>
+<p>We split per-source timeboxes into 12 and 9 seconds and cached XML responses for six hours. Total latency fell from 21.7 seconds to about 12, and all 180 golden cases returned with zero errors. We did not remove the slow institution. We made the rest return on time while it was slow.</p>
+<h3 id="compression-bombs-and-60-requests-a-minute">Compression bombs and 60 requests a minute</h3>
+<p>Accepting external input creates attack surface. A small CSV that expands to gigabytes; a script sending the same query hundreds of times per second. The first gets a 400 via the 1 MB cap, the second a 429 via 60 requests per minute. Both are minimum devices to keep the service alive.</p>
+<aside class="callout callout--pitfall">
+<div class="callout__label">Common mistake</div>
+<p>A generous timeout feels safe: &ldquo;eventually the answer arrives.&rdquo; In practice <strong>one source&rsquo;s latency becomes every user&rsquo;s wait</strong>. Too short and you discard valid responses. Split by source, and show what was discarded.</p>
+</aside>
+<h2 id="what-this-architecture-does-not-do"><span class="num">07</span>What this architecture does not do</h2>
+<p>Limits belong in the article, because they prevent overselling.</p>
+<ul>
+<li><strong>It is not streaming at scale.</strong> Everything runs in browser memory; beyond a few hundred thousand rows the browser gives out first. That scale moves to an on-premises CLI.</li>
+<li><strong>Pseudonymization is not anonymization.</strong> Being able to link the same person across files means re-identification remains possible. Korea&rsquo;s Personal Information Protection Act, Article 28-2 requires separated storage of additional information and prohibits processing for the purpose of identifying an individual.</li>
+<li><strong>Local models are not frontier models.</strong> What runs inside an air gap is limited. That is why calculation and adjudication sit in code and the model concentrates on explanation.</li>
+<li><strong>Not every channel is always alive.</strong> Maintenance, WAFs and latency are routine. Showing &ldquo;unverified&rdquo; for a few of 43 channels is part of the service.</li>
+<li><strong>This is not a security certification.</strong> It is an engineering note sharing structure and measurements, not an approval on behalf of any institution.</li>
+</ul>
+<h2 id="a-seven-line-checklist-for-air-gapped-ai"><span class="num">08</span>A seven-line checklist for air-gapped AI</h2>
+<ol>
+<li><strong>Draw every path the original can take.</strong> File, prompt, query, log.</li>
+<li><strong>Move as much computation inside the boundary as possible.</strong> Masking, aggregation, adjudication.</li>
+<li><strong>Keep pseudonym codes consistent and the restore map local.</strong></li>
+<li><strong>Attach an egress meter.</strong> Bytes, not assurances.</li>
+<li><strong>Funnel external calls through one gateway.</strong> Allowlist, timebox, cache, rate limit as defaults.</li>
+<li><strong>Never bypass a block.</strong> Mark it unverified and offer another route.</li>
+<li><strong>Treat the regression suite as a contract.</strong> No deploy when a golden case breaks.</li>
+</ol>
+<p>The lesson from both December projects is the same. Bringing AI into the public sector is not a model selection problem; it is a <strong>boundary design</strong> problem. Once the boundary holds, the model can reason freely inside it. That is when it is most useful.</p>
+<aside class="callout">
+<div class="callout__label">Live URLs</div>
+<ul>
+<li>43-channel archive search — https://korea.archives.ai.kr/channels</li>
+<li>Zero-byte masking and R1–R13 demo — https://kofiu.archives.ai.kr/harness/</li>
+<li>12 retention and disposal tools — https://archive-bm-tools-web.archives.ai.kr/</li>
+<li>MCP specification — https://modelcontextprotocol.io/specification/2025-06-18</li>
+<li>Personal Information Protection Act, Article 28-2 (pseudonymized information)</li>
+</ul>
+</aside>
+<p><em>All measurements in this article were produced by running the systems on 12 December 2026. Numbers move as features change; check the live links before quoting.</em></p>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <div class="toc__title">On this page</div>
+  <ol><li><a href="#the-leak-has-three-surfaces">The leak has three surfaces</a></li><li><a href="#three-design-rules">Three design rules</a></li><li><a href="#zero-byte-masking-the-browser-is-the-boundary">Zero-byte masking: the browser is the boundary</a></li><li><a href="#a-counter-instead-of-a-promise">A counter instead of a promise</a></li><li><a href="#the-mcp-gateway-43-institutions-behind-one-door">The MCP gateway: 43 institutions behind one door</a></li><li><a href="#three-incidents-worth-more-than-the-diagram">Three incidents worth more than the diagram</a></li><li><a href="#what-this-architecture-does-not-do">What this architecture does not do</a></li><li><a href="#a-seven-line-checklist-for-air-gapped-ai">A seven-line checklist for air-gapped AI</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html&text=Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/harness-engineering-agentic-ai.html"><span>Previous</span><b>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</b></a></nav>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — zero external requests.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

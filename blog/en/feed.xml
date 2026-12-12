@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Records &amp; Reasoning</title>
+    <link>https://changgi.archives.ai.kr/blog/en/</link>
+    <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
+    <language>en-US</language>
+    <lastBuildDate>Sat, 12 Dec 2026 09:28:44 +0900</lastBuildDate>
+    <item>
+      <title>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.</description>
+    </item>
+    <item>
+      <title>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.</description>
+    </item>
+  </channel>
+</rss>
