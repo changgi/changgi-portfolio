@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents — Records & Reasoning</title>
+<meta name="description" content="A corpus of Korean classical documents has 756 damaged characters marked as gaps. Our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. The other 383 come back empty, each with a reason code. Ten evidence channels, 86 rules, six ways of saying &#x27;I do not know&#x27; — measured, not estimated.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/lacuna-hypothesis-layer.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents">
+<meta property="og:description" content="A corpus of Korean classical documents has 756 damaged characters marked as gaps. Our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. The other 383 come back empty, each with a reason code. Ten evidence channels, 86 rules, six ways of saying &#x27;I do not know&#x27; — measured, not estimated.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/lacuna-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents">
+<meta name="twitter:description" content="A corpus of Korean classical documents has 756 damaged characters marked as gaps. Our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. The other 383 come back empty, each with a reason code. Ten evidence channels, 86 rules, six ways of saying &#x27;I do not know&#x27; — measured, not estimated.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/lacuna-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents", "description": "A corpus of Korean classical documents has 756 damaged characters marked as gaps. Our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. The other 383 come back empty, each with a reason code. Ten evidence channels, 86 rules, six ways of saying 'I do not know' — measured, not estimated.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html", "image": "https://changgi.archives.ai.kr/blog/og/lacuna-en.png", "keywords": "MCP, classical documents, lacuna, evidence-based inference, confidence", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/lacuna-hypothesis-layer.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents</h1>
+      <p class="article__dek">Filling a gap plausibly is easy. Knowing which gaps must stay empty is the hard part. This is the structure of an engine that never overwrites the source, grades its own confidence, and returns silence with a reason when the evidence does not clear the bar.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 13, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MCP</span><span class="tagline">classical documents</span><span class="tagline">lacuna</span><span class="tagline">evidence-based inference</span><span class="tagline">confidence</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">The corpus of Korean classical documents we publish keeps its damage. Where ink has bled or paper has fallen away, the transcription holds a square placeholder instead of a character. Of 726 documents, <strong>179 contain such gaps in their body text</strong>, and those gaps number <strong>756 places</strong> — 1,059 characters in total.</p>
+<p>The tempting product feature is obvious: let a model fill them in. A demo that completes a damaged sentence looks impressive. But these characters end up on exhibition labels and in printed editions. One wrong character renames an artefact or moves its date by a century. So the design goal was never to fill the gaps. It was to <strong>separate the gaps that can be supported by evidence from the ones that cannot</strong>.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">The premise</div>
+<p>The source gap is never erased. A candidate is not a value written over the original; it is a <strong>separate hypothesis layer</strong> placed beside it. In the data and on screen the placeholder stays, and the candidate appears next to it carrying its evidence, its confidence and an explicit &ldquo;not confirmed&rdquo; warning. Break that rule and every other number in this article stops meaning anything.</p>
+</aside>
+<h2 id="half-of-the-gaps-stay-empty"><span class="num">01</span>Half of the gaps stay empty</h2>
+<p>On 13 December 2026 we re-ran the engine (v1.7.0) over the whole corpus. It scanned 748 documents, found 179 with gaps, and located 756 positions. It produced a candidate for <strong>373 of them (49.3%)</strong>. The remaining <strong>383 (50.7%)</strong> came back empty.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Positions</th>
+<th style="text-align: right;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Candidate — high confidence</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2.0%</td>
+</tr>
+<tr>
+<td>Candidate — medium</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">4.1%</td>
+</tr>
+<tr>
+<td>Candidate — low</td>
+<td style="text-align: right;">327</td>
+<td style="text-align: right;">43.2%</td>
+</tr>
+<tr>
+<td>No candidate (unresolved)</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">50.7%</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>At the document level, 138 of 179 documents (77%) received at least one candidate. But positions rated high confidence are <strong>2 percent of the whole corpus</strong>. Saying &ldquo;we restored half the gaps&rdquo; while hiding that number would be a lie. Precisely: half received a candidate, and most of that half is rated low.</p>
+<p>Gap size is uneven too: 476 positions are one character, 261 are two, 15 are three, 4 are four. One- and two-character gaps are 97% of the total. Gaps of three or more mostly stay unresolved, because the number of possible combinations grows faster than the evidence available to narrow them.</p>
+<h2 id="ten-doors-of-evidence-thirty-five-of-them-actually-open"><span class="num">02</span>Ten doors of evidence, thirty-five of them actually open</h2>
+<p>Candidates come from ten kinds of evidence.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Evidence</th>
+<th>Who does it</th>
+<th style="text-align: right;">Positions in this corpus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Idioms and letter formulas</td>
+<td>rules</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dates, sexagenary cycles, offices, quantities</td>
+<td>rules</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Classical citations</td>
+<td>rules</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Corpus cross-match (same phrase elsewhere)</td>
+<td>2-gram index</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Remaining strokes in the source image</td>
+<td><strong>a person</strong></td>
+<td style="text-align: right;">808</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Radical and stroke-count hints</td>
+<td>only when supplied</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cross-check inside the same document (four fields)</td>
+<td>rules</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Repetition within the same episode</td>
+<td>index</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Unresolved reason codes</td>
+<td>rules</td>
+<td style="text-align: right;">383</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Comparison with translation and commentary</td>
+<td>rules</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Channel 5 stands out. An image link is attached to <strong>all 808 positions</strong>, including the 52 legend placeholders and including every position with no candidate. It is the route by which the engine hands a position back to a human: &ldquo;I do not know this one; look at the image.&rdquo; Separating what code can do from what a person must do is encoded in the data structure, not just in a policy document.</p>
+<p>We defined 86 rules. On this corpus, <strong>35 of them fired</strong>. The workhorses are date rules.</p>
+<div class="code"><div class="code__bar"><span class="fname">rule_usage (from the engine output)</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>&quot;rule_usage&quot;: {
+  &quot;day-bare&quot;: 27, &quot;day-digit&quot;: 26, &quot;month-bare&quot;: 21, &quot;numeral-unit&quot;: 20,
+  &quot;month-digit&quot;: 11, &quot;era-year&quot;: 8, &quot;gyeomsa&quot;: 4, &quot;rank-number&quot;: 3,
+  &quot;ganji-stem&quot;: 3, &quot;day-haeng&quot;: 2, &quot;jo-changwan&quot;: 2, &quot;trans-relapse&quot;: 2,
+  &quot;...&quot;: &quot;the remaining 23 rules — one or two positions each&quot;
+}
+</code></pre></div>
+<p>Fifty-one of the 86 rules never fired here. Writing many rules and having many rules that matter are different achievements. Unused rules are not deleted, but they are not counted as evidence of quality either.</p>
+<h2 id="why-dates-resolve-best"><span class="num">03</span>Why dates resolve best</h2>
+<p>The most reliable candidates come from closed sets: a day-of-month is 1–31, a month is 1–12, and the six ministries of the Joseon court are a fixed list. Inside a closed set, surrounding text narrows the field quickly.</p>
+<p>Two live responses, quoted as they came back:</p>
+<ul>
+<li><code>乾隆四十九年十二月二十□日</code> → candidate <strong>一</strong> (0.64, high). Two rules overlapped: after 十, 二十 or 三十 a single remaining character can only be 一 to 九 (inserting 十 would produce 二十十, which is not a date), and the same context appears verbatim in 8 other documents in the corpus.</li>
+<li><code>兼□□使爲差定事</code> → candidate <strong>防禦</strong> (0.82, high). The office formula <code>兼…使</code> matched, and 4 other documents contain the same phrase. A two-character gap still reached high confidence because the evidence overlapped twice.</li>
+</ul>
+<p>Personal names and place names resolve far less often. In a line like <code>…之南 故金泉之人…</code> the gap is very likely a place name, but unless the same place appears in the same context elsewhere in the corpus, no candidate is returned. Place names are not a closed set, and an invented name would survive into an exhibition caption as though it were read from the document.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="Structure of the gap inference engine: the source placeholder stays untouched, ten evidence channels produce a score and confidence grade, and the result is either a candidate with evidence or one of six unresolved reason codes. An image link is attached to every position regardless of outcome.">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a5715"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans KR, sans-serif" font-size="13">
+    <rect x="20" y="20" width="860" height="390" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="40" y="48" font-size="12" letter-spacing="2" fill="#8a5715">EVIDENCE → SCORE → HYPOTHESIS OR SILENCE</text>
+
+    <rect x="45" y="70" width="200" height="120" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="60" y="96" font-weight="600">Source text (immutable)</text>
+    <text x="60" y="118" fill="#6d6455" font-size="12">179 of 726 documents</text>
+    <text x="60" y="138" fill="#6d6455" font-size="12">756 positions · 1,059 chars</text>
+    <text x="60" y="158" fill="#6d6455" font-size="12">52 legend placeholders excluded</text>
+    <text x="60" y="178" fill="#8a5715" font-size="12">the placeholder is never erased</text>
+
+    <rect x="285" y="70" width="200" height="120" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="300" y="96" font-weight="600">10 evidence channels</text>
+    <text x="300" y="118" fill="#6d6455" font-size="12">86 rules · 35 fired here</text>
+    <text x="300" y="138" fill="#6d6455" font-size="12">structural 104 · corpus 82</text>
+    <text x="300" y="158" fill="#6d6455" font-size="12">internal 19 · idiom 12 · translation 10</text>
+    <text x="300" y="178" fill="#6d6455" font-size="12">citation 0 · parallel 0</text>
+
+    <rect x="525" y="70" width="160" height="120" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="540" y="96" font-weight="600">Score · grade</text>
+    <text x="540" y="118" fill="#6d6455" font-size="12">high / medium / low</text>
+    <text x="540" y="138" fill="#6d6455" font-size="12">a grade, not a probability</text>
+    <text x="540" y="158" fill="#6d6455" font-size="12">high is not confirmed</text>
+    <text x="540" y="178" fill="#8a5715" font-size="12">image check is a human step</text>
+
+    <rect x="725" y="70" width="135" height="120" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="740" y="96" font-weight="600">Output</text>
+    <text x="740" y="118" fill="#6d6455" font-size="12">candidate + evidence</text>
+    <text x="740" y="138" fill="#6d6455" font-size="12">+ source id</text>
+    <text x="740" y="158" fill="#6d6455" font-size="12">+ image address</text>
+    <text x="740" y="178" fill="#6d6455" font-size="12">+ not-confirmed warning</text>
+
+    <rect x="45" y="225" width="410" height="160" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="60" y="251" font-weight="600" fill="#1d6444">Candidate — 373 positions (49.3%)</text>
+    <text x="60" y="277" fill="#3c362b" font-size="12">high 15 · medium 31 · low 327</text>
+    <text x="60" y="299" fill="#6d6455" font-size="12">closed sets (day, month, ministries) are strongest</text>
+    <text x="60" y="321" fill="#6d6455" font-size="12">two overlapping rules raise the grade</text>
+    <text x="60" y="343" fill="#6d6455" font-size="12">138 of 179 documents got at least one candidate</text>
+    <text x="60" y="365" fill="#1d6444" font-size="12">exhibition or print requires a human image check</text>
+
+    <rect x="485" y="225" width="375" height="160" fill="#f6e6e2" stroke="#8f4232"/>
+    <text x="500" y="251" font-weight="600" fill="#8f4232">No candidate — 383 positions (50.7%)</text>
+    <text x="500" y="277" fill="#3c362b" font-size="12">too damaged 116 · evidence short 112</text>
+    <text x="500" y="299" fill="#3c362b" font-size="12">name or place 84 · Hangul or cursive 63</text>
+    <text x="500" y="321" fill="#3c362b" font-size="12">quantity form 5 · no anchor 3</text>
+    <text x="500" y="347" fill="#6d6455" font-size="12">a reason code tells the curator what to do next</text>
+    <text x="500" y="369" fill="#6d6455" font-size="12">an empty cell without a reason tells them nothing</text>
+
+    <path d="M245 130 H283" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <path d="M485 130 H523" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <path d="M685 130 H723" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <path d="M790 190 V210 H250 V223" stroke="#1d6444" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <path d="M790 190 V210 H670 V223" stroke="#8f4232" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Evidence clears the threshold and becomes a candidate; otherwise it becomes a reason code. Both branches keep the source placeholder intact and print beside it.</figcaption></figure>
+
+<h2 id="six-ways-of-saying-i-do-not-know"><span class="num">04</span>Six ways of saying &ldquo;I do not know&rdquo;</h2>
+<p>Every one of the 383 unresolved positions carries a reason code. Without it, a curator cannot decide whether the position deserves another look.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th style="text-align: right;">Count</th>
+<th>The line it prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>damage</code></td>
+<td>too damaged to anchor</td>
+<td style="text-align: right;">116</td>
+<td>2 gaps and 3 uncertain marks on one line</td>
+</tr>
+<tr>
+<td><code>sparse</code></td>
+<td>context exists, evidence below threshold</td>
+<td style="text-align: right;">112</td>
+<td>before <code>堂墟寺之巨擘</code>, after <code>常指之曰此堂</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>personal or place name</td>
+<td style="text-align: right;">84</td>
+<td>a slot where a person or place name belongs</td>
+</tr>
+<tr>
+<td><code>hangul</code></td>
+<td>Korean letter or cursive script</td>
+<td style="text-align: right;">63</td>
+<td>9 Hangul syllables and 0 Hanja within 12 characters</td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td>quantity or form field</td>
+<td style="text-align: right;">5</td>
+<td><code>長□□□尺南北廣貳拾</code></td>
+</tr>
+<tr>
+<td><code>anchor</code></td>
+<td>no anchor at all</td>
+<td style="text-align: right;">3</td>
+<td>0 characters before, 0 after</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p><code>form</code> is the interesting one. Land survey registers and appointment certificates repeat the same template: &ldquo;east–west length □□□ units, north–south width □□ units&rdquo;. Taking a number from the neighbouring item would produce a plausible and wrong value, so this position gets no candidate. <strong>Some answers sitting in the same table must not be borrowed.</strong></p>
+<div class="code"><div class="code__bar"><span class="fname">one position — shape, identifiers renamed for this page</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// One position: if the evidence does not clear the threshold, return a reason, not a guess
+const best = pickBest(scored);                 // weighted sum across evidence channels
+if (best &amp;&amp; best.score &gt;= THRESHOLD) {
+  return { candidates: [best, ...alternatives], unresolved_reason: null };
+}
+return {
+  candidates: [],
+  unresolved_reason: {
+    code: reasonOf(ctx),                       // damage | sparse | name | hangul | form | anchor
+    label: REASON[reasonOf(ctx)].label,
+    basis: ctx.basis,                          // countable evidence: '2 gaps, 3 uncertain marks on one line'
+  },
+};
+</code></pre></div>
+<p><code>basis</code> is the core of the structure. &ldquo;Insufficient evidence&rdquo; is not information. &ldquo;Nine Hangul syllables and zero Hanja within twelve characters&rdquo; is information: the curator reads it and immediately knows this is a Korean-language letter where a Hanja candidate is meaningless.</p>
+<h2 id="confidence-is-a-grade-not-a-probability"><span class="num">05</span>Confidence is a grade, not a probability</h2>
+<p>Scores like 0.82 and 0.64 appear, but they must not be read as probabilities. The grade boundaries are plain constants: <strong>0.62 and above is high, 0.38 and above is medium, anything above zero is low</strong>. The score is a weighted sum of evidence, and the weights differ per rule. A closed-set rule plus a corpus cross-match pushes a position up; a single idiom pulls it down. A score of 0.82 does not mean &ldquo;82 percent correct&rdquo;.</p>
+<p>So even the high grade carries a warning. Every response ends with the sentence that the candidate is a reference hypothesis, not a reading of the source, and must not be used in citation, exhibition or print without image comparison and human review. Using the characters while dropping that sentence is written into the rules as a violation.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured — 13 Dec 2026, live endpoint</div>
+<p>For the gap in <code>兼□□使爲差定事</code> in document <code>EP.145#1</code> (a 1705 appointment certificate), the live server returned <strong>防禦 (high, 0.82) · rule gyeomsa</strong>, followed by the source image address and the sentence that this is not a reading. The same call repeated three times returned the same answer.</p>
+</aside>
+<h2 id="do-two-implementations-agree"><span class="num">06</span>Do two implementations agree?</h2>
+<p>The engine exists twice: a Python skill for batch work on documents, and a JavaScript module that the MCP server calls for instant responses. If the two drift apart, the same document acquires two different answers — the worst possible accident in an exhibition context.</p>
+<p>So we compare them every time. The Python output and the JavaScript output are matched position by position. Today&rsquo;s comparison covered <strong>808 positions with 0 mismatches</strong>, checking document key, field, line, column, gap length, context, candidate character, score, confidence, contributing rules and corpus sources.</p>
+<p>Runtime is modest: scanning all 748 documents and judging 756 positions took <strong>1.16 seconds</strong> in Python including interpreter start-up. A single document is a few milliseconds, so MCP calls answer immediately. The 13 self-tests also passed, one of which asserts that the input document&rsquo;s placeholders are unchanged after a run.</p>
+<h2 id="what-it-means-not-to-overwrite"><span class="num">07</span>What it means not to overwrite</h2>
+<p>The no-overwrite rule is not a feature limitation; it is the structure of trust. Overwrite the source and three things fail at once.</p>
+<ul>
+<li><strong>Verification becomes impossible.</strong> There is no longer a way to ask whether a character was originally there.</li>
+<li><strong>A hypothesis becomes a fact.</strong> A candidate character looks like source text to the next reader.</li>
+<li><strong>The edit history disappears.</strong> No record of who added what, on which evidence.</li>
+</ul>
+<p>So the engine has no write-back option. There is no argument in the script that modifies the source. When a candidate is carried into a translation or commentary, the rule requires <code>[inferred]</code>, the reviewer&rsquo;s name and the date to be recorded alongside it.</p>
+<h2 id="where-this-engine-should-not-be-used"><span class="num">08</span>Where this engine should not be used</h2>
+<ul>
+<li><strong>When a definitive reading is required.</strong> This is not a reader. Reading is done by a person looking at the source image.</li>
+<li><strong>When citing a work outside the corpus.</strong> Channel 4 runs only inside these 726 documents.</li>
+<li><strong>For Hanja restoration in cursive Korean letters.</strong> No Hanja candidates are produced for Hangul syllables. That is design, not a performance limit.</li>
+<li><strong>As final exhibition copy.</strong> Candidates require human review, and the reviewer&rsquo;s name and date must remain attached.</li>
+</ul>
+<p>The last thing checked while writing this was not a number but a posture. Leaving 383 of 756 positions empty, and writing a reason on each of the 383, does not show up in a demo. But to the person standing in the gallery being asked &ldquo;what was this character originally&rdquo;, those 383 reason codes are the most useful part of the whole system.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>Live MCP endpoint — https://archive-tools.archives.ai.kr/api/mcp</li>
+<li>One-minute studio (evidence and confidence on screen) — https://archive-tools-web.archives.ai.kr/presentation/studio.html</li>
+<li>Source and test scripts — https://github.com/changgi/archive-tools</li>
+<li>Data source — Academy of Korean Studies, Korean Classical Documents Archive https://archive.aks.ac.kr</li>
+</ul>
+</aside>
+<p><em>Every figure above was measured on 13 December 2026 by running engine v1.7.0 over the full corpus. The dataset fingerprint is <code>sha256 5fe988d21f83fdc0…</code>, identical to the fingerprint the live server reports. Confidence grades are not probabilities, and candidates are not readings of the source.</em></p>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <div class="toc__title">On this page</div>
+  <ol><li><a href="#half-of-the-gaps-stay-empty">Half of the gaps stay empty</a></li><li><a href="#ten-doors-of-evidence-thirty-five-of-them-actually-open">Ten doors of evidence, thirty-five of them actually open</a></li><li><a href="#why-dates-resolve-best">Why dates resolve best</a></li><li><a href="#six-ways-of-saying-i-do-not-know">Six ways of saying “I do not know”</a></li><li><a href="#confidence-is-a-grade-not-a-probability">Confidence is a grade, not a probability</a></li><li><a href="#do-two-implementations-agree">Do two implementations agree?</a></li><li><a href="#what-it-means-not-to-overwrite">What it means not to overwrite</a></li><li><a href="#where-this-engine-should-not-be-used">Where this engine should not be used</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html&text=Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/zero-leak-mcp-architecture.html"><span>Previous</span><b>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</b></a><a class="next" href="../posts/retention-disposition-engine.html"><span>Next</span><b>Retention Periods Are Not Clean Numbers: Turning 116 Spellings into a Records Disposition Engine</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

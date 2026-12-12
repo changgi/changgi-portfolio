@@ -52,6 +52,22 @@ CARDS = [
          title="Public Contribution Record",
          sub="Talks · writing · open source · Microsoft learning",
          foot="changgi.archives.ai.kr/blog/en/mvp-tracker.html"),
+    dict(name="retention-ko", lang="ko", kicker="공공 AX · 9분",
+         title="법령의 보존기간은\n'영구·30년·5년'이 아니다",
+         sub="116가지 표기를 판정 규칙으로 옮긴 기록",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="retention-en", lang="en", kicker="Public AX · 10 min",
+         title="Retention Periods Are\nNot Clean Numbers",
+         sub="Turning 116 spellings into a disposition engine",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="lacuna-ko", lang="ko", kicker="에이전트 & 하네스 · 7분",
+         title="빈칸은 지우지 않고\n가설로만 남긴다", size=66,
+         sub="고문서 756자리의 근거·신뢰도·미해결 코드",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="lacuna-en", lang="en", kicker="Agents & Harnesses · 8 min",
+         title="Never Fill the Gap",
+         sub="An evidence layer for 756 damaged characters",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """
