@@ -1,5 +1,5 @@
 /* 기록과 추론 · Records & Reasoning — 화면 동작 (2026.12.12)
-   의존성 0 · 외부 요청 0. 없어진 요소는 조용히 건너뛴다. */
+   의존성 0. 외부 요청은 글 하단 giscus 댓글 하나뿐이며, 그 구역에 스크롤이 닿을 때만 부른다. */
 (function () {
   'use strict';
   var doc = document;
@@ -179,6 +179,50 @@
       if (!pending) { pending = true; window.requestAnimationFrame(function () { mark(); pending = false; }); }
     }, { passive: true });
     mark();
+  }
+
+  /* ── 댓글 (giscus · GitHub Discussions) ─────────────────── */
+  var holder = doc.querySelector('[data-giscus]');
+  var postTheme = function () {
+    var frame = doc.querySelector('iframe.giscus-frame');
+    if (!frame || !frame.contentWindow) return;
+    var theme = doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+  };
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () { window.setTimeout(postTheme, 80); });
+  }
+  if (holder) {
+    var GKEYS = ['repo', 'repo-id', 'category', 'category-id', 'mapping', 'strict',
+      'reactions-enabled', 'emit-metadata', 'input-position', 'lang', 'loading'];
+    var inject = function () {
+      if (holder.getAttribute('data-loaded')) return;
+      holder.setAttribute('data-loaded', '1');
+      var s = doc.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      s.setAttribute('crossorigin', 'anonymous');
+      s.setAttribute('data-theme', doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      GKEYS.forEach(function (k) {
+        var v = holder.getAttribute('data-' + k);
+        if (v !== null) { s.setAttribute('data-' + k, v); }
+      });
+      holder.appendChild(s);
+    };
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://giscus.app' || !e.data || !e.data.giscus) return;
+      if (e.data.giscus.discussion) { postTheme(); }
+    });
+    if ('IntersectionObserver' in window) {
+      var gio = new window.IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { gio.disconnect(); inject(); }
+        });
+      }, { rootMargin: '600px 0px' });
+      gio.observe(holder);
+    } else {
+      inject();
+    }
   }
 
   /* ── 해마다 바뀌는 것 ──────────────────────────────────── */

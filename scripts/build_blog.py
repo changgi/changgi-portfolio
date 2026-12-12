@@ -47,6 +47,18 @@ CATS = {
 }
 CAT_ORDER = ["architecture", "agents", "publicax", "cloud"]
 
+# giscus — GitHub Discussions 백엔드 (2026-12-12 설정 확인)
+#   저장소 Discussions 켜짐, 카테고리 'Blog Comments'(Announcement, 💬) 생성 완료
+GISCUS = {
+    "repo": "changgi/changgi-portfolio",
+    "repo_id": "R_kgDOWGg2yw",
+    "category": "Blog Comments",
+    "category_id": "DIC_kwDOWGg2y84DNQrt",
+    "mapping": "pathname",
+    "reactions": "1",
+    "category_url": "https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments",
+}
+
 UI = {
     "ko": {
         "home": "기록과 추론 — 홈",
@@ -64,6 +76,12 @@ UI = {
         "author_bio": "공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.",
         "readtime": "분 소요", "back": "블로그 홈", "portfolio": "포트폴리오",
         "blog_name": "기록과 추론",
+        "comments_title": "댓글과 리액션",
+        "comments_intro": "GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.",
+        "comments_open": "GitHub Discussions에서 보기",
+        "comments_note": "댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다.",
+        "comments_noscript": "댓글 창은 브라우저의 자바스크립트를 켜야 열립니다.",
+        "built_post": "직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.",
     },
     "en": {
         "home": "Records & Reasoning — home",
@@ -81,6 +99,12 @@ UI = {
         "author_bio": "Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.",
         "readtime": " min read", "back": "Blog home", "portfolio": "Portfolio",
         "blog_name": "Records & Reasoning",
+        "comments_title": "Comments &amp; reactions",
+        "comments_intro": "Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.",
+        "comments_open": "Open on GitHub Discussions",
+        "comments_note": "Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them.",
+        "comments_noscript": "The comment box needs JavaScript in the browser.",
+        "built_post": "Hand-built static site — only the comments load from GitHub Discussions.",
     },
 }
 
@@ -117,7 +141,29 @@ def header(lang: str, blog_prefix: str, root_prefix: str, active: str, pair_href
 </header>"""
 
 
-def footer(lang: str, blog_prefix: str, root_prefix: str) -> str:
+def comments_block(lang: str) -> str:
+    """글 하단 댓글 구역 — 실제 iframe 은 blog.js 가 스크롤에 닿을 때 끼운다."""
+    u = UI[lang]
+    g = GISCUS
+    return f"""      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">{u['comments_title']}</h2>
+          <p class="comments__intro">{u['comments_intro']}</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="{g['repo']}" data-repo-id="{g['repo_id']}"
+          data-category="{g['category']}" data-category-id="{g['category_id']}"
+          data-mapping="{g['mapping']}" data-strict="0"
+          data-reactions-enabled="{g['reactions']}" data-emit-metadata="0"
+          data-input-position="top" data-theme="light" data-lang="{lang}"
+          data-loading="lazy">
+          <noscript><p class="comments__note">{u['comments_noscript']} <a href="{g['category_url']}" rel="noopener">{u['comments_open']}</a></p></noscript>
+        </div>
+        <p class="comments__note">{u['comments_note']} <a href="{g['category_url']}" rel="noopener">{u['comments_open']}</a></p>
+      </section>"""
+
+
+def footer(lang: str, blog_prefix: str, root_prefix: str, with_comments: bool = False) -> str:
     u = UI[lang]
     mark = "기록과 추론" if lang == "ko" else "Records &amp; Reasoning"
     return f"""<footer class="foot">
@@ -136,7 +182,7 @@ def footer(lang: str, blog_prefix: str, root_prefix: str) -> str:
     </div>
     <div class="foot__legal">
       <span>{u['rights']}</span>
-      <span>{u['built']}</span>
+      <span>{u['built_post'] if with_comments else u['built']}</span>
     </div>
   </div>
 </footer>
@@ -398,11 +444,12 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
         </div>
       </section>
       {nav_html}
+{comments_block(lang)}
     </div>
   </div>
 </main>
 
-{footer(lang, blog_prefix, root_prefix)}
+{footer(lang, blog_prefix, root_prefix, with_comments=True)}
 </body>
 </html>
 """

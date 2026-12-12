@@ -17,7 +17,7 @@ blog/
 ├── linkedin/<slug>.md    LinkedIn 포스트 초안 (스크립트 생성)
 ├── linkedin-history.json 초안·게시 이력
 ├── og/*.png              1200×627 공유 카드
-├── blog.css · blog.js    두 언어가 함께 쓰는 스타일·동작 (외부 요청 0)
+├── blog.css · blog.js    두 언어가 함께 쓰는 스타일·동작 (평소 외부 요청 0, 댓글 구역만 giscus)
 └── scripts/              (저장소 루트 scripts/ 참고)
 ```
 
@@ -79,6 +79,34 @@ python3 scripts/publish-and-share-linkedin.py   # 새 영문 글의 LinkedIn 초
 LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_visual.py
 python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new-post.html --strict
 ```
+
+## 댓글 (giscus · GitHub Discussions)
+
+글 하단의 `댓글과 리액션` 구역은 [giscus](https://giscus.app) 로 GitHub Discussions 에 붙습니다.
+정적 HTML 에는 설정값만 두고, 실제 `client.js` 는 `blog.js` 가 그 구역에 스크롤이 닿을 때
+(`IntersectionObserver`, rootMargin 600px) 한 번만 끼웁니다. 그래서 글을 처음 열 때는 외부 요청이 없고,
+댓글이 보이는 자리에서만 giscus·GitHub 이 호출됩니다.
+
+| 항목 | 값 |
+| --- | --- |
+| 저장소 | `changgi/changgi-portfolio` (public, Discussions 켜짐) |
+| repoId | `R_kgDOWGg2yw` |
+| 카테고리 | `Blog Comments` (Announcement 형식, 💬) |
+| categoryId | `DIC_kwDOWGg2y84DNQrt` |
+| 매핑 | `data-mapping="pathname"` — 국문 `/blog/posts/x.html` 과 영문 `/blog/en/posts/x.html` 이 각각 별 토론 |
+| 리액션 | `data-reactions-enabled="1"` |
+| 언어 | 글의 `lang` 그대로 (`ko` / `en`) |
+| 테마 | 라이트/다크 토글에 맞춰 `postMessage({giscus:{setConfig:{theme}}})` 로 동기화 |
+
+- 값은 `scripts/build_blog.py` 의 `GISCUS` 상수 한 곳에만 있습니다. 저장소·카테고리를 바꾸면 그곳만 고칩니다.
+- **giscus GitHub App 이 저장소에 설치돼 있어야 댓글 상자가 뜹니다.** 설치: https://github.com/apps/giscus →
+  계정 `changgi` → Only select repositories 에서 `changgi-portfolio` 만 선택.
+  미설치 상태에서는 iframe 에 `giscus is not installed on this repository` 라는 오류 문구가 뜹니다
+  (2026-12-12 확인: Discussions 는 켜짐, 앱은 미설치).
+- 댓글은 이 사이트가 아니라 Discussions 에 저장됩니다. 글 하단 문구가 그 사실을 밝히고,
+  Discussions 카테고리로 가는 링크를 함께 둡니다(스크립트가 꺼진 브라우저의 `<noscript>` 포함).
+- 검사: `LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_comments.py`
+  (지연 로드 → 스크롤 후 iframe 생성 → iframe 안 문구 확인, 스크린샷 `.tmp-blog-shots/comments-*.png`).
 
 ## 규칙
 
