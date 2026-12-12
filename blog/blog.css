@@ -369,7 +369,7 @@ html[lang="ko"] .toc__title{letter-spacing:.02em;text-transform:none;font-family
 .track{margin-top:2.6rem;border-top:1px solid var(--ink);padding-top:1rem}
 .track__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:.6rem}
 .track__head h2{font-family:var(--serif);font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
-.track__head p{font-size:.92rem;color:var(--muted)}
+.track__head p{font-size:1rem;color:var(--muted)}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:5.4rem minmax(0,1fr) 8rem;gap:.9rem;padding:.95rem 0;border-bottom:1px solid var(--line);align-items:start}
 .row__date{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:.35rem}
