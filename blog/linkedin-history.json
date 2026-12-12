@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updated": "2026-12-12T09:32:39+09:00",
+  "updated": "2026-12-12T09:40:12+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
       "title": "Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html",
       "file": "blog/linkedin/harness-engineering-agentic-ai.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-12T09:28:44+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-12T09:40:12+09:00",
+      "linkedin_url": "https://www.linkedin.com/posts/changgi-song-b2914466_aiagents-harnessengineering-mcp-share-7537314958846386176-eceY/",
       "chars": 1043
     },
     {
@@ -18,10 +18,10 @@
       "title": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html",
       "file": "blog/linkedin/zero-leak-mcp-architecture.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-12T09:28:44+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-12T09:40:12+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7537314365855678465/",
       "chars": 1191
     }
   ]
