@@ -76,7 +76,7 @@ CNAME                      changgi.archives.ai.kr
 - **223번째 전시 `lecture-qna-kakao`** — 강연 실시간 Q&A(카톡 스킬 API + 웹 보드, https://qna.archives.ai.kr/). `hub/catalog.json`·`hub-nav.js`·`hub/index.html`(218 → 223)까지 같은 번호로 맞췄습니다. 의뢰 절 아래에 `#qna` 블록을 새로 걸었습니다.
 - **오늘의 실적 등재** — `@archive100` 카톡 챗봇 v1.3.0(쉬운 말투 개편, 운영 실측 4,574건 0실패·평균 0.202초), 국·영문 블로그 + giscus 댓글, 아마존 KDP 영문 2종 **유료 판매 2부·누적 로열티 USD 2.80**(12.10, 반품 0), **Frontier Security Hackathon 2027 참가 확정**(2027-01-16~18 KST)을 `#books`·`#submissions`·MVP 트래커 ⑤ 공모전·해커톤에 넣었습니다.
 - **검증** — 전시장 **223/223 HTTP 200**(카탈로그 223주소 스크립트 실측, `reports/live-sweep-223-20261212.json`), `blog --check` 한글 잔존 0·깨진 링크 0.
-- **감사** — `ui-craft`(정적) 9면 **core 6/6 · ext 9/9 · 100.0 A+**, 실브라우저 `design-17` **13개 주소 전부 100.0 A+ · P0 게이트 4/4 통과**(지수·갤러리·허브 KO/EN, 블로그 지수·트래커·글 KO/EN, 책·특별전·공공AX). 리포트 `reports/design-17-final-1212/`.
+- **감사** — `ui-craft`(정적) 12면 **core 6/6 · ext 9/9 · 100.0 A+**, 실브라우저 `design-17` **13개 주소 전부 100.0 A+ · P0 게이트 4/4 통과**(지수·갤러리·허브 KO/EN, 블로그 지수·트래커·글 KO/EN, 책·특별전·공공AX). 리포트 `reports/design-17-final-1212/`.
   - 블로그를 100.0으로 올린 수정: 본문 13.1px → 16px, 행 제목 `h3`화(h1>h2>h3), 행 링크 44px 터치 영역, 작은 컨트롤(브레드크럼·복사·작성자·댓글 링크·검색창) 44px, reduced-motion을 `animation:none`/`transition:none`으로 실제 차단, 공유 카드 1200×630.
 - **스크린샷** — 데스크톱 1920·모바일 390: `deliverables/portfolio-1212/`(지수·자격 카드·Q&A·223번째 카드·트래커 KO/EN).
 
