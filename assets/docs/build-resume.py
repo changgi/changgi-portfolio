@@ -61,8 +61,8 @@ ML = MR = 40
 CW = W - ML - MR
 TOP = H - 36
 BOTTOM = 30
-DATE_DOT = "2026.12.12"
-DATE_WORD = "2026-12-12"
+DATE_DOT = "2026.12.13"
+DATE_WORD = "2026-12-13"
 
 
 def sw(t, f, s):
@@ -309,6 +309,13 @@ EDUCATION = [
 ]
 
 PRESS_ALL = [
+    ("2026.12.13",
+     "제1회 매경 AladdinX AI 창업경진대회 — 대기 196번째 접수",
+     "First Maeil AladdinX AI Startup Competition — waitlisted, 196th",
+     "매일경제신문 주최·고투엑스(GotoX) 주관. 선착순 1,000명 정원이 마감돼 정식 참가가 아닌 대기자로 접수(196번째)했습니다. 공모 부문은 업무·생활 자동화 앱, 제출 아이디어는 공공기관 기록물의 보존기간·처분 판정과 정리·이관 서식 자동화입니다. 자리가 생기면 대기 순번대로 이메일·문자로 안내됩니다.",
+     "Hosted by Maeil Business Newspaper and run by GotoX. The 1,000 first-come places had closed, so this is a waitlist place, 196th in line, not an entry. Category: work and life automation — judging retention periods and disposal for public records and generating the forms to arrange and transfer them.",
+     [("대회 사이트", "https://challenge.aladdinx.app/"),
+      ("알립니다", "https://www.mk.co.kr/news/notice/12229119")]),
     ("2026.10.09",
      "한강버스 AI 영상 공모전 출품 — 《강 위의 하루 (나는 당신을 기억하고 싶습니다)》",
      "Hangang Bus AI Film Competition — “A Day on the River (I Want to Remember You)”",
@@ -468,7 +475,7 @@ PRINCIPLES_EN = "The original stays intact · no guess without evidence, confide
 
 WORKS_KO = ("공개 작품 223점 — 2026-12-12 전수 HTTP 200 확인. 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
             "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 저서 6종 12권 1,053쪽 특별전(books-exhibition)")
-WORKS_EN = ("223 public works, every address answering on 12 Dec 2026 — three records MCPs (45 tools), a zero-byte AI harness, "
+WORKS_EN = ("223 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 archive channels, 98 judging tools (121–218), four card-news and 2.5D skills (219–222), a live lecture Q&A board (223) and six books (1,053 pp.)")
 
 CRED_KO = ("AI 자격·수료 1,581건 (2026.12.09–12) — Microsoft Learn 배지 1,552(트로피 403 · 성취 1,955 · 2,235,100 / 3,118,199 XP · 수준 18) · AWS Skill Builder 10 · Google Skills 8 · "
@@ -508,7 +515,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-12 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 반영",
+            "2026-12-13 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 + 매경 AladdinX 창업경진대회 대기 접수 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -607,8 +614,8 @@ def build_onepage(path, en):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     ry -= 2
-    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 공공AX UC137 발제 제안(2026.12.18 · 미선정)",
-                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · public AX UC137 talk proposal (18 Dec 2026, not selected)"), "KR", 6.6, colw):
+    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 공공AX UC137 발제 제안(미선정) · 매경 AladdinX 창업경진대회 대기 196번째",
+                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · public AX UC137 proposal (not selected) · Maeil AladdinX contest, waitlisted 196th"), "KR", 6.6, colw):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     left_end = ry
@@ -686,19 +693,19 @@ def build_onepage(path, en):
     d.y -= 9 if en else 11
     for ln in wrap(SKILLS_KO if not en else SKILLS_EN, "KR", 7.0, CW):
         d.text(ln, x0, d.y, "KR", 7.0, BODY)
-        d.y -= 9.0 if en else 9.2
-    d.y -= 1
+        d.y -= 8.4 if en else 9.2
+    d.y -= 0
     d.text(L("공개 작업", "PUBLIC WORK"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
     d.y -= 7 if en else 10
     for ln in wrap(WORKS_KO if not en else WORKS_EN, "KR", 6.9, CW):
         d.text(ln, x0, d.y, "KR", 6.9, SOFT)
-        d.y -= 8.8 if en else 9.0
-    d.y -= 1
+        d.y -= 8.4 if en else 9.0
+    d.y -= 0
     d.text(L("원칙", "PRINCIPLES"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
-    d.y -= 10
+    d.y -= 8.6 if en else 10
     for ln in wrap(PRINCIPLES_KO if not en else PRINCIPLES_EN, "KR", 7.0, CW):
         d.text(ln, x0, d.y, "KR", 7.0, MUTED)
-        d.y -= 9.2
+        d.y -= 8.6 if en else 9.2
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
@@ -744,7 +751,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-12 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 + 학술·강연·보도 기록 반영",
+            "2026-12-13 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1115,7 +1122,7 @@ def build_career(path, en):
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
                      "저서 쪽수는 2026-12-11 압화 장식 개정판 10권 886쪽과 시집 2권 167쪽을 합한 1,053쪽 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 12 Dec 2026. "
+                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 13 Dec 2026. "
                      "Papers, talks and press link to DBpia, dCollection, ministry, Seoul archives and newsroom originals. "
                      "Book pages add the poetry collection to the 11 Dec 2026 editions — 1,053 in all. Internal document numbers, names and access details are left out. Works: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
@@ -1163,10 +1170,10 @@ def verify(doc_obj):
 def main():
     OUT_DOCS.mkdir(parents=True, exist_ok=True)
     jobs = [
-        ("assets/송창기_이력서_20261212.pdf", build_onepage, False),
-        ("assets/docs/song-changgi-resume-20261212-en.pdf", build_onepage, True),
-        ("assets/docs/송창기_경력기술서_20261212.pdf", build_career, False),
-        ("assets/docs/song-changgi-career-record-20261212-en.pdf", build_career, True),
+        ("assets/송창기_이력서_20261213.pdf", build_onepage, False),
+        ("assets/docs/song-changgi-resume-20261213-en.pdf", build_onepage, True),
+        ("assets/docs/송창기_경력기술서_20261213.pdf", build_career, False),
+        ("assets/docs/song-changgi-career-record-20261213-en.pdf", build_career, True),
     ]
     for rel, fn, en in jobs:
         p = REPO / rel
@@ -1179,19 +1186,23 @@ def main():
     # 옛 링크 호환 — 2026-12-04·12-09에 나눈 주소에는 같은 최신판을 둔다(바이트 동일).
     import shutil
     COMPAT_PDF = [
-        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261212.pdf"),
-        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261212-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261212.pdf"),
-        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261212-en.pdf"),
-        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261212.pdf"),
-        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261212.pdf"),
-        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261212-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261212-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261212.pdf"),
-        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261212.pdf"),
-        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261212-en.pdf"),
-        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261212-en.pdf"),
-        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261212.pdf"),
+        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261213.pdf"),
+        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261213-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261213.pdf"),
+        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261213-en.pdf"),
+        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261213.pdf"),
+        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261213-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261213.pdf"),
+        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261213-en.pdf"),
+        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261213.pdf"),
+        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261213.pdf"),
+        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261213-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261213-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261213.pdf"),
+        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261213.pdf"),
+        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261213-en.pdf"),
+        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261213-en.pdf"),
+        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261213.pdf"),
     ]
     for dst, src in COMPAT_PDF:
         shutil.copyfile(REPO / src, REPO / dst)
@@ -1200,18 +1211,20 @@ def main():
     im = PILImage.open(PROFILE).convert("RGB")
     im = im.resize((700, 875), PILImage.LANCZOS)
     im.save(OUT / "img" / "profile-bw.jpg", format="JPEG", quality=86, optimize=True)
-    for rel, en in [("assets/docs/송창기_경력기술서_20261212.doc", False),
-                    ("assets/docs/song-changgi-career-record-20261212-en.doc", True)]:
+    for rel, en in [("assets/docs/송창기_경력기술서_20261213.doc", False),
+                    ("assets/docs/song-changgi-career-record-20261213-en.doc", True)]:
         n = build_doc_html(REPO / rel, en)
         print(f"{rel} — {n:,}B")
-    for dst, src in [("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261212.doc"),
-                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261212-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261212.doc"),
-                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261212.doc"),
+    for dst, src in [("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261213.doc"),
+                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261213-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261213.doc"),
+                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261213-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261213.doc"),
+                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261213.doc"),
                      ("assets/docs/song-changgi-career-record-20261210-en.doc",
-                      "assets/docs/song-changgi-career-record-20261212-en.doc"),
+                      "assets/docs/song-changgi-career-record-20261213-en.doc"),
                      ("assets/docs/song-changgi-career-record-20261209-en.doc",
-                      "assets/docs/song-changgi-career-record-20261212-en.doc")]:
+                      "assets/docs/song-changgi-career-record-20261213-en.doc")]:
         shutil.copyfile(REPO / src, REPO / dst)
         print(dst, "— 최신판 사본")
 
@@ -1353,7 +1366,7 @@ def build_doc_html(path, en):
 
     g.append('<p class="note">' + L(
         "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-11 압화 장식 개정판 10권 886쪽과 시집 2권 167쪽을 합한 1,053쪽 기준입니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 12 Dec 2026. Book pages add the poetry collection to the 11 Dec 2026 editions — 1,053 in all. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 13 Dec 2026. Book pages add the poetry collection to the 11 Dec 2026 editions — 1,053 in all. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
     g.append('</div></body></html>')
     data = "\ufeff" + "".join(g)
     path.write_text(data, encoding="utf-8")
