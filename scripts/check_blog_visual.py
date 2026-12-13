@@ -30,12 +30,16 @@ PAGES = [
     ("ko-harness", "/blog/posts/harness-engineering-agentic-ai.html"),
     ("ko-retention", "/blog/posts/retention-disposition-engine.html"),
     ("ko-lacuna", "/blog/posts/lacuna-hypothesis-layer.html"),
+    ("ko-lecture-sync", "/blog/posts/live-lecture-sync.html"),
+    ("ko-lawdiff", "/blog/posts/law-semantic-diff.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
     ("en-harness", "/blog/en/posts/harness-engineering-agentic-ai.html"),
     ("en-retention", "/blog/en/posts/retention-disposition-engine.html"),
     ("en-lacuna", "/blog/en/posts/lacuna-hypothesis-layer.html"),
+    ("en-lecture-sync", "/blog/en/posts/live-lecture-sync.html"),
+    ("en-lawdiff", "/blog/en/posts/law-semantic-diff.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

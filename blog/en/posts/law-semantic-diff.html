@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed — Records & Reasoning</title>
+<meta name="description" content="Raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. We moved that question off sample data and onto formal predicates checked by Z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. Also what an unsat answer actually proves.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/law-semantic-diff.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed">
+<meta property="og:description" content="Raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. We moved that question off sample data and onto formal predicates checked by Z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. Also what an unsat answer actually proves.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/lawdiff-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:section" content="Public AX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed">
+<meta name="twitter:description" content="Raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. We moved that question off sample data and onto formal predicates checked by Z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. Also what an unsat answer actually proves.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/lawdiff-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed", "description": "Raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. We moved that question off sample data and onto formal predicates checked by Z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. Also what an unsat answer actually proves.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html", "image": "https://changgi.archives.ai.kr/blog/og/lawdiff-en.png", "keywords": "Z3, formal verification, regulation change, records management, SMT", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/law-semantic-diff.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Public AX</span>
+      </nav>
+      <h1>What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed</h1>
+      <p class="article__dek">The hard part of amendment impact analysis is not producing an answer. It is not knowing which blind spot the sample never covered. Once the predicate is data and the set of diverging inputs is checked by an SMT solver, counterexamples are computed and equivalence is proved.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 14, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>9 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Public AX</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Z3</span><span class="tagline">formal verification</span><span class="tagline">regulation change</span><span class="tagline">records management</span><span class="tagline">SMT</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">Preparing a training session for the Financial Intelligence Unit in December 2026, one sentence kept coming back. &ldquo;Transactions at or above the threshold shall be reported.&rdquo; In the rulebook it is a single line. On top of that line stand sixteen detection rules, and when the threshold moves from ten million won to twenty million, <strong>nobody can say in one breath which rule stops firing on which transaction.</strong></p>
+<p>The method until now was sampling. Run a few real records, look at the output, conclude it is probably fine. What the sample happens to contain is visible; what it does not contain is invisible. In amendment analysis the dangerous thing is not a wrong answer — it is <strong>a question nobody asked</strong>.</p>
+<p>So we moved the regulation out of code and into <strong>formal predicates</strong>, then compared the predicate before and after an amendment with an SMT solver. The tool is called <code>law-semantic-diff</code>. Its origin is the public project <code>serithemage/law-semantic-diff</code> (Apache-2.0); we ported the idea to three of our own rule sets.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">The premise</div>
+<p>This is <strong>not a legal adviser.</strong> Interpreting the wording of a statute — &ldquo;reasonable grounds&rdquo;, &ldquo;substantial cause&rdquo; — is a human task. The tool answers exactly one question: <strong>&ldquo;if the threshold changes this way, does an input exist where the verdict differs?&rdquo;</strong> The answer is either <em>yes, here is an example</em> or <em>no, and that is proved</em>. Both are mechanically checkable.</p>
+</aside>
+<h2 id="three-verdicts-one-formula"><span class="num">01</span>Three verdicts, one formula</h2>
+<p>Call the predicate before the amendment <code>old</code> and after it <code>new</code>. The set of inputs where the verdict differs is:</p>
+<div class="code"><div class="code__bar"><span class="fname">set of diverging inputs</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>(old ∧ ¬new) ∨ (new ∧ ¬old)
+</code></pre></div>
+<p>If that formula is satisfiable, an input exists and it is a counterexample. If it is unsatisfiable, that is a <strong>proof that no diverging input exists</strong>. A third branch follows from checking each predicate alone: a predicate that cannot fire anywhere in its domain is a <strong>dead rule</strong>, usually created by carrying a threshold over incorrectly.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verdict changed</strong></td>
+<td>An input exists where firing flips between versions</td>
+<td>Z3 <code>sat</code> plus a boundary counterexample</td>
+</tr>
+<tr>
+<td><strong>Provably equivalent</strong></td>
+<td>No such input exists</td>
+<td>Z3 <code>unsat</code> — a proof of absence</td>
+</tr>
+<tr>
+<td><strong>Needs review</strong></td>
+<td>One predicate cannot fire inside its domain (dead rule)</td>
+<td>Single-predicate <code>unsat</code></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The third branch has saved me most often. Hand-written thresholds create contradictions quietly. A predicate such as &ldquo;at least 30 years and less than 20 years&rdquo; fires on nothing. Such a rule does not fail a test. <strong>It simply catches nothing, while looking healthy.</strong></p>
+<h2 id="the-predicate-is-data-not-code"><span class="num">02</span>The predicate is data, not code</h2>
+<p>A spec file is JSON. Each rule carries one predicate line, its variable domains, and names for thresholds.</p>
+<div class="code"><div class="code__bar"><span class="fname">spec.example.json (excerpt)</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
+  &quot;defaults&quot;: { &quot;min_age&quot;: 18, &quot;report_threshold&quot;: 1000000 },
+  &quot;vars&quot;: {
+    &quot;age&quot;:    { &quot;type&quot;: &quot;int&quot;, &quot;min&quot;: 15, &quot;max&quot;: 30, &quot;unit&quot;: &quot;years&quot; },
+    &quot;income&quot;: { &quot;type&quot;: &quot;int&quot;, &quot;min&quot;: 0, &quot;max&quot;: 5000000, &quot;unit&quot;: &quot;won&quot; }
+  },
+  &quot;rules&quot;: [{
+    &quot;id&quot;: &quot;R_ELIGIBLE&quot;, &quot;name&quot;: &quot;Grant eligibility&quot;,
+    &quot;vars&quot;: [&quot;age&quot;, &quot;income&quot;, &quot;years_resident&quot;],
+    &quot;predicate&quot;: &quot;age &gt;= min_age and income &lt;= max_income and years_resident &gt;= min_years_resident&quot;,
+    &quot;laws&quot;: [&quot;Hypothetical Welfare Act, Article 5&quot;]
+  }]
+}
+</code></pre></div>
+<p>What matters is <strong>how the predicate is evaluated.</strong> It is parsed with Python&rsquo;s <code>ast</code>, and only a whitelist of node types is interpreted — boolean operators, comparisons, arithmetic. An unknown name raises immediately. A spec file cannot become code; it cannot import a module, because the interpreter has no branch that would reach one.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/z3_diff.py — predicate evaluation</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>if isinstance(node, ast.Name):
+    if node.id in consts:            # threshold name -&gt; constant
+        return consts[node.id]
+    if node.id in env:               # variable -&gt; z3 constant
+        return num(env[node.id])
+    raise KeyError(f&quot;predicate uses an unknown name: {node.id}&quot;)
+raise ValueError(f&quot;unsupported syntax: {type(node).__name__}&quot;)
+</code></pre></div>
+<p>The decision body itself is short: check for dead rules, ask the solver whether a diverging input exists, and if it does, pick counterexamples from a boundary grid.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/z3_diff.py — shape: Korean string literals translated for this article, logic unchanged</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>def satisfiable(f):
+    s = Solver(); s.add(*dom); s.add(f)
+    return s.check() == sat
+
+res[&quot;fireable_old&quot;] = satisfiable(old_f)
+res[&quot;fireable_new&quot;] = satisfiable(new_f)
+if not res[&quot;fireable_old&quot;] or not res[&quot;fireable_new&quot;]:
+    res[&quot;verdict&quot;] = &quot;needs review&quot;        # dead rule
+    return res
+
+s = Solver(); s.add(*dom)
+s.add(Or(And(old_f, Not(new_f)), And(new_f, Not(old_f))))
+if s.check() != sat:
+    res[&quot;verdict&quot;] = &quot;provably equivalent&quot;  # proof of no counterexample
+    return res
+res[&quot;verdict&quot;] = &quot;verdict changed&quot;          # counterexample from the boundary grid
+</code></pre></div>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="Diagram: the pre-amendment and post-amendment predicates are given to Z3. If a diverging input is satisfiable the verdict is a change with a boundary counterexample; if unsatisfiable it is a proof of equivalence; if one predicate cannot fire it is a dead rule. The lower half shows the monitored range moving when a reporting threshold rises from ten million to twenty million won, leaving nine to ten million won unmonitored.">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a5715"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans KR, sans-serif" font-size="13">
+    <rect x="20" y="20" width="860" height="430" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="40" y="48" font-size="12" letter-spacing="2" fill="#8a5715">PREDICATE → SMT → THREE VERDICTS</text>
+
+    <rect x="40" y="70" width="150" height="54" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="54" y="94" font-weight="600">Before</text>
+    <text x="54" y="114" font-size="12" fill="#6d6455">old (JSON)</text>
+
+    <rect x="40" y="140" width="150" height="54" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="54" y="164" font-weight="600">After</text>
+    <text x="54" y="184" font-size="12" fill="#6d6455">new (values replaced)</text>
+
+    <rect x="230" y="90" width="200" height="84" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="244" y="114" font-weight="600" fill="#1d6444">Diverging inputs</text>
+    <text x="244" y="136" font-size="12" fill="#3c362b">(old ∧ ¬new) ∨</text>
+    <text x="244" y="154" font-size="12" fill="#3c362b">(new ∧ ¬old)</text>
+    <text x="244" y="168" font-size="11" fill="#6d6455">deterministic boundary grid</text>
+
+    <rect x="470" y="58" width="390" height="60" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="484" y="80" font-weight="600">Verdict changed — sat</text>
+    <text x="484" y="100" font-size="12" fill="#6d6455">9,000,000 won, twice: alert before, normal after</text>
+
+    <rect x="470" y="128" width="390" height="60" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="484" y="150" font-weight="600" fill="#1d6444">Provably equivalent — unsat</text>
+    <text x="484" y="170" font-size="12" fill="#3c362b">no diverging input exists: a proof, not a sample</text>
+
+    <rect x="470" y="198" width="390" height="60" fill="#f6e6e2" stroke="#8f4232"/>
+    <text x="484" y="220" font-weight="600" fill="#8f4232">Needs review — predicate alone unsat</text>
+    <text x="484" y="240" font-size="12" fill="#3c362b">dead rule: tests pass, nothing is ever caught</text>
+
+    <path d="M190 97 H228" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar4)"/>
+    <path d="M190 167 H210 V132 H228" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar4)"/>
+    <path d="M430 110 H468" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar4)"/>
+    <path d="M430 130 H450 V158 H468" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar4)"/>
+    <path d="M430 150 H450 V228 H468" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#ar4)"/>
+
+    <text x="40" y="300" font-size="12" letter-spacing="2" fill="#8a5715">REPORTING THRESHOLD 10M → 20M: THE WATCHED RANGE MOVES RIGHT</text>
+
+    <text x="40" y="331" font-size="12" fill="#3c362b">Before</text>
+    <rect x="110" y="316" width="750" height="22" fill="#e9e2d3" stroke="#d3c6ae"/>
+    <rect x="360" y="316" width="500" height="22" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="372" y="331" font-size="11" fill="#1d6444">alert · reportable</text>
+
+    <text x="40" y="361" font-size="12" fill="#3c362b">After</text>
+    <rect x="110" y="346" width="750" height="22" fill="#e9e2d3" stroke="#d3c6ae"/>
+    <rect x="360" y="346" width="250" height="22" fill="#f6e6e2" stroke="#8f4232"/>
+    <text x="372" y="361" font-size="11" fill="#8f4232">unwatched</text>
+    <rect x="610" y="346" width="250" height="22" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="622" y="361" font-size="11" fill="#1d6444">alert</text>
+
+    <text x="110" y="386" font-size="11" fill="#6d6455" text-anchor="middle">0</text>
+    <text x="360" y="386" font-size="11" fill="#6d6455" text-anchor="middle">10M</text>
+    <text x="610" y="386" font-size="11" fill="#6d6455" text-anchor="middle">20M</text>
+    <text x="845" y="386" font-size="11" fill="#6d6455" text-anchor="middle">30M won</text>
+
+    <text x="40" y="410" font-size="12" fill="#8f4232">The whole 10M to 20M stretch leaves the watched range — two transfers of 9M are normal now (gap)</text>
+    <text x="40" y="432" font-size="12" fill="#1d6444">Two transfers of 18M aimed at the new threshold are caught instead (newly caught)</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The three verdicts, and the monitored range that actually moves when a threshold rises. The solver decides satisfiability; the counterexample is then taken deterministically from the boundary grid.</figcaption></figure>
+
+<h2 id="measurement-one-sixteen-detection-rules-five-amendments"><span class="num">03</span>Measurement one: sixteen detection rules, five amendments</h2>
+<p>The first port was the Financial Intelligence Unit harness. Rules R1 through R13 became sixteen predicates (some rules have variants), and we ran five hypothetical amendments. These are today&rsquo;s results.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Amendment</th>
+<th style="text-align: right;">Changed</th>
+<th style="text-align: right;">Equivalent</th>
+<th style="text-align: right;">Needs review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctr_20m</code> — CTR threshold 10M to 20M won</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>split_tighten</code> — structuring detection 30 min / 3 times to 15 min / 4 times</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>near_ctr_ratio_95</code> — near-threshold ratio 90% to 95%</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>travel_rule_500k</code> — crypto transfer data threshold 1M to 500K won</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>no_change</code> — control, values untouched</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The last row is the safety rail. <strong>An amendment that changes nothing must produce zero changes.</strong> If the control row is not zero, the tool is measuring noise rather than values.</p>
+<p>The three counterexamples for <code>ctr_20m</code> came out like this.</p>
+<div class="code"><div class="code__bar"><span class="fname">output — ctr_20m</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>[verdict changed] R4_CTR_THRESHOLD_HUGGING — splitting just under the CTR threshold
+   example 1: 9,000,000 won, 2 occurrences
+     alert before -&gt; normal after   (detection gap)
+   example 2: 18,000,000 won, 2 occurrences
+     normal before -&gt; alert after   (newly caught)
+   example 3: 9,999,999 won, 2 occurrences
+     alert before -&gt; normal after   (detection gap)
+</code></pre></div>
+<p>Had these numbers come from a sample, it would have been luck. Here they come from <strong>the boundary.</strong> The generator walks the threshold itself, then ±1, then ±10,000 won, then the edge of the domain. That is why 9,000,000 (ninety percent of the old threshold), 9,999,999 (one won below it) and 18,000,000 (ninety percent of the new one) appear in the same answer. Hitting all three at once with a handful of records is not realistic.</p>
+<p><code>travel_rule_500k</code> moves the other way. Halving the threshold newly catches a single transfer of 500,000 won and one of 990,000. Tightening a rule shrinks detection and loosening it grows detection — the intuition becomes a number.</p>
+<p>The repository&rsquo;s regression suite passed <strong>74 of 74</strong> with zero failures. It includes the predicate whitelist, the control amendments, determinism, a static zero-network check, graph freshness, and a check that the browser demo&rsquo;s embedded data still matches its source files.</p>
+<h2 id="measurement-two-three-disposition-verdicts-four-amendments"><span class="num">04</span>Measurement two: three disposition verdicts, four amendments</h2>
+<p>The second port is a records disposition tool. Its verdicts are three — transfer to the national archive, appraisal review, or hold — standing on retention periods, fifty-one statutory minimum criteria, permanent and semi-permanent status, classified status, and decree supplementary provisions.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Amendment</th>
+<th style="text-align: right;">Changed</th>
+<th style="text-align: right;">Equivalent</th>
+<th style="text-align: right;">Needs review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>legal_min_up</code> — statutory minimum floor 1 year to 10 years</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>long_20y</code> — transfer threshold 30 years to 20 years</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>classified_release</code> — remove automatic hold on classified records (danger control)</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>no_change</code> — control</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The counterexamples for <code>long_20y</code> read as operational sentences.</p>
+<div class="code"><div class="code__bar"><span class="fname">output — long_20y</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>[verdict changed] D1_TRANSFER — transfer to the national archive
+   example 1: retention 20 years, statutory minimum 1 year,
+              not permanent, not semi-permanent, not classified
+     not eligible before -&gt; eligible after
+[verdict changed] D3_REVIEW — appraisal review, disposal or retention re-set
+   example 1: (the same record)
+     eligible before -&gt; not eligible after
+</code></pre></div>
+<p>A record with a twenty-year retention used to go to appraisal review, which in practice means a disposal discussion. Lower the transfer threshold to twenty years and it becomes a transfer candidate. <strong>That means more volume and a longer transfer schedule.</strong> The same computation also shows what is unaffected — thirty-year, semi-permanent and permanent records do not move. Knowing the unaffected side is more useful in practice than knowing only the affected one.</p>
+<p><code>classified_release</code> is a deliberate <strong>danger control</strong>. Remove the automatic hold on classified records and exactly one verdict changes. If the tool cannot register a risky amendment as risky, it is not a safety check with a calculator attached; it is just a calculator.</p>
+<h2 id="determinism-same-amendment-same-counterexample"><span class="num">05</span>Determinism: same amendment, same counterexample</h2>
+<p>To use these results as an audit log, the same input must produce the same output. Taking Z3&rsquo;s model directly as the counterexample does not do that — the chosen values vary between runs. So the solver decides only the verdict, and the <strong>counterexample is picked by walking the boundary grid deterministically.</strong></p>
+<p>Today I repeated the same run three times.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Rules and amendments</th>
+<th>Runtime (three runs)</th>
+<th>Output sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIU harness</td>
+<td>16 rules × 5 amendments</td>
+<td>0.93 s · 0.71 s · 0.62 s</td>
+<td><code>2b1a31b8cbf936f2…</code> (identical)</td>
+</tr>
+<tr>
+<td>Records disposition</td>
+<td>3 verdicts × 4 amendments</td>
+<td>0.50 s · 0.49 s · 0.47 s</td>
+<td><code>e8be17c307eb6c6d…</code> (identical)</td>
+</tr>
+<tr>
+<td>General skill (example)</td>
+<td>2 rules × 3 amendments</td>
+<td>run by the gate</td>
+<td><code>f9611e0aa7c3058b…</code> (gate step 3 compares)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Z3 5.5.0 runs as a local process. Sixteen rules against five amendments finish in under a second. The speed matters not for performance but for <strong>habit</strong>: if checking an amendment takes a second, people check it. A thirty-minute check gets run once, the night before the deadline.</p>
+<h2 id="the-citation-graph-which-rule-hangs-on-which-article"><span class="num">06</span>The citation graph: which rule hangs on which article</h2>
+<p>A verdict alone is not enough. A machine has to be able to follow &ldquo;if this article changes, which rules wobble&rdquo;. So citations are extracted with a pattern and turned into a graph. These are values rebuilt today.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th style="text-align: right;">Nodes</th>
+<th style="text-align: right;">Edges</th>
+<th>Composition</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIU harness (7 statutes, 4 regulations ↔ 16 rules)</td>
+<td style="text-align: right;"><strong>90</strong></td>
+<td style="text-align: right;"><strong>136</strong></td>
+<td>citations 73, rule links 36, cross-statute 3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Records disposition (statutes, 51 criteria ↔ 13 tools)</td>
+<td style="text-align: right;"><strong>137</strong></td>
+<td style="text-align: right;"><strong>130</strong></td>
+<td>citations 15, criteria 63</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>General skill example</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td>citations 9</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<div class="code"><div class="code__bar"><span class="fname">output — build_law_graph.py --impact</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>$ python3 scripts/build_law_graph.py --impact &quot;SFIA Article 4-2&quot;
+{
+  &quot;node&quot;: &quot;SFIA:Article 4-2&quot;,
+  &quot;rules_direct&quot;: [&quot;R12_CTR_LATE_REPORT&quot;, &quot;R1_STRUCTURING_CASH&quot;,
+                   &quot;R4_CTR_THRESHOLD_HUGGING&quot;, &quot;R5_NEAR_THRESHOLD_SINGLE&quot;],
+  &quot;rules_via_articles&quot;: [],
+  &quot;upstream_articles&quot;: [&quot;SFIA:Article 10-2&quot;, &quot;SFIA:Article 17&quot;, &quot;SFIA:Article 3&quot;, ...]
+}
+</code></pre></div>
+<p>(Output labels and article names translated for this English edition; structure and values unchanged.)</p>
+<p>One rule was kept strictly here. <strong>A citation the pattern cannot resolve is left <code>unresolved</code>, and no link is invented.</strong> Stitching unparsed citations together plausibly makes a beautiful graph and a wrong impact analysis. On the records side, the eight tools that only look things up are excluded from the graph&rsquo;s count of deciding tools — five of thirteen actually decide.</p>
+<h2 id="zero-bytes-leave-the-machine"><span class="num">07</span>Zero bytes leave the machine</h2>
+<p>These tools handle public-sector material, so Z3 is never called as an API; it runs as a local process. That the engine and the graph builder contain no networking module and no external URL is verified <strong>statically</strong>, not promised.</p>
+<div class="code"><div class="code__bar"><span class="fname">gate output — verify.sh step 5</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>step 5  zero-byte static check — no network module, no external URL
+  ok: network modules 0, external URLs 0
+</code></pre></div>
+<p>The browser demo follows the same rule. The FIU harness ships <code>semantic-diff.html</code>, which embeds the same predicates and the same boundary grid and recomputes instantly in the page. A test confirms zero external script and font references, and <code>--check</code> confirms the page&rsquo;s embedded data still matches the source files.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured — re-run 14 December 2026</div>
+<ul>
+<li>General skill gate: <strong>12 of 12</strong> unit checks, three example verdicts, determinism comparison, graph of 11 nodes and 14 edges, zero-byte check — <strong>all five gate steps passed</strong>.</li>
+<li>FIU harness: regression <strong>74 of 74</strong>, zero failures; the five amendment verdicts match the table above; graph of 90 nodes and 136 edges.</li>
+<li>Records disposition: static checks <strong>22 of 22</strong>; the four amendment verdicts match the table above; graph of 137 nodes and 130 edges.</li>
+<li>Each run repeated three times, byte-identical sha256 every time, all local, Z3 5.5.0.</li>
+</ul>
+</aside>
+<h2 id="what-this-tool-does-not-do"><span class="num">08</span>What this tool does not do</h2>
+<ul>
+<li><strong>It is not legal advice.</strong> Someone reads the article. The tool answers only what flips.</li>
+<li><strong>It does not replace the verdict.</strong> Production decisions still come from the original business code. This measures the blast radius <em>before</em> the amendment.</li>
+<li><strong>A wrong spec gives a wrong answer.</strong> If a predicate is transcribed incorrectly, Z3 computes the wrong predicate precisely. That is why the spec and the source article have to be reviewed side by side by a person.</li>
+<li><strong>It finds dead rules; it does not fix them.</strong> &ldquo;Needs review&rdquo; says a threshold is contradictory. Which side to change is a decision for the rule&rsquo;s owner.</li>
+<li><strong>Every amendment run today is hypothetical.</strong> Re-running against a real decree amendment is the next step.</li>
+</ul>
+<p>An amendment analysis has only two honest shapes of answer: &ldquo;here, at this input, the verdict flips&rdquo; or &ldquo;no input flips it, and here is the proof&rdquo;. That the second answer is available at all is the point. A sample can never reach it, and it is the answer the person changing the rule most needs.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>General skill (specs, amendments, gate) — https://github.com/changgi/ai-dev-toolkit/tree/main/skills/law-semantic-diff</li>
+<li>Financial Intelligence Unit port — https://github.com/changgi/kofiu-harness</li>
+<li>Records disposition port — https://github.com/changgi/archive-bm-tools</li>
+<li>Original project — https://github.com/serithemage/law-semantic-diff (Apache-2.0)</li>
+</ul>
+</aside>
+<p><em>Verdicts, counterexamples and graph counts in this article were produced by running the three repositories directly on 14 December 2026, with Python 3.12 and z3-solver 5.5.0, entirely locally. All amendments are hypothetical; no statute has been interpreted here.</em></p>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <div class="toc__title">On this page</div>
+  <ol><li><a href="#three-verdicts-one-formula">Three verdicts, one formula</a></li><li><a href="#the-predicate-is-data-not-code">The predicate is data, not code</a></li><li><a href="#measurement-one-sixteen-detection-rules-five-amendments">Measurement one: sixteen detection rules, five amendments</a></li><li><a href="#measurement-two-three-disposition-verdicts-four-amendments">Measurement two: three disposition verdicts, four amendments</a></li><li><a href="#determinism-same-amendment-same-counterexample">Determinism: same amendment, same counterexample</a></li><li><a href="#the-citation-graph-which-rule-hangs-on-which-article">The citation graph: which rule hangs on which article</a></li><li><a href="#zero-bytes-leave-the-machine">Zero bytes leave the machine</a></li><li><a href="#what-this-tool-does-not-do">What this tool does not do</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html&text=What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/retention-disposition-engine.html"><span>Previous</span><b>Retention Periods Are Not Clean Numbers: Turning 116 Spellings into a Records Disposition Engine</b></a><a class="next" href="../posts/live-lecture-sync.html"><span>Next</span><b>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

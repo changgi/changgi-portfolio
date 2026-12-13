@@ -68,6 +68,22 @@ CARDS = [
          title="Never Fill the Gap",
          sub="An evidence layer for 756 damaged characters",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="lecture-sync-ko", lang="ko", kicker="아키텍처 & 보안 · 9분",
+         title="발표자가 넘기면\n17밀리초 뒤 따라온다", size=72,
+         sub="교재 5형식 변환 · QR 입장 · 공개 릴레이 30회 실측",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="lecture-sync-en", lang="en", kicker="Architecture & Security · 9 min",
+         title="Seventeen Milliseconds\nBehind the Presenter", size=66,
+         sub="Five course formats, one QR code, and a room that stays in step",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="lawdiff-ko", lang="ko", kicker="공공 AX · 8분",
+         title="규정을 바꾸면\n무엇이 뒤집히는가", size=72,
+         sub="Z3로 반례를 찾고, '바뀌지 않음'을 증명한 기록",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="lawdiff-en", lang="en", kicker="Public AX · 9 min",
+         title="What Falls Over\nWhen You Change a Rule", size=72,
+         sub="Counterexamples with Z3, equivalence by proof",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

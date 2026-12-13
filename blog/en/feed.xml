@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 13 Dec 2026 08:43:42 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:48:06 +0900</lastBuildDate>
+    <item>
+      <title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.</description>
+    </item>
+    <item>
+      <title>What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Public AX</category>
+      <description>Raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. We moved that question off sample data and onto formal predicates checked by Z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. Also what an unsat answer actually proves.</description>
+    </item>
     <item>
       <title>Retention Periods Are Not Clean Numbers: Turning 116 Spellings into a Records Disposition Engine</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/retention-disposition-engine.html</link>

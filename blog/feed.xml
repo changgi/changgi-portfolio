@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 13 Dec 2026 08:43:42 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:48:06 +0900</lastBuildDate>
+    <item>
+      <title>발표자가 장을 넘기면 17밀리초 뒤 청중 화면이 따라온다 — 교재를 강의 사이트로 바꾸고 QR 하나로 묶은 릴레이</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/live-lecture-sync.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/live-lecture-sync.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>종이 교재와 프로젝터 대신, 교재를 사이트로 바꾸고 QR로 청중을 방에 넣었다. 발표자와 청중 사이 페이지 동기화는 공개 릴레이에서 p50 17ms·p95 19ms(30회). 단위 시험 74건을 오늘 다시 돌려 모두 통과했다. 늦게 들어온 사람, 권한, 옛 서버, 강의가 끝난 뒤의 기록까지 실제로 확인한 값으로 적는다.</description>
+    </item>
+    <item>
+      <title>규정을 바꾸면 무엇이 뒤집히는가 — Z3로 반례를 찾고 &#x27;바뀌지 않음&#x27;을 증명한 기록</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/law-semantic-diff.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/law-semantic-diff.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공 AX</category>
+      <description>기준금액을 천만 원에서 이천만 원으로 올리면 어떤 거래가 감시 밖으로 나가는가. 표본 몇 건으로 짐작하던 일을 형식 술어와 Z3로 옮겼다. 탐지 규칙 16개·개정 5종, 처분 판정 3갈래·개정 4종을 오늘 다시 돌려 잰 값과, &#x27;바뀌지 않음&#x27;을 증명하는 unsat의 뜻을 적는다.</description>
+    </item>
     <item>
       <title>법령의 보존기간은 &#x27;영구·30년·5년&#x27;이 아니다 — 116가지 표기를 판정 규칙으로 옮긴 기록</title>
       <link>https://changgi.archives.ai.kr/blog/posts/retention-disposition-engine.html</link>

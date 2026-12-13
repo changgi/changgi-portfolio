@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code — Records & Reasoning</title>
+<meta name="description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/live-lecture-sync.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code">
+<meta property="og:description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code">
+<meta name="twitter:description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code", "description": "Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html", "image": "https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png", "keywords": "real-time sync, WebSocket, SSE, lecture tools, HWP", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/live-lecture-sync.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</h1>
+      <p class="article__dek">Moving course material onto a screen is easy. The hard parts are making thirty screens agree, letting the person who scans the code in minute 23 start on the right page, and keeping the lecture alive when the relay is an older build.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 14, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>9 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">real-time sync</span><span class="tagline">WebSocket</span><span class="tagline">SSE</span><span class="tagline">lecture tools</span><span class="tagline">HWP</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">Every lecture contains the same broken moment. The presenter is looking at a laptop, the audience is looking at a screen, and the material sits in each person&rsquo;s hands on paper. The presenter advances to slide 12; the projector follows; the paper does not. Someone bows their head to find page 12, and by the time they look up the presenter is on 13.</p>
+<p>This tool exists to remove that moment. A presenter uploads the course file they already use, and it becomes a lecture site. Someone in the room scans the QR code on screen, and their phone joins the same lecture. When the presenter advances, the room advances. When the talk ends, the session remains as a single file.</p>
+<p>The difficult sentences are the last two. &ldquo;When the presenter advances, the room advances&rdquo; is easy to demonstrate once. Keeping it true for forty minutes, across thirty devices, without a single divergence, is a different problem.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">The premise</div>
+<p>The quality of a synchronisation system is not its average latency. It is its ability to <strong>recover when the room has already diverged</strong>. Someone joins late, someone drops for ten seconds, someone meets a relay that predates the feature. All of them must end up on the same page. This article reports those three cases and the numbers we measured for them.</p>
+</aside>
+<h2 id="first-the-material-becomes-a-site"><span class="num">01</span>First, the material becomes a site</h2>
+<p>Five input formats are accepted: PDF, PPTX, DOCX, HWP and HWPX. Public-sector training material in Korea is almost always inside those five. Leave out HWP, the native word processor format, and half of the real lectures cannot be imported.</p>
+<p>The conversion does not bake pages into images. It <strong>extracts lines and builds structure</strong>: headings, bullets, tables and numbered lists become slides, and the lecture state is layered on top. A deck rendered to images cannot be searched, cannot yield keywords, and cannot produce a report afterwards.</p>
+<p>The structure suite passed <strong>16 of 16</strong> when re-run today. Two of those checks describe the character of the tool better than the rest.</p>
+<ul>
+<li><code>enforceLimits</code> splits a slide with too many bullets and fills the minimum slide count. A slide carrying fourteen bullets cannot be read on any screen.</li>
+<li><code>classifyLine</code> refuses to turn a table cell into a slide heading. The first cell of a table is usually an item name, not a section.</li>
+</ul>
+<p>The first is a layout rule. The second is a <strong>judgement about document structure</strong>, and that is where a converter has to be careful. A badly split slide puts the presenter and the audience in different places for the rest of the talk.</p>
+<h2 id="one-room-one-state"><span class="num">02</span>One room, one state</h2>
+<p>The relay keeps exactly <strong>one state object</strong> per room.</p>
+<div class="code"><div class="code__bar"><span class="fname">server/server.mjs — room state</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>state: { page: 0, mode: 'sync', rev: 0, ts: Date.now(), spot: null }
+</code></pre></div>
+<p>Four values travel: <code>page</code> (slide number), <code>mode</code> (synced or free), <code>rev</code> (revision counter) and <code>spot</code> (the line the presenter is pointing at). The screen is never transmitted. <strong>The server owns the state; every screen draws it.</strong></p>
+<p>When the presenter advances, the server updates its own state and broadcasts the <strong>same snapshot</strong> to every connection in the room. The presenter&rsquo;s own screen is not exempt. Give the presenter&rsquo;s screen a private path to change itself, and you will eventually have a presenter looking at a different slide than the room.</p>
+<div class="code"><div class="code__bar"><span class="fname">server/server.mjs (comments translated for this article; logic unchanged)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>case 'goto': {
+  if (client.role !== 'presenter') return;
+  const page = Number(msg.page);
+  if (!Number.isFinite(page)) return;
+  room.state.page = Math.max(0, Math.round(page));
+  room.state.mode = msg.mode === 'free' ? 'free' : room.state.mode;
+  // A highlight from the previous slide means nothing on the new one.
+  if (room.state.spot &amp;&amp; room.state.spot.page !== room.state.page) room.state.spot = null;
+  room.state.rev++;
+  room.state.ts = Date.now();
+  broadcast(room, roomSnapshot(room));
+  persistSoon();
+  return;
+}
+</code></pre></div>
+<p>Three details matter.</p>
+<ol>
+<li><strong>The permission check is the first line.</strong> A non-presenter message is dropped silently. No error is returned, because an error toast on an audience phone during a lecture is itself a failure.</li>
+<li><strong>Advancing clears the highlight.</strong> Having pointed at line 3 of slide 5, then moving to slide 6, that line no longer exists. Keep it and the audience sees a ghost highlight on an unrelated slide.</li>
+<li><strong><code>rev</code> increments.</strong> A screen that joined late can compare numbers and know whether what it holds is current.</li>
+</ol>
+<p>A <code>spot</code> message carries one line index and a label capped at 80 characters. It does <strong>not</strong> carry the text of the sentence. The audience screen draws the highlight on the same line of its own copy, and uses the label only as a caption chip.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: the presenter screen sends signals into the relay's room state, and the relay broadcasts the same snapshot to audience screens over both WebSocket and Server-Sent Events. A late joiner receives the current snapshot on entry and starts on the same slide and the same highlight.">
+  <defs>
+    <marker id="en1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a5715"/>
+    </marker>
+    <marker id="en2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1d6444"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans KR, sans-serif" font-size="13">
+    <rect x="20" y="20" width="860" height="380" fill="#fbf8f1" stroke="#d3c6ae"/>
+    <text x="40" y="48" font-size="12" letter-spacing="2" fill="#8a5715">ONE ROOM · ONE STATE · TWO TRANSPORTS</text>
+
+    <rect x="40" y="90" width="180" height="130" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="56" y="116" font-weight="600">Presenter screen</text>
+    <text x="56" y="138" fill="#6d6455" font-size="12">deck + presenter console</text>
+    <text x="56" y="158" fill="#6d6455" font-size="12">goto · spot · quiz · intro</text>
+    <text x="56" y="180" fill="#8a5715" font-size="12">only role=presenter</text>
+    <text x="56" y="200" fill="#8a5715" font-size="12">may change state</text>
+
+    <rect x="300" y="80" width="290" height="150" fill="#e2efe7" stroke="#1d6444"/>
+    <text x="316" y="106" font-weight="600" fill="#1d6444">Relay · room state</text>
+    <text x="316" y="130" fill="#3c362b" font-size="12">page · mode · rev · spot</text>
+    <text x="316" y="150" fill="#3c362b" font-size="12">reactions · questions · checks · quiz</text>
+    <text x="316" y="170" fill="#6d6455" font-size="12">join = current snapshot, sent at once</text>
+    <text x="316" y="190" fill="#6d6455" font-size="12">room code A-Z0-9 · 12-hour TTL</text>
+    <text x="316" y="212" fill="#1d6444" font-size="12">WebSocket blocked, SSE carries the same</text>
+
+    <rect x="680" y="70" width="180" height="80" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="696" y="96" font-weight="600">Audience phone</text>
+    <text x="696" y="118" fill="#6d6455" font-size="12">joins by QR · 390px wide</text>
+    <text x="696" y="138" fill="#6d6455" font-size="12">reads state, never writes it</text>
+
+    <rect x="680" y="165" width="180" height="80" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="696" y="191" font-weight="600">Late joiner</text>
+    <text x="696" y="213" fill="#6d6455" font-size="12">same slide, same highlight</text>
+    <text x="696" y="233" fill="#6d6455" font-size="12">no replay from the beginning</text>
+
+    <rect x="40" y="270" width="820" height="105" fill="#f4eee3" stroke="#d3c6ae"/>
+    <text x="56" y="296" font-weight="600">After the talk — one-file archive</text>
+    <text x="56" y="320" fill="#6d6455" font-size="12">deck + attendance · reactions · per-slide checks · quiz distribution · questions · notes · keywords · next steps</text>
+    <text x="56" y="342" fill="#6d6455" font-size="12">images embedded as data URLs, so the file opens on its own with zero external requests</text>
+    <text x="56" y="364" fill="#8a5715" font-size="12">a 2 MB ceiling is enforced by a test — small enough to send anywhere</text>
+
+    <path d="M220 145 H298" stroke="#8a5715" stroke-width="1.5" fill="none" marker-end="url(#en1)"/>
+    <text x="228" y="136" font-size="11" fill="#8a5715">signal</text>
+    <path d="M590 120 H678" stroke="#1d6444" stroke-width="1.5" fill="none" marker-end="url(#en2)"/>
+    <path d="M590 145 H620 V205 H678" stroke="#1d6444" stroke-width="1.5" fill="none" marker-end="url(#en2)"/>
+    <text x="600" y="112" font-size="11" fill="#1d6444">snapshot</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Only the presenter changes state; the relay pushes the same snapshot down two transports. Joining is not a replay of the past — it is a copy of the present.</figcaption></figure>
+
+<h2 id="the-measurement-seventeen-milliseconds"><span class="num">03</span>The measurement: seventeen milliseconds</h2>
+<p>These are values from re-running the repository&rsquo;s tests today. Latency is measured from the moment the presenter&rsquo;s <code>goto</code> leaves until the audience socket receives the state for that slide.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Condition</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presenter to audience (local)</td>
+<td>60 rounds, same machine, loopback</td>
+<td>p50 <strong>1 ms</strong>, p95 1 ms, max 2 ms</td>
+</tr>
+<tr>
+<td>Presenter to audience (public)</td>
+<td>30 rounds, <code>wss://lecpage-relay.onrender.com</code></td>
+<td>p50 <strong>17 ms</strong>, p95 19 ms, max 20 ms</td>
+</tr>
+<tr>
+<td>Connection handshake</td>
+<td>presenter and audience, two sockets</td>
+<td>258 ms</td>
+</tr>
+<tr>
+<td>Relay protocol tests</td>
+<td>25 checks, relay 3.0.0</td>
+<td><strong>25 / 25</strong></td>
+</tr>
+<tr>
+<td>Structure, report, archive, compat</td>
+<td>16 + 13 + 12 + 8</td>
+<td><strong>49 / 49</strong></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>How to read them matters more than the numbers.</p>
+<ul>
+<li><strong>1 ms is not a boast.</strong> Two sockets on one machine produce that. What it establishes is narrower: the relay holds no state back. It does not queue, debounce or batch the broadcast.</li>
+<li><strong>17 ms is closer to reality.</strong> The public relay sits in another region and the round trip crosses a network. All 30 rounds arrived, with a maximum of 20 ms. Low variance matters more than low latency here: a system that swings between 100 ms and 3,000 ms teaches the presenter not to trust it.</li>
+<li><strong>The browser is not in these numbers.</strong> The figures stop when the socket receives the message. What a person perceives adds rendering.</li>
+</ul>
+<p>Only one thing was done for speed: <strong>send less.</strong> A state message is a single JSON line. Images, deck bodies and sentence text never travel on the real-time path. The deck is uploaded to the room once and each phone downloads that file separately, refetching only when <code>deckRev</code> changes. Numbers are all that move in real time.</p>
+<h2 id="the-real-test-is-the-person-who-joins-late"><span class="num">04</span>The real test is the person who joins late</h2>
+<p>The most common failure in synchronisation is not during the talk. It is at <strong>entry</strong>. Someone scans the code in minute 23. Their screen must start on slide 8, not slide 1, and must also show the line the presenter is currently pointing at.</p>
+<p>So joining is not &ldquo;replay the events in order&rdquo;. It is <strong>&ldquo;copy the current snapshot once&rdquo;</strong>.</p>
+<div class="code"><div class="code__bar"><span class="fname">server/server.mjs — snapshot on entry</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>function roomSnapshot(room) {
+  return {
+    t: 'state', room: room.code, page: room.state.page, mode: room.state.mode,
+    rev: room.state.rev, deckRev: room.deckRev, hasDeck: !!room.deck,
+    audience: [...room.clients].filter((c) =&gt; c.role !== 'presenter').length,
+    presenters: [...room.clients].filter((c) =&gt; c.role === 'presenter').length,
+    // the line the presenter is pointing at — late joiners see it too
+    spot: room.state.spot || null, ts: room.state.ts,
+  };
+}
+</code></pre></div>
+<p>Replay is hazardous in a lecture room for two reasons. First, if a new event arrives mid-replay, the ordering gets complicated in exactly the moment you cannot afford it. Second, if any event was lost, replay cannot recover it. A snapshot is indifferent to loss: <strong>one current value is enough for the room to be correct.</strong></p>
+<p>The tests check this directly — &ldquo;audience receives the current state on connect&rdquo;, &ldquo;a late joiner sees the line currently being pointed at&rdquo;, &ldquo;a late joiner starts on the current slide (5)&rdquo;. All passed in today&rsquo;s 25-check run.</p>
+<h2 id="permissions-belong-to-the-server-not-the-screen"><span class="num">05</span>Permissions belong to the server, not the screen</h2>
+<p>The audience app does hide the navigation buttons. That is politeness, not defence. Open the browser console and you can call the hidden handler.</p>
+<p>So the server repeats the check. An audience <code>goto</code> is dropped silently — same for <code>spot</code>, <code>intro</code> (the opening animation) and <code>mode</code>. Three tests confirm it: &ldquo;the audience cannot change the highlight&rdquo;, &ldquo;the audience cannot change the page&rdquo;, &ldquo;the audience cannot trigger the intro&rdquo;. Each of those tests fails if the guard is removed.</p>
+<p>There is one necessary asymmetry. Audience reactions, questions and quiz answers must be <strong>allowed</strong>. So permission is not &ldquo;presenter only&rdquo; globally; it is decided <strong>per event</strong>. Reactions and questions from anyone, state changes from the presenter alone.</p>
+<h2 id="with-one-bridge-the-lecture-stops"><span class="num">06</span>With one bridge, the lecture stops</h2>
+<p>Lecture-room networks are not friendly. Institutional Wi-Fi sometimes refuses the WebSocket upgrade, and proxies quietly close long-lived connections. Showing &ldquo;your browser does not support WebSocket&rdquo; at that point ends the lecture.</p>
+<p>So the same state also goes out as <strong>Server-Sent Events</strong>. On the server, the send function knows both branches.</p>
+<div class="code"><div class="code__bar"><span class="fname">server/server.mjs — send</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>function sendTo(client, data) {
+  if (client.kind === 'ws') {
+    if (client.ws.readyState === client.ws.OPEN) client.ws.send(data);
+  } else if (client.res) {
+    client.res.write(`data: ${data}\n\n`);
+  }
+}
+</code></pre></div>
+<p>One payload, two paths. The tests state it plainly — &ldquo;the SSE stream opens (text/event-stream)&rdquo; and &ldquo;pages follow over SSE when WebSocket is unavailable&rdquo;. Both passed today.</p>
+<p>SSE is one-way, which is the cost. An audience reaction cannot travel down an SSE stream, so an SSE-connected audience page posts reactions back over HTTP. <strong>Reads over SSE, writes over POST.</strong> Where WebSocket works, both fit in one line.</p>
+<h2 id="meeting-an-older-server"><span class="num">07</span>Meeting an older server</h2>
+<p>Deployment always lags somewhere. Today the live relay&rsquo;s health endpoint answered:</p>
+<div class="code"><div class="code__bar"><span class="fname">relay /api/health response</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>{&quot;ok&quot;:true,&quot;service&quot;:&quot;lecpage-relay&quot;,&quot;rooms&quot;:0,&quot;uptime&quot;:3,&quot;now&quot;:1797205130582}
+</code></pre></div>
+<p>The app is <code>3.0.0</code>; the relay has <strong>no <code>version</code> field at all</strong>. That means an older build, and older builds do not know the <code>spot</code> signal. Turn the highlight on naively in that state and it works only on the presenter&rsquo;s screen. The presenter concludes the feature is broken, and the audience sees nothing.</p>
+<p>The fix is to stop requiring the new signal and instead ride a channel the relay already forwards. The relay passes the presenter&rsquo;s announcement message to the audience, and that channel is capped at 120 characters. So the highlight is folded into a string under 120 characters, sent as an announcement, and the audience app recognises that string and draws the highlight locally.</p>
+<p>The compatibility contract has its own tests — &ldquo;the compat signal fits in 120 characters (spot)&rdquo;, &ldquo;a malformed signal is discarded quietly&rdquo;, &ldquo;spot and intro round-trip&rdquo;. All 8 passed. The cost is explicit too: <strong>in compatibility mode a written note cannot be distinguished from a question.</strong> That limitation disappears when the relay is redeployed at v3, and until then it belongs in the documentation rather than in a support ticket.</p>
+<h2 id="what-remains-when-the-talk-ends"><span class="num">08</span>What remains when the talk ends</h2>
+<p>A lecture tool tends to become useless the moment the lecture ends. So export was built as a <strong>session archive</strong>, not a deck HTML.</p>
+<p>One file holds the course material and the day&rsquo;s record — attendance, reaction totals, per-slide &ldquo;I am following&rdquo; checks, quiz choice distribution, questions, notes, keywords, what to read next. Images are embedded as data URLs, so the result is a single HTML file with <strong>zero external requests</strong> that renders when opened from <code>file://</code>.</p>
+<p>There is a ceiling on it. The archive must stay under 2 MB, and a test enforces that. Without a ceiling you get a 30 MB file carrying every image, which cannot be sent by mail or posted to a board — and an archive nobody can send is not an archive.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured — re-run 14 December 2026</div>
+<ul>
+<li>Unit tests <strong>74 / 74</strong> (relay 25, structure 16, report 13, archive 12, compat 8). Of the 175 the repository records, the remainder are browser E2E 64, static 12 and live 17, which were not re-run this time.</li>
+<li>The 8 HWP parser tests <strong>could not be re-run</strong>: the fixture <code>samples/sample.hwp</code> is not shipped in the repository. A test that was not run is not counted as passed.</li>
+<li>Live app <code>https://changgi.github.io/lecpage-qr-sync/app/</code> — HTTP <strong>200</strong> in 0.148 s, with <code>&lt;meta name="lecpage-version" content="3.0.0"&gt;</code>.</li>
+<li>Public relay latency, 30 rounds — p50 17 ms, p95 19 ms, max 20 ms, 30 of 30 delivered.</li>
+</ul>
+</aside>
+<h2 id="what-this-tool-does-not-do"><span class="num">09</span>What this tool does not do</h2>
+<ul>
+<li><strong>No character-level highlight.</strong> Currently the unit is a line; for PDF decks it is a page. A presenter who wants to underline half a sentence cannot.</li>
+<li><strong>Quizzes exist only where the deck has them.</strong> The converter does not invent quiz slides. They live in the demo deck, or in a deck that carries <code>kind: 'quiz'</code>.</li>
+<li><strong>The archive grows with the deck.</strong> Images are embedded, so an image-heavy deck hits the 2 MB ceiling first.</li>
+<li><strong>No recording.</strong> The day&rsquo;s interactions are kept; the voice is not.</li>
+</ul>
+<p>A classroom tool is graded not by its feature list but by the fact that <strong>nothing happened for forty minutes</strong>. The slide the presenter advanced to was on every phone, the person who joined late was looking at the same line, the network dropped once and nobody noticed. Those three sentences are this article&rsquo;s performance table.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>App (public) — https://changgi.github.io/lecpage-qr-sync/</li>
+<li>Relay health — https://lecpage-relay.onrender.com/api/health</li>
+<li>Source and tests — https://github.com/changgi/lecpage-qr-sync</li>
+<li>Repository evidence file — https://github.com/changgi/lecpage-qr-sync/blob/main/EVIDENCE.md</li>
+</ul>
+</aside>
+<p><em>Latency figures were measured on 14 December 2026 with <code>tests/relay.test.mjs</code> (relay 3.0.0) and a measurement script written the same day, timing the interval from the presenter&rsquo;s <code>goto</code> send to the audience socket&rsquo;s receive: 60 rounds locally, 30 over the public relay. Browser rendering time is not included. The missing version field on the live relay was confirmed from its health response on the same day.</em></p>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <div class="toc__title">On this page</div>
+  <ol><li><a href="#first-the-material-becomes-a-site">First, the material becomes a site</a></li><li><a href="#one-room-one-state">One room, one state</a></li><li><a href="#the-measurement-seventeen-milliseconds">The measurement: seventeen milliseconds</a></li><li><a href="#the-real-test-is-the-person-who-joins-late">The real test is the person who joins late</a></li><li><a href="#permissions-belong-to-the-server-not-the-screen">Permissions belong to the server, not the screen</a></li><li><a href="#with-one-bridge-the-lecture-stops">With one bridge, the lecture stops</a></li><li><a href="#meeting-an-older-server">Meeting an older server</a></li><li><a href="#what-remains-when-the-talk-ends">What remains when the talk ends</a></li><li><a href="#what-this-tool-does-not-do">What this tool does not do</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html&text=Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/law-semantic-diff.html"><span>Previous</span><b>What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
