@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T08:56:16+09:00",
+  "updated": "2026-12-14T08:54:16+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -45,6 +45,28 @@
       "posted_at": "2026-12-13T08:54:19+09:00",
       "linkedin_url": "https://www.linkedin.com/posts/changgi-song-b2914466_recordsmanagement-publicsectorai-determinism-share-7537665553273085952-09O6/",
       "chars": 1347
+    },
+    {
+      "slug": "law-semantic-diff",
+      "title": "What Falls Over When You Change a Rule: Finding Counterexamples with Z3 and Proving That Nothing Changed",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/law-semantic-diff.html",
+      "file": "blog/linkedin/law-semantic-diff.md",
+      "status": "posted",
+      "generated_at": "2026-12-14T08:49:49+09:00",
+      "posted_at": "2026-12-14T08:54:16+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7538028021182787584/",
+      "chars": 1572
+    },
+    {
+      "slug": "live-lecture-sync",
+      "title": "Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html",
+      "file": "blog/linkedin/live-lecture-sync.md",
+      "status": "posted",
+      "generated_at": "2026-12-14T08:49:49+09:00",
+      "posted_at": "2026-12-14T08:51:26+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7538027737836580864/",
+      "chars": 1631
     }
   ]
 }
