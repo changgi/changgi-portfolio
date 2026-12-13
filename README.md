@@ -70,6 +70,16 @@ CNAME                      changgi.archives.ai.kr
 - **`#submissions` 증빙 20장** — 새 분류 「캐럴송」과 지원 현황 한 줄을 넣고, 제출 완료 확인 화면(「응답이 기록되었습니다」)을 카드로 걸었습니다. 이름·연락처가 들어간 설문 전문 캡처와 원본 PDF·MP3는 공개하지 않습니다.
 - **검증** — `ui-craft` core 6/6 · extended 9/9 **100.0 A+**(gallery·index), 1440·390 실브라우저 콘솔 오류 0 · 가로 넘침 0 · 라이트박스 43/43 이동 · `?lang=en`에서 gallery 한글 **0자**.
 
+## 12-13 성과 일괄 반영 — 경남관광 AI·한국벤처투자 AI 영상·Coursera 4강·MS Learn 수준 19 (2026-12-13 저녁)
+
+- **#submissions 21 → 23장** — 「한국벤처투자 「스타트업에 날개를!」 대국민 AI 숏폼 영상 공모전」("천 원의 날개", 17:19 구글폼 접수 확인)과 「2026 경남관광 AI 콘텐츠 공모전」("경남, 30초에 담다" 릴스·카드뉴스 6장, @changgi2021 게시 + 공식 게시물 댓글) 카드 2장. 분류 「한국벤처투자 AI 영상」·「경남관광 AI」 추가, 지원 현황 맨 위에 두 대회와 **Twilio Voice AI Hackathon(「사관의 전화」 프로토타입, Devpost 등록)** 세 줄 추가.
+- **gallery.html 44 → 47점** — 작품 12→14(KVIC·경남), 수료·자격 10→11(Coursera) · 증빙 기관 8→9 · title·og·facts·필터·푸터 카운트 동기화.
+- **#credentials 1,581 → 2,405건 · 8 → 9기관** — Coursera 「Google AI」 4강(②③⑤⑥, 수료증 ID `Y26WEJSZSDRV`·`5SJKG9MY157Y`·`9BEAV8X5EC4P`·`RV6JGIJ4UETU`) 수료증 4장 + Credly 배지 4종(지갑 6개) 카드·목록 행 추가. Microsoft Learn **배지 2,372 · 트로피 639 · 성취 3,011 · 3,567,750 / 45,231,199 XP · 수준 19**(12.13 17:29 실측, 이메일 가림)로 카드·행·본문 전면 교체. "전부 무료" 문장은 **여덟 기관 무료 + Coursera Plus US$49**로 사실에 맞게 고쳤습니다.
+- **#career 「강연·언론·공모」** — 12.13 두 대회를 목록 맨 앞에 추가(매경 AladdinX 대기 196번째보다 위).
+- **이력서·경력기술서 20261213판 재빌드** — 국·영문 PDF/DOC 6종, 자격 2,405건·Coursera 행·새 공모 3건 반영, **영문판 자격 표를 전부 영문으로**(이전 판에 남아 있던 한글 제거). 레이아웃 검사 문제 0 · 이력서 1쪽·경력기술서 4쪽 유지.
+- **blog/mvp-tracker KO·EN** — KPI·자격 행·MS Learn 행 수치 교체, 공모전 트랙에 KVIC·경남·Twilio 세 줄 추가. sitemap lastmod 12-13.
+- **검증** — ui-craft 정적 core 6/6 · extended 9/9 **100.0 A+**(index·gallery·트래커 KO/EN), 라이브·모바일·`?lang=en` 캡처는 배포 뒤 확인.
+
 ## 고문서 AI 카카오톡 챗봇 배너 — 전시장·허브·기술블로그 (2026-12-12 낮)
 
 - **`@archive100` 카톡 챗봇을 네 면에** — `index.html` 의뢰 절(`#kakao`), `hub/` 하단(`#kakao`), `blog/`·`blog/en/` 글 아래 띠(`#kakao`). 1:1 채팅 `http://pf.kakao.com/_PwNWX/chat`·채널 추가 `/friend` 링크와, 카카오가 발급한 채널 QR(`assets/img/kakao-archive100-chat.png`, 375×382) 하나만 씁니다 — 외부 요청 0건 유지.

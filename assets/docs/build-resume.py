@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,053쪽)과 2026-12-12의 전시장 223점·AI 자격 1,581건, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,053쪽)과 2026-12-13의 전시장 223점·AI 자격 2,405건·경남관광 AI·한국벤처투자 AI 영상 출품, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -310,6 +310,25 @@ EDUCATION = [
 
 PRESS_ALL = [
     ("2026.12.13",
+     "한국벤처투자 「스타트업에 날개를!」 대국민 AI 숏폼 영상 공모전 — 「천 원의 날개」 제출",
+     "KVIC “Give Startups Wings!” national AI short film — “Wings for a Thousand Won”",
+     "한국벤처투자 주최 · 접수 12.02~12.29 · 총상금 500만 원 · 60초 9:16 세로형 · 주제 ① 모태펀드 · 모든 시각 장면 생성형 AI 제작 · 구글폼 접수(12.13 17:19, 응답 기록 확인) · 신청서류 4쪽 PDF",
+     "Hosted by Korea Venture Investment Corporation, entries 2–29 December, KRW 5 M in prizes · a 60-second 9:16 vertical film on the mother-fund theme, every visual scene generated with AI; filed on 13 December at 17:19 with a four-page application PDF",
+     [("영상·제작기록", "https://drive.google.com/drive/folders/10mYWnm3FgOcbrYfuUbXI7Vx8Z7W9vZs4")]),
+    ("2026.12.13",
+     "2026 경남관광 AI 콘텐츠 공모전 — 「경남, 30초에 담다」 출품",
+     "2026 Gyeongnam tourism AI content contest — “Gyeongnam in 30 Seconds”",
+     "AI 릴스 29.7초(1080×1920·30fps) + 카드뉴스 6장 · 사진은 공공누리 1유형·CC0·CC BY 2.0 경남 실사, 음악은 자체 생성 가야금·해금 · 인스타그램 @changgi2021 게시 + 필수 태그(#2026경남관광AI공모전·@gsnd_kr) + 공식 게시물 「참여했어요」 댓글 · 페이스북 교차 게시",
+     "A 29.7-second AI reel (1080×1920, 30 fps) and six card-news slides · openly licensed Gyeongnam photographs with self-generated gayageum and haegeum music · posted on @changgi2021 with the required tags and the “참여했어요” comment on the official post · cross-posted to Facebook",
+     [("릴스", "https://www.instagram.com/reel/Dg4bLxAhPJv/"),
+      ("카드뉴스", "https://www.instagram.com/p/Dg4cJXCEynZ/")]),
+    ("2026.12.13",
+     "Twilio Voice AI Hackathon — 「사관의 전화 (The Annals Line)」 프로토타입",
+     "Twilio Voice AI Hackathon — “The Annals Line” prototype",
+     "조선 사관이 전화를 받아 통화를 실록 기사로 쓰고, 통화 중 archive-tools MCP의 빈칸 추정 도구를 실호출하는 음성 에이전트 · FastAPI + Conversation Relay · 모의 릴레이 엔드투엔드 통과 · Devpost 참가 등록 · 마감 2027.01.25",
+     "A voice agent in which a Joseon court historian answers the call, writes it up as a chronicle entry and calls the archive-tools MCP lacuna tool live during the call · FastAPI with Conversation Relay, end-to-end pass on a mock relay · registered on Devpost · closes 25 January 2027",
+     []),
+    ("2026.12.13",
      "제1회 매경 AladdinX AI 창업경진대회 — 대기 196번째 접수",
      "First Maeil AladdinX AI Startup Competition — waitlisted, 196th",
      "매일경제신문 주최·고투엑스(GotoX) 주관. 선착순 1,000명 정원이 마감돼 정식 참가가 아닌 대기자로 접수(196번째)했습니다. 공모 부문은 업무·생활 자동화 앱, 제출 아이디어는 공공기관 기록물의 보존기간·처분 판정과 정리·이관 서식 자동화입니다. 자리가 생기면 대기 순번대로 이메일·문자로 안내됩니다.",
@@ -464,36 +483,50 @@ KPIS = [
 
 SKILLS_KO = ("기록관리 도메인(해외수집·특수유형 정리·고문서 판독·전시·교육) · 전자기록물 이관·포맷변환·포렌식 지원 · "
              "MCP/JSON-RPC 서버 설계 · LLM 에이전트·하네스 설계 · Python / JS / TS · 브라우저 무전송 처리(SheetJS·Canvas) · "
-             "three.js · ReportLab 자동 조판 · GitHub Actions · Vercel · Supabase · 회귀·골든·엣지 테스트")
+             "three.js · 코드 기반 영상 제작(ffmpeg·Node·p5.js) · ReportLab 자동 조판 · GitHub Actions · Vercel · Supabase · 회귀·골든·엣지 테스트")
 SKILLS_EN = ("Records management (overseas acquisition, special-format arrangement, old-document reading, exhibitions, training) · "
              "electronic records transfer, format conversion, forensic support · MCP / JSON-RPC server design · LLM agent and harness design · "
-             "Python / JS / TS · in-browser zero-egress processing (SheetJS, Canvas) · three.js · ReportLab typesetting · "
+             "Python / JS / TS · in-browser zero-egress processing (SheetJS, Canvas) · three.js · code-driven film (ffmpeg, Node, p5.js) · ReportLab typesetting · "
              "GitHub Actions · Vercel · Supabase · regression, golden and edge testing")
 
 PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
 WORKS_KO = ("공개 작품 223점 — 2026-12-12 전수 HTTP 200 확인. 기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 저서 6종 12권 1,053쪽 특별전(books-exhibition)")
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.46.0 코드 영화 스킬 code-cinema(렌더 엔진 3종 흡수) · 저서 6종 12권 1,053쪽 특별전(books-exhibition)")
 WORKS_EN = ("223 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 archive channels, 98 judging tools (121–218), four card-news and 2.5D skills (219–222), a live lecture Q&A board (223) and six books (1,053 pp.)")
+            "old-document reading, 43 archive channels, 98 judging tools (121–218), four card-news and 2.5D skills (219–222), a live lecture Q&A board (223), the code-cinema skill in ai-dev-toolkit v3.46.0 and six books (1,053 pp.)")
 
-CRED_KO = ("AI 자격·수료 1,581건 (2026.12.09–12) — Microsoft Learn 배지 1,552(트로피 403 · 성취 1,955 · 2,235,100 / 3,118,199 XP · 수준 18) · AWS Skill Builder 10 · Google Skills 8 · "
+CRED_KO = ("AI 자격·수료 2,405건 (2026.12.09–13) — Microsoft Learn 배지 2,372(트로피 639 · 성취 3,011 · 3,567,750 / 45,231,199 XP · 수준 19) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
-           "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle · Credly · Microsoft Learn")
-CRED_EN = ("1,581 AI credentials (9–12 Dec 2026) — Microsoft Learn 1,552 badges (403 trophies, 1,955 achievements, 2,235,100 / 3,118,199 XP, level 18) · AWS Skill Builder 10 · Google Skills 8 · "
+           "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle · Credly · Coursera · Microsoft Learn")
+CRED_EN = ("2,405 AI credentials (9–13 Dec 2026) — Microsoft Learn 2,372 badges (639 trophies, 3,011 achievements, 3,567,750 / 45,231,199 XP, level 19) · four Coursera Google AI certificates · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4 · OpenAI 1 · Claude 1 · IBM SkillsBuild 2. "
-           "Public verification: OpenAI, Anthropic, Google, Kaggle, Credly, Microsoft Learn")
+           "Public verification: OpenAI, Anthropic, Google, Kaggle, Credly, Coursera, Microsoft Learn")
 
 CRED_TABLE = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials(13시간) · AI 비즈니스 전략가(최종평가 100) · 생성형 AI 솔루션 개발 · 프롬프트 엔지니어링 3종 · 머신러닝·AI 기초 · 기초 퀴즈 2종", "수료증 9장 · 2026.12.09"),
     ("Google Skills", "8", "생성형 AI·LLM·트랜스포머·어텐션·인코더-디코더·이미지 생성·캡셔닝·책임 있는 AI — 퀴즈 8/8 만점", "798 XP · 공개 프로필"),
-    ("Microsoft Learn", "1,552", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓혀 1,552개", "트로피 403 · 성취 1,955 · 2,235,100 XP · 수준 18"),
+    ("Coursera · Google", "4", "Google AI 전문 인증서 8강 가운데 4강 — ② 브레인스토밍·계획 · ③ 리서치·인사이트 · ⑤ 콘텐츠 제작 · ⑥ 데이터 분석. 동영상·읽기·설문과 강좌 챌린지(가중치 100%)를 통과해 개별 수료증 발급. 1·4·7·8강은 챌린지만 남음(4·7·8강 12.17 · 1강 12.19 마감)", "수료증 4장 · Credly 배지 4종 · 2026.12.13"),
+    ("Microsoft Learn", "2,372", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12~13에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓혀 2,372개", "트로피 639 · 성취 3,011 · 3,567,750 XP · 수준 19"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "인증서 3장 · 공개 검증"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence(최종 프로젝트 75.0% · 15/20 · 리더보드 #2007) · The MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation(100%)", "인증서 4장 · 2026.12.09"),
     ("OpenAI Academy", "1", "AI Foundations — 14레슨, 평가 19/20(95%)", "공개 검증 · 2027.06까지"),
     ("Claude Academy", "1", "AI Fluency: Framework and Foundations — 4D 프레임워크, 퀴즈 10/10", "공개 검증 · 검증 코드"),
     ("IBM SkillsBuild", "2", "Getting Started with Generative AI — 생성형 AI 기초·AI 윤리·IBM AI Risk Atlas·IBM Granite, 모듈 5/5(100%) · AI Literacy — AI 원리·개념·윤리 원칙, 모듈 4/4(100%)", "Credly 공개 배지 2장 · 2026.12.10"),
+]
+
+
+CRED_TABLE_EN = [
+    ("AWS Skill Builder", "10", "Cloud Practitioner Essentials (13 h) · AI Business Strategist (final assessment 100) · developing generative-AI solutions · three prompt-engineering courses · machine learning and AI foundations · two basics quizzes", "9 certificates · 9 Dec 2026"),
+    ("Google Skills", "8", "Generative AI, LLMs, transformers, attention, encoder–decoder, image generation, captioning, responsible AI — every quiz at 100%", "798 XP · public profile"),
+    ("Coursera · Google", "4", "Four of the eight Google AI courses — 2 brainstorming and planning · 3 research and insights · 5 content creation · 6 data analysis. Videos, readings, surveys and the course challenge (weighted 100%) completed, so the certificates were issued. Courses 1, 4, 7 and 8 await the challenge (4, 7 and 8 close on 17 December, course 1 on the 19th)", "4 certificates · 4 Credly badges · 13 Dec 2026"),
+    ("Microsoft Learn", "2,372", "Azure networking, API, Static Web Apps, Terraform, App Service, Cosmos DB and Azure ML; Azure AI agent development; AI security and AI solution design; agentic DevOps foundations; Copilot Studio and sustainability agents; AI certification, RBAC, governance and DLP; Microsoft Purview (sensitivity labels, DLP, insider risk, audit, Copilot interaction protection); Microsoft 365 Copilot deployment and security; GitHub Copilot, GitHub Actions and project lifecycle; accessibility fundamentals; VS Code remote development; certification preparation (MB-920, PL-900, DP-900, SC-900, MS-900); on 12–13 December extended across Azure, Copilot, AI, Power Platform, Dynamics 365, Purview, Security and Fabric modules to 2,372", "639 trophies · 3,011 achievements · 3,567,750 XP · level 19"),
+    ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "3 certificates · public"),
+    ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence (final project 75.0%, 15/20, leaderboard #2007) · MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation (100%)", "4 certificates · 9 Dec 2026"),
+    ("OpenAI Academy", "1", "AI Foundations — 14 lessons, assessment 19/20 (95%)", "public · to Jun 2027"),
+    ("Claude Academy", "1", "AI Fluency: Framework and Foundations — the 4D framework, quiz 10/10", "public · verification code"),
+    ("IBM SkillsBuild", "2", "Getting Started with Generative AI — foundations, AI ethics, IBM Risk Atlas and IBM Granite, 5/5 modules (100%) · AI Literacy — how AI works, its concepts and ethical principles, 4/4 (100%)", "2 public Credly badges · 10 Dec 2026"),
 ]
 
 
@@ -515,7 +548,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-13 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 + 매경 AladdinX 창업경진대회 대기 접수 반영",
+            "2026-12-13 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 223점·AI 자격 2,405건·경남관광 AI·한국벤처투자 AI 영상 출품·KDP 영문 2종 출간 + 매경 AladdinX 대기 접수 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -575,8 +608,8 @@ def build_onepage(path, en):
     # AI 자격·수료 — 2026-12-09
     d.rect(x0, d.y - 2, CW, 0.7, fill=LINE)
     d.y -= 6 if en else 8
-    d.text(L("AI 자격 · 수료 1,581건", "1,581 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
-    d.rtext("2026.12.09–11", xr, d.y, "MONO", 6.2, MUTED)
+    d.text(L("AI 자격 · 수료 2,405건", "2,405 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
+    d.rtext("2026.12.09–13", xr, d.y, "MONO", 6.2, MUTED)
     d.y -= 9
     for ln in wrap(CRED_KO if not en else CRED_EN, "KR", 6.9, CW):
         d.text(ln, x0, d.y, "KR", 6.9, BODY)
@@ -614,8 +647,8 @@ def build_onepage(path, en):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     ry -= 2
-    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 공공AX UC137 발제 제안(미선정) · 매경 AladdinX 창업경진대회 대기 196번째",
-                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · public AX UC137 proposal (not selected) · Maeil AladdinX contest, waitlisted 196th"), "KR", 6.6, colw):
+    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 경남관광 AI·한국벤처투자 AI 영상 출품(2026.12.13) · 매경 AladdinX 대기 196번째",
+                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · Gyeongnam tourism AI and KVIC AI film entries (13 Dec 2026) · Maeil AladdinX waitlist, 196th"), "KR", 6.6, colw):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     left_end = ry
@@ -751,7 +784,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-13 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 223점·AI 자격 1,581건·KDP 영문 2종 출간 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-13 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 223점·AI 자격 2,405건·경남관광 AI·한국벤처투자 AI 영상 출품·KDP 영문 2종 출간 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1036,12 +1069,12 @@ def build_career(path, en):
     # 12. AI 자격·수료
     d.y -= 6
     d.ensure(150)
-    d.text(L("12. AI 자격·수료 — 2026-12-09~12, 1,581건", "12. AI credentials — 1,581, 9–12 December 2026"), x0, d.y, "SR", 13, INK)
-    d.rtext(L("모두 본인 명의 · 무료 과정", "all in his own name · free courses"), xr, d.y, "MONO", 6.3, MUTED)
+    d.text(L("12. AI 자격·수료 — 2026-12-09~13, 2,405건", "12. AI credentials — 2,405, 9–13 December 2026"), x0, d.y, "SR", 13, INK)
+    d.rtext(L("본인 명의 · 8기관 무료 + Coursera Plus", "own name · 8 free + Coursera Plus"), xr, d.y, "MONO", 6.3, MUTED)
     d.y -= 8
     d.line(x0, d.y, xr, INK, 0.8)
     d.y -= 12
-    for (prov, n, what, ev) in CRED_TABLE:
+    for (prov, n, what, ev) in (CRED_TABLE_EN if en else CRED_TABLE):
         d.ensure(18)
         d.text(prov, x0, d.y, "KR-M", 8.0, INK)
         d.text(n, x0 + 92, d.y, "SR", 10, ACC)
@@ -1052,8 +1085,8 @@ def build_career(path, en):
             d.text(ln, x0 + 92, d.y, "KR", 7.2, SOFT)
             d.y -= 8.4
         d.y -= 3
-    for ln in wrap(L("공개 검증 주소는 OpenAI(oaiacademy.credential.net) · Anthropic(academy.claude.com) · Google(skills.google) · Kaggle(kaggle.com/learn/certification/changgisong) · Microsoft Learn(learn.microsoft.com/ko-kr/users/changgisong-2033) 다섯 곳이며, AWS Skill Builder는 계정 로그인 화면에서, Hugging Face는 발급된 인증서 PDF로 확인합니다.",
-                     "Five publish a public verification address — OpenAI (oaiacademy.credential.net), Anthropic (academy.claude.com), Google (skills.google), Kaggle (kaggle.com/learn/certification/changgisong) and Microsoft Learn (learn.microsoft.com/ko-kr/users/changgisong-2033) — while AWS Skill Builder is confirmed from the signed-in screen and Hugging Face from the issued certificate PDF."), "KR", 6.8, CW):
+    for ln in wrap(L("공개 검증 주소는 OpenAI(oaiacademy.credential.net) · Anthropic(academy.claude.com) · Google(skills.google) · Kaggle(kaggle.com/learn/certification/changgisong) · Coursera(coursera.org/account/accomplishments/verify) · Credly(credly.com/users/chang-gi-song) · Microsoft Learn(learn.microsoft.com/ko-kr/users/changgisong-2033) 일곱 곳이며, AWS Skill Builder는 계정 로그인 화면에서, Hugging Face는 발급된 인증서 PDF로 확인합니다.",
+                     "Seven publish a public verification address — OpenAI, Anthropic, Google, Kaggle, Coursera (coursera.org/account/accomplishments/verify), Credly (credly.com/users/chang-gi-song) and Microsoft Learn — while AWS Skill Builder is confirmed from the signed-in screen and Hugging Face from the issued certificate PDF."), "KR", 6.8, CW):
         d.ensure(8)
         d.text(ln, x0, d.y, "KR", 6.8, MUTED)
         d.y -= 8.6
@@ -1338,12 +1371,12 @@ def build_doc_html(path, en):
         "발행 준비 — 부크크(국문·영문)와 Amazon KDP, ISBN 발급 전. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
         "In preparation with Bookk (Korean and English editions) and Amazon KDP, pre-ISBN. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
-    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~12, 1,581건", "AI credentials — 1,581, 9–12 December 2026") + '</h2>')
+    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~13, 2,405건", "AI credentials — 2,405, 9–13 December 2026") + '</h2>')
     g.append('<table><tr><th style="width:20%">' + L("기관", "Provider") + '</th><th style="width:8%">' + L("건수", "Count") + '</th><th>' + L("들은 것", "What was studied") + '</th><th style="width:22%">' + L("증빙", "Evidence") + '</th></tr>')
-    for (prov, n, what, ev) in CRED_TABLE:
+    for (prov, n, what, ev) in (CRED_TABLE_EN if en else CRED_TABLE):
         g.append('<tr><td><b>' + prov + '</b></td><td style="text-align:center;color:#8a6528"><b>' + n + '</b></td><td>' + what + '</td><td class="d">' + ev + '</td></tr>')
     g.append('</table>')
-    g.append('<p class="body">' + L("공개 검증 주소는 OpenAI(oaiacademy.credential.net) · Anthropic(academy.claude.com) · Google(skills.google) · Kaggle(kaggle.com/learn/certification/changgisong) · Credly(credly.com/badges) · Microsoft Learn(learn.microsoft.com/ko-kr/users/changgisong-2033) 여섯 곳이며, AWS Skill Builder는 계정 로그인 화면에서, Hugging Face는 발급된 인증서 PDF로 확인합니다.", "Six publish a public verification address — OpenAI, Anthropic, Google, Kaggle, Credly and Microsoft Learn — while AWS Skill Builder is confirmed from the signed-in screen and Hugging Face from the issued certificate PDF.") + '</p>')
+    g.append('<p class="body">' + L("공개 검증 주소는 OpenAI(oaiacademy.credential.net) · Anthropic(academy.claude.com) · Google(skills.google) · Kaggle(kaggle.com/learn/certification/changgisong) · Coursera(coursera.org/account/accomplishments/verify) · Credly(credly.com/users/chang-gi-song) · Microsoft Learn(learn.microsoft.com/ko-kr/users/changgisong-2033) 일곱 곳이며, AWS Skill Builder는 계정 로그인 화면에서, Hugging Face는 발급된 인증서 PDF로 확인합니다.", "Seven publish a public verification address — OpenAI, Anthropic, Google, Kaggle, Coursera, Credly and Microsoft Learn — while AWS Skill Builder is confirmed from the signed-in screen and Hugging Face from the issued certificate PDF.") + '</p>')
 
     g.append('<h2>11. ' + L("연도별 주요 성과", "Year by year") + '</h2>')
     for rec in YEARS:
