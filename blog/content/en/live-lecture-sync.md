@@ -237,7 +237,7 @@ There is a ceiling on it. The archive must stay under 2 MB, and a test enforces 
 <aside class="callout callout--evidence" markdown="1">
 <span class="callout__label">Measured — re-run 14 December 2026</span>
 
-- Unit tests **74 / 74** (relay 25, structure 16, report 13, archive 12, compat 8). Of the 175 the repository records, the remainder are browser E2E 64, static 12 and live 17, which were not re-run this time.
+- Unit tests **74 / 74** (relay 25, structure 16, report 13, archive 12, compat 8). Of the 175 the repository records, the other 101 were not re-run this time: browser E2E 64, static 12, live 17 and 8 HWP parser tests.
 - The 8 HWP parser tests **could not be re-run**: the fixture `samples/sample.hwp` is not shipped in the repository. A test that was not run is not counted as passed.
 - Live app `https://changgi.github.io/lecpage-qr-sync/app/` — HTTP **200** in 0.148 s, with `<meta name="lecpage-version" content="3.0.0">`.
 - Public relay latency, 30 rounds — p50 17 ms, p95 19 ms, max 20 ms, 30 of 30 delivered.
