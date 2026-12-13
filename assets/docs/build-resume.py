@@ -319,7 +319,7 @@ PRESS_ALL = [
      "2026 경남관광 AI 콘텐츠 공모전 — 「경남, 30초에 담다」 출품",
      "2026 Gyeongnam tourism AI content contest — “Gyeongnam in 30 Seconds”",
      "AI 릴스 29.7초(1080×1920·30fps) + 카드뉴스 6장 · 사진은 공공누리 1유형·CC0·CC BY 2.0 경남 실사, 음악은 자체 생성 가야금·해금 · 인스타그램 @changgi2021 게시 + 필수 태그(#2026경남관광AI공모전·@gsnd_kr) + 공식 게시물 「참여했어요」 댓글 · 페이스북 교차 게시",
-     "A 29.7-second AI reel (1080×1920, 30 fps) and six card-news slides · openly licensed Gyeongnam photographs with self-generated gayageum and haegeum music · posted on @changgi2021 with the required tags and the “참여했어요” comment on the official post · cross-posted to Facebook",
+     "A 29.7-second AI reel (1080×1920, 30 fps) and six card-news slides · openly licensed Gyeongnam photographs with self-generated gayageum and haegeum music · posted on @changgi2021 with the required tags and the “참여했어요” (“I took part”) comment on the official post · cross-posted to Facebook",
      [("릴스", "https://www.instagram.com/reel/Dg4bLxAhPJv/"),
       ("카드뉴스", "https://www.instagram.com/p/Dg4cJXCEynZ/")]),
     ("2026.12.13",
