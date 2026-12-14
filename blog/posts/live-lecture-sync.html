@@ -72,6 +72,24 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">서른 개 화면을 발표자와 같은 페이지에 두려면 무엇이 필요한가?</p>
+      <p class="brief__ans">교재를 사이트로 바꾸고 QR로 방에 넣으면 된다. 공개 릴레이 <span class="nw">30회</span>에서 p50 <span class="nw">17ms</span>·p95 <span class="nw">19ms</span>, 오늘 돌릴 수 있는 단위 시험 <span class="nw">74건</span>이 모두 통과했다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>오프라인·하이브리드 강의를 준비하는 교육 담당자</li><li>실시간 동기화를 직접 붙이려는 개발자</li><li>강의가 끝난 뒤 자료를 다시 추리는 기획자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#교재를-사이트로-바꾸면-절반은-끝난다"><span class="n">01</span><span>교재를 사이트로 바꾸면 절반은 끝난다</span></a></li><li><a href="#방-하나에-상태-하나"><span class="n">02</span><span>방 하나에 상태 하나</span></a></li><li><a href="#실측-17밀리초"><span class="n">03</span><span>실측 — 17밀리초</span></a></li><li><a href="#늦게-들어온-사람이-진짜-시험이다"><span class="n">04</span><span>늦게 들어온 사람이 진짜 시험이다</span></a></li><li><a href="#권한은-화면이-아니라-서버가-지킨다"><span class="n">05</span><span>권한은 화면이 아니라 서버가 지킨다</span></a></li><li><a href="#다리가-하나면-강의가-멈춘다"><span class="n">06</span><span>다리가 하나면 강의가 멈춘다</span></a></li><li><a href="#옛-서버를-만났을-때"><span class="n">07</span><span>옛 서버를 만났을 때</span></a></li><li><a href="#끝난-뒤에-남는-것"><span class="n">08</span><span>끝난 뒤에 남는 것</span></a></li><li><a href="#이-도구가-못-하는-것"><span class="n">09</span><span>이 도구가 못 하는 것</span></a></li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead">강의장에서 늘 반복되는 장면이 있다. 발표자는 노트북을 보고 청중은 화면을 보고 자료는 각자 손에 든 종이에 있다. 발표자가 <span class="nw">12쪽</span>으로 넘어가면 프로젝터가 따라오지만 청중의 종이는 따라오지 않는다. 누군가는 <span class="nw">12쪽</span>을 찾느라 고개를 숙이고, 그동안 발표자는 <span class="nw">13쪽</span>을 넘긴다.</p>
@@ -81,7 +99,7 @@
 <div class="callout__label">이 글의 전제</div>
 <p>동기화 도구의 성능은 <strong>어긋났을 때 되돌아오는 능력</strong>으로 정해진다. 늦게 들어온 사람, 잠깐 끊긴 사람, 옛 빌드 릴레이를 만난 사람이 모두 같은 장에 서야 한다. 이 글은 그 세 경우와, 실제로 잰 숫자만 적는다.</p>
 </aside>
-<h2 id="교재를-사이트로-바꾸는-일부터"><span class="num">01</span>교재를 사이트로 바꾸는 일부터</h2>
+<h2 id="교재를-사이트로-바꾸면-절반은-끝난다"><span class="num">01</span>교재를 사이트로 바꾸면 절반은 끝난다</h2>
 <p>입력은 다섯 형식이다 — PDF, PPTX, DOCX, HWP, HWPX. 공공기관 교육 자료는 대부분 이 다섯 안에 있다. HWP가 빠지면 실제 강의의 절반을 못 받는다.</p>
 <p>변환은 &ldquo;페이지를 이미지로 굽는&rdquo; 방식이 아니다. 문서에서 <strong>글줄을 뽑아 구조를 만든다.</strong> 제목·불릿·표·번호가 장(slide)으로 나뉘고 그 위에 강의 상태가 얹힌다. 이미지로 구우면 검색도, 키워드 추출도, 강의 후 리포트도 불가능하다.</p>
 <p>구조화 시험은 오늘 다시 돌려 <strong>16/16</strong> 통과했다. 그중 두 검사가 이 도구의 성격을 잘 보여 준다.</p>
@@ -290,9 +308,9 @@
 </aside>
 <p><em>지연 수치는 2026-12-14 이 저장소의 <code>tests/relay.test.mjs</code>(릴레이 3.0.0)와 같은 날 작성한 측정 스크립트로, 발표자 <code>goto</code> 전송부터 청중 소켓 수신까지를 쟀다. 로컬 <span class="nw">60회</span>·공개 <span class="nw">30회</span>이며 브라우저 렌더링 시간은 포함하지 않는다. 라이브 릴레이의 버전 미표기는 같은 날 health 응답으로 확인했다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
-  <ol><li><a href="#교재를-사이트로-바꾸는-일부터">교재를 사이트로 바꾸는 일부터</a></li><li><a href="#방-하나에-상태-하나">방 하나에 상태 하나</a></li><li><a href="#실측-17밀리초">실측 — 17밀리초</a></li><li><a href="#늦게-들어온-사람이-진짜-시험이다">늦게 들어온 사람이 진짜 시험이다</a></li><li><a href="#권한은-화면이-아니라-서버가-지킨다">권한은 화면이 아니라 서버가 지킨다</a></li><li><a href="#다리가-하나면-강의가-멈춘다">다리가 하나면 강의가 멈춘다</a></li><li><a href="#옛-서버를-만났을-때">옛 서버를 만났을 때</a></li><li><a href="#끝난-뒤에-남는-것">끝난 뒤에 남는 것</a></li><li><a href="#이-도구가-못-하는-것">이 도구가 못 하는 것</a></li></ol>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#교재를-사이트로-바꾸면-절반은-끝난다">교재를 사이트로 바꾸면 절반은 끝난다</a></li><li><a href="#방-하나에-상태-하나">방 하나에 상태 하나</a></li><li><a href="#실측-17밀리초">실측 — 17밀리초</a></li><li><a href="#늦게-들어온-사람이-진짜-시험이다">늦게 들어온 사람이 진짜 시험이다</a></li><li><a href="#권한은-화면이-아니라-서버가-지킨다">권한은 화면이 아니라 서버가 지킨다</a></li><li><a href="#다리가-하나면-강의가-멈춘다">다리가 하나면 강의가 멈춘다</a></li><li><a href="#옛-서버를-만났을-때">옛 서버를 만났을 때</a></li><li><a href="#끝난-뒤에-남는-것">끝난 뒤에 남는 것</a></li><li><a href="#이-도구가-못-하는-것">이 도구가 못 하는 것</a></li></ol>
 </aside>
     </div>
   </div>

@@ -72,6 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">고문서 빈칸 <span class="nw">756곳</span> 중 몇 곳까지 후보를 붙여도 되는가?</p>
+      <p class="brief__ans"><span class="nw">373곳</span>(<span class="nw">49.3%</span>)에만 후보를 붙였고 신뢰도 &#x27;높음&#x27;은 <span class="nw">15곳</span>(<span class="nw">2.0%</span>)이다. 나머지 <span class="nw">383곳</span>은 이유 코드를 달고 비워 두었다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>고문서 판독·전시·간행 담당자</li><li>판독 보조 모델을 검토하는 기록관리 전산 담당</li><li>근거 없는 추정을 걸러 내야 하는 검수자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#756자리-중-절반은-비워-둔다"><span class="n">01</span><span><span class="nw">756자리</span> 중 절반은 비워 둔다</span></a></li><li><a href="#근거는-열-개의-문-실제로-열리는-문은-서른다섯"><span class="n">02</span><span>근거는 열 개의 문, 실제로 열리는 문은 서른다섯</span></a></li><li><a href="#날짜가-가장-잘-풀리는-이유"><span class="n">03</span><span>날짜가 가장 잘 풀리는 이유</span></a></li><li><a href="#모른다고-말하는-여섯-가지-방법"><span class="n">04</span><span>모른다고 말하는 여섯 가지 방법</span></a></li><li><a href="#신뢰도는-확률이-아니다"><span class="n">05</span><span>신뢰도는 확률이 아니다</span></a></li><li><a href="#두-구현이-같은-답을-내는지"><span class="n">06</span><span>두 구현이 같은 답을 내는지</span></a></li><li><a href="#원문을-고치지-않는다는-것의-무게"><span class="n">07</span><span>원문을 고치지 않는다는 것의 무게</span></a></li><li><a href="#이-엔진을-쓰면-안-되는-경우"><span class="n">08</span><span>이 엔진을 쓰면 안 되는 경우</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 표기와 근거 채널</li><li>2층 — 후보 생성</li><li>3층 — 신뢰도와 미해결 코드</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead">「고문서 한 장」 코퍼스에는 판독이 끝나지 않은 문서가 있다. 먹이 번지고 종이가 떨어져 나가 글자가 보이지 않는 자리, 전사자가 □로 남겨 둔 자리다. <span class="nw">726건</span>의 문서 중 <strong><span class="nw">179건</span></strong>에 본문 빈칸이 있고 그 자리는 <strong><span class="nw">756곳</span></strong>이다. 글자로 세면 1,059자다.</p>
@@ -376,8 +398,8 @@ return {
 </aside>
 <p><em>이 글의 수치는 <span class="nw">2026년 12월 13일</span> 엔진 v1.7.0으로 코퍼스 전체를 다시 실행해 확인한 값이다. 데이터 지문은 <code>sha256 5fe988d21f83fdc0…</code>이며, 운영 서버의 <code>health</code> 응답과 같은 지문이다. 신뢰도 등급은 확률이 아니며, 후보는 원문 판독이 아니다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
   <ol><li><a href="#756자리-중-절반은-비워-둔다">756자리 중 절반은 비워 둔다</a></li><li><a href="#근거는-열-개의-문-실제로-열리는-문은-서른다섯">근거는 열 개의 문, 실제로 열리는 문은 서른다섯</a></li><li><a href="#날짜가-가장-잘-풀리는-이유">날짜가 가장 잘 풀리는 이유</a></li><li><a href="#모른다고-말하는-여섯-가지-방법">모른다고 말하는 여섯 가지 방법</a></li><li><a href="#신뢰도는-확률이-아니다">신뢰도는 확률이 아니다</a></li><li><a href="#두-구현이-같은-답을-내는지">두 구현이 같은 답을 내는지</a></li><li><a href="#원문을-고치지-않는다는-것의-무게">원문을 고치지 않는다는 것의 무게</a></li><li><a href="#이-엔진을-쓰면-안-되는-경우">이 엔진을 쓰면 안 되는 경우</a></li></ol>
 </aside>
     </div>
@@ -405,7 +427,7 @@ return {
           </div>
         </div>
       </section>
-      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/zero-leak-mcp-architecture.html"><span>이전 글</span><b>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</b></a><a class="next" href="../posts/retention-disposition-engine.html"><span>다음 글</span><b>법령의 보존기간은 &#x27;영구·30년·5년&#x27;이 아니다 — 116가지 표기를 판정 규칙으로 옮긴 기록</b></a></nav>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/zero-leak-mcp-architecture.html"><span>이전 글</span><b>「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장</b></a><a class="next" href="../posts/retention-disposition-engine.html"><span>다음 글</span><b>법령의 보존기간은 &#x27;영구·30년·5년&#x27;이 아니다 — 116가지 표기를 판정 규칙으로 옮긴 기록</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>

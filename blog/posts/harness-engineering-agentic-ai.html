@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라 — 기록과 추론</title>
+<title>모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층 — 기록과 추론</title>
 <meta name="description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="기록과 추론">
-<meta property="og:title" content="대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라">
+<meta property="og:title" content="모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층">
 <meta property="og:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/harness-ko.png">
@@ -22,14 +22,14 @@
 <meta property="article:published_time" content="2026-12-12">
 <meta property="article:section" content="에이전트 &amp; 하네스">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라">
+<meta name="twitter:title" content="모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층">
 <meta name="twitter:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/harness-ko.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라", "description": "프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 '결정을 덜 하는 하네스'로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-ko.png", "keywords": "AI 에이전트, 하네스 엔지니어링, MCP, 결정론, 회귀 시험", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층", "description": "프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 '결정을 덜 하는 하네스'로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-ko.png", "keywords": "AI 에이전트, 하네스 엔지니어링, MCP, 결정론, 회귀 시험", "publisher": {"@type": "Person", "name": "송창기"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -59,7 +59,7 @@
         <span aria-hidden="true">/</span>
         <span>에이전트 &amp; 하네스</span>
       </nav>
-      <h1>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</h1>
+      <h1>모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층</h1>
       <p class="article__dek">모델은 생각하고 하네스는 일한다. 다만 공공·금융에서는 &#x27;무엇을 해도 되는가&#x27;를 모델에게 물을 수 없다. 결정을 줄이는 것과 경계를 없애는 것은 다르다 — 그 차이를 5계층과 회귀 시험으로 적는다.</p>
       <div class="article__meta">
         <span>송창기</span><span class="sep" aria-hidden="true"></span>
@@ -72,10 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">모델에 결정을 더 맡기면 에이전트는 더 잘하게 되는가, 아니면 더 조용히 틀리게 되는가?</p>
+      <p class="brief__ans">벤치는 모델 손을 들어 준다. 규제 현장에서는 조용한 실패가 비싸다. 결정은 모델에, 경계는 코드에 두는 다섯 계층과 회귀 시험 <span class="nw">1,322건</span>을 세웠다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>AI 에이전트를 업무에 붙이려는 개발자</li><li>공공·금융의 승인 경로를 아는 기획자</li><li>프롬프트 체이닝이 조용히 새는 것을 겪어 본 팀</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#프롬프트-체이닝이-조용히-무너지는-세-장면"><span class="n">01</span><span>프롬프트 체이닝이 조용히 무너지는 세 장면</span></a></li><li><a href="#freehand가-실제로-증명한-것"><span class="n">02</span><span>Freehand가 실제로 증명한 것</span></a></li><li><a href="#우리가-결정을-줄이지-않는-이유"><span class="n">03</span><span>우리가 결정을 줄이지 않는 이유</span></a></li><li><a href="#결정론적-경계-다섯-계층"><span class="n">04</span><span>결정론적 경계 다섯 계층</span></a></li><li><a href="#회귀-루프-실패를-조용히-두지-않는다"><span class="n">05</span><span>회귀 루프: 실패를 조용히 두지 않는다</span></a></li><li><a href="#오케스트레이션이란-결국-경계의-총합이다"><span class="n">06</span><span>오케스트레이션이란 결국 경계의 총합이다</span></a></li><li><a href="#여섯-가지-안티패턴-여섯-번의-조용한-실패"><span class="n">07</span><span>여섯 가지 안티패턴, 여섯 번의 조용한 실패</span></a></li><li><a href="#출고-전에-보는-하네스-점검표"><span class="n">08</span><span>출고 전에 보는 하네스 점검표</span></a></li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">12월 초, Microsoft 연구진과 여러 대학이 공개한 <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>를 읽었다. 요지는 도발적이다. 전략을 규정하는 긴 프롬프트, 잘게 쪼갠 도구 목록, 고정된 타임아웃은 약한 모델에는 목발이지만 <strong>프런티어 모델에는 감옥</strong>이라는 것. 저자들은 모델에게 셸 하나, 자기 기억, 비용 계기판만 주고 나머지 결정을 전부 모델에 돌려준 하네스가 <span class="nw">11개</span> 설정에서 평균 +5.1점, 비용 <span class="nw">45%</span> 절감을 냈다고 보고한다.</p>
-<p>같은 주에 나는 정반대 방향의 하네스를 다듬고 있었다. 금융정보분석원 업무용 하네스는 법령 <span class="nw">7종</span>과 조문 <span class="nw">43개</span>를 코드에 고정하고 이상거래 판정 규칙 R1~R13을 파이썬 함수로 박아 두고 외부 전송은 <span class="nw">0바이트</span>로 막는다. 모델이 결정할 것은 거의 없다. 누가 맞는 걸까.</p>
+<p class="lead">모델에 결정을 더 맡기면 에이전트는 더 잘하게 되는가. 12월 초, Microsoft 연구진과 여러 대학이 공개한 <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>를 읽었다. 요지는 도발적이다. 전략을 규정하는 긴 프롬프트, 잘게 쪼갠 도구 목록, 고정된 타임아웃은 약한 모델에는 목발이지만 <strong>프런티어 모델에는 감옥</strong>이라는 것. 저자들은 모델에게 셸 하나, 자기 기억, 비용 계기판만 주고 나머지 결정을 전부 모델에 돌려준 하네스가 <span class="nw">11개</span> 설정에서 평균 +5.1점, 비용 <span class="nw">45%</span> 절감을 냈다고 보고한다.</p>
+<p>같은 주에 나는 정반대 방향의 하네스를 다듬고 있었다. 금융정보분석원 업무용 하네스는 법령 <span class="nw">7종</span>과 조문 <span class="nw">43개</span>를 코드에 고정하고 이상거래 판정 규칙 R1~R13을 파이썬 함수로 박아 두고 외부 전송은 <span class="nw">0바이트</span>로 막는다. 모델이 결정할 것은 거의 없다.</p>
 <p>둘 다 맞다. 단, <strong>결정을 줄이는 것과 경계를 없애는 것은 다르다</strong>. 이 글은 그 차이를 우리가 실제로 운영하는 구조로 설명한다.</p>
 <h2 id="프롬프트-체이닝이-조용히-무너지는-세-장면"><span class="num">01</span>프롬프트 체이닝이 조용히 무너지는 세 장면</h2>
 <p>에이전트를 처음 만들면 대개 프롬프트를 이어 붙인다. &ldquo;먼저 파일을 읽고 다음으로 요약하고 마지막으로 보고서를 써라.&rdquo; 데모에서는 잘 돈다. 실무에서 무너지는 방식은 세 가지다.</p>
@@ -263,7 +281,7 @@ def test_no_silent_zero(golden):
 <div class="callout__label">실측</div>
 <p><span class="nw">6개</span> 기관 표본 <span class="nw">52건</span>을 병합해 <span class="nw">23건</span> 경보를 51밀리초에 냈다. 가상 <span class="nw">2만 건</span> 생성은 <span class="nw">1.1~1.45초</span>, 브라우저·CLI 판정 일치는 231/231. 보존기간 판정 12도구는 <span class="nw">50건</span> 일괄 <span class="nw">0.30초</span>·<span class="nw">20,950바이트</span>, <span class="nw">6회</span> 호출 SHA 동일. 43채널 골든은 180/180, 차단 <span class="nw">1건</span>은 <code>⛔</code>으로 분리 표시됐다.</p>
 </aside>
-<h2 id="안티패턴-여섯-개"><span class="num">07</span>안티패턴 여섯 개</h2>
+<h2 id="여섯-가지-안티패턴-여섯-번의-조용한-실패"><span class="num">07</span>여섯 가지 안티패턴, 여섯 번의 조용한 실패</h2>
 <ol>
 <li><strong>도구를 많이 주는 것.</strong> 선택지가 늘면 정확도가 오르지 않고 실패 방식만 다양해진다. <span class="nw">12개</span>로 제한하고, 나머지는 게이트웨이 뒤에 숨긴다.</li>
 <li><strong>타임아웃을 하나로 통일하는 것.</strong> 느린 소스 하나가 전체를 지배한다. 소스별로 나눈다.</li>
@@ -272,7 +290,7 @@ def test_no_silent_zero(golden):
 <li><strong>프롬프트로 보안을 만드는 것.</strong> &ldquo;개인정보를 출력하지 마&rdquo;는 지시다. 출력 검사가 보안이다.</li>
 <li><strong>재시도를 무한히 붙이는 것.</strong> 재시도는 지연을 숨기고 장애를 키운다. 상한과 백오프, 그리고 실패의 기록이 필요하다.</li>
 </ol>
-<h2 id="하네스-점검표"><span class="num">08</span>하네스 점검표</h2>
+<h2 id="출고-전에-보는-하네스-점검표"><span class="num">08</span>출고 전에 보는 하네스 점검표</h2>
 <ul>
 <li>경계가 코드로 적혀 있는가, 프롬프트로 적혀 있는가.</li>
 <li>계산·판정·인용을 모델이 하고 있지 않은가.</li>
@@ -294,9 +312,9 @@ def test_no_silent_zero(golden):
 </aside>
 <p><em>Freehand의 수치는 원 논문의 보고값이며 독립 재현 전이다. 우리 구조의 수치는 <span class="nw">2026년 12월 12일</span> 직접 실행해 확인한 값이다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
-  <ol><li><a href="#프롬프트-체이닝이-조용히-무너지는-세-장면">프롬프트 체이닝이 조용히 무너지는 세 장면</a></li><li><a href="#freehand가-실제로-증명한-것">Freehand가 실제로 증명한 것</a></li><li><a href="#우리가-결정을-줄이지-않는-이유">우리가 결정을 줄이지 않는 이유</a></li><li><a href="#결정론적-경계-다섯-계층">결정론적 경계 다섯 계층</a></li><li><a href="#회귀-루프-실패를-조용히-두지-않는다">회귀 루프: 실패를 조용히 두지 않는다</a></li><li><a href="#오케스트레이션이란-결국-경계의-총합이다">오케스트레이션이란 결국 경계의 총합이다</a></li><li><a href="#안티패턴-여섯-개">안티패턴 여섯 개</a></li><li><a href="#하네스-점검표">하네스 점검표</a></li></ol>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#프롬프트-체이닝이-조용히-무너지는-세-장면">프롬프트 체이닝이 조용히 무너지는 세 장면</a></li><li><a href="#freehand가-실제로-증명한-것">Freehand가 실제로 증명한 것</a></li><li><a href="#우리가-결정을-줄이지-않는-이유">우리가 결정을 줄이지 않는 이유</a></li><li><a href="#결정론적-경계-다섯-계층">결정론적 경계 다섯 계층</a></li><li><a href="#회귀-루프-실패를-조용히-두지-않는다">회귀 루프: 실패를 조용히 두지 않는다</a></li><li><a href="#오케스트레이션이란-결국-경계의-총합이다">오케스트레이션이란 결국 경계의 총합이다</a></li><li><a href="#여섯-가지-안티패턴-여섯-번의-조용한-실패">여섯 가지 안티패턴, 여섯 번의 조용한 실패</a></li><li><a href="#출고-전에-보는-하네스-점검표">출고 전에 보는 하네스 점검표</a></li></ol>
 </aside>
     </div>
   </div>
@@ -306,7 +324,7 @@ def test_no_silent_zero(golden):
       <div class="share">
         <span class="share__label">공유</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html&text=대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html&text=모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
         <button type="button" data-copy-link><span data-label>링크 복사</span></button>
       </div>
 
@@ -323,7 +341,7 @@ def test_no_silent_zero(golden):
           </div>
         </div>
       </section>
-      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a class="next" href="../posts/zero-leak-mcp-architecture.html"><span>다음 글</span><b>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</b></a></nav>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a class="next" href="../posts/zero-leak-mcp-architecture.html"><span>다음 글</span><b>「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>

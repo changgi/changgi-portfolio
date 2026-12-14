@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control"
+title: "Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code"
 slug: harness-engineering-agentic-ai
 lang: en
 date: 2026-12-12
@@ -9,6 +9,13 @@ dek: "The model reasons; the harness works. In regulated domains you cannot ask 
 tags: ["AI agents", "harness engineering", "MCP", "determinism", "regression testing"]
 og: /blog/og/harness-en.png
 pair: /blog/posts/harness-engineering-agentic-ai.html
+brief:
+  question: "Give the model more decisions and the agent gets better — or only quieter when it is wrong?"
+  answer: "The benchmark favours the model. A regulated workflow cannot afford a quiet failure. Five layers keep the boundary in code, with 1,322 regression checks behind them."
+  audience:
+    - "Engineers putting agents into production"
+    - "Planners who own the approval path in public or financial systems"
+    - "Teams that have watched a prompt chain fail quietly"
 hook: "The most expensive agent failure is a quiet one.\nA wrong answer that reads well costs more than an error message."
 linkedin_problem: "Most agent stacks are still prompt chains. They fail in three ways: fluent wrong numbers, the wrong tool at the wrong moment, and partial failure reported as success."
 linkedin_points:
@@ -19,9 +26,9 @@ linkedin_lesson: "Reducing decisions is not the same as removing boundaries. Sta
 hashtags: ["#AIAgents", "#HarnessEngineering", "#MCP", "#LLMOps", "#PublicSectorAI"]
 ---
 
-In early December I read *Freehand: The Bitter Lesson Comes to Agent Harnesses* from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and **a cage for frontier models**. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.
+Should you hand the model more decisions? In early December I read *Freehand: The Bitter Lesson Comes to Agent Harnesses* from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and **a cage for frontier models**. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.
 
-The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea's Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing. Who is right?
+The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea's Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing.
 
 Both are. But **reducing decisions is not the same as removing boundaries**. This article explains the difference through a structure that runs in production.
 
@@ -198,7 +205,7 @@ Deployment follows the same rule. Prebuilt static output means near-zero build C
 Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. Generating 20,000 synthetic records took 1.1–1.45 seconds; browser and CLI agreement was 231/231. The 12 disposal tools processed a 50-record batch in 0.30 seconds at 20,950 bytes, with identical SHA across six calls. Archive search golden cases passed 180/180, with one blocked channel separated as an explicit warning.
 </aside>
 
-## Six anti-patterns
+## Six anti-patterns, six quiet failures
 
 1. **Giving more tools.** More options do not raise accuracy; they multiply failure modes. Cap the suite and hide the rest behind a gateway.
 2. **One timeout for everything.** A single slow source dominates. Split by source.
@@ -207,7 +214,7 @@ Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. 
 5. **Building security out of prompts.** "Do not output personal data" is an instruction. Output inspection is security.
 6. **Unbounded retries.** Retries hide latency and amplify incidents. Cap them, back off, and record the failure.
 
-## Harness checklist
+## The checklist before a harness ships
 
 - Is the boundary written in code or in a prompt?
 - Is the model calculating, adjudicating or citing on its own?

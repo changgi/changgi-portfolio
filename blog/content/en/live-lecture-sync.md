@@ -1,5 +1,5 @@
 ---
-title: "Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code"
+title: "Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter"
 slug: live-lecture-sync
 lang: en
 date: 2026-12-14
@@ -9,6 +9,13 @@ dek: "Moving course material onto a screen is easy. The hard parts are making th
 tags: ["real-time sync", "WebSocket", "SSE", "lecture tools", "HWP"]
 og: /blog/og/lecture-sync-en.png
 pair: /blog/posts/live-lecture-sync.html
+brief:
+  question: "What does it take to keep thirty screens on the same page as the presenter?"
+  answer: "Turn the handout into a site and let a QR code put the room inside it: p50 17 ms and p95 19 ms over 30 rounds, with all 74 runnable unit tests green."
+  audience:
+    - "People running in-person or hybrid lectures"
+    - "Engineers wiring real-time sync themselves"
+    - "Planners who rebuild the handout after every session"
 hook: "A presenter advances to slide 12. The projector follows. The paper in the audience's hands does not.\nWe replaced the paper with a room, and the room now moves in 17 milliseconds."
 linkedin_problem: "Every lecture has the same broken moment: the presenter moves on, half the room is still looking for the page. Sharing a PDF over a projector does not fix attention, and a slide deck exported to images cannot be searched, summarised, or turned into a report afterwards."
 linkedin_points:
@@ -31,7 +38,7 @@ The difficult sentences are the last two. "When the presenter advances, the room
 The quality of a synchronisation system is not its average latency. It is its ability to **recover when the room has already diverged**. Someone joins late, someone drops for ten seconds, someone meets a relay that predates the feature. All of them must end up on the same page. This article reports those three cases and the numbers we measured for them.
 </aside>
 
-## First, the material becomes a site
+## Turn the handout into a site and half the problem is gone
 
 Five input formats are accepted: PDF, PPTX, DOCX, HWP and HWPX. Public-sector training material in Korea is almost always inside those five. Leave out HWP, the native word processor format, and half of the real lectures cannot be imported.
 

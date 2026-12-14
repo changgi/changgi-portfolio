@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code — Records & Reasoning</title>
+<title>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter — Records & Reasoning</title>
 <meta name="description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
 <meta name="author" content="Chang-gi Song">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Records & Reasoning">
-<meta property="og:title" content="Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code">
+<meta property="og:title" content="Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter">
 <meta property="og:description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png">
@@ -22,14 +22,14 @@
 <meta property="article:published_time" content="2026-12-14">
 <meta property="article:section" content="Architecture &amp; Security">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code">
+<meta name="twitter:title" content="Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter">
 <meta name="twitter:description" content="Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code", "description": "Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html", "image": "https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png", "keywords": "real-time sync, WebSocket, SSE, lecture tools, HWP", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter", "description": "Instead of printed handouts and a projector, the course file becomes a lecture site and a QR code puts the audience into one room. Presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. All 74 unit tests that could run today passed. Late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html", "image": "https://changgi.archives.ai.kr/blog/og/lecture-sync-en.png", "keywords": "real-time sync, WebSocket, SSE, lecture tools, HWP", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         <span aria-hidden="true">/</span>
         <span>Architecture &amp; Security</span>
       </nav>
-      <h1>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</h1>
+      <h1>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter</h1>
       <p class="article__dek">Moving course material onto a screen is easy. The hard parts are making thirty screens agree, letting the person who scans the code in minute 23 start on the right page, and keeping the lecture alive when the relay is an older build.</p>
       <div class="article__meta">
         <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
@@ -72,6 +72,24 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">What does it take to keep thirty screens on the same page as the presenter?</p>
+      <p class="brief__ans">Turn the handout into a site and let a QR code put the room inside it: p50 <span class="nw">17 ms</span> and p95 <span class="nw">19 ms</span> over 30 rounds, with all 74 runnable unit tests green.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>People running in-person or hybrid lectures</li><li>Engineers wiring real-time sync themselves</li><li>Planners who rebuild the handout after every session</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#turn-the-handout-into-a-site-and-half-the-problem-is-gone"><span class="n">01</span><span>Turn the handout into a site and half the problem is gone</span></a></li><li><a href="#one-room-one-state"><span class="n">02</span><span>One room, one state</span></a></li><li><a href="#the-measurement-seventeen-milliseconds"><span class="n">03</span><span>The measurement: seventeen milliseconds</span></a></li><li><a href="#the-real-test-is-the-person-who-joins-late"><span class="n">04</span><span>The real test is the person who joins late</span></a></li><li><a href="#permissions-belong-to-the-server-not-the-screen"><span class="n">05</span><span>Permissions belong to the server, not the screen</span></a></li><li><a href="#with-one-bridge-the-lecture-stops"><span class="n">06</span><span>With one bridge, the lecture stops</span></a></li><li><a href="#meeting-an-older-server"><span class="n">07</span><span>Meeting an older server</span></a></li><li><a href="#what-remains-when-the-talk-ends"><span class="n">08</span><span>What remains when the talk ends</span></a></li><li><a href="#what-this-tool-does-not-do"><span class="n">09</span><span>What this tool does not do</span></a></li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead">Every lecture contains the same broken moment. The presenter is looking at a laptop, the audience is looking at a screen, and the material sits in each person&rsquo;s hands on paper. The presenter advances to slide 12; the projector follows; the paper does not. Someone bows their head to find page 12, and by the time they look up the presenter is on 13.</p>
@@ -81,7 +99,7 @@
 <div class="callout__label">The premise</div>
 <p>The quality of a synchronisation system is not its average latency. It is its ability to <strong>recover when the room has already diverged</strong>. Someone joins late, someone drops for ten seconds, someone meets a relay that predates the feature. All of them must end up on the same page. This article reports those three cases and the numbers we measured for them.</p>
 </aside>
-<h2 id="first-the-material-becomes-a-site"><span class="num">01</span>First, the material becomes a site</h2>
+<h2 id="turn-the-handout-into-a-site-and-half-the-problem-is-gone"><span class="num">01</span>Turn the handout into a site and half the problem is gone</h2>
 <p>Five input formats are accepted: PDF, PPTX, DOCX, HWP and HWPX. Public-sector training material in Korea is almost always inside those five. Leave out HWP, the native word processor format, and half of the real lectures cannot be imported.</p>
 <p>The conversion does not bake pages into images. It <strong>extracts lines and builds structure</strong>: headings, bullets, tables and numbered lists become slides, and the lecture state is layered on top. A deck rendered to images cannot be searched, cannot yield keywords, and cannot produce a report afterwards.</p>
 <p>The structure suite passed <strong>16 of 16</strong> when re-run today. Two of those checks describe the character of the tool better than the rest.</p>
@@ -290,9 +308,9 @@
 </aside>
 <p><em>Latency figures were measured on 14 December 2026 with <code>tests/relay.test.mjs</code> (relay 3.0.0) and a measurement script written the same day, timing the interval from the presenter&rsquo;s <code>goto</code> send to the audience socket&rsquo;s receive: 60 rounds locally, 30 over the public relay. Browser rendering time is not included. The missing version field on the live relay was confirmed from its health response on the same day.</em></p>
       </article>
-      <aside class="toc" aria-label="On this page">
-  <div class="toc__title">On this page</div>
-  <ol><li><a href="#first-the-material-becomes-a-site">First, the material becomes a site</a></li><li><a href="#one-room-one-state">One room, one state</a></li><li><a href="#the-measurement-seventeen-milliseconds">The measurement: seventeen milliseconds</a></li><li><a href="#the-real-test-is-the-person-who-joins-late">The real test is the person who joins late</a></li><li><a href="#permissions-belong-to-the-server-not-the-screen">Permissions belong to the server, not the screen</a></li><li><a href="#with-one-bridge-the-lecture-stops">With one bridge, the lecture stops</a></li><li><a href="#meeting-an-older-server">Meeting an older server</a></li><li><a href="#what-remains-when-the-talk-ends">What remains when the talk ends</a></li><li><a href="#what-this-tool-does-not-do">What this tool does not do</a></li></ol>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#turn-the-handout-into-a-site-and-half-the-problem-is-gone">Turn the handout into a site and half the problem is gone</a></li><li><a href="#one-room-one-state">One room, one state</a></li><li><a href="#the-measurement-seventeen-milliseconds">The measurement: seventeen milliseconds</a></li><li><a href="#the-real-test-is-the-person-who-joins-late">The real test is the person who joins late</a></li><li><a href="#permissions-belong-to-the-server-not-the-screen">Permissions belong to the server, not the screen</a></li><li><a href="#with-one-bridge-the-lecture-stops">With one bridge, the lecture stops</a></li><li><a href="#meeting-an-older-server">Meeting an older server</a></li><li><a href="#what-remains-when-the-talk-ends">What remains when the talk ends</a></li><li><a href="#what-this-tool-does-not-do">What this tool does not do</a></li></ol>
 </aside>
     </div>
   </div>
@@ -302,7 +320,7 @@
       <div class="share">
         <span class="share__label">Share</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html&text=Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html&text=Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
         <button type="button" data-copy-link><span data-label>Copy link</span></button>
       </div>
 

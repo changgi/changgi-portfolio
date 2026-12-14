@@ -1,5 +1,5 @@
 ---
-title: "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)"
+title: "“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects"
 slug: zero-leak-mcp-architecture
 lang: en
 date: 2026-12-12
@@ -9,6 +9,17 @@ dek: "In a physically separated network, 'do not use cloud LLMs' is not an answe
 tags: ["MCP", "zero-byte masking", "public sector", "pseudonymization", "architecture"]
 og: /blog/og/zero-leak-en.png
 pair: /blog/posts/zero-leak-mcp-architecture.html
+brief:
+  question: "Someone asks whether a spreadsheet can go into an AI chat. What answer actually holds up?"
+  answer: "Remove the route the original would take. Masking 20,000 rows inside the browser produced 231 alerts in 1.3 seconds and zero bytes on the network panel."
+  audience:
+    - "Officials weighing generative AI inside air-gapped networks"
+    - "Engineers who must pass a data-export review"
+    - "Teams searching several institutions from one interface"
+  layers:
+    - "Layer 1 — file, prompt, logs"
+    - "Layer 2 — masking and pseudonyms"
+    - "Layer 3 — gateway boundary"
 hook: "Twice in December a public official asked me whether it was safe to paste an Excel sheet into an AI chat.\nMy answer is always the same: don't paste it. Make pasting unnecessary."
 linkedin_problem: "Korea's administrative and financial networks are physically separated. The usual answer — 'so do not use cloud LLMs' — leaves the team with nothing. The real question is which path the original data takes."
 linkedin_points:
@@ -18,6 +29,8 @@ linkedin_points:
 linkedin_lesson: "The most useful lesson came from a block that arrived as HTTP 200 with a 1,751-byte error page. We stopped reading it as 'zero results'. We did not try to bypass it."
 hashtags: ["#MCP", "#AIAgents", "#PublicSectorAI", "#PrivacyEngineering", "#Archives"]
 ---
+
+"Can I paste this Excel sheet into an AI?" Two public officials asked me that in December, and both times the answer was the same: don't paste it, make pasting unnecessary. The answer then has to survive two live projects.
 
 Load a synthetic transaction file of 20,000 rows in a browser and alerts for 231 cases appear 1.3 seconds later. The network panel stays empty. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as **HTTP 200**, not 403.
 
@@ -41,7 +54,7 @@ In practice, data escapes through a narrow set of routes: file upload, prompt te
 
 The third surface is discovered last. Teams guard the file, then type "find transactions for Hong Gil-dong, account 110-552-778811" into a search field. The query itself is now the leak. Any search feature therefore needs a step that **rewrites the query without personal data** before it leaves.
 
-## Three design rules
+## Three rules, and breaking one makes the rest decoration
 
 The rules are short. Break any one and every mechanism downstream becomes decoration.
 

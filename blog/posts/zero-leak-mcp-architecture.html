@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처 — 기록과 추론</title>
+<title>「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장 — 기록과 추론</title>
 <meta name="description" content="원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="기록과 추론">
-<meta property="og:title" content="공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처">
+<meta property="og:title" content="「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장">
 <meta property="og:description" content="원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-ko.png">
@@ -22,14 +22,14 @@
 <meta property="article:published_time" content="2026-12-12">
 <meta property="article:section" content="아키텍처 &amp; 보안">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처">
+<meta name="twitter:title" content="「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장">
 <meta name="twitter:description" content="원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-ko.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처", "description": "원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-ko.png", "keywords": "MCP, 0바이트 마스킹, 공공 AX, 가명처리, 아키텍처", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장", "description": "원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-ko.png", "keywords": "MCP, 0바이트 마스킹, 공공 AX, 가명처리, 아키텍처", "publisher": {"@type": "Person", "name": "송창기"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -59,7 +59,7 @@
         <span aria-hidden="true">/</span>
         <span>아키텍처 &amp; 보안</span>
       </nav>
-      <h1>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</h1>
+      <h1>「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장</h1>
       <p class="article__dek">폐쇄망에서는 &#x27;클라우드 LLM을 쓰지 마라&#x27;가 답이 아니다. 데이터가 국경을 넘는 경로를 없애는 것이 답이다. 12월의 두 현장 — 금융정보분석원 특강 준비와 43채널 기록 검색 — 에서 실제로 돌린 구조를 그대로 적는다.</p>
       <div class="article__meta">
         <span>송창기</span><span class="sep" aria-hidden="true"></span>
@@ -72,9 +72,32 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">「이 엑셀을 AI에 붙여넣어도 되나요?」라는 질문에 무엇으로 답할 것인가?</p>
+      <p class="brief__ans">원문이 나가는 경로를 없애면 된다. 브라우저 안에서 <span class="nw">2만 행</span>을 가려 경보 <span class="nw">231건</span>을 <span class="nw">1.3초</span>에 냈고, 네트워크에는 <span class="nw">0바이트</span>가 남았다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>공공·금융에서 생성형 AI 도입을 검토하는 담당자</li><li>개인정보 반출 심의를 통과해야 하는 개발자</li><li>여러 기관 기록을 한 화면에서 검색하려는 기획자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#충돌은-세-곳에서-일어난다"><span class="n">01</span><span>충돌은 세 곳에서 일어난다</span></a></li><li><a href="#원칙-세-줄-어기면-나머지가-장식이-된다"><span class="n">02</span><span>원칙 세 줄, 어기면 나머지가 장식이 된다</span></a></li><li><a href="#0바이트-마스킹-브라우저가-곧-경계가-된다"><span class="n">03</span><span><span class="nw">0바이트</span> 마스킹: 브라우저가 곧 경계가 된다</span></a></li><li><a href="#믿어-주세요-대신-계수기"><span class="n">04</span><span>“믿어 주세요” 대신 계수기</span></a></li><li><a href="#mcp-게이트웨이-43개-기관을-하나의-문으로"><span class="n">05</span><span>MCP 게이트웨이: <span class="nw">43개</span> 기관을 하나의 문으로</span></a></li><li><a href="#세-번의-장애가-남긴-수정"><span class="n">06</span><span>세 번의 장애가 남긴 수정</span></a></li><li><a href="#이-구조가-하지-않는-것"><span class="n">07</span><span>이 구조가 하지 않는 것</span></a></li><li><a href="#폐쇄망-ai-도입-체크리스트"><span class="n">08</span><span>폐쇄망 AI 도입 체크리스트</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 파일·프롬프트·로그</li><li>2층 — 마스킹과 가명 코드</li><li>3층 — 게이트웨이 경계</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead"><span class="nw">2만 행</span>짜리 가상 거래 명세를 브라우저에 올리면 <span class="nw">1.3초</span> 뒤 경보 <span class="nw">231건</span>이 뜨고 네트워크 탭에는 요청이 한 건도 남지 않는다. 같은 주에 기록 검색 서버는 다른 문제와 씨름하고 있었다. 8개국 <span class="nw">43개</span> 기관 중 한 곳이 자동 요청을 차단했는데, 그 차단이 <strong>HTTP 403이 아니라 200</strong>으로 돌아왔다.</p>
+<p class="lead">「이 엑셀을 AI에 붙여넣어도 되나요?」 12월에 두 번 받은 질문이다. 두 번 다 같은 말을 했다. 붙여넣지 마세요, 대신 붙여넣을 필요가 없게 만드세요. 그 말이 현장에서 버티는지 확인해야 했던 두 사례가 있다.</p>
+<p><span class="nw">2만 행</span>짜리 가상 거래 명세를 브라우저에 올리면 <span class="nw">1.3초</span> 뒤 경보 <span class="nw">231건</span>이 뜨고 네트워크 탭에는 요청이 한 건도 남지 않는다. 같은 주에 기록 검색 서버는 다른 문제와 씨름하고 있었다. 8개국 <span class="nw">43개</span> 기관 중 한 곳이 자동 요청을 차단했는데, 그 차단이 <strong>HTTP 403이 아니라 200</strong>으로 돌아왔다.</p>
 <p>두 사건은 같은 질문의 양면이다. 공공·금융 영역에서 AI를 쓰려면 <strong>데이터가 어디까지 가도 되는가</strong>를 먼저 정해야 한다. 그 답을 &ldquo;클라우드는 안 된다&rdquo;로 끝내면 현장은 아무것도 얻지 못한다. 필요한 것은 원문이 경계를 넘는 경로 자체를 없애는 설계다.</p>
 <aside class="callout callout--principle">
 <div class="callout__label">이 글의 전제</div>
@@ -113,7 +136,7 @@
 </tbody>
 </table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
 <p>세 번째가 가장 늦게 발견된다. 파일은 조심해도, &ldquo;홍길동 계좌 내역 찾아줘&rdquo;라고 검색창에 쓰는 순간 검색어가 외부로 나간다. 그래서 검색 기능을 붙일 때는 <strong>질의 자체를 개인정보 없는 형태로 바꾸는 단계</strong>가 먼저다.</p>
-<h2 id="설계-원칙-세-개"><span class="num">02</span>설계 원칙 세 개</h2>
+<h2 id="원칙-세-줄-어기면-나머지가-장식이-된다"><span class="num">02</span>원칙 세 줄, 어기면 나머지가 장식이 된다</h2>
 <p>이 구조를 만들면서 정한 원칙은 세 줄이다. 화려하지 않지만 이 셋을 어기면 뒤의 모든 장치가 장식이 된다.</p>
 <ol class="steps">
 <li><b>원문은 경계를 넘지 않는다</b><p>마스킹도, 집계도, 판정도 경계 안에서 끝낸다. 경계 밖으로 나가는 것은 사람이 읽어도 개인이 특정되지 않는 요약뿐이다.</p></li>
@@ -232,7 +255,7 @@ async function withTimebox(promise, label) {
   }
 }
 </code></pre></div>
-<h2 id="트러블슈팅-세-건"><span class="num">06</span>트러블슈팅 세 건</h2>
+<h2 id="세-번의-장애가-남긴-수정"><span class="num">06</span>세 번의 장애가 남긴 수정</h2>
 <p>문서화된 아키텍처보다 값이 나가는 것은 실제로 터진 문제들이다. 셋 다 코드를 고치지 않고 <strong>판정 기준을 고쳐서</strong> 해결했다.</p>
 <h3 id="차단이-200으로-돌아올-때">차단이 200으로 돌아올 때</h3>
 <p>국사편찬위원회 한국사DB가 어느 날부터 결과를 돌려주지 않았다. 응답 코드는 200이었고 본문은 <span class="nw">1,751바이트</span>에서 끊겼다. 선언된 길이는 1,818바이트였다. HTTP 클라이언트는 이것을 &ldquo;응답이 잘렸다&rdquo;로만 보고했고 우리 코드는 &ldquo;결과 <span class="nw">0건</span>&rdquo;으로 해석했다.</p>
@@ -293,9 +316,9 @@ export function classify(text) {
 </aside>
 <p><em>이 글의 수치는 <span class="nw">2026년 12월 12일</span> 기준으로 직접 실행해 확인한 값이다. 수치는 기능이 바뀌면 달라질 수 있으므로, 인용 전에 링크에서 현재 값을 확인하기를 권한다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
-  <ol><li><a href="#충돌은-세-곳에서-일어난다">충돌은 세 곳에서 일어난다</a></li><li><a href="#설계-원칙-세-개">설계 원칙 세 개</a></li><li><a href="#0바이트-마스킹-브라우저가-곧-경계가-된다">0바이트 마스킹: 브라우저가 곧 경계가 된다</a></li><li><a href="#믿어-주세요-대신-계수기">“믿어 주세요” 대신 계수기</a></li><li><a href="#mcp-게이트웨이-43개-기관을-하나의-문으로">MCP 게이트웨이: 43개 기관을 하나의 문으로</a></li><li><a href="#트러블슈팅-세-건">트러블슈팅 세 건</a></li><li><a href="#이-구조가-하지-않는-것">이 구조가 하지 않는 것</a></li><li><a href="#폐쇄망-ai-도입-체크리스트">폐쇄망 AI 도입 체크리스트</a></li></ol>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#충돌은-세-곳에서-일어난다">충돌은 세 곳에서 일어난다</a></li><li><a href="#원칙-세-줄-어기면-나머지가-장식이-된다">원칙 세 줄, 어기면 나머지가 장식이 된다</a></li><li><a href="#0바이트-마스킹-브라우저가-곧-경계가-된다">0바이트 마스킹: 브라우저가 곧 경계가 된다</a></li><li><a href="#믿어-주세요-대신-계수기">“믿어 주세요” 대신 계수기</a></li><li><a href="#mcp-게이트웨이-43개-기관을-하나의-문으로">MCP 게이트웨이: 43개 기관을 하나의 문으로</a></li><li><a href="#세-번의-장애가-남긴-수정">세 번의 장애가 남긴 수정</a></li><li><a href="#이-구조가-하지-않는-것">이 구조가 하지 않는 것</a></li><li><a href="#폐쇄망-ai-도입-체크리스트">폐쇄망 AI 도입 체크리스트</a></li></ol>
 </aside>
     </div>
   </div>
@@ -305,7 +328,7 @@ export function classify(text) {
       <div class="share">
         <span class="share__label">공유</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html&text=공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html&text=「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
         <button type="button" data-copy-link><span data-label>링크 복사</span></button>
       </div>
 
@@ -322,7 +345,7 @@ export function classify(text) {
           </div>
         </div>
       </section>
-      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/harness-engineering-agentic-ai.html"><span>이전 글</span><b>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</b></a><a class="next" href="../posts/lacuna-hypothesis-layer.html"><span>다음 글</span><b>빈칸은 지우지 않고 가설로만 남긴다 — 고문서 756자리에 근거·신뢰도·미해결 코드를 붙인 엔진</b></a></nav>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/harness-engineering-agentic-ai.html"><span>이전 글</span><b>모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층</b></a><a class="next" href="../posts/lacuna-hypothesis-layer.html"><span>다음 글</span><b>빈칸은 지우지 않고 가설로만 남긴다 — 고문서 756자리에 근거·신뢰도·미해결 코드를 붙인 엔진</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>

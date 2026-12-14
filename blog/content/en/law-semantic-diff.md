@@ -9,6 +9,17 @@ dek: "The hard part of amendment impact analysis is not producing an answer. It 
 tags: ["Z3", "formal verification", "regulation change", "records management", "SMT"]
 og: /blog/og/lawdiff-en.png
 pair: /blog/posts/law-semantic-diff.html
+brief:
+  question: "Raise a threshold from ten million won to twenty and which transactions leave the monitored range?"
+  answer: "A sample cannot answer that, so the predicates became data and Z3 was asked: 16 rules against 5 amendments, 3 verdicts against 4, with counterexamples and an unsat proof."
+  audience:
+    - "Planners analysing what an amendment changes"
+    - "Engineers who operate detection rules in financial systems"
+    - "Reviewers who have to explain the limits of sampling"
+  layers:
+    - "Layer 1 — predicates"
+    - "Layer 2 — counterexamples"
+    - "Layer 3 — equivalence proof"
 hook: "Raise a reporting threshold and some transactions silently leave the monitored range. Nobody can name them from a sample.\nSo we asked a solver instead — and it answered twice: 'here is one' and 'there are none, and here is the proof'."
 linkedin_problem: "Changing one number in a regulation looks like a one-line edit. Underneath it sit dozens of detection rules, and no one can say which of them quietly stop firing at which input values. Sample testing shows what the sample happens to contain."
 linkedin_points:

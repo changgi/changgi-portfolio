@@ -72,6 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">법정 최소가 10년인 기록에 &#x27;<span class="nw">3년</span>&#x27;이라 적힌 표를 그대로 쓰면 무엇이 사라지는가?</p>
+      <p class="brief__ans"><span class="nw">3년</span> 만에 평가심의로 올라가 폐기될 수 있다. 10,084행에서 만난 116가지 표기를 판정 규칙으로 옮기고, 모르면 보류를 기본값으로 두었다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>기록물 보존기간을 산정하는 기록관리 담당</li><li>처분·평가심의 절차를 운영하는 기관 실무자</li><li>법령 표기를 자동 판정하려는 개발자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#판정은-표기에서-먼저-무너진다"><span class="n">01</span><span>판정은 표기에서 먼저 무너진다</span></a></li><li><a href="#순위표-하나가-판정-전체를-뒤집는다"><span class="n">02</span><span>순위표 하나가 판정 전체를 뒤집는다</span></a></li><li><a href="#기산일과-2027년의-두-스위치"><span class="n">03</span><span>기산일과 <span class="nw">2027년</span>의 두 스위치</span></a></li><li><a href="#보류에는-이유가-붙는다"><span class="n">04</span><span>‘보류’에는 이유가 붙는다</span></a></li><li><a href="#같은-입력은-같은-바이트"><span class="n">05</span><span>같은 입력은 같은 바이트</span></a></li><li><a href="#이-엔진이-판정하지-않는-것"><span class="n">06</span><span>이 엔진이 판정하지 않는 것</span></a></li><li><a href="#현장에서-쓸-다섯-줄"><span class="n">07</span><span>현장에서 쓸 다섯 줄</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 표기</li><li>2층 — 기산일·시행 스위치</li><li>3층 — 판정과 보류 사유</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead">진료기록부를 &lsquo;<span class="nw">3년</span>&rsquo;으로 적어 둔 기관의 기준표가 있다. 법정 최소는 <span class="nw">10년</span>이다. 이 기록물을 <span class="nw">3년</span> 만료로 평가심의에 올리면, 심의에서 살아남지 못할 경우 <span class="nw">10년</span>을 채우지 못한 채 폐기된다. 표 한 칸이 틀렸을 뿐인데 결과는 기록의 소멸이다.</p>
@@ -362,7 +384,7 @@ export function rankOf(period) {
 
 <p>속도도 같은 조건에서 쟀다. <span class="nw">50건</span> 일괄 판정을 <span class="nw">200회</span> 반복해 중앙값 <strong><span class="nw">0.369ms</span></strong>, 95백분위 <strong><span class="nw">0.828ms</span></strong>, 최댓값 8.4ms다. 브라우저에서 돌아가는 같은 코드로 수백 건을 즉시 판정할 수 있는 수준이다. 문서 생성은 별개다. CSV <span class="nw">11,719바이트</span>와 공문서 <span class="nw">23,485바이트</span>를 브라우저 안에서 만들고 그 코드에는 <code>fetch</code>도 외부 URL도 넣지 않았다. 정적 검증 <span class="nw">136개</span> 항목 중 네 항목이 이 조건을 지킨다.</p>
 <p>오늘 다시 돌린 시험은 여섯 종이다. 순위·판정 16/16, 경계 35/35, 일괄 183/183, 추이 47/47, 브리핑 57/57, 정적 검증 136/136. 모두 통과했다. 하나라도 깨지면 배포하지 않는다는 규칙을 걸어 두었고 오늘은 그 규칙을 쓸 일이 없었다.</p>
-<h2 id="이-엔진이-하지-않는-것"><span class="num">06</span>이 엔진이 하지 않는 것</h2>
+<h2 id="이-엔진이-판정하지-않는-것"><span class="num">06</span>이 엔진이 판정하지 않는 것</h2>
 <p>한계를 먼저 적는 편이 낫다.</p>
 <ul>
 <li><strong>법 해석을 대신하지 않는다.</strong> 조문 대조와 산술만 한다. 최종 판단은 평가심의와 담당자의 몫이다.</li>
@@ -393,9 +415,9 @@ export function rankOf(period) {
 </aside>
 <p><em>이 글의 수치는 <span class="nw">2026년 12월 13일</span> 직접 실행해 확인한 값이다. 데이터 지문은 <code>retention.json.gz</code>의 카탈로그 10,084행이며, 시험 <span class="nw">6종</span>과 <span class="nw">50건</span> 판정 시간도 같은 날 다시 측정했다. 수치는 기능이 바뀌면 달라지므로 인용 전에 링크에서 현재 값을 확인하기를 권한다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
-  <ol><li><a href="#판정은-표기에서-먼저-무너진다">판정은 표기에서 먼저 무너진다</a></li><li><a href="#순위표-하나가-판정-전체를-뒤집는다">순위표 하나가 판정 전체를 뒤집는다</a></li><li><a href="#기산일과-2027년의-두-스위치">기산일과 2027년의 두 스위치</a></li><li><a href="#보류에는-이유가-붙는다">‘보류’에는 이유가 붙는다</a></li><li><a href="#같은-입력은-같은-바이트">같은 입력은 같은 바이트</a></li><li><a href="#이-엔진이-하지-않는-것">이 엔진이 하지 않는 것</a></li><li><a href="#현장에서-쓸-다섯-줄">현장에서 쓸 다섯 줄</a></li></ol>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#판정은-표기에서-먼저-무너진다">판정은 표기에서 먼저 무너진다</a></li><li><a href="#순위표-하나가-판정-전체를-뒤집는다">순위표 하나가 판정 전체를 뒤집는다</a></li><li><a href="#기산일과-2027년의-두-스위치">기산일과 2027년의 두 스위치</a></li><li><a href="#보류에는-이유가-붙는다">‘보류’에는 이유가 붙는다</a></li><li><a href="#같은-입력은-같은-바이트">같은 입력은 같은 바이트</a></li><li><a href="#이-엔진이-판정하지-않는-것">이 엔진이 판정하지 않는 것</a></li><li><a href="#현장에서-쓸-다섯-줄">현장에서 쓸 다섯 줄</a></li></ol>
 </aside>
     </div>
   </div>

@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:57:39 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:11:53 +0900</lastBuildDate>
     <item>
       <title>발표자가 장을 넘기면 17밀리초 뒤 청중 화면이 따라온다 — 교재를 강의 사이트로 바꾸고 QR 하나로 묶은 릴레이</title>
       <link>https://changgi.archives.ai.kr/blog/posts/live-lecture-sync.html</link>
@@ -40,7 +40,7 @@
       <description>훼손된 고문서의 □ 756자리에 후보를 붙였다. 그중 373자리에만, 그것도 &#x27;높음&#x27;은 15자리뿐이다. 나머지 383자리는 이유 코드를 달고 비워 두었다. 근거 10채널·규칙 86종·미해결 사유 6종, 그리고 두 구현이 같은 답을 내는지 확인하는 방법까지 실측으로 남긴다.</description>
     </item>
     <item>
-      <title>공공 폐쇄망과 LLM의 충돌을 푸는 법: 0바이트 외부 전송 마스킹과 MCP 게이트웨이 아키텍처</title>
+      <title>「이 엑셀을 AI에 붙여넣어도 되나요?」 — 폐쇄망에서 원문이 나가는 경로를 없앤 두 현장</title>
       <link>https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/zero-leak-mcp-architecture.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
@@ -48,7 +48,7 @@
       <description>원문이 경계를 넘지 않게 만드는 것이 답이다. 브라우저 안에서 끝나는 0바이트 마스킹, 43개 기관을 하나의 프로토콜로 묶은 MCP 게이트웨이, 그리고 차단을 우회하지 않고 사실대로 보고하는 설계를 실측 수치와 함께 남긴다.</description>
     </item>
     <item>
-      <title>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</title>
+      <title>모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가 — 경계를 코드로 고정한 다섯 계층</title>
       <link>https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>

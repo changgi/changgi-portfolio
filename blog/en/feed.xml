@@ -6,9 +6,9 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:57:39 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:11:53 +0900</lastBuildDate>
     <item>
-      <title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</title>
+      <title>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</guid>
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
@@ -40,7 +40,7 @@
       <description>A corpus of Korean classical documents has 756 damaged characters marked as gaps. Our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. The other 383 come back empty, each with a reason code. Ten evidence channels, 86 rules, six ways of saying &#x27;I do not know&#x27; — measured, not estimated.</description>
     </item>
     <item>
-      <title>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</title>
+      <title>“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
@@ -48,7 +48,7 @@
       <description>The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.</description>
     </item>
     <item>
-      <title>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</title>
+      <title>Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>

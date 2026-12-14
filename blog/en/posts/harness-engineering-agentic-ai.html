@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control — Records & Reasoning</title>
+<title>Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code — Records & Reasoning</title>
 <meta name="description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
 <meta name="author" content="Chang-gi Song">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Records & Reasoning">
-<meta property="og:title" content="Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control">
+<meta property="og:title" content="Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code">
 <meta property="og:description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/harness-en.png">
@@ -22,14 +22,14 @@
 <meta property="article:published_time" content="2026-12-12">
 <meta property="article:section" content="Agents &amp; Harnesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control">
+<meta name="twitter:title" content="Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code">
 <meta name="twitter:description" content="Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/harness-en.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control", "description": "Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-en.png", "keywords": "AI agents, harness engineering, MCP, determinism, regression testing", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code", "description": "Prompt chains fail quietly. Freehand, from Microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. A five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-en.png", "keywords": "AI agents, harness engineering, MCP, determinism, regression testing", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         <span aria-hidden="true">/</span>
         <span>Agents &amp; Harnesses</span>
       </nav>
-      <h1>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</h1>
+      <h1>Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code</h1>
       <p class="article__dek">The model reasons; the harness works. In regulated domains you cannot ask the model what it is allowed to do. Reducing decisions is not the same as removing boundaries — that difference, written as five layers and 1,322 checks.</p>
       <div class="article__meta">
         <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
@@ -72,10 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Give the model more decisions and the agent gets better — or only quieter when it is wrong?</p>
+      <p class="brief__ans">The benchmark favours the model. A regulated workflow cannot afford a quiet failure. Five layers keep the boundary in code, with 1,322 regression checks behind them.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers putting agents into production</li><li>Planners who own the approval path in public or financial systems</li><li>Teams that have watched a prompt chain fail quietly</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#three-ways-prompt-chains-fail-quietly"><span class="n">01</span><span>Three ways prompt chains fail quietly</span></a></li><li><a href="#what-freehand-actually-showed"><span class="n">02</span><span>What Freehand actually showed</span></a></li><li><a href="#why-we-do-not-reduce-every-decision"><span class="n">03</span><span>Why we do not reduce every decision</span></a></li><li><a href="#five-deterministic-boundaries"><span class="n">04</span><span>Five deterministic boundaries</span></a></li><li><a href="#the-regression-loop-do-not-let-failure-go-quiet"><span class="n">05</span><span>The regression loop: do not let failure go quiet</span></a></li><li><a href="#orchestration-is-the-sum-of-boundaries"><span class="n">06</span><span>Orchestration is the sum of boundaries</span></a></li><li><a href="#six-anti-patterns-six-quiet-failures"><span class="n">07</span><span>Six anti-patterns, six quiet failures</span></a></li><li><a href="#the-checklist-before-a-harness-ships"><span class="n">08</span><span>The checklist before a harness ships</span></a></li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">In early December I read <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em> from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and <strong>a cage for frontier models</strong>. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at <span class="nw">45%</span> lower cost.</p>
-<p>The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea&rsquo;s Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing. Who is right?</p>
+<p class="lead">Should you hand the model more decisions? In early December I read <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em> from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and <strong>a cage for frontier models</strong>. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at <span class="nw">45%</span> lower cost.</p>
+<p>The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea&rsquo;s Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing.</p>
 <p>Both are. But <strong>reducing decisions is not the same as removing boundaries</strong>. This article explains the difference through a structure that runs in production.</p>
 <h2 id="three-ways-prompt-chains-fail-quietly"><span class="num">01</span>Three ways prompt chains fail quietly</h2>
 <p>Most agents start as chained prompts. &ldquo;Read the file, then summarize, then write the report.&rdquo; Demos work. Production fails in three ways.</p>
@@ -263,7 +281,7 @@ def test_no_silent_zero(golden):
 <div class="callout__label">Measured</div>
 <p>Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. Generating 20,000 synthetic records took <span class="nw">1.1–1.45 </span>seconds; browser and CLI agreement was 231/231. The 12 disposal tools processed a 50-record batch in 0.30 seconds at 20,950 bytes, with identical SHA across six calls. Archive search golden cases passed 180/180, with one blocked channel separated as an explicit warning.</p>
 </aside>
-<h2 id="six-anti-patterns"><span class="num">07</span>Six anti-patterns</h2>
+<h2 id="six-anti-patterns-six-quiet-failures"><span class="num">07</span>Six anti-patterns, six quiet failures</h2>
 <ol>
 <li><strong>Giving more tools.</strong> More options do not raise accuracy; they multiply failure modes. Cap the suite and hide the rest behind a gateway.</li>
 <li><strong>One timeout for everything.</strong> A single slow source dominates. Split by source.</li>
@@ -272,7 +290,7 @@ def test_no_silent_zero(golden):
 <li><strong>Building security out of prompts.</strong> &ldquo;Do not output personal data&rdquo; is an instruction. Output inspection is security.</li>
 <li><strong>Unbounded retries.</strong> Retries hide latency and amplify incidents. Cap them, back off, and record the failure.</li>
 </ol>
-<h2 id="harness-checklist"><span class="num">08</span>Harness checklist</h2>
+<h2 id="the-checklist-before-a-harness-ships"><span class="num">08</span>The checklist before a harness ships</h2>
 <ul>
 <li>Is the boundary written in code or in a prompt?</li>
 <li>Is the model calculating, adjudicating or citing on its own?</li>
@@ -294,9 +312,9 @@ def test_no_silent_zero(golden):
 </aside>
 <p><em>Freehand&rsquo;s figures are the paper&rsquo;s reported values and have not been independently replicated. Our figures were produced by running the systems on 12 December 2026.</em></p>
       </article>
-      <aside class="toc" aria-label="On this page">
-  <div class="toc__title">On this page</div>
-  <ol><li><a href="#three-ways-prompt-chains-fail-quietly">Three ways prompt chains fail quietly</a></li><li><a href="#what-freehand-actually-showed">What Freehand actually showed</a></li><li><a href="#why-we-do-not-reduce-every-decision">Why we do not reduce every decision</a></li><li><a href="#five-deterministic-boundaries">Five deterministic boundaries</a></li><li><a href="#the-regression-loop-do-not-let-failure-go-quiet">The regression loop: do not let failure go quiet</a></li><li><a href="#orchestration-is-the-sum-of-boundaries">Orchestration is the sum of boundaries</a></li><li><a href="#six-anti-patterns">Six anti-patterns</a></li><li><a href="#harness-checklist">Harness checklist</a></li></ol>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#three-ways-prompt-chains-fail-quietly">Three ways prompt chains fail quietly</a></li><li><a href="#what-freehand-actually-showed">What Freehand actually showed</a></li><li><a href="#why-we-do-not-reduce-every-decision">Why we do not reduce every decision</a></li><li><a href="#five-deterministic-boundaries">Five deterministic boundaries</a></li><li><a href="#the-regression-loop-do-not-let-failure-go-quiet">The regression loop: do not let failure go quiet</a></li><li><a href="#orchestration-is-the-sum-of-boundaries">Orchestration is the sum of boundaries</a></li><li><a href="#six-anti-patterns-six-quiet-failures">Six anti-patterns, six quiet failures</a></li><li><a href="#the-checklist-before-a-harness-ships">The checklist before a harness ships</a></li></ol>
 </aside>
     </div>
   </div>
@@ -306,7 +324,7 @@ def test_no_silent_zero(golden):
       <div class="share">
         <span class="share__label">Share</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html&text=Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/harness-engineering-agentic-ai.html&text=Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
         <button type="button" data-copy-link><span data-label>Copy link</span></button>
       </div>
 
@@ -323,7 +341,7 @@ def test_no_silent_zero(golden):
           </div>
         </div>
       </section>
-      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a class="next" href="../posts/zero-leak-mcp-architecture.html"><span>Next</span><b>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</b></a></nav>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a class="next" href="../posts/zero-leak-mcp-architecture.html"><span>Next</span><b>“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>

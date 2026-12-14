@@ -37,6 +37,11 @@ dek: "글 머리에서 한 번 더 풀어 쓰는 문단"
 tags: ["MCP", "보안"]
 og: /blog/og/my-new-post-ko.png
 pair: /blog/en/posts/my-new-post.html   # 반대 언어 글 주소
+brief:                                   # 본문 앞 3단 브리핑 (필수)
+  question: "독자가 실제로 던지는 물음 하나?"   # 물음표로 끝, 12~120자
+  answer: "한 문장 결론 — 본문에 있는 수치로"    # 15~220자
+  audience: ["읽을 사람 1", "읽을 사람 2"]     # 2~4개, 각 70자 이내
+  layers: ["1층 — 표기", "2층 — 판정"]         # 선택 2~4개, 각 34자 이내
 hook: "LinkedIn 첫 두 줄"                # 영문 원고에만
 linkedin_problem: "…"                    # 영문 원고에만
 linkedin_points: ["…", "…", "…"]         # 영문 원고에만
@@ -113,6 +118,9 @@ python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new
 
 ## 규칙
 
+- **상단 3단 브리핑** — 본문 앞 `aside.brief` 는 `build_blog.py` 가 front matter 의 `brief:` 로 그린다.
+  손으로 쓰지 않는다. `question`·`answer`·`audience` 가 없거나 한도를 넘으면 빌드가 멈춘다.
+- **제목은 질문·경험에서** — `…: 기능과 기능` 콜론 나열 대신 독자의 물음이나 겪은 장면으로 연다.
 - **영문판 한글 0건** — `build_blog.py` 가 `/[\uac00-\ud7a3]/` 로 막는다. 코드 주석·캡션·alt 까지 포함.
 - **수치는 실측만** — 확인하지 못한 값은 "확인 불가"로 쓴다.
 - **도해는 인라인 SVG** — 외부 이미지·CDN 요청 없이 한국어/영어 두 벌.
@@ -122,7 +130,25 @@ python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new
 
 ## 문체·조판 게이트 (2026-12-14 신설)
 
-글은 두 관문을 지나야 발행된다. 둘 다 `scripts/` 아래에 있고, 규칙은 한 곳에 모아 두었다.
+글은 세 관문을 지나야 발행된다. 모두 `scripts/` 아래에 있고, 규칙은 한 곳에 모아 두었다.
+
+### 0) 브리핑 — `scripts/blog_brief.py` (상단 3단 브리핑)
+
+네이버 D2 구조를 흡수해 둔 자(2026-12-14). `build_blog.py` 가 빌드마다 돌리고, **error 가 있으면 빌드가 멈춘다**.
+
+```bash
+python3 scripts/blog_brief.py                  # 전 글 검사
+python3 scripts/blog_brief.py --rules          # 규칙과 한도
+```
+
+| 항목 | 한도 | 판정 |
+| --- | --- | --- |
+| `brief.question` | 12~120자, 물음표로 끝 | error |
+| `brief.answer` | 15~220자 | error |
+| `brief.audience` | 2~4개, 항목 70자 | error |
+| `brief.layers` | 0 또는 2~4개, 항목 34자 | error |
+| `title` | 120자, `…: …` 콜론 나열 | 길이 error · 콜론 warn |
+| `h2` | 4개 이상(브리핑의 '흐름'이 서도록) | error |
 
 ### 1) 문체 — `scripts/blog_style.py` (AI 티 탐지)
 

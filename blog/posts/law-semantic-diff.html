@@ -72,6 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">기준금액을 천만 원에서 이천만 원으로 올리면 어떤 거래가 감시 밖으로 나가는가?</p>
+      <p class="brief__ans">표본으로는 답할 수 없어 술어를 데이터로 만들고 Z3에 물었다. 탐지 규칙 <span class="nw">16개</span>·개정 <span class="nw">5종</span>, 처분 판정 3갈래·개정 <span class="nw">4종</span>에서 반례와 &#x27;없음&#x27;의 증명을 함께 받았다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>법령·규정 개정의 영향을 분석하는 기획 담당</li><li>탐지 규칙을 운영하는 금융 IT 담당자</li><li>표본 검증의 한계를 설명해야 하는 검토자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#판정은-세-갈래다"><span class="n">01</span><span>판정은 세 갈래다</span></a></li><li><a href="#술어는-데이터이고-코드가-아니다"><span class="n">02</span><span>술어는 데이터이고, 코드가 아니다</span></a></li><li><a href="#실측-1-탐지-규칙-16개-개정-5종"><span class="n">03</span><span>실측 1 — 탐지 규칙 <span class="nw">16개</span>, 개정 <span class="nw">5종</span></span></a></li><li><a href="#실측-2-처분-판정-3갈래-개정-4종"><span class="n">04</span><span>실측 2 — 처분 판정 3갈래, 개정 <span class="nw">4종</span></span></a></li><li><a href="#결정성-같은-개정안이면-같은-반례"><span class="n">05</span><span>결정성 — 같은 개정안이면 같은 반례</span></a></li><li><a href="#조문-인용-그래프-어느-규칙이-어느-조문에-매달려-있는가"><span class="n">06</span><span>조문 인용 그래프 — 어느 규칙이 어느 조문에 매달려 있는가</span></a></li><li><a href="#바깥으로-나가는-바이트는-0"><span class="n">07</span><span>바깥으로 나가는 바이트는 0</span></a></li><li><a href="#이-도구가-하지-않는-것"><span class="n">08</span><span>이 도구가 하지 않는 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 술어</li><li>2층 — 반례</li><li>3층 — 동등성 증명</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead"><span class="nw">2026년</span> 12월, 금융정보분석원(FIU) 전 직원 대상 생성형 AI 특강을 준비하면서 계속 걸렸던 문장이 있다. &ldquo;기준금액 이상 거래는 보고한다.&rdquo; 규정집에서 이 문장은 한 줄이다. 그런데 이 한 줄 위에 탐지 규칙 <span class="nw">16개</span>가 서 있고 기준금액을 천만 원에서 이천만 원으로 올리면 <strong>어떤 규칙이 어떤 거래에서 조용히 꺼지는지</strong> 아무도 한 번에 답하지 못한다.</p>
@@ -445,8 +467,8 @@ res[&quot;verdict&quot;] = &quot;판정 변화&quot;              # 반례를 �
 </aside>
 <p><em>이 글의 판정·반례·노드·간선 수치는 <span class="nw">2026년 12월 14일</span> 세 저장소에서 직접 실행해 확인한 값이다. 실행 환경은 Python 3.12 · z3-solver 5.5.0이며, 모든 계산은 로컬에서 이루어졌다. 개정안은 모두 가상이며 실제 법령 해석이 아니다.</em></p>
       </article>
-      <aside class="toc" aria-label="이 글의 목차">
-  <div class="toc__title">이 글의 목차</div>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
   <ol><li><a href="#판정은-세-갈래다">판정은 세 갈래다</a></li><li><a href="#술어는-데이터이고-코드가-아니다">술어는 데이터이고, 코드가 아니다</a></li><li><a href="#실측-1-탐지-규칙-16개-개정-5종">실측 1 — 탐지 규칙 16개, 개정 5종</a></li><li><a href="#실측-2-처분-판정-3갈래-개정-4종">실측 2 — 처분 판정 3갈래, 개정 4종</a></li><li><a href="#결정성-같은-개정안이면-같은-반례">결정성 — 같은 개정안이면 같은 반례</a></li><li><a href="#조문-인용-그래프-어느-규칙이-어느-조문에-매달려-있는가">조문 인용 그래프 — 어느 규칙이 어느 조문에 매달려 있는가</a></li><li><a href="#바깥으로-나가는-바이트는-0">바깥으로 나가는 바이트는 0</a></li><li><a href="#이-도구가-하지-않는-것">이 도구가 하지 않는 것</a></li></ol>
 </aside>
     </div>

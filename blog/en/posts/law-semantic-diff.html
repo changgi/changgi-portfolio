@@ -72,6 +72,28 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Raise a threshold from ten million won to twenty and which transactions leave the monitored range?</p>
+      <p class="brief__ans">A sample cannot answer that, so the predicates became data and Z3 was asked: 16 rules against 5 amendments, 3 verdicts against 4, with counterexamples and an unsat proof.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Planners analysing what an amendment changes</li><li>Engineers who operate detection rules in financial systems</li><li>Reviewers who have to explain the limits of sampling</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#three-verdicts-one-formula"><span class="n">01</span><span>Three verdicts, one formula</span></a></li><li><a href="#the-predicate-is-data-not-code"><span class="n">02</span><span>The predicate is data, not code</span></a></li><li><a href="#measurement-one-sixteen-detection-rules-five-amendments"><span class="n">03</span><span>Measurement one: sixteen detection rules, five amendments</span></a></li><li><a href="#measurement-two-three-disposition-verdicts-four-amendments"><span class="n">04</span><span>Measurement two: three disposition verdicts, four amendments</span></a></li><li><a href="#determinism-same-amendment-same-counterexample"><span class="n">05</span><span>Determinism: same amendment, same counterexample</span></a></li><li><a href="#the-citation-graph-which-rule-hangs-on-which-article"><span class="n">06</span><span>The citation graph: which rule hangs on which article</span></a></li><li><a href="#zero-bytes-leave-the-machine"><span class="n">07</span><span>Zero bytes leave the machine</span></a></li><li><a href="#what-this-tool-does-not-do"><span class="n">08</span><span>What this tool does not do</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>Layer 1 — predicates</li><li>Layer 2 — counterexamples</li><li>Layer 3 — equivalence proof</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
 <p class="lead">Preparing a training session for the Financial Intelligence Unit in December 2026, one sentence kept coming back. &ldquo;Transactions at or above the threshold shall be reported.&rdquo; In the rulebook it is a single line. On top of that line stand sixteen detection rules, and when the threshold moves from ten million won to twenty million, <strong>nobody can say in one breath which rule stops firing on which transaction.</strong></p>
@@ -447,8 +469,8 @@ res[&quot;verdict&quot;] = &quot;verdict changed&quot;          # counterexample
 </aside>
 <p><em>Verdicts, counterexamples and graph counts in this article were produced by running the three repositories directly on 14 December 2026, with Python 3.12 and z3-solver 5.5.0, entirely locally. All amendments are hypothetical; no statute has been interpreted here.</em></p>
       </article>
-      <aside class="toc" aria-label="On this page">
-  <div class="toc__title">On this page</div>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
   <ol><li><a href="#three-verdicts-one-formula">Three verdicts, one formula</a></li><li><a href="#the-predicate-is-data-not-code">The predicate is data, not code</a></li><li><a href="#measurement-one-sixteen-detection-rules-five-amendments">Measurement one: sixteen detection rules, five amendments</a></li><li><a href="#measurement-two-three-disposition-verdicts-four-amendments">Measurement two: three disposition verdicts, four amendments</a></li><li><a href="#determinism-same-amendment-same-counterexample">Determinism: same amendment, same counterexample</a></li><li><a href="#the-citation-graph-which-rule-hangs-on-which-article">The citation graph: which rule hangs on which article</a></li><li><a href="#zero-bytes-leave-the-machine">Zero bytes leave the machine</a></li><li><a href="#what-this-tool-does-not-do">What this tool does not do</a></li></ol>
 </aside>
     </div>
@@ -476,7 +498,7 @@ res[&quot;verdict&quot;] = &quot;verdict changed&quot;          # counterexample
           </div>
         </div>
       </section>
-      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/retention-disposition-engine.html"><span>Previous</span><b>Retention Periods Are Not Clean Numbers: Turning 116 Spellings into a Records Disposition Engine</b></a><a class="next" href="../posts/live-lecture-sync.html"><span>Next</span><b>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</b></a></nav>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/retention-disposition-engine.html"><span>Previous</span><b>Retention Periods Are Not Clean Numbers: Turning 116 Spellings into a Records Disposition Engine</b></a><a class="next" href="../posts/live-lecture-sync.html"><span>Next</span><b>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>

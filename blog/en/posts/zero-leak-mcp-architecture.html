@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP) — Records & Reasoning</title>
+<title>“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects — Records & Reasoning</title>
 <meta name="description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta name="author" content="Chang-gi Song">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Records & Reasoning">
-<meta property="og:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
+<meta property="og:title" content="“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects">
 <meta property="og:description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
@@ -22,14 +22,14 @@
 <meta property="article:published_time" content="2026-12-12">
 <meta property="article:section" content="Architecture &amp; Security">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
+<meta name="twitter:title" content="“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects">
 <meta name="twitter:description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)", "description": "The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-en.png", "keywords": "MCP, zero-byte masking, public sector, pseudonymization, architecture", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects", "description": "The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-en.png", "keywords": "MCP, zero-byte masking, public sector, pseudonymization, architecture", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         <span aria-hidden="true">/</span>
         <span>Architecture &amp; Security</span>
       </nav>
-      <h1>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)</h1>
+      <h1>“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects</h1>
       <p class="article__dek">In a physically separated network, &#x27;do not use cloud LLMs&#x27; is not an answer. Removing the route that carries the original is. Two December projects — an AML lecture harness and a 43-channel archive search — provide the working structure.</p>
       <div class="article__meta">
         <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
@@ -72,9 +72,32 @@
   </div>
 
   <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Someone asks whether a spreadsheet can go into an AI chat. What answer actually holds up?</p>
+      <p class="brief__ans">Remove the route the original would take. Masking 20,000 rows inside the browser produced 231 alerts in 1.3 seconds and zero bytes on the network panel.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Officials weighing generative AI inside air-gapped networks</li><li>Engineers who must pass a data-export review</li><li>Teams searching several institutions from one interface</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-leak-has-three-surfaces"><span class="n">01</span><span>The leak has three surfaces</span></a></li><li><a href="#three-rules-and-breaking-one-makes-the-rest-decoration"><span class="n">02</span><span>Three rules, and breaking one makes the rest decoration</span></a></li><li><a href="#zero-byte-masking-the-browser-is-the-boundary"><span class="n">03</span><span>Zero-byte masking: the browser is the boundary</span></a></li><li><a href="#a-counter-instead-of-a-promise"><span class="n">04</span><span>A counter instead of a promise</span></a></li><li><a href="#the-mcp-gateway-43-institutions-behind-one-door"><span class="n">05</span><span>The MCP gateway: 43 institutions behind one door</span></a></li><li><a href="#three-incidents-worth-more-than-the-diagram"><span class="n">06</span><span>Three incidents worth more than the diagram</span></a></li><li><a href="#what-this-architecture-does-not-do"><span class="n">07</span><span>What this architecture does not do</span></a></li><li><a href="#a-seven-line-checklist-for-air-gapped-ai"><span class="n">08</span><span>A seven-line checklist for air-gapped AI</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>Layer 1 — file, prompt, logs</li><li>Layer 2 — masking and pseudonyms</li><li>Layer 3 — gateway boundary</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">Load a synthetic transaction file of 20,000 rows in a browser and alerts for 231 cases appear 1.3 seconds later. The network panel stays empty. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as <strong>HTTP 200</strong>, not 403.</p>
+<p class="lead">&ldquo;Can I paste this Excel sheet into an AI?&rdquo; Two public officials asked me that in December, and both times the answer was the same: don&rsquo;t paste it, make pasting unnecessary. The answer then has to survive two live projects.</p>
+<p>Load a synthetic transaction file of 20,000 rows in a browser and alerts for 231 cases appear 1.3 seconds later. The network panel stays empty. The same week, an archive search service was fighting a different problem: one of 43 institutions across eight countries had started blocking automated requests, and the block arrived as <strong>HTTP 200</strong>, not 403.</p>
 <p>Both incidents answer one question. Before public-sector AI can be deployed, you have to decide <strong>how far the data may travel</strong>. Answering &ldquo;no cloud, ever&rdquo; leaves the field with nothing. What it needs is a design in which the original never has a route out.</p>
 <aside class="callout callout--principle">
 <div class="callout__label">Premise</div>
@@ -113,7 +136,7 @@
 </tbody>
 </table></div><p class="fig__hint">Scroll sideways →</p>
 <p>The third surface is discovered last. Teams guard the file, then type &ldquo;find transactions for Hong Gil-dong, account <span class="nw">110-552-7788</span>11&rdquo; into a search field. The query itself is now the leak. Any search feature therefore needs a step that <strong>rewrites the query without personal data</strong> before it leaves.</p>
-<h2 id="three-design-rules"><span class="num">02</span>Three design rules</h2>
+<h2 id="three-rules-and-breaking-one-makes-the-rest-decoration"><span class="num">02</span>Three rules, and breaking one makes the rest decoration</h2>
 <p>The rules are short. Break any one and every mechanism downstream becomes decoration.</p>
 <ol class="steps">
 <li><b>The original never crosses the boundary</b><p>Masking, aggregation and adjudication all finish inside. What leaves is a summary that cannot identify a person even when read by a human.</p></li>
@@ -293,9 +316,9 @@ export function classify(text, { totalOf, zeroRx }) {
 </aside>
 <p><em>All measurements in this article were produced by running the systems on 12 December 2026. Numbers move as features change; check the live links before quoting.</em></p>
       </article>
-      <aside class="toc" aria-label="On this page">
-  <div class="toc__title">On this page</div>
-  <ol><li><a href="#the-leak-has-three-surfaces">The leak has three surfaces</a></li><li><a href="#three-design-rules">Three design rules</a></li><li><a href="#zero-byte-masking-the-browser-is-the-boundary">Zero-byte masking: the browser is the boundary</a></li><li><a href="#a-counter-instead-of-a-promise">A counter instead of a promise</a></li><li><a href="#the-mcp-gateway-43-institutions-behind-one-door">The MCP gateway: 43 institutions behind one door</a></li><li><a href="#three-incidents-worth-more-than-the-diagram">Three incidents worth more than the diagram</a></li><li><a href="#what-this-architecture-does-not-do">What this architecture does not do</a></li><li><a href="#a-seven-line-checklist-for-air-gapped-ai">A seven-line checklist for air-gapped AI</a></li></ol>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-leak-has-three-surfaces">The leak has three surfaces</a></li><li><a href="#three-rules-and-breaking-one-makes-the-rest-decoration">Three rules, and breaking one makes the rest decoration</a></li><li><a href="#zero-byte-masking-the-browser-is-the-boundary">Zero-byte masking: the browser is the boundary</a></li><li><a href="#a-counter-instead-of-a-promise">A counter instead of a promise</a></li><li><a href="#the-mcp-gateway-43-institutions-behind-one-door">The MCP gateway: 43 institutions behind one door</a></li><li><a href="#three-incidents-worth-more-than-the-diagram">Three incidents worth more than the diagram</a></li><li><a href="#what-this-architecture-does-not-do">What this architecture does not do</a></li><li><a href="#a-seven-line-checklist-for-air-gapped-ai">A seven-line checklist for air-gapped AI</a></li></ol>
 </aside>
     </div>
   </div>
@@ -305,7 +328,7 @@ export function classify(text, { totalOf, zeroRx }) {
       <div class="share">
         <span class="share__label">Share</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html&text=Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html&text=“Can I Paste This Into an AI?” — Closing the Route Out in Two Air-Gapped Projects" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
         <button type="button" data-copy-link><span data-label>Copy link</span></button>
       </div>
 
@@ -322,7 +345,7 @@ export function classify(text, { totalOf, zeroRx }) {
           </div>
         </div>
       </section>
-      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/harness-engineering-agentic-ai.html"><span>Previous</span><b>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</b></a><a class="next" href="../posts/lacuna-hypothesis-layer.html"><span>Next</span><b>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents</b></a></nav>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/harness-engineering-agentic-ai.html"><span>Previous</span><b>Why Agents Fail Quietly When You Hand Them More Decisions — Five Boundaries Pinned in Code</b></a><a class="next" href="../posts/lacuna-hypothesis-layer.html"><span>Next</span><b>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents</b></a></nav>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <div class="comments__head">
           <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>

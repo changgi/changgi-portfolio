@@ -9,6 +9,17 @@ dek: "Filling a gap plausibly is easy. Knowing which gaps must stay empty is the
 tags: ["MCP", "classical documents", "lacuna", "evidence-based inference", "confidence"]
 og: /blog/og/lacuna-en.png
 pair: /blog/posts/lacuna-hypothesis-layer.html
+brief:
+  question: "How many of 756 damaged characters may an engine fill before it stops being evidence?"
+  answer: "It offers candidates for 373 (49.3%) and calls only 15 of those high confidence (2.0%). The other 383 stay empty with a reason code."
+  audience:
+    - "Curators preparing classical documents for exhibition or print"
+    - "Archive engineers reviewing a transcription model"
+    - "Reviewers who have to reject unsupported guesses"
+  layers:
+    - "Layer 1 — evidence channels"
+    - "Layer 2 — candidate generation"
+    - "Layer 3 — confidence and codes"
 hook: "There are 756 places in our document corpus where the paper simply is not there anymore.\nWe built a tool that guesses at them — and refuses to guess at half."
 linkedin_problem: "Digitised classical documents keep their damage: a square placeholder where a character was lost. The tempting product feature is 'AI fills the blanks'. In an exhibition label, one wrong character renames an artefact."
 linkedin_points:

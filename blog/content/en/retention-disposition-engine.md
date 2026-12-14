@@ -9,6 +9,17 @@ dek: "A medical record labelled '3 years' against a legal minimum of ten will be
 tags: ["records management", "retention", "disposition", "determinism", "public sector"]
 og: /blog/og/retention-en.png
 pair: /blog/posts/retention-disposition-engine.html
+brief:
+  question: "Apply the '3 years' written on a form when the statutory minimum is ten — what disappears?"
+  answer: "The record goes to appraisal at three and can be destroyed. Parsing 116 spellings across 10,084 rows, with 'hold' as the default when evidence stops."
+  audience:
+    - "Records managers who set retention periods"
+    - "Staff running disposition and appraisal"
+    - "Engineers turning statutory wording into decisions"
+  layers:
+    - "Layer 1 — spellings"
+    - "Layer 2 — accrual and switches"
+    - "Layer 3 — verdict and hold reasons"
 hook: "A retention period field that says \"3 years\" where the law says ten does not look like a bug. It looks like a value. Twelve months later the record is gone."
 linkedin_problem: "Public records adjudication is usually described as a legal skill. In practice the first thing that breaks is vocabulary: one catalogue of legal retention minimums contains 116 different ways to spell a period."
 linkedin_points:
@@ -239,7 +250,7 @@ Speed was measured under the same conditions. Fifty records judged in one batch,
 
 Six test suites ran again today: ranking and decision 16/16, boundary 35/35, batch 183/183, trend 47/47, brief 57/57, static verification 136/136. All green. The rule is that nothing ships on a red suite; today we did not have to invoke it.
 
-## What this engine does not do
+## What this engine refuses to judge
 
 Limitations first, because they are the honest part.
 

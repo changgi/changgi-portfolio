@@ -12,7 +12,8 @@
      - 스티키 목차(h2·h3), 읽기 시간, 코드 복사, 공유, 저자 카드, 이전/다음 글
   2) blog/index.html · blog/en/index.html 의 카드 구역(<!-- POSTS:START --> … END) 다시 채움
   3) blog/feed.xml · blog/en/feed.xml (RSS 2.0, atom self)
-  4) 검증: 영문판에 한글 0건, 내부 링크 깨짐 0건, h1 1개, footer
+  4) 검증: 영문판에 한글 0건, 내부 링크 깨짐 0건, h1 1개, footer,
+     문체 게이트(scripts/blog_style.py)와 상단 3단 브리핑 게이트(scripts/blog_brief.py)
 
   글을 추가할 때는 content/<lang>/<slug>.md 만 쓰고 이 스크립트를 돌린다.
 """
@@ -73,7 +74,9 @@ UI = {
         "foot_tag": "기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.",
         "foot_all": "글 전체", "rights": "© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.",
         "built": "직접 만든 정적 사이트 — 외부 요청 0건.",
-        "toc": "이 글의 목차", "share": "공유", "share_li": "LinkedIn", "share_x": "X",
+        "toc": "지금 읽는 곳", "share": "공유", "share_li": "LinkedIn", "share_x": "X",
+        "brief_aria": "이 글 한눈에 보기", "brief_question": "이 글의 질문",
+        "brief_who": "읽을 대상", "brief_map": "이 글의 흐름", "brief_layers": "층위",
         "copy": "링크 복사", "prev": "이전 글", "next": "다음 글",
         "author_role": "국가기록원 공업연구사 · 기록관리 × AI",
         "author_bio": "공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.",
@@ -96,7 +99,9 @@ UI = {
         "foot_tag": "AI built by someone who knows records. Notes on what actually runs between public archives and AI.",
         "foot_all": "All writing", "rights": "© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.",
         "built": "Hand-built static site — zero external requests.",
-        "toc": "On this page", "share": "Share", "share_li": "LinkedIn", "share_x": "X",
+        "toc": "Where you are", "share": "Share", "share_li": "LinkedIn", "share_x": "X",
+        "brief_aria": "The piece at a glance", "brief_question": "The question",
+        "brief_who": "Who it is for", "brief_map": "How the piece runs", "brief_layers": "Layers",
         "copy": "Copy link", "prev": "Previous", "next": "Next",
         "author_role": "Industrial Research Officer, National Archives of Korea · Archives × AI",
         "author_bio": "Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.",
@@ -319,6 +324,50 @@ def wrap_figures(body: str, lang: str) -> str:
     return re.sub(r"<figure>(.*?)</figure>", rep, body, flags=re.S)
 
 
+def brief_box(post: dict, toc_tokens: list[dict], lang: str) -> str:
+    """본문 앞 3단 브리핑 — 질문과 답 / 읽을 대상 / 이 글의 흐름(+층위).
+
+    내용은 front matter 의 `brief:` 에서만 온다(scripts/blog_brief.py 가 검사).
+    D2 처럼 독자가 5초 안에 '내 문제와 맞는 글인가'를 판단하게 하는 상자다.
+    """
+    u = UI[lang]
+    b = post.get("brief") or {}
+
+    def txt(v) -> str:
+        return html.escape(re.sub(r"\s+", " ", str(v)).strip())
+
+    q = txt(b.get("question", ""))
+    a = txt(b.get("answer", ""))
+    who = "".join(f"<li>{txt(x)}</li>" for x in (b.get("audience") or []) if str(x).strip())
+    rows = []
+    for i, t in enumerate([t for t in toc_tokens if t["level"] == 2]):
+        label = html.unescape(re.sub(r"<[^>]+>", "", t["name"]))
+        rows.append(f'<li><a href="#{t["id"]}"><span class="n">{i + 1:02d}</span><span>{html.escape(label)}</span></a></li>')
+    layers = [txt(x) for x in (b.get("layers") or []) if str(x).strip()]
+    layers_html = ""
+    if layers:
+        layers_html = (f'    <div class="brief__layers">\n'
+                       f'      <p class="brief__k">{u["brief_layers"]}</p>\n'
+                       f'      <ol>{"".join(f"<li>{x}</li>" for x in layers)}</ol>\n'
+                       f'    </div>\n')
+    box = f"""<aside class="brief" aria-label="{u['brief_aria']}">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">{u['brief_question']}</p>
+      <p class="brief__ask">{q}</p>
+      <p class="brief__ans">{a}</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">{u['brief_who']}</p>
+      <ul class="brief__who">{who}</ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">{u['brief_map']}</p>
+      <ol class="brief__map">{''.join(rows)}</ol>
+    </div>
+{layers_html}  </aside>"""
+    return nowrap_tokens(box)
+
+
 def load_posts() -> list[dict]:
     posts = []
     for lang in ("ko", "en"):
@@ -389,6 +438,8 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
   <div class="toc__title">{u['toc']}</div>
   <ol>{''.join(toc_items)}</ol>
 </aside>"""
+
+    brief_html = brief_box(post, toc_tokens, lang)
 
     same = [p for p in all_posts if p["lang"] == lang]
     same.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -493,6 +544,10 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
       </div>
       <div class="article__tags">{tags}</div>
     </header>
+  </div>
+
+  <div class="wrap">
+    {brief_html}
   </div>
 
   <div class="wrap">
@@ -649,6 +704,28 @@ def style_gate(posts: list[dict]) -> list[str]:
     return problems
 
 
+def brief_gate(posts: list[dict]) -> list[str]:
+    """상단 브리핑 게이트 — question·answer·audience 가 빠진 글은 발행하지 않는다.
+
+    규칙과 한도는 scripts/blog_brief.py 한 곳에 있다(2026-12-14 D2 구조 흡수).
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    try:
+        import blog_brief
+    except ImportError:  # pragma: no cover
+        print("! blog_brief.py 를 불러오지 못해 브리핑 게이트를 건너뜁니다")
+        return []
+    problems: list[str] = []
+    errors = warns = 0
+    for p in posts:
+        e, w = blog_brief.check_post(p["_path"])
+        errors += len(e)
+        warns += len(w)
+        problems += [f"브리핑 {msg}" for msg in e]
+    print(f"brief  error={errors} warn={warns} — 상단 3단 브리핑")
+    return problems
+
+
 def verify() -> list[str]:
     problems = []
     for lang in ("ko", "en"):
@@ -682,12 +759,13 @@ def main() -> int:
 
     posts = load_posts()
     style_problems = [] if args.no_style else style_gate(posts)
+    brief_problems = [] if args.no_style else brief_gate(posts)
     for p in posts:
         md = markdown.Markdown(extensions=["extra", "toc", "sane_lists", "smarty", "md_in_html"])
         p["_minutes"] = reading_time(p["lang"], strip_tags(md.convert(p["body_md"])))
 
     if args.check:
-        problems = style_problems + verify()
+        problems = style_problems + brief_problems + verify()
         print("\n".join(problems) if problems else "OK — 문체 0 · 한글 잔존 0 · 깨진 링크 0")
         return 1 if problems else 0
 
@@ -705,12 +783,12 @@ def main() -> int:
         (BLOG / ("feed.xml" if lang == "ko" else "en/feed.xml")).write_text(feed, encoding="utf-8")
         print(f"index {lang}  posts={sum(1 for p in posts if p['lang'] == lang)}")
 
-    problems = style_problems + verify()
+    problems = style_problems + brief_problems + verify()
     if problems:
         print("\n검증 실패:")
         print("\n".join(problems))
         return 1
-    print("검증 OK — 문체 error 0 · 영문판 한글 잔존 0 · 내부 링크 0건 깨짐")
+    print("검증 OK — 문체 error 0 · 브리핑 error 0 · 영문판 한글 잔존 0 · 내부 링크 0건 깨짐")
     return 0
 
 
