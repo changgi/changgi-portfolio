@@ -1,9 +1,9 @@
 ---
 name: ui-craft-and-anti-slop
-description: "v1.4.0 (2026-12-10) — 스크롤리텔링(데이터 저널리즘) 규격·생성기·실브라우저 게이트 13항목을 흡수하고, v1.2.1 (2026-12-07) — E9 `nomodule` 거짓 양성을 정정하고, 전시장 29쪽 중 읽기 전용 archive-tools 1쪽을 제외한 28쪽을 extended 포함 100.0 A+로 실측. Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
+description: "v1.4.1 (2026-12-15) — 제목·리드 카피 게이트(한글 숫자 풀어쓰기·「~를 세웠습니다」·수사 의문형 금지, 34자 WARN·46자 BLOCK)를 추가하고, v1.4.0 (2026-12-10) — 스크롤리텔링(데이터 저널리즘) 규격·생성기·실브라우저 게이트 13항목을 흡수하고, v1.2.1 (2026-12-07) — E9 `nomodule` 거짓 양성을 정정하고, 전시장 29쪽 중 읽기 전용 archive-tools 1쪽을 제외한 28쪽을 extended 포함 100.0 A+로 실측. Deft(usedeft.dev) anti-slop-review·fix-layout-shift·accessibility-audit·browser-verification·60fps/Footer Design에, 2026-12-06 기준 글로벌 7개 스킬 저장소(vercel-labs/agent-skills·cloudflare/skills·microsoft/skills·openai/plugins·awslabs/cli-agent-orchestrator·huggingface/skills·NVIDIA/skills)의 web-design-guidelines·web-perf·frontend-design-review 규칙을 흡수한 정적 감사기(core 6 + extended 9, 100점 채점)와 검증 하네스."
 ---
 
-# UI Craft & Anti-Slop Skill (v1.4.0)
+# UI Craft & Anti-Slop Skill (v1.4.1)
 
 AI-slop 템플릿, 레이아웃 시프트(CLS), 대비 실패, 리플로우 애니메이션을 웹 앱·GitHub Pages 사이트에서 제거한다.
 v1.2는 **"측정 가능한 규칙만 채점한다"**는 원칙을 지키면서, 2026-12-06 HEAD의 글로벌 스킬 7곳에서 뽑은 규칙 9개를 추가했다.
@@ -119,6 +119,27 @@ strict(core 6 + extended 9) 100.0 A+ · 28/28 PASS · 평균 100.0** 이다. cor
 
 감사기는 원문 HTML과 연결된 CSS를 읽습니다(JS 렌더 결과 아님). 클라이언트 렌더 SPA는 `h1`이 0으로 나올 수 있으니,
 그런 사이트는 Playwright 기반 `design_17_audit.py`(17선 · 1920/390 실브라우저)를 함께 돌립니다.
+
+
+## 카피 게이트 — 제목·리드 (v1.4.1, 2026-12-15)
+
+2026-12-15 창기님이 포트폴리오 상단 제목 `12.09-14, 삼천삼십사. 무엇을 들었고, 무엇이 가능해졌는지`,
+`아홉 기관, 3,034건을 한 줄에 하나씩`, `다섯 종, 열 권을 세웠습니다` 를 보고
+**"사람들은 쓰지 않는 내용과 말투(AI 말투)"** 라고 지적했다. UI 점수보다 **카피를 먼저** 확정한다.
+
+- **제목은 숫자·단위·명사로 끝낸다.** 감성 서사·수사 의문·한글 숫자 풀어쓰기를 쓰지 않는다.
+- 금지: `삼천삼십사`(한글 숫자), `아홉 기관·다섯 종`(고유어 수사+단위), `~를 세웠습니다`, `무엇을 … 무엇이 …해졌는지`,
+  `~해졌습니다`, `~에 대한/를 통해/를 향한`, 끝의 `이야기·여정`.
+- 길이: 제목 34자 초과 WARN · 46자 초과 BLOCK, 리드 140자 초과 WARN.
+- 쓰는 예: `9개 기관 수료·자격 3,034건` · `실무서 5종·시집 1종 출간` · `43개 기록 채널 통합 검색`.
+
+```bash
+# ai-dev-toolkit 의 humanizer 카피 게이트(규칙 rules/ko-headlines.json)
+python3 <ai-dev-toolkit>/skills/humanizer/scripts/headline_audit.py docs/index.html --gate \
+  --json out/headlines.json --md out/headlines.md
+```
+
+전문·표본은 `references/headline-ko.md`. 카피 게이트를 통과한 뒤 `audit_ui_craft.py` 로 화면 점수를 낸다.
 
 ## 하네스 원칙
 1. **규칙을 늘리면 테스트를 같이 늘린다** — `tests/test_rules.py`가 good/bad 양방향으로 규칙을 검증한다(현재 37항목).
