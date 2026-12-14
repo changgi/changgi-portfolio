@@ -23,7 +23,7 @@
       "max": 18.9,
       "findings": 8,
       "s1": [],
-      "chars": 548790
+      "chars": 548935
     },
     {
       "path": "gallery.html",
@@ -53,7 +53,7 @@
       "max": 6.1,
       "findings": 1,
       "s1": [],
-      "chars": 11289
+      "chars": 11368
     },
     {
       "path": "public-ax.html",
