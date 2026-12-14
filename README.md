@@ -56,12 +56,26 @@ hub/catalog.json           전시 224점 기계용 목록(schema v1.0) — id·�
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
 hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 222점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
-robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026)
+zero-leak/index.html       Zero-Leak AI Guard 제품 소개 — 동작 4단계 · 탐지 13종 표 · 저장 3항목 · 권한 4사이트 · E2E 35/35
+zero-leak/privacy.html     Chrome Web Store 제출용 개인정보처리방침 — 국문 9절 + 영문 9절(같은 문장) · 목차 · 인쇄 스타일
+zero-leak/zero-leak.css    두 면의 스타일 — 계열 C 토큰(한지·먹·금) · 46rem 읽기 폭 · 표 자기 상자 스크롤 · prefers-reduced-motion
+zero-leak/guard-banner.webp 가드 배너 실제 화면(1280×800 PNG → 960×600 WebP, 27KB)
+robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026) + /zero-leak/·/zero-leak/privacy.html
 assets/img/shots/          222개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 222장) + 표본 시트 3장(assets/img/samples)
 assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지 화면 WebP 16장(1600w + 800w) · 리스트 뷰용 기관 뱃지 타일 8장(badge-openai·claude·google·aws·kaggle·hf·ms·ibm.webp, 240×240 — OpenAI는 발급 배지 원형 크롭, IBM은 8-bar, 나머지는 기관 공식 표식) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · IBM SkillsBuild Credly 배지(2026-12-10) · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
 ```
+
+## 12-15 아침 — Zero-Leak AI Guard 개인정보처리방침 배치 (2026-12-15 07:20)
+
+Chrome Web Store 심사에 내는 확장프로그램(Zero-Leak AI Guard v1.0.0)의 **공개 개인정보처리방침**을 이 저장소에 배치했습니다. 스토어 등록 폼이 요구하는 공개 URL을 우리 도메인 안에서 끝내기 위해서입니다. 푸시가 끝나야 `https://changgi.archives.ai.kr/zero-leak/privacy.html` 이 열립니다 — 2026-12-15 07:20 기준 GitHub 재인증(`needs_reauth`)이 필요해 로컬 커밋까지만 했습니다.
+
+- **`/zero-leak/privacy.html`** — 방침 전문. 국문 9절 + 영문 9절이 같은 내용이고, 문장은 `deliverables/chrome-extension-zero-leak/store/privacy.html`과 같습니다. 바뀐 것은 제목 위계(h1 하나, 영문판은 h2로 시작)와 목차·인쇄 스타일입니다.
+- **`/zero-leak/index.html`** — 제품 소개 1면. 동작 4단계, 탐지 13종 표(검증 방식 포함), 저장 3항목, 권한 4개 사이트, 확인한 것(E2E 35건 35/35). 가드 배너 실제 화면 1장.
+- **디자인** — 계열 C 토큰(한지 `#fbf8f1` · 먹 `#17140e` · 금 `#8a5715`), 명조 제목, 상단 내비게이션(제품 소개 · 개인정보처리방침 · ← 포트폴리오), 괘선 섹션, 3열 발, 인쇄용 `@media print`. 폰트는 `assets/fonts` 자체 호스팅이라 외부 요청 0건입니다.
+- **검증** — `ui-craft` strict 두 면 모두 **core 6/6 · ext 9/9 · 100.0 A+**. 실브라우저(Chromium) 1440·390에서 콘솔 오류 0 · 요청 실패 0 · 문서 가로 넘침 0(표는 자기 상자 안에서만 스크롤) · h1 1개 · 폰트 3종 실제 로드. `tools/fonts/check_glyphs.py`에서 새 글자 누락 0.
+- **스토어 문안** — `STORE_LISTING.md`의 방침 URL을 `https://changgi.archives.ai.kr/zero-leak/privacy.html`로 채웠습니다(상세 설명 두 곳의 자리표시자 포함). 사이트맵에도 두 주소를 넣었습니다.
 
 ## 12-15 새벽 — 논문·저서·이력서 12.15판 · `#research` 신설 (2026-12-15 06:00)
 

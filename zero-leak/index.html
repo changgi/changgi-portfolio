@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Leak AI Guard — 민감정보 13종 탐지 · 외부 전송 0바이트</title>
+<meta name="description" content="ChatGPT·Claude·Gemini·Perplexity 입력창의 주민등록번호·계좌번호·카드번호·API 키를 브라우저 안에서만 찾아 가명 치환·부분 마스킹하는 Chrome 확장프로그램. 서버 없음, 외부 전송 0바이트.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/zero-leak/">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/zero-leak/">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/zero-leak/privacy.html#en">
+<link rel="alternate" hreflang="x-default" href="https://changgi.archives.ai.kr/zero-leak/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero-Leak AI Guard">
+<meta property="og:title" content="Zero-Leak AI Guard — 민감정보 13종 탐지 · 외부 전송 0바이트">
+<meta property="og:description" content="AI 입력창에 들어간 주민등록번호·계좌번호·API 키를 브라우저 안에서만 찾아 가명으로 바꿉니다. 서버도, 외부 AI 호출도 없습니다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/zero-leak/">
+<meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/og.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="zero-leak.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="index.html" aria-label="Zero-Leak AI Guard — 제품 소개">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 4.6 5.4v6.1c0 4.5 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.4 7.4-9.9V5.4L12 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 12.1l1.9 1.9 3.6-3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand__name">Zero-Leak AI Guard<em>Chrome Extension · v1.0.0</em></span>
+    </a>
+    <nav class="site__nav" aria-label="주요">
+      <a href="index.html" aria-current="page">제품 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a class="nav__back" href="../index.html" aria-label="송창기 포트폴리오로 돌아가기">← <span class="lbl">포트폴리오</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.0.0</p>
+      <h1>붙여넣기 전에<br><em>브라우저가 먼저</em> 봅니다</h1>
+      <p class="lede">ChatGPT · Claude · Gemini · Perplexity 입력창에 들어간 주민등록번호·계좌번호·카드번호·API 키를 브라우저 안에서만 찾아, 한 번의 클릭으로 가명으로 바꾸거나 일부를 가립니다. 서버도, 클라우드도, 외부 AI 호출도 없습니다.</p>
+      <p class="meta">Chrome <b>116+</b> · 권한 <b>storage + 4개 사이트</b> · 서버 <b>0대</b> · 외부 전송 <b>0바이트</b></p>
+      <div class="hero-cta">
+        <a class="btn btn--primary" href="privacy.html">개인정보처리방침 전문</a>
+        <a class="btn" href="#how">동작 방식 보기</a>
+      </div>
+      <ul class="kpi">
+        <li><b>13종</b><span>탐지하는 민감정보</span></li>
+        <li><b>0 B</b><span>외부 서버 전송</span></li>
+        <li><b>4개</b><span>접근하는 사이트</span></li>
+      </ul>
+      <figure class="shot">
+        <img src="guard-banner.webp" width="960" height="600" loading="lazy" decoding="async" alt="ChatGPT 입력창 위에 뜬 Zero-Leak AI Guard 배너 — 민감정보 5건 감지, 가명 치환·부분 마스킹 단추와 외부 전송 0B 표시">
+        <figcaption>입력창 바로 위에 뜨는 가드 배너. 무엇이 몇 건인지만 보여 주고, 원문은 배너에 남기지 않습니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="doc">
+    <div class="wrap">
+
+      <section class="sec sec--first" id="how">
+        <h2>이렇게 동작합니다</h2>
+        <ol class="steps">
+          <li>프롬프트 입력창에 붙여넣거나 입력하면, 브라우저 안에서만 민감정보를 찾습니다.</li>
+          <li>입력창 위에 조용한 배너가 뜨고, 무엇이 몇 건 있는지 알려 줍니다.</li>
+          <li><strong>가명 치환</strong> 또는 <strong>부분 마스킹</strong>을 한 번 누르면 그 자리에서 텍스트가 바뀝니다. <code>900101-1234568</code> → <code>[주민번호_1]</code> 또는 <code>900101-1******</code>.</li>
+          <li>AI 답변에 <code>[주민번호_1]</code>이 남아 있으면 팝업의 <strong>가명 복원</strong> 탭에 붙여넣어 원문으로 되돌립니다. 대응표는 세션 메모리에만 있습니다.</li>
+        </ol>
+      </section>
+
+      <section class="sec" id="detect">
+        <h2>탐지 13종</h2>
+        <p>형식만 보는 것이 아니라 체크섬과 생년월일 유효성까지 확인해 오탐을 줄였습니다. 겹치는 후보는 우선순위 → 시작 위치 → 길이 순으로 해소해 한 구간이 두 번 치환되지 않습니다.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">카테고리</th><th scope="col">검증 방식</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>주민등록번호</td><td>생년월일 유효성 + 성별코드 + 가중치 체크섬</td></tr>
+              <tr><td>2</td><td>외국인등록번호</td><td>성별코드 5~8 + 체크섬(+2 보정)</td></tr>
+              <tr><td>3</td><td>여권번호</td><td>형식(<code>M12345678</code> 등)</td></tr>
+              <tr><td>4</td><td>운전면허번호</td><td>지역코드 11~28 + <code>00-00-000000-00</code> 형식</td></tr>
+              <tr><td>5</td><td>계좌번호</td><td>은행별 10가지 형식 + ISO 날짜 오탐 배제</td></tr>
+              <tr><td>6</td><td>카드번호</td><td>Luhn 알고리즘(13~19자리)</td></tr>
+              <tr><td>7</td><td>휴대·일반전화</td><td>국내 번호 형식, <code>+82</code> 표기</td></tr>
+              <tr><td>8</td><td>이메일</td><td>RFC 축약 형식</td></tr>
+              <tr><td>9</td><td>사업자등록번호</td><td>가중치 1,3,7,1,3,7,1,3,5 + 보정 체크섬</td></tr>
+              <tr><td>10</td><td>법인등록번호</td><td>가중치 1,2 교차 체크섬</td></tr>
+              <tr><td>11</td><td>API 키·토큰</td><td><code>sk-</code>, <code>sk-ant-</code>, <code>ghp_</code>, <code>AIza</code>, <code>AKIA</code>, JWT, PEM 개인키, <code>key=value</code> 문맥</td></tr>
+              <tr><td>12</td><td>내부망 주소</td><td>사설 IPv4(10·172.16–31·192.168·127), 내부 URL, <code>*.internal</code>·<code>*.corp</code>·<code>*.lan</code>, UNC</td></tr>
+              <tr><td>13</td><td>사용자 지정 키워드</td><td>기관명·비공개 코드(팝업에서 직접 등록)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" id="storage">
+        <h2>무엇을 저장하나요</h2>
+        <p>원문은 저장하지 않습니다. 남는 것은 설정, 날짜별 보호 건수(숫자), 세션 한정 가명 대응표뿐이고 모두 사용자 기기 안에 있습니다.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">저장되는 것</th><th scope="col">위치</th><th scope="col">기간</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>설정</td><td><code>chrome.storage.local</code></td><td>사용자가 삭제하거나 확장을 제거할 때까지</td></tr>
+              <tr><td>날짜별 보호 건수(숫자)</td><td><code>chrome.storage.local</code></td><td>최근 60일 · 원문 없음</td></tr>
+              <tr><td>가명 대응표</td><td><code>chrome.storage.session</code> (메모리 전용)</td><td>브라우저 종료 시 소멸 · 최대 500건</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" id="permissions">
+        <h2>권한은 4개 사이트에만</h2>
+        <p>입력창을 읽어야 하는 곳은 프롬프트를 쓰는 네 사이트뿐입니다. 그 외 웹페이지는 읽지 않습니다.</p>
+        <ul class="bullets">
+          <li><code>https://chatgpt.com/*</code> · <code>https://claude.ai/*</code> · <code>https://gemini.google.com/*</code> · <code>https://www.perplexity.ai/*</code></li>
+          <li><code>storage</code> — 설정·건수·세션 대응표를 기기에 보관하기 위해. 그 밖의 권한은 요청하지 않습니다.</li>
+          <li><code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code>, 원격 코드 — 사용하지 않습니다. CSP는 <code>script-src 'self'</code>입니다.</li>
+        </ul>
+        <p class="note">확장프로그램은 어떤 서버와도 통신하지 않습니다. 텔레메트리·분석·광고 스크립트가 없고, 원격에서 내려받는 코드도 없습니다.</p>
+      </section>
+
+      <section class="sec" id="check">
+        <h2>확인한 것</h2>
+        <ul class="bullets">
+          <li>매니페스트·권한·CSP를 검사하는 <code>verify_manifest.py</code> — <code>fetch</code>·<code>XMLHttpRequest</code>·<code>WebSocket</code>·<code>eval</code>·원격 스크립트가 없는지 자동 확인합니다.</li>
+          <li>실제 Chromium에 확장을 로드한 E2E <strong>35건 35/35 통과</strong> — 배너 표시, 가명 치환, 부분 마스킹, 복원, 카테고리 끄기까지.</li>
+          <li>제출 패키지 <code>zero-leak-ai-guard-v1.0.0.zip</code>(Manifest V3 · 최소 권한)으로 스토어 심사를 받습니다.</li>
+        </ul>
+        <p>개인정보 처리 방식의 전문과 근거는 <a class="inline" href="privacy.html">개인정보처리방침</a>에 항목별로 적어 두었습니다.</p>
+      </section>
+
+      <section class="sec" id="en">
+        <h2>English summary</h2>
+        <p>A Chrome extension (Manifest V3, v1.0.0) that finds Korean resident registration numbers, bank accounts, card numbers, API keys and 9 more categories in the prompt boxes of ChatGPT, Claude, Gemini and Perplexity — <strong>entirely inside your browser</strong>. One click replaces them with labels such as <code>[RRN_1]</code> or masks part of each value.</p>
+        <p>No server, no cloud, no external AI model, no telemetry. Nothing is collected, sold or transferred; the text is never written to disk. The full policy, in Korean and English, is in the <a class="inline" href="privacy.html#en" hreflang="en" lang="en">privacy policy</a>.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-h">Zero-Leak AI Guard</p>
+      <p>ChatGPT · Claude · Gemini · Perplexity 입력창의 민감정보를 브라우저 안에서만 처리하는 Chrome 확장프로그램입니다. v1.0.0 · Manifest V3.</p>
+    </div>
+    <div>
+      <p class="foot-h">문서</p>
+      <ul>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="index.html">제품 소개</a></li>
+        <li><a href="../index.html">송창기 포트폴리오</a></li>
+        <li><a href="mailto:warpies@gmail.com">warpies@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">제품 정보</p>
+      <ul>
+        <li>버전 1.0.0</li>
+        <li>Chrome 116+</li>
+        <li>한국어 · English</li>
+        <li>외부 요청 0건</li>
+      </ul>
+    </div>
+    <p class="foot-note"><span>© 2026 송창기</span><span>Chrome Web Store 등록용 공개 페이지 · 시행 2026.12.15</span></p>
+  </div>
+</footer>
+</body>
+</html>
