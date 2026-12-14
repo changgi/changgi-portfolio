@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 218점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 224점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -8201,6 +8201,42 @@
    "stats": {
     "topics": 4,
     "prepared": 24
+   }
+  },
+  {
+   "id": "lecpage-qr-sync",
+   "title": {
+    "ko": "교재 → 참여형 강의 사이트 + QR 실시간 동기화",
+    "en": "Handout to participatory lecture site, synced by QR"
+   },
+   "group": "media",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/lecpage-qr-sync/",
+   "repo": "changgi/lecpage-qr-sync",
+   "summary": {
+    "ko": "교재(PDF·PPTX·DOCX·HWP·HWPX)를 넣으면 참여형 강의 사이트가 되고, 발표자 화면의 QR로 들어온 청중 화면이 같은 장을 20ms 만에 따라옵니다. 반응·익명 질문·퀴즈 분포가 실시간으로 모이고, 끝난 강의는 인터넷 없이 열리는 아카이브 HTML 한 파일로 남습니다.",
+    "en": "Drop in a handout and its own contents become a participatory lecture site; phones that join by QR follow the presenter's slide within 20 ms. Reactions, anonymous questions and quiz distributions gather live, and a finished lecture stays as one archive HTML file that opens without a network."
+   },
+   "caps": {
+    "export": [
+     "html"
+    ],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": [
+     "websocket",
+     "sse"
+    ]
+   },
+   "updated": "2026-12-14",
+   "stats": {
+    "formats": 5,
+    "sync_ms": 20,
+    "harness_gates": 17
    }
   }
  ]
