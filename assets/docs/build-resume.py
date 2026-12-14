@@ -517,9 +517,9 @@ PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출�
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
 WORKS_KO = ("공개 작품 224점 — 2026-12-14 전수 확인. 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.54.0(스킬 37종 — lecture-page 1.2.0·law-semantic-diff Z3 검증) · 저서 6종 12권 1,053쪽 특별전(books-exhibition)")
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.55.0(스킬 38종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증) · 저서 6종 12권 1,053쪽 특별전(books-exhibition)")
 WORKS_EN = ("224 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board (223), a handout-to-lecture sync (224), ai-dev-toolkit v3.54.0 (37 skills) and six books (1,053 pp.)")
+            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board (223), a handout-to-lecture sync (224), ai-dev-toolkit v3.55.0 (38 skills: humanizer, lecture-page, Z3 diff) and six books (1,053 pp.)")
 
 CRED_KO = ("AI 자격·수료 2,749건 (2026.12.09–14) — Microsoft Learn 배지 2,716(트로피 733 · 성취 3,449 · 4,150,025 / 4,523,199 XP · 수준 19) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "

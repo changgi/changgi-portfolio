@@ -1,0 +1,160 @@
+{
+  "gate": {
+    "pass_max": 18.0,
+    "fail_max": 30.0,
+    "allow": [
+      "J-3",
+      "J-4",
+      "B-1",
+      "A-13",
+      "E-2",
+      "E-5",
+      "E-6",
+      "C-12",
+      "J-2"
+    ]
+  },
+  "rows": [
+    {
+      "path": "index.html",
+      "slop": 0.2,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 18.9,
+      "findings": 8,
+      "s1": [],
+      "chars": 544705
+    },
+    {
+      "path": "gallery.html",
+      "slop": 2.5,
+      "grade": "A+",
+      "p90": 0.9,
+      "max": 10.3,
+      "findings": 2,
+      "s1": [],
+      "chars": 6385
+    },
+    {
+      "path": "books.html",
+      "slop": 0.3,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 12.8,
+      "findings": 2,
+      "s1": [],
+      "chars": 55346
+    },
+    {
+      "path": "books-exhibition.html",
+      "slop": 0.7,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 3.0,
+      "findings": 1,
+      "s1": [],
+      "chars": 10778
+    },
+    {
+      "path": "public-ax.html",
+      "slop": 0.6,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 3.5,
+      "findings": 2,
+      "s1": [],
+      "chars": 28988
+    },
+    {
+      "path": "nature-archive.html",
+      "slop": 0.0,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 0.0,
+      "findings": 0,
+      "s1": [],
+      "chars": 7406
+    },
+    {
+      "path": "retro-2026.html",
+      "slop": 0.9,
+      "grade": "A+",
+      "p90": 0.3,
+      "max": 8.4,
+      "findings": 2,
+      "s1": [],
+      "chars": 19842
+    },
+    {
+      "path": "architecture.html",
+      "slop": 1.5,
+      "grade": "A+",
+      "p90": 1.2,
+      "max": 3.8,
+      "findings": 2,
+      "s1": [],
+      "chars": 12691
+    },
+    {
+      "path": "hub/index.html",
+      "slop": 0.0,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 0.0,
+      "findings": 0,
+      "s1": [],
+      "chars": 617
+    },
+    {
+      "path": "toolkit/index.html",
+      "slop": 0.0,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 0.0,
+      "findings": 0,
+      "s1": [],
+      "chars": 644
+    },
+    {
+      "path": "assets/송창기_이력서_20261214.pdf (텍스트)",
+      "slop": 0.0,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 0.0,
+      "findings": 0,
+      "s1": [],
+      "chars": 3178
+    },
+    {
+      "path": "assets/docs/song-changgi-resume-20261214-en.pdf (텍스트)",
+      "slop": 1.9,
+      "grade": "A+",
+      "p90": 2.2,
+      "max": 6.7,
+      "findings": 1,
+      "s1": [],
+      "chars": 5294
+    },
+    {
+      "path": "assets/docs/송창기_경력기술서_20261214.pdf (텍스트)",
+      "slop": 0.0,
+      "grade": "A+",
+      "p90": 0.0,
+      "max": 0.0,
+      "findings": 0,
+      "s1": [],
+      "chars": 9519
+    },
+    {
+      "path": "assets/docs/song-changgi-career-record-20261214-en.pdf (텍스트)",
+      "slop": 1.8,
+      "grade": "A+",
+      "p90": 4.9,
+      "max": 10.1,
+      "findings": 3,
+      "s1": [],
+      "chars": 16001
+    }
+  ],
+  "failures": []
+}
