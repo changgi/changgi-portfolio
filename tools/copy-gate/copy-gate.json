@@ -20,20 +20,20 @@
       "slop": 0.2,
       "grade": "A+",
       "p90": 0.0,
-      "max": 18.9,
+      "max": 12.8,
       "findings": 8,
       "s1": [],
-      "chars": 548935
+      "chars": 548659
     },
     {
       "path": "gallery.html",
       "slop": 2.5,
       "grade": "A+",
-      "p90": 0.9,
+      "p90": 1.4,
       "max": 10.3,
       "findings": 2,
       "s1": [],
-      "chars": 6462
+      "chars": 6459
     },
     {
       "path": "books.html",
@@ -43,7 +43,7 @@
       "max": 12.8,
       "findings": 2,
       "s1": [],
-      "chars": 55346
+      "chars": 55311
     },
     {
       "path": "books-exhibition.html",
@@ -53,7 +53,7 @@
       "max": 6.1,
       "findings": 1,
       "s1": [],
-      "chars": 11368
+      "chars": 11324
     },
     {
       "path": "public-ax.html",
@@ -63,7 +63,7 @@
       "max": 12.8,
       "findings": 2,
       "s1": [],
-      "chars": 31946
+      "chars": 31874
     },
     {
       "path": "nature-archive.html",
