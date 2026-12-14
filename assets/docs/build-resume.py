@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,051쪽)과 2026-12-14의 전시장 224점·AI 자격 2,978건·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,051쪽)과 2026-12-14의 전시장 224점·AI 자격 3,034건·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -521,10 +521,10 @@ WORKS_KO = ("공개 작품 224점 — 2026-12-14 전수 확인. 교재→참여�
 WORKS_EN = ("224 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board (223), a handout-to-lecture sync (224), ai-dev-toolkit v3.56.1 (39 skills, incl. public-sector-gate) and six books (1,051 pp.)")
 
-CRED_KO = ("AI 자격·수료 2,978건 (2026.12.09–14) — Microsoft Learn 배지 2,945(트로피 795 · 성취 3,740 · 4,532,800 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
+CRED_KO = ("AI 자격·수료 3,034건 (2026.12.09–14) — Microsoft Learn 배지 3,001(트로피 806 · 성취 3,807 · 4,631,200 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
            "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle · Credly · Coursera · Microsoft Learn")
-CRED_EN = ("2,978 AI credentials (9–14 Dec 2026) — Microsoft Learn 2,945 badges (795 trophies, 3,740 achievements, 4,532,800 / 50,000,000 XP, level 20) · four Coursera Google AI certificates · AWS Skill Builder 10 · Google Skills 8 · "
+CRED_EN = ("3,034 AI credentials (9–14 Dec 2026) — Microsoft Learn 3,001 badges (806 trophies, 3,807 achievements, 4,631,200 / 50,000,000 XP, level 20) · four Coursera Google AI certificates · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4 · OpenAI 1 · Claude 1 · IBM SkillsBuild 2. "
            "Public verification: OpenAI, Anthropic, Google, Kaggle, Credly, Coursera, Microsoft Learn")
 
@@ -532,7 +532,7 @@ CRED_TABLE = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials(13시간) · AI 비즈니스 전략가(최종평가 100) · 생성형 AI 솔루션 개발 · 프롬프트 엔지니어링 3종 · 머신러닝·AI 기초 · 기초 퀴즈 2종", "수료증 9장 · 2026.12.09"),
     ("Google Skills", "8", "생성형 AI·LLM·트랜스포머·어텐션·인코더-디코더·이미지 생성·캡셔닝·책임 있는 AI — 퀴즈 8/8 만점", "798 XP · 공개 프로필"),
     ("Coursera · Google", "4", "Google AI 전문 인증서 8강 가운데 4강 — ② 브레인스토밍·계획 · ③ 리서치·인사이트 · ⑤ 콘텐츠 제작 · ⑥ 데이터 분석. 동영상·읽기·설문과 강좌 챌린지(가중치 100%)를 통과해 개별 수료증 발급. 1·4·7·8강은 챌린지만 남음(4·7·8강 12.17 · 1강 12.19 마감)", "수료증 4장 · Credly 배지 4종 · 2026.12.13"),
-    ("Microsoft Learn", "2,945", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12~13에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓히고, 12.13에는 Dynamics 365 인사·Business Central·AKS Windows 컨테이너·Business Central AL·Transact-SQL, 12.14 170~200회차에는 Microsoft Fabric·Entra AI ID 보호·조건부 액세스·Azure 가상 네트워크 보안 접속·인증·액세스 관리, Fabric Apps 앱 개발, Azure AI 애플리케이션·에이전트, Copilot Studio 기업 시스템 연계, Dynamics 365 Field Service, Power Automate 워크숍 경로까지 걸어 2,945개", "트로피 795 · 성취 3,740 · 4,532,800 XP · 수준 20"),
+    ("Microsoft Learn", "3,001", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12~13에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓히고, 12.13에는 Dynamics 365 인사·Business Central·AKS Windows 컨테이너·Business Central AL·Transact-SQL, 12.14 170~200회차에는 Microsoft Fabric·Entra AI ID 보호·조건부 액세스·Azure 가상 네트워크 보안 접속·인증·액세스 관리, Fabric Apps 앱 개발, Azure AI 애플리케이션·에이전트, Copilot Studio 기업 시스템 연계, Dynamics 365 Field Service, Power Automate 워크숍 경로까지 걸은 뒤, 201~204회차에는 C#·MS-102·Defender for Cloud·AZ-104·Java on Azure·GitHub Copilot 에이전트·Cost Management·Azure Arc·Sentinel 경로로 56개를 더해 3,001개", "트로피 806 · 성취 3,807 · 4,631,200 XP · 수준 20"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "인증서 3장 · 공개 검증"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence(최종 프로젝트 75.0% · 15/20 · 리더보드 #2007) · The MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation(100%)", "인증서 4장 · 2026.12.09"),
     ("OpenAI Academy", "1", "AI Foundations — 14레슨, 평가 19/20(95%)", "공개 검증 · 2027.06까지"),
@@ -545,7 +545,7 @@ CRED_TABLE_EN = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials (13 h) · AI Business Strategist (final assessment 100) · developing generative-AI solutions · three prompt-engineering courses · machine learning and AI foundations · two basics quizzes", "9 certificates · 9 Dec 2026"),
     ("Google Skills", "8", "Generative AI, LLMs, transformers, attention, encoder–decoder, image generation, captioning, responsible AI — every quiz at 100%", "798 XP · public profile"),
     ("Coursera · Google", "4", "Four of the eight Google AI courses — 2 brainstorming and planning · 3 research and insights · 5 content creation · 6 data analysis. Videos, readings, surveys and the course challenge (weighted 100%) completed, so the certificates were issued. Courses 1, 4, 7 and 8 await the challenge (4, 7 and 8 close on 17 December, course 1 on the 19th)", "4 certificates · 4 Credly badges · 13 Dec 2026"),
-    ("Microsoft Learn", "2,945", "Azure networking, API, Static Web Apps, Terraform, App Service, Cosmos DB and Azure ML; Azure AI agent development; AI security and AI solution design; agentic DevOps foundations; Copilot Studio and sustainability agents; AI certification, RBAC, governance and DLP; Microsoft Purview (sensitivity labels, DLP, insider risk, audit, Copilot interaction protection); Microsoft 365 Copilot deployment and security; GitHub Copilot, GitHub Actions and project lifecycle; accessibility fundamentals; VS Code remote development; certification preparation (MB-920, PL-900, DP-900, SC-900, MS-900); on 12–13 December extended across Azure, Copilot, AI, Power Platform, Dynamics 365, Purview, Security and Fabric, then AKS, Business Central AL and Transact-SQL on the 13th and Microsoft Fabric, Entra AI identity protection, Conditional Access, Azure virtual networking and authentication and access management across sweeps 170–200 on the 14th — Fabric Apps, AI applications and agents on Azure, Copilot Studio enterprise integration, Dynamics 365 Field Service and the Power Automate workshop among them — reaching 2,945", "795 trophies · 3,740 achievements · 4,532,800 XP · level 20"),
+    ("Microsoft Learn", "3,001", "Azure networking, API, Static Web Apps, Terraform, App Service, Cosmos DB and Azure ML; Azure AI agent development; AI security and AI solution design; agentic DevOps foundations; Copilot Studio and sustainability agents; AI certification, RBAC, governance and DLP; Microsoft Purview (sensitivity labels, DLP, insider risk, audit, Copilot interaction protection); Microsoft 365 Copilot deployment and security; GitHub Copilot, GitHub Actions and project lifecycle; accessibility fundamentals; VS Code remote development; certification preparation (MB-920, PL-900, DP-900, SC-900, MS-900); on 12–13 December extended across Azure, Copilot, AI, Power Platform, Dynamics 365, Purview, Security and Fabric, then AKS, Business Central AL and Transact-SQL on the 13th and Microsoft Fabric, Entra AI identity protection, Conditional Access, Azure virtual networking and authentication and access management across sweeps 170–200 on the 14th — Fabric Apps, AI applications and agents on Azure, Copilot Studio enterprise integration, Dynamics 365 Field Service and the Power Automate workshop among them, then fifty-six more across C#, MS-102, Defender for Cloud, AZ-104, Java on Azure, the GitHub Copilot agent, Cost Management, Azure Arc and Sentinel in sweeps 201–204 — reaching 3,001", "806 trophies · 3,807 achievements · 4,631,200 XP · level 20"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "3 certificates · public"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence (final project 75.0%, 15/20, leaderboard #2007) · MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation (100%)", "4 certificates · 9 Dec 2026"),
     ("OpenAI Academy", "1", "AI Foundations — 14 lessons, assessment 19/20 (95%)", "public · to Jun 2027"),
@@ -572,7 +572,7 @@ BOOKS = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-14 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 224점·AI 자격 2,978건·NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제·KDP 영문 2종 출간 + 매경 AladdinX 대기 접수 반영",
+            "2026-12-14 · 국가기록원 공식 경력·상훈 + 저서 특별전 + 전시장 224점·AI 자격 3,034건·NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제·KDP 영문 2종 출간 + 매경 AladdinX 대기 접수 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -632,7 +632,7 @@ def build_onepage(path, en):
     # AI 자격·수료 — 2026-12-09
     d.rect(x0, d.y - 2, CW, 0.7, fill=LINE)
     d.y -= 6 if en else 8
-    d.text(L("AI 자격 · 수료 2,978건", "2,978 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
+    d.text(L("AI 자격 · 수료 3,034건", "3,034 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
     d.rtext("2026.12.09–14", xr, d.y, "MONO", 6.2, MUTED)
     d.y -= 9
     for ln in wrap(CRED_KO if not en else CRED_EN, "KR", 6.9, CW):
@@ -808,7 +808,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-14 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 224점·AI 자격 2,978건·NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제·KDP 영문 2종 출간 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-14 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전 + 전시장 224점·AI 자격 3,034건·NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제·KDP 영문 2종 출간 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1093,7 +1093,7 @@ def build_career(path, en):
     # 12. AI 자격·수료
     d.y -= 6
     d.ensure(150)
-    d.text(L("12. AI 자격·수료 — 2026-12-09~14, 2,978건", "12. AI credentials — 2,978, 9–14 December 2026"), x0, d.y, "SR", 13, INK)
+    d.text(L("12. AI 자격·수료 — 2026-12-09~14, 3,034건", "12. AI credentials — 3,034, 9–14 December 2026"), x0, d.y, "SR", 13, INK)
     d.rtext(L("본인 명의 · 8기관 무료 + Coursera Plus", "own name · 8 free + Coursera Plus"), xr, d.y, "MONO", 6.3, MUTED)
     d.y -= 8
     d.line(x0, d.y, xr, INK, 0.8)
@@ -1392,10 +1392,10 @@ def build_doc_html(path, en):
             i, (ko_t if not en else en_t), (ko_d if not en else en_d), pp))
     g.append('</table>')
     g.append('<p class="note">' + L(
-        "부크크 종이책 5권 판매 중, Amazon KDP 영문 4권 심사 중, ISBN 발급 전. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
-        "Five paperbacks on sale at Bookk, four English titles in KDP review, pre-ISBN. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
+        "부크크 종이책 5권 판매 중, Amazon KDP 영문 4권 Live(12.14 최종본), ISBN 발급 전. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
+        "Five paperbacks on sale at Bookk, all four English titles live on Amazon KDP with the 14 December final manuscripts, pre-ISBN. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
-    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~14, 2,978건", "AI credentials — 2,978, 9–14 December 2026") + '</h2>')
+    g.append('<h2>10. ' + L("AI 자격·수료 — 2026-12-09~14, 3,034건", "AI credentials — 3,034, 9–14 December 2026") + '</h2>')
     g.append('<table><tr><th style="width:20%">' + L("기관", "Provider") + '</th><th style="width:8%">' + L("건수", "Count") + '</th><th>' + L("들은 것", "What was studied") + '</th><th style="width:22%">' + L("증빙", "Evidence") + '</th></tr>')
     for (prov, n, what, ev) in (CRED_TABLE_EN if en else CRED_TABLE):
         g.append('<tr><td><b>' + prov + '</b></td><td style="text-align:center;color:#8a6528"><b>' + n + '</b></td><td>' + what + '</td><td class="d">' + ev + '</td></tr>')
