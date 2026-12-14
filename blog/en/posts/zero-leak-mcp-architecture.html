@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP) — Records & Reasoning</title>
-<meta name="description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta name="description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta name="author" content="Chang-gi Song">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
 <link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Records & Reasoning">
 <meta property="og:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
-<meta property="og:description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta property="og:description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@
 <meta property="article:section" content="Architecture &amp; Security">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)">
-<meta name="twitter:description" content="The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
+<meta name="twitter:description" content="The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-en.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)", "description": "The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-en.png", "keywords": "MCP, zero-byte masking, public sector, pseudonymization, architecture", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zero-Leak Architecture for Public-Sector AI: Bridging Air-Gapped Legacy Systems with Model Context Protocol (MCP)", "description": "The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-en.png", "keywords": "MCP, zero-byte masking, public sector, pseudonymization, architecture", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -112,7 +112,7 @@
 </tr>
 </tbody>
 </table></div><p class="fig__hint">Scroll sideways →</p>
-<p>The third surface is discovered last. Teams guard the file, then type &ldquo;find transactions for Hong Gil-dong, account 110-552-778811&rdquo; into a search field. The query itself is now the leak. Any search feature therefore needs a step that <strong>rewrites the query without personal data</strong> before it leaves.</p>
+<p>The third surface is discovered last. Teams guard the file, then type &ldquo;find transactions for Hong Gil-dong, account <span class="nw">110-552-7788</span>11&rdquo; into a search field. The query itself is now the leak. Any search feature therefore needs a step that <strong>rewrites the query without personal data</strong> before it leaves.</p>
 <h2 id="three-design-rules"><span class="num">02</span>Three design rules</h2>
 <p>The rules are short. Break any one and every mechanism downstream becomes decoration.</p>
 <ol class="steps">
@@ -147,7 +147,7 @@ def emit(kind, original, shaped, table):
 <p>The last step is self-inspection: rescan the entire output and fail if even one original value survived. Saying &ldquo;it is masked&rdquo; and proving it mechanically are different guarantees.</p>
 <aside class="callout callout--evidence">
 <div class="callout__label">Measured</div>
-<p>On 20,000 synthetic rows, the browser engine and the Python CLI agreed <strong>231/231</strong>. After synchronizing regular expressions and date rules, boundary tests passed <strong>588/588</strong>. Generation of 20,000 rows took 1.1–1.45 s. The generated STR review document (<code>.doc</code>, 16,195 bytes) contained <strong>zero</strong> original names or account numbers.</p>
+<p>On 20,000 synthetic rows, the browser engine and the Python CLI agreed <strong>231/231</strong>. After synchronizing regular expressions and date rules, boundary tests passed <strong>588/588</strong>. Generation of 20,000 rows took <span class="nw">1.1–1.45 </span>s. The generated STR review document (<code>.doc</code>, 16,195 bytes) contained <strong>zero</strong> original names or account numbers.</p>
 </aside>
 <h2 id="a-counter-instead-of-a-promise"><span class="num">04</span>A counter instead of a promise</h2>
 <p>The usual way to claim zero transfer is a sentence: &ldquo;This tool does not send your data.&rdquo; To an auditor that sentence is not evidence. So the interface carries a meter. It wraps <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code>, counts calls and bytes, and displays them next to file count, row count and elapsed time.</p>
@@ -217,7 +217,7 @@ document.querySelector('#meter').textContent =
 
 </div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Left: a boundary where data does not leave. Right: a boundary where egress is controlled. The same rule — remove the path, or funnel it through one door.</figcaption></figure>
 
-<p>Four controls sit in the gateway. An <strong>allowlist</strong> prevents calls to anything outside the 43 registered channels. A <strong>timebox</strong> gives every source 12 seconds so one slow institution cannot dominate the response. A <strong>cache</strong> reuses identical queries for six hours. A <strong>rate limit</strong> allows 60 requests per minute per client and returns 429 beyond that. A 1 MB cap on CSV input (400 above it) blocks compression bombs.</p>
+<p>Four controls sit in the gateway. An <strong>allowlist</strong> prevents calls to anything outside the 43 registered channels. A <strong>timebox</strong> gives every source 12 seconds so one slow institution cannot dominate the response. A <strong>cache</strong> reuses identical queries for six hours. A <strong>rate limit</strong> allows 60 requests per minute per client and returns 429 beyond that. A <span class="nw">1 MB</span> cap on CSV input (400 above it) blocks compression bombs.</p>
 <div class="code"><div class="code__bar"><span class="fname">route.js (excerpt)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// One slow source must not dominate total latency — per-source timebox
 const SOURCE_TIMEBOX_MS = 12000;
 
@@ -256,7 +256,7 @@ export function classify(text, { totalOf, zeroRx }) {
 <p>The National Library&rsquo;s response time grew to 22.1 seconds and the golden regression suite collapsed. We assumed a code change and traced it, but the structure was untouched. The problem was that <strong>the slowest source governed total latency</strong>.</p>
 <p>We split per-source timeboxes into 12 and 9 seconds and cached XML responses for six hours. Total latency fell from 21.7 seconds to about 12, and all 180 golden cases returned with zero errors. We did not remove the slow institution. We made the rest return on time while it was slow.</p>
 <h3 id="compression-bombs-and-60-requests-a-minute">Compression bombs and 60 requests a minute</h3>
-<p>Accepting external input creates attack surface. A small CSV that expands to gigabytes; a script sending the same query hundreds of times per second. The first gets a 400 via the 1 MB cap, the second a 429 via 60 requests per minute. Both are minimum devices to keep the service alive.</p>
+<p>Accepting external input creates attack surface. A small CSV that expands to gigabytes; a script sending the same query hundreds of times per second. The first gets a 400 via the <span class="nw">1 MB</span> cap, the second a 429 via 60 requests per minute. Both are minimum devices to keep the service alive.</p>
 <aside class="callout callout--pitfall">
 <div class="callout__label">Common mistake</div>
 <p>A generous timeout feels safe: &ldquo;eventually the answer arrives.&rdquo; In practice <strong>one source&rsquo;s latency becomes every user&rsquo;s wait</strong>. Too short and you discard valid responses. Split by source, and show what was discarded.</p>

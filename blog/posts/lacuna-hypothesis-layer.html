@@ -60,7 +60,7 @@
         <span>에이전트 &amp; 하네스</span>
       </nav>
       <h1>빈칸은 지우지 않고 가설로만 남긴다 — 고문서 756자리에 근거·신뢰도·미해결 코드를 붙인 엔진</h1>
-      <p class="article__dek">빈칸을 그럴듯하게 채우는 모델은 쉽게 만들 수 있다. 어려운 것은 채우지 않아야 할 자리를 구분하는 일이다. 판독을 덮지 않고, 신뢰도를 등급으로 남기고, 모르면 모른다고 출력하는 엔진의 구조를 적는다.</p>
+      <p class="article__dek">빈칸을 그럴듯하게 채우는 모델은 쉽게 만들 수 있다. 어려운 것은 채우지 않아야 할 자리를 구분하는 일이다. 판독을 덮지 않고 신뢰도를 등급으로 남기고 모르면 모른다고 출력하는 엔진의 구조를 적는다.</p>
       <div class="article__meta">
         <span>송창기</span><span class="sep" aria-hidden="true"></span>
         <span><b>2026년 12월 13일</b></span><span class="sep" aria-hidden="true"></span>
@@ -74,14 +74,14 @@
   <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">「고문서 한 장」 코퍼스에는 판독이 끝나지 않은 문서가 있다. 먹이 번지고 종이가 떨어져 나가 글자가 보이지 않는 자리, 전사자가 □로 남겨 둔 자리다. 726건의 문서 중 <strong>179건</strong>에 본문 빈칸이 있고, 그 자리는 <strong>756곳</strong>이다. 글자로 세면 1,059자다.</p>
+<p class="lead">「고문서 한 장」 코퍼스에는 판독이 끝나지 않은 문서가 있다. 먹이 번지고 종이가 떨어져 나가 글자가 보이지 않는 자리, 전사자가 □로 남겨 둔 자리다. <span class="nw">726건</span>의 문서 중 <strong><span class="nw">179건</span></strong>에 본문 빈칸이 있고 그 자리는 <strong><span class="nw">756곳</span></strong>이다. 글자로 세면 1,059자다.</p>
 <p>여기에 &ldquo;AI가 빈칸을 채워 준다&rdquo;고 붙이면 데모는 화려해진다. 하지만 전시와 간행에 쓰이는 글자라면 이야기가 다르다. 틀린 글자 하나가 유물의 이름이나 날짜를 바꾼다. 그래서 이 엔진의 설계 목표는 채우는 것이 아니라 <strong>채울 수 있는 자리와 없는 자리를 구분하는 것</strong>이었다.</p>
 <aside class="callout callout--principle">
 <div class="callout__label">이 글의 전제</div>
-<p>원문의 □는 지우지 않는다. 후보는 원문 위에 덮어쓰는 값이 아니라, 원문 옆에 따로 놓는 <strong>가설 레이어</strong>다. 화면에서도 데이터에서도 □는 그대로 남고, 후보는 근거·신뢰도·&rdquo;미확정&rdquo; 경고를 달고 나란히 붙는다. 이 규칙을 어기면 나머지 성능은 의미가 없다.</p>
+<p>원문의 □는 지우지 않는다. 후보는 원문 위에 덮어쓰는 값이 아니라, 원문 옆에 따로 놓는 <strong>가설 레이어</strong>다. 화면에서도 데이터에서도 □는 그대로 남고 후보는 근거·신뢰도·&rdquo;미확정&rdquo; 경고를 달고 나란히 붙는다. 이 규칙을 어기면 나머지 성능은 의미가 없다.</p>
 </aside>
-<h2 id="756자리-중-절반은-비워-둔다"><span class="num">01</span>756자리 중 절반은 비워 둔다</h2>
-<p>2026년 12월 13일, 엔진(v1.7.0)으로 코퍼스 전체를 다시 돌렸다. 748건을 훑어 빈칸 있는 문서 179건, 자리 756곳을 찾았고, 그중 <strong>373곳(49.3%)</strong> 에만 후보를 냈다. 나머지 <strong>383곳(50.7%)</strong> 은 후보 없이 남았다.</p>
+<h2 id="756자리-중-절반은-비워-둔다"><span class="num">01</span><span class="nw">756자리</span> 중 절반은 비워 둔다</h2>
+<p><span class="nw">2026년 12월 13일</span>, 엔진(v1.7.0)으로 코퍼스 전체를 다시 돌렸다. <span class="nw">748건</span>을 훑어 빈칸 있는 문서 <span class="nw">179건</span>, 자리 <span class="nw">756곳</span>을 찾았고 그중 <strong><span class="nw">373곳</span>(<span class="nw">49.3%</span>)</strong> 에만 후보를 냈다. 나머지 <strong><span class="nw">383곳</span>(<span class="nw">50.7%</span>)</strong> 은 후보 없이 남았다.</p>
 <div class="table__scroll"><table>
 <thead>
 <tr>
@@ -94,27 +94,27 @@
 <tr>
 <td>후보 있음 — 높음</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">2.0%</td>
+<td style="text-align: right;"><span class="nw">2.0%</span></td>
 </tr>
 <tr>
 <td>후보 있음 — 중간</td>
 <td style="text-align: right;">31</td>
-<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;"><span class="nw">4.1%</span></td>
 </tr>
 <tr>
 <td>후보 있음 — 낮음</td>
 <td style="text-align: right;">327</td>
-<td style="text-align: right;">43.2%</td>
+<td style="text-align: right;"><span class="nw">43.2%</span></td>
 </tr>
 <tr>
 <td>후보 없음 (미해결)</td>
 <td style="text-align: right;">383</td>
-<td style="text-align: right;">50.7%</td>
+<td style="text-align: right;"><span class="nw">50.7%</span></td>
 </tr>
 </tbody>
 </table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
-<p>문서 단위로 보면 179건 중 138건(77%)이 후보를 하나라도 얻었다. 하지만 신뢰도 &lsquo;높음&rsquo;이 붙은 자리는 전체의 2%다. 이 숫자를 숨기고 &ldquo;절반을 복원했다&rdquo;고 말하면 거짓이 된다. 정확히는 <strong>절반에 후보를 냈고, 그 절반의 대부분은 &lsquo;낮음&rsquo;</strong> 이다.</p>
-<p>빈칸의 크기도 고르지 않다. 1자 476곳, 2자 261곳, 3자 15곳, 4자 4곳. 1~2자가 전체의 97%다. 3자 이상은 대부분 미해결로 남는다. 가능한 글자 조합이 급격히 늘어나 근거가 임계를 넘지 못하기 때문이다.</p>
+<p>문서 단위로 보면 <span class="nw">179건</span> 중 <span class="nw">138건</span>(<span class="nw">77%</span>)이 후보를 하나라도 얻었다. 하지만 신뢰도 &lsquo;높음&rsquo;이 붙은 자리는 전체의 2%다. 이 숫자를 숨기고 &ldquo;절반을 복원했다&rdquo;고 말하면 거짓이 된다. 정확히는 <strong>절반에 후보를 냈고 그 절반의 대부분은 &lsquo;낮음&rsquo;</strong> 이다.</p>
+<p>빈칸의 크기도 고르지 않다. 1자 <span class="nw">476곳</span>, 2자 <span class="nw">261곳</span>, 3자 <span class="nw">15곳</span>, 4자 <span class="nw">4곳</span>. 1~2자가 전체의 97%다. 3자 이상은 대부분 미해결로 남는다. 가능한 글자 조합이 급격히 늘어나 근거가 임계를 넘지 못하기 때문이다.</p>
 <h2 id="근거는-열-개의-문-실제로-열리는-문은-서른다섯"><span class="num">02</span>근거는 열 개의 문, 실제로 열리는 문은 서른다섯</h2>
 <p>후보를 만들 때 쓰는 근거는 열 갈래다.</p>
 <div class="table__scroll"><table>
@@ -189,8 +189,8 @@
 </tr>
 </tbody>
 </table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
-<p>⑤가 눈에 띈다. 이미지 주소는 <strong>808자리 전부</strong>에 붙는다. 후보가 없어도 붙는다. 엔진이 &ldquo;이 자리는 내가 모르니 이미지를 보라&rdquo;고 넘기는 통로이기 때문이다. 기계가 할 수 있는 일과 사람이 해야 하는 일을 데이터 구조에서 갈라 둔 셈이다.</p>
-<p>규칙은 86종을 정의했지만 이번 코퍼스에서 실제로 걸린 규칙은 <strong>35종</strong>이다. 많이 쓴 규칙은 날짜 계열이다.</p>
+<p>⑤가 눈에 띈다. 이미지 주소는 <strong><span class="nw">808자리</span> 전부</strong>에 붙는다. 후보가 없어도 붙는다. 엔진이 &ldquo;이 자리는 내가 모르니 이미지를 보라&rdquo;고 넘기는 통로다. 기계가 할 수 있는 일과 사람이 해야 하는 일을 데이터 구조에서 갈라 둔 셈이다.</p>
+<p>규칙은 <span class="nw">86종</span>을 정의했지만 이번 코퍼스에서 실제로 걸린 규칙은 <strong><span class="nw">35종</span></strong>이다. 많이 쓴 규칙은 날짜 계열이다.</p>
 <div class="code"><div class="code__bar"><span class="fname">lacuna_results.json (요약)</span><span class="lang">json</span><button type="button" class="code__copy">복사</button></div><pre><code>&quot;rule_usage&quot;: {
   &quot;day-bare&quot;: 27, &quot;day-digit&quot;: 26, &quot;month-bare&quot;: 21, &quot;numeral-unit&quot;: 20,
   &quot;month-digit&quot;: 11, &quot;era-year&quot;: 8, &quot;gyeomsa&quot;: 4, &quot;rank-number&quot;: 3,
@@ -198,15 +198,15 @@
   &quot;…&quot;: &quot;나머지 23종 — 각 1~2자리&quot;
 }
 </code></pre></div>
-<p>86종 가운데 51종은 이 코퍼스에서 한 번도 걸리지 않았다. 규칙을 많이 만드는 것과 규칙이 실제로 쓰이는 것은 다르다. 쓰이지 않는 규칙은 지우지 않되, 성능의 근거로 세지 않는다.</p>
+<p><span class="nw">86종</span> 가운데 <span class="nw">51종</span>은 이 코퍼스에서 한 번도 걸리지 않았다. 규칙을 많이 만드는 것과 규칙이 실제로 쓰이는 것은 다르다. 쓰이지 않는 규칙은 지우지 않되, 성능의 근거로 세지 않는다.</p>
 <h2 id="날짜가-가장-잘-풀리는-이유"><span class="num">03</span>날짜가 가장 잘 풀리는 이유</h2>
-<p>가장 확실한 후보는 닫힌집합에서 나온다. 날짜의 &lsquo;일&rsquo;은 1~31, &lsquo;월&rsquo;은 1~12다. 그 안에서 앞뒤 문맥이 후보를 좁힌다.</p>
+<p>가장 확실한 후보는 닫힌집합에서 나온다. 날짜의 &lsquo;일&rsquo;은 <span class="nw">1~31, </span>&lsquo;월&rsquo;은 1~12다. 그 안에서 앞뒤 문맥이 후보를 좁힌다.</p>
 <p>실제 호출 결과 두 건을 그대로 옮긴다.</p>
 <ul>
-<li><code>乾隆四十九年十二月二十□日</code> → 후보 <strong>一</strong> (0.64, 높음). 규칙 두 개가 겹쳤다. 十·二十·三十 뒤 한 자리는 一~九만 온다(十을 넣으면 二十十이 되어 날짜가 되지 않는다). 같은 문맥이 코퍼스 다른 문서 8건에서 그대로 확인됐다.</li>
-<li><code>兼□□使爲差定事</code> → 후보 <strong>防禦</strong> (0.82, 높음). 관직 투식 <code>兼…使</code>와 코퍼스 4건이 일치했다. 두 글자짜리 빈칸인데도 근거가 겹쳐 &lsquo;높음&rsquo;이 됐다.</li>
+<li><code>乾隆四十九年十二月二十□日</code> → 후보 <strong>一</strong> (0.64, 높음). 규칙 두 개가 겹쳤다. 十·二十·三十 뒤 한 자리는 一~九만 온다(十을 넣으면 二十十이 되어 날짜가 되지 않는다). 같은 문맥이 코퍼스 다른 문서 <span class="nw">8건</span>에서 그대로 확인됐다.</li>
+<li><code>兼□□使爲差定事</code> → 후보 <strong>防禦</strong> (0.82, 높음). 관직 투식 <code>兼…使</code>와 코퍼스 <span class="nw">4건</span>이 일치했다. 두 글자짜리 빈칸인데도 근거가 겹쳐 &lsquo;높음&rsquo;이 됐다.</li>
 </ul>
-<p>반대로 사람 이름과 땅 이름은 거의 풀리지 않는다. <code>…之南 故金泉之人…</code> 같은 문장에서 빈칸은 지명일 가능성이 높지만, 같은 땅이 코퍼스 다른 곳에서 같은 문맥으로 나오지 않으면 후보를 내지 않는다. 지명은 닫힌집합이 아니고, 그럴듯한 글자를 지어내면 틀린 지명이 유물 설명에 남는다.</p>
+<p>반대로 사람 이름과 땅 이름은 거의 풀리지 않는다. <code>…之南 故金泉之人…</code> 같은 문장에서 빈칸은 지명일 가능성이 높지만 같은 땅이 코퍼스 다른 곳에서 같은 문맥으로 나오지 않으면 후보를 내지 않는다. 지명은 닫힌집합이 아니고 그럴듯한 글자를 지어내면 틀린 지명이 유물 설명에 남는다.</p>
 <figure class="fig"><div class="fig__scroll">
 <svg viewBox="0 0 900 430" role="img" aria-label="빈칸 추정 구조도: 원문의 □는 그대로 두고, 열 갈래 근거가 점수와 신뢰도를 만들며, 임계를 넘으면 후보로, 넘지 못하면 여섯 가지 미해결 이유 코드로 출력된다. 원문 이미지 주소는 후보 유무와 관계없이 모든 자리에 붙는다.">
   <defs>
@@ -273,7 +273,7 @@
 </div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 근거가 임계를 넘으면 후보, 넘지 못하면 이유 코드. 두 갈래 모두 원문의 □를 그대로 둔 채 나란히 출력된다.</figcaption></figure>
 
 <h2 id="모른다고-말하는-여섯-가지-방법"><span class="num">04</span>모른다고 말하는 여섯 가지 방법</h2>
-<p>미해결 383자리에는 전부 이유 코드가 붙는다. 이유가 없으면 담당자는 그 자리를 다시 들여다볼지 말지 판단할 수 없다.</p>
+<p>미해결 <span class="nw">383자리</span>에는 전부 이유 코드가 붙는다. 이유가 없으면 담당자는 그 자리를 다시 들여다볼지 말지 판단할 수 없다.</p>
 <div class="table__scroll"><table>
 <thead>
 <tr>
@@ -288,7 +288,7 @@
 <td><code>damage</code></td>
 <td>훼손 과다 — 앵커를 잡을 수 없음</td>
 <td style="text-align: right;">116</td>
-<td>한 줄에 □ 2자 · (?) 3곳</td>
+<td>한 줄에 □ 2자 · (?) <span class="nw">3곳</span></td>
 </tr>
 <tr>
 <td><code>sparse</code></td>
@@ -337,20 +337,20 @@ return {
   },
 };
 </code></pre></div>
-<p><code>basis</code>가 이 구조의 핵심이다. &ldquo;근거가 부족합니다&rdquo;는 정보가 아니다. &ldquo;앞뒤 12자에 한글 9자, 한자 0자&rdquo;는 정보이고, 담당자는 그 문장을 읽고 &ldquo;이 문서는 한글 편지라 한자 후보가 의미 없다&rdquo;는 판단을 즉시 한다.</p>
+<p><code>basis</code>가 이 구조의 핵심이다. &ldquo;근거가 부족합니다&rdquo;는 정보가 아니다. &ldquo;앞뒤 12자에 한글 9자, 한자 0자&rdquo;는 정보이고 담당자는 그 문장을 읽고 &ldquo;이 문서는 한글 편지라 한자 후보가 의미 없다&rdquo;는 판단을 즉시 한다.</p>
 <h2 id="신뢰도는-확률이-아니다"><span class="num">05</span>신뢰도는 확률이 아니다</h2>
-<p>점수 0.82, 0.64 같은 숫자가 붙지만 이것을 확률로 읽으면 안 된다. 등급 경계는 단순한 상수다. <strong>0.62 이상이 &lsquo;높음&rsquo;, 0.38 이상이 &lsquo;중간&rsquo;, 0보다 크면 &lsquo;낮음&rsquo;</strong> 이다. 점수는 근거별 가중치의 합이고, 그 가중치는 규칙마다 다르다. 닫힌집합 규칙(날짜·월·육조)이 걸리고 코퍼스 교차가 겹치면 올라가고, 관용구 하나만 걸리면 내려간다. 0.82가 &ldquo;82% 맞는다&rdquo;는 뜻은 아니다.</p>
+<p>점수 0.82, 0.64 같은 숫자가 붙지만 이것을 확률로 읽으면 안 된다. 등급 경계는 단순한 상수다. <strong>0.62 이상이 &lsquo;높음&rsquo;, 0.38 이상이 &lsquo;중간&rsquo;, 0보다 크면 &lsquo;낮음&rsquo;</strong> 이다. 점수는 근거별 가중치의 합이고 그 가중치는 규칙마다 다르다. 닫힌집합 규칙(날짜·월·육조)이 걸리고 코퍼스 교차가 겹치면 올라가고 관용구 하나만 걸리면 내려간다. 0.82가 &ldquo;<span class="nw">82%</span> 맞는다&rdquo;는 뜻은 아니다.</p>
 <p>그래서 &lsquo;높음&rsquo;에도 경고가 붙는다. 모든 출력에는 &ldquo;미확정 참고용이며 원문 판독이 아니다 — 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다&rdquo;는 문장이 따라붙는다. 이 문장을 떼고 글자만 옮겨 적는 사용은 규칙 위반으로 적어 두었다.</p>
 <aside class="callout callout--evidence">
 <div class="callout__label">실측 — 2026-12-13, 운영 엔드포인트</div>
-<p><code>EP.145#1</code>(1705년 차첩)의 <code>兼□□使爲差定事</code> 자리에 대해 운영 서버는 <strong>防禦(높음 0.82) · 근거 gyeomsa</strong>를 돌려줬다. 응답 끝에는 원문 이미지 주소와 함께 &ldquo;원문 판독이 아닙니다&rdquo;라는 문장이 붙는다. 같은 호출을 세 번 반복해도 같은 답이 나온다.</p>
+<p><code>EP.145#1</code>(<span class="nw">1705년</span> 차첩)의 <code>兼□□使爲差定事</code> 자리에 대해 운영 서버는 <strong>防禦(높음 0.82) · 근거 gyeomsa</strong>를 돌려줬다. 응답 끝에는 원문 이미지 주소와 함께 &ldquo;원문 판독이 아닙니다&rdquo;라는 문장이 붙는다. 같은 호출을 세 번 반복해도 같은 답이 나온다.</p>
 </aside>
 <h2 id="두-구현이-같은-답을-내는지"><span class="num">06</span>두 구현이 같은 답을 내는지</h2>
 <p>이 엔진은 파이썬 스킬과 자바스크립트 모듈 두 벌로 존재한다. 하나는 사람이 문서를 일괄 처리할 때, 다른 하나는 MCP 서버가 즉시 응답할 때 쓴다. 두 구현이 갈라지면 같은 문서에 두 개의 답이 생긴다. 전시에서 가장 나쁜 사고다.</p>
-<p>그래서 매번 대조한다. 파이썬이 낸 결과와 JS가 낸 결과를 자리마다 비교한다. 오늘 대조는 <strong>808건 · 불일치 0건</strong>이었다. 비교 항목은 문서 키·필드·줄·열·빈칸 길이·문맥·후보 글자·점수·신뢰도·근거 규칙·코퍼스 출처 전부다.</p>
-<p>속도는 이렇다. 748건 전체를 훑어 756자리를 판정하는 데 <strong>1.16초</strong>(파이썬, 인터프리터 기동 포함)가 걸렸다. 문서 한 건은 밀리초 단위이므로 MCP 호출에서 즉시 응답한다. 자기시험 13개 항목도 함께 통과했다. 그중 하나가 &ldquo;원문 불변&rdquo; — 시험은 결과를 낸 뒤 입력 문서의 □가 한 자도 바뀌지 않았는지 확인한다.</p>
+<p>그래서 매번 대조한다. 파이썬이 낸 결과와 JS가 낸 결과를 자리마다 비교한다. 오늘 대조는 <strong><span class="nw">808건</span> · 불일치 <span class="nw">0건</span></strong>이었다. 비교 항목은 문서 키·필드·줄·열·빈칸 길이·문맥·후보 글자·점수·신뢰도·근거 규칙·코퍼스 출처 전부다.</p>
+<p>속도는 이렇다. <span class="nw">748건</span> 전체를 훑어 <span class="nw">756자리</span>를 판정하는 데 <strong><span class="nw">1.16초</span></strong>(파이썬, 인터프리터 기동 포함)가 걸렸다. 문서 한 건은 밀리초 단위이므로 MCP 호출에서 즉시 응답한다. 자기시험 <span class="nw">13개</span> 항목도 함께 통과했다. 그중 하나가 &ldquo;원문 불변&rdquo; — 시험은 결과를 낸 뒤 입력 문서의 □가 한 자도 바뀌지 않았는지 확인한다.</p>
 <h2 id="원문을-고치지-않는다는-것의-무게"><span class="num">07</span>원문을 고치지 않는다는 것의 무게</h2>
-<p>이 원칙은 기능 제한이 아니라 신뢰의 구조다. 원문을 덮어쓰면 세 가지가 한꺼번에 무너진다.</p>
+<p>이 원칙은 신뢰를 세운다. 원문을 덮어쓰면 세 가지가 한꺼번에 무너진다.</p>
 <ul>
 <li><strong>검증이 불가능해진다.</strong> 나중에 &ldquo;이 글자가 원래 있었나&rdquo;를 확인할 방법이 사라진다.</li>
 <li><strong>틀린 추정이 사실이 된다.</strong> 후보였던 글자가 다음 사람에게는 원문으로 보인다.</li>
@@ -361,20 +361,20 @@ return {
 <ul>
 <li><strong>확정 판독이 필요할 때.</strong> 이 도구는 판독기가 아니다. 판독은 사람이 원문 이미지를 보고 한다.</li>
 <li><strong>코퍼스에 없는 문헌을 인용해야 할 때.</strong> 근거 ④는 이 코퍼스 안에서만 돈다. 바깥 문헌은 대조 대상이 아니다.</li>
-<li><strong>초서·한글 편지의 한자 복원.</strong> 한글 음절 자리에는 한자 후보를 내지 않는다. 이건 성능이 아니라 설계다.</li>
+<li><strong>초서·한글 편지의 한자 복원.</strong> 한글 음절 자리에는 한자 후보를 내지 않는다. 범위를 정한 설계 결정이다.</li>
 <li><strong>전시 최종 문안.</strong> 후보는 사람 검토를 거쳐야 하고, 검토자 이름과 날짜가 남아야 한다.</li>
 </ul>
-<p>이 글을 쓰면서 마지막으로 확인한 것은 숫자가 아니라 태도다. 756자리 가운데 383자리를 비워 두고, 그 383자리에 이유를 적어 두는 일은 데모에서 보이지 않는다. 그러나 전시장에서 &ldquo;이 글자는 원래 무엇이었나&rdquo;라는 질문을 받는 사람에게는 그 383개의 이유 코드가 전부 쓸모 있는 정보가 된다.</p>
+<p>마지막으로 확인한 것은 어느 자리를 비워 두었는가였다. <span class="nw">756자리</span> 가운데 <span class="nw">383자리</span>를 비워 두고 그 <span class="nw">383자리</span>에 이유를 적어 두는 일은 데모에서 보이지 않는다. 그러나 전시장에서 &ldquo;이 글자는 원래 무엇이었나&rdquo;라는 질문을 받는 사람에게는 그 <span class="nw">383개</span>의 이유 코드가 전부 쓸모 있는 정보가 된다.</p>
 <aside class="callout">
 <div class="callout__label">확인할 수 있는 주소</div>
 <ul>
 <li>운영 MCP 엔드포인트 — https://archive-tools.archives.ai.kr/api/mcp</li>
-<li>1분 체험실(빈칸 근거·신뢰도 화면) — https://archive-tools-web.archives.ai.kr/presentation/studio.html</li>
+<li><span class="nw">1분</span> 체험실(빈칸 근거·신뢰도 화면) — https://archive-tools-web.archives.ai.kr/presentation/studio.html</li>
 <li>소스·시험 스크립트 — https://github.com/changgi/archive-tools</li>
 <li>데이터 출처 — 한국학중앙연구원 한국고문서자료관 https://archive.aks.ac.kr</li>
 </ul>
 </aside>
-<p><em>이 글의 수치는 2026년 12월 13일 엔진 v1.7.0으로 코퍼스 전체를 다시 실행해 확인한 값이다. 데이터 지문은 <code>sha256 5fe988d21f83fdc0…</code>이며, 운영 서버의 <code>health</code> 응답과 같은 지문이다. 신뢰도 등급은 확률이 아니며, 후보는 원문 판독이 아니다.</em></p>
+<p><em>이 글의 수치는 <span class="nw">2026년 12월 13일</span> 엔진 v1.7.0으로 코퍼스 전체를 다시 실행해 확인한 값이다. 데이터 지문은 <code>sha256 5fe988d21f83fdc0…</code>이며, 운영 서버의 <code>health</code> 응답과 같은 지문이다. 신뢰도 등급은 확률이 아니며, 후보는 원문 판독이 아니다.</em></p>
       </article>
       <aside class="toc" aria-label="이 글의 목차">
   <div class="toc__title">이 글의 목차</div>

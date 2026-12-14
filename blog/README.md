@@ -68,16 +68,17 @@ hashtags: ["#MCP", "#AIAgents"]          # 영문 원고에만
 4. 빌드·검증:
 
 ```bash
-python3 scripts/build_blog.py          # 글·목록·RSS 다시 생성 + 영문 한글 0건·깨진 링크 검사
+python3 scripts/build_blog.py          # 글·목록·RSS 재생성 + 문체 게이트 + 영문 한글 0건·깨진 링크 검사
 python3 scripts/make_blog_og.py        # 공유 카드 8장 다시 생성 (LD_LIBRARY_PATH 필요할 수 있음)
 python3 scripts/publish-and-share-linkedin.py   # 새 영문 글의 LinkedIn 초안 생성
 ```
 
-5. 실브라우저 검사(넘침·콘솔 오류·h1):
+5. 실브라우저 검사(넘침·콘솔 오류·h1 / 꼬리 줄·날짜 갈라짐·표 쪼개짐):
 
 ```bash
 LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_visual.py
-python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new-post.html --strict
+LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_typeset.py
+python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new-post.html --strict --min-score 100
 ```
 
 ## 댓글 (giscus · GitHub Discussions)
@@ -118,3 +119,62 @@ python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file blog/posts/my-new
 - **좁은 화면** — 도해와 표는 상자 안에서만 옆으로 넘긴다. 페이지 가로 넘침은 0.
 - **링크드인** — 자동 게시 여부는 창기님 결정(2026-12-12 현재: 영문 글은 묻지 않고 자동 게시).
   스크립트는 초안·이력만 다루고, 게시 후 `--mark-posted <slug> --url <주소>` 로 기록한다.
+
+## 문체·조판 게이트 (2026-12-14 신설)
+
+글은 두 관문을 지나야 발행된다. 둘 다 `scripts/` 아래에 있고, 규칙은 한 곳에 모아 두었다.
+
+### 1) 문체 — `scripts/blog_style.py` (AI 티 탐지)
+
+`build_blog.py` 가 빌드마다 자동으로 돌린다. **error 가 하나라도 있으면 빌드가 멈춘다**(발행 불가).
+
+```bash
+python3 scripts/blog_style.py blog/content/ko/*.md          # 사람이 읽는 보고
+python3 scripts/blog_style.py --context 80 <파일>           # 지적된 자리 앞뒤 문장
+python3 scripts/blog_style.py --strict blog/content/*/*.md  # error 있으면 exit 1
+python3 scripts/blog_style.py --rules                       # 규칙 44개 목록
+```
+
+규칙의 출처는 공개 저장소 세 곳이고, 이 블로그 장르(기술 칼럼)에 맞게 다시 썼다.
+
+| 저장소 | 무엇을 가져왔나 |
+| --- | --- |
+| [blader/humanizer](https://github.com/blader/humanizer) (MIT) | 영문 'Signs of AI writing' — not X but Y, 한 줄 결산, 준비 동작(staged run-up), 과장된 의의, 판매 문구, 챗봇 잔재 |
+| [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) | 국문 A~J 범주 — 번역투, 이중 피동, `~는 것이다` 분열문, 결산 접속사, 사전 은유, 볼드·대시 남용 |
+| [hjongc/humanizer-kr](https://github.com/hjongc/humanizer-kr) | 국문 번역투·명사화·수동태 — `~에 있어서`, `~에 의해`, `~을 통해`, 연결어미 뒤 쉼표 |
+
+판정 원칙: **한 번 나온 것으로 지적하지 않는다.** 규칙마다 문서당 허용량(`limit`)이 있고, 넘은 만큼만 보고한다.
+문장부호·조사는 고치되 수치·날짜·코드·링크·고유명사는 건드리지 않는다(스크립트는 읽기만 한다).
+
+| 코드 | 무엇 | 성격 |
+| --- | --- | --- |
+| `C-8` | `A가 아니라 B` 대구 | error · 문서당 2회까지 |
+| `A-8` | 이중 피동(`~되어진다`) | error |
+| `D-2`·`D-6`·`D-12` | 의의 과장·결말 공식·`과제도 남아 있다` | error |
+| `D-15` | `~이 아니다. ~이다` 두 문장 대구 | warn |
+| `D-1`·`D-8`·`D-11` | 결산 접속사·분열문·`향후` | warn(허용량 초과 시) |
+| `M-1`·`M-2`·`M-3` | 문장 속 대시·볼드 밀도, 90자 넘는 문장 비율 | warn |
+| `EN-1`~`EN-15` | 영문 26패턴 중 이 장르에 맞는 것 | error/warn |
+
+`--rules` 로 전체 목록과 처방을 볼 수 있다. 모듈은 표준 라이브러리만 쓰므로 다른 하네스에 그대로 옮길 수 있다.
+
+### 2) 조판 — `scripts/check_blog_typeset.py` (출판 조판 규칙을 화면에서 잰다)
+
+책 조판 규칙(`ai-dev-toolkit/skills/book-typesetting` B03·B07·B08)을 블로그 화면에 그대로 댄다.
+
+```bash
+LD_LIBRARY_PATH=/workspace/.libs/chromerun python3 scripts/check_blog_typeset.py
+```
+
+| 규칙 | 무엇을 보나 | 어디서 고치나 |
+| --- | --- | --- |
+| B07 꼬리 줄 | 문단·목록·인용의 마지막 줄에 한두 글자만 남았는가 | 문장을 다듬거나 `text-wrap:pretty`(이미 켜 둠) |
+| B08 날짜·수치 | `2026. 12. 14.`, `1,059자`, `p95 19ms` 가 두 줄로 갈라졌는가 | `build_blog.py` 의 `nowrap_tokens()` 가 `<span class="nw">` 로 묶는다 |
+| B03 표 | 칸이 넘치거나 낱말이 쪼개지는가 | `blog.css` 의 표 규칙(`word-break:keep-all`) |
+
+1440·1024·390 세 폭에서 재고, 지적이 있으면 `.tmp-blog-typeset/` 에 캡처를 남긴다.
+**error(꼬리 줄·수치 갈라짐·표 쪼개짐) 0건**이 발행 조건이다.
+
+`nowrap_tokens()` 는 코드·SVG 안은 건드리지 않고, 조각 뒤에 한글 낱말이 이어지면(`1분기`, `2차`) 감싸지 않는다 —
+숫자를 지키려다 낱말을 쪼개는 역효과를 막는 장치다.
+

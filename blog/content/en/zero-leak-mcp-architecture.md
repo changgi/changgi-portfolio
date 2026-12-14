@@ -4,7 +4,7 @@ slug: zero-leak-mcp-architecture
 lang: en
 date: 2026-12-12
 category: architecture
-summary: "The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim."
+summary: "The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim."
 dek: "In a physically separated network, 'do not use cloud LLMs' is not an answer. Removing the route that carries the original is. Two December projects — an AML lecture harness and a 43-channel archive search — provide the working structure."
 tags: ["MCP", "zero-byte masking", "public sector", "pseudonymization", "architecture"]
 og: /blog/og/zero-leak-en.png

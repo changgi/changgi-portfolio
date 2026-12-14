@@ -81,7 +81,7 @@
 <p>The source gap is never erased. A candidate is not a value written over the original; it is a <strong>separate hypothesis layer</strong> placed beside it. In the data and on screen the placeholder stays, and the candidate appears next to it carrying its evidence, its confidence and an explicit &ldquo;not confirmed&rdquo; warning. Break that rule and every other number in this article stops meaning anything.</p>
 </aside>
 <h2 id="half-of-the-gaps-stay-empty"><span class="num">01</span>Half of the gaps stay empty</h2>
-<p>On 13 December 2026 we re-ran the engine (v1.7.0) over the whole corpus. It scanned 748 documents, found 179 with gaps, and located 756 positions. It produced a candidate for <strong>373 of them (49.3%)</strong>. The remaining <strong>383 (50.7%)</strong> came back empty.</p>
+<p>On 13 December 2026 we re-ran the engine (v1.7.0) over the whole corpus. It scanned 748 documents, found 179 with gaps, and located 756 positions. It produced a candidate for <strong>373 of them (<span class="nw">49.3%</span>)</strong>. The remaining <strong>383 (<span class="nw">50.7%</span>)</strong> came back empty.</p>
 <div class="table__scroll"><table>
 <thead>
 <tr>
@@ -94,27 +94,27 @@
 <tr>
 <td>Candidate — high confidence</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">2.0%</td>
+<td style="text-align: right;"><span class="nw">2.0%</span></td>
 </tr>
 <tr>
 <td>Candidate — medium</td>
 <td style="text-align: right;">31</td>
-<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;"><span class="nw">4.1%</span></td>
 </tr>
 <tr>
 <td>Candidate — low</td>
 <td style="text-align: right;">327</td>
-<td style="text-align: right;">43.2%</td>
+<td style="text-align: right;"><span class="nw">43.2%</span></td>
 </tr>
 <tr>
 <td>No candidate (unresolved)</td>
 <td style="text-align: right;">383</td>
-<td style="text-align: right;">50.7%</td>
+<td style="text-align: right;"><span class="nw">50.7%</span></td>
 </tr>
 </tbody>
 </table></div><p class="fig__hint">Scroll sideways →</p>
-<p>At the document level, 138 of 179 documents (77%) received at least one candidate. But positions rated high confidence are <strong>2 percent of the whole corpus</strong>. Saying &ldquo;we restored half the gaps&rdquo; while hiding that number would be a lie. Precisely: half received a candidate, and most of that half is rated low.</p>
-<p>Gap size is uneven too: 476 positions are one character, 261 are two, 15 are three, 4 are four. One- and two-character gaps are 97% of the total. Gaps of three or more mostly stay unresolved, because the number of possible combinations grows faster than the evidence available to narrow them.</p>
+<p>At the document level, 138 of 179 documents (<span class="nw">77%</span>) received at least one candidate. But positions rated high confidence are <strong>2 percent of the whole corpus</strong>. Saying &ldquo;we restored half the gaps&rdquo; while hiding that number would be a lie. Precisely: half received a candidate, and most of that half is rated low.</p>
+<p>Gap size is uneven too: 476 positions are one character, 261 are two, 15 are three, 4 are four. One- and two-character gaps are <span class="nw">97%</span> of the total. Gaps of three or more mostly stay unresolved, because the number of possible combinations grows faster than the evidence available to narrow them.</p>
 <h2 id="ten-doors-of-evidence-thirty-five-of-them-actually-open"><span class="num">02</span>Ten doors of evidence, thirty-five of them actually open</h2>
 <p>Candidates come from ten kinds of evidence.</p>
 <div class="table__scroll"><table>
@@ -200,7 +200,7 @@
 </code></pre></div>
 <p>Fifty-one of the 86 rules never fired here. Writing many rules and having many rules that matter are different achievements. Unused rules are not deleted, but they are not counted as evidence of quality either.</p>
 <h2 id="why-dates-resolve-best"><span class="num">03</span>Why dates resolve best</h2>
-<p>The most reliable candidates come from closed sets: a day-of-month is 1–31, a month is 1–12, and the six ministries of the Joseon court are a fixed list. Inside a closed set, surrounding text narrows the field quickly.</p>
+<p>The most reliable candidates come from closed sets: a day-of-month is <span class="nw">1–31, </span>a month is <span class="nw">1–12, </span>and the six ministries of the Joseon court are a fixed list. Inside a closed set, surrounding text narrows the field quickly.</p>
 <p>Two live responses, quoted as they came back:</p>
 <ul>
 <li><code>乾隆四十九年十二月二十□日</code> → candidate <strong>一</strong> (0.64, high). Two rules overlapped: after 十, 二十 or 三十 a single remaining character can only be 一 to 九 (inserting 十 would produce 二十十, which is not a date), and the same context appears verbatim in 8 other documents in the corpus.</li>

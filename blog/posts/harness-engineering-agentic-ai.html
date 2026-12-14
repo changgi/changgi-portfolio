@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라 — 기록과 추론</title>
-<meta name="description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
+<meta name="description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
 <link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="기록과 추론">
 <meta property="og:title" content="대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라">
-<meta property="og:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
+<meta property="og:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/harness-ko.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@
 <meta property="article:section" content="에이전트 &amp; 하네스">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라">
-<meta name="twitter:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
+<meta name="twitter:description" content="프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 &#x27;결정을 덜 하는 하네스&#x27;로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/harness-ko.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라", "description": "프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 '결정을 덜 하는 하네스'로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고, 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-ko.png", "keywords": "AI 에이전트, 하네스 엔지니어링, MCP, 결정론, 회귀 시험", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라", "description": "프롬프트 체이닝은 왜 조용히 실패하는가. Microsoft Research의 Freehand가 '결정을 덜 하는 하네스'로 이긴 이유와, 공공·금융에서는 그 결정을 줄일 수 없는 이유를 함께 읽고 경계는 코드로 고정하고 전략은 모델에 넘기는 5계층 하네스를 실측과 함께 정리한다.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/harness-engineering-agentic-ai.html", "image": "https://changgi.archives.ai.kr/blog/og/harness-ko.png", "keywords": "AI 에이전트, 하네스 엔지니어링, MCP, 결정론, 회귀 시험", "publisher": {"@type": "Person", "name": "송창기"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -60,7 +60,7 @@
         <span>에이전트 &amp; 하네스</span>
       </nav>
       <h1>대규모 AI 에이전트 오케스트레이션과 하네스 엔지니어링: 모델은 생각하고 하네스는 일하게 하라</h1>
-      <p class="article__dek">모델은 생각하고, 하네스는 일한다. 다만 공공·금융에서는 &#x27;무엇을 해도 되는가&#x27;를 모델에게 물을 수 없다. 결정을 줄이는 것과 경계를 없애는 것은 다르다 — 그 차이를 5계층과 회귀 시험으로 적는다.</p>
+      <p class="article__dek">모델은 생각하고 하네스는 일한다. 다만 공공·금융에서는 &#x27;무엇을 해도 되는가&#x27;를 모델에게 물을 수 없다. 결정을 줄이는 것과 경계를 없애는 것은 다르다 — 그 차이를 5계층과 회귀 시험으로 적는다.</p>
       <div class="article__meta">
         <span>송창기</span><span class="sep" aria-hidden="true"></span>
         <span><b>2026년 12월 12일</b></span><span class="sep" aria-hidden="true"></span>
@@ -74,20 +74,20 @@
   <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">12월 초, Microsoft 연구진과 여러 대학이 공개한 <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>를 읽었다. 요지는 도발적이다. 전략을 규정하는 긴 프롬프트, 잘게 쪼갠 도구 목록, 고정된 타임아웃은 약한 모델에는 목발이지만 <strong>프런티어 모델에는 감옥</strong>이라는 것. 저자들은 모델에게 셸 하나, 자기 기억, 비용 계기판만 주고 나머지 결정을 전부 모델에 돌려준 하네스가 11개 설정에서 평균 +5.1점, 비용 45% 절감을 냈다고 보고한다.</p>
-<p>같은 주에 나는 정반대 방향의 하네스를 다듬고 있었다. 금융정보분석원 업무용 하네스는 법령 7종과 조문 43개를 코드에 고정하고, 이상거래 판정 규칙 R1~R13을 파이썬 함수로 박아 두고, 외부 전송은 0바이트로 막는다. 모델이 결정할 것은 거의 없다. 누가 맞는 걸까.</p>
+<p class="lead">12월 초, Microsoft 연구진과 여러 대학이 공개한 <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>를 읽었다. 요지는 도발적이다. 전략을 규정하는 긴 프롬프트, 잘게 쪼갠 도구 목록, 고정된 타임아웃은 약한 모델에는 목발이지만 <strong>프런티어 모델에는 감옥</strong>이라는 것. 저자들은 모델에게 셸 하나, 자기 기억, 비용 계기판만 주고 나머지 결정을 전부 모델에 돌려준 하네스가 <span class="nw">11개</span> 설정에서 평균 +5.1점, 비용 <span class="nw">45%</span> 절감을 냈다고 보고한다.</p>
+<p>같은 주에 나는 정반대 방향의 하네스를 다듬고 있었다. 금융정보분석원 업무용 하네스는 법령 <span class="nw">7종</span>과 조문 <span class="nw">43개</span>를 코드에 고정하고 이상거래 판정 규칙 R1~R13을 파이썬 함수로 박아 두고 외부 전송은 <span class="nw">0바이트</span>로 막는다. 모델이 결정할 것은 거의 없다. 누가 맞는 걸까.</p>
 <p>둘 다 맞다. 단, <strong>결정을 줄이는 것과 경계를 없애는 것은 다르다</strong>. 이 글은 그 차이를 우리가 실제로 운영하는 구조로 설명한다.</p>
 <h2 id="프롬프트-체이닝이-조용히-무너지는-세-장면"><span class="num">01</span>프롬프트 체이닝이 조용히 무너지는 세 장면</h2>
-<p>에이전트를 처음 만들면 대개 프롬프트를 이어 붙인다. &ldquo;먼저 파일을 읽고, 다음으로 요약하고, 마지막으로 보고서를 써라.&rdquo; 데모에서는 잘 돈다. 실무에서 무너지는 방식은 세 가지다.</p>
-<p><strong>첫째, 숫자가 틀려도 문장이 매끄럽다.</strong> 1,042건 중 이관 150·폐기 722·보류 170건을 계산하라고 하면 모델은 그럴듯한 비율을 만든다. 합이 1,042가 아니어도 문장은 자연스럽다. 사람은 문장을 읽고 숫자를 검산하지 않는다.</p>
-<p><strong>둘째, 도구를 잘못 고른다.</strong> 검색 도구 20개가 있으면 모델은 그중 하나를 고른다. 문제는 &ldquo;고르지 말았어야 할 때&rdquo;다. 권한이 없는 기관을 부르거나, 이미 차단된 채널을 계속 두드린다.</p>
-<p><strong>셋째, 부분 실패가 성공으로 보고된다.</strong> 43개 채널 중 5개가 타임아웃이어도 나머지 38개가 답을 주면 결과는 &ldquo;성공&rdquo;처럼 보인다. 실제로는 5개 기관의 기록이 빠진 답이다. 가장 비싼 실패는 이렇게 조용히 온다.</p>
+<p>에이전트를 처음 만들면 대개 프롬프트를 이어 붙인다. &ldquo;먼저 파일을 읽고 다음으로 요약하고 마지막으로 보고서를 써라.&rdquo; 데모에서는 잘 돈다. 실무에서 무너지는 방식은 세 가지다.</p>
+<p><strong>첫째, 숫자가 틀려도 문장이 매끄럽다.</strong> <span class="nw">1,042건</span> 중 이관 150·폐기 722·보류 <span class="nw">170건</span>을 계산하라고 하면 모델은 그럴듯한 비율을 만든다. 합이 1,042가 아니어도 문장은 자연스럽다. 사람은 문장을 읽고 숫자를 검산하지 않는다.</p>
+<p><strong>둘째, 도구를 잘못 고른다.</strong> 검색 도구 <span class="nw">20개</span>가 있으면 모델은 그중 하나를 고른다. 문제는 &ldquo;고르지 말았어야 할 때&rdquo;다. 권한이 없는 기관을 부르거나, 이미 차단된 채널을 계속 두드린다.</p>
+<p><strong>셋째, 부분 실패가 성공으로 보고된다.</strong> <span class="nw">43개</span> 채널 중 <span class="nw">5개</span>가 타임아웃이어도 나머지 <span class="nw">38개</span>가 답을 주면 결과는 &ldquo;성공&rdquo;처럼 보인다. 실제로는 <span class="nw">5개</span> 기관의 기록이 빠진 답이다. 가장 비싼 실패는 이렇게 조용히 온다.</p>
 <aside class="callout callout--pitfall">
 <div class="callout__label">프롬프트로 고칠 수 없는 것</div>
-<p>&ldquo;숫자를 정확히 계산해 줘&rdquo;라고 쓰는 것은 지시이지 보장이 아니다. 계산을 보장하려면 계산을 <strong>모델 밖으로</strong> 옮겨야 한다. 프롬프트는 확률을 바꾸고, 코드는 결과를 바꾼다.</p>
+<p>&ldquo;숫자를 정확히 계산해 줘&rdquo;라고 쓰는 것은 지시이지 보장이 아니다. 계산을 보장하려면 계산을 <strong>모델 밖으로</strong> 옮겨야 한다. 프롬프트는 확률을 바꾸고 코드는 결과를 바꾼다.</p>
 </aside>
 <h2 id="freehand가-실제로-증명한-것"><span class="num">02</span>Freehand가 실제로 증명한 것</h2>
-<p>논문의 구조는 단순하다. 에이전트 루프의 매 턴은 세 가지를 결정한다 — 다음에 무엇을 할지(전략), 어떻게 실행하고 얼마나 기다릴지(실행), 무엇을 기억할지(기억). 기존 하네스는 이 셋을 미리 정해 둔다. Freehand는 셋을 모델에 돌려주고, 호스트에는 <strong>경계</strong>만 남긴다. 권한, 샌드박스, 총예산이다.</p>
+<p>논문의 구조는 단순하다. 에이전트 루프의 매 턴은 세 가지를 결정한다 — 다음에 무엇을 할지(전략), 어떻게 실행하고 얼마나 기다릴지(실행), 무엇을 기억할지(기억). 기존 하네스는 이 셋을 미리 정해 둔다. Freehand는 셋을 모델에 돌려주고 호스트에는 <strong>경계</strong>만 남긴다. 권한, 샌드박스, 총예산이다.</p>
 <div class="table__scroll"><table>
 <thead>
 <tr>
@@ -119,16 +119,16 @@
 </tr>
 </tbody>
 </table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
-<p>결과는 Terminal-Bench 4, Terminal-Bench Science, Agents&rsquo; Last Exam, OSWorld 2.1, AutomationBench의 11개 모델·벤치마크 설정에서 평균 +5.1점, 과제당 비용 45% 절감이었다. 더 강한 모델일수록 사전 설정이 방해가 된다는 해석이다.</p>
-<p>여기서 균형을 잡아야 한다. 이 논문은 저자들이 자기 하네스를 평가했고, arXiv v1이며, 독립 재현이 아직 없다. 그러니 &ldquo;Freehand가 최고&rdquo;라고 일반화할 수는 없다. 하지만 <strong>방향</strong>은 분명하다. 모델이 스스로 판단할 수 있는 영역에서는 사람이 미리 정한 절차가 비용이 된다.</p>
+<p>결과는 Terminal-Bench 4, Terminal-Bench Science, Agents&rsquo; Last Exam, OSWorld 2.1, AutomationBench의 <span class="nw">11개</span> 모델·벤치마크 설정에서 평균 +5.1점, 과제당 비용 <span class="nw">45%</span> 절감이었다. 더 강한 모델일수록 사전 설정이 방해가 된다는 해석이다.</p>
+<p>여기서 균형을 잡아야 한다. 이 논문은 저자들이 자기 하네스를 평가했고 arXiv v1이며 독립 재현이 아직 없다. 그러니 &ldquo;Freehand가 최고&rdquo;라고 일반화할 수는 없다. 하지만 <strong>방향</strong>은 분명하다. 모델이 스스로 판단할 수 있는 영역에서는 사람이 미리 정한 절차가 비용이 된다.</p>
 <h2 id="우리가-결정을-줄이지-않는-이유"><span class="num">03</span>우리가 결정을 줄이지 않는 이유</h2>
-<p>문제는 우리 도메인이다. 금융정보분석원 업무에는 &ldquo;모델이 판단해도 되는 것&rdquo;과 &ldquo;절대 안 되는 것&rdquo;이 섞여 있다. 보고서 문장은 모델이 잘 쓴다. 하지만 특정 거래가 R1(다중 은행 쪼개기 인출)에 해당하는지는 산식과 임계값의 문제이고, 폐기 가능 여부는 법 제27조와 시행령 제43조의 문제다. 이걸 모델의 판단에 맡기면, 틀렸을 때 책임질 주체가 사라진다.</p>
+<p>문제는 우리 도메인이다. 금융정보분석원 업무에는 &ldquo;모델이 판단해도 되는 것&rdquo;과 &ldquo;절대 안 되는 것&rdquo;이 섞여 있다. 보고서 문장은 모델이 잘 쓴다. 하지만 특정 거래가 R1(다중 은행 쪼개기 인출)에 해당하는지는 산식과 임계값의 문제이고 폐기 가능 여부는 법 제27조와 시행령 제43조의 문제다. 이걸 모델의 판단에 맡기면, 틀렸을 때 책임질 주체가 사라진다.</p>
 <p>그래서 우리 구조는 <strong>하이브리드</strong>다.</p>
 <ul>
 <li><strong>경계는 코드가 소유한다</strong> — 무엇을 호출할 수 있는지, 어떤 계산을 하는지, 어떤 근거를 붙이는지.</li>
 <li><strong>전략은 모델이 소유한다</strong> — 어떤 순서로 묻고, 어떻게 설명하고, 무엇을 강조할지.</li>
 </ul>
-<p>Freehand의 저자들도 호스트에 남기는 것을 &ldquo;권한·샌드박스·총예산&rdquo;으로 못 박았다. 우리는 여기에 <strong>법령·산식·망분리</strong>를 더한 것뿐이다. 결정을 줄인 것이 아니라, 결정해서는 안 되는 것을 코드로 옮긴 것이다.</p>
+<p>Freehand의 저자들도 호스트에 남기는 것을 &ldquo;권한·샌드박스·총예산&rdquo;으로 못 박았다. 우리는 여기에 <strong>법령·산식·망분리</strong>를 더했다. 결정해서는 안 되는 것을 코드로 옮긴 것이다.</p>
 <figure class="fig"><div class="fig__scroll">
 <svg viewBox="0 0 900 470" role="img" aria-label="5계층 하네스 구조도: 입력·계산·근거·실행·출력 경계가 모델을 감싸고, 각 경계는 코드가 소유한다. 모델은 경계 안에서 전략과 문장을 담당한다.">
   <defs>
@@ -166,10 +166,10 @@
 <h2 id="결정론적-경계-다섯-계층"><span class="num">04</span>결정론적 경계 다섯 계층</h2>
 <p>우리가 실제로 운영하는 하네스는 다섯 겹이다. 각 겹은 &ldquo;모델이 실수해도 여기서 멈춘다&rdquo;는 약속이다.</p>
 <h3 id="입력-경계-표의-모양을-먼저-고정한다">입력 경계 — 표의 모양을 먼저 고정한다</h3>
-<p>기관마다 엑셀의 열 이름이 다르다. <code>거래일시</code>, <code>거래일자</code>, <code>일시</code>. 모델에게 &ldquo;알아서 매핑해 줘&rdquo;라고 하면 90%는 맞고 10%는 조용히 틀린다. 그래서 대화형 컬럼 매퍼를 두고, 매핑 결과를 <code>agency_profile.json</code>에 저장한다. 다음부터는 같은 기관이면 같은 매핑이 자동 적용된다.</p>
-<p>입력 경계의 핵심은 <strong>거부할 수 있는 능력</strong>이다. 필수 열이 없으면 분석을 시작하지 않는다. 빈칸을 0으로 채우지 않는다.</p>
+<p>기관마다 엑셀의 열 이름이 다르다. <code>거래일시</code>, <code>거래일자</code>, <code>일시</code>. 모델에게 &ldquo;알아서 매핑해 줘&rdquo;라고 하면 <span class="nw">90%</span>는 맞고 <span class="nw">10%</span>는 조용히 틀린다. 그래서 대화형 컬럼 매퍼를 두고 매핑 결과를 <code>agency_profile.json</code>에 저장한다. 다음부터는 같은 기관이면 같은 매핑이 자동 적용된다.</p>
+<p>입력 경계는 <strong>거부할 수 있는 능력</strong>으로 지킨다. 필수 열이 없으면 분석을 시작하지 않는다. 빈칸을 0으로 채우지 않는다.</p>
 <h3 id="계산-경계-산수는-모델-밖에서">계산 경계 — 산수는 모델 밖에서</h3>
-<p>R1~R13은 파이썬 함수다. 다중 은행·ATM 쪼개기 인출, 대포통장, 가상계좌 우회, 신규·휴면계좌 급입출금, 해외송금 분할, CTR 지연보고, CDD 누락까지 13개 규칙과 16개 룰·25개 임계값이 있다. 모델은 이 함수의 결과를 받아 문장을 쓴다.</p>
+<p>R1~R13은 파이썬 함수다. 다중 은행·ATM 쪼개기 인출, 대포통장, 가상계좌 우회, 신규·휴면계좌 급입출금, 해외송금 분할, CTR 지연보고 CDD 누락까지 <span class="nw">13개</span> 규칙과 <span class="nw">16개</span> 룰·<span class="nw">25개</span> 임계값이 있다. 모델은 이 함수의 결과를 받아 문장을 쓴다.</p>
 <div class="code"><div class="code__bar"><span class="fname">kofiu_core.py (축약)</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>def r1b_atm_split(rows, threshold=3, window_hours=24):
     &quot;&quot;&quot;같은 계좌가 24시간 안에 서로 다른 ATM에서 임계값 이상 인출되면 경보.&quot;&quot;&quot;
     buckets = {}
@@ -186,15 +186,15 @@
                            &quot;evidence&quot;: sorted(machines), &quot;severity&quot;: &quot;CRITICAL&quot;})
     return alerts
 </code></pre></div>
-<p>같은 계산을 브라우저 자바스크립트로도 구현해 두었기 때문에, 엑셀을 올린 사람과 CLI를 돌린 사람이 같은 답을 얻는다. 가상 2만 건에서 두 엔진의 판정이 <strong>231/231 일치</strong>했고, 정규식·날짜 규칙을 동기화한 뒤 경계 시험 <strong>588/588</strong>을 통과했다. 이 숫자가 없으면 &ldquo;브라우저에서도 됩니다&rdquo;라고 말할 수 없다.</p>
+<p>같은 계산을 브라우저 자바스크립트로도 구현해 두었기 때문에, 엑셀을 올린 사람과 CLI를 돌린 사람이 같은 답을 얻는다. 가상 <span class="nw">2만 건</span>에서 두 엔진의 판정이 <strong>231/231 일치</strong>했고 정규식·날짜 규칙을 동기화한 뒤 경계 시험 <strong>588/588</strong>을 통과했다. 이 숫자가 없으면 &ldquo;브라우저에서도 됩니다&rdquo;라고 말할 수 없다.</p>
 <h3 id="근거-경계-조문을-모델에게-묻지-않는다">근거 경계 — 조문을 모델에게 묻지 않는다</h3>
 <p>보고서에 &ldquo;공공기록물법 제27조①&rdquo;이라고 썼는데 틀렸다면, 문장이 아무리 좋아도 문서는 폐기다. 그래서 법령 대조는 7대 법령 63조문 데이터베이스와 규칙-조문 매핑으로 처리한다. 모델은 근거를 <strong>고르지 않고</strong>, 코드가 붙인 근거를 <strong>설명</strong>한다.</p>
 <p>이 구조의 부작용은 좋은 쪽으로 나타났다. 근거가 자동으로 붙으니, 모델이 근거를 지어낼 공간이 줄었다. 환각은 빈칸에서 자란다. 빈칸을 코드로 채우면 자랄 곳이 없다.</p>
-<h3 id="실행-경계-도구는-12개-시간은-12초">실행 경계 — 도구는 12개, 시간은 12초</h3>
-<p>도구가 많을수록 모델은 헤맨다. 우리는 보존기간·처분 판정을 12개 도구로 제한했다. <code>bm_batch_judge</code>는 50건을 0.30초에 처리하고 20,950바이트를 돌려준다. 같은 입력에 여섯 번 호출해 응답 SHA가 동일한지 확인한다 — <strong>멱등성</strong>도 시험 항목이다.</p>
-<p>외부 호출에는 타임박스가 붙는다. 소스별 12초, 전체 20초. 레이트리밋은 분당 60회, CSV는 1MB 상한. 이 숫자들은 성능이 아니라 <strong>경계</strong>다. 모델이 실수로 무한 루프를 돌아도 서비스가 죽지 않게 하는 장치다.</p>
+<h3 id="실행-경계-도구는-12개-시간은-12초">실행 경계 — 도구는 <span class="nw">12개</span>, 시간은 <span class="nw">12초</span></h3>
+<p>도구가 많을수록 모델은 헤맨다. 우리는 보존기간·처분 판정을 <span class="nw">12개</span> 도구로 제한했다. <code>bm_batch_judge</code>는 <span class="nw">50건</span>을 <span class="nw">0.30초</span>에 처리하고 <span class="nw">20,950바이트</span>를 돌려준다. 같은 입력에 여섯 번 호출해 응답 SHA가 동일한지 확인한다 — <strong>멱등성</strong>도 시험 항목이다.</p>
+<p>외부 호출에는 타임박스가 붙는다. 소스별 <span class="nw">12초</span>, 전체 <span class="nw">20초</span>. 레이트리밋은 분당 <span class="nw">60회</span>, CSV는 <span class="nw">1MB</span> 상한. 이 숫자들은 성능이 아니라 <strong>경계</strong>다. 모델이 실수로 무한 루프를 돌아도 서비스가 죽지 않게 하는 장치다.</p>
 <h3 id="출력-경계-문서가-결재를-통과하는지까지">출력 경계 — 문서가 결재를 통과하는지까지</h3>
-<p>보고서는 <code>.doc</code>으로 나가고 결재란이 비어 있다. 개인정보가 원문으로 남아 있으면 실패다. 그래서 내보내기 직전에 원문 재등장 검사를 돌린다. STR 검토 의견서 16,195바이트에 원문 실명·계좌가 0건인지 기계가 확인한다.</p>
+<p>보고서는 <code>.doc</code>으로 나가고 결재란이 비어 있다. 개인정보가 원문으로 남아 있으면 실패다. 그래서 내보내기 직전에 원문 재등장 검사를 돌린다. STR 검토 의견서 <span class="nw">16,195바이트</span>에 원문 실명·계좌가 0건인지 기계가 확인한다.</p>
 <div class="table__scroll"><table>
 <thead>
 <tr>
@@ -244,7 +244,7 @@
 <li><strong>180/180</strong> — 43채널 검색 골든 케이스.</li>
 <li><strong>137/137</strong> — 포털 패키지 QA.</li>
 </ul>
-<p>이 숫자들은 자랑이 아니라 <strong>계약</strong>이다. 하나라도 깨지면 배포하지 않는다. 골든이 깨졌을 때 원인을 찾는 방식도 이 계약 덕분에 빨라졌다. 22.1초 지연 사건에서 코드 구조가 아니라 소스 지연이 원인임을 안 것도, 골든이 &ldquo;어느 케이스가 왜 실패했는지&rdquo;를 남겼기 때문이다.</p>
+<p>이 숫자들은 <strong>계약</strong>이다. 하나라도 깨지면 배포하지 않는다. 골든이 깨졌을 때 원인을 찾는 일도 이 계약 덕분에 빨라졌다. <span class="nw">22.1초</span> 지연 사건에서 코드를 의심하다 소스 지연을 찾아낸 것도, 골든이 &ldquo;어느 케이스가 왜 실패했는지&rdquo;를 남겼기 때문이다.</p>
 <div class="code"><div class="code__bar"><span class="fname">test_golden_contract.py (축약)</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>def test_golden_never_regresses(golden):
     &quot;&quot;&quot;골든은 통과/실패가 아니라 '계약'이다 — error 0 이 아니면 배포 금지.&quot;&quot;&quot;
     failures = [c for c in golden if c[&quot;result&quot;][&quot;kind&quot;] == &quot;error&quot;]
@@ -257,17 +257,17 @@ def test_no_silent_zero(golden):
             assert c[&quot;reported&quot;] == &quot;확인 불가&quot;, c[&quot;id&quot;]
 </code></pre></div>
 <h2 id="오케스트레이션이란-결국-경계의-총합이다"><span class="num">06</span>오케스트레이션이란 결국 경계의 총합이다</h2>
-<p>12월 현재 이 구조 위에 222개의 라이브 표면이 올라가 있다. 기록 검색 MCP, 보존기간 판정 12도구, 고문서 빈칸 추정, 공공 AX 하네스, 각종 데모. 숫자가 중요한 게 아니라, <strong>같은 경계를 공유한다</strong>는 것이 중요하다. 새 서비스를 붙일 때마다 권한·타임아웃·캐시·레이트리밋을 다시 설계하지 않는다.</p>
-<p>배포도 같은 원리다. 정적 산출물을 미리 만들어 두는 prebuilt 배포를 쓰면 빌드 CPU가 0에 가깝다. 에이전트가 만든 결과물이 곧 배포 단위가 되고, 배포가 실패하면 이전 판으로 즉시 돌아간다. &ldquo;모델이 잘 만들었는가&rdquo;보다 &ldquo;실패했을 때 무엇이 남는가&rdquo;가 운영을 결정한다.</p>
+<p>12월 현재 이 구조 위에 <span class="nw">222개</span>의 라이브 표면이 올라가 있다. 기록 검색 MCP, 보존기간 판정 12도구, 고문서 빈칸 추정, 공공 AX 하네스, 각종 데모. 여기서 볼 것은 숫자보다 <strong>같은 경계를 공유한다</strong>는 사실이다. 새 서비스를 붙일 때마다 권한·타임아웃·캐시·레이트리밋을 다시 설계하지 않는다.</p>
+<p>배포도 같은 원리다. 정적 산출물을 미리 만들어 두는 prebuilt 배포를 쓰면 빌드 CPU가 0에 가깝다. 에이전트가 만든 결과물이 곧 배포 단위가 되고 배포가 실패하면 이전 판으로 즉시 돌아간다. &ldquo;모델이 잘 만들었는가&rdquo;보다 &ldquo;실패했을 때 무엇이 남는가&rdquo;가 운영을 결정한다.</p>
 <aside class="callout callout--evidence">
 <div class="callout__label">실측</div>
-<p>6개 기관 표본 52건을 병합해 23건 경보를 51밀리초에 냈다. 가상 2만 건 생성은 1.1~1.45초, 브라우저·CLI 판정 일치는 231/231. 보존기간 판정 12도구는 50건 일괄 0.30초·20,950바이트, 6회 호출 SHA 동일. 43채널 골든은 180/180, 차단 1건은 <code>⛔</code>으로 분리 표시됐다.</p>
+<p><span class="nw">6개</span> 기관 표본 <span class="nw">52건</span>을 병합해 <span class="nw">23건</span> 경보를 51밀리초에 냈다. 가상 <span class="nw">2만 건</span> 생성은 <span class="nw">1.1~1.45초</span>, 브라우저·CLI 판정 일치는 231/231. 보존기간 판정 12도구는 <span class="nw">50건</span> 일괄 <span class="nw">0.30초</span>·<span class="nw">20,950바이트</span>, <span class="nw">6회</span> 호출 SHA 동일. 43채널 골든은 180/180, 차단 <span class="nw">1건</span>은 <code>⛔</code>으로 분리 표시됐다.</p>
 </aside>
 <h2 id="안티패턴-여섯-개"><span class="num">07</span>안티패턴 여섯 개</h2>
 <ol>
-<li><strong>도구를 많이 주는 것.</strong> 선택지가 늘면 정확도가 오르지 않고 실패 방식만 다양해진다. 12개로 제한하고, 나머지는 게이트웨이 뒤에 숨긴다.</li>
+<li><strong>도구를 많이 주는 것.</strong> 선택지가 늘면 정확도가 오르지 않고 실패 방식만 다양해진다. <span class="nw">12개</span>로 제한하고, 나머지는 게이트웨이 뒤에 숨긴다.</li>
 <li><strong>타임아웃을 하나로 통일하는 것.</strong> 느린 소스 하나가 전체를 지배한다. 소스별로 나눈다.</li>
-<li><strong>실패를 빈 배열로 돌려주는 것.</strong> &ldquo;0건&rdquo;과 &ldquo;확인 불가&rdquo;는 다르다. 후자를 표시하지 않으면 보고서가 거짓말이 된다.</li>
+<li><strong>실패를 빈 배열로 돌려주는 것.</strong> &ldquo;<span class="nw">0건</span>&rdquo;과 &ldquo;확인 불가&rdquo;는 다르다. 후자를 표시하지 않으면 보고서가 거짓말이 된다.</li>
 <li><strong>모델에게 산수를 시키는 것.</strong> 합계·비율·임계값 비교는 코드가 한다.</li>
 <li><strong>프롬프트로 보안을 만드는 것.</strong> &ldquo;개인정보를 출력하지 마&rdquo;는 지시다. 출력 검사가 보안이다.</li>
 <li><strong>재시도를 무한히 붙이는 것.</strong> 재시도는 지연을 숨기고 장애를 키운다. 상한과 백오프, 그리고 실패의 기록이 필요하다.</li>
@@ -277,12 +277,12 @@ def test_no_silent_zero(golden):
 <li>경계가 코드로 적혀 있는가, 프롬프트로 적혀 있는가.</li>
 <li>계산·판정·인용을 모델이 하고 있지 않은가.</li>
 <li>도구 수와 타임아웃이 숫자로 정해져 있는가.</li>
-<li>실패를 &ldquo;0건&rdquo;으로 바꾸지 않는가.</li>
+<li>실패를 &ldquo;<span class="nw">0건</span>&rdquo;으로 바꾸지 않는가.</li>
 <li>같은 입력에 같은 출력이 나오는가(멱등성).</li>
 <li>회귀 시험이 배포를 막을 수 있는가.</li>
 <li>사람이 최종 문서를 읽었을 때 근거를 추적할 수 있는가.</li>
 </ul>
-<p>프런티어 모델은 계속 강해진다. 그럴수록 하네스가 미리 정해 둔 절차는 비용이 된다. 하지만 <strong>경계</strong>는 달라진다. 모델이 강해져도 법령은 강해지지 않고, 망분리는 사라지지 않는다. 그래서 우리 하네스는 결정을 줄이는 대신, 결정해서는 안 되는 것을 코드로 옮겼다. 모델은 생각하고, 하네스는 일한다. 그 분업이 지켜질 때 자율성은 책임과 함께 커진다.</p>
+<p>프런티어 모델은 계속 강해진다. 그럴수록 하네스가 미리 정해 둔 절차는 비용이 된다. 하지만 <strong>경계</strong>는 달라진다. 모델이 강해져도 법령은 강해지지 않고 망분리는 사라지지 않는다. 그래서 우리 하네스는 결정을 줄이는 대신, 결정해서는 안 되는 것을 코드로 옮겼다. 모델은 생각하고 하네스는 일한다. 그 분업이 지켜질 때 자율성은 책임과 함께 커진다.</p>
 <aside class="callout">
 <div class="callout__label">참고</div>
 <ul>
@@ -292,7 +292,7 @@ def test_no_silent_zero(golden):
 <li>보존기간·처분 판정 12도구 — https://archive-bm-tools-web.archives.ai.kr/</li>
 </ul>
 </aside>
-<p><em>Freehand의 수치는 원 논문의 보고값이며 독립 재현 전이다. 우리 구조의 수치는 2026년 12월 12일 직접 실행해 확인한 값이다.</em></p>
+<p><em>Freehand의 수치는 원 논문의 보고값이며 독립 재현 전이다. 우리 구조의 수치는 <span class="nw">2026년 12월 12일</span> 직접 실행해 확인한 값이다.</em></p>
       </article>
       <aside class="toc" aria-label="이 글의 목차">
   <div class="toc__title">이 글의 목차</div>

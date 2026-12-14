@@ -4,7 +4,7 @@ slug: retention-disposition-engine
 lang: en
 date: 2026-12-13
 category: publicax
-summary: "Adjudicating records retention is not a matter of knowing the statute. It is a matter of reading the label. In a 10,084-row catalogue of legal minimums there are 116 distinct ways to write a period, and everything downstream — accrual dates, two statutory switches, three dispositions and six reasons to refuse — sits on top of that messy vocabulary. Measured numbers included."
+summary: "Adjudicating records retention starts with reading the label, not with quoting the statute. In a 10,084-row catalogue of legal minimums there are 116 distinct ways to write a period, and everything downstream — accrual dates, two statutory switches, three dispositions and six reasons to refuse — sits on top of that messy vocabulary. Measured numbers included."
 dek: "A medical record labelled '3 years' against a legal minimum of ten will be sent to appraisal and may be destroyed before it is old enough. Here is why a disposition engine has to parse labels before it cites statutes, and why 'cannot decide' is the default we designed for."
 tags: ["records management", "retention", "disposition", "determinism", "public sector"]
 og: /blog/og/retention-en.png

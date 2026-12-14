@@ -206,6 +206,85 @@ def strip_tags(s: str) -> str:
     return html.unescape(s)
 
 
+# ── 조판: 날짜·수치가 줄바꿈으로 갈라지지 않게 ─────────────────────────────
+# 출판 조판 규칙(B08)과 같은 자 — '2026. 12. 14.', '1,059자', 'p95 19ms'는
+# 한 덩어리로 남아야 한다. 값은 그대로 두고 줄바꿈만 막는다.
+NOWRAP_PATTERNS = [
+    r"\d{4}년\s?\d{1,2}월\s?\d{1,2}일",                    # 2026년 12월 14일
+    r"\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.?",                 # 2026. 12. 14.
+    r"\d{1,2}월\s?\d{1,2}일",                                # 12월 14일
+    r"\d{4}년",                                              # 2026년
+    r"\d{1,2}:\d{2}(?::\d{2})?",                            # 08:30
+    r"\d{2,3}-\d{3,4}-\d{4}",                               # 010-8311-8004
+    # 수량 범위: 1.1~1.45초 · 12~20초
+    r"\d[\d,\.]*\s?[~–]\s?\d[\d,\.]*\s?"
+    r"(?:%|개월|시간|자리|바이트|ms|초|분|개|건|곳|채|명|배|원|쪽|회|종|줄|MB|GB|KB|px)?",
+    # 큰 수 + 단위: 2만 행 · 3천 건
+    r"\d[\d,\.]*\s?(?:만|억|천)\s?(?:행|건|명|개|자리|곳|초|분|시간|원|쪽|회|종|줄|바이트)?",
+    # 수 + 단위 (붙여 쓴 것만): 231건 · 4.15M XP 아님 · 12초
+    r"\d[\d,\.]*(?:%|개월|시간|자리|바이트|dpi|℃|ms|MB|GB|KB|TB|px|초|분|개|건|곳|채|명|배|원|쪽|회|종|줄|년)",
+    # 영문 수 + 단위 (띄어 쓴 것): 1 MB · 17 ms
+    r"\d[\d,\.]*\s(?:ms|MB|GB|KB|TB|px|fps|dpi|%)",
+]
+# 이 조각 뒤에 이어지는 글자가 낱말의 일부면 감싸지 않는다(1분기·2차 → 쪼개짐 금지)
+PARTICLES = (
+    "으로서", "으로", "에서", "에게", "에는", "까지", "부터", "보다", "처럼", "만큼", "이나", "이라",
+    "라고", "이다", "이며", "이고", "이면", "은", "는", "이", "가", "을", "를", "에", "의", "로", "와",
+    "과", "도", "만", "께", "서", "나", "랑", "며", "면", "고", "짜", "째",
+)
+NOWRAP_RX = re.compile("|".join(f"(?:{x})" for x in NOWRAP_PATTERNS))
+
+
+def _is_boundary(rest: str) -> bool:
+    """감싼 조각 바로 뒤가 낱말 경계인가(한글 낱말의 중간이면 안 된다)."""
+    if not rest:
+        return True
+    ch = rest[0]
+    if not ("\uac00" <= ch <= "\ud7a3"):
+        return True
+    return any(rest.startswith(p) for p in PARTICLES)
+
+
+def _wrap_token(m: re.Match, chunk: str) -> str:
+    token = m.group(0)
+    if not token.strip() or not _is_boundary(chunk[m.end():m.end() + 2]):
+        return token
+    return f'<span class="nw">{token}</span>'
+
+
+SKIP_TAGS = {"pre", "code", "svg", "script", "style", "textarea"}
+
+
+def nowrap_tokens(doc: str) -> str:
+    """본문 텍스트 노드에서 날짜·수치 덩어리를 <span class="nw">로 감싼다.
+
+    코드·도해(SVG)는 글자 그대로 두어야 하므로 건드리지 않는다.
+    """
+    out: list[str] = []
+    stack: list[str] = []
+    pos = 0
+    for m in re.finditer(r"<[^>]+>", doc):
+        chunk = doc[pos:m.start()]
+        if chunk:
+            if not any(t in SKIP_TAGS for t in stack):
+                chunk = NOWRAP_RX.sub(lambda mm: _wrap_token(mm, chunk), chunk)
+            out.append(chunk)
+        tag = m.group(0)
+        out.append(tag)
+        name = re.match(r"</?\s*([a-zA-Z0-9-]+)", tag)
+        if name:
+            n = name.group(1).lower()
+            if tag.startswith("</"):
+                if n in stack:
+                    while stack and stack.pop() != n:
+                        pass
+            elif not tag.endswith("/>"):
+                stack.append(n)
+        pos = m.end()
+    out.append(doc[pos:])
+    return "".join(out)
+
+
 def wrap_code(body: str, lang: str) -> str:
     """<pre><code> 를 파일 이름 막대가 있는 상자로. 바로 앞의 <!--code:이름--> 주석을 쓴다."""
     label = "복사" if lang == "ko" else "Copy"
@@ -278,6 +357,7 @@ def render_post(post: dict, all_posts: list[dict]) -> tuple[str, int]:
     body = re.sub(r'<p><span class="callout__label">(.*?)</span></p>', r'<div class="callout__label">\1</div>', body, flags=re.S)
     body = wrap_code(body, lang)
     body = wrap_figures(body, lang)
+    body = nowrap_tokens(body)
     hint = "옆으로 넘겨 보세요 →" if lang == "ko" else "Scroll sideways →"
     body = re.sub(r"<table>(.*?)</table>",
                   lambda m: f'<div class="table__scroll"><table>{m.group(1)}</table></div><p class="fig__hint">{hint}</p>',
@@ -543,6 +623,32 @@ def build_feed(lang: str, posts: list[dict]) -> str:
 """
 
 
+def style_gate(posts: list[dict]) -> list[str]:
+    """문체 게이트 — AI 티 탐지(error)를 빌드 단계에서 강제한다.
+
+    규칙은 scripts/blog_style.py 한 곳에 있다(국문 A~J·영문 26패턴).
+    warn 은 보고만 하고, error 는 빌드를 멈춘다.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    try:
+        import blog_style
+    except ImportError:  # pragma: no cover
+        print("! blog_style.py 를 불러오지 못해 문체 게이트를 건너뜁니다")
+        return []
+    problems: list[str] = []
+    errors = warns = 0
+    for p in posts:
+        rep = blog_style.check_file(p["_path"])
+        errors += len(rep.errors)
+        warns += len(rep.warns)
+        for f in rep.errors:
+            problems.append(
+                f"문체 [{f.code}] {pathlib.Path(p['_path']).name}:{f.line} {f.label} — {f.match!r} ({f.count}회/허용 {f.allowed})"
+            )
+    print(f"style  error={errors} warn={warns} — 규칙 {len(blog_style.KO_RULES)}+{len(blog_style.EN_RULES)}")
+    return problems
+
+
 def verify() -> list[str]:
     problems = []
     for lang in ("ko", "en"):
@@ -571,16 +677,18 @@ def verify() -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--no-style", action="store_true", help="문체 게이트를 건너뛴다(권장하지 않음)")
     args = ap.parse_args()
 
     posts = load_posts()
+    style_problems = [] if args.no_style else style_gate(posts)
     for p in posts:
         md = markdown.Markdown(extensions=["extra", "toc", "sane_lists", "smarty", "md_in_html"])
         p["_minutes"] = reading_time(p["lang"], strip_tags(md.convert(p["body_md"])))
 
     if args.check:
-        problems = verify()
-        print("\n".join(problems) if problems else "OK — 한글 잔존 0 · 깨진 링크 0")
+        problems = style_problems + verify()
+        print("\n".join(problems) if problems else "OK — 문체 0 · 한글 잔존 0 · 깨진 링크 0")
         return 1 if problems else 0
 
     for p in posts:
@@ -597,12 +705,12 @@ def main() -> int:
         (BLOG / ("feed.xml" if lang == "ko" else "en/feed.xml")).write_text(feed, encoding="utf-8")
         print(f"index {lang}  posts={sum(1 for p in posts if p['lang'] == lang)}")
 
-    problems = verify()
+    problems = style_problems + verify()
     if problems:
         print("\n검증 실패:")
         print("\n".join(problems))
         return 1
-    print("검증 OK — 영문판 한글 잔존 0 · 내부 링크 0건 깨짐")
+    print("검증 OK — 문체 error 0 · 영문판 한글 잔존 0 · 내부 링크 0건 깨짐")
     return 0
 
 

@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 14 Dec 2026 08:55:02 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:53:22 +0900</lastBuildDate>
     <item>
       <title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</link>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/retention-disposition-engine.html</guid>
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
       <category>Public AX</category>
-      <description>Adjudicating records retention is not a matter of knowing the statute. It is a matter of reading the label. In a 10,084-row catalogue of legal minimums there are 116 distinct ways to write a period, and everything downstream — accrual dates, two statutory switches, three dispositions and six reasons to refuse — sits on top of that messy vocabulary. Measured numbers included.</description>
+      <description>Adjudicating records retention starts with reading the label, not with quoting the statute. In a 10,084-row catalogue of legal minimums there are 116 distinct ways to write a period, and everything downstream — accrual dates, two statutory switches, three dispositions and six reasons to refuse — sits on top of that messy vocabulary. Measured numbers included.</description>
     </item>
     <item>
       <title>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters in Classical Documents</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/zero-leak-mcp-architecture.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <category>Architecture &amp; Security</category>
-      <description>The answer to air-gapped AI is not to ban the cloud. It is to remove the path the data would take. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.</description>
+      <description>The way out of air-gapped AI is to remove the route the data would take, not to ban the cloud. A zero-byte masking pipeline that never leaves the browser, a 43-institution MCP gateway, and a design that reports blocking honestly — with the measurements behind each claim.</description>
     </item>
     <item>
       <title>Harness Engineering for Autonomous AI Agents: Moving Beyond Prompt Chains to Deterministic Control</title>

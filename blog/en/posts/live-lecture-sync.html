@@ -187,17 +187,17 @@
 <tr>
 <td>Presenter to audience (local)</td>
 <td>60 rounds, same machine, loopback</td>
-<td>p50 <strong>1 ms</strong>, p95 1 ms, max 2 ms</td>
+<td>p50 <strong><span class="nw">1 ms</span></strong>, p95 <span class="nw">1 ms</span>, max <span class="nw">2 ms</span></td>
 </tr>
 <tr>
 <td>Presenter to audience (public)</td>
 <td>30 rounds, <code>wss://lecpage-relay.onrender.com</code></td>
-<td>p50 <strong>17 ms</strong>, p95 19 ms, max 20 ms</td>
+<td>p50 <strong><span class="nw">17 ms</span></strong>, p95 <span class="nw">19 ms</span>, max <span class="nw">20 ms</span></td>
 </tr>
 <tr>
 <td>Connection handshake</td>
 <td>presenter and audience, two sockets</td>
-<td>258 ms</td>
+<td><span class="nw">258 ms</span></td>
 </tr>
 <tr>
 <td>Relay protocol tests</td>
@@ -213,14 +213,14 @@
 </table></div><p class="fig__hint">Scroll sideways →</p>
 <p>How to read them matters more than the numbers.</p>
 <ul>
-<li><strong>1 ms is not a boast.</strong> Two sockets on one machine produce that. What it establishes is narrower: the relay holds no state back. It does not queue, debounce or batch the broadcast.</li>
-<li><strong>17 ms is closer to reality.</strong> The public relay sits in another region and the round trip crosses a network. All 30 rounds arrived, with a maximum of 20 ms. Low variance matters more than low latency here: a system that swings between 100 ms and 3,000 ms teaches the presenter not to trust it.</li>
+<li><strong><span class="nw">1 ms</span> is not a boast.</strong> Two sockets on one machine produce that. What it establishes is narrower: the relay holds no state back. It does not queue, debounce or batch the broadcast.</li>
+<li><strong><span class="nw">17 ms</span> is closer to reality.</strong> The public relay sits in another region and the round trip crosses a network. All 30 rounds arrived, with a maximum of <span class="nw">20 ms</span>. Low variance matters more than low latency here: a system that swings between <span class="nw">100 ms</span> and <span class="nw">3,000 ms</span> teaches the presenter not to trust it.</li>
 <li><strong>The browser is not in these numbers.</strong> The figures stop when the socket receives the message. What a person perceives adds rendering.</li>
 </ul>
 <p>Only one thing was done for speed: <strong>send less.</strong> A state message is a single JSON line. Images, deck bodies and sentence text never travel on the real-time path. The deck is uploaded to the room once and each phone downloads that file separately, refetching only when <code>deckRev</code> changes. Numbers are all that move in real time.</p>
 <h2 id="the-real-test-is-the-person-who-joins-late"><span class="num">04</span>The real test is the person who joins late</h2>
-<p>The most common failure in synchronisation is not during the talk. It is at <strong>entry</strong>. Someone scans the code in minute 23. Their screen must start on slide 8, not slide 1, and must also show the line the presenter is currently pointing at.</p>
-<p>So joining is not &ldquo;replay the events in order&rdquo;. It is <strong>&ldquo;copy the current snapshot once&rdquo;</strong>.</p>
+<p>Synchronisation breaks at <strong>entry</strong> more often than during the talk. Someone scans the code in minute 23. Their screen must start on slide 8, not slide 1, and must also show the line the presenter is currently pointing at.</p>
+<p>So joining <strong>copies the current snapshot once</strong> instead of replaying the events in order.</p>
 <div class="code"><div class="code__bar"><span class="fname">server/server.mjs — snapshot on entry</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>function roomSnapshot(room) {
   return {
     t: 'state', room: room.code, page: room.state.page, mode: room.state.mode,
@@ -261,21 +261,21 @@
 <h2 id="what-remains-when-the-talk-ends"><span class="num">08</span>What remains when the talk ends</h2>
 <p>A lecture tool tends to become useless the moment the lecture ends. So export was built as a <strong>session archive</strong>, not a deck HTML.</p>
 <p>One file holds the course material and the day&rsquo;s record — attendance, reaction totals, per-slide &ldquo;I am following&rdquo; checks, quiz choice distribution, questions, notes, keywords, what to read next. Images are embedded as data URLs, so the result is a single HTML file with <strong>zero external requests</strong> that renders when opened from <code>file://</code>.</p>
-<p>There is a ceiling on it. The archive must stay under 2 MB, and a test enforces that. Without a ceiling you get a 30 MB file carrying every image, which cannot be sent by mail or posted to a board — and an archive nobody can send is not an archive.</p>
+<p>There is a ceiling on it. The archive must stay under <span class="nw">2 MB</span>, and a test enforces that. Without a ceiling you get a <span class="nw">30 MB</span> file carrying every image, which cannot be sent by mail or posted to a board — and an archive nobody can send is not an archive.</p>
 <aside class="callout callout--evidence">
 <div class="callout__label">Measured — re-run 14 December 2026</div>
 <ul>
 <li>Unit tests <strong>74 / 74</strong> (relay 25, structure 16, report 13, archive 12, compat 8). Of the 175 the repository records, the other 101 were not re-run this time: browser E2E 64, static 12, live 17 and 8 HWP parser tests.</li>
 <li>The 8 HWP parser tests <strong>could not be re-run</strong>: the fixture <code>samples/sample.hwp</code> is not shipped in the repository. A test that was not run is not counted as passed.</li>
-<li>Live app <code>https://changgi.github.io/lecpage-qr-sync/app/</code> — HTTP <strong>200</strong> in 0.148 s, with <code>&lt;meta name="lecpage-version" content="3.0.0"&gt;</code>.</li>
-<li>Public relay latency, 30 rounds — p50 17 ms, p95 19 ms, max 20 ms, 30 of 30 delivered.</li>
+<li>Live app <code>https://changgi.github.io/lecpage-qr-sync/app/</code> — HTTP <strong>200</strong> in 0.148 s, serving <code>&lt;meta name="lecpage-version" content="3.0.0"&gt;</code>.</li>
+<li>Public relay latency, 30 rounds — p50 <span class="nw">17 ms</span>, p95 <span class="nw">19 ms</span>, max <span class="nw">20 ms</span>, 30 of 30 delivered.</li>
 </ul>
 </aside>
 <h2 id="what-this-tool-does-not-do"><span class="num">09</span>What this tool does not do</h2>
 <ul>
 <li><strong>No character-level highlight.</strong> Currently the unit is a line; for PDF decks it is a page. A presenter who wants to underline half a sentence cannot.</li>
 <li><strong>Quizzes exist only where the deck has them.</strong> The converter does not invent quiz slides. They live in the demo deck, or in a deck that carries <code>kind: 'quiz'</code>.</li>
-<li><strong>The archive grows with the deck.</strong> Images are embedded, so an image-heavy deck hits the 2 MB ceiling first.</li>
+<li><strong>The archive grows with the deck.</strong> Images are embedded, so an image-heavy deck hits the <span class="nw">2 MB</span> ceiling first.</li>
 <li><strong>No recording.</strong> The day&rsquo;s interactions are kept; the voice is not.</li>
 </ul>
 <p>A classroom tool is graded not by its feature list but by the fact that <strong>nothing happened for forty minutes</strong>. The slide the presenter advanced to was on every phone, the person who joined late was looking at the same line, the network dropped once and nobody noticed. Those three sentences are this article&rsquo;s performance table.</p>

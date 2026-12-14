@@ -74,7 +74,7 @@
   <div class="wrap">
     <div class="article__grid">
       <article class="prose">
-<p class="lead">In early December I read <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em> from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and <strong>a cage for frontier models</strong>. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at 45% lower cost.</p>
+<p class="lead">In early December I read <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em> from a team at Microsoft and several universities. The claim is provocative: long prompts that prescribe strategy, finely wrapped tool suites, and fixed timeouts are crutches for weaker models and <strong>a cage for frontier models</strong>. Give the model a shell, its own memory and a meter, and let it decide the rest. The authors report a harness built that way beating first-party harnesses across 11 settings by 5.1 points on average at <span class="nw">45%</span> lower cost.</p>
 <p>The same week I was refining a harness that moves in the opposite direction. An AML workflow for Korea&rsquo;s Financial Intelligence Unit pins seven statutes and 43 articles in code, hard-codes detection rules R1–R13 as Python functions, and blocks all outbound transfer at zero bytes. The model decides almost nothing. Who is right?</p>
 <p>Both are. But <strong>reducing decisions is not the same as removing boundaries</strong>. This article explains the difference through a structure that runs in production.</p>
 <h2 id="three-ways-prompt-chains-fail-quietly"><span class="num">01</span>Three ways prompt chains fail quietly</h2>
@@ -119,7 +119,7 @@
 </tr>
 </tbody>
 </table></div><p class="fig__hint">Scroll sideways →</p>
-<p>Across Terminal-Bench 4, Terminal-Bench Science, Agents&rsquo; Last Exam, OSWorld 2.1 and AutomationBench — 11 model–benchmark settings — the reported gain was +5.1 points on average and 45% lower cost per task. The interpretation: the stronger the model, the more a preset gets in the way.</p>
+<p>Across Terminal-Bench 4, Terminal-Bench Science, Agents&rsquo; Last Exam, OSWorld 2.1 and AutomationBench — 11 model–benchmark settings — the reported gain was +5.1 points on average and <span class="nw">45%</span> lower cost per task. The interpretation: the stronger the model, the more a preset gets in the way.</p>
 <p>Keep the caveat in view. The authors evaluated their own harness, the paper is arXiv v1, and there is no independent replication yet. &ldquo;Freehand is best&rdquo; does not follow. The <strong>direction</strong> does: where a model can judge for itself, a human-fixed procedure becomes a cost.</p>
 <h2 id="why-we-do-not-reduce-every-decision"><span class="num">03</span>Why we do not reduce every decision</h2>
 <p>Our domain mixes two kinds of questions. Writing the report is a language task; models are good at it. Deciding whether a transaction matches R1 (split withdrawals across banks and ATMs) is arithmetic against thresholds. Deciding whether a record may be disposed of is a question about Article 27 of the Public Records Act and Article 43 of its enforcement decree. Hand those to a model and, when it is wrong, nobody owns the error.</p>
@@ -166,7 +166,7 @@
 <h2 id="five-deterministic-boundaries"><span class="num">04</span>Five deterministic boundaries</h2>
 <p>Each layer is a promise: if the model errs, the failure stops here.</p>
 <h3 id="input-fix-the-shape-of-the-table-first">Input — fix the shape of the table first</h3>
-<p>Every institution names its columns differently: <code>timestamp</code>, <code>trade date</code>, <code>datetime</code>. Telling the model to &ldquo;map them&rdquo; is right 90% of the time and quietly wrong the rest. A conversational column mapper stores the mapping per institution in <code>agency_profile.json</code>, so the next file from that institution applies it automatically.</p>
+<p>Every institution names its columns differently: <code>timestamp</code>, <code>trade date</code>, <code>datetime</code>. Telling the model to &ldquo;map them&rdquo; is right <span class="nw">90%</span> of the time and quietly wrong the rest. A conversational column mapper stores the mapping per institution in <code>agency_profile.json</code>, so the next file from that institution applies it automatically.</p>
 <p>The key property of this boundary is the <strong>ability to refuse</strong>. If required columns are missing, analysis does not start. Empty cells are not filled with zero.</p>
 <h3 id="calculation-arithmetic-outside-the-model">Calculation — arithmetic outside the model</h3>
 <p>R1–R13 are Python functions: split withdrawals across banks and ATMs, mule accounts, virtual-account and open-banking circumvention, sudden activity in new or dormant accounts, split overseas remittances, late CTR reporting, missing CDD. Thirteen rules, sixteen policies, twenty-five thresholds. The model receives results and writes around them.</p>
@@ -192,7 +192,7 @@
 <p>The side effect was welcome. When the evidence is filled in automatically, hallucination has less room. Hallucination grows in blanks. Fill the blanks with code and it has nowhere to grow.</p>
 <h3 id="execution-twelve-tools-twelve-seconds">Execution — twelve tools, twelve seconds</h3>
 <p>More tools make models wander. Retention and disposal adjudication exposes 12 tools. <code>bm_batch_judge</code> processes 50 records in 0.30 seconds and returns 20,950 bytes. The same input is called six times and the response SHA must match — <strong>idempotency is a test case</strong>.</p>
-<p>External calls carry timeboxes: 12 seconds per source, 20 seconds overall. Rate limit 60 per minute; CSV cap 1 MB. These are not performance settings. They are <strong>boundaries</strong> that keep the service alive when a model loops.</p>
+<p>External calls carry timeboxes: 12 seconds per source, 20 seconds overall. Rate limit 60 per minute; CSV cap <span class="nw">1 MB</span>. These are not performance settings. They are <strong>boundaries</strong> that keep the service alive when a model loops.</p>
 <h3 id="output-down-to-whether-the-document-can-be-signed">Output — down to whether the document can be signed</h3>
 <p>Reports leave as <code>.doc</code> with an empty approval block. If any original personal data survives, the export fails. A rescan runs immediately before writing the file: 16,195 bytes of STR review, zero original names or account numbers, verified mechanically.</p>
 <div class="table__scroll"><table>
@@ -261,7 +261,7 @@ def test_no_silent_zero(golden):
 <p>Deployment follows the same rule. Prebuilt static output means near-zero build CPU: the artifact an agent produces is the deployment unit, and a failed deploy rolls back to the previous one immediately. Operations are decided less by &ldquo;did the model do well&rdquo; than by &ldquo;what remains when it fails&rdquo;.</p>
 <aside class="callout callout--evidence">
 <div class="callout__label">Measured</div>
-<p>Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. Generating 20,000 synthetic records took 1.1–1.45 seconds; browser and CLI agreement was 231/231. The 12 disposal tools processed a 50-record batch in 0.30 seconds at 20,950 bytes, with identical SHA across six calls. Archive search golden cases passed 180/180, with one blocked channel separated as an explicit warning.</p>
+<p>Merging 52 records from six institutions produced 23 alerts in 51 milliseconds. Generating 20,000 synthetic records took <span class="nw">1.1–1.45 </span>seconds; browser and CLI agreement was 231/231. The 12 disposal tools processed a 50-record batch in 0.30 seconds at 20,950 bytes, with identical SHA across six calls. Archive search golden cases passed 180/180, with one blocked channel separated as an explicit warning.</p>
 </aside>
 <h2 id="six-anti-patterns"><span class="num">07</span>Six anti-patterns</h2>
 <ol>

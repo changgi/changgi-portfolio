@@ -15,7 +15,7 @@ linkedin_points:
   - "Course files in five formats (PDF, PPTX, DOCX, HWP, HWPX) become one deck, then a lecture site. A QR code puts a phone into a room; the presenter's page advance reaches the audience in p50 17 ms, p95 19 ms over 30 rounds on the public relay."
   - "The relay holds one state object per room (page, mode, revision, spot) and sends the same snapshot to everyone including the presenter. A joiner receives the current snapshot rather than a replay of past events, so a lost message cannot desynchronise the room."
   - "The same state travels over WebSocket or Server-Sent Events, so a blocked upgrade does not end the lecture; and when the deployed relay is an older build, the app folds the highlight signal into the 120-character announcement channel it already forwards."
-linkedin_lesson: "Synchronisation quality is not the average latency. It is what happens when someone joins late, drops for ten seconds, or meets a server that does not know the new signal. Design for those three, and the happy path takes care of itself."
+linkedin_lesson: "Judge synchronisation by what happens when someone joins late, drops for ten seconds, or meets a server that does not know the new signal, rather than by average latency. Design for those three, and the happy path takes care of itself."
 hashtags: ["#WebSockets", "#ServerSentEvents", "#EdTech", "#SystemDesign", "#PublicSector"]
 ---
 
@@ -160,9 +160,9 @@ Only one thing was done for speed: **send less.** A state message is a single JS
 
 ## The real test is the person who joins late
 
-The most common failure in synchronisation is not during the talk. It is at **entry**. Someone scans the code in minute 23. Their screen must start on slide 8, not slide 1, and must also show the line the presenter is currently pointing at.
+Synchronisation breaks at **entry** more often than during the talk. Someone scans the code in minute 23. Their screen must start on slide 8, not slide 1, and must also show the line the presenter is currently pointing at.
 
-So joining is not "replay the events in order". It is **"copy the current snapshot once"**.
+So joining **copies the current snapshot once** instead of replaying the events in order.
 
 <!--code:server/server.mjs — snapshot on entry-->
 ```js
@@ -239,7 +239,7 @@ There is a ceiling on it. The archive must stay under 2 MB, and a test enforces 
 
 - Unit tests **74 / 74** (relay 25, structure 16, report 13, archive 12, compat 8). Of the 175 the repository records, the other 101 were not re-run this time: browser E2E 64, static 12, live 17 and 8 HWP parser tests.
 - The 8 HWP parser tests **could not be re-run**: the fixture `samples/sample.hwp` is not shipped in the repository. A test that was not run is not counted as passed.
-- Live app `https://changgi.github.io/lecpage-qr-sync/app/` — HTTP **200** in 0.148 s, with `<meta name="lecpage-version" content="3.0.0">`.
+- Live app `https://changgi.github.io/lecpage-qr-sync/app/` — HTTP **200** in 0.148 s, serving `<meta name="lecpage-version" content="3.0.0">`.
 - Public relay latency, 30 rounds — p50 17 ms, p95 19 ms, max 20 ms, 30 of 30 delivered.
 </aside>
 
