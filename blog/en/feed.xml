@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:53:22 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:57:39 +0900</lastBuildDate>
     <item>
       <title>Seventeen Milliseconds Behind the Presenter: Turning Course Material into a Lecture Site and Wiring the Room with One QR Code</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</link>
