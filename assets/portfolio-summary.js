@@ -707,11 +707,20 @@
       en3: 'Entry 0381 · 2,268 live calls, no failures · /health 200 (7 Dec)'
     },
     {
+      d: '2026-12-14',
+      ko: '바이브 코딩 페스타 2026 — 본선 경연 심사 참여',
+      en: 'Vibe Coding Festa 2026 — final-round judging',
+      ko2: '예선 아차상으로 본선 진출자에 들지 않아 회원 심사 자격 보유 · 본선 6작품 전원 심사(「평가 6 / 6건 완료」) · 문제 인식 40·기능 구현 30·완성도 20·확산 가능성 10 항목별 배점',
+      en2: 'Outside the finalists after the runner-up prize, so eligible to score as a member · all six final works judged (“6 of 6 scored”) · points on the four axes 40/30/20/10',
+      ko3: '6/6 완료 · 라이브 3건 직접 조작, 로컬 3건 저장소·릴리스·시연영상으로 검증',
+      en3: '6 of 6 · three live services driven by hand, three local builds checked through repositories, releases and demo films'
+    },
+    {
       d: '2026-12-11',
-      ko: '바이브 코딩 페스타 2026 — 예선 아차상(5~8위)',
-      en: 'Vibe Coding Festa 2026 — runner-up (5th-8th)',
-      ko2: '2작품 접수 — 「0바이트 AI 업무 하네스」·「고문서 한 장」 · 예선 심사 5~8위, 상품 10만 원 상당 · 본선 6팀에는 들지 못함',
-      en2: 'Two works — the zero-byte AI harness and “One Old Document” · 5th to 8th in the preliminary round, prize worth KRW 100,000; not among the six finalists',
+      ko: '바이브 코딩 페스타 2026 — 예선 아차상(행안부 60건 중 5~8위)',
+      en: 'Vibe Coding Festa 2026 — runner-up (5th-8th of the ministry\'s 60)',
+      ko2: '2작품 접수 — 「0바이트 AI 업무 하네스」·「고문서 한 장」 · 대상자 245명·총 75건 가운데 본선 6명·아차상 6명 · 행안부 60건 중 5~8위, 전체 상위 12명 이내 · 상품 10만 원 상당',
+      en2: 'Two works — the zero-byte AI harness and “One Old Document” · out of 245 eligible people and 75 entries: six finalists and six runner-up places · 5th to 8th of the ministry\'s 60 entries, inside the top twelve overall · prize worth KRW 100,000',
       ko3: '아차상 · 결과 통보 2026.12.11',
       en3: 'Runner-up · result 11 December 2026'
     },
@@ -832,7 +841,7 @@
     g.push('<table class="t"><tr><th style="width:14%">' + esc(L('포상일', 'Date')) + '</th><th style="width:30%">' + esc(L('포상', 'Award')) + '</th><th>' + esc(L('내용', 'Citation')) + '</th></tr>');
     g.push('<tr><td class="c">2022-12-30</td><td>' + esc(L('행정안전부 장관표창', "Minister's commendation, Ministry of the Interior and Safety")) + '</td><td>' + esc(L('혁신행정 유공 · 국가기록원 기록관리부 특수기록과 재직 중', 'For innovation in administration, while at the special records division')) + '</td></tr>');
     g.push('<tr><td class="c">2021-10-15</td><td>' + esc(L('한국지능정보사회진흥원(NIA) 우수상', 'Excellence award, NIA')) + '</td><td>' + esc(L('2021년 공공 빅데이터 분석·시각화 교육과정 우수상 · 2조 5인 팀 수상 · 상장 제2021-D1015002호', '2021 public big-data analysis and visualisation course · team of five, team 2 · certificate No. 2021-D1015002')) + '</td></tr>');
-    g.push('<tr><td class="c">2026-12-11</td><td>' + esc(L('아차상(5~8위) — 행안부 「2026 말하는대로, 바이브 코딩 페스타」', 'Runner-up (5th-8th), MOIS Vibe Coding Festa 2026')) + '</td><td>' + esc(L('예선 심사 5~8위 · 본선 6팀에는 들지 못함 · 상품 10만 원 상당', 'Fifth to eighth in the preliminary round; not among the six finalists; prize worth KRW 100,000')) + '</td></tr>');
+    g.push('<tr><td class="c">2026-12-11</td><td>' + esc(L('아차상(행안부 60건 중 5~8위) — 행안부 「2026 말하는대로, 바이브 코딩 페스타」', 'Runner-up (5th-8th of the ministry\'s 60), MOIS Vibe Coding Festa 2026')) + '</td><td>' + esc(L('행안부 60건 중 5~8위(본선 진출 4명 다음 고득점 4명) · 전체 75건 중 상위 12명 이내 · 상품 10만 원 상당', 'Fifth to eighth of the ministry\'s 60 entries — after its four finalists — and inside the top twelve of 75 entries overall; prize worth KRW 100,000')) + '</td></tr>');
     g.push('<tr><td class="c">2013-06-27</td><td>' + esc(L('한국정보과학회 우수논문상', 'Outstanding paper award, KIISE')) + '</td><td>' + esc(L('Xen 가상화 I/O 전달 개선을 통한 SSD 성능향상(석사학위논문, 최대 40.45% 향상)', 'Improving SSD performance under Xen virtualisation — master\'s thesis, up to 40.45% faster')) + '</td></tr>');
     g.push('<tr><td class="c">2011-11-18</td><td>' + esc(L('서울특별시장상 장려상 (앱 개발)', 'Seoul Mayor\'s prize — encouragement award')) + '</td><td>' + esc(L('제2회 서울시 공공앱 개발 및 아이디어 공모전 · 작품 EcoSeed · 팀 6인 · 상장 제1346호', 'Second Seoul public-app competition · entry EcoSeed · team of six · certificate No. 1346')) + '</td></tr>');
     g.push('<tr><td class="c">2009-01-29</td><td>' + esc(L('군산대학교 튜터상', 'Kunsan National University tutoring award')) + '</td><td>' + esc(L('2008년 제1회 황룡 튜터링 · 팀 Lusia · 상장 제8호', 'First Hwangnyong tutoring programme, 2008 · team Lusia · certificate No. 8')) + '</td></tr>');
