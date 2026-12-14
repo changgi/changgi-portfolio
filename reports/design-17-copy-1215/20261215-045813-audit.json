@@ -1,0 +1,2310 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15 04:58:43 KST",
+    "version": "1.0.0",
+    "browser": "159.0.8154.6",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41",
+    "viewports": {
+      "desktop": [
+        1920,
+        1080
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "json_path": "reports/design-17-copy-1215/20261215-045813-audit.json",
+    "md_path": "reports/design-17-copy-1215/20261215-045813-audit.md",
+    "reference": "references/design-17-sites.md"
+  },
+  "sites": [
+    {
+      "url": "https://changgi.archives.ai.kr/",
+      "label": "changgi.archives.ai.kr",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "https://changgi.archives.ai.kr/",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "송창기 — 기록관리 × AI · 224개의 라이브 전시",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/",
+            "readyState": "complete",
+            "bodyHeight": 88753,
+            "pageHeight": 88753
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 1297,
+            "rootSize": 16,
+            "h1Size": 60,
+            "ratio": 4,
+            "h1Count": 1,
+            "h2Count": 11,
+            "h3Count": 316,
+            "h2Size": 50,
+            "h3Size": 13,
+            "h1Text": "기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI.",
+            "h1Texts": [
+              "기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI."
+            ],
+            "h2Text": "작품 224점 · 5개 제품군224 works, five suites",
+            "h3Text": "archive-tools",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 413,
+            "links": 16,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 warpies@gmail.com GitHub @changgi2021 Threads Blog 고문서 AI 카톡 저서 미리보기 저서 특별전 압화 특별전 증빙 갤러리 제품군 지도 · 224 툴킷 카탈로그 · 스킬 39 구조도 3장 공공AX UC137 2026 회고 티켓 이력서 PDF 출처 · 갱신 각 저장소의 시험·측정 결과, 국가기록원 공개",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 4001,
+            "transitioned": 232,
+            "animatedEls": 1,
+            "infiniteAnimations": 1,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 1,
+            "totalAnimations": 1
+          },
+          "touch": {
+            "total": 1182,
+            "compliant": 1144,
+            "hardCount": 12,
+            "softCount": 26,
+            "hard": [
+              {
+                "path": "div > span.cv-links > a",
+                "w": 31,
+                "h": 23,
+                "label": "DBpia"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 31,
+                "h": 23,
+                "label": "DBpia"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 43,
+                "h": 23,
+                "label": "영상 보기"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 20,
+                "h": 23,
+                "label": "릴스"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 40,
+                "h": 23,
+                "label": "카드뉴스"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 43,
+                "h": 23,
+                "label": "매경 알림"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 40,
+                "h": 23,
+                "label": "이벤터스"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 30,
+                "h": 23,
+                "label": "자료집"
+              }
+            ],
+            "soft": [
+              {
+                "path": "div > span.cv-links > a",
+                "w": 161,
+                "h": 23,
+                "label": "표창장 실물 보기 · 제 22-10648 호"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 58,
+                "h": 23,
+                "label": "dCollection"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 129,
+                "h": 23,
+                "label": "상장 실물 보기 · 제 1346 호"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 110,
+                "h": 23,
+                "label": "상장 실물 보기 · 제 8 호"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 58,
+                "h": 23,
+                "label": "dCollection"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 83,
+                "h": 23,
+                "label": "Dobogó 스튜디오"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 70,
+                "h": 23,
+                "label": "영상·제출 증빙"
+              },
+              {
+                "path": "div > span.cv-links > a",
+                "w": 53,
+                "h": 23,
+                "label": "대회 사이트"
+              }
+            ]
+          },
+          "contrast": {
+            "checked": 1201,
+            "pass": 1201,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "224개 전시장 보기",
+              "44초 소개 영상 보기 실제 화면과 숫자로만 · 소리 켜짐 0:44"
+            ],
+            "linksInViewport": 21
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 3,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 947,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 20
+          },
+          "sections": {
+            "sectionCount": 20,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [
+          {
+            "url": "https://changgi.archives.ai.kr/assets/media/song-changgi-intro-2026.mp4",
+            "error": "net::ERR_ABORTED"
+          }
+        ],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 82549,
+          "keyframes": 2,
+          "customProperties": 27
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 1,
+            "transitions": 175,
+            "running": 1
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 5467
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "https://changgi.archives.ai.kr/",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "송창기 — 기록관리 × AI · 224개의 라이브 전시",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/",
+            "readyState": "complete",
+            "bodyHeight": 210234,
+            "pageHeight": 210234
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 1297,
+            "rootSize": 16,
+            "h1Size": 36.7,
+            "ratio": 2.44,
+            "h1Count": 1,
+            "h2Count": 11,
+            "h3Count": 316,
+            "h2Size": 27.3,
+            "h3Size": 13,
+            "h1Text": "기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI.",
+            "h1Texts": [
+              "기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI."
+            ],
+            "h2Text": "작품 224점 · 5개 제품군224 works, five suites",
+            "h3Text": "archive-tools",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 521,
+            "links": 16,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 warpies@gmail.com GitHub @changgi2021 Threads Blog 고문서 AI 카톡 저서 미리보기 저서 특별전 압화 특별전 증빙 갤러리 제품군 지도 · 224 툴킷 카탈로그 · 스킬 39 구조도 3장 공공AX UC137 2026 회고 티켓 이력서 PDF 출처 · 갱신 각 저장소의 시험·측정 결과, 국가기록원 공개",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 4001,
+            "transitioned": 232,
+            "animatedEls": 1,
+            "infiniteAnimations": 1,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 1,
+            "totalAnimations": 1
+          },
+          "touch": {
+            "total": 1182,
+            "compliant": 1180,
+            "hardCount": 0,
+            "softCount": 2,
+            "hard": [],
+            "soft": [
+              {
+                "path": "div.bk-body > p.bk-links > a",
+                "w": 118,
+                "h": 40,
+                "label": "머리말·시 1편 읽기 →"
+              },
+              {
+                "path": "div.bk-body > p.bk-links > a",
+                "w": 103,
+                "h": 40,
+                "label": "압화 표본 특별전 →"
+              }
+            ]
+          },
+          "contrast": {
+            "checked": 1201,
+            "pass": 1201,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "224개 전시장 보기",
+              "44초 소개 영상 보기 실제 화면과 숫자로만 · 소리 켜짐 0:44"
+            ],
+            "linksInViewport": 21
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 3,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 947,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 20
+          },
+          "sections": {
+            "sectionCount": 20,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [
+          {
+            "url": "https://changgi.archives.ai.kr/assets/media/song-changgi-intro-2026.mp4",
+            "error": "net::ERR_ABORTED"
+          }
+        ],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 82549,
+          "keyframes": 2,
+          "customProperties": 27
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 1,
+            "transitions": 175,
+            "running": 1
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 3738
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 4.0:1 · H1 1개",
+            "evidence": [
+              "본문 15px · H1 60px → 비율 **4.0:1** (기준 1.6:1)",
+              "H1 1개 · H2 11개 · H3 316개",
+              "크기: H1 60.0px / H2 50.0px / H3 13.0px",
+              "H1 문구: “기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI.”",
+              "폰트 계열 3종 사용: Noto Sans KR, JetBrains Mono, Noto Serif KR"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 16개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 413px)",
+              "링크 16개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 warpies@gmail.com GitHub @changgi2021 Threads Blog 고문서 AI 카톡 저서 미리보기 저서 특별전 압화 특별전 증빙 갤러리 제품군 지도 · 224 툴킷 카탈로그 · 스킬 39 구조도 3장 공공A”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 176개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 2개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 99.8% (1182개)",
+            "evidence": [
+              "390px 상호작용 요소 1182개 중 44px 미만 2개 (작은 타겟 0개 · 24~43px 2개) → 충족률 99.8%",
+              "약간 작음 `div.bk-body > p.bk-links > a` 118×40px “머리말·시 1편 읽기 →”",
+              "약간 작음 `div.bk-body > p.bk-links > a` 103×40px “압화 표본 특별전 →”"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (1201/1201)",
+            "evidence": [
+              "검사 1201개 · 통과 1201개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "송창기 — 기록관리 × AI · 224개의 라이브 전시",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "기록을 아는 사람이AI를 만듭니다. The person who knows the recordsbuilds the AI.",
+            "bodyHeight": 88753,
+            "durationMs": 5467
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 1182,
+            "durationMs": 3738
+          }
+        }
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    },
+    {
+      "url": "https://changgi.archives.ai.kr/gallery.html",
+      "label": "changgi.archives.ai.kr",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "https://changgi.archives.ai.kr/gallery.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "증빙 갤러리 — 수료·자격·경력·저서·작품 54점 · 송창기",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/gallery.html",
+            "readyState": "complete",
+            "bodyHeight": 10576,
+            "pageHeight": 10576
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 16,
+            "bodySamples": 19,
+            "rootSize": 16,
+            "h1Size": 64,
+            "ratio": 4,
+            "h1Count": 1,
+            "h2Count": 1,
+            "h3Count": 55,
+            "h2Size": 26,
+            "h3Size": 16,
+            "h1Text": "수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall.",
+            "h1Texts": [
+              "수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall."
+            ],
+            "h2Text": "벽 — 분류로 걸러 보기The wall — filter by kind",
+            "h3Text": "9개 기관 수료·자격 3,050건 — 한 줄 한 건9 institutions, 3,050 credentials — one line each",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "Noto Serif KR",
+              "JetBrains Mono"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 273,
+            "links": 8,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 자격 증빙 저서 저서 특별전 공공AX UC137 GitHub warpies@gmail.com 출처 · 갱신 수료증 화면은 각 기관의 공개 검증 페이지와 계정에서, 접수증은 공모전 사이트에서, 표지는 조판 PDF에서 옮겼습니다. 버전 v2026.12.14 · 최종 갱신 2026-12-14 · 카드 54점(수료·자격 11 · 경력",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 1533,
+            "transitioned": 133,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 143,
+            "compliant": 143,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 363,
+            "pass": 363,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 1,
+            "ctaTexts": [
+              "저서 12권 미리보기"
+            ],
+            "linksInViewport": 15
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 0,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 42,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 20
+          },
+          "sections": {
+            "sectionCount": 2,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 83002,
+          "keyframes": 2,
+          "customProperties": 20
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 133,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 2089
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "https://changgi.archives.ai.kr/gallery.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "증빙 갤러리 — 수료·자격·경력·저서·작품 54점 · 송창기",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/gallery.html",
+            "readyState": "complete",
+            "bodyHeight": 25238,
+            "pageHeight": 25238
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 16,
+            "bodySamples": 19,
+            "rootSize": 16,
+            "h1Size": 33.5,
+            "ratio": 2.1,
+            "h1Count": 1,
+            "h2Count": 1,
+            "h3Count": 55,
+            "h2Size": 20,
+            "h3Size": 16,
+            "h1Text": "수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall.",
+            "h1Texts": [
+              "수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall."
+            ],
+            "h2Text": "벽 — 분류로 걸러 보기The wall — filter by kind",
+            "h3Text": "9개 기관 수료·자격 3,050건 — 한 줄 한 건9 institutions, 3,050 credentials — one line each",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "Noto Serif KR",
+              "JetBrains Mono"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 415,
+            "links": 8,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 자격 증빙 저서 저서 특별전 공공AX UC137 GitHub warpies@gmail.com 출처 · 갱신 수료증 화면은 각 기관의 공개 검증 페이지와 계정에서, 접수증은 공모전 사이트에서, 표지는 조판 PDF에서 옮겼습니다. 버전 v2026.12.14 · 최종 갱신 2026-12-14 · 카드 54점(수료·자격 11 · 경력",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 1533,
+            "transitioned": 133,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 143,
+            "compliant": 143,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 362,
+            "pass": 362,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 1,
+            "ctaTexts": [
+              "저서 12권 미리보기"
+            ],
+            "linksInViewport": 13
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 0,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 42,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 20
+          },
+          "sections": {
+            "sectionCount": 2,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 83002,
+          "keyframes": 2,
+          "customProperties": 20
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 133,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 1920
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 4.0:1 · H1 1개",
+            "evidence": [
+              "본문 16px · H1 64px → 비율 **4.0:1** (기준 1.6:1)",
+              "H1 1개 · H2 1개 · H3 55개",
+              "크기: H1 64.0px / H2 26.0px / H3 16.0px",
+              "H1 문구: “수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall.”",
+              "폰트 계열 3종 사용: Noto Sans KR, Noto Serif KR, JetBrains Mono"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 8개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 273px)",
+              "링크 8개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 자격 증빙 저서 저서 특별전 공공AX UC137 GitHub warpies@gmail.com 출처 · 갱신 수료증 화면은 각 기관의 공개 검증 페이지와 계정에서, 접수증은 공모전 사이트에서, 표지는 조판 PDF에서 옮겼습”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 133개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 2개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 100.0% (143개)",
+            "evidence": [
+              "390px 상호작용 요소 143개 중 44px 미만 0개 (작은 타겟 0개 · 24~43px 0개) → 충족률 100.0%"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (363/363)",
+            "evidence": [
+              "검사 363개 · 통과 363개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "증빙 갤러리 — 수료·자격·경력·저서·작품 54점 · 송창기",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "수료증에서 작품까지,한 벽에 겁니다.From certificates to works —hung on one wall.",
+            "bodyHeight": 10576,
+            "durationMs": 2089
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 143,
+            "durationMs": 1920
+          }
+        }
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    },
+    {
+      "url": "https://changgi.archives.ai.kr/books.html",
+      "label": "changgi.archives.ai.kr",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "https://changgi.archives.ai.kr/books.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "저서 5종·10권 + 시집 1종·2권 — 한 장씩 미리 읽기 · 송창기",
+            "lang": "ko",
+            "theme": "",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/books.html",
+            "readyState": "complete",
+            "bodyHeight": 34611,
+            "pageHeight": 34611
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 339,
+            "rootSize": 16,
+            "h1Size": 58,
+            "ratio": 3.87,
+            "h1Count": 1,
+            "h2Count": 7,
+            "h3Count": 13,
+            "h2Size": 38,
+            "h3Size": 15,
+            "h1Text": "저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection",
+            "h1Texts": [
+              "저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection"
+            ],
+            "h2Text": "전체 목차Contents",
+            "h3Text": "차례Contents",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 613,
+            "links": 11,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 12권 저서 특별전 공공AX UC137 2026 회고 GitHub warpies@gmail.com 출처 미리보기 본문은 각 권의 조판 원고에서 그대로 옮겼고, 차례와 쪽수는 조판 PDF의 차례면과 책갈피에서 뽑았습니다. 쪽수·판형·epubcheck 5.4.0 결과는 2026.12.14 최종본 실측입니다(압화 표본 장식 유",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 4001,
+            "transitioned": 41,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 55,
+            "compliant": 55,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 1201,
+            "pass": 1201,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 3,
+            "ctaTexts": [
+              "송 저서 · 미리 읽기 TEN VOLUMES + A POETRY BOOK",
+              "책 펼쳐 보기",
+              "차례 바로 보기"
+            ],
+            "linksInViewport": 19
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 1,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 0,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 18
+          },
+          "sections": {
+            "sectionCount": 13,
+            "navCount": 2
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 29762,
+          "keyframes": 0,
+          "customProperties": 25
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 33,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 2718
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "https://changgi.archives.ai.kr/books.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "저서 5종·10권 + 시집 1종·2권 — 한 장씩 미리 읽기 · 송창기",
+            "lang": "ko",
+            "theme": "",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/books.html",
+            "readyState": "complete",
+            "bodyHeight": 47713,
+            "pageHeight": 47713
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 339,
+            "rootSize": 16,
+            "h1Size": 34,
+            "ratio": 2.27,
+            "h1Count": 1,
+            "h2Count": 7,
+            "h3Count": 13,
+            "h2Size": 24,
+            "h3Size": 15,
+            "h1Text": "저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection",
+            "h1Texts": [
+              "저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection"
+            ],
+            "h2Text": "전체 목차Contents",
+            "h3Text": "차례Contents",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 1060,
+            "links": 11,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 12권 저서 특별전 공공AX UC137 2026 회고 GitHub warpies@gmail.com 출처 미리보기 본문은 각 권의 조판 원고에서 그대로 옮겼고, 차례와 쪽수는 조판 PDF의 차례면과 책갈피에서 뽑았습니다. 쪽수·판형·epubcheck 5.4.0 결과는 2026.12.14 최종본 실측입니다(압화 표본 장식 유",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 4001,
+            "transitioned": 41,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 51,
+            "compliant": 51,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 1201,
+            "pass": 1201,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 3,
+            "ctaTexts": [
+              "송 저서 · 미리 읽기 TEN VOLUMES + A POETRY BOOK",
+              "책 펼쳐 보기",
+              "차례 바로 보기"
+            ],
+            "linksInViewport": 7
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 1,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 0,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 18
+          },
+          "sections": {
+            "sectionCount": 13,
+            "navCount": 2
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 29762,
+          "keyframes": 0,
+          "customProperties": 25
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 33,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 2002
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 3.87:1 · H1 1개",
+            "evidence": [
+              "본문 15px · H1 58px → 비율 **3.87:1** (기준 1.6:1)",
+              "H1 1개 · H2 7개 · H3 13개",
+              "크기: H1 58.0px / H2 38.0px / H3 15.0px",
+              "H1 문구: “저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection”",
+              "폰트 계열 3종 사용: Noto Sans KR, JetBrains Mono, Noto Serif KR"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 11개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 613px)",
+              "링크 11개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 12권 저서 특별전 공공AX UC137 2026 회고 GitHub warpies@gmail.com 출처 미리보기 본문은 각 권의 조판 원고에서 그대로 옮겼고, 차례와 쪽수는 조판 PDF의 차례면과 책갈피에서 뽑았습니”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 33개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 0개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 100.0% (51개)",
+            "evidence": [
+              "390px 상호작용 요소 51개 중 44px 미만 0개 (작은 타겟 0개 · 24~43px 0개) → 충족률 100.0%"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (1201/1201)",
+            "evidence": [
+              "검사 1201개 · 통과 1201개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "저서 5종·10권 + 시집 1종·2권 — 한 장씩 미리 읽기 · 송창기",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "저서 5종 · 10권+ 시집 1종5 titles in 10 volumes+ 1 poetry collection",
+            "bodyHeight": 34611,
+            "durationMs": 2718
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 51,
+            "durationMs": 2002
+          }
+        }
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    },
+    {
+      "url": "https://changgi.archives.ai.kr/books-exhibition.html",
+      "label": "changgi.archives.ai.kr",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "https://changgi.archives.ai.kr/books-exhibition.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "송창기의 저서 특별전 · 갤러리 아카이브 — 다섯 종, 열 권 그리고 시집 한 권",
+            "lang": "ko",
+            "theme": "",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/books-exhibition.html",
+            "readyState": "complete",
+            "bodyHeight": 7952,
+            "pageHeight": 7952
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 83,
+            "rootSize": 16,
+            "h1Size": 68,
+            "ratio": 4.53,
+            "h1Count": 1,
+            "h2Count": 4,
+            "h3Count": 16,
+            "h2Size": 44,
+            "h3Size": 20,
+            "h1Text": "송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special",
+            "h1Texts": [
+              "송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special"
+            ],
+            "h2Text": "실무서 5종 10권 · 시집 1종5 titles, 10 volumes, and 1 poetry collection",
+            "h3Text": "『계절이 남긴 흔적』What the Season Left Behind",
+            "fontFamilies": [
+              "system-ui",
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 4
+          },
+          "footer": {
+            "found": true,
+            "height": 536,
+            "links": 8,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 미리보기 경력·상훈 공공AX UC137 2026 회고 GitHub warpies@gmail.com 맨 위로 ↑ 출처 표지·쪽수·판형·epubcheck 5.4.0 결과는 2026.12.09·12.11 개정판 실측, 판독 수치(200편·726건·131곳·44,093자·763곳)는 12.05 코퍼스 기준입니다. ISBN은 발급",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 1427,
+            "transitioned": 42,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 43,
+            "compliant": 43,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 204,
+            "pass": 204,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 1,
+            "ctaTexts": [
+              "서가 둘러보기"
+            ],
+            "linksInViewport": 10
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 1,
+            "shadowCards": 15,
+            "gradientCount": 1,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 2,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 27
+          },
+          "sections": {
+            "sectionCount": 6,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 47792,
+          "keyframes": 0,
+          "customProperties": 34
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 42,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 2340
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "https://changgi.archives.ai.kr/books-exhibition.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "송창기의 저서 특별전 · 갤러리 아카이브 — 다섯 종, 열 권 그리고 시집 한 권",
+            "lang": "ko",
+            "theme": "",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/books-exhibition.html",
+            "readyState": "complete",
+            "bodyHeight": 12793,
+            "pageHeight": 12793
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 82,
+            "rootSize": 16,
+            "h1Size": 34,
+            "ratio": 2.27,
+            "h1Count": 1,
+            "h2Count": 4,
+            "h3Count": 16,
+            "h2Size": 27,
+            "h3Size": 17,
+            "h1Text": "송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special",
+            "h1Texts": [
+              "송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special"
+            ],
+            "h2Text": "실무서 5종 10권 · 시집 1종5 titles, 10 volumes, and 1 poetry collection",
+            "h3Text": "『계절이 남긴 흔적』What the Season Left Behind",
+            "fontFamilies": [
+              "system-ui",
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Noto Serif KR"
+            ],
+            "fontFamilyCount": 4
+          },
+          "footer": {
+            "found": true,
+            "height": 741,
+            "links": 8,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 미리보기 경력·상훈 공공AX UC137 2026 회고 GitHub warpies@gmail.com 맨 위로 ↑ 출처 표지·쪽수·판형·epubcheck 5.4.0 결과는 2026.12.09·12.11 개정판 실측, 판독 수치(200편·726건·131곳·44,093자·763곳)는 12.05 코퍼스 기준입니다. ISBN은 발급",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 1427,
+            "transitioned": 42,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 39,
+            "compliant": 39,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 199,
+            "pass": 199,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 1,
+            "ctaTexts": [
+              "서가 둘러보기"
+            ],
+            "linksInViewport": 6
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 1,
+            "shadowCards": 15,
+            "gradientCount": 1,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 2,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 27
+          },
+          "sections": {
+            "sectionCount": 6,
+            "navCount": 1
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 47792,
+          "keyframes": 0,
+          "customProperties": 34
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 42,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 1924
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 4.53:1 · H1 1개",
+            "evidence": [
+              "본문 15px · H1 68px → 비율 **4.53:1** (기준 1.6:1)",
+              "H1 1개 · H2 4개 · H3 16개",
+              "크기: H1 68.0px / H2 44.0px / H3 20.0px",
+              "H1 문구: “송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special”",
+              "폰트 계열 4종 사용: system-ui, Noto Sans KR, JetBrains Mono, Noto Serif KR"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 8개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 536px)",
+              "링크 8개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “송 송창기 국가기록원 기록관리교육센터 · 인공지능 담당 포트폴리오 저서 미리보기 경력·상훈 공공AX UC137 2026 회고 GitHub warpies@gmail.com 맨 위로 ↑ 출처 표지·쪽수·판형·epubcheck 5.4.0 결과는 2026.12.09·12.11 개정판 실측, 판”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 42개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 0개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 100.0% (39개)",
+            "evidence": [
+              "390px 상호작용 요소 39개 중 44px 미만 0개 (작은 타겟 0개 · 24~43px 0개) → 충족률 100.0%"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (204/204)",
+            "evidence": [
+              "검사 204개 · 통과 204개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "송창기의 저서 특별전 · 갤러리 아카이브 — 다섯 종, 열 권 그리고 시집 한 권",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "송창기의 저서 특별전Song Chang-gi’s Book Exhibition특별전Special",
+            "bodyHeight": 7952,
+            "durationMs": 2340
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 39,
+            "durationMs": 1924
+          }
+        }
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    },
+    {
+      "url": "https://changgi.archives.ai.kr/public-ax.html",
+      "label": "changgi.archives.ai.kr",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "https://changgi.archives.ai.kr/public-ax.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "UC137 — 공무원이 만든 기록관리 MCP 3종 · 공공AX 언컨퍼런스 발제 허브",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/public-ax.html",
+            "readyState": "complete",
+            "bodyHeight": 15050,
+            "pageHeight": 15050
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 192,
+            "rootSize": 16,
+            "h1Size": 66.4,
+            "ratio": 4.43,
+            "h1Count": 1,
+            "h2Count": 12,
+            "h3Count": 24,
+            "h2Size": 37.6,
+            "h3Size": 19.4,
+            "h1Text": "공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in ",
+            "h1Texts": [
+              "공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in "
+            ],
+            "h2Text": "발제에서 다룬 3가지 쟁점 —인수인계 · 예산 0원 · 실패 사례Three issues from the session —handover, zer",
+            "h3Text": "담당자가 바뀌어도 안 깨지는 도구A tool that survives a change of owner",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "Noto Serif KR",
+              "ui-monospace"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 564,
+            "links": 11,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 기록관리 × AI · 국가기록원 2026.12.18 금 · 서울역 바로가기 포트폴리오 저서 미리보기 저서 특별전 경력·상훈 2026 회고 구조 도판 제품군 지도 · 218 현장 자료 GitHub Email 맨 위로 ↑ 출처 · 버전 출처 — 국가기록원 기록물관리기준표, 옛 문서 726건, 각 저장소의 테스트·실호출 기록(2026-12-04·05·07·10), design-17·ui",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 2678,
+            "transitioned": 96,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 72,
+            "compliant": 13,
+            "hardCount": 14,
+            "softCount": 45,
+            "hard": [
+              {
+                "path": "ul.link-rows > li > button.copy-url",
+                "w": 21,
+                "h": 20,
+                "label": "복사"
+              },
+              {
+                "path": "ul.link-rows > li > a",
+                "w": 39,
+                "h": 24,
+                "label": "열기 ↗"
+              },
+              {
+                "path": "ul.link-rows > li > a",
+                "w": 39,
+                "h": 24,
+                "label": "열기 ↗"
+              },
+              {
+                "path": "ul.link-rows > li > a",
+                "w": 39,
+                "h": 24,
+                "label": "열기 ↗"
+              },
+              {
+                "path": "ul.link-rows > li > button.copy-url",
+                "w": 21,
+                "h": 20,
+                "label": "복사"
+              },
+              {
+                "path": "ul.link-rows > li > button.copy-url",
+                "w": 21,
+                "h": 20,
+                "label": "복사"
+              },
+              {
+                "path": "ul.link-rows > li > a",
+                "w": 39,
+                "h": 24,
+                "label": "열기 ↗"
+              },
+              {
+                "path": "ul.link-rows > li > a",
+                "w": 39,
+                "h": 24,
+                "label": "열기 ↗"
+              }
+            ],
+            "soft": [
+              {
+                "path": "header.site-head > div.wrap.head-inner > a.brand",
+                "w": 168,
+                "h": 32,
+                "label": "송 송창기 · 발제 허브 PUBLIC AX · UC13"
+              },
+              {
+                "path": "div.wrap.head-inner > nav.nav > a",
+                "w": 40,
+                "h": 36,
+                "label": "두 자리"
+              },
+              {
+                "path": "div.wrap.head-inner > nav.nav > a",
+                "w": 49,
+                "h": 36,
+                "label": "타산지석"
+              },
+              {
+                "path": "div.wrap.head-inner > nav.nav > a",
+                "w": 41,
+                "h": 36,
+                "label": "발제 ①"
+              },
+              {
+                "path": "div.wrap.head-inner > nav.nav > a",
+                "w": 41,
+                "h": 36,
+                "label": "발제 ②"
+              },
+              {
+                "path": "div.wrap.head-inner > nav.nav > a",
+                "w": 53,
+                "h": 36,
+                "label": "현장 자료"
+              },
+              {
+                "path": "div#langToggle > button",
+                "w": 37,
+                "h": 28,
+                "label": "KO"
+              },
+              {
+                "path": "div#langToggle > button",
+                "w": 36,
+                "h": 28,
+                "label": "EN"
+              }
+            ]
+          },
+          "contrast": {
+            "checked": 430,
+            "pass": 430,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "본문으로 바로 가기",
+              "발제 ① 보기"
+            ],
+            "linksInViewport": 16
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 2,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 19,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 22
+          },
+          "sections": {
+            "sectionCount": 16,
+            "navCount": 3
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 58316,
+          "keyframes": 0,
+          "customProperties": 29
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 96,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 2144
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "https://changgi.archives.ai.kr/public-ax.html",
+        "label": "changgi.archives.ai.kr",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "UC137 — 공무원이 만든 기록관리 MCP 3종 · 공공AX 언컨퍼런스 발제 허브",
+            "lang": "ko",
+            "theme": "dark",
+            "bodyBg": "rgb(20, 17, 15)",
+            "url": "https://changgi.archives.ai.kr/public-ax.html",
+            "readyState": "complete",
+            "bodyHeight": 23677,
+            "pageHeight": 23677
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 193,
+            "rootSize": 16,
+            "h1Size": 32.8,
+            "ratio": 2.18,
+            "h1Count": 1,
+            "h2Count": 12,
+            "h3Count": 27,
+            "h2Size": 22.7,
+            "h3Size": 17,
+            "h1Text": "공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in ",
+            "h1Texts": [
+              "공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in "
+            ],
+            "h2Text": "발제에서 다룬 3가지 쟁점 —인수인계 · 예산 0원 · 실패 사례Three issues from the session —handover, zer",
+            "h3Text": "담당자가 바뀌어도 안 깨지는 도구A tool that survives a change of owner",
+            "fontFamilies": [
+              "Noto Sans KR",
+              "Noto Serif KR",
+              "ui-monospace"
+            ],
+            "fontFamilyCount": 3
+          },
+          "footer": {
+            "found": true,
+            "height": 743,
+            "links": 11,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "송 송창기 기록관리 × AI · 국가기록원 2026.12.18 금 · 서울역 바로가기 포트폴리오 저서 미리보기 저서 특별전 경력·상훈 2026 회고 구조 도판 제품군 지도 · 218 현장 자료 GitHub Email 맨 위로 ↑ 출처 · 버전 출처 — 국가기록원 기록물관리기준표, 옛 문서 726건, 각 저장소의 테스트·실호출 기록(2026-12-04·05·07·10), design-17·ui",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 2678,
+            "transitioned": 96,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 60,
+            "compliant": 60,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 428,
+            "pass": 428,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "본문으로 바로 가기",
+              "발제 ① 보기"
+            ],
+            "linksInViewport": 9
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 0,
+            "shadowCards": 2,
+            "gradientCount": 0,
+            "paperSignal": true
+          },
+          "icons": {
+            "svgCount": 19,
+            "strokeWidths": []
+          },
+          "tokens": {
+            "cssCustomProperties": 22
+          },
+          "sections": {
+            "sectionCount": 16,
+            "navCount": 3
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 58316,
+          "keyframes": 0,
+          "customProperties": 29
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 96,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "screenshot": null,
+        "durationMs": 1953
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 4.43:1 · H1 1개",
+            "evidence": [
+              "본문 15px · H1 66.4px → 비율 **4.43:1** (기준 1.6:1)",
+              "H1 1개 · H2 12개 · H3 24개",
+              "크기: H1 66.4px / H2 37.6px / H3 19.4px",
+              "H1 문구: “공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in ”",
+              "폰트 계열 3종 사용: Noto Sans KR, Noto Serif KR, ui-monospace"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 11개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 564px)",
+              "링크 11개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “송 송창기 기록관리 × AI · 국가기록원 2026.12.18 금 · 서울역 바로가기 포트폴리오 저서 미리보기 저서 특별전 경력·상훈 2026 회고 구조 도판 제품군 지도 · 218 현장 자료 GitHub Email 맨 위로 ↑ 출처 · 버전 출처 — 국가기록원 기록물관리기준표, 옛 문”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 96개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 0개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 100.0% (60개)",
+            "evidence": [
+              "390px 상호작용 요소 60개 중 44px 미만 0개 (작은 타겟 0개 · 24~43px 0개) → 충족률 100.0%"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (430/430)",
+            "evidence": [
+              "검사 430개 · 통과 430개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "UC137 — 공무원이 만든 기록관리 MCP 3종 · 공공AX 언컨퍼런스 발제 허브",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "공무원이 만든기록관리 MCP 3종,실전 운영기 Three records MCPsbuilt by a civil servant,running in ",
+            "bodyHeight": 15050,
+            "durationMs": 2144
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 60,
+            "durationMs": 1953
+          }
+        }
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    }
+  ]
+}
