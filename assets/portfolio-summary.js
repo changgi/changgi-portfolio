@@ -601,80 +601,80 @@
       en: '"The Secret Diaries of Old Joseon"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 95쪽 · EPUB 3.0 · 5부 20장 · 삽화 8점 · epubcheck 0',
-      en3: 'A4 95 pp. · EPUB 3.0 · 5 parts, 20 chapters · 8 plates · epubcheck 0'
+      ko3: 'A4 132쪽 · EPUB 3.0 · 5부 20장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 132 pp. · EPUB 3.0 · 5 parts, 20 chapters · 8 plates · epubcheck 0'
     },
     {
       ko: 'The Secret Diaries of Old Joseon',
       en: 'The Secret Diaries of Old Joseon',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 122쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
-      en3: 'A4 122 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+      ko3: 'A4 144쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 144 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     },
     {
       ko: '『내 책상 위 조용한 천재 비서』',
       en: '"The Zero-Leak AI Playbook"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 68쪽 · EPUB 3.0 · 4부 16장 · 삽화 8점 · epubcheck 0',
-      en3: 'A4 68 pp. · EPUB 3.0 · 4 parts, 16 chapters · 8 plates · epubcheck 0'
+      ko3: 'A4 96쪽 · EPUB 3.0 · 4부 16장 · 삽화 8점 · epubcheck 0',
+      en3: 'A4 96 pp. · EPUB 3.0 · 4 parts, 16 chapters · 8 plates · epubcheck 0'
     },
     {
       ko: 'The Zero-Leak AI Playbook',
       en: 'The Zero-Leak AI Playbook',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 77쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
-      en3: 'A4 77 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+      ko3: 'A4 110쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 110 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     },
     {
       ko: '『혼자서 28개 서비스를 만들었다』',
       en: '"Solo Ship"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 56쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
-      en3: 'A4 56 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
+      ko3: 'A4 76쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 76 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'Solo Ship',
       en: 'Solo Ship',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 40쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
-      en3: 'A4 40 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+      ko3: 'A4 58쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 58 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     },
     {
       ko: '『108만 건의 의심거래, AI로 30분』',
       en: '"Air-Gapped Finance"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 60쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
-      en3: 'A4 60 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
+      ko3: 'A4 84쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 84 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'Air-Gapped Finance',
       en: 'Air-Gapped Finance',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 37쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
-      en3: 'A4 37 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+      ko3: 'A4 56쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 56 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     },
     {
       ko: '『43개 국가 기록을 내 AI 비서에게 연결하는 법』',
       en: '"MCP in the Real World"',
       ko2: '한국어판',
       en2: 'Korean edition',
-      ko3: 'A4 58쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
-      en3: 'A4 58 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
+      ko3: 'A4 74쪽 · EPUB 3.0 · 10장 · 부록 A~H · 삽화 8점 · epubcheck 0',
+      en3: 'A4 74 pp. · EPUB 3.0 · 10 chapters, app. A–H · 8 plates · epubcheck 0'
     },
     {
       ko: 'MCP in the Real World',
       en: 'MCP in the Real World',
       ko2: '영문판',
       en2: 'English edition',
-      ko3: 'A4 36쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
-      en3: 'A4 36 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
+      ko3: 'A4 54쪽 · EPUB 3.0 · 8 삽화 · epubcheck 0',
+      en3: 'A4 54 pp. · EPUB 3.0 · 8 plates · epubcheck 0'
     }
   ];
 
