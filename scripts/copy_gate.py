@@ -52,11 +52,19 @@ def humanizer_ready() -> bool:
     return HUMANIZER.exists()
 
 
+def supports(flag: str) -> bool:
+    """옆에 있는 humanizer 판이 이 옵션을 아는지 — 모르면 그 옵션만 빼고 잰다."""
+    try:
+        return flag in HUMANIZER.read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
 def audit(path: Path, tmp: Path, extra: list[str] | None = None) -> dict:
     out = tmp / "r.json"
     cmd = [sys.executable, str(HUMANIZER), str(path), "--quiet", "--json", str(out),
            "--pass-max", str(PASS_MAX), "--fail-max", str(FAIL_MAX)]
-    if path.suffix.lower() in (".html", ".htm"):
+    if path.suffix.lower() in (".html", ".htm") and supports("--prose-only"):
         cmd.append("--prose-only")
     for rule in ALLOW + list(extra or []):
         cmd += ["--allow", rule]
