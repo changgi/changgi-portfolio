@@ -23,7 +23,7 @@
       "max": 18.9,
       "findings": 8,
       "s1": [],
-      "chars": 544705
+      "chars": 545332
     },
     {
       "path": "gallery.html",
@@ -143,17 +143,17 @@
       "max": 0.0,
       "findings": 0,
       "s1": [],
-      "chars": 9519
+      "chars": 9614
     },
     {
       "path": "assets/docs/song-changgi-career-record-20261214-en.pdf (텍스트)",
-      "slop": 1.8,
+      "slop": 1.6,
       "grade": "A+",
-      "p90": 4.9,
-      "max": 10.1,
+      "p90": 4.3,
+      "max": 16.7,
       "findings": 3,
       "s1": [],
-      "chars": 16001
+      "chars": 16138
     }
   ],
   "failures": []
