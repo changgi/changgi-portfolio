@@ -517,9 +517,9 @@ PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출�
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
 WORKS_KO = ("공개 작품 224점 — 2026-12-14 전수 확인. 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · 저서 6종 12권 1,051쪽 특별전(books-exhibition)")
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · Agent Skills 마켓(Agensi) 공개 배포 — global-archive-research(5개 공공 아카이브 동시검색·BibTeX/RIS 인용, 8단계 보안 스캔 통과, 허용 도메인 5개) · 저서 6종 12권 1,051쪽 특별전(books-exhibition)")
 WORKS_EN = ("224 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board (223), a handout-to-lecture sync (224), ai-dev-toolkit v3.56.1 (39 skills, incl. public-sector-gate) and six books (1,051 pp.)")
+            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed) and six books (1,051 pp.)")
 
 CRED_KO = ("AI 자격·수료 3,050건 (2026.12.09–15) — Microsoft Learn 배지 3,017(트로피 810 · 성취 3,827 · 4,657,600 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
