@@ -20,10 +20,10 @@
       "slop": 0.2,
       "grade": "A+",
       "p90": 0.0,
-      "max": 12.8,
+      "max": 18.9,
       "findings": 8,
       "s1": [],
-      "chars": 548659
+      "chars": 551110
     },
     {
       "path": "gallery.html",
@@ -79,11 +79,11 @@
       "path": "retro-2026.html",
       "slop": 0.9,
       "grade": "A+",
-      "p90": 0.3,
+      "p90": 0.4,
       "max": 8.4,
       "findings": 2,
       "s1": [],
-      "chars": 19842
+      "chars": 19807
     },
     {
       "path": "architecture.html",
@@ -93,7 +93,7 @@
       "max": 3.8,
       "findings": 2,
       "s1": [],
-      "chars": 12691
+      "chars": 12684
     },
     {
       "path": "hub/index.html",
@@ -116,44 +116,44 @@
       "chars": 644
     },
     {
-      "path": "assets/송창기_이력서_20261214.pdf (텍스트)",
-      "slop": 0.0,
+      "path": "assets/송창기_이력서_20261215.pdf (텍스트)",
+      "slop": 2.3,
       "grade": "A+",
       "p90": 0.0,
       "max": 0.0,
-      "findings": 0,
-      "s1": [],
-      "chars": 3211
-    },
-    {
-      "path": "assets/docs/song-changgi-resume-20261214-en.pdf (텍스트)",
-      "slop": 1.9,
-      "grade": "A+",
-      "p90": 2.2,
-      "max": 6.7,
       "findings": 1,
       "s1": [],
-      "chars": 5324
+      "chars": 3334
     },
     {
-      "path": "assets/docs/송창기_경력기술서_20261214.pdf (텍스트)",
+      "path": "assets/docs/song-changgi-resume-20261215-en.pdf (텍스트)",
+      "slop": 2.7,
+      "grade": "A+",
+      "p90": 6.7,
+      "max": 8.7,
+      "findings": 2,
+      "s1": [],
+      "chars": 5463
+    },
+    {
+      "path": "assets/docs/송창기_경력기술서_20261215.pdf (텍스트)",
       "slop": 0.0,
       "grade": "A+",
       "p90": 0.0,
       "max": 0.0,
       "findings": 0,
       "s1": [],
-      "chars": 9755
+      "chars": 10461
     },
     {
-      "path": "assets/docs/song-changgi-career-record-20261214-en.pdf (텍스트)",
+      "path": "assets/docs/song-changgi-career-record-20261215-en.pdf (텍스트)",
       "slop": 1.8,
       "grade": "A+",
-      "p90": 4.5,
-      "max": 14.5,
+      "p90": 4.7,
+      "max": 12.9,
       "findings": 3,
       "s1": [],
-      "chars": 16308
+      "chars": 17469
     }
   ],
   "failures": []
