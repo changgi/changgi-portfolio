@@ -1162,7 +1162,7 @@ def build_career(path, en):
     NOW = [
         ("archive-tools", L("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"),
          "archive-tools-web.archives.ai.kr"),
-        ("kofiu-harness", L("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B", "zero-byte AI harness — 417/417 tests, 0 bytes out"),
+        ("kofiu-harness", L("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B · 인수인계 0원 · 루프백 로컬 sLLM", "zero-byte AI harness — 417/417 tests, 0 B out, nothing to hand over, loopback local sLLM"),
          "kofiu.archives.ai.kr/harness"),
         ("korea-archive-mcp", L("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"),
          "korea.archives.ai.kr"),
@@ -1415,7 +1415,7 @@ def build_doc_html(path, en):
     g.append('<h2>12. ' + L("지금 만드는 것 — 공개 작업 224점 전수 검증", "Current work — 224 public pieces, all checked") + '</h2><table>')
     for name, desc, url in [
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
-        ("kofiu-harness", ("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B", "zero-byte AI harness — 417/417 tests, 0 bytes out"), "https://kofiu.archives.ai.kr/harness/"),
+        ("kofiu-harness", ("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B · 인수인계 0원 · 루프백 로컬 sLLM", "zero-byte AI harness — 417/417 tests, 0 B out, nothing to hand over, loopback local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
         ("korea-archive-mcp", ("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"), "https://korea.archives.ai.kr/"),
     ]:
         g.append('<tr><td style="width:22%"><b>' + name + '</b></td><td>' + (desc[0] if not en else desc[1]) + '</td><td class="d" style="width:26%"><a href="' + url + '">' + url.replace("https://", "").rstrip("/") + '</a></td></tr>')
