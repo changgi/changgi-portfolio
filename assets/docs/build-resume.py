@@ -519,7 +519,7 @@ PRINCIPLES_EN = "The original stays intact · no guess without evidence, confide
 WORKS_KO = ("공개 작품 226점 — 2026-12-15 전수 확인. 문서 AI Doc AI RAG Ops(한국어 문서 OCR + RAG 품질 운영 — pytest 999·996 passed, KORIE 704/1785, 기권 20/20, 개인정보 마스킹, 4채널 쇼케이스, 226) · 크롬 확장 Zero-Leak AI Guard v1.0.0(민감정보 13종 로컬 탐지·가명 치환, 외부 전송 0바이트, 단위 54·E2E 35, 12.15 스토어 심사 제출) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
             "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 카톡 챗봇 @archive100(문서 748장·3지선다 퀴즈) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · Agent Skills 마켓(Agensi) 공개 배포(8단계 보안 스캔 통과) · 저서 9종 15권 1,368쪽 특별전(books-exhibition)")
 WORKS_EN = ("226 public works, every address live — a Korean document AI (Doc AI RAG Ops: 996 of 999 tests, KORIE 704/1785, 20/20 abstentions, a showcase on four channels), a Chrome extension (Zero-Leak AI Guard v1.0.0: thirteen local detectors, zero bytes out, 54 unit and 35 E2E tests, submitted for store review on 15 December 2026), three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed) and six books (1,368 pp.)")
+            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed) and nine books (1,368 pp.)")
 
 CRED_KO = ("AI 자격·수료 3,151건 (2026.12.09–15) — Microsoft Learn 배지 3,118(트로피 831 · 성취 3,949 · 4,824,775 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
@@ -631,7 +631,7 @@ def build_onepage(path, en):
           x0, d.y, CW, "KR", (7.6, 7.2, 6.9, 6.6), SOFT)
     d.y -= 11 if en else 15
 
-    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명하고, 그 과정을 책 여섯 종(1,368쪽)과 온라인 특별전으로도 펼쳤습니다.",
+    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명하고, 그 과정을 책 아홉 종(1,368쪽)과 온라인 특별전으로도 펼쳤습니다.",
               "The person who knows the records builds the AI. Nine years and nine months at the National Archives — records transfer, overseas acquisition, training — now turning those records into what an AI can read and cite. Proven by addresses you can open and by measured numbers, by six books (1,051 pages) and an online exhibition.")
     for ln in wrap(intro, "KR", 7.8, CW):
         d.text(ln, x0, d.y, "KR", 7.8, BODY)
@@ -1081,7 +1081,7 @@ def build_career(path, en):
     # 9. 저서 · 특별전
     d.y -= 8
     d.ensure(150)
-    d.text(L("9. 저서 · 특별전 — 아홉 종, 열다섯 권 1,368쪽", "9. Books and exhibition — six titles, twelve volumes, 1,051 pages"),
+    d.text(L("9. 저서 · 특별전 — 아홉 종, 열다섯 권 1,368쪽", "9. Books and exhibition — nine titles, fifteen volumes, 1,368 pages"),
            x0, d.y, "SR", 12, INK)
     d.rtext(L("2026.12 집필·조판", "written Dec 2026"), xr, d.y, "MONO", 6.0, MUTED)
     d.y -= 6
@@ -1105,7 +1105,7 @@ def build_career(path, en):
         d.rtext(pp, xr, d.y - 5, "MONO", 6.4, ACC)
         d.y = min(yy, d.y - h) - 2.2
     d.y -= 2
-    for ln in wrap(L("판매 중 — 부크크 종이책 5권(국문), Amazon KDP 영문 4권 Live(12.14 최종본, ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9). 시집 1종 포함 여섯 종 열두 권 1,368쪽. 특별전 changgi.archives.ai.kr/books-exhibition.html (서가 월·3D 북타워·PART 1~4·독자 질문 보드)",
+    for ln in wrap(L("판매 중 — 부크크 종이책 5권(국문), Amazon KDP 영문 4권 Live(12.14 최종본, ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9). 시집 1종과 신간 3종 포함 아홉 종 열다섯 권 1,368쪽. 특별전 changgi.archives.ai.kr/books-exhibition.html (서가 월·3D 북타워·PART 1~4·독자 질문 보드)",
                      "On sale — five Korean paperbacks through Bookk and all four English editions live on Amazon KDP (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9). Six titles with the poetry collection, twelve volumes, 1,051 pages. Exhibition: changgi.archives.ai.kr/books-exhibition.html (shelf wall, 3D tower, four parts, reader board)"),
                    "KR", 6.9, CW - 24):
         d.ensure(10)
@@ -1444,14 +1444,14 @@ def build_doc_html(path, en):
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_t if not en else en_t) + '</td><td>' + (ko_d if not en else en_d) + ('<br>' + lk if lk else '') + '</td></tr>')
     g.append('</table>')
 
-    g.append('<h2>9. ' + L("저서 · 특별전 — 아홉 종, 열다섯 권 1,368쪽", "Books and exhibition — six titles, twelve volumes, 1,051 pages") + '</h2>')
+    g.append('<h2>9. ' + L("저서 · 특별전 — 아홉 종, 열다섯 권 1,368쪽", "Books and exhibition — nine titles, fifteen volumes, 1,368 pages") + '</h2>')
     g.append('<table><tr><th style="width:6%">#</th><th style="width:44%">' + L("책", "Title") + '</th><th style="width:38%">' + L("구성", "Contents") + '</th><th>' + L("쪽수", "Pages") + '</th></tr>')
     for i, (ko_t, en_t, ko_d, en_d, pp) in enumerate(BOOKS, 1):
         g.append('<tr><td class="d">%02d</td><td>%s</td><td>%s</td><td class="d">%s</td></tr>' % (
             i, (ko_t if not en else en_t), (ko_d if not en else en_d), pp))
     g.append('</table>')
     g.append('<p class="note">' + L(
-        "부크크 종이책 5권 판매 중, Amazon KDP 영문 4권 Live(12.14 최종본, ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9). 시집 1종 포함 여섯 종 열두 권 1,368쪽. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
+        "부크크 종이책 5권 판매 중, Amazon KDP 영문 4권 Live(12.14 최종본, ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9). 시집 1종과 신간 3종 포함 아홉 종 열다섯 권 1,368쪽. 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
         "Five paperbacks on sale at Bookk, all four English titles live on Amazon KDP with the 14 December final manuscripts (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9). Six titles with the poetry collection, twelve volumes, 1,051 pages. Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
     g.append('<h2>10. ' + L("연구 · 집필 — 논문 1호 · 에세이 · 기고문 · 차기 저서", "Research and writing — paper, essay, op-ed, next book") + '</h2>')
