@@ -88,10 +88,10 @@
     <div class="listhead">
       <h2 id="posts-title">Latest writing</h2>
       <div class="chips" role="group" aria-label="Categories">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>6</span></button>
-        <button type="button" class="chip" data-filter="architecture" aria-pressed="false">Architecture &amp; Security <span>2</span></button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>8</span></button>
+        <button type="button" class="chip" data-filter="architecture" aria-pressed="false">Architecture &amp; Security <span>3</span></button>
         <button type="button" class="chip" data-filter="agents" aria-pressed="false">Agents &amp; Harnesses <span>2</span></button>
-        <button type="button" class="chip" data-filter="publicax" aria-pressed="false">Public AX <span>2</span></button>
+        <button type="button" class="chip" data-filter="publicax" aria-pressed="false">Public AX <span>3</span></button>
         <button type="button" class="chip" data-filter="cloud" aria-pressed="false">Microsoft Cloud <span>0</span></button>
       </div>
       <div class="search">
@@ -103,10 +103,36 @@
 
     <div data-post-list>
     <!-- POSTS:START -->
+    <article class="post" data-post data-cat="publicax" data-search-text="how do you prove a gate scored the same file twice? a machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. this is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an hmac signature that fails loudly when one number is changed. determinism audit trail hmac release gate agents public ax">
+      <div class="post__meta">
+        <span class="post__cat">Public AX</span>
+        <span class="post__no">No. 01</span>
+        <span>Dec 15, 2026</span>
+        <span class="post__read">· 7 min</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/deterministic-release-gate.html">How Do You Prove a Gate Scored the Same File Twice?</a></h3>
+        <p class="post__dek">A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.</p>
+        <div class="post__tags"><span>determinism</span><span>audit trail</span><span>HMAC</span><span>release gate</span><span>agents</span></div>
+      </div>
+    </article>
+    <article class="post" data-post data-cat="architecture" data-search-text="when an archive returns 429, our test suite calls it our bug a gateway that queries 43 archival collections with one search. we re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. all five errors came from one institution and one string, error: http 429. here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails. mcp regression tests observability public data failure classification architecture &amp; security">
+      <div class="post__meta">
+        <span class="post__cat">Architecture &amp; Security</span>
+        <span class="post__no">No. 02</span>
+        <span>Dec 15, 2026</span>
+        <span class="post__read">· 7 min</span>
+      </div>
+      <div class="post__body">
+        <h3><a href="posts/channel-failure-attribution.html">When an Archive Returns 429, Our Test Suite Calls It Our Bug</a></h3>
+        <p class="post__dek">A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.</p>
+        <div class="post__tags"><span>MCP</span><span>regression tests</span><span>observability</span><span>public data</span><span>failure classification</span></div>
+      </div>
+    </article>
     <article class="post" data-post data-cat="architecture" data-search-text="thirty screens, one page — seventeen milliseconds behind the presenter instead of printed handouts and a projector, the course file becomes a lecture site and a qr code puts the audience into one room. presenter-to-audience page sync measured p50 17 ms and p95 19 ms over 30 rounds on the public relay. all 74 unit tests that could run today passed. late joiners, permissions, an outdated relay build, and the record left after the talk — written from values we actually measured. real-time sync websocket sse lecture tools hwp architecture &amp; security">
       <div class="post__meta">
         <span class="post__cat">Architecture &amp; Security</span>
-        <span class="post__no">No. 01</span>
+        <span class="post__no">No. 03</span>
         <span>Dec 14, 2026</span>
         <span class="post__read">· 9 min</span>
       </div>
@@ -119,7 +145,7 @@
     <article class="post" data-post data-cat="publicax" data-search-text="what falls over when you change a rule: finding counterexamples with z3 and proving that nothing changed raise a reporting threshold from ten million won to twenty million and some transactions quietly leave the monitored range. we moved that question off sample data and onto formal predicates checked by z3: 16 detection rules against 5 amendments, and 3 disposition verdicts against 4 amendments, re-run today. also what an unsat answer actually proves. z3 formal verification regulation change records management smt public ax">
       <div class="post__meta">
         <span class="post__cat">Public AX</span>
-        <span class="post__no">No. 02</span>
+        <span class="post__no">No. 04</span>
         <span>Dec 14, 2026</span>
         <span class="post__read">· 9 min</span>
       </div>
@@ -132,7 +158,7 @@
     <article class="post" data-post data-cat="publicax" data-search-text="retention periods are not clean numbers: turning 116 spellings into a records disposition engine adjudicating records retention starts with reading the label, not with quoting the statute. in a 10,084-row catalogue of legal minimums there are 116 distinct ways to write a period, and everything downstream — accrual dates, two statutory switches, three dispositions and six reasons to refuse — sits on top of that messy vocabulary. measured numbers included. records management retention disposition determinism public sector public ax">
       <div class="post__meta">
         <span class="post__cat">Public AX</span>
-        <span class="post__no">No. 03</span>
+        <span class="post__no">No. 05</span>
         <span>Dec 13, 2026</span>
         <span class="post__read">· 10 min</span>
       </div>
@@ -145,7 +171,7 @@
     <article class="post" data-post data-cat="agents" data-search-text="never fill the gap: an evidence layer for 756 damaged characters in classical documents a corpus of korean classical documents has 756 damaged characters marked as gaps. our engine offers a candidate for 373 of them, and calls only 15 of those high confidence. the other 383 come back empty, each with a reason code. ten evidence channels, 86 rules, six ways of saying &#x27;i do not know&#x27; — measured, not estimated. mcp classical documents lacuna evidence-based inference confidence agents &amp; harnesses">
       <div class="post__meta">
         <span class="post__cat">Agents &amp; Harnesses</span>
-        <span class="post__no">No. 04</span>
+        <span class="post__no">No. 06</span>
         <span>Dec 13, 2026</span>
         <span class="post__read">· 8 min</span>
       </div>
@@ -158,7 +184,7 @@
     <article class="post" data-post data-cat="architecture" data-search-text="“can i paste this into an ai?” — closing the route out in two air-gapped projects the way out of air-gapped ai is to remove the route the data would take, not to ban the cloud. a zero-byte masking pipeline that never leaves the browser, a 43-institution mcp gateway, and a design that reports blocking honestly — with the measurements behind each claim. mcp zero-byte masking public sector pseudonymization architecture architecture &amp; security">
       <div class="post__meta">
         <span class="post__cat">Architecture &amp; Security</span>
-        <span class="post__no">No. 05</span>
+        <span class="post__no">No. 07</span>
         <span>Dec 12, 2026</span>
         <span class="post__read">· 8 min</span>
       </div>
@@ -171,7 +197,7 @@
     <article class="post" data-post data-cat="agents" data-search-text="why agents fail quietly when you hand them more decisions — five boundaries pinned in code prompt chains fail quietly. freehand, from microsoft and several universities, shows why harnesses that decide less win on frontier models — and why public-sector work cannot hand every decision over. a five-layer harness that pins the boundary in code, keeps strategy with the model, and treats regression suites as a contract. ai agents harness engineering mcp determinism regression testing agents &amp; harnesses">
       <div class="post__meta">
         <span class="post__cat">Agents &amp; Harnesses</span>
-        <span class="post__no">No. 06</span>
+        <span class="post__no">No. 08</span>
         <span>Dec 12, 2026</span>
         <span class="post__read">· 8 min</span>
       </div>

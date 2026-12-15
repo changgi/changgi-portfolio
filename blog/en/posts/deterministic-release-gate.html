@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do You Prove a Gate Scored the Same File Twice? — Records & Reasoning</title>
+<meta name="description" content="A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/deterministic-release-gate.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="How Do You Prove a Gate Scored the Same File Twice?">
+<meta property="og:description" content="A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/deterministic-release-gate-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:section" content="Public AX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Do You Prove a Gate Scored the Same File Twice?">
+<meta name="twitter:description" content="A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/deterministic-release-gate-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How Do You Prove a Gate Scored the Same File Twice?", "description": "A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html", "image": "https://changgi.archives.ai.kr/blog/og/deterministic-release-gate-en.png", "keywords": "determinism, audit trail, HMAC, release gate, agents", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/deterministic-release-gate.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Public AX</span>
+      </nav>
+      <h1>How Do You Prove a Gate Scored the Same File Twice?</h1>
+      <p class="article__dek">Determinism is a claim until you compare two runs. We scored the same page twice, stripped the timestamp and matched the sha256 of the output, then chained three steps by hash and signed the result. Changing a single score field dropped verification to FAIL with exit code 1.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 15, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>7 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Public AX</span>
+      </div>
+      <div class="article__tags"><span class="tagline">determinism</span><span class="tagline">audit trail</span><span class="tagline">HMAC</span><span class="tagline">release gate</span><span class="tagline">agents</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Can a machine score be handed to a reviewer as evidence rather than an assertion?</p>
+      <p class="brief__ans">Score the same file twice and match the hash of the output, chain check-fix-recheck by hash, then sign with HMAC-SHA256. Change one score and verification fails with exit code 1.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Teams preparing a submission to a public agency or a contest</li><li>Reviewers who must show evidence to an auditor</li><li>Leads who check work produced by agents</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#a-reviewer-needs-a-trail-not-a-number"><span class="n">01</span><span>A reviewer needs a trail, not a number</span></a></li><li><a href="#three-gates-look-at-three-different-things"><span class="n">02</span><span>Three gates look at three different things</span></a></li><li><a href="#same-file-same-score-verified-by-comparison"><span class="n">03</span><span>Same file, same score — verified by comparison</span></a></li><li><a href="#the-gate-never-says-it-passed"><span class="n">04</span><span>The gate never says it passed</span></a></li><li><a href="#one-character-is-enough-to-break-the-signature"><span class="n">05</span><span>One character is enough to break the signature</span></a></li><li><a href="#when-a-page-outside-the-gates-scope-scores-00"><span class="n">06</span><span>When a page outside the gate’s scope scores 0.0</span></a></li><li><a href="#what-we-re-measured-today"><span class="n">07</span><span>What we re-measured today</span></a></li><li><a href="#what-this-structure-does-not-do"><span class="n">08</span><span>What this structure does not do</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>Layer 1 — determinism</li><li>Layer 2 — scope</li><li>Layer 3 — signed evidence</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">Imagine showing a reviewer a machine-scored 66.7 the night before a submission deadline. The reviewer does not ask what the score means. They ask whether it was 66.7 yesterday as well, whether the check actually ran, and whether anyone edited the record afterwards. Without an answer to each, the number is a claim, not evidence.</p>
+<p>This is a short account of the tool that produces those answers. <code>public-sector-gate</code> judges a submission page against three static gates. <code>evidence_chain</code> records the check, the suggested fix and the re-check, then signs the record. Today I scored three pages, ran the same file twice, and edited a signed score to watch verification collapse.</p>
+<h2 id="a-reviewer-needs-a-trail-not-a-number"><span class="num">01</span>A reviewer needs a trail, not a number</h2>
+<p>Automated scoring is everywhere. The trouble starts when the score leaves the machine. The code that produced it may have changed since, a second run may return 70.0 instead of 66.7, and someone may have opened the result file and typed a nicer number. In all three cases, &ldquo;it scored 66.7&rdquo; proves nothing.</p>
+<p>Three separate pieces of evidence are needed.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence required</th>
+<th>What this tool does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the same input produce the same score?</td>
+<td>A comparison of two runs</td>
+<td>sha256 of the JSON with the timestamp removed</td>
+</tr>
+<tr>
+<td>Did the check actually run?</td>
+<td>Per-step history with each step&rsquo;s input</td>
+<td>check, then fix plan, then re-check, each recording the target hash</td>
+</tr>
+<tr>
+<td>Was the record left alone?</td>
+<td>A signature over a chain</td>
+<td>HMAC-SHA256 over steps that carry the previous step&rsquo;s hash</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Without the first, the score cannot be reproduced. Without the second, a result exists with no process behind it. Without the third, there is no reason to trust the process.</p>
+<h2 id="three-gates-look-at-three-different-things"><span class="num">02</span>Three gates look at three different things</h2>
+<p>Judgement is static. No network calls, only HTML and Markdown files. There are three gates, and the score is the pass count scaled to 100, so it can only land on 33.3, 66.7 or 100.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What it checks</th>
+<th>The typical failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <code>frame</code></td>
+<td>Inside the first 1,600 characters: generic public-administration language plus a before/after contrast</td>
+<td>A hero that opens with one agency&rsquo;s name and one statute, so a manager from another ministry reads it as somebody else&rsquo;s project</td>
+</tr>
+<tr>
+<td>② <code>bench</code></td>
+<td>Quantitative metrics stated with sample, measurement conditions and limits</td>
+<td>&ldquo;Precision <span class="nw">100%</span>&rdquo; with no statement of what was measured, on which sample</td>
+</tr>
+<tr>
+<td>③ <code>offline</code></td>
+<td>A named local sLLM plus zero-byte, no-upload or loopback evidence</td>
+<td>A line that says &ldquo;air-gap ready&rdquo; and nothing about how</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/public_gate.py</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>HERO_CHARS = 1600          # how much text counts as the first screen
+...
+def grade(score: float) -&gt; str:
+    return &quot;A+&quot; if score &gt;= 95 else &quot;A&quot; if score &gt;= 85 else &quot;B&quot; if score &gt;= 75 else &quot;C&quot; if score &gt;= 60 else &quot;D&quot;
+...
+score = round(100 * passed / len(results), 1)
+</code></pre></div>
+<p>Three possible scores is a design choice. Split the gate finer and you get 87.3, a number nobody can explain. The useful output is which gate failed and why, with the matched vocabulary as the reason.</p>
+<h2 id="same-file-same-score-verified-by-comparison"><span class="num">03</span>Same file, same score — verified by comparison</h2>
+<p>Writing &ldquo;deterministic&rdquo; in a docstring proves nothing. I scored the same file twice, two seconds apart.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td><code>changgi-portfolio/index.html</code></td>
+</tr>
+<tr>
+<td>Score</td>
+<td><strong>66.7 (C)</strong>, 2 of 3 gates passed (failed: <code>frame</code>)</td>
+</tr>
+<tr>
+<td>First run</td>
+<td>2026-12-15T<span class="nw">09:25:14</span></td>
+</tr>
+<tr>
+<td>Second run</td>
+<td>2026-12-15T<span class="nw">09:25:16</span></td>
+</tr>
+<tr>
+<td>sha256 of the JSON minus <code>generated</code></td>
+<td><code>0380c57f8bae692b…</code>, identical across runs, 951 bytes</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Remove the run timestamp and the two outputs are byte-identical. No randomness, no clock, no ordering dependency in the verdict. The comparison itself is a check anyone can repeat.</p>
+<h2 id="the-gate-never-says-it-passed"><span class="num">04</span>The gate never says it passed</h2>
+<p>This is where the reversible work stops. Scoring can run unattended to the end; submitting, deploying and publishing are a person&rsquo;s click. The tool labels that boundary in words.</p>
+<div class="code"><div class="code__bar"><span class="fname">evidence engine — outcome</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>if after &gt;= 95 and all(g[&quot;ok&quot;] for g in rep2[&quot;gates&quot;]):
+    outcome = &quot;resolved&quot;
+elif after &gt; before:
+    outcome = &quot;improved-pending-human&quot;
+else:
+    outcome = &quot;pending-human&quot; if plan else &quot;unchanged&quot;
+</code></pre></div>
+<p>Today&rsquo;s 66.7 landed on <code>pending-human</code>. A gate is still failing, a fix template has been proposed, and filling that template is human work. The report says so in that language, and the state is never dressed up as green.</p>
+<p>Exit codes follow the same rule. With <code>--gate</code>, a failing gate returns 1. Without it, the run is informational and returns 0. A pipeline attaches the former; a person browsing results gets the latter.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="Diagram: three steps — check, fix plan, recheck — each carrying the previous step's hash, followed by an HMAC-SHA256 signature. Verification checks both the chain and the signature. Editing any score field turns verification into FAIL.">
+  <defs>
+    <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans, sans-serif" font-size="13" fill="#1f2937">
+    <text x="24" y="34" font-size="12" font-weight="700">Audit trail — each step carries the previous hash</text>
+
+    <rect x="24" y="52" width="180" height="86" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="114" y="76" text-anchor="middle" font-weight="700">1 check</text>
+    <text x="114" y="96" text-anchor="middle" font-size="11" fill="#4b5563">66.7 (C), frame failed</text>
+    <text x="114" y="116" text-anchor="middle" font-size="11" fill="#64748b">hash 759e1ec0e0c5</text>
+
+    <path d="M204 95 L244 95" stroke="#6b7280" marker-end="url(#ar5)"/>
+
+    <rect x="250" y="52" width="180" height="86" rx="10" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="340" y="76" text-anchor="middle" font-weight="700">2 fix</text>
+    <text x="340" y="96" text-anchor="middle" font-size="11" fill="#4b5563">1 template, suggestion only</text>
+    <text x="340" y="116" text-anchor="middle" font-size="11" fill="#64748b">hash 3b6d741109de</text>
+
+    <path d="M430 95 L470 95" stroke="#6b7280" marker-end="url(#ar5)"/>
+
+    <rect x="476" y="52" width="180" height="86" rx="10" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="566" y="76" text-anchor="middle" font-weight="700">3 recheck</text>
+    <text x="566" y="96" text-anchor="middle" font-size="11" fill="#4b5563">66.7 (C), unchanged</text>
+    <text x="566" y="116" text-anchor="middle" font-size="11" fill="#64748b">hash 38c3879499a7</text>
+
+    <path d="M656 95 L696 95" stroke="#6b7280" marker-end="url(#ar5)"/>
+
+    <rect x="702" y="52" width="174" height="86" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="789" y="76" text-anchor="middle" font-weight="700">signature</text>
+    <text x="789" y="96" text-anchor="middle" font-size="11" fill="#4b5563">HMAC-SHA256</text>
+    <text x="789" y="116" text-anchor="middle" font-size="11" fill="#64748b">key fp 535de7e9…</text>
+
+    <rect x="24" y="164" width="852" height="70" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="44" y="190" font-size="12" font-weight="700">Verification reads the chain and the signature together</text>
+    <text x="44" y="212" font-size="12" fill="#334155">1. does each step's prev equal the previous hash?  2. does the signature equal a fresh HMAC of this content with this key? (compare_digest)</text>
+
+    <rect x="24" y="252" width="410" height="196" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="44" y="278" font-size="12" font-weight="700">Untouched evidence</text>
+    <text x="44" y="302" font-size="12" fill="#065f46">PASS · 3 steps · key fp 535de7e96003edb0</text>
+    <text x="44" y="328" font-size="11" fill="#475569">check, fix plan, recheck</text>
+    <text x="44" y="348" font-size="11" fill="#475569">outcome: pending-human</text>
+    <text x="44" y="374" font-size="11" fill="#475569">a signature over the history, not over a claim of success</text>
+    <text x="44" y="404" font-size="12" fill="#065f46">exit 0</text>
+
+    <rect x="466" y="252" width="410" height="196" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+    <text x="486" y="278" font-size="12" font-weight="700">One score edited to 95.0</text>
+    <text x="486" y="302" font-size="12" fill="#991b1b">FAIL · step 3</text>
+    <text x="486" y="328" font-size="11" fill="#7f1d1d">✗ check: content was tampered with</text>
+    <text x="486" y="348" font-size="11" fill="#7f1d1d">✗ signature mismatch — evidence or key changed</text>
+    <text x="486" y="374" font-size="11" fill="#475569">the failing step is named</text>
+    <text x="486" y="404" font-size="12" fill="#991b1b">exit 1</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Check, fix plan and recheck chained by hash, then signed. Edit one number and the report names the step that broke.</figcaption></figure>
+
+<h2 id="one-character-is-enough-to-break-the-signature"><span class="num">05</span>One character is enough to break the signature</h2>
+<p>The evidence file is human-readable JSON, which means a person can edit it, which means it needs verification. Verification has two layers. Each step must carry the previous step&rsquo;s hash, and the signature must match a fresh HMAC computed with the key file, compared with <code>hmac.compare_digest</code>.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/evidence_chain.py (message strings shown in English)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>def verify(evidence_path: Path, key_path: str | None) -&gt; tuple[bool, list[str]]:
+    prev = &quot;&quot;
+    for step in doc.get(&quot;steps&quot;, []):
+        if step.get(&quot;prev&quot;) != prev:
+            problems.append(f&quot;{step.get('name')}: chain was broken&quot;)
+        prev = step.get(&quot;hash&quot;, &quot;&quot;)
+    key_file = Path(key_path) if key_path else evidence_path.parent / &quot;evidence.key&quot;
+    expect = sign(payload, key_file.read_bytes())
+    if not hmac.compare_digest(expect, doc.get(&quot;signature&quot;, {}).get(&quot;value&quot;, &quot;&quot;)):
+        problems.append(&quot;signature mismatch — evidence or key changed&quot;)
+</code></pre></div>
+<p>I changed the score in step 1 from 66.7 to 95.0. Verification returned FAIL with exit code 1 and two lines: <code>check: content was tampered with</code> and <code>signature mismatch — evidence or key changed</code>. The chain catches edits that the signature alone cannot localize; the signature catches edits the chain alone cannot detect. Running both is what makes the trail usable.</p>
+<p>The key file <code>evidence.key</code> is 32 bytes, written next to the evidence, mode 0600. Lose the key and old evidence can no longer be verified. Change the key and the fingerprint changes, which is why the fingerprint travels with the report.</p>
+<h2 id="when-a-page-outside-the-gates-scope-scores-00"><span class="num">06</span>When a page outside the gate&rsquo;s scope scores 0.0</h2>
+<p>I scored three pages today.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Score</th>
+<th>Passed</th>
+<th>Failed gates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portfolio home</td>
+<td><strong>66.7 (C)</strong></td>
+<td>2/3</td>
+<td><code>frame</code> — no before/after contrast in the first screen</td>
+</tr>
+<tr>
+<td>One blog post (zero-leak)</td>
+<td><strong>33.3 (D)</strong></td>
+<td>1/3</td>
+<td><code>frame</code>, <code>bench</code></td>
+</tr>
+<tr>
+<td>Archive plugin guide</td>
+<td><strong>0.0 (D)</strong></td>
+<td>0/3</td>
+<td>all three</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The 0.0 is not a page defect. Those three are published documentation pages, not submission pages. An agency name in the hero with no before/after contrast is correct for them. So is the absence of a benchmark table, and so is the absence of a local-sLLM section.</p>
+<p>The mistake is pointing the gate at them. Without that distinction a scoring tool fails in both directions: it scares people with 0.0 on pages that were never in scope, or the thresholds get blunted until everything passes. Either way the score stops meaning anything.</p>
+<p>That is why the gate states its scope alongside its rules. The target is a first screen built for a submission or a review. An option such as <code>--allow-missing offline</code> skips a gate, and the skip is recorded with the reason. A skipped gate is still a fact in the trail.</p>
+<h2 id="what-we-re-measured-today"><span class="num">07</span>What we re-measured today</h2>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate regression suite</td>
+<td><strong>17 checks, all passing</strong></td>
+</tr>
+<tr>
+<td>Evidence regression suite</td>
+<td><strong>6 checks passing</strong> (0.294 s)</td>
+</tr>
+<tr>
+<td>Determinism</td>
+<td>identical sha256 of JSON minus <code>generated</code>, 951 bytes across two runs</td>
+</tr>
+<tr>
+<td>Steps in the trail</td>
+<td>3, with 3 chained hashes</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>HMAC-SHA256, key fingerprint <code>535de7e96003edb0</code></td>
+</tr>
+<tr>
+<td>Tamper detection</td>
+<td>one score field changed → FAIL, exit code 1</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured 15 December 2026, <span class="nw">09:25</span> KST</div>
+<ul>
+<li>Three scoring runs, two evidence runs (original and tampered), and two regression suites, all in the same window.</li>
+<li>Zero network requests. Scoring reads local files, and so does verification.</li>
+<li>The key fingerprint came from a key generated in that folder, so it differs if you run this elsewhere.</li>
+</ul>
+</aside>
+<h2 id="what-this-structure-does-not-do"><span class="num">08</span>What this structure does not do</h2>
+<p>It cannot tell you whether the first screen actually persuades anyone. It sees vocabulary and a contrast structure; whether the sentence is good is a human reading. It does not verify that a number in a benchmark table is true. It only checks that a sample and conditions sit next to the metric. A wrong precision figure passes the gate, and a person catches it later.</p>
+<p>The evidence has the same boundary. A signature proves the file has not changed since it was signed by this key. It makes no claim about whether the contents are right. That sentence sits at the top of the report for exactly that reason.</p>
+<p>The tool earns its place when a score needs explaining, rather than when a score needs raising. If you can show that 66.7 matched yesterday&rsquo;s run, that three steps happened, and that no one edited the record, then 66.7 stops being an excuse and becomes something a reviewer can accept.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>Gate and evidence engine — https://github.com/changgi/ai-dev-toolkit/tree/main/skills/public-sector-gate</li>
+<li>Rules and regression tests — https://github.com/changgi/ai-dev-toolkit/tree/main/skills/public-sector-gate/tests</li>
+<li>An example target — https://changgi.archives.ai.kr/</li>
+</ul>
+</aside>
+<p><em>Scores, hashes and fingerprints were produced locally on 15 December 2026 at <span class="nw">09:25</span> KST. The determinism comparison hashes a sorted serialization of the JSON with the run timestamp removed. Edit the target file and the same page scores differently, so re-run before quoting these numbers.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#a-reviewer-needs-a-trail-not-a-number">A reviewer needs a trail, not a number</a></li><li><a href="#three-gates-look-at-three-different-things">Three gates look at three different things</a></li><li><a href="#same-file-same-score-verified-by-comparison">Same file, same score — verified by comparison</a></li><li><a href="#the-gate-never-says-it-passed">The gate never says it passed</a></li><li><a href="#one-character-is-enough-to-break-the-signature">One character is enough to break the signature</a></li><li><a href="#when-a-page-outside-the-gates-scope-scores-00">When a page outside the gate’s scope scores 0.0</a></li><li><a href="#what-we-re-measured-today">What we re-measured today</a></li><li><a href="#what-this-structure-does-not-do">What this structure does not do</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html&text=How Do You Prove a Gate Scored the Same File Twice?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/channel-failure-attribution.html"><span>Previous</span><b>When an Archive Returns 429, Our Test Suite Calls It Our Bug</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

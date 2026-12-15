@@ -32,6 +32,8 @@ PAGES = [
     ("ko-lacuna", "/blog/posts/lacuna-hypothesis-layer.html"),
     ("ko-lecture-sync", "/blog/posts/live-lecture-sync.html"),
     ("ko-lawdiff", "/blog/posts/law-semantic-diff.html"),
+    ("ko-chfail", "/blog/posts/channel-failure-attribution.html"),
+    ("ko-gate", "/blog/posts/deterministic-release-gate.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -40,6 +42,8 @@ PAGES = [
     ("en-lacuna", "/blog/en/posts/lacuna-hypothesis-layer.html"),
     ("en-lecture-sync", "/blog/en/posts/live-lecture-sync.html"),
     ("en-lawdiff", "/blog/en/posts/law-semantic-diff.html"),
+    ("en-chfail", "/blog/en/posts/channel-failure-attribution.html"),
+    ("en-gate", "/blog/en/posts/deterministic-release-gate.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

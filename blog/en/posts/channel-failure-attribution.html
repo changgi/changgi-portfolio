@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an Archive Returns 429, Our Test Suite Calls It Our Bug — Records & Reasoning</title>
+<meta name="description" content="A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/channel-failure-attribution.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="When an Archive Returns 429, Our Test Suite Calls It Our Bug">
+<meta property="og:description" content="A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/channel-failure-attribution-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When an Archive Returns 429, Our Test Suite Calls It Our Bug">
+<meta name="twitter:description" content="A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/channel-failure-attribution-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When an Archive Returns 429, Our Test Suite Calls It Our Bug", "description": "A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html", "image": "https://changgi.archives.ai.kr/blog/og/channel-failure-attribution-en.png", "keywords": "MCP, regression tests, observability, public data, failure classification", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/channel-failure-attribution.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>When an Archive Returns 429, Our Test Suite Calls It Our Bug</h1>
+      <p class="article__dek">Three buckets are better than one, until a response belongs to none of them. The fall-through bucket is named failed, and failed means we fix it today. This morning&#x27;s run found the gap: the same server calls that response a temporary outage on its status board and a bare error in the tool output.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 15, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>7 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MCP</span><span class="tagline">regression tests</span><span class="tagline">observability</span><span class="tagline">public data</span><span class="tagline">failure classification</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">When a regression suite turns red, how do you tell our bug from an institution&#x27;s bad day?</p>
+      <p class="brief__ans">We sort failures into refused, transient and ours, and still check size, forbidden patterns and JSON truncation inside a block. Of 181 cases: 156 pass, 7 blocks, 13 warnings, 5 errors, all 429s.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers operating a service that fans out to many external APIs</li><li>Anyone who triages a red test suite every morning</li><li>Teams wiring public-sector data into a product</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#one-red-light-carries-three-meanings"><span class="n">01</span><span>One red light carries three meanings</span></a></li><li><a href="#blocks-get-their-own-column"><span class="n">02</span><span>Blocks get their own column</span></a></li><li><a href="#a-retry-longer-than-the-timebox-erases-the-channels-name"><span class="n">03</span><span>A retry longer than the timebox erases the channel’s name</span></a></li><li><a href="#todays-181-cases-156-pass-7-blocks-13-warnings-5-errors"><span class="n">04</span><span>Today’s 181 cases: 156 pass, 7 blocks, 13 warnings, 5 errors</span></a></li><li><a href="#429-has-no-bucket"><span class="n">05</span><span>429 has no bucket</span></a></li><li><a href="#the-status-board-tells-a-different-story-about-the-same-institution"><span class="n">06</span><span>The status board tells a different story about the same institution</span></a></li><li><a href="#what-is-blocked-from-a-datacenter-is-open-from-a-users-desk"><span class="n">07</span><span>What is blocked from a datacenter is open from a user’s desk</span></a></li><li><a href="#one-defect-found-today-left-in-place"><span class="n">08</span><span>One defect found today, left in place</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>Layer 1 — three kinds of failure</li><li>Layer 2 — the 12s budget</li><li>Layer 3 — today&#x27;s 181 cases</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of 15 December 2026 I re-ran the 181-case regression suite for a gateway that queries 43 archival collections with a single search. Five cases came back red. The log showed one tool, one institution, and a 15-byte body: <code>Error: HTTP 429</code>, and nothing else in it.</p>
+<p>There was nothing to fix in the parser. The institution had throttled us for a moment, and the only thing we owned was the sentence we printed about it. Our suite still counted those five cases as our regression.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">Scope of this piece</div>
+<p>Numbers were measured at <span class="nw">09:00</span> KST on 15 December 2026 against the public remote MCP server <code>korea-archive-mcp</code> and its golden suite <code>tests/golden.json</code> (181 cases). Institutional responses change through the day, so the same run in the afternoon will produce different counts.</p>
+</aside>
+<h2 id="one-red-light-carries-three-meanings"><span class="num">01</span>One red light carries three meanings</h2>
+<p>The moment you wire ten institutions together, ten parties own your failures. The national archives may be down for maintenance, our request may be refused, or the institution redesigned a page and the parser is reading yesterday&rsquo;s markup. The responses differ: wait, label it, or fix it before lunch.</p>
+<p>So every failure message is sorted into one of three kinds. The classifier lives in a single file, <code>lib/health_classify.js</code>, and both the channel status API and the scheduled watchdog import it.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it means</th>
+<th>Who fixes it</th>
+<th>Shown as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blocked</code></td>
+<td>The institution refused us: 401, 403, WAF</td>
+<td>Nobody. We do not route around it</td>
+<td>⛔</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>The institution could not answer just now: timeout, budget, delay</td>
+<td>Wait, then check once more</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Anything else: parser, structure, our key, our URL</td>
+<td>We fix it today</td>
+<td>🔴</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<div class="code"><div class="code__bar"><span class="fname">lib/health_classify.js (message strings shown in English)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>export const BLOCKED_MARKERS = ['access denied', 'WAF block', 'request refused', 'unreachable', 'HTTP 401', 'HTTP 403', 'Forbidden'];
+export const TRANSIENT_MARKERS = ['temporarily unavailable', 'timebox', 'response delayed'];
+
+export const classifyChannelError = (msg) =&gt; {
+  const m = String(msg || '');
+  if (m.includes(WAF_MARK) || BLOCKED_RX.test(m)) return 'blocked';
+  if (TRANSIENT_RX.test(m)) return 'transient';
+  return 'failed';
+};
+</code></pre></div>
+<p>The file&rsquo;s own header records what happened before this existed. On 7 December 2026 a domestic history database answered with a WAF page, and the health board counted it as 🔴 every single day. Another channel with the identical refusal was shown as ⛔ and nobody minded, because the two surfaces had grown their own marker rules in separate files. Merging the patterns into one place fixed that class of bug.</p>
+<p>Note what the marker list is: Korean phrases our own code writes, plus two HTTP status codes. It is a list of things we expected to see.</p>
+<h2 id="blocks-get-their-own-column"><span class="num">02</span>Blocks get their own column</h2>
+<p>The golden suite checks the shape of each tool&rsquo;s output across 181 cases. While an institution refuses to answer, the shape cannot be checked at all. Counting those as failures turns a green day red, and a suite that is red for reasons nobody owns is a suite people stop reading.</p>
+<p>So blocks are counted in a separate column, under one condition: the live service must say so honestly and point to an alternate route. Even inside a block, the response size cap, the forbidden patterns and JSON truncation are still checked, which is what stops a &ldquo;block&rdquo; from becoming a hiding place for a real regression.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/golden.py</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>BLOCK_RX = re.compile(WAF_RX.pattern + '|' + OUTAGE_RX.pattern + '|' + NET_RX.pattern)
+...
+is_blocked = bool(txt) and bool(c.get('waf_ok') or c.get('block_ok')) and bool(BLOCK_RX.search(txt))
+if is_blocked:  # external block — a missed expectation is explained by the block
+    hard = [p for p in probs if p.startswith(('forbidden pattern', 'size ', 'JSON', 'call failed', 'empty response'))]
+    miss = [f'block fallback marker missing: /{rx}/' for rx in (c.get('waf_must') or c.get('block_must') or []) if not re.search(rx, txt)]
+    probs = hard + miss
+</code></pre></div>
+<p>If the alternate-route sentence is missing, a <code>block fallback marker missing</code> problem is appended and the case goes back to being a failure. Seven cases earned the block column this morning. All seven were cross-search, and five of them returned a normal answer after a single retry.</p>
+<h2 id="a-retry-longer-than-the-timebox-erases-the-channels-name"><span class="num">03</span>A retry longer than the timebox erases the channel&rsquo;s name</h2>
+<p>A single channel has a hard ceiling on how long it may hold the response. Source timebox 12 seconds, a retry-and-attempt budget of 10.5 seconds inside it, minimum attempt 1.2 seconds. A channel that exceeds the ceiling loses its name, and the whole cross-search collapses into one line: <code>timebox 12s — temporarily unavailable</code>, which belongs to no channel at all.</p>
+<p>The repository records the day we built it backwards. We added three 6-second retries to the U.S. National Archives path. Their sum, around 20 seconds, was longer than the 12-second box, so the result was always the generic timeout. Nobody could tell an institution&rsquo;s outage from a parser regression.</p>
+<div class="code"><div class="code__bar"><span class="fname">lib/retry_budget.js</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>export const SOURCE_TIMEBOX_MS = 12000;
+export const SOURCE_RETRY_BUDGET_MS = 10500;   // 12s box minus 1.5s of slack
+export const MIN_ATTEMPT_MS = 1200;            // shorter attempts would fake a fast failure
+
+export const canAfford = (deadline, costMs, now = Date.now()) =&gt; remainingOf(deadline, now) &gt; costMs;
+export const attemptTimeout = (deadline, wantMs, now = Date.now()) =&gt;
+  Math.max(MIN_ATTEMPT_MS, Math.min(wantMs, remainingOf(deadline, now)));
+</code></pre></div>
+<p>Computing retries out of the remaining budget makes a channel fail inside the box, under its own name. The slowest-channel measurement that used to dominate a request at 21.7 seconds now lands near 12.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="Diagram: one query fans out to 43 channels. Each response is sorted into one of three kinds — refused by the institution, temporarily delayed, or our own regression. The golden suite counts blocks in a separate column while still checking size and forbidden patterns. On the right, the 15 December 2026 tally of 181 cases.">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans, sans-serif" font-size="13" fill="#1f2937">
+    <rect x="24" y="60" width="132" height="64" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="90" y="86" text-anchor="middle" font-weight="700">One query</text>
+    <text x="90" y="106" text-anchor="middle" font-size="11" fill="#4b5563">43 channels</text>
+
+    <path d="M156 92 L214 52" stroke="#6b7280" marker-end="url(#ar2)"/>
+    <path d="M156 92 L214 92" stroke="#6b7280" marker-end="url(#ar2)"/>
+    <path d="M156 92 L214 132" stroke="#6b7280" marker-end="url(#ar2)"/>
+
+    <rect x="220" y="30" width="150" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="295" y="57" text-anchor="middle" font-size="12">12 s timebox</text>
+    <rect x="220" y="70" width="150" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="295" y="97" text-anchor="middle" font-size="12">10.5 s budget</text>
+    <rect x="220" y="110" width="150" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="295" y="137" text-anchor="middle" font-size="12">min attempt 1.2 s</text>
+
+    <path d="M370 92 L420 92" stroke="#6b7280" marker-end="url(#ar2)"/>
+
+    <rect x="426" y="18" width="196" height="48" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="524" y="38" text-anchor="middle" font-size="12" font-weight="700">Refused</text>
+    <text x="524" y="56" text-anchor="middle" font-size="11" fill="#4b5563">label it, do not route around it</text>
+
+    <rect x="426" y="74" width="196" height="48" rx="8" fill="#fef9c3" stroke="#eab308"/>
+    <text x="524" y="94" text-anchor="middle" font-size="12" font-weight="700">Delayed</text>
+    <text x="524" y="112" text-anchor="middle" font-size="11" fill="#4b5563">wait, then verify once</text>
+
+    <rect x="426" y="130" width="196" height="48" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="524" y="150" text-anchor="middle" font-size="12" font-weight="700">Ours</text>
+    <text x="524" y="168" text-anchor="middle" font-size="11" fill="#4b5563">parser, key, URL — fix today</text>
+
+    <path d="M622 92 L672 92" stroke="#6b7280" marker-end="url(#ar2)"/>
+
+    <rect x="678" y="18" width="198" height="160" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="777" y="40" text-anchor="middle" font-size="12" font-weight="700">181 cases</text>
+    <text x="694" y="66" font-size="12" fill="#15803d">pass 156</text>
+    <text x="694" y="90" font-size="12" fill="#a16207">blocked 7</text>
+    <text x="694" y="114" font-size="12" fill="#a16207">warnings 13</text>
+    <text x="694" y="138" font-size="12" fill="#b91c1c">errors 5</text>
+    <text x="694" y="162" font-size="11" fill="#475569">all 5 from nara_search</text>
+
+    <rect x="24" y="238" width="852" height="86" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="44" y="266" font-size="12" font-weight="700">Conditions for the block column</text>
+    <text x="44" y="288" font-size="12" fill="#334155">1. the live service states it plainly  2. it offers an alternate route  3. size, forbidden patterns and JSON truncation are still checked</text>
+    <text x="44" y="310" font-size="12" fill="#334155">A failure without those markers returns to the regression column — that is the guard against blocks hiding bugs</text>
+
+    <rect x="24" y="344" width="852" height="96" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="44" y="370" font-size="12" font-weight="700">A response with no bucket — HTTP 429</text>
+    <text x="44" y="392" font-size="12" fill="#334155">Not a refusal (401/403), not one of the delay phrases the code writes, so it falls through to the empty slot named `failed`</text>
+    <text x="44" y="414" font-size="12" fill="#b91c1c">That is where an institution's throttle is filed as our bug. Five cases landed there this morning</text>
+    <text x="44" y="434" font-size="11" fill="#64748b">The same server's status board calls it `temporarily unavailable — institution under load (HTTP 429)`</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>One query, 43 channels, three kinds of failure. Only the third kind counts against us.</figcaption></figure>
+
+<h2 id="todays-181-cases-156-pass-7-blocks-13-warnings-5-errors"><span class="num">04</span>Today&rsquo;s 181 cases: 156 pass, 7 blocks, 13 warnings, 5 errors</h2>
+<p>A single run takes more than thirteen minutes, past the fifteen-minute cap of the scheduled job, so the suite ran in four slices of 46, 46, 46 and 43 cases. They took 146, 142, 208 and 211 seconds.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cases</td>
+<td><strong>181</strong></td>
+<td>15 tools</td>
+</tr>
+<tr>
+<td>Pass</td>
+<td><strong>156</strong></td>
+<td><span class="nw">86.2%</span></td>
+</tr>
+<tr>
+<td>Blocked by institution</td>
+<td><strong>7</strong></td>
+<td>all cross-search, honest fallback verified</td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td><strong>13</strong></td>
+<td>nara_search 10, cross-search 2, rights 1</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td><strong>5</strong></td>
+<td>all nara_search, body <code>Error: HTTP 429</code></td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>p50 1.1 s, p95 12.6 s, max 22.8 s</td>
+<td>per case</td>
+</tr>
+<tr>
+<td>Largest response</td>
+<td>21,591 bytes</td>
+<td>cap 24,576 bytes</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The size cap exists because the collaboration platform that hosts this server truncates tool output at <span class="nw">24 KB</span>. Exceed it and the case fails on JSON truncation as well. This morning&rsquo;s largest response sat just inside.</p>
+<h2 id="429-has-no-bucket"><span class="num">05</span>429 has no bucket</h2>
+<p>I fed the classifier the strings that actually came back today.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Verdict</th>
+<th>Correct?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error: HTTP 429</code></td>
+<td><strong>failed</strong></td>
+<td>No. The institution throttled us</td>
+</tr>
+<tr>
+<td><code>Error: HTTP 403</code></td>
+<td>blocked</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>WAF block</code> (translated)</td>
+<td>blocked</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>temporarily unavailable — institution under maintenance</code> (translated)</td>
+<td>transient</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>fetch failed</code></td>
+<td>failed</td>
+<td>Yes. Could be our connection</td>
+</tr>
+<tr>
+<td><code>Jangseogak error (Error: HTTP 403)</code> (translated)</td>
+<td>blocked</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p><code>failed</code> carries a promise: we fix it today. While a 429 sits in that bucket, the suite&rsquo;s red light assigns us work we do not own. The cost is not a missed regression but a cry of wolf. Precision decays first, and recall goes with it a month later, once the team learns that red means nothing.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured 15 December 2026, <span class="nw">09:00</span> KST</div>
+<ul>
+<li>Direct <code>nara_search</code> call: body <code>Error: HTTP 429</code>, <strong>15 bytes</strong>.</li>
+<li>All five error cases returned that same string, before and after one retry.</li>
+<li>Of the seven blocks, five resolved on the first retry. Two stayed blocked with a proper fallback message.</li>
+</ul>
+</aside>
+<h2 id="the-status-board-tells-a-different-story-about-the-same-institution"><span class="num">06</span>The status board tells a different story about the same institution</h2>
+<p>At <span class="nw">09:25</span> that morning the channel status endpoint reported:</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registered channels</td>
+<td><strong>43</strong> (42 measured, the ledger has no representative query)</td>
+</tr>
+<tr>
+<td>Whole sweep</td>
+<td><strong><span class="nw">12,854 ms</span></strong>, slowest channel <span class="nw">11,102 ms</span></td>
+</tr>
+<tr>
+<td>Green</td>
+<td><strong>37</strong></td>
+</tr>
+<tr>
+<td>Amber</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Red</td>
+<td><strong>2</strong> — NARA (HTTP 429), National Archives of Korea (maintenance code 04)</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td><strong>3</strong> — Library of Congress (403), DigitalNZ (403, no API key), open government portal (connection timeout)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The line for NARA is worth reading twice:</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>NARA temporarily unavailable — institution under load (HTTP 429 · 28B response) · not zero results · retry shortly
+</code></pre></div>
+<p>Same institution, same minute. The tool says <code>Error: HTTP 429</code>, fifteen bytes, and nothing else. The board says &ldquo;not zero results&rdquo; and gives the reader something to do. Without that phrase a user cannot tell an empty result set from a failed query.</p>
+<p>This is the same bug the shared classifier file was created to prevent, in a different place: two surfaces composing their own sentences means one of them ends up lying.</p>
+<h2 id="what-is-blocked-from-a-datacenter-is-open-from-a-users-desk"><span class="num">07</span>What is blocked from a datacenter is open from a user&rsquo;s desk</h2>
+<p>The three blocks have three different causes. The Library of Congress refuses this server&rsquo;s network with a 403. DigitalNZ rejects anonymous calls because no API key is configured. The Seoul open-government portal does not even complete a TCP handshake from a datacenter or from overseas, while the same URL opens fine in a browser on a home connection.</p>
+<p>None of these is our regression, and none of them justifies saying &ldquo;the institution is down&rdquo;. The local plugin queries from the user&rsquo;s own network, so the same code receives a different verdict. For teams deploying into a segregated network, that distinction is not a nuance: the same channel is green or ⛔ depending on where the server runs.</p>
+<h2 id="one-defect-found-today-left-in-place"><span class="num">08</span>One defect found today, left in place</h2>
+<p>Moving 429 into the transient list did not happen today. Doing it changes the tally of all 181 cases, and it also requires attaching the honest-fallback sentence to the NARA tool path. That is a two-surface fix, not a one-line fix.</p>
+<p>So the post ends by writing the gap down instead. Keeping a green light meaningful turns out to be mostly sentence work, and sentence work is slower than raising a pass count. What this structure buys is not 156 green cases. It is the ability to say, with evidence, that the five red ones were never ours.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>Server, 20 tools, 181 golden cases — https://github.com/changgi/korea-archive-mcp</li>
+<li>Live channel board — https://korea.archives.ai.kr/channels</li>
+<li>Plugin and marketplace — https://github.com/changgi/korea-archive-marketplace</li>
+<li>The cases themselves — https://github.com/changgi/korea-archive-mcp/blob/main/tests/golden.json</li>
+</ul>
+</aside>
+<p><em>Every figure here was measured on 15 December 2026 at <span class="nw">09:00</span> KST: four sliced runs of <code>scripts/golden.py</code> and direct calls to <code>/api/channels/status</code>. The classification table comes from calling <code>lib/health_classify.js</code> as-is. Institutional responses change through the day, so re-measure before quoting these numbers.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#one-red-light-carries-three-meanings">One red light carries three meanings</a></li><li><a href="#blocks-get-their-own-column">Blocks get their own column</a></li><li><a href="#a-retry-longer-than-the-timebox-erases-the-channels-name">A retry longer than the timebox erases the channel’s name</a></li><li><a href="#todays-181-cases-156-pass-7-blocks-13-warnings-5-errors">Today’s 181 cases: 156 pass, 7 blocks, 13 warnings, 5 errors</a></li><li><a href="#429-has-no-bucket">429 has no bucket</a></li><li><a href="#the-status-board-tells-a-different-story-about-the-same-institution">The status board tells a different story about the same institution</a></li><li><a href="#what-is-blocked-from-a-datacenter-is-open-from-a-users-desk">What is blocked from a datacenter is open from a user’s desk</a></li><li><a href="#one-defect-found-today-left-in-place">One defect found today, left in place</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html&text=When an Archive Returns 429, Our Test Suite Calls It Our Bug" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/live-lecture-sync.html"><span>Previous</span><b>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter</b></a><a class="next" href="../posts/deterministic-release-gate.html"><span>Next</span><b>How Do You Prove a Gate Scored the Same File Twice?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

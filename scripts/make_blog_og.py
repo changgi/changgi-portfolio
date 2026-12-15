@@ -84,6 +84,22 @@ CARDS = [
          title="What Falls Over\nWhen You Change a Rule", size=72,
          sub="Counterexamples with Z3, equivalence by proof",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="chfail-ko", lang="ko", kicker="아키텍처 · 7분",
+         title="기관이 429를\n돌려주면", size=74,
+         sub="43채널 회귀 181건 — 우리 몫과 기관 몫을 가른 기록",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="chfail-en", lang="en", kicker="Architecture · 7 min",
+         title="When an Archive\nReturns 429", size=76,
+         sub="181 cases, three kinds of failure, one missing bucket",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="gate-ko", lang="ko", kicker="공공 AX · 7분",
+         title="같은 파일을 두 번\n채점해도", size=72,
+         sub="결정론 · 범위 · 서명된 증적",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="gate-en", lang="en", kicker="Public AX · 7 min",
+         title="Same File,\nSame Score?", size=84,
+         sub="Determinism, scope and signed evidence",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

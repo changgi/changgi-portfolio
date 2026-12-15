@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:11:53 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:36:00 +0900</lastBuildDate>
+    <item>
+      <title>같은 파일을 두 번 채점해도 점수가 같다는 걸 어떻게 증명하나</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/deterministic-release-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/deterministic-release-gate.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공 AX</category>
+      <description>출품 전에 기계가 매긴 점수를 사람에게 내밀려면 점수만으로는 부족하다. 같은 파일이면 같은 점수가 나온다는 것, 검사·수정 제안·재검사가 실제로 일어났다는 것, 그 기록이 손대지 않았다는 것을 각각 증거로 만들어야 한다. 오늘 세 페이지를 채점하고 증적에 HMAC 서명을 붙여 변조 탐지까지 확인한 기록이다.</description>
+    </item>
+    <item>
+      <title>기관이 429를 돌려주면 우리 테스트는 그걸 우리 버그로 셉니다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/channel-failure-attribution.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/channel-failure-attribution.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>43개 문서고를 한 검색어로 부르는 게이트웨이의 회귀 시험 181건을 오늘 다시 돌렸다. 통과 156·기관 차단 7·경고 13·오류 5였고, 오류 5건은 전부 한 기관이 돌려준 HTTP 429였다. 기관 거부와 일시 지연과 우리 회귀를 어떻게 갈라 세는지, 그리고 그 분류가 아직 429를 놓치는 자리를 적는다.</description>
+    </item>
     <item>
       <title>발표자가 장을 넘기면 17밀리초 뒤 청중 화면이 따라온다 — 교재를 강의 사이트로 바꾸고 QR 하나로 묶은 릴레이</title>
       <link>https://changgi.archives.ai.kr/blog/posts/live-lecture-sync.html</link>

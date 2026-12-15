@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:11:53 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:36:00 +0900</lastBuildDate>
+    <item>
+      <title>How Do You Prove a Gate Scored the Same File Twice?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Public AX</category>
+      <description>A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed.</description>
+    </item>
+    <item>
+      <title>When an Archive Returns 429, Our Test Suite Calls It Our Bug</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails.</description>
+    </item>
     <item>
       <title>Thirty Screens, One Page — Seventeen Milliseconds Behind the Presenter</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/live-lecture-sync.html</link>
