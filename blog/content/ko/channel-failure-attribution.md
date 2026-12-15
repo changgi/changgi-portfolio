@@ -7,7 +7,7 @@ category: architecture
 summary: "43개 문서고를 한 검색어로 부르는 게이트웨이의 회귀 시험 181건을 오늘 다시 돌렸다. 통과 156·기관 차단 7·경고 13·오류 5였고, 오류 5건은 전부 한 기관이 돌려준 HTTP 429였다. 기관 거부와 일시 지연과 우리 회귀를 어떻게 갈라 세는지, 그리고 그 분류가 아직 429를 놓치는 자리를 적는다."
 dek: "실패를 세 갈래로 나눠도, 세 갈래 목록에 없는 응답은 결국 '우리 잘못' 칸으로 떨어진다. 오늘 181건을 돌려 그 자리를 하나 찾았다. 같은 서버가 현황판에서는 그 실패를 '일시 조회 불가 · 0건 아님'으로 적고, 도구는 'Error: HTTP 429' 열다섯 바이트로 돌려준다."
 tags: ["MCP", "회귀시험", "관측성", "공공데이터", "장애 분류"]
-og: /blog/og/channel-failure-attribution-ko.png
+og: /blog/og/chfail-ko.png
 pair: /blog/en/posts/channel-failure-attribution.html
 brief:
   question: "회귀 시험에 빨간불이 켜졌을 때, 그게 우리 코드 탓인지 기관 탓인지 어떻게 가르나?"

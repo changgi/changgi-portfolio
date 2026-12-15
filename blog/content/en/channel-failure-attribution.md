@@ -7,7 +7,7 @@ category: architecture
 summary: "A gateway that queries 43 archival collections with one search. We re-ran its 181-case regression suite this morning: 156 passed, 7 were counted as institutional blocks, 13 warnings, 5 hard errors. All five errors came from one institution and one string, Error: HTTP 429. Here is how we separate a refusal from a slowdown from a real regression, and where that separation still fails."
 dek: "Three buckets are better than one, until a response belongs to none of them. The fall-through bucket is named failed, and failed means we fix it today. This morning's run found the gap: the same server calls that response a temporary outage on its status board and a bare error in the tool output."
 tags: ["MCP", "regression tests", "observability", "public data", "failure classification"]
-og: /blog/og/channel-failure-attribution-en.png
+og: /blog/og/chfail-en.png
 pair: /blog/posts/channel-failure-attribution.html
 brief:
   question: "When a regression suite turns red, how do you tell our bug from an institution's bad day?"

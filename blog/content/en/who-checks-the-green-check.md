@@ -7,7 +7,7 @@ category: agents
 summary: "A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today's numbers from two of mine."
 dek: "An engine that declines to propose 383 of 756 damaged characters. A 101-rule gate with 13 rules that refuse to judge. Thirty-five boundary tests that pass while one wrong sentence survives inside them. This is where domain knowledge turns into code."
 tags: ["verification harness", "domain expertise", "MCP", "records management", "AI hiring"]
-og: /blog/og/who-checks-the-green-check-en.png
+og: /blog/og/check-en.png
 pair: /blog/posts/who-checks-the-green-check.html
 brief:
   question: "What separates someone who uses AI well from someone you can hand a verdict to?"

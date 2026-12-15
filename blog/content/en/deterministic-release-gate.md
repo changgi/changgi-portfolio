@@ -7,7 +7,7 @@ category: publicax
 summary: "A machine-scored 66.7 is worth nothing to a reviewer unless three things are also true: the same file scores the same tomorrow, the check actually ran, and nobody edited the record. This is a gate that answers all three — deterministic scoring, a hash-chained audit trail, and an HMAC signature that fails loudly when one number is changed."
 dek: "Determinism is a claim until you compare two runs. We scored the same page twice, stripped the timestamp and matched the sha256 of the output, then chained three steps by hash and signed the result. Changing a single score field dropped verification to FAIL with exit code 1."
 tags: ["determinism", "audit trail", "HMAC", "release gate", "agents"]
-og: /blog/og/deterministic-release-gate-en.png
+og: /blog/og/gate-en.png
 pair: /blog/posts/deterministic-release-gate.html
 brief:
   question: "Can a machine score be handed to a reviewer as evidence rather than an assertion?"

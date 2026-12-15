@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T09:45:02+09:00",
+  "updated": "2026-12-15T22:58:38+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -89,6 +89,17 @@
       "posted_at": "2026-12-15T09:45:02+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538402995449798658/",
       "chars": 1101
+    },
+    {
+      "slug": "who-checks-the-green-check",
+      "title": "What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html",
+      "file": "blog/linkedin/who-checks-the-green-check.md",
+      "status": "drafted",
+      "generated_at": "2026-12-15T22:58:38+09:00",
+      "posted_at": null,
+      "linkedin_url": null,
+      "chars": 1238
     }
   ]
 }

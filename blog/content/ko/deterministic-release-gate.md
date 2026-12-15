@@ -7,7 +7,7 @@ category: publicax
 summary: "출품 전에 기계가 매긴 점수를 사람에게 내밀려면 점수만으로는 부족하다. 같은 파일이면 같은 점수가 나온다는 것, 검사·수정 제안·재검사가 실제로 일어났다는 것, 그 기록이 손대지 않았다는 것을 각각 증거로 만들어야 한다. 오늘 세 페이지를 채점하고 증적에 HMAC 서명을 붙여 변조 탐지까지 확인한 기록이다."
 dek: "결정론은 비교로 확인한다. 같은 파일을 두 번 채점해 시각 필드를 뺀 JSON의 해시를 맞춰 보고, 증적은 단계마다 앞 단계 해시를 물고 이어지게 만든 뒤 HMAC-SHA256으로 서명한다. 점수 하나를 고쳐 보면 검증이 FAIL로 떨어진다."
 tags: ["결정론", "감사 증적", "HMAC", "출품 게이트", "에이전트"]
-og: /blog/og/deterministic-release-gate-ko.png
+og: /blog/og/gate-ko.png
 pair: /blog/en/posts/deterministic-release-gate.html
 brief:
   question: "기계가 매긴 점수를 심사위원이나 감사자에게 근거로 내밀 수 있나?"

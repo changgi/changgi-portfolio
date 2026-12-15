@@ -7,7 +7,7 @@ category: agents
 summary: "GeekNews에 올라온 「AI 시대, 스타트업이 채용하는 두 유형의 인재와 사라지는 중간층」을 읽고 내 자리를 다시 세어 봤다. 채용하는 쪽이 보는 것은 데모 개수보다, 모델이 무엇을 말하지 말아야 하는지 정하고 그 판단을 증거로 남기는 능력이었다. 오늘 직접 돌린 숫자로 그 차이를 적는다."
 dek: "빈칸 756자리 가운데 383자리에 후보를 내지 않는 엔진, 규칙 101개의 '판정하지 않는 것' 목록, 결함을 지켜 주는 경계 시험 35건. 도메인 지식은 이 자리에서 코드가 된다."
 tags: ["검증 하네스", "도메인 전문성", "MCP", "기록관리", "AI 채용"]
-og: /blog/og/who-checks-the-green-check-ko.png
+og: /blog/og/check-ko.png
 pair: /blog/en/posts/who-checks-the-green-check.html
 brief:
   question: "AI를 잘 쓰는 사람과 AI에게 판정을 맡길 수 있는 사람은 무엇이 다른가?"
