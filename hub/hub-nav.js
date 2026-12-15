@@ -37,6 +37,7 @@
     ] },
     { id: 'g2', ko: 'G2 · 망분리 공공기록 워크벤치', en: 'G2 · Air-gapped records workbench', items: [
       ['zero-leak-ai-guard', 'https://changgi.archives.ai.kr/zero-leak/', 'AI 입력창 유출 차단', 'AI prompt guard'],
+      ['doc-ai-rag-ops', 'https://changgi.archives.ai.kr/doc-ai-rag-ops/', '문서 OCR+RAG 품질 운영', 'document AI, measured'],
       ['kofiu-harness', 'https://kofiu.archives.ai.kr/harness/', '0바이트 분석기', 'zero-byte harness'],
       ['archive-bm-tools', 'https://archive-bm-tools-web.archives.ai.kr/promo/', '보존기간 45스킬', 'retention skills'],
       ['aic', 'https://aic.archives.ai.kr/', '기록물 무결성 검사', 'integrity checker'],

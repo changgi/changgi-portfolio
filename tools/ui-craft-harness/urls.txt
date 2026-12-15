@@ -225,3 +225,4 @@
 # 220 assets/img/samples/product-guide-cardnews-sheet.webp # product-guide-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
 # 221 assets/img/samples/brand-campaign-cardnews-sheet.webp # brand-campaign-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
 222 https://changgi.archives.ai.kr/nature-archive.html#book # parallax-25d-reel (12.11 밤)
+226 https://changgi.archives.ai.kr/doc-ai-rag-ops/ # doc-ai-rag-ops (12.15 저녁)
