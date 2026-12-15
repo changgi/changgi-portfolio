@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T09:37:06+09:00",
+  "updated": "2026-12-15T09:45:02+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -73,10 +73,10 @@
       "title": "When an Archive Returns 429, Our Test Suite Calls It Our Bug",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/channel-failure-attribution.html",
       "file": "blog/linkedin/channel-failure-attribution.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-15T09:37:06+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-15T09:45:02+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538402488694157312/",
       "chars": 1157
     },
     {
@@ -84,10 +84,10 @@
       "title": "How Do You Prove a Gate Scored the Same File Twice?",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html",
       "file": "blog/linkedin/deterministic-release-gate.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-15T09:37:06+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-15T09:45:02+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538402995449798658/",
       "chars": 1101
     }
   ]
