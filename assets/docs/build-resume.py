@@ -737,8 +737,8 @@ def build_onepage(path, en):
     y2 -= 7
     d.line(rx, y2, rx + rw, INK, 0.9)
     y2 -= 11
-    for ln in wrap(L("저서 9종 15권 1,368쪽(12.14 최종본 + 시집 『계절이 남긴 흔적』) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크 종이책 5권 판매 중 · KDP 영문 4권 Live, ISBN 발급 전 · 온라인 특별전 books-exhibition.html",
-                     "Nine titles, fifteen volumes, 1,051 pages (final 14 Dec 2026 editions plus the poetry collection). Five Korean paperbacks on sale at Bookk; all four English titles live on Amazon KDP; pre-ISBN · exhibition at books-exhibition.html"), "KR", 6.5, rw):
+    for ln in wrap(L("저서 9종 15권 1,368쪽(12.14 최종본 + 시집 + 12.15 신간 3종 압화 에디션) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크 종이책 5권 판매 중 · KDP 영문 4권 Live, ISBN 발급 전 · 온라인 특별전 books-exhibition.html",
+                     "Nine titles, fifteen volumes, 1,368 pages (14 Dec finals, the poetry collection and three new editions). Five Korean paperbacks on sale at Bookk; all four English titles live on Amazon KDP; pre-ISBN · exhibition at books-exhibition.html"), "KR", 6.5, rw):
         d.text(ln, rx, y2, "KR", 6.5, SOFT)
         y2 -= 7.6
     right_end = y2
