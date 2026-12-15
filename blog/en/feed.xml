@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 15 Dec 2026 23:03:08 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:45:47 +0900</lastBuildDate>
+    <item>
+      <title>Mask 100% of Accounts and You Over-Redact 227 Business Numbers</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>What happens when a regulated DLP masker chases 100% recall blindly? On 300 synthetic financial documents (1,961 cells), structured IDs hit 100% recall while over-redacting 227 business and agency numbers, and leaving 65 unseen names and 73 separator-free account strings untouched.</description>
+    </item>
+    <item>
+      <title>How One-Off Field Scripts Became a 48-Skill Catalog Without External CDNs</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/field-to-product-toolkit-catalog.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/field-to-product-toolkit-catalog.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Ad-hoc automation scripts rot as soon as the next project starts. In ai-dev-toolkit v3.58.0, 48 skills (32 runnable, 16 guides), 22 engines (11 offline, 12 free), and 14 libraries live in two JSON registries that compile into a zero-CDN static catalog.</description>
+    </item>
     <item>
       <title>What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html</link>

@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 23:03:08 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:45:47 +0900</lastBuildDate>
+    <item>
+      <title>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>규제 기관 문서에서 개인정보를 가릴 때 재현율 100%만 좇으면 어떤 일이 벌어지나. 300건 합성 거래문서에서 정밀도·재현율·과잉 가림·미탐을 같이 재 보니, 사업자등록번호와 기관 대표번호 227건이 개인정보로 오인돼 지워졌고 구분자 없는 계좌번호 73건과 메모 속 미학습 성명 65건은 그대로 남았다.</description>
+    </item>
+    <item>
+      <title>일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>현장 문제를 풀고 끝나는 스크립트는 다음 프로젝트에서 다시 처음부터 짜게 된다. ai-dev-toolkit v3.58.0이 48개 스킬(실행형 32·안내형 16), 22개 엔진(오프라인 11·무료 12), 14개 라이브러리를 단일 JSON 레지스트리와 외부 CDN 0건의 정적 카탈로그로 묶어 재사용 제품으로 바꾼 과정을 정리한다.</description>
+    </item>
     <item>
       <title>AI를 잘 쓰는 사람과 판정을 맡길 수 있는 사람은 무엇이 다른가</title>
       <link>https://changgi.archives.ai.kr/blog/posts/who-checks-the-green-check.html</link>

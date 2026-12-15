@@ -108,6 +108,22 @@ CARDS = [
          title="Who Can You\nHand a Verdict\nto?", size=80,
          sub="383 declined slots, a 101-rule gate, 35 boundary checks",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="pii-eval-ko", lang="ko", kicker="에이전트·DLP · 6분",
+         title="개인정보를 100% 가리면\n사업자번호까지 227건 지워집니다", size=72,
+         sub="300건 합성 표본 · 0.05초 처리 · 과잉 가림 227건 · 미탐 0.0% 공개",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="pii-eval-en", lang="en", kicker="Agents & DLP · 6 min",
+         title="Mask 100% of Accounts\nand You Over-Redact\n227 Business Numbers", size=68,
+         sub="300 synthetic docs · 6,420 docs/s · 227 FP · explicit 0.0% FN rows",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="toolkit-ko", lang="ko", kicker="아키텍처·하네스 · 6분",
+         title="일회성 스크립트가\n마흔여덟 개 스킬이 되기까지", size=76,
+         sub="ai-dev-toolkit v3.58.0 · 48스킬 · 22엔진 · 외부 CDN 0건 카탈로그",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="toolkit-en", lang="en", kicker="Architecture & Harness · 6 min",
+         title="How Field Scripts\nBecame a 48-Skill\nZero-CDN Catalog", size=74,
+         sub="ai-dev-toolkit v3.58.0 · 48 skills · 22 engines · 5/5 doctor checks",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

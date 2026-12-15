@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나 — 기록과 추론</title>
+<meta name="description" content="현장 문제를 풀고 끝나는 스크립트는 다음 프로젝트에서 다시 처음부터 짜게 된다. ai-dev-toolkit v3.58.0이 48개 스킬(실행형 32·안내형 16), 22개 엔진(오프라인 11·무료 12), 14개 라이브러리를 단일 JSON 레지스트리와 외부 CDN 0건의 정적 카탈로그로 묶어 재사용 제품으로 바꾼 과정을 정리한다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/field-to-product-toolkit-catalog.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나">
+<meta property="og:description" content="현장 문제를 풀고 끝나는 스크립트는 다음 프로젝트에서 다시 처음부터 짜게 된다. ai-dev-toolkit v3.58.0이 48개 스킬(실행형 32·안내형 16), 22개 엔진(오프라인 11·무료 12), 14개 라이브러리를 단일 JSON 레지스트리와 외부 CDN 0건의 정적 카탈로그로 묶어 재사용 제품으로 바꾼 과정을 정리한다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/toolkit-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나">
+<meta name="twitter:description" content="현장 문제를 풀고 끝나는 스크립트는 다음 프로젝트에서 다시 처음부터 짜게 된다. ai-dev-toolkit v3.58.0이 48개 스킬(실행형 32·안내형 16), 22개 엔진(오프라인 11·무료 12), 14개 라이브러리를 단일 JSON 레지스트리와 외부 CDN 0건의 정적 카탈로그로 묶어 재사용 제품으로 바꾼 과정을 정리한다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/toolkit-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나", "description": "현장 문제를 풀고 끝나는 스크립트는 다음 프로젝트에서 다시 처음부터 짜게 된다. ai-dev-toolkit v3.58.0이 48개 스킬(실행형 32·안내형 16), 22개 엔진(오프라인 11·무료 12), 14개 라이브러리를 단일 JSON 레지스트리와 외부 CDN 0건의 정적 카탈로그로 묶어 재사용 제품으로 바꾼 과정을 정리한다.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html", "image": "https://changgi.archives.ai.kr/blog/og/toolkit-ko.png", "keywords": "하네스, 스킬카탈로그, FieldToProduct, AI에이전트, 오케스트레이션", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/field-to-product-toolkit-catalog.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나</h1>
+      <p class="article__dek">코드를 모아 두는 것과 제품으로 굴리는 것은 다르다. 스킬 목록과 엔진 가격·오프라인 조건을 분리해 두고, 빌드 검사 한 번으로 정합을 확인해야 현장의 도구가 자산으로 남는다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 16일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>3분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">하네스</span><span class="tagline">스킬카탈로그</span><span class="tagline">FieldToProduct</span><span class="tagline">AI에이전트</span><span class="tagline">오케스트레이션</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">현장에서 만든 일회성 AI 스크립트를 어떻게 해야 팀 전체가 다시 쓰는 도구로 바꾸나요?</p>
+      <p class="brief__ans">ai-dev-toolkit v3.58.0은 <span class="nw">48개</span> 스킬(실행 32·안내 16)과 <span class="nw">22개</span> 엔진(오프라인 11·무료 12), <span class="nw">14개</span> 라이브러리를 단일 레지스트리로 묶어 외부 CDN <span class="nw">0건</span> 카탈로그와 <span class="nw">5건</span> 라우팅 자가진단으로 관리한다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>매번 비슷한 AI 자동화 스크립트를 새로 짜는 실무 엔지니어</li><li>현장 해결책(Field)을 재사용 하네스(Product)로 묶으려는 팀 리더</li><li>유료 API와 오프라인 로컬 엔진을 조건별로 분기해야 하는 아키텍트</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#파일이-쌓여도-제품이-되지-않는-까닭"><span class="n">01</span><span>파일이 쌓여도 제품이 되지 않는 까닭</span></a></li><li><a href="#실행형과-안내형을-나누고-엔진은-라우터가-고른다"><span class="n">02</span><span>실행형과 안내형을 나누고 엔진은 라우터가 고른다</span></a></li><li><a href="#빌드-검사와-카탈로그-숫자를-한곳에-묶는다"><span class="n">03</span><span>빌드 검사와 카탈로그 숫자를 한곳에 묶는다</span></a></li><li><a href="#문서와-실제-숫자가-어긋나지-않게-막는-장치"><span class="n">04</span><span>문서와 실제 숫자가 어긋나지 않게 막는 장치</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 흩어진 스크립트의 한계</li><li>2층 — 스킬과 엔진의 분리</li><li>3층 — 정적 카탈로그와 자가진단</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">새 프로젝트를 시작할 때마다 어딘가에서 본 듯한 스크립트를 다시 짜게 되는 순간이 있다. 지난주에는 PDF를 이미지로 잘라 자막을 붙였고, 이번 주에는 다른 폴더에서 같은 ffmpeg 옵션을 검색해 복사한다. 동작은 하지만 다음 달에 누가 이어받으려면 어느 파일이 최신인지부터 물어야 한다.</p>
+<p><code>ai-dev-toolkit</code>은 바로 그 반복을 끊기 위해 만든 저장소다. <span class="nw">2026년 12월 16일</span> 기준 <code>VERSION</code>은 <code>3.58.0</code>이며, <code>skills/index.json</code>에 <span class="nw">48개</span> 스킬, <code>models/registry.json</code>에 <span class="nw">22개</span> 엔진과 <span class="nw">14개</span> 라이브러리가 등록돼 있다.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">측정 조건</div>
+<p>아래 수치는 <span class="nw">2026년 12월 16일</span> <code>ai-dev-toolkit</code> <code>v3.58.0</code> 저장소에서 <code>python3 scripts/build_catalog.py --check --portfolio /workspace/work/changgi-portfolio</code>와 <code>python3 scripts/route_model.py doctor</code>를 직접 실행해 확인한 값이다.</p>
+</aside>
+<h2 id="파일이-쌓여도-제품이-되지-않는-까닭"><span class="num">01</span>파일이 쌓여도 제품이 되지 않는 까닭</h2>
+<p>현장에서 급하게 짠 스크립트에는 세 가지 정보가 한 파일 안에 뒤엉켜 있다. 첫째는 무엇을 할 것인가(작업 절차와 품질 게이트), 둘째는 어떤 모델이나 도구로 돌릴 것인가(비용과 오프라인 여부), 셋째는 지금 이 컴퓨터에 실행 준비가 돼 있는가(환경 검사)다.</p>
+<p>이 셋이 섞여 있으면 모델 가격이 바뀌거나 폐쇄망 환경으로 옮길 때마다 스크립트 본문을 뜯어고쳐야 한다. 반대로 작업 절차(스킬)와 실행 수단(엔진 레지스트리)을 갈라 두면, 같은 스킬을 온라인 유료 모델로 돌릴 수도 있고 오프라인 무료 엔진으로 넘길 수도 있다.</p>
+<p><svg viewBox="0 0 720 220" width="100%" role="img" aria-label="ai-dev-toolkit 스킬과 엔진 분리 아키텍처">
+  <rect x="0" y="0" width="720" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">ai-dev-toolkit v3.58.0 레지스트리 구조</text></p>
+<p><rect x="24" y="54" width="205" height="142" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="80" font-size="13" font-weight="700" fill="#1e293b">skills/index.json</text>
+  <text x="40" y="106" font-size="12" fill="#334155">· 전체 스킬: <span class="nw">48개</span></text>
+  <text x="40" y="128" font-size="12" fill="#334155">· 실행형(run): <span class="nw">32개</span></text>
+  <text x="40" y="150" font-size="12" fill="#334155">· 안내형(guide): <span class="nw">16개</span></text>
+  <text x="40" y="174" font-size="12" fill="#475569">의도·산출물·단계 정의</text></p>
+<p><rect x="257" y="54" width="205" height="142" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="273" y="80" font-size="13" font-weight="700" fill="#1e293b">models/registry.json</text>
+  <text x="273" y="106" font-size="12" fill="#334155">· 전체 엔진: <span class="nw">22개</span></text>
+  <text x="273" y="128" font-size="12" fill="#334155">· 오프라인(offline): <span class="nw">11개</span></text>
+  <text x="273" y="150" font-size="12" fill="#334155">· 무료(cost 0.0): <span class="nw">12개</span></text>
+  <text x="273" y="174" font-size="12" fill="#475569">· 라이브러리: <span class="nw">14개</span></text></p>
+<p><line x1="229" y1="125" x2="257" y2="125" stroke="#475569" stroke-width="2"/>
+  <line x1="462" y1="125" x2="490" y2="125" stroke="#475569" stroke-width="2"/>
+  <polygon points="490,120 500,125 490,130" fill="#475569"/></p>
+<p><rect x="500" y="54" width="196" height="142" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="516" y="80" font-size="13" font-weight="700" fill="#1e3a8a">build_catalog.py</text>
+  <text x="516" y="106" font-size="12" fill="#1e40af">· 외부 CDN <span class="nw">0건</span> HTML 생성</text>
+  <text x="516" y="128" font-size="12" fill="#1e40af">· /toolkit/ 정적 배포</text>
+  <text x="516" y="150" font-size="12" fill="#1e40af">· route_model doctor 5/5</text>
+  <text x="516" y="174" font-size="12" fill="#1d4ed8">· problems: <span class="nw">0건</span> 유지</text>
+</svg></p>
+<h2 id="실행형과-안내형을-나누고-엔진은-라우터가-고른다"><span class="num">02</span>실행형과 안내형을 나누고 엔진은 라우터가 고른다</h2>
+<p><code>skills/index.json</code> 안의 <span class="nw">48개</span> 스킬은 <code>kind</code> 값으로 <code>run</code>(<span class="nw">32개</span>)과 <code>guide</code>(<span class="nw">16개</span>)로 나뉜다. 실행형은 스크립트를 직접 돌려 결과물을 만드는 도구이고, 안내형은 디자인이나 문체 점검처럼 판단 기준을 제공하는 규칙 문서다. 이렇게 갈라 놓아야 <code>run_skill.py</code> 같은 실행기가 어떤 스킬을 셸에서 바로 호출할 수 있는지 헷갈리지 않는다.</p>
+<p>엔진 선택은 <code>scripts/route_model.py</code>가 맡는다. <span class="nw">22개</span> 엔진 중 오프라인에서 바로 도는 것은 <span class="nw">11개</span>, 비용이 <code>0.0</code>인 무료 엔진은 12개다. 작업 종류(영상·음성·문서·검수)와 제약 조건(오프라인 필수, 예산 상한)을 주면 라우터가 등록된 엔진 가운데 조건에 맞는 후보를 순서대로 고른다.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/build_catalog.py</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>    return {
+        &quot;version&quot;: version,
+        &quot;built&quot;: datetime.now().strftime(&quot;%Y-%m-%d&quot;),
+        &quot;skills&quot;: skills, &quot;engines&quot;: engines, &quot;libraries&quot;: libs,
+        &quot;counts&quot;: {
+            &quot;skills&quot;: len(skills),
+            &quot;run&quot;: sum(1 for s in skills if s[&quot;kind&quot;] == &quot;run&quot;),
+            &quot;engines&quot;: len(engines),
+            &quot;free&quot;: sum(1 for e in engines if e[&quot;free&quot;]),
+            &quot;libs&quot;: len(libs),
+        },
+    }
+</code></pre></div>
+<h2 id="빌드-검사와-카탈로그-숫자를-한곳에-묶는다"><span class="num">03</span>빌드 검사와 카탈로그 숫자를 한곳에 묶는다</h2>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>점검 항목</th>
+<th>명령 또는 파일</th>
+<th>오늘 확인한 값</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>툴킷 버전</td>
+<td><code>VERSION</code></td>
+<td><code>3.58.0</code></td>
+<td>배포판 기준선 고정</td>
+</tr>
+<tr>
+<td>전체 스킬 수</td>
+<td><code>skills/index.json</code></td>
+<td><span class="nw">48개</span> (<code>run</code> 32 · <code>guide</code> 16)</td>
+<td>실행 가능 여부 구분</td>
+</tr>
+<tr>
+<td>등록 엔진 수</td>
+<td><code>models/registry.json</code></td>
+<td><span class="nw">22개</span> (오프라인 11 · 무료 12)</td>
+<td>환경·비용 조건별 분기</td>
+</tr>
+<tr>
+<td>보조 라이브러리</td>
+<td><code>models/registry.json</code></td>
+<td><span class="nw">14개</span></td>
+<td>로컬 파이프라인 의존성 명시</td>
+</tr>
+<tr>
+<td>카탈로그 정합 검사</td>
+<td><code>build_catalog.py --check</code></td>
+<td>JSON 5항목 일치 (종료 0)</td>
+<td>포트폴리오 <code>/toolkit/</code> 동기화</td>
+</tr>
+<tr>
+<td>라우터 자가진단</td>
+<td><code>route_model.py doctor</code></td>
+<td><code>routing_checks: 5</code>, <code>problems: []</code></td>
+<td>경로 깨짐·누락 <span class="nw">0건</span> 확인</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>카탈로그 페이지(<code>/toolkit/index.html</code>)는 <code>build_catalog.py</code>가 JSON 두 개와 <code>VERSION</code> 파일을 읽어 한 장의 정적 HTML로 굽는다. 외부 CDN이나 외부 폰트를 부르지 않기 때문에 인터넷이 끊긴 로컬 파일 뷰어에서도 표와 검색이 그대로 열린다.</p>
+<h2 id="문서와-실제-숫자가-어긋나지-않게-막는-장치"><span class="num">04</span>문서와 실제 숫자가 어긋나지 않게 막는 장치</h2>
+<p>툴킷이 커질수록 가장 먼저 낡는 것은 README에 손으로 적어 둔 숫자다. 스킬을 두 개 더 추가했는데 소개 글에는 여전히 옛날 숫자가 남는다. 그래서 <code>build_catalog.py</code>에 <code>--check</code> 옵션을 두어 생성 데이터와 포트폴리오 쪽 카탈로그 사이의 숫자를 JSON으로 바로 뱉게 했고, <code>route_model.py doctor</code>가 5가지 라우팅 경로를 매번 검사해 <code>problems: []</code>를 확인하도록 묶었다.</p>
+<p>현장에서 만든 스크립트가 한 번 쓰고 버려지지 않으려면 두 가지가 필요하다. 첫째는 작업 절차와 실행 엔진을 서로 다른 파일로 분리하는 일이고, 둘째는 지금 몇 개가 살아 있고 어디가 비어 있는지를 사람이 세지 않고 스크립트가 스스로 점검하게 만드는 일이다. 오늘 <span class="nw">48개</span> 스킬과 <span class="nw">22개</span> 엔진이 한 표 안에서 <code>problems: []</code>로 떨어지는 이유도 그 분리와 자가진단 덕분이다.</p>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#파일이-쌓여도-제품이-되지-않는-까닭">파일이 쌓여도 제품이 되지 않는 까닭</a></li><li><a href="#실행형과-안내형을-나누고-엔진은-라우터가-고른다">실행형과 안내형을 나누고 엔진은 라우터가 고른다</a></li><li><a href="#빌드-검사와-카탈로그-숫자를-한곳에-묶는다">빌드 검사와 카탈로그 숫자를 한곳에 묶는다</a></li><li><a href="#문서와-실제-숫자가-어긋나지-않게-막는-장치">문서와 실제 숫자가 어긋나지 않게 막는 장치</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html&text=일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/who-checks-the-green-check.html"><span>이전 글</span><b>AI를 잘 쓰는 사람과 판정을 맡길 수 있는 사람은 무엇이 다른가</b></a><a class="next" href="../posts/pii-eval-precision-recall.html"><span>다음 글</span><b>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

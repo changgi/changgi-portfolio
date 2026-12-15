@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다 — 기록과 추론</title>
+<meta name="description" content="규제 기관 문서에서 개인정보를 가릴 때 재현율 100%만 좇으면 어떤 일이 벌어지나. 300건 합성 거래문서에서 정밀도·재현율·과잉 가림·미탐을 같이 재 보니, 사업자등록번호와 기관 대표번호 227건이 개인정보로 오인돼 지워졌고 구분자 없는 계좌번호 73건과 메모 속 미학습 성명 65건은 그대로 남았다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="개인정보를 100% 가리면 사업자번호까지 227건 지워집니다">
+<meta property="og:description" content="규제 기관 문서에서 개인정보를 가릴 때 재현율 100%만 좇으면 어떤 일이 벌어지나. 300건 합성 거래문서에서 정밀도·재현율·과잉 가림·미탐을 같이 재 보니, 사업자등록번호와 기관 대표번호 227건이 개인정보로 오인돼 지워졌고 구분자 없는 계좌번호 73건과 메모 속 미학습 성명 65건은 그대로 남았다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/pii-eval-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:section" content="에이전트 &amp; 하네스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보를 100% 가리면 사업자번호까지 227건 지워집니다">
+<meta name="twitter:description" content="규제 기관 문서에서 개인정보를 가릴 때 재현율 100%만 좇으면 어떤 일이 벌어지나. 300건 합성 거래문서에서 정밀도·재현율·과잉 가림·미탐을 같이 재 보니, 사업자등록번호와 기관 대표번호 227건이 개인정보로 오인돼 지워졌고 구분자 없는 계좌번호 73건과 메모 속 미학습 성명 65건은 그대로 남았다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/pii-eval-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "개인정보를 100% 가리면 사업자번호까지 227건 지워집니다", "description": "규제 기관 문서에서 개인정보를 가릴 때 재현율 100%만 좇으면 어떤 일이 벌어지나. 300건 합성 거래문서에서 정밀도·재현율·과잉 가림·미탐을 같이 재 보니, 사업자등록번호와 기관 대표번호 227건이 개인정보로 오인돼 지워졌고 구분자 없는 계좌번호 73건과 메모 속 미학습 성명 65건은 그대로 남았다.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html", "image": "https://changgi.archives.ai.kr/blog/og/pii-eval-ko.png", "keywords": "DLP, 평가, 정밀도, 재현율, 폐쇄망, 규제AI", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/pii-eval-precision-recall.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>에이전트 &amp; 하네스</span>
+      </nav>
+      <h1>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다</h1>
+      <p class="article__dek">오탐이 업무를 멈추고 미탐이 사고를 만든다. 숫자 두 개를 따로 보지 않고 같은 표에 올려야 마스킹 규칙의 경계가 보인다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 16일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>5분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>에이전트 &amp; 하네스</span>
+      </div>
+      <div class="article__tags"><span class="tagline">DLP</span><span class="tagline">평가</span><span class="tagline">정밀도</span><span class="tagline">재현율</span><span class="tagline">폐쇄망</span><span class="tagline">규제AI</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">개인정보 마스킹에서 재현율 <span class="nw">100%</span>를 목표로 잡으면 왜 실무 파일이 망가지나요?</p>
+      <p class="brief__ans">합성 문서 <span class="nw">300건</span>(셀 <span class="nw">1,961개</span>) 실측에서 계좌·주민번호·전화번호는 재현율 <span class="nw">100%</span>를 찍었지만 비개인정보 <span class="nw">227건</span>이 과잉 가림됐고, 구분자 없는 계좌 <span class="nw">73건</span>과 미학습 성명 <span class="nw">65건</span>은 <span class="nw">0%</span>로 남았다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>금융·공공 폐쇄망에서 LLM 앞단 마스킹(DLP)을 설계하는 개발자</li><li>규칙 기반 탐지기의 오탐(FP)과 미탐(FN)을 숫자로 증명해야 하는 실무자</li><li>AI 도입 전 개인정보 비식별화 품질 기준을 정하는 보안·감사 담당</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#개인정보-가림은-두-방향에서-동시에-무너진다"><span class="n">01</span><span>개인정보 가림은 두 방향에서 동시에 무너진다</span></a></li><li><a href="#열-이름부터-읽고-법인과-호칭을-먼저-걸러낸다"><span class="n">02</span><span>열 이름부터 읽고 법인과 호칭을 먼저 걸러낸다</span></a></li><li><a href="#300건-합성-표본에서-잰-정밀도와-재현율"><span class="n">03</span><span><span class="nw">300건</span> 합성 표본에서 잰 정밀도와 재현율</span></a></li><li><a href="#00-두-칸을-숨기지-않고-설계-경계로-남긴-이유"><span class="n">04</span><span><span class="nw">0.0%</span> 두 칸을 숨기지 않고 설계 경계로 남긴 이유</span></a></li><li><a href="#수작업-비교표에-가정값-꼬리표를-붙이는-까닭"><span class="n">05</span><span>수작업 비교표에 ‘가정값’ 꼬리표를 붙이는 까닭</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 가림의 양면</li><li>2층 — <span class="nw">300건</span> 실측 표</li><li>3층 — 남는 두 가지 한계</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">규제 기관 현장에서 가장 먼저 들어오는 질문은 간단하다. &ldquo;개인정보 하나도 안 빠지고 다 가려지나요?&rdquo; 그 질문에 맞추어 정규식을 느슨하게 풀면, 다음 날 다른 질문이 돌아온다. &ldquo;왜 사업자등록번호랑 기관 대표전화까지 다 <code>[A01]</code>로 바뀌어서 분석이 안 되나요?&rdquo;</p>
+<p>재현율(Recall)을 끝까지 끌어올리면 과잉 가림(False Positive)이 문서를 덮고, 정밀도(Precision)를 지키려고 조건을 조이면 미탐(False Negative)이 바깥으로 새어 나간다. 그래서 <code>kofiu-harness</code>의 <code>scripts/benchmark_pii.py</code>는 두 숫자를 떼어 놓지 않고 같은 <span class="nw">300건</span> 합성 표본 위에서 한꺼번에 잰다.</p>
+<aside class="callout callout--principle">
+<div class="callout__label">측정 조건</div>
+<p>아래 수치는 <span class="nw">2026년 12월 16일</span> Python 3.12.16(Linux x86_64, 단일 프로세스) 환경에서 <code>python3 scripts/benchmark_pii.py --practice practice</code>를 실행해 얻은 값이다. 표본은 정답 라벨을 붙인 합성 금융거래 문서 <span class="nw">300건</span>(셀 <span class="nw">1,961개</span>)과 실습용 xlsx <span class="nw">6개</span>(52행)이며, 실제 기관 내부 자료가 아니므로 실제 파일의 성능을 보증하지 않는다.</p>
+</aside>
+<h2 id="개인정보-가림은-두-방향에서-동시에-무너진다"><span class="num">01</span>개인정보 가림은 두 방향에서 동시에 무너진다</h2>
+<p>개인정보 비식별화를 말할 때 많은 팀이 누락(미탐)만 센다. 주민등록번호 하나라도 바깥 모델로 넘어가면 사고이기 때문이다. 그러나 현업 분석가가 받아 드는 마스킹 결과에서 문제가 되는 쪽은 정반대인 경우가 많다.</p>
+<p>금융거래 적요나 공문서에는 사람 이름 말고도 법인명, 직함, 사업자등록번호, 기관 대표번호, 발급번호가 뒤섞여 있다. 계좌번호 정규식이 하이픈이 들어간 숫자열을 전부 잡기 시작하면 <code>123-45-67890</code> 같은 사업자등록번호나 공문서 관리번호가 함께 지워진다. 분석에 필요한 맥락이 사라지면 사용자는 결국 마스킹 도구를 끄고 원본을 그대로 붙여 넣는다. 과잉 가림이 보안을 깎아 먹는 순간이다.</p>
+<p><svg viewBox="0 0 720 230" width="100%" role="img" aria-label="마스킹 규칙의 정밀도와 재현율 균형 도해">
+  <rect x="0" y="0" width="720" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">규칙 기반 마스킹(PIIMasker)의 두 가지 실패 방향</text>
+  <rect x="24" y="56" width="210" height="148" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="82" font-size="13" font-weight="700" fill="#1e293b">1. 입력 표본 (300건)</text>
+  <text x="40" y="108" font-size="12" fill="#334155">· 셀 1,961개 (합성 문서)</text>
+  <text x="40" y="130" font-size="12" fill="#334155">· 성명·계좌·주민번호·전화</text>
+  <text x="40" y="152" font-size="12" fill="#334155">· 비개인정보(사업자·대표번호)</text>
+  <text x="40" y="176" font-size="12" fill="#475569">처리 속도: 0.05초 (6,420/s)</text></p>
+<p><line x1="234" y1="130" x2="274" y2="130" stroke="#475569" stroke-width="2"/>
+  <polygon points="274,125 284,130 274,135" fill="#475569"/></p>
+<p><rect x="284" y="56" width="185" height="66" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="300" y="82" font-size="13" font-weight="700" fill="#991b1b">과잉 가림 (FP: <span class="nw">227건</span>)</text>
+  <text x="300" y="104" font-size="12" fill="#7f1d1d">사업자·발급번호까지 마스킹</text></p>
+<p><rect x="284" y="138" width="185" height="66" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="300" y="164" font-size="13" font-weight="700" fill="#92400e">미탐 (FN: <span class="nw">138건</span>)</text>
+  <text x="300" y="186" font-size="12" fill="#78350f">미학습 성명 65 + 무구분 계좌 73</text></p>
+<p><line x1="469" y1="89" x2="504" y2="89" stroke="#991b1b" stroke-width="1.5"/>
+  <line x1="469" y1="171" x2="504" y2="171" stroke="#92400e" stroke-width="1.5"/></p>
+<p><rect x="504" y="56" width="192" height="148" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="520" y="82" font-size="13" font-weight="700" fill="#166534">대응 경계</text>
+  <text x="520" y="108" font-size="12" fill="#14532d">· 열 헤더(NAME_COLS) 먼저 학습</text>
+  <text x="520" y="130" font-size="12" fill="#14532d">· 법인·직함·신앙 호칭 제외</text>
+  <text x="520" y="152" font-size="12" fill="#14532d">· 원문 <span class="nw">0바이트</span> 외부 전송 차단</text>
+  <text x="520" y="176" font-size="12" fill="#166534">· 미탐 칸은 표에 <span class="nw">0.0%</span>로 공개</text>
+</svg></p>
+<h2 id="열-이름부터-읽고-법인과-호칭을-먼저-걸러낸다"><span class="num">02</span>열 이름부터 읽고 법인과 호칭을 먼저 걸러낸다</h2>
+<p><code>scripts/mask_pii.py</code>의 <code>PIIMasker</code>는 무작정 정규식부터 들이대지 않는다. 표의 첫 줄에서 <code>NAME_COLS</code>, <code>ACCT_COLS</code>, <code>RRN_COLS</code> 같은 열 이름 사전을 먼저 읽어 어떤 칸이 사람 이름이고 어떤 칸이 적요인지 구분한다. 1차로 성명 열에 등장한 이름을 사전에 학습해 두면, 뒤쪽 적요나 비고 문장 안에 같은 이름이 조사를 달고 나와도 놓치지 않고 같은 가명 코드로 바꾼다.</p>
+<p>반대로 법인명과 직함, 신앙 호칭은 <code>ORG_WORDS</code>, <code>NONPERSON</code>, <code>HONORIFIC_WORDS</code> 목록으로 먼저 걷어낸다. 현장에서 자주 겪는 오탐인 <code>김가상님께</code>의 호칭이나 <code>주식회사 누리테크</code>, <code>신협 중앙회</code> 같은 기관 이름이 성명 사전에 섞여 들어가지 않게 막는 장치다.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/mask_pii.py</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>ORG_TOKENS = (&quot;(주)&quot;, &quot;㈜&quot;, &quot;주식회사&quot;, &quot;(유)&quot;, &quot;유한회사&quot;, &quot;(사)&quot;, &quot;사단법인&quot;, &quot;재단법인&quot;, &quot;(재)&quot;)
+NONPERSON = set(ORG_WORDS) | {
+    &quot;입금&quot;, &quot;출금&quot;, &quot;송금&quot;, &quot;이체&quot;, &quot;충전&quot;, &quot;매입&quot;, &quot;매도&quot;, &quot;급여&quot;, &quot;상여&quot;, &quot;사업소득&quot;,
+    &quot;타행&quot;, &quot;고객&quot;, &quot;대표&quot;, &quot;담당&quot;, &quot;팀장&quot;, &quot;과장&quot;, &quot;부장&quot;, &quot;사장&quot;, &quot;주무관&quot;,
+    &quot;대리&quot;, &quot;사원&quot;, &quot;주임&quot;, &quot;실장&quot;, &quot;원장&quot;, &quot;소장&quot;, &quot;청장&quot;, &quot;처장&quot;, &quot;국장&quot;,
+}
+HONORIFIC_WORDS = {&quot;하나&quot;, &quot;예수&quot;, &quot;성령&quot;, &quot;부처&quot;}
+</code></pre></div>
+<h2 id="300건-합성-표본에서-잰-정밀도와-재현율"><span class="num">03</span><span class="nw">300건</span> 합성 표본에서 잰 정밀도와 재현율</h2>
+<p>오늘 같은 표본에서 돌린 <code>benchmark_pii.py</code> 결과는 규칙 기반 마스킹이 어디까지 해내고 어디서 멈추는지 숨김없이 보여 준다. 합성 문서 <span class="nw">300건</span>(셀 <span class="nw">1,961개</span>)을 처리하는 데 걸린 시간은 <span class="nw">0.05초</span>(문서당 <span class="nw">0.2ms</span>, 초당 6,420문서)였고, 실제 실습용 xlsx 파일 <span class="nw">6개</span>(52행)를 읽고 마스킹해 저장하는 CLI 전체 시간은 1.39초였다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">표본(값)</th>
+<th style="text-align: right;">정밀도</th>
+<th style="text-align: right;">재현율</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">발생 건수 기준 재현율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성명(성명 열)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">417건</span>)</td>
+</tr>
+<tr>
+<td>성명(적요·메모, 사전 학습됨)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">219건</span>)</td>
+</tr>
+<tr>
+<td>성명(메모에만, 사전 미학습)</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;"><span class="nw">0.0%</span></td>
+<td style="text-align: right;"><span class="nw">0.0%</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="nw">0.0%</span> (<span class="nw">65건</span>)</td>
+</tr>
+<tr>
+<td>성명 전체</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">48.0%</span></td>
+<td style="text-align: right;"><span class="nw">64.9%</span></td>
+<td style="text-align: right;"><span class="nw">90.7%</span> (<span class="nw">701건</span>)</td>
+</tr>
+<tr>
+<td>계좌번호(구분자 있음)</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;"><span class="nw">76.3%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">86.6%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">300건</span>)</td>
+</tr>
+<tr>
+<td>계좌번호(구분자 없이 기재)</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;"><span class="nw">0.0%</span></td>
+<td style="text-align: right;"><span class="nw">0.0%</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="nw">0.0%</span> (<span class="nw">73건</span>)</td>
+</tr>
+<tr>
+<td>주민등록번호</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;"><span class="nw">79.5%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">88.6%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">171건</span>)</td>
+</tr>
+<tr>
+<td>전화번호</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;"><span class="nw">71.5%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">83.4%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">226건</span>)</td>
+</tr>
+<tr>
+<td>이메일</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">225건</span>)</td>
+</tr>
+<tr>
+<td>카드번호</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;"><span class="nw">100.0%</span> (<span class="nw">96건</span>)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>표에서 가장 눈에 띄는 칸은 두 군데다. 첫째, 이메일(<span class="nw">223개</span>)과 카드번호(<span class="nw">96개</span>), 성명 열의 이름(<span class="nw">30개</span>)은 정밀도와 재현율 모두 <span class="nw">100.0%</span>를 찍었다. 둘째, 구분자가 있는 계좌번호·주민등록번호·전화번호는 재현율 <span class="nw">100.0%</span>를 달성했지만 정밀도는 각각 <span class="nw">76.3%</span>, <span class="nw">79.5%</span>, <span class="nw">71.5%</span>에 머물렀다. 그 까닭이 표 맨 아래에 따로 집계된 <strong>비개인정보 과잉 가림 <span class="nw">227건</span></strong>이다. 사업자등록번호, 기관 대표번호, 문서 발급번호처럼 자릿수와 하이픈 모양이 계좌나 전화번호와 닮은 문자열이 함께 가려졌기 때문이다.</p>
+<h2 id="00-두-칸을-숨기지-않고-설계-경계로-남긴-이유"><span class="num">04</span><span class="nw">0.0%</span> 두 칸을 숨기지 않고 설계 경계로 남긴 이유</h2>
+<p><code>benchmark_pii.py</code>의 출력에는 재현율 <code>0.0%</code> 두 줄이 고정으로 들어 있다. 첫째는 성명 열에도 없고 사전에도 없는 이름이 메모 문장 안에 홀로 등장하는 경우(<span class="nw">65건</span>)다. 둘째는 하이픈 없이 <span class="nw">10~14자리</span> 숫자만 붙여서 적힌 계좌번호(<span class="nw">73건</span>)다.</p>
+<p>왜 이 두 가지를 억지로 정규식에 넣지 않았을까. <span class="nw">10~14자리</span> 연속 숫자를 전부 계좌번호로 잡으면 문서 안의 거래금액, 원화 환산액, 문서 접수번호가 전부 <code>[A01]</code>로 바뀌어 표가 읽히지 않는다. 또 문맥 없이 세 글자 한글을 전부 이름으로 잡으면 일반 명사와 동사가 대거 지워진다. 그래서 규칙 엔진의 물리적 한계를 억지로 감추는 대신, 성명 열과 구분자 있는 표기는 <span class="nw">100%</span> 가리고 미학습 성명과 무구분 숫자열은 <span class="nw">0.0%</span> 칸으로 정직하게 분리해 보고한다. 그 빈틈은 폐쇄망 내부의 소형 로컬 LLM 보조 검증이나 담당자 1차 확인 단계가 메우도록 역할을 나눴다.</p>
+<h2 id="수작업-비교표에-가정값-꼬리표를-붙이는-까닭"><span class="num">05</span>수작업 비교표에 &lsquo;가정값&rsquo; 꼬리표를 붙이는 까닭</h2>
+<p>벤치마크 스크립트 docstring과 출력 마지막 줄에는 한 문장이 더 들어 있다. &ldquo;수작업 기준(Before)은 강의 실습 시나리오의 가정값이며 측정값이 아니다.&rdquo; 마스킹 도구가 <span class="nw">300건</span>을 <span class="nw">0.05초</span>에 처리하고 실습 <span class="nw">6개</span> 파일 52행을 <span class="nw">1.39초</span>에 끝냈다는 숫자는 오늘 직접 잰 실측값이다. 반면 사람이 눈으로 가렸을 때 몇 분이 걸리는지는 실습 시나리오의 가정일 뿐 실험실 측정치가 아니다.</p>
+<p>실무에서 평가(Eval) 체계가 신뢰를 잃는 순간은 성능이 낮을 때가 아니라, 안 되는 칸을 빼고 평균만 올릴 때다. 미탐 두 칸(<span class="nw">65건</span>·<span class="nw">73건</span>)과 과잉 가림 <span class="nw">227건</span>을 같은 표에 나란히 세워 두면, 다음 개선이 어디를 향해야 하는지 말하지 않아도 숫자가 먼저 알려 준다. 다음 단계는 구분자 없는 계좌번호 주변의 문맥 단어(<code>계좌</code>, <code>송금</code>, <code>입금</code>)를 결합해 정밀도 하락 없이 재현율을 끌어올리는 일이다.</p>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#개인정보-가림은-두-방향에서-동시에-무너진다">개인정보 가림은 두 방향에서 동시에 무너진다</a></li><li><a href="#열-이름부터-읽고-법인과-호칭을-먼저-걸러낸다">열 이름부터 읽고 법인과 호칭을 먼저 걸러낸다</a></li><li><a href="#300건-합성-표본에서-잰-정밀도와-재현율">300건 합성 표본에서 잰 정밀도와 재현율</a></li><li><a href="#00-두-칸을-숨기지-않고-설계-경계로-남긴-이유">0.0% 두 칸을 숨기지 않고 설계 경계로 남긴 이유</a></li><li><a href="#수작업-비교표에-가정값-꼬리표를-붙이는-까닭">수작업 비교표에 ‘가정값’ 꼬리표를 붙이는 까닭</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html&text=개인정보를 100% 가리면 사업자번호까지 227건 지워집니다" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/field-to-product-toolkit-catalog.html"><span>이전 글</span><b>일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>
