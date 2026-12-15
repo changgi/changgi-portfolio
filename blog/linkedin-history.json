@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T08:46:54+09:00",
+  "updated": "2026-12-16T08:52:48+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -106,10 +106,10 @@
       "title": "How One-Off Field Scripts Became a 48-Skill Catalog Without External CDNs",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/field-to-product-toolkit-catalog.html",
       "file": "blog/linkedin/field-to-product-toolkit-catalog.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-16T08:46:54+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-16T08:52:48+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7538752787250266112/",
       "chars": 999
     },
     {
@@ -117,10 +117,10 @@
       "title": "Mask 100% of Accounts and You Over-Redact 227 Business Numbers",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html",
       "file": "blog/linkedin/pii-eval-precision-recall.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-16T08:46:54+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
+      "posted_at": "2026-12-16T08:52:48+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7538752075095199744/",
       "chars": 1057
     }
   ]
