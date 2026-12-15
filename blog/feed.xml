@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 09:36:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 22:55:57 +0900</lastBuildDate>
+    <item>
+      <title>AI를 잘 쓰는 사람과 판정을 맡길 수 있는 사람은 무엇이 다른가</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/who-checks-the-green-check.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/who-checks-the-green-check.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>GeekNews에 올라온 「AI 시대, 스타트업이 채용하는 두 유형의 인재와 사라지는 중간층」을 읽고 내 자리를 다시 세어 봤다. 채용하는 쪽이 보는 것은 데모 개수보다, 모델이 무엇을 말하지 말아야 하는지 정하고 그 판단을 증거로 남기는 능력이었다. 오늘 직접 돌린 숫자로 그 차이를 적는다.</description>
+    </item>
     <item>
       <title>같은 파일을 두 번 채점해도 점수가 같다는 걸 어떻게 증명하나</title>
       <link>https://changgi.archives.ai.kr/blog/posts/deterministic-release-gate.html</link>

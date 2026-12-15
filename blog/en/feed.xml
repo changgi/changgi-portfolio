@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 15 Dec 2026 09:36:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 22:55:57 +0900</lastBuildDate>
+    <item>
+      <title>What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today&#x27;s numbers from two of mine.</description>
+    </item>
     <item>
       <title>How Do You Prove a Gate Scored the Same File Twice?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/deterministic-release-gate.html</link>

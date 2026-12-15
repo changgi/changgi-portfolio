@@ -34,6 +34,7 @@ PAGES = [
     ("ko-lawdiff", "/blog/posts/law-semantic-diff.html"),
     ("ko-chfail", "/blog/posts/channel-failure-attribution.html"),
     ("ko-gate", "/blog/posts/deterministic-release-gate.html"),
+    ("ko-check", "/blog/posts/who-checks-the-green-check.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -44,6 +45,7 @@ PAGES = [
     ("en-lawdiff", "/blog/en/posts/law-semantic-diff.html"),
     ("en-chfail", "/blog/en/posts/channel-failure-attribution.html"),
     ("en-gate", "/blog/en/posts/deterministic-release-gate.html"),
+    ("en-check", "/blog/en/posts/who-checks-the-green-check.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

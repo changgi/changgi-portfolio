@@ -100,6 +100,14 @@ CARDS = [
          title="Same File,\nSame Score?", size=84,
          sub="Determinism, scope and signed evidence",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="check-ko", lang="ko", kicker="에이전트 & 하네스 · 8분",
+         title="AI를 잘 쓰는 사람과\n판정을 맡길 수 있는\n사람은 무엇이 다른가", size=50,
+         sub="빈칸 383자리 기권 · 규칙 101개 게이트 · 경계 시험 35건",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="check-en", lang="en", kicker="Agents & Harnesses · 8 min",
+         title="Who Can You\nHand a Verdict\nto?", size=80,
+         sub="383 declined slots, a 101-rule gate, 35 boundary checks",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

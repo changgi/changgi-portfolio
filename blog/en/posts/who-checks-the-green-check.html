@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Separates Someone Who Uses AI From Someone You Can Hand a Verdict? — Records & Reasoning</title>
+<meta name="description" content="A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today&#x27;s numbers from two of mine.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/who-checks-the-green-check.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?">
+<meta property="og:description" content="A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today&#x27;s numbers from two of mine.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/who-checks-the-green-check-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?">
+<meta name="twitter:description" content="A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today&#x27;s numbers from two of mine.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/who-checks-the-green-check-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?", "description": "A GeekNews thread on the two kinds of people startups now hire sent me back to my own work to see which one I am. The artifact that answers the question turned out to be a gate: code that decides what the model must not say, and keeps that decision as evidence. Here are today's numbers from two of mine.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html", "image": "https://changgi.archives.ai.kr/blog/og/who-checks-the-green-check-en.png", "keywords": "verification harness, domain expertise, MCP, records management, AI hiring", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/who-checks-the-green-check.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?</h1>
+      <p class="article__dek">An engine that declines to propose 383 of 756 damaged characters. A 101-rule gate with 13 rules that refuse to judge. Thirty-five boundary tests that pass while one wrong sentence survives inside them. This is where domain knowledge turns into code.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 15, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">verification harness</span><span class="tagline">domain expertise</span><span class="tagline">MCP</span><span class="tagline">records management</span><span class="tagline">AI hiring</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">What separates someone who uses AI well from someone you can hand a verdict to?</p>
+      <p class="brief__ans">The person who decides what the model must not say, and who writes that boundary as code. An engine that declined 383 of 756 damaged characters and a 101-rule gate are the artifacts of that work.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Public-sector and enterprise teams weighing an AI rollout</li><li>Developers who review what agents produce</li><li>Mid-career specialists unsure how to prove domain knowledge</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-founder-hires-two-people"><span class="n">01</span><span>The founder hires two people</span></a></li><li><a href="#the-383-empty-slots-are-a-design-decision"><span class="n">02</span><span>The 383 empty slots are a design decision</span></a></li><li><a href="#when-the-test-suite-protects-the-defect"><span class="n">03</span><span>When the test suite protects the defect</span></a></li><li><a href="#a-gate-writes-down-what-it-refuses-to-judge"><span class="n">04</span><span>A gate writes down what it refuses to judge</span></a></li><li><a href="#what-i-re-measured-today"><span class="n">05</span><span>What I re-measured today</span></a></li><li><a href="#so-what-do-you-prepare"><span class="n">06</span><span>So what do you prepare</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>Layer 1 — two kinds</li><li>Layer 2 — designing refusal</li><li>Layer 3 — reproducible evidence</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">A GeekNews thread summarized a venture investor&rsquo;s note about the two kinds of people early startups now hire: the AI-native who starts without waiting for permission, and the deep-domain person who builds the architecture the first kind works on. The middle layer, curious about AI but never going deep, falls back on old habits and judges new problems by patterns it has already seen.</p>
+<p>That last clause stayed with me, because two gates I touched today exist to stop exactly that kind of judgement. One refuses to propose characters for half the damaged slots in a corpus of Joseon-era documents. The other carries 101 rules, 13 of which are written down as things it will not judge. This post is about where those gates come from and what they leave behind as evidence, using numbers I re-measured today.</p>
+<h2 id="the-founder-hires-two-people"><span class="num">01</span>The founder hires two people</h2>
+<p>The summary splits the two types cleanly. The AI-native type cold-emails professors and flies abroad to meet patients. The domain type designs the architecture the AI-native types work inside.</p>
+<p>The original essay, &ldquo;Agency&rdquo; by Nikunj Kothari (2024-10-03), defines agency as &ldquo;the ability to shape one&rsquo;s environment and create circumstances by proactively influencing events, rather than simply reacting to them,&rdquo; and says he asks founders to describe a situation where they had to rewrite the rules to reach a goal. That is the hiring side&rsquo;s view. From the candidate&rsquo;s side the question is different: if I am one of those two, what does the other person look at to decide?</p>
+<p>A demo does not answer it. Anyone with an agent can ship ten screens and ten generated reports in a day. What a hiring manager is checking is how far into my output they may trust, not the count of outputs.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What they do</th>
+<th>What proves it</th>
+<th>What happens without the proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI-native</td>
+<td>Start, unblock, finish</td>
+<td>Working artifact plus time to delivery</td>
+<td>Many demos, no handover</td>
+</tr>
+<tr>
+<td>Domain architect</td>
+<td>Design rules, verdicts, boundaries</td>
+<td>A gate with boundaries in code, and its tests</td>
+<td>Rules stay in one person&rsquo;s head</td>
+</tr>
+<tr>
+<td>Middle layer</td>
+<td>Use tools, build no boundary</td>
+<td>One or two polished deliverables</td>
+<td>Cannot explain why an output was wrong</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The third row is the one the thread says is disappearing. Once AI produces artifacts on demand, the ability to produce artifacts gets cheaper. What holds value is knowing which artifacts should not be accepted.</p>
+<h2 id="the-383-empty-slots-are-a-design-decision"><span class="num">02</span>The 383 empty slots are a design decision</h2>
+<p><code>archive-tools</code> handles 748 Joseon-era documents and includes an engine that estimates damaged characters, rendered as boxes in the transcriptions. I re-ran its coverage command today.</p>
+<div class="code"><div class="code__bar"><span class="fname">python3 tools/lacuna_doc_coverage.py --stats</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>docs_body_lacuna 179 · slots 756 · boxes 1,059
+slot confidence  high 15 · medium 31 · low 327 · none 383
+</code></pre></div>
+<p>Of 756 slots, the engine proposes nothing for 383 — a little more than half. These are places where cursive forms, personal names or place names leave no evidence to stand on. Whether that number reads as failure or as design depends on who is reading. Producing 373 candidates with ten evidence channels attached is work a model can do. Deciding to stay silent on the other 383 is a decision someone has to make before the model runs.</p>
+<p>The repository&rsquo;s README states that precision and recall are not reported at all, because no sample has been verified by a human against the originals. The table says &ldquo;not measured,&rdquo; and a sentence below it fixes the rule: an unmeasured value is never written as <span class="nw">100%</span>. That sentence is a judgement rule, not a style choice. Filling a missing number with zero makes the table look finished and the decision worse.</p>
+<h2 id="when-the-test-suite-protects-the-defect"><span class="num">03</span>When the test suite protects the defect</h2>
+<p>Domain knowledge usually turns into code in a sentence like this: under Article 17, Paragraph 1 of the supplementary provisions of the Enforcement Decree on Public Records Management, the transfer year for permanent records is the closing year plus eleven. The judgement code in <code>archive-bm-tools</code> computes that. The sentence explaining it was attached somewhere else.</p>
+<div class="code"><div class="code__bar"><span class="fname">mcp/lib/batch.js</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>if (retention.startsWith('permanent')) {
+  return { ...row, disposition: 'transfer', actionYear: year, check: overdue ? 'unit deadline passed' : '',
+    basis: `permanent — transfer to the permanent archive by ${year} (closing year + 6)` };  // attached to every row
+}
+if (year != null &amp;&amp; year &lt; 2027) {
+  return { ...row, disposition: 'transfer', actionYear: year, check: overdue ? 'unit deadline passed' : '',
+    basis: `${retention} — transferred under the prior rule in ${year} (supplementary Art. 17(1), closing year + 11)` };
+}
+</code></pre></div>
+<p>The source names its retention labels and disposition values in Korean; the literals above are translated so the shape of the branch is readable. Line lengths and the two version strings are unchanged.</p>
+<p>The arithmetic is correct. A permanent record closing in 2020 gets 2031. The basis text is wrong: every permanent row carries &ldquo;(closing year + 6)&rdquo;, so a row that says 2031 explains itself as plus six. It is a leftover from the years when Article 16 of the supplementary provisions applied, still attached after the calculation changed.</p>
+<p>Why it survived matters more than the bug. One of the 35 boundary tests pins that sentence in place.</p>
+<div class="code"><div class="code__bar"><span class="fname">mcp/scripts/test-bounds.mjs</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>check('permanent, closed 2021, is closing year + 6 = 2027',
+  ... );
+check('permanent basis states closing year + 6', /\+6/.test(yonggu.basis), yonggu.basis);
+</code></pre></div>
+<p>For a record closed in 2021, plus six really is 2027, so the test passes honestly. The trouble is what the pass came to mean: that plus six may be written on every permanent row. Thirty-five green checks now sit on top of a wrong sentence, and a reader of the code will not notice until they open the decree and compare. An automated test does not decide whether the proposition it checks is true. The person who read the decree does.</p>
+<p>I left the code as it is for now. The defect is reported, and fixing it means splitting the sentence by condition and changing the test that guards it. A fix that turns a green check red without touching the test will be reverted by the next person who runs the suite.</p>
+<h2 id="a-gate-writes-down-what-it-refuses-to-judge"><span class="num">04</span>A gate writes down what it refuses to judge</h2>
+<p>The same principle is spelled out more bluntly in the financial-document gate. <code>doc_publish_gate</code> in <code>kofiu-harness</code> checks a document before it counts as publishable.</p>
+<div class="code"><div class="code__bar"><span class="fname">python3 scripts/doc_publish_gate.py rules</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>doc_publish_gate v1.0.0 — 101 rules(proofreading 89 · AI tone 12) · 44 auto-fixes · 13 protected spans
+</code></pre></div>
+<p>Of the 101 rules, 44 are fixed by the machine directly. The rest go back to a person. Between those two groups sits a third family, K, which covers masked tokens such as <code>[name]</code>, statute citations, form blanks, code and URLs, and deliberately misspelled examples kept in the text on purpose. This family refuses to judge, and every refusal carries its reason.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/doc_publish_gate.py</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>rep.add_check(&quot;D07&quot;, SKIP, &quot;profile=guide — signature block is only checked for official documents&quot;)
+rep.add_check(&quot;D10&quot;, SKIP, &quot;md mode — margins are decided by the renderer&quot;)
+</code></pre></div>
+<p>A proofreader that &ldquo;corrects&rdquo; a statute citation into standard orthography makes the document wrong more quietly. That is why the protected spans matter as much as the rules. Delete the 13 of them and the rule count drops to 88, the auto-fix count rises, and the time people spend undoing the machine&rsquo;s help rises with it.</p>
+<p>This blog has the same structure. Before anything publishes, a style gate with 44 rules (29 Korean, 15 English), a briefing gate and a typesetting gate run, and any error stops the build. Writing this post, I rewrote several sentences the Korean rules flagged. Without the gate, those sentences would have shipped.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 500" role="img" aria-label="Diagram: an AI-native builder on the left and a domain architect on the right feed a verification gate in the middle. The gate sends results three ways: pass, decline, and hand back to a person. Decline carries 383 empty slots; hand-back carries pending-human. A red band below shows 35 passing boundary tests protecting one wrong sentence.">
+  <defs>
+    <marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <g font-family="Noto Sans, sans-serif" font-size="13" fill="#1f2937">
+    <text x="24" y="30" font-size="12" font-weight="700">What stands between the two types — code that lets a verdict through</text>
+
+    <rect x="24" y="52" width="230" height="120" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="139" y="78" text-anchor="middle" font-weight="700">AI-native</text>
+    <text x="139" y="100" text-anchor="middle" font-size="11" fill="#4b5563">starts without permission</text>
+    <text x="139" y="120" text-anchor="middle" font-size="11" fill="#4b5563">finishes the thing</text>
+    <text x="139" y="146" text-anchor="middle" font-size="11" fill="#64748b">proof: working artifact</text>
+
+    <rect x="646" y="52" width="230" height="120" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="761" y="78" text-anchor="middle" font-weight="700">Domain architect</text>
+    <text x="761" y="100" text-anchor="middle" font-size="11" fill="#4b5563">designs rules and boundaries</text>
+    <text x="761" y="120" text-anchor="middle" font-size="11" fill="#4b5563">reads the decree</text>
+    <text x="761" y="146" text-anchor="middle" font-size="11" fill="#64748b">proof: gate in code</text>
+
+    <path d="M254 112 L340 112" stroke="#6b7280" marker-end="url(#ar10)"/>
+    <path d="M646 112 L560 112" stroke="#6b7280" marker-end="url(#ar10)"/>
+
+    <rect x="344" y="52" width="212" height="120" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <text x="450" y="80" text-anchor="middle" font-weight="700">Verification gate</text>
+    <text x="450" y="102" text-anchor="middle" font-size="11" fill="#334155">101 rules · 44 auto-fixes</text>
+    <text x="450" y="122" text-anchor="middle" font-size="11" fill="#334155">13 protected spans</text>
+    <text x="450" y="146" text-anchor="middle" font-size="11" fill="#64748b">same input, same verdict</text>
+
+    <path d="M450 172 L450 210" stroke="#6b7280" marker-end="url(#ar10)"/>
+
+    <rect x="24" y="214" width="260" height="150" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="44" y="240" font-size="12" font-weight="700">1 pass</text>
+    <text x="44" y="264" font-size="11" fill="#065f46">373 candidates with evidence</text>
+    <text x="44" y="284" font-size="11" fill="#475569">high 15 · medium 31 · low 327</text>
+    <text x="44" y="310" font-size="11" fill="#475569">ten evidence channels</text>
+    <text x="44" y="340" font-size="12" fill="#065f46">output: candidate and confidence</text>
+
+    <rect x="320" y="214" width="260" height="150" rx="10" fill="#fefce8" stroke="#eab308"/>
+    <text x="340" y="240" font-size="12" font-weight="700">2 decline</text>
+    <text x="340" y="264" font-size="11" fill="#854d0e">383 slots with no evidence</text>
+    <text x="340" y="284" font-size="11" fill="#475569">cursive forms, names, places</text>
+    <text x="340" y="310" font-size="11" fill="#475569">never filled with a guess</text>
+    <text x="340" y="340" font-size="12" fill="#854d0e">output: left empty</text>
+
+    <rect x="616" y="214" width="260" height="150" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="636" y="240" font-size="12" font-weight="700">3 hand back</text>
+    <text x="636" y="264" font-size="11" fill="#334155">13 protected spans, reason kept</text>
+    <text x="636" y="284" font-size="11" fill="#475569">citations and masked tokens</text>
+    <text x="636" y="310" font-size="11" fill="#475569">a person publishes</text>
+    <text x="636" y="340" font-size="12" fill="#334155">output: pending-human</text>
+
+    <rect x="24" y="392" width="852" height="84" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+    <text x="44" y="418" font-size="12" font-weight="700">When a green check is wrong — the suite protects the defect</text>
+    <text x="44" y="442" font-size="11" fill="#7f1d1d">35 boundary checks pass · basis says plus six · arithmetic says plus eleven</text>
+    <text x="44" y="462" font-size="11" fill="#475569">the proposition comes from the person who read the decree; the test only pins it</text>
+  </g>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The gate splits a verdict three ways: pass, decline, hand back. The fourth band is what no gate catches on its own.</figcaption></figure>
+
+<h2 id="what-i-re-measured-today"><span class="num">05</span>What I re-measured today</h2>
+<p>Every number below was produced in this working environment on the day of writing. The blog gates refer to the eight posts per language that existed before this one.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What it blocks</th>
+<th>Value today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Style gate</td>
+<td>Sentences that read as machine-written</td>
+<td><strong>44 rules</strong> (29 Korean, 15 English) · 0 errors</td>
+</tr>
+<tr>
+<td>Briefing gate</td>
+<td>Publishing without a question and an answer</td>
+<td>Four fields within limits · 0 errors</td>
+</tr>
+<tr>
+<td>Typesetting gate</td>
+<td>Orphan lines, split numbers</td>
+<td>0 findings</td>
+</tr>
+<tr>
+<td>UI craft check</td>
+<td>Accessibility and layout</td>
+<td><strong>15 checks</strong> (6 core, 9 extended) · <strong>100.0 A+</strong></td>
+</tr>
+<tr>
+<td>Blank-character engine</td>
+<td>Inventing a character</td>
+<td><strong>383 of 756 slots declined</strong></td>
+</tr>
+<tr>
+<td>Document gate</td>
+<td>Wording, format, layout</td>
+<td><strong>101 rules</strong> · 44 auto-fixes · 13 protected spans</td>
+</tr>
+<tr>
+<td>Boundary suite</td>
+<td>Rank and boundary errors</td>
+<td><strong>35 checks</strong> pass, one defect riding along</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The last row is the point. Six of those seven rows are green, and one green row is holding up a wrong sentence. Building many gates and trusting them are different acts. Trust needs a list of what each gate does not look at.</p>
+<h2 id="so-what-do-you-prepare"><span class="num">06</span>So what do you prepare</h2>
+<p>The thread&rsquo;s conclusion is a warning that staying in the middle layer can cost you the job. Someone reading that warning needs a next action, and today&rsquo;s work suggests four.</p>
+<p>First, move your domain vocabulary into rules a machine can read. Article 17, Paragraph 1 of the supplementary provisions is a condition in a judgement, so write it as code and that knowledge works outside the meeting room.</p>
+<p>Second, design the refusal. Deciding that 383 slots stay empty and that 13 spans go unjudged is where that design lives. Without refusals a model fills empty slots with plausible characters, and the fill is wrong in silence.</p>
+<p>Third, turn the verdict into evidence: the same score on the same input, each step carrying the previous step&rsquo;s hash, a signature over the chain. An earlier post on this blog walks through that chain.</p>
+<p>Fourth, write the blind spots down. <code>archive-tools</code> reports precision and recall as &ldquo;not measured&rdquo; and makes no claim about reading accuracy until a human-verified sample exists. A document that names its weak point tells the next person where to work.</p>
+<p>One boundary on today&rsquo;s numbers. The answer-match scores from <code>Doc AI RAG Ops</code> (0.8308 on the development sample, 0.7727 held out) are an existing run log from that project. I did not re-run it for this post, and I did not inspect how the harness separates training from evaluation data, so I do not generalize the gap between the two figures. Keeping confirmed and unconfirmed values in separate rows is part of the gate&rsquo;s job.</p>
+<p>The number of people who use AI well grows every month. The number you can hand a verdict to grows more slowly. A gate stands in the gap, and building one means reading the decree.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>The GeekNews summary — https://news.hada.io/topic?id=39018</li>
+<li>Nikunj Kothari, &ldquo;Agency&rdquo; (2024-10-03) — https://writing.nikunjk.com/p/agency</li>
+<li>The blank-character engine and measured table — https://github.com/changgi/archive-tools</li>
+<li>Retention judgement and the boundary suite — https://github.com/changgi/archive-bm-tools</li>
+<li>The document gate — https://github.com/changgi/kofiu-harness</li>
+</ul>
+</aside>
+<p><em>The blank-character statistics were re-run in this environment on 15 December 2026 with <code>tools/lacuna_doc_coverage.py --stats</code>. The gate counts come from the same day. The two <code>Doc AI RAG Ops</code> scores are a project record and were not re-executed for this post.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-founder-hires-two-people">The founder hires two people</a></li><li><a href="#the-383-empty-slots-are-a-design-decision">The 383 empty slots are a design decision</a></li><li><a href="#when-the-test-suite-protects-the-defect">When the test suite protects the defect</a></li><li><a href="#a-gate-writes-down-what-it-refuses-to-judge">A gate writes down what it refuses to judge</a></li><li><a href="#what-i-re-measured-today">What I re-measured today</a></li><li><a href="#so-what-do-you-prepare">So what do you prepare</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html&text=What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/deterministic-release-gate.html"><span>Previous</span><b>How Do You Prove a Gate Scored the Same File Twice?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
