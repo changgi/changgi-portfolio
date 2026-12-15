@@ -20,10 +20,10 @@
       "slop": 0.2,
       "grade": "A+",
       "p90": 0.0,
-      "max": 18.9,
+      "max": 18.5,
       "findings": 8,
       "s1": [],
-      "chars": 551110
+      "chars": 553204
     },
     {
       "path": "gallery.html",
@@ -117,23 +117,23 @@
     },
     {
       "path": "assets/송창기_이력서_20261215.pdf (텍스트)",
-      "slop": 2.3,
+      "slop": 2.2,
       "grade": "A+",
       "p90": 0.0,
       "max": 0.0,
       "findings": 1,
       "s1": [],
-      "chars": 3334
+      "chars": 3507
     },
     {
       "path": "assets/docs/song-changgi-resume-20261215-en.pdf (텍스트)",
-      "slop": 2.7,
+      "slop": 2.6,
       "grade": "A+",
       "p90": 6.7,
       "max": 8.7,
       "findings": 2,
       "s1": [],
-      "chars": 5463
+      "chars": 5604
     },
     {
       "path": "assets/docs/송창기_경력기술서_20261215.pdf (텍스트)",
@@ -143,17 +143,17 @@
       "max": 0.0,
       "findings": 0,
       "s1": [],
-      "chars": 10461
+      "chars": 10727
     },
     {
       "path": "assets/docs/song-changgi-career-record-20261215-en.pdf (텍스트)",
       "slop": 1.8,
       "grade": "A+",
-      "p90": 4.7,
-      "max": 12.9,
+      "p90": 4.6,
+      "max": 9.9,
       "findings": 3,
       "s1": [],
-      "chars": 17469
+      "chars": 17728
     }
   ],
   "failures": []

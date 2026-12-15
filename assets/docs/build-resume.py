@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,051쪽)과 2026-12-15의 전시장 224점·AI 자격 3,050건·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(지금 6종 12권 1,051쪽)과 2026-12-15의 전시장 225점·AI 자격 3,050건·크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -502,7 +502,7 @@ KPIS = [
     ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
     ("325명", "325", "2026 AI 교육 수료", "trained in AI, 2026"),
     ("1,051쪽", "1,051 pp.", "저서 6종·12권", "six books, 12 vols"),
-    ("224점", "224", "공개 작품 · 전수 검증", "public works"),
+    ("225점", "225", "공개 작품 · 전수 검증", "public works"),
 ]
 
 SKILLS_KO = ("기록관리 도메인(해외수집·특수유형 정리·고문서 판독·전시·교육) · 전자기록물 이관·포맷변환·포렌식 지원 · "
@@ -516,9 +516,9 @@ SKILLS_EN = ("Records management (overseas acquisition, special-format arrangeme
 PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
-WORKS_KO = ("공개 작품 224점 — 2026-12-14 전수 확인. 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
+WORKS_KO = ("공개 작품 225점 — 2026-12-15 전수 확인. 크롬 확장 Zero-Leak AI Guard v1.0.0(민감정보 13종 로컬 탐지·가명 치환, 외부 전송 0바이트, 단위 54·E2E 35, 12.15 스토어 심사 제출) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
             "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · Agent Skills 마켓(Agensi) 공개 배포 — global-archive-research(5개 공공 아카이브 동시검색·BibTeX/RIS 인용, 8단계 보안 스캔 통과, 허용 도메인 5개) · 저서 6종 12권 1,051쪽 특별전(books-exhibition)")
-WORKS_EN = ("224 public works, every address live — three records MCPs (45 tools), a zero-byte AI harness, "
+WORKS_EN = ("225 public works, every address live — a Chrome extension (Zero-Leak AI Guard v1.0.0: thirteen local detectors, zero bytes out, 54 unit and 35 E2E tests, submitted for store review on 15 December 2026), three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed) and six books (1,051 pp.)")
 
 CRED_KO = ("AI 자격·수료 3,050건 (2026.12.09–15) — Microsoft Learn 배지 3,017(트로피 810 · 성취 3,827 · 4,657,600 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
@@ -595,7 +595,7 @@ RESEARCH = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-15 · 국가기록원 공식 경력·상훈 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 224점·AI 자격 3,050건 + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영",
+            "2026-12-15 · 국가기록원 공식 경력·상훈 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 225점·AI 자격 3,050건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -789,8 +789,8 @@ def build_onepage(path, en):
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
-    vlines = wrap(L("라이브 주소 224곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 6종 12권 1,051쪽",
-                    "224 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 1,051 pages"),
+    vlines = wrap(L("라이브 주소 225곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 6종 12권 1,051쪽",
+                    "225 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 1,051 pages"),
                   "KR", 7.4, CW - 100)
     bh = 20 + len(vlines) * 11
     if d.y - bh - 10 > BOTTOM + 14:
@@ -831,7 +831,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-15 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 224점·AI 자격 3,050건 + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-15 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 225점·AI 자격 3,050건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -984,8 +984,8 @@ def build_career(path, en):
     d.y -= 6
 
     # 1쪽 마무리 띠 — 검증 방식
-    band_lines = wrap(L("라이브 224곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
-                        "224 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured " + DATE_WORD),
+    band_lines = wrap(L("라이브 225곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
+                        "225 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured " + DATE_WORD),
                       "KR", 7.6, CW - 92)[:2]
     bh = 20 + len(band_lines) * 11
     by = BOTTOM + 6
@@ -1206,12 +1206,13 @@ def build_career(path, en):
     # 11. 지금 만드는 것
     d.y -= 13
     d.ensure(80)
-    d.text(L("13. 지금 만드는 것 — 공개 작업 224점 전수 검증", "13. Current work — 224 public pieces, all checked"),
+    d.text(L("13. 지금 만드는 것 — 공개 작업 225점 전수 검증", "13. Current work — 225 public pieces, all checked"),
            x0, d.y, "SR", 11, INK)
     d.y -= 6
     d.line(x0, d.y, xr, INK, 0.8)
     d.y -= 12
     NOW = [
+        ("zero-leak-ai-guard", L("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 0B 전송 · 시험 89건 · 12.15 심사 제출", "Chrome extension guarding AI prompts — 13 detectors, 0 B out, 89 tests, in review"), "changgi.archives.ai.kr/zero-leak"),
         ("archive-tools", L("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"),
          "archive-tools-web.archives.ai.kr"),
         ("kofiu-harness", L("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B · 인수인계 0원 · 루프백 로컬 sLLM", "zero-byte AI harness — 417/417 tests, 0 B out, nothing to hand over, loopback local sLLM"),
@@ -1478,8 +1479,9 @@ def build_doc_html(path, en):
         g.append('</ul>')
         g.append('<p class="metric">' + L("지표 ", "Key figures ") + (rec["m"] if not en else rec["m_en"]) + '</p>')
 
-    g.append('<h2>13. ' + L("지금 만드는 것 — 공개 작업 224점 전수 검증", "Current work — 224 public pieces, all checked") + '</h2><table>')
+    g.append('<h2>13. ' + L("지금 만드는 것 — 공개 작업 225점 전수 검증", "Current work — 225 public pieces, all checked") + '</h2><table>')
     for name, desc, url in [
+        ("zero-leak-ai-guard", ("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 외부 전송 0바이트 · 단위 54/54·E2E 35/35 · 12.15 스토어 심사 제출", "Chrome extension that guards AI prompts — 13 detectors, 0 B out, 54/54 unit and 35/35 E2E, submitted for store review 15 Dec"), "https://changgi.archives.ai.kr/zero-leak/"),
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
         ("kofiu-harness", ("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B · 인수인계 0원 · 루프백 로컬 sLLM", "zero-byte AI harness — 417/417 tests, 0 B out, nothing to hand over, loopback local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
         ("korea-archive-mcp", ("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"), "https://korea.archives.ai.kr/"),

@@ -67,6 +67,16 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 12-15 낮 — Zero-Leak AI Guard를 전시장 225번째로 등재 (2026-12-15 11:30)
+
+Chrome Web Store에 심사 제출한 크롬 확장(`Zero-Leak AI Guard` v1.0.0)을 포트폴리오·이력서·지원 패키지에 반영했습니다. 표기는 **"심사 제출(승인 전)"**으로 통일했고, 승인·출시로 쓰지 않았습니다.
+
+- **전시장 225점** — `index.html`에 `w-zero-leak-guard` 카드(G2 · AI·에이전트 · LIVE)를 걸고, 썸네일은 스토어 제출용 실제 화면(1280×800 PNG → 960×604 WebP)을 씁니다. 12.15 노트를 카드 위에 붙였습니다.
+- **수치 동기화** — 작품 수 224→225에 맞춰 히어로·필터 군/분야 카운트(`g2` 15→16 · `agents` 13→14), 라이브바 문구, 앱 메타(`assets/app.js`), 요약서(`assets/portfolio-summary.js`), `hub/index.html`·`hub/catalog.json`(항목 1건 추가, 스키마 검사 통과)·`hub/hub-nav.js`, `architecture.html`, `blog/mvp-tracker.html`, 바닥 버전 스탬프(v2026.12.15)를 함께 고쳤습니다.
+- **이력서 12.15판 재빌드** — `assets/docs/build-resume.py`의 KPI·공개 작품 문단·13절("지금 만드는 것")에 확장을 넣고 네 PDF(국·영 이력서 1쪽, 경력기술서 5쪽)를 다시 만들었습니다. 빌더 자기검사는 네 벌 모두 **문제 0**(여백·상자 겹침 0)입니다.
+- **검증** — `scripts/copy_gate.py --check` 14장 **실패 0**(S1 지적 0), `ui-craft` strict는 `index.html`·`hub/index.html`·`zero-leak/index.html`·`zero-leak/privacy.html` 모두 **core 6/6 · ext 9/9 · 100.0 A+**.
+- **지원 패키지** — `deliverables/career-tracker/career_matrix.json`에 공개 자산 1건을 등재하고 K3·K5 근거와 Toss `AI Manager`·SK AX `AI Security` 두 공고의 필수 키워드에 붙였습니다. SK AX 패키지 네 문서(01·02·03·04)와 검증 기록(05)도 같은 사실로 갱신했습니다.
+
 ## 12-15 아침 — Zero-Leak AI Guard 개인정보처리방침 배치 (2026-12-15 07:20)
 
 Chrome Web Store 심사에 내는 확장프로그램(Zero-Leak AI Guard v1.0.0)의 **공개 개인정보처리방침**을 이 저장소에 배치했습니다. 스토어 등록 폼이 요구하는 공개 URL을 우리 도메인 안에서 끝내기 위해서입니다. 푸시가 끝나야 `https://changgi.archives.ai.kr/zero-leak/privacy.html` 이 열립니다 — 2026-12-15 07:20 기준 GitHub 재인증(`needs_reauth`)이 필요해 로컬 커밋까지만 했습니다.

@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 224점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 225점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -8237,6 +8237,39 @@
     "formats": 5,
     "sync_ms": 20,
     "harness_gates": 17
+   }
+  },
+  {
+   "id": "zero-leak-ai-guard",
+   "title": {
+    "ko": "Zero-Leak AI Guard — AI 입력창 민감정보 차단 크롬 확장",
+    "en": "Zero-Leak AI Guard — a Chrome extension that guards AI prompts"
+   },
+   "group": "public",
+   "suite": "g2",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.archives.ai.kr/zero-leak/",
+   "repo": "changgi/changgi-portfolio",
+   "summary": {
+    "ko": "AI 입력창의 민감정보 13종을 브라우저 안에서만 찾아 가명 치환·부분 마스킹하는 크롬 확장. 외부 전송 0바이트, 단위 54·E2E 35 통과, 12.15 스토어 심사 제출(승인 전).",
+    "en": "Masks 13 kinds of sensitive data in AI prompts inside the browser alone; zero bytes out; 54 unit and 35 E2E pass."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-15",
+   "stats": {
+    "tests": 89,
+    "detectors": 13,
+    "host_permissions": 4,
+    "bytes_out": 0
    }
   }
  ]
