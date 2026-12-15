@@ -209,7 +209,7 @@ Third, turn the verdict into evidence: the same score on the same input, each st
 
 Fourth, write the blind spots down. `archive-tools` reports precision and recall as "not measured" and makes no claim about reading accuracy until a human-verified sample exists. A document that names its weak point tells the next person where to work.
 
-One boundary on today's numbers. The answer-match scores from `Doc AI RAG Ops` (0.8308 on the development sample, 0.7727 held out) are an existing run log from that project. I did not re-run it for this post, and I did not inspect how the harness separates training from evaluation data, so I do not generalize the gap between the two figures. Keeping confirmed and unconfirmed values in separate rows is part of the gate's job.
+One boundary on today's numbers. The scorecard for `Doc AI RAG Ops` is a record the project published, and I did not re-run it here: exact match 612 of 1,785 (0.3429), 691 normalized (0.3871), 704 under a conservative arm (0.3944), a suite of 996 passed with 3 skipped, and 20 of 20 abstentions when a question has no grounding. The same record states that the 0.45 target was missed, without lowering the threshold or touching the test set, which is the posture this post argues for. I read no trend into those figures. Keeping confirmed and unconfirmed values in separate rows is part of the gate's job.
 
 The number of people who use AI well grows every month. The number you can hand a verdict to grows more slowly. A gate stands in the gap, and building one means reading the decree.
 
@@ -223,4 +223,4 @@ The number of people who use AI well grows every month. The number you can hand 
 - The document gate — https://github.com/changgi/kofiu-harness
 </aside>
 
-*The blank-character statistics were re-run in this environment on 15 December 2026 with `tools/lacuna_doc_coverage.py --stats`. The gate counts come from the same day. The two `Doc AI RAG Ops` scores are a project record and were not re-executed for this post.*
+*The blank-character statistics were re-run in this environment on 15 December 2026 with `tools/lacuna_doc_coverage.py --stats`. The gate counts come from the same day. The certificate for `Doc AI RAG Ops` is a published project record, not a re-run for this post.*

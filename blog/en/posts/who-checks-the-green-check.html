@@ -288,7 +288,7 @@ rep.add_check(&quot;D10&quot;, SKIP, &quot;md mode — margins are decided by th
 <p>Second, design the refusal. Deciding that 383 slots stay empty and that 13 spans go unjudged is where that design lives. Without refusals a model fills empty slots with plausible characters, and the fill is wrong in silence.</p>
 <p>Third, turn the verdict into evidence: the same score on the same input, each step carrying the previous step&rsquo;s hash, a signature over the chain. An earlier post on this blog walks through that chain.</p>
 <p>Fourth, write the blind spots down. <code>archive-tools</code> reports precision and recall as &ldquo;not measured&rdquo; and makes no claim about reading accuracy until a human-verified sample exists. A document that names its weak point tells the next person where to work.</p>
-<p>One boundary on today&rsquo;s numbers. The answer-match scores from <code>Doc AI RAG Ops</code> (0.8308 on the development sample, 0.7727 held out) are an existing run log from that project. I did not re-run it for this post, and I did not inspect how the harness separates training from evaluation data, so I do not generalize the gap between the two figures. Keeping confirmed and unconfirmed values in separate rows is part of the gate&rsquo;s job.</p>
+<p>One boundary on today&rsquo;s numbers. The scorecard for <code>Doc AI RAG Ops</code> is a record the project published, and I did not re-run it here: exact match 612 of 1,785 (0.3429), 691 normalized (0.3871), 704 under a conservative arm (0.3944), a suite of 996 passed with 3 skipped, and 20 of 20 abstentions when a question has no grounding. The same record states that the 0.45 target was missed, without lowering the threshold or touching the test set, which is the posture this post argues for. I read no trend into those figures. Keeping confirmed and unconfirmed values in separate rows is part of the gate&rsquo;s job.</p>
 <p>The number of people who use AI well grows every month. The number you can hand a verdict to grows more slowly. A gate stands in the gap, and building one means reading the decree.</p>
 <aside class="callout">
 <div class="callout__label">Where to check</div>
@@ -300,7 +300,7 @@ rep.add_check(&quot;D10&quot;, SKIP, &quot;md mode — margins are decided by th
 <li>The document gate — https://github.com/changgi/kofiu-harness</li>
 </ul>
 </aside>
-<p><em>The blank-character statistics were re-run in this environment on 15 December 2026 with <code>tools/lacuna_doc_coverage.py --stats</code>. The gate counts come from the same day. The two <code>Doc AI RAG Ops</code> scores are a project record and were not re-executed for this post.</em></p>
+<p><em>The blank-character statistics were re-run in this environment on 15 December 2026 with <code>tools/lacuna_doc_coverage.py --stats</code>. The gate counts come from the same day. The certificate for <code>Doc AI RAG Ops</code> is a published project record, not a re-run for this post.</em></p>
       </article>
       <aside class="toc" aria-label="Where you are">
   <div class="toc__title">Where you are</div>
