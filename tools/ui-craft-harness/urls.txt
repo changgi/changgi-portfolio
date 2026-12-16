@@ -226,3 +226,5 @@
 # 221 assets/img/samples/brand-campaign-cardnews-sheet.webp # brand-campaign-cardnews (12.11 밤)   ← 이미지(표본 시트): 페이지 감사 대상 아님 · 별도 HTTP 200 확인
 222 https://changgi.archives.ai.kr/nature-archive.html#book # parallax-25d-reel (12.11 밤)
 226 https://changgi.archives.ai.kr/doc-ai-rag-ops/ # doc-ai-rag-ops (12.15 저녁)
+227 https://twilio-voice-law-agent.onrender.com # voice-aml-desk (12.16 낮)
+228 https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f # aim-christmas-carols (12.16 낮)

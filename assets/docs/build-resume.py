@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 9종 15권 1,368쪽)과 2026-12-15의 전시장 226점·AI 자격 3,151건·크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
+2026-12-07 밤에 세운 저서 특별전(지금 9종 15권 1,368쪽)과 2026-12-16의 전시장 228점·AI 자격 3,502건·크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 2종 출간을 반영한 판.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -61,8 +61,8 @@ ML = MR = 40
 CW = W - ML - MR
 TOP = H - 36
 BOTTOM = 30
-DATE_DOT = "2026.12.15"
-DATE_WORD = "2026-12-15"
+DATE_DOT = "2026.12.16"
+DATE_WORD = "2026-12-16"
 
 
 def sw(t, f, s):
@@ -502,7 +502,7 @@ KPIS = [
     ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
     ("325명", "325", "2026 AI 교육 수료", "trained in AI, 2026"),
     ("1,368쪽", "1,368 pp.", "저서 9종·15권", "nine books, 15 vols"),
-    ("226점", "226", "공개 작품 · 전수 검증", "public works"),
+    ("228점", "228", "공개 작품 · 전수 검증", "public works"),
 ]
 
 SKILLS_KO = ("기록관리 도메인(해외수집·특수유형 정리·고문서 판독·전시·교육) · 전자기록물 이관·포맷변환·포렌식 지원 · "
@@ -516,15 +516,15 @@ SKILLS_EN = ("Records management (overseas acquisition, special-format arrangeme
 PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
 PRINCIPLES_EN = "The original stays intact · no guess without evidence, confidence and source · only measured figures are published"
 
-WORKS_KO = ("공개 작품 226점 — 2026-12-15 전수 확인. 문서 AI Doc AI RAG Ops(한국어 문서 OCR + RAG 품질 운영 — pytest 999·996 passed, KORIE 704/1785, 기권 20/20, 개인정보 마스킹, 4채널 쇼케이스, 226) · 크롬 확장 Zero-Leak AI Guard v1.0.0(민감정보 13종 로컬 탐지·가명 치환, 외부 전송 0바이트, 단위 54·E2E 35, 12.15 스토어 심사 제출) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
-            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 카톡 챗봇 @archive100(문서 748장·3지선다 퀴즈) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · Agent Skills 마켓(Agensi) 공개 배포(8단계 보안 스캔 통과) · 저서 9종 15권 1,368쪽 특별전(books-exhibition)")
-WORKS_EN = ("226 public works, every address live — a Korean document AI (Doc AI RAG Ops: 996 of 999 tests, KORIE 704/1785, 20/20 abstentions, a showcase on four channels), a Chrome extension (Zero-Leak AI Guard v1.0.0: thirteen local detectors, zero bytes out, 54 unit and 35 E2E tests, submitted for store review on 15 December 2026), three records MCPs (45 tools), a zero-byte AI harness, "
-            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed) and nine books (1,368 pp.)")
+WORKS_KO = ("공개 작품 228점 — 2026-12-16 전수 확인. 문서 AI Doc AI RAG Ops(한국어 문서 OCR + RAG 품질 운영 — pytest 999·996 passed, KORIE 704/1785, 기권 20/20, 개인정보 마스킹, 4채널 쇼케이스, 226) · 크롬 확장 Zero-Leak AI Guard v1.0.0(민감정보 13종 로컬 탐지·가명 치환, 외부 전송 0바이트, 단위 54·E2E 35, 12.15 스토어 심사 제출) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
+            "고문서 판독·전시 · 공공 기록 검색 43채널 · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 카톡 챗봇 @archive100(문서 748장·3지선다 퀴즈) · ai-dev-toolkit v3.56.1(스킬 39종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate 타산지석 3원칙) · Agent Skills 마켓(Agensi) 공개 배포(8단계 보안 스캔 통과) · 12.16 신작 voice-aml-desk·AiM 캐럴 · 저서 15권")
+WORKS_EN = ("228 public works, every address live — a Korean document AI (Doc AI RAG Ops: 996 of 999 tests, KORIE 704/1785, 20/20 abstentions, a showcase on four channels), a Chrome extension (Zero-Leak AI Guard v1.0.0: thirteen local detectors, zero bytes out, 54 unit and 35 E2E tests, submitted for store review on 15 December 2026), three records MCPs (45 tools), a zero-byte AI harness, "
+            "old-document reading, 43 channels, 98 judging tools, card-news and 2.5D skills, a lecture Q&A board, a handout-to-lecture sync, ai-dev-toolkit v3.56.1 (39 skills), an Agensi agent skill (8-point scan passed), nine books, two new works on 16 December")
 
-CRED_KO = ("AI 자격·수료 3,151건 (2026.12.09–15) — Microsoft Learn 배지 3,118(트로피 831 · 성취 3,949 · 4,824,775 / 50,000,000 XP · 수준 20) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
+CRED_KO = ("AI 자격·수료 3,502건 (2026.12.09–16) — Microsoft Learn 배지 3,469(성취 4,323 · 2026.12.16 실측) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 1 · Claude Academy 1 · IBM SkillsBuild 2. "
            "공개 검증 주소: OpenAI · Anthropic · Google · Kaggle · Credly · Coursera · Microsoft Learn")
-CRED_EN = ("3,151 AI credentials (9–14 Dec 2026) — Microsoft Learn 3,118 badges (831 trophies, 3,949 achievements, 4,824,775 / 50,000,000 XP, level 20) · four Coursera Google AI certificates · AWS Skill Builder 10 · Google Skills 8 · "
+CRED_EN = ("3,502 AI credentials (9–16 Dec 2026) — Microsoft Learn 3,469 badges (4,323 achievements, measured 16 Dec 2026) · four Coursera Google AI certificates · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4 · OpenAI 1 · Claude 1 · IBM SkillsBuild 2. "
            "Public verification: OpenAI, Anthropic, Google, Kaggle, Credly, Coursera, Microsoft Learn")
 
@@ -532,7 +532,7 @@ CRED_TABLE = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials(13시간) · AI 비즈니스 전략가(최종평가 100) · 생성형 AI 솔루션 개발 · 프롬프트 엔지니어링 3종 · 머신러닝·AI 기초 · 기초 퀴즈 2종", "수료증 9장 · 2026.12.09"),
     ("Google Skills", "8", "생성형 AI·LLM·트랜스포머·어텐션·인코더-디코더·이미지 생성·캡셔닝·책임 있는 AI — 퀴즈 8/8 만점", "798 XP · 공개 프로필"),
     ("Coursera · Google", "4", "Google AI 전문 인증서 8강 가운데 4강 — ② 브레인스토밍·계획 · ③ 리서치·인사이트 · ⑤ 콘텐츠 제작 · ⑥ 데이터 분석. 동영상·읽기·설문과 강좌 챌린지(가중치 100%)를 통과해 개별 수료증 발급. 1·4·7·8강은 챌린지만 남음(4·7·8강 12.17 · 1강 12.19 마감)", "수료증 4장 · Credly 배지 4종 · 2026.12.13"),
-    ("Microsoft Learn", "3,118", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12~13에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓히고, 12.13에는 Dynamics 365 인사·Business Central·AKS Windows 컨테이너·Business Central AL·Transact-SQL, 12.14 170~200회차에는 Microsoft Fabric·Entra AI ID 보호·조건부 액세스·Azure 가상 네트워크 보안 접속·인증·액세스 관리, Fabric Apps 앱 개발, Azure AI 애플리케이션·에이전트, Copilot Studio 기업 시스템 연계, Dynamics 365 Field Service, Power Automate 워크숍 경로까지 걸은 뒤, 201~204회차에는 C#·MS-102·Defender for Cloud·AZ-104·Java on Azure·GitHub Copilot 에이전트·Cost Management·Azure Arc·Sentinel 경로로 56개를 더했고, 12.15 205회차에는 Microsoft Fabric·Entra·Copilot Studio·Dynamics 365 경로로 16개를 더해 3,118개", "트로피 831 · 성취 3,949 · 4,824,775 XP · 수준 20"),
+    ("Microsoft Learn", "3,469", "Azure 네트워크·API·Static Web Apps·Terraform·App Service·Cosmos DB·Azure ML, Azure AI 에이전트 개발, AI 보안·AI 솔루션 설계, 에이전트형 DevOps 기초, Copilot Studio·지속가능성 에이전트, AI 인증·RBAC·거버넌스·DLP, Microsoft Purview(민감도 레이블·DLP·내부 위험·감사·Copilot 상호작용 보호), Microsoft 365 Copilot 구현·보안, GitHub Copilot·GitHub Actions·프로젝트 수명 주기, 접근성 기본 사항, VS Code 원격 개발, 자격 교육 준비(MB-920·PL-900·DP-900·SC-900·MS-900), 12.12~13에는 Azure·Copilot·AI·Power Platform·Dynamics 365·Purview·Security·Fabric 모듈로 넓히고, 12.13에는 Dynamics 365 인사·Business Central·AKS Windows 컨테이너·Business Central AL·Transact-SQL, 12.14 170~200회차에는 Microsoft Fabric·Entra AI ID 보호·조건부 액세스·Azure 가상 네트워크 보안 접속·인증·액세스 관리, Fabric Apps 앱 개발, Azure AI 애플리케이션·에이전트, Copilot Studio 기업 시스템 연계, Dynamics 365 Field Service, Power Automate 워크숍 경로까지 걸은 뒤, 201~204회차에는 C#·MS-102·Defender for Cloud·AZ-104·Java on Azure·GitHub Copilot 에이전트·Cost Management·Azure Arc·Sentinel 경로로 56개를 더했고, 12.15 205회차에는 Microsoft Fabric·Entra·Copilot Studio·Dynamics 365 경로로 16개를 더했고, 12.16에는 3,469개", "성취 4,323 · 2026.12.16 실측"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "인증서 3장 · 공개 검증"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence(최종 프로젝트 75.0% · 15/20 · 리더보드 #2007) · The MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation(100%)", "인증서 4장 · 2026.12.09"),
     ("OpenAI Academy", "1", "AI Foundations — 14레슨, 평가 19/20(95%)", "공개 검증 · 2027.06까지"),
@@ -545,7 +545,7 @@ CRED_TABLE_EN = [
     ("AWS Skill Builder", "10", "Cloud Practitioner Essentials (13 h) · AI Business Strategist (final assessment 100) · developing generative-AI solutions · three prompt-engineering courses · machine learning and AI foundations · two basics quizzes", "9 certificates · 9 Dec 2026"),
     ("Google Skills", "8", "Generative AI, LLMs, transformers, attention, encoder–decoder, image generation, captioning, responsible AI — every quiz at 100%", "798 XP · public profile"),
     ("Coursera · Google", "4", "Four of the eight Google AI courses — 2 brainstorming and planning · 3 research and insights · 5 content creation · 6 data analysis. Videos, readings, surveys and the course challenge (weighted 100%) completed, so the certificates were issued. Courses 1, 4, 7 and 8 await the challenge (4, 7 and 8 close on 17 December, course 1 on the 19th)", "4 certificates · 4 Credly badges · 13 Dec 2026"),
-    ("Microsoft Learn", "3,118", "Azure networking, API, Static Web Apps, Terraform, App Service, Cosmos DB and Azure ML; Azure AI agent development; AI security and AI solution design; agentic DevOps foundations; Copilot Studio and sustainability agents; AI certification, RBAC, governance and DLP; Microsoft Purview (sensitivity labels, DLP, insider risk, audit, Copilot interaction protection); Microsoft 365 Copilot deployment and security; GitHub Copilot, GitHub Actions and project lifecycle; accessibility fundamentals; VS Code remote development; certification preparation (MB-920, PL-900, DP-900, SC-900, MS-900); on 12–13 December extended across Azure, Copilot, AI, Power Platform, Dynamics 365, Purview, Security and Fabric, then AKS, Business Central AL and Transact-SQL on the 13th and Microsoft Fabric, Entra AI identity protection, Conditional Access, Azure virtual networking and authentication and access management across sweeps 170–200 on the 14th — Fabric Apps, AI applications and agents on Azure, Copilot Studio enterprise integration, Dynamics 365 Field Service and the Power Automate workshop among them, then fifty-six more across C#, MS-102, Defender for Cloud, AZ-104, Java on Azure, the GitHub Copilot agent, Cost Management, Azure Arc and Sentinel in sweeps 201–204, and sixteen more across Microsoft Fabric, Entra, Copilot Studio and Dynamics 365 in sweep 205 on 15 December — reaching 3,118", "831 trophies · 3,949 achievements · 4,824,775 XP · level 20"),
+    ("Microsoft Learn", "3,469", "Azure networking, API, Static Web Apps, Terraform, App Service, Cosmos DB and Azure ML; Azure AI agent development; AI security and AI solution design; agentic DevOps foundations; Copilot Studio and sustainability agents; AI certification, RBAC, governance and DLP; Microsoft Purview (sensitivity labels, DLP, insider risk, audit, Copilot interaction protection); Microsoft 365 Copilot deployment and security; GitHub Copilot, GitHub Actions and project lifecycle; accessibility fundamentals; VS Code remote development; certification preparation (MB-920, PL-900, DP-900, SC-900, MS-900); on 12–13 December extended across Azure, Copilot, AI, Power Platform, Dynamics 365, Purview, Security and Fabric, then AKS, Business Central AL and Transact-SQL on the 13th and Microsoft Fabric, Entra AI identity protection, Conditional Access, Azure virtual networking and authentication and access management across sweeps 170–200 on the 14th — Fabric Apps, AI applications and agents on Azure, Copilot Studio enterprise integration, Dynamics 365 Field Service and the Power Automate workshop among them, then fifty-six more across C#, MS-102, Defender for Cloud, AZ-104, Java on Azure, the GitHub Copilot agent, Cost Management, Azure Arc and Sentinel in sweeps 201–204, and sixteen more across Microsoft Fabric, Entra, Copilot Studio and Dynamics 365 in sweep 205 on 15 December — reaching 3,469 on 16 December", "4,323 achievements · measured 16 Dec 2026"),
     ("Kaggle Learn", "3", "Intro to AI Ethics · Intro to Machine Learning · Intro to Programming", "3 certificates · public"),
     ("Hugging Face", "4", "Agents Course Unit 1 — Fundamentals of Agents · Agents Course Certificate of Excellence (final project 75.0%, 15/20, leaderboard #2007) · MCP Course Unit 1 — Fundamentals of MCP · Unit 3 — MCP for Production Automation (100%)", "4 certificates · 9 Dec 2026"),
     ("OpenAI Academy", "1", "AI Foundations — 14 lessons, assessment 19/20 (95%)", "public · to Jun 2027"),
@@ -595,7 +595,7 @@ RESEARCH = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-15 · 국가기록원 공식 경력·상훈 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 226점·AI 자격 3,151건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영",
+            "2026-12-16 · 국가기록원 공식 경력·상훈 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 228점·AI 자격 3,502건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -655,8 +655,8 @@ def build_onepage(path, en):
     # AI 자격·수료 — 2026-12-09
     d.rect(x0, d.y - 2, CW, 0.7, fill=LINE)
     d.y -= 6 if en else 8
-    d.text(L("AI 자격 · 수료 3,151건", "3,151 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
-    d.rtext("2026.12.09–15", xr, d.y, "MONO", 6.2, MUTED)
+    d.text(L("AI 자격 · 수료 3,502건", "3,502 AI CREDENTIALS"), x0, d.y, "MONO", 6.4, ACC, track=1.0)
+    d.rtext("2026.12.09–16", xr, d.y, "MONO", 6.2, MUTED)
     d.y -= 9
     for ln in wrap(CRED_KO if not en else CRED_EN, "KR", 6.9, CW):
         d.text(ln, x0, d.y, "KR", 6.9, BODY)
@@ -789,8 +789,8 @@ def build_onepage(path, en):
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
-    vlines = wrap(L("라이브 주소 226곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 9종 15권 1,368쪽",
-                    "226 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 1,051 pages"),
+    vlines = wrap(L("라이브 주소 228곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 9종 15권 1,368쪽",
+                    "228 live addresses PASS · 417/417 tests · 0 bytes out · outage 2 days · 301→96 enquiries · 1,051 pages"),
                   "KR", 7.4, CW - 100)
     bh = 20 + len(vlines) * 11
     if d.y - bh - 10 > BOTTOM + 14:
@@ -831,7 +831,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-15 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 226점·AI 자격 3,151건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-16 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(부크크 5권·KDP 영문 4권 판매 중) + 전시장 228점·AI 자격 3,502건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -984,8 +984,8 @@ def build_career(path, en):
     d.y -= 6
 
     # 1쪽 마무리 띠 — 검증 방식
-    band_lines = wrap(L("라이브 226곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
-                        "226 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured " + DATE_WORD),
+    band_lines = wrap(L("라이브 228곳 전수 PASS · 회귀 417/417 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 2026-12-09 실측",
+                        "228 live addresses PASS · 417/417 tests · 0B out · restored in 2 days · 301→96 · measured " + DATE_WORD),
                       "KR", 7.6, CW - 92)[:2]
     bh = 20 + len(band_lines) * 11
     by = BOTTOM + 6
@@ -1145,7 +1145,7 @@ def build_career(path, en):
     # 11. AI 자격·수료
     d.y -= 6
     d.ensure(150)
-    d.text(L("11. AI 자격·수료 — 2026-12-09~15, 3,151건", "11. AI credentials — 3,151, 9–15 December 2026"), x0, d.y, "SR", 13, INK)
+    d.text(L("11. AI 자격·수료 — 2026-12-09~16, 3,502건", "11. AI credentials — 3,502, 9–16 December 2026"), x0, d.y, "SR", 13, INK)
     d.rtext(L("본인 명의 · 8기관 무료 + Coursera Plus", "own name · 8 free + Coursera Plus"), xr, d.y, "MONO", 6.3, MUTED)
     d.y -= 8
     d.line(x0, d.y, xr, INK, 0.8)
@@ -1206,12 +1206,14 @@ def build_career(path, en):
     # 11. 지금 만드는 것
     d.y -= 13
     d.ensure(80)
-    d.text(L("13. 지금 만드는 것 — 공개 작업 226점 전수 검증 · SIADAFF 출품작 v3", "13. Current work — 226 public pieces, and SIADAFF entry v3"),
+    d.text(L("13. 지금 만드는 것 — 공개 작업 228점 전수 검증 · SIADAFF 출품작 v3", "13. Current work — 228 public pieces, and SIADAFF entry v3"),
            x0, d.y, "SR", 11, INK)
     d.y -= 6
     d.line(x0, d.y, xr, INK, 0.8)
     d.y -= 12
     NOW = [
+        ("voice-aml-desk", L("특금법 음성 상담 에이전트 — 실통화 3회 · 원문 0자 · pytest 178 · 2분 20초 데모", "AML voice agent — three real calls, 0 characters stored, 178 tests, a 2 min 20 s demo"), "twilio-voice-law-agent.onrender.com"),
+        ("aim-christmas-carols", L("크리스마스 캐럴 4곡 — 국악·댄스·재즈·발라드 공개 출품 · 국악 99위", "Four Christmas carols — gugak, dance, jazz, ballad; 99th on the gugak chart"), "aimchart.co.kr"),
         ("zero-leak-ai-guard", L("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 0B 전송 · 시험 89건 · 12.15 심사 제출", "Chrome extension guarding AI prompts — 13 detectors, 0 B out, 89 tests, in review"), "changgi.archives.ai.kr/zero-leak"),
         ("archive-tools", L("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"),
          "archive-tools-web.archives.ai.kr"),
@@ -1232,7 +1234,7 @@ def build_career(path, en):
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
                      "저서 쪽수는 2026-12-15 최종본 12권 합계 1,368쪽이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 14 Dec 2026. "
+                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 16 Dec 2026. "
                      "Papers, talks and press link to DBpia, dCollection, ministry, Seoul archives and newsroom originals. "
                      "Book pages are the final 14 December 2026 editions plus the three finished on 15 December — fifteen volumes, 1,368 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, names and access details are left out. Works: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
@@ -1280,10 +1282,10 @@ def verify(doc_obj):
 def main():
     OUT_DOCS.mkdir(parents=True, exist_ok=True)
     jobs = [
-        ("assets/송창기_이력서_20261215.pdf", build_onepage, False),
-        ("assets/docs/song-changgi-resume-20261215-en.pdf", build_onepage, True),
-        ("assets/docs/송창기_경력기술서_20261215.pdf", build_career, False),
-        ("assets/docs/song-changgi-career-record-20261215-en.pdf", build_career, True),
+        ("assets/송창기_이력서_20261216.pdf", build_onepage, False),
+        ("assets/docs/song-changgi-resume-20261216-en.pdf", build_onepage, True),
+        ("assets/docs/송창기_경력기술서_20261216.pdf", build_career, False),
+        ("assets/docs/song-changgi-career-record-20261216-en.pdf", build_career, True),
     ]
     for rel, fn, en in jobs:
         p = REPO / rel
@@ -1296,27 +1298,31 @@ def main():
     # 옛 링크 호환 — 2026-12-04·12-09에 나눈 주소에는 같은 최신판을 둔다(바이트 동일).
     import shutil
     COMPAT_PDF = [
-        ("assets/송창기_이력서_20261214.pdf", "assets/송창기_이력서_20261215.pdf"),
-        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261215-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261215.pdf"),
-        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261215-en.pdf"),
-        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261215.pdf"),
-        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261215-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261215.pdf"),
-        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261215-en.pdf"),
-        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261215.pdf"),
-        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261215-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261215.pdf"),
-        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261215-en.pdf"),
-        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261215.pdf"),
-        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261215.pdf"),
-        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261215-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261215-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261215.pdf"),
-        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261215.pdf"),
-        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261215-en.pdf"),
-        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261215-en.pdf"),
-        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261215.pdf"),
+        ("assets/송창기_이력서_20261214.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/송창기_이력서_20261215.pdf", "assets/송창기_이력서_20261216.pdf"),
+        ("assets/docs/song-changgi-resume-20261215-en.pdf", "assets/docs/song-changgi-resume-20261216-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261215.pdf", "assets/docs/송창기_경력기술서_20261216.pdf"),
+        ("assets/docs/song-changgi-career-record-20261215-en.pdf", "assets/docs/song-changgi-career-record-20261216-en.pdf"),
+        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261216.pdf"),
     ]
     for dst, src in COMPAT_PDF:
         shutil.copyfile(REPO / src, REPO / dst)
@@ -1325,22 +1331,24 @@ def main():
     im = PILImage.open(PROFILE).convert("RGB")
     im = im.resize((700, 875), PILImage.LANCZOS)
     im.save(OUT / "img" / "profile-bw.jpg", format="JPEG", quality=86, optimize=True)
-    for rel, en in [("assets/docs/송창기_경력기술서_20261215.doc", False),
-                    ("assets/docs/song-changgi-career-record-20261215-en.doc", True)]:
+    for rel, en in [("assets/docs/송창기_경력기술서_20261216.doc", False),
+                    ("assets/docs/song-changgi-career-record-20261216-en.doc", True)]:
         n = build_doc_html(REPO / rel, en)
         print(f"{rel} — {n:,}B")
-    for dst, src in [("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261215.doc"),
-                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261215-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261215.doc"),
-                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261215-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261215.doc"),
-                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261215-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261215.doc"),
-                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261215.doc"),
+    for dst, src in [("assets/docs/송창기_경력기술서_20261215.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
+                     ("assets/docs/song-changgi-career-record-20261215-en.doc", "assets/docs/song-changgi-career-record-20261216-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
+                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261216-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
+                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261216-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
+                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261216-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
+                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261216.doc"),
                      ("assets/docs/song-changgi-career-record-20261210-en.doc",
-                      "assets/docs/song-changgi-career-record-20261215-en.doc"),
+                      "assets/docs/song-changgi-career-record-20261216-en.doc"),
                      ("assets/docs/song-changgi-career-record-20261209-en.doc",
-                      "assets/docs/song-changgi-career-record-20261215-en.doc")]:
+                      "assets/docs/song-changgi-career-record-20261216-en.doc")]:
         shutil.copyfile(REPO / src, REPO / dst)
         print(dst, "— 최신판 사본")
 
@@ -1462,7 +1470,7 @@ def build_doc_html(path, en):
     g.append('<p class="note">' + L("네 원고 모두 2026.12.15 현재 완성본이며 외부 발행·투고는 하지 않았습니다.",
                                     "All four are complete drafts as of 15 December 2026; none has been published or submitted.") + '</p>')
 
-    g.append('<h2>11. ' + L("AI 자격·수료 — 2026-12-09~15, 3,151건", "AI credentials — 3,151, 9–15 December 2026") + '</h2>')
+    g.append('<h2>11. ' + L("AI 자격·수료 — 2026-12-09~16, 3,502건", "AI credentials — 3,502, 9–16 December 2026") + '</h2>')
     g.append('<table><tr><th style="width:20%">' + L("기관", "Provider") + '</th><th style="width:8%">' + L("건수", "Count") + '</th><th>' + L("들은 것", "What was studied") + '</th><th style="width:22%">' + L("증빙", "Evidence") + '</th></tr>')
     for (prov, n, what, ev) in (CRED_TABLE_EN if en else CRED_TABLE):
         g.append('<tr><td><b>' + prov + '</b></td><td style="text-align:center;color:#8a6528"><b>' + n + '</b></td><td>' + what + '</td><td class="d">' + ev + '</td></tr>')
@@ -1479,8 +1487,10 @@ def build_doc_html(path, en):
         g.append('</ul>')
         g.append('<p class="metric">' + L("지표 ", "Key figures ") + (rec["m"] if not en else rec["m_en"]) + '</p>')
 
-    g.append('<h2>13. ' + L("지금 만드는 것 — 공개 작업 226점 전수 검증", "Current work — 226 public pieces, all checked") + '</h2><table>')
+    g.append('<h2>13. ' + L("지금 만드는 것 — 공개 작업 228점 전수 검증", "Current work — 228 public pieces, all checked") + '</h2><table>')
     for name, desc, url in [
+        ("voice-aml-desk", ("특금법 음성 상담 에이전트 — 실통화 3회 · 원문 0자 · pytest 178 · 2분 20초 데모", "AML voice agent — three real calls, 0 characters stored, 178 tests, a 2 min 20 s demo"), "https://twilio-voice-law-agent.onrender.com/"),
+        ("aim-christmas-carols", ("크리스마스 캐럴 4곡 — 국악·댄스·재즈·발라드 공개 출품 · 국악 99위", "Four Christmas carols — gugak, dance, jazz and ballad, published; 99th on the gugak chart"), "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f"),
         ("zero-leak-ai-guard", ("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 외부 전송 0바이트 · 단위 54/54·E2E 35/35 · 12.15 스토어 심사 제출", "Chrome extension that guards AI prompts — 13 detectors, 0 B out, 54/54 unit and 35/35 E2E, submitted for store review 15 Dec"), "https://changgi.archives.ai.kr/zero-leak/"),
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
         ("kofiu-harness", ("0바이트 AI 업무 하네스 — 회귀 417/417 · 외부 전송 0B · 인수인계 0원 · 루프백 로컬 sLLM", "zero-byte AI harness — 417/417 tests, 0 B out, nothing to hand over, loopback local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
@@ -1491,7 +1501,7 @@ def build_doc_html(path, en):
 
     g.append('<p class="note">' + L(
         "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-15 최종본 12권 합계 1,368쪽이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 14 Dec 2026. Book pages are the final 14 December 2026 editions plus the three finished on 15 December — fifteen volumes, 1,368 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 16 Dec 2026. Book pages are the final 14 December 2026 editions plus the three finished on 15 December — fifteen volumes, 1,368 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
     g.append('</div></body></html>')
     data = "\ufeff" + "".join(g)
     path.write_text(data, encoding="utf-8")

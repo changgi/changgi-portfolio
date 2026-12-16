@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 226점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 228점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -8307,6 +8307,76 @@
     "korie_total": 1785,
     "ood_abstained": 20,
     "showcase_seconds": 50.083
+   }
+  },
+  {
+   "id": "voice-aml-desk",
+   "title": {
+    "ko": "통화 감독관 — 특금법을 조문으로 답하는 한국어 음성 상담",
+    "en": "Voice AML Desk — a Korean AML voice agent that cites the article"
+   },
+   "group": "public",
+   "suite": "g2",
+   "kind": "agent",
+   "status": "live",
+   "url": "https://twilio-voice-law-agent.onrender.com",
+   "repo": "changgi/twilio-voice-law-agent",
+   "summary": {
+    "ko": "특정금융정보법 상담을 전화로 받는 한국어 음성 에이전트. Twilio ConversationRelay로 결론→조문→실무 순서로 답하고 발신자가 말하면 멈춘다. 7법령 45조문 로컬 색인, 실통화 3회(최장 3분 5초), 발화 시작 p50 0.3ms, 원문 저장 0자, pytest 178 통과, 2분 20초 데모 공개.",
+    "en": "A Korean voice agent for Korea's AML act over a real phone line: Twilio ConversationRelay answers conclusion → article → next step, cites 45 articles from seven statutes, verified over three PSTN calls (longest 3 min 5 s), p50 0.3 ms, zero characters stored, 178 tests, a 2 min 20 s demo."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko",
+     "en"
+    ],
+    "offline": false,
+    "api": [
+     "ws"
+    ]
+   },
+   "updated": "2026-12-16",
+   "stats": {
+    "pstn_calls": 3,
+    "longest_call_s": 185,
+    "articles_indexed": 45,
+    "p50_first_speech_ms": 0.3,
+    "raw_chars_stored": 0,
+    "tests": 178,
+    "demo_seconds": 140
+   }
+  },
+  {
+   "id": "aim-christmas-carols",
+   "title": {
+    "ko": "AiM 크리스마스 캐럴 4곡 — 국악·댄스·재즈·발라드",
+    "en": "Four AiM Christmas carols — gugak, dance, jazz, ballad"
+   },
+   "group": "public",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f",
+   "repo": "changgi/changgi-portfolio",
+   "summary": {
+    "ko": "AiM 차트 크리스마스 캐럴 공모전에 네 곡을 공개 출품. 작사·작곡·보컬·커버 모두 AI 제작, 크레딧 송창기. 「갓 쓴 산타가 온다」는 공개 첫날 국악 99위/134곡.",
+    "en": "Four carols published in the AiM Chart Christmas competition, written, sung and covered with AI and credited to Song Chang-gi; the gugak track reached 99th of 134 on day one."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": false,
+    "api": []
+   },
+   "updated": "2026-12-16",
+   "stats": {
+    "tracks": 4,
+    "genres": 4,
+    "gugak_rank": 99,
+    "gugak_pool": 134
    }
   }
  ]
