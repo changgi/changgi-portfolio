@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:45:47 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:06:06 +0900</lastBuildDate>
+    <item>
+      <title>The Slide Says 417 Tests Pass. How Many Pass Today?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>A lecture deck and a live portal both say 417 tests pass in kofiu-harness. This morning the same command printed 526. Thirty integrity checks guard the numbers we promise, and none of them counted this one. A 20-line comparison script failed on its first run.</description>
+    </item>
+    <item>
+      <title>All 39 Pages Returned 200. My Auditor Reported Four Broken Links</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/audit-found-my-checker.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/audit-found-my-checker.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>A full crawl of 39 sitemap URLs returned HTTP 200 for every page, and all 39 social cards resolved. The same run reported four broken links. Those four were my auditor&#x27;s own fault, and the six dead cards fixed yesterday sat exactly where the build check cannot look.</description>
+    </item>
     <item>
       <title>Mask 100% of Accounts and You Over-Redact 227 Business Numbers</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</link>

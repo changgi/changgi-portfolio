@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다 — 기록과 추론</title>
+<meta name="description" content="사이트맵 39쪽을 전수 감사했더니 모두 HTTP 200이었고, 공유 카드도 39개 전부 살아 있었다. 그런데 같은 실행이 깨진 링크 4개를 보고했다. 그 4건은 내 감사기가 만든 오탐이었고, 어제 고친 공유 카드 404 6건은 빌드 검사가 구조적으로 볼 수 없는 자리에 있었다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/audit-found-my-checker.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다">
+<meta property="og:description" content="사이트맵 39쪽을 전수 감사했더니 모두 HTTP 200이었고, 공유 카드도 39개 전부 살아 있었다. 그런데 같은 실행이 깨진 링크 4개를 보고했다. 그 4건은 내 감사기가 만든 오탐이었고, 어제 고친 공유 카드 404 6건은 빌드 검사가 구조적으로 볼 수 없는 자리에 있었다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/audit-check-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다">
+<meta name="twitter:description" content="사이트맵 39쪽을 전수 감사했더니 모두 HTTP 200이었고, 공유 카드도 39개 전부 살아 있었다. 그런데 같은 실행이 깨진 링크 4개를 보고했다. 그 4건은 내 감사기가 만든 오탐이었고, 어제 고친 공유 카드 404 6건은 빌드 검사가 구조적으로 볼 수 없는 자리에 있었다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/audit-check-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다", "description": "사이트맵 39쪽을 전수 감사했더니 모두 HTTP 200이었고, 공유 카드도 39개 전부 살아 있었다. 그런데 같은 실행이 깨진 링크 4개를 보고했다. 그 4건은 내 감사기가 만든 오탐이었고, 어제 고친 공유 카드 404 6건은 빌드 검사가 구조적으로 볼 수 없는 자리에 있었다.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html", "image": "https://changgi.archives.ai.kr/blog/og/audit-check-ko.png", "keywords": "Auditability, Observability, LinkCheck, OG이미지, 사이트운영", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/audit-found-my-checker.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다</h1>
+      <p class="article__dek">감사 결과가 0건일 때가 가장 위험하다. 오늘은 4건이 나왔고 4건 모두 내 쪽 실수였다. 경로 인코딩 하나를 빠뜨리면 검사기는 없는 고장을 만들고, href만 보는 빌드는 있는 고장을 놓친다. 두 방향을 같이 재야 감사가 감사가 된다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 17일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>5분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Auditability</span><span class="tagline">Observability</span><span class="tagline">LinkCheck</span><span class="tagline">OG이미지</span><span class="tagline">사이트운영</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">우리 사이트를 매일 전수 감사하면 깨진 것은 정말 0건일까?</p>
+      <p class="brief__ans">사이트맵 <span class="nw">39쪽</span>과 공유 카드 <span class="nw">39개</span>는 오늘 모두 HTTP 200이었다. 감사기가 보고한 깨진 링크 <span class="nw">4건</span>은 한글 경로를 인코딩하지 않은 내 실수였고, 어제 고친 공유 카드 404 <span class="nw">6건</span>은 빌드 검사가 보지 않는 자리에 있었다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>자체 사이트를 정적 페이지로 운영하는 개발자</li><li>공유 카드·메타데이터까지 검수해야 하는 콘텐츠 담당</li><li>검사 결과를 근거로 보고하는 실무자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#전수-감사는-네-층을-따로-잰다"><span class="n">01</span><span>전수 감사는 네 층을 따로 잰다</span></a></li><li><a href="#39쪽이-모두-200으로-돌아왔다"><span class="n">02</span><span><span class="nw">39쪽</span>이 모두 200으로 돌아왔다</span></a></li><li><a href="#다섯째-층은-이미지-대체-텍스트였다"><span class="n">03</span><span>다섯째 층은 이미지 대체 텍스트였다</span></a></li><li><a href="#4건은-검사기가-만든-고장이었다"><span class="n">04</span><span><span class="nw">4건</span>은 검사기가 만든 고장이었다</span></a></li><li><a href="#초록-게이트가-공유-카드-404를-놓친-이유"><span class="n">05</span><span>초록 게이트가 공유 카드 404를 놓친 이유</span></a></li><li><a href="#이름만-최신인-파일"><span class="n">06</span><span>이름만 최신인 파일</span></a></li><li><a href="#감사에도-오탐과-미탐이-있다"><span class="n">07</span><span>감사에도 오탐과 미탐이 있다</span></a></li><li><a href="#오늘-잰-값"><span class="n">08</span><span>오늘 잰 값</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — <span class="nw">39쪽</span> 상태</li><li>2층 — 오탐 <span class="nw">4건</span></li><li>3층 — 놓친 404</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">어제 저녁 공유 카드 404 <span class="nw">6건</span>을 고쳤다. 카드 경로가 실제 파일명과 달랐고, 빌드는 그 사실을 3주 동안 몰랐다.</p>
+<p>오늘 아침 사이트 전체를 다시 쟀다. 사이트맵 <span class="nw">39쪽</span>이 전부 HTTP 200이었고, 공유 카드 <span class="nw">39개</span>도 모두 살아 있었다.</p>
+<p>그런데 같은 실행이 깨진 링크 <span class="nw">4개</span>를 보고했다. 확인해 보니 <span class="nw">4건</span> 모두 내 감사기가 만든 고장이었다.</p>
+<h2 id="전수-감사는-네-층을-따로-잰다"><span class="num">01</span>전수 감사는 네 층을 따로 잰다</h2>
+<p>200으로 열린 페이지라도 온전하지 않을 수 있다. 오늘 감사는 네 층을 따로 쟀다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>층</th>
+<th>무엇을 재나</th>
+<th>오늘 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL 상태</td>
+<td>사이트맵에 실린 <span class="nw">39개</span> 주소의 HTTP 코드</td>
+<td>39/39 200</td>
+</tr>
+<tr>
+<td>내부 링크</td>
+<td>페이지가 가리키는 같은 사이트 경로 <span class="nw">66개</span></td>
+<td><span class="nw">4건</span> 보고 → 재확인 <span class="nw">0건</span></td>
+</tr>
+<tr>
+<td>공유 카드</td>
+<td><code>og:image</code> <span class="nw">39개</span>가 실제 파일인지</td>
+<td>39/39 200</td>
+</tr>
+<tr>
+<td>화면</td>
+<td>1440·390 두 폭의 넘침·콘솔 오류·h1</td>
+<td>넘침 0 · h1 하나</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>층을 나누는 이유는 실패 방식이 다르기 때문이다. 상태 코드는 서버가 답하고, 링크와 카드는 파일 시스템이 답하고, 화면은 브라우저가 답한다. 한 층이 초록이어도 다른 층은 빨강일 수 있다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 전수 감사의 네 층. URL 상태는 서버가, 내부 링크와 공유 카드는 파일 시스템이, 화면은 브라우저가 답한다. 아래쪽에 각 층이 볼 수 없는 것을 적었다. 상태 코드는 카드 파일의 존재를 모르고, 링크 검사는 og:image 메타 태그를 읽지 않는다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">한 층이 초록이어도 다른 층은 빨강일 수 있다</text>
+
+  <rect x="26" y="58" width="196" height="96" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="124" y="84" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">1. URL 상태</text>
+  <text x="124" y="106" font-size="10" fill="#475569" text-anchor="middle">서버가 답한다</text>
+  <text x="124" y="128" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">39/39 200</text>
+
+  <rect x="242" y="58" width="196" height="96" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="340" y="84" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">2. 내부 링크</text>
+  <text x="340" y="106" font-size="10" fill="#475569" text-anchor="middle">파일 시스템이 답한다</text>
+  <text x="340" y="128" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">보고 4 → 실제 0</text>
+
+  <rect x="458" y="58" width="196" height="96" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="556" y="84" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">3. 공유 카드</text>
+  <text x="556" y="106" font-size="10" fill="#475569" text-anchor="middle">메타 태그가 답한다</text>
+  <text x="556" y="128" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">39/39 200</text>
+
+  <rect x="674" y="58" width="200" height="96" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="774" y="84" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">4. 화면</text>
+  <text x="774" y="106" font-size="10" fill="#475569" text-anchor="middle">브라우저가 답한다</text>
+  <text x="774" y="128" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">넘침 0 · h1 1</text>
+
+  <rect x="26" y="180" width="420" height="186" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="44" y="206" font-size="12" font-weight="700" fill="#7f1d1d">이 층들이 보지 못하는 것</text>
+  <text x="44" y="234" font-size="11" fill="#7f1d1d">· 상태 200은 카드 파일을 확인하지 않는다</text>
+  <text x="44" y="258" font-size="11" fill="#7f1d1d">· 빌드 검사는 href 만 보고 src·og:image 는 안 본다</text>
+  <text x="44" y="282" font-size="11" fill="#7f1d1d">· 화면 검사는 파일이 없어도 통과한다</text>
+  <text x="44" y="306" font-size="11" fill="#7f1d1d">· 링크 검사는 인코딩을 모르면 오탐을 만든다</text>
+  <text x="44" y="338" font-size="10" fill="#991b1b">어제의 404 6건이 이 틈에서 3주를 살았다</text>
+
+  <rect x="466" y="180" width="408" height="186" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="484" y="206" font-size="12" font-weight="700" fill="#14532d">틈을 메우는 방법</text>
+  <text x="484" y="234" font-size="11" fill="#14532d">1. 본문의 src·메타 content 도 대상에 넣는다</text>
+  <text x="484" y="258" font-size="11" fill="#14532d">2. 경로를 항상 인코딩해 요청한다</text>
+  <text x="484" y="282" font-size="11" fill="#14532d">3. status 0 은 '없음'과 '못 물어봄'을 나눈다</text>
+  <text x="484" y="306" font-size="11" fill="#14532d">4. 0건이 나온 날에 감사기 자신을 시험한다</text>
+  <text x="484" y="338" font-size="10" fill="#166534">고장을 만드는 쪽과 놓치는 쪽을 같이 잰다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>상태 코드·파일 시스템·브라우저가 각각 답하는 층을 나눠 잰다. 오탐은 아래쪽 틈에서 생기고, 미탐도 같은 틈에서 생긴다.</figcaption></figure>
+
+<h2 id="39쪽이-모두-200으로-돌아왔다"><span class="num">02</span><span class="nw">39쪽</span>이 모두 200으로 돌아왔다</h2>
+<p>감사는 사이트맵에서 시작했다. 사이트맵이 200으로 열렸고 URL <span class="nw">39개</span>를 돌려줬다.</p>
+<p><span class="nw">39쪽</span>을 차례로 열어 상태 코드, 응답 크기, h1 수, <code>og:image</code>, 이미지 수, 링크 수를 기록했다. 결과는 39/39 200이었다. 가장 느린 응답은 326ms였고, 나머지는 대부분 <span class="nw">100~200ms</span> 구간에 있었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-17/audit-links.png" alt="터미널 화면: 사이트맵 39쪽 전수 감사 출력의 마지막 부분. 페이지들이 200으로 열리고 h1=1, og=200으로 찍히며, 그 아래 빨간색으로 깨진 링크 4건이 표시되고 마지막 줄에 페이지 200 39/39, 내부 링크 66개, 깨진 링크 4개로 요약된다." width="820" height="259" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">39쪽</span>은 전부 200인데 마지막 줄이 깨진 링크 <span class="nw">4개</span>를 보고한다. 이 그림이 이 글의 출발점이다.</figcaption></figure>
+
+<p>첫 페이지인 포털 첫 화면에는 이미지 <span class="nw">306개</span>와 링크 <span class="nw">906개</span>가 걸려 있다. 그중 같은 사이트를 가리키는 고유 경로는 66개였다.</p>
+<p><span class="nw">39쪽</span>을 차례로 여는 데 걸린 요청 시간을 더하면 2.4초였다. 한 번에 하나씩 불렀고, 가장 느린 쪽은 포털 첫 화면의 326ms였다.</p>
+<h2 id="다섯째-층은-이미지-대체-텍스트였다"><span class="num">03</span>다섯째 층은 이미지 대체 텍스트였다</h2>
+<p>감사에 이미지 개수를 세는 칸을 넣었더니 <span class="nw">507개</span>가 나왔다. 그중 <span class="nw">268개</span>에 <code>alt</code>가 없었다.</p>
+<ul>
+<li>포털 첫 화면 <span class="nw">242개</span> — 프로젝트 스크린숏 카드</li>
+<li>전시장 페이지 <span class="nw">15개</span> — 책 표지</li>
+<li>갤러리 페이지 <span class="nw">10개</span> — 자격 배지</li>
+<li>아키텍처 페이지 한 곳 — <code>alt=""</code> 빈 값</li>
+</ul>
+<p>빈 <code>alt</code> 가 항상 잘못은 아니다. 장식용 이미지에는 화면 낭독기가 읽지 않도록 비워 두는 것이 맞다. 그래서 이 <span class="nw">268건</span>은 결함 판정이 아니라 확인 대기 목록이다. 확인이 끝나기 전에는 「<span class="nw">0건</span>」이라고 쓰지 않는다.</p>
+<h2 id="4건은-검사기가-만든-고장이었다"><span class="num">04</span><span class="nw">4건</span>은 검사기가 만든 고장이었다</h2>
+<p>깨진 링크로 보고된 <span class="nw">4건</span>은 모두 한글 파일명 경로였다. 이력서와 경력기술서 PDF, DOC 파일이다.</p>
+<p>같은 <span class="nw">4개</span> 경로를 퍼센트 인코딩해서 다시 요청하니 <span class="nw">4건</span> 모두 200이었다. 크기도 정상이었고 해시도 나왔다.</p>
+<p>문제는 내 감사기가 경로를 인코딩하지 않고 요청한 데 있었다. 라이브러리가 예외를 던졌고, 나는 그 예외를 상태 코드 0으로 적은 뒤 「깨진 링크」로 셌다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-17/audit-recheck.png" alt="터미널 화면: 같은 네 개 경로를 퍼센트 인코딩해 다시 요청한 출력. 네 줄 모두 200으로 시작하고 파일 크기와 sha256 앞 12자리가 찍힌다. 이력서 PDF 두 개는 크기 123786바이트와 해시 3cb473756a5a로 같다." width="820" height="155" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>같은 <span class="nw">4개</span> 경로를 인코딩해 다시 부르면 모두 200이다. 아래 두 줄은 해시가 같다.</figcaption></figure>
+
+<p>상태 0은 두 가지 뜻을 함께 담고 있었다. 서버가 「없다」고 답한 경우와, 내가 「물어보지 못한」 경우다. 둘을 한 칸에 넣는 순간 감사는 거짓말을 시작한다.</p>
+<h2 id="초록-게이트가-공유-카드-404를-놓친-이유"><span class="num">05</span>초록 게이트가 공유 카드 404를 놓친 이유</h2>
+<p>어제 고친 결함은 반대 방향이었다. 빌드는 초록이었고 카드는 404였다.</p>
+<p><code>build_blog.py</code>의 검증 함수는 페이지의 <code>href</code>만 훑는다. 링크가 실제 파일을 가리키는지 본다. 그런데 공유 카드는 <code>&lt;meta property="og:image" content="..."&gt;</code>에 들어 있다. <code>href</code> 자리에 <code>content</code>가 들어 있다.</p>
+<p>검사 대상에 없으니 3주 동안 아무 일도 일어나지 않았다. 카드 경로 <span class="nw">6개</span>를 실제 파일명으로 고친 커밋은 어제 것이다. 오늘 감사에서 <code>og:image</code> <span class="nw">39개</span>가 처음으로 전부 200으로 확인됐다.</p>
+<h2 id="이름만-최신인-파일"><span class="num">06</span>이름만 최신인 파일</h2>
+<p>재확인 출력에서 눈에 걸린 것이 하나 더 있었다. 날짜만 다른 이력서 PDF 두 개가 같은 해시를 가졌다.</p>
+<ul>
+<li><code>이력서_20261215.pdf</code> — <span class="nw">123,786바이트</span>, sha256 <code>3cb473756a5a…</code></li>
+<li><code>이력서_20261216.pdf</code> — <span class="nw">123,786바이트</span>, 같은 해시</li>
+</ul>
+<p>이름이 하루 뒤를 가리키지만 바이트는 같다. 파일명은 최신성을 보장하지 않는다. 전수 감사가 파일 내용까지 비교하지 않으면 이 사실은 드러나지 않는다.</p>
+<p>이 사본을 지우는 일은 이 글에서 하지 않았다. 공개 주소가 걸려 있어 링크를 확인한 뒤에 손대야 한다.</p>
+<h2 id="감사에도-오탐과-미탐이-있다"><span class="num">07</span>감사에도 오탐과 미탐이 있다</h2>
+<p>오늘 감사는 오탐 <span class="nw">4건</span>을 냈다. 같은 감사는 미탐도 하나 갖고 있다. <code>src</code>와 메타 태그를 아직 검사하지 않으므로, 어제 고친 카드 404와 같은 결함이 다시 생기면 또 놓친다.</p>
+<p>고치는 일은 검사 대상을 넓히는 것에서 시작한다. <code>href</code>만 모으던 자리에 <code>src</code>와 <code>og:image</code>를 넣는다. 경로를 인코딩하고 상태 0을 별도 칸으로 분리한다.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/audit.py</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>def get(url, timeout=25):
+    try:
+        with urllib.request.urlopen(Request(url, headers=UA), timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b&quot;&quot;            # 서버가 답했다: 404·403
+    except Exception as e:
+        return &quot;unreached&quot;, str(e)    # 물어보지 못했다: 인코딩·DNS·타임아웃
+
+path = urllib.parse.quote(raw_path)   # 한글 경로는 항상 인코딩해서 부른다
+status, body = get(SITE + path)
+if status == &quot;unreached&quot;:
+    report(&quot;확인 불가&quot;, path)          # 깨진 링크로 세지 않는다
+elif status != 200:
+    report(&quot;깨짐&quot;, path)
+</code></pre></div>
+<p>이 <span class="nw">20줄</span>이 오늘의 오탐 <span class="nw">4건</span>을 <span class="nw">0건</span>으로 만든다. 「확인 불가」는 보고서에 따로 남는다. 다음 감사는 이 코드로 돌릴 생각이다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 340" role="img" aria-label="도해: 감사기의 판정 흐름. 요청 결과가 200이면 통과, 서버가 답한 404나 403이면 깨짐, 물어보지 못한 경우는 확인 불가로 나눈다. 확인 불가를 깨짐으로 세면 오탐이 되고, src와 메타 태그를 검사에서 빼면 미탐이 된다.">
+  <rect x="0" y="0" width="900" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">세 갈래로 나눠야 감사가 맞는다</text>
+
+  <rect x="26" y="76" width="180" height="70" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="116" y="102" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">요청</text>
+  <text x="116" y="124" font-size="10" fill="#475569" text-anchor="middle">경로는 인코딩해서</text>
+
+  <line x1="206" y1="111" x2="256" y2="111" stroke="#475569" stroke-width="2"/>
+  <polygon points="249,107 258,111 249,115" fill="#475569"/>
+
+  <rect x="258" y="66" width="150" height="90" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="333" y="96" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">응답 코드</text>
+  <text x="333" y="120" font-size="10" fill="#1e3a8a" text-anchor="middle">200 / 404 / 없음</text>
+  <text x="333" y="142" font-size="10" fill="#1e3a8a" text-anchor="middle">세 갈래</text>
+
+  <rect x="470" y="40" width="180" height="56" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="560" y="64" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">200 → 통과</text>
+  <text x="560" y="84" font-size="10" fill="#14532d" text-anchor="middle">39쪽</text>
+
+  <rect x="470" y="112" width="180" height="56" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="560" y="136" font-size="11" font-weight="700" fill="#7f1d1d" text-anchor="middle">404·403 → 깨짐</text>
+  <text x="560" y="156" font-size="10" fill="#7f1d1d" text-anchor="middle">서버가 답한 사실</text>
+
+  <rect x="470" y="184" width="180" height="56" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="560" y="208" font-size="11" font-weight="700" fill="#9a3412" text-anchor="middle">없음 → 확인 불가</text>
+  <text x="560" y="228" font-size="10" fill="#9a3412" text-anchor="middle">오늘 여기 4건이 숨었다</text>
+
+  <line x1="408" y1="80" x2="468" y2="68" stroke="#475569" stroke-width="1.5"/>
+  <line x1="408" y1="111" x2="468" y2="140" stroke="#475569" stroke-width="1.5"/>
+  <line x1="408" y1="142" x2="468" y2="212" stroke="#475569" stroke-width="1.5"/>
+
+  <rect x="676" y="40" width="198" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="692" y="64" font-size="11" font-weight="700" fill="#334155">검사 대상에 넣을 것</text>
+  <text x="692" y="86" font-size="10" fill="#334155">href · src · og:image</text>
+  <text x="692" y="106" font-size="10" fill="#334155">없으면 미탐이 남는다</text>
+  <text x="692" y="122" font-size="10" fill="#334155">어제 404 6건이 그 예</text>
+
+  <rect x="26" y="262" width="848" height="52" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="284" font-size="11" fill="#c9d5e1">페이지 200: 39/39 · 내부 링크 66개 · 깨진 링크 0개 · 확인 불가 4개 · og:image 실패 0개</text>
+  <text x="44" y="304" font-size="10" fill="#7d8da3">이렇게 찍히면 4건은 사라지고, 확인하지 못한 사실은 남는다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>200·404·없음을 세 갈래로 나누면 오탐이 사라지고 확인 불가가 보고서에 남는다. 검사 대상에 src와 메타 태그를 넣어야 미탐도 줄어든다.</figcaption></figure>
+
+<h2 id="오늘-잰-값"><span class="num">08</span>오늘 잰 값</h2>
+<ul>
+<li>사이트맵 URL <span class="nw">39개</span>, 상태 200 <span class="nw">39개</span></li>
+<li>내부 링크 고유 경로 <span class="nw">66개</span>, 감사기가 보고한 깨짐 <span class="nw">4건</span>, 재확인 <span class="nw">0건</span></li>
+<li><code>og:image</code> <span class="nw">39개</span> 중 200 <span class="nw">39개</span>, 어제까지 404 <span class="nw">6건</span></li>
+<li>화면 두 폭 넘침 0, h1 하나, 콘솔 오류 0</li>
+<li>이미지 <span class="nw">507개</span> 중 <code>alt</code> 없음 <span class="nw">268개</span>(확인 대기), 이력서 PDF 두 개의 해시 동일, <span class="nw">123,786바이트</span></li>
+<li><span class="nw">39쪽</span> 요청 시간 합 <span class="nw">2.4초</span>, 최느린 <span class="nw">326ms</span></li>
+</ul>
+<p>확인하지 못한 값도 남긴다. 어제 고친 카드 <span class="nw">6건</span>이 실제로 몇 번 노출됐는지는 알 수 없다. 크롤러가 없는 카드를 몇 번 요청했는지 기록이 없다.</p>
+<p>감사 결과가 <span class="nw">0건</span>으로 나오는 날이 가장 조심스러운 날이다. 오늘은 <span class="nw">4건</span>이 나와서 검사기를 고칠 수 있었다. <span class="nw">0건</span>이 나오면 고칠 것이 없다는 뜻인지, 재는 방법이 틀렸다는 뜻인지 구분되지 않는다.</p>
+<hr />
+<ul>
+<li>감사 스크립트 — <code>work/blog-audit-1217/audit.py</code> (이 글에서 처음 돌린 판)</li>
+<li>공유 카드 경로 정정 커밋 — <code>f32b946</code></li>
+<li>지난 글: 같은 파일을 두 번 채점해도 점수가 같다는 걸 어떻게 증명하나 — https://changgi.archives.ai.kr/blog/posts/deterministic-release-gate.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#전수-감사는-네-층을-따로-잰다">전수 감사는 네 층을 따로 잰다</a></li><li><a href="#39쪽이-모두-200으로-돌아왔다">39쪽이 모두 200으로 돌아왔다</a></li><li><a href="#다섯째-층은-이미지-대체-텍스트였다">다섯째 층은 이미지 대체 텍스트였다</a></li><li><a href="#4건은-검사기가-만든-고장이었다">4건은 검사기가 만든 고장이었다</a></li><li><a href="#초록-게이트가-공유-카드-404를-놓친-이유">초록 게이트가 공유 카드 404를 놓친 이유</a></li><li><a href="#이름만-최신인-파일">이름만 최신인 파일</a></li><li><a href="#감사에도-오탐과-미탐이-있다">감사에도 오탐과 미탐이 있다</a></li><li><a href="#오늘-잰-값">오늘 잰 값</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html&text=39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/pii-eval-precision-recall.html"><span>이전 글</span><b>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다</b></a><a class="next" href="../posts/claims-that-outlive-their-check.html"><span>다음 글</span><b>강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

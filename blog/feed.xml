@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:45:47 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:06:06 +0900</lastBuildDate>
+    <item>
+      <title>강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>12월 21일 특강 자료와 포털에는 「검사 417개 통과」가 적혀 있다. 오늘 같은 명령을 돌리면 526이 나온다. 약속한 숫자가 아직 맞는지 재는 검사 30개를 돌려 보고, 그 검사가 잡지 못하는 세 구멍을 찾았다.</description>
+    </item>
+    <item>
+      <title>39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>사이트맵 39쪽을 전수 감사했더니 모두 HTTP 200이었고, 공유 카드도 39개 전부 살아 있었다. 그런데 같은 실행이 깨진 링크 4개를 보고했다. 그 4건은 내 감사기가 만든 오탐이었고, 어제 고친 공유 카드 404 6건은 빌드 검사가 구조적으로 볼 수 없는 자리에 있었다.</description>
+    </item>
     <item>
       <title>개인정보를 100% 가리면 사업자번호까지 227건 지워집니다</title>
       <link>https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html</link>

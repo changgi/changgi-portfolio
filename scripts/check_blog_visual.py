@@ -37,6 +37,8 @@ PAGES = [
     ("ko-check", "/blog/posts/who-checks-the-green-check.html"),
     ("ko-pii-eval", "/blog/posts/pii-eval-precision-recall.html"),
     ("ko-toolkit", "/blog/posts/field-to-product-toolkit-catalog.html"),
+    ("ko-claims", "/blog/posts/claims-that-outlive-their-check.html"),
+    ("ko-audit", "/blog/posts/audit-found-my-checker.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -50,6 +52,8 @@ PAGES = [
     ("en-check", "/blog/en/posts/who-checks-the-green-check.html"),
     ("en-pii-eval", "/blog/en/posts/pii-eval-precision-recall.html"),
     ("en-toolkit", "/blog/en/posts/field-to-product-toolkit-catalog.html"),
+    ("en-claims", "/blog/en/posts/claims-that-outlive-their-check.html"),
+    ("en-audit", "/blog/en/posts/audit-found-my-checker.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

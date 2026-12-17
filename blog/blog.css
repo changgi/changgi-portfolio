@@ -247,9 +247,11 @@ a,button,input,summary,[role="button"]{touch-action:manipulation}
 .prose figure{margin:2em 0}
 .fig__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--paper-2)}
 .fig__scroll svg{display:block;width:100%;height:auto;min-width:0;border:0}
+.fig__scroll img{display:block;width:100%;height:auto;border:0}
 .fig__hint{display:none;margin-top:.45rem;font-size:.72rem;color:var(--faint)}
 @media (max-width:760px){
   .fig__scroll svg{min-width:720px}
+  .fig__scroll img{min-width:720px}
   .fig__hint{display:block}
   .table__scroll table{min-width:660px}
 }

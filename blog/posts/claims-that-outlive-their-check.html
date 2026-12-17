@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까 — 기록과 추론</title>
+<meta name="description" content="12월 21일 특강 자료와 포털에는 「검사 417개 통과」가 적혀 있다. 오늘 같은 명령을 돌리면 526이 나온다. 약속한 숫자가 아직 맞는지 재는 검사 30개를 돌려 보고, 그 검사가 잡지 못하는 세 구멍을 찾았다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까">
+<meta property="og:description" content="12월 21일 특강 자료와 포털에는 「검사 417개 통과」가 적혀 있다. 오늘 같은 명령을 돌리면 526이 나온다. 약속한 숫자가 아직 맞는지 재는 검사 30개를 돌려 보고, 그 검사가 잡지 못하는 세 구멍을 찾았다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/claims-drift-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="에이전트 &amp; 하네스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까">
+<meta name="twitter:description" content="12월 21일 특강 자료와 포털에는 「검사 417개 통과」가 적혀 있다. 오늘 같은 명령을 돌리면 526이 나온다. 약속한 숫자가 아직 맞는지 재는 검사 30개를 돌려 보고, 그 검사가 잡지 못하는 세 구멍을 찾았다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/claims-drift-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까", "description": "12월 21일 특강 자료와 포털에는 「검사 417개 통과」가 적혀 있다. 오늘 같은 명령을 돌리면 526이 나온다. 약속한 숫자가 아직 맞는지 재는 검사 30개를 돌려 보고, 그 검사가 잡지 못하는 세 구멍을 찾았다.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html", "image": "https://changgi.archives.ai.kr/blog/og/claims-drift-ko.png", "keywords": "Evals, 감사 추적, 회귀 검사, 수치 관리, 공공AI", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/claims-that-outlive-their-check.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>에이전트 &amp; 하네스</span>
+      </nav>
+      <h1>강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까</h1>
+      <p class="article__dek">회귀 검사는 어제 코드와 오늘 코드를 비교한다. 약속 검사는 페이지에 적은 숫자와 오늘 출력을 비교한다. 둘 사이에 총계·속도·문장 속 수치가 빠져 있다. 오늘 그 구멍을 20줄로 메워 봤고, 첫 실행이 FAIL이었다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 17일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>6분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>에이전트 &amp; 하네스</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Evals</span><span class="tagline">감사 추적</span><span class="tagline">회귀 검사</span><span class="tagline">수치 관리</span><span class="tagline">공공AI</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">강의 자료에 적어 둔 「검사 <span class="nw">417개</span> 통과」는 오늘도 맞는 숫자인가?</p>
+      <p class="brief__ans">오늘 같은 명령을 돌리면 526검사가 통과한다. 페이지의 항목별 합은 347이라 417도 재현되지 않는다. 약속 검사 <span class="nw">30개</span>는 이 총계를 재지 않았고, <span class="nw">20줄</span> 대조 스크립트가 첫 실행에서 MISMATCH를 냈다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>강의·제안서·README에 성능 수치를 적는 개발자</li><li>에이전트가 만든 문서의 근거를 확인해야 하는 검토자</li><li>공공기관에 도구를 배포하는 실무 담당</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#숫자는-코드보다-페이지에서-오래-산다"><span class="n">01</span><span>숫자는 코드보다 페이지에서 오래 산다</span></a></li><li><a href="#회귀-검사와-약속-검사는-서로-다른-질문에-답한다"><span class="n">02</span><span>회귀 검사와 약속 검사는 서로 다른 질문에 답한다</span></a></li><li><a href="#검사-30개가-실제로-잰-것"><span class="n">03</span><span>검사 <span class="nw">30개</span>가 실제로 잰 것</span></a></li><li><a href="#417은-어디에서-왔나"><span class="n">04</span><span>417은 어디에서 왔나</span></a></li><li><a href="#숫자가-새는-세-구멍"><span class="n">05</span><span>숫자가 새는 세 구멍</span></a></li><li><a href="#20줄로-대조하는-코드"><span class="n">06</span><span><span class="nw">20줄</span>로 대조하는 코드</span></a></li><li><a href="#판정-문턱을-약속에-맞추는-일"><span class="n">07</span><span>판정 문턱을 약속에 맞추는 일</span></a></li><li><a href="#오늘-확인한-것과-확인하지-못한-것"><span class="n">08</span><span>오늘 확인한 것과 확인하지 못한 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 회귀와 약속</li><li>2층 — <span class="nw">30개</span>가 잰 것</li><li>3층 — 새는 세 구멍</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 21일</span> 금융정보분석원 특강 자료에는 「검사 <span class="nw">417개</span> 통과」가 들어 있다. 오늘 아침 같은 명령을 돌렸더니 526검사가 통과했다.</p>
+<p>둘 중 어느 쪽이 틀렸는지 판정하는 코드는 없었다. 페이지에 적힌 숫자와 오늘 출력을 나란히 놓고 보는 검사가 아직 없었기 때문이다.</p>
+<p>이 글은 <code>kofiu-harness</code>에서 「약속한 숫자가 아직 맞는가」를 재는 검사 <span class="nw">30개</span>를 돌려 본 기록이다. 그 <span class="nw">30개</span>가 실제로 잰 것과, 잡지 못한 세 가지를 함께 적는다.</p>
+<h2 id="숫자는-코드보다-페이지에서-오래-산다"><span class="num">01</span>숫자는 코드보다 페이지에서 오래 산다</h2>
+<p>코드는 매일 바뀐다. 검사를 하나 추가하면 총계가 늘고, 규칙 하나를 지우면 변형 수가 줄어든다. 그런데 사람이 읽는 숫자는 다른 곳에 있다.</p>
+<ul>
+<li>강의 슬라이드의 <code>검사 417개</code></li>
+<li>포털 첫 화면의 <code>417/417</code></li>
+<li>README 와 확장 가이드의 <code>회귀 417개</code></li>
+<li>검사 스크립트 자신의 주석 첫머리</li>
+</ul>
+<p>네 곳 모두 코드가 아니다. 그래서 코드가 바뀌어도 아무 테스트도 실패하지 않는다. 실패해야 할 대상이 코드 밖에 있다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 왼쪽은 어제 코드와 오늘 코드를 비교하는 회귀 검사 526개, 오른쪽은 페이지에 적힌 숫자와 오늘 출력을 비교하는 약속 검사 30개다. 두 비교 사이에 있는 총계·속도·문장 속 수치는 어느 쪽도 재지 않아 점선 상자로 남는다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">두 검사는 서로 다른 두 쌍을 비교한다</text>
+
+  <rect x="26" y="58" width="250" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="42" y="84" font-size="12" font-weight="700" fill="#1e293b">회귀 검사 · 526개</text>
+  <text x="42" y="106" font-size="11" fill="#475569">어제 되던 것이 오늘도 되는가</text>
+
+  <rect x="26" y="140" width="118" height="52" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="85" y="162" font-size="11" fill="#1e3a8a" text-anchor="middle">어제의 코드</text>
+  <text x="85" y="180" font-size="11" fill="#1e3a8a" text-anchor="middle">출력</text>
+
+  <rect x="158" y="140" width="118" height="52" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="217" y="162" font-size="11" fill="#1e3a8a" text-anchor="middle">오늘의 코드</text>
+  <text x="217" y="180" font-size="11" fill="#1e3a8a" text-anchor="middle">출력</text>
+
+  <line x1="146" y1="166" x2="156" y2="166" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="85" y="212" font-size="10" fill="#475569">같은가? → 같으면 통과</text>
+
+  <rect x="624" y="58" width="250" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="640" y="84" font-size="12" font-weight="700" fill="#1e293b">약속 검사 · 30개</text>
+  <text x="640" y="106" font-size="11" fill="#475569">적어 둔 숫자가 지금도 맞는가</text>
+
+  <rect x="624" y="140" width="118" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="683" y="162" font-size="11" fill="#9a3412" text-anchor="middle">페이지의 숫자</text>
+  <text x="683" y="180" font-size="11" fill="#9a3412" text-anchor="middle">417</text>
+
+  <rect x="756" y="140" width="118" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="815" y="162" font-size="11" fill="#9a3412" text-anchor="middle">오늘의 출력</text>
+  <text x="815" y="180" font-size="11" fill="#9a3412" text-anchor="middle">526</text>
+
+  <line x1="744" y1="166" x2="754" y2="166" stroke="#c2410c" stroke-width="2"/>
+  <text x="683" y="212" font-size="10" fill="#475569">같은가? → 30개는 526을 안 잰다</text>
+
+  <rect x="300" y="244" width="300" height="120" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="6 4"/>
+  <text x="450" y="272" font-size="12" font-weight="700" fill="#7f1d1d" text-anchor="middle">점선 안쪽은 비어 있다</text>
+  <text x="450" y="298" font-size="11" fill="#7f1d1d" text-anchor="middle">총계 417 → 526</text>
+  <text x="450" y="320" font-size="11" fill="#7f1d1d" text-anchor="middle">속도 2.6초 → 5.1초</text>
+  <text x="450" y="342" font-size="11" fill="#7f1d1d" text-anchor="middle">문장 속 수치(52→23 등)</text>
+
+  <line x1="276" y1="150" x2="300" y2="290" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="624" y1="150" x2="600" y2="290" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>회귀 검사는 코드와 코드를 비교하고, 약속 검사는 페이지와 출력을 비교한다. 두 비교 사이에 총계·속도·문장 속 수치가 빠져 있다.</figcaption></figure>
+
+<h2 id="회귀-검사와-약속-검사는-서로-다른-질문에-답한다"><span class="num">02</span>회귀 검사와 약속 검사는 서로 다른 질문에 답한다</h2>
+<p>같은 저장소에 두 종류의 검사가 있고, 이름이 비슷해서 자주 섞인다. 오늘의 결과를 나란히 두면 차이가 선명하다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>회귀 검사 <code>run_all_tests.py</code></th>
+<th>약속 검사 <code>verify_brief_integrity.py</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>질문</td>
+<td>어제 되던 것이 오늘도 되는가</td>
+<td>적어 둔 숫자가 지금도 맞는가</td>
+</tr>
+<tr>
+<td>비교 대상</td>
+<td>어제 출력과 오늘 출력</td>
+<td>페이지의 문장과 오늘 출력</td>
+</tr>
+<tr>
+<td>오늘 결과</td>
+<td>526검사 통과</td>
+<td>30검사 통과</td>
+</tr>
+<tr>
+<td>실패하면</td>
+<td>방금 고친 코드가 의심된다</td>
+<td>지난달에 쓴 문장이 의심된다</td>
+</tr>
+<tr>
+<td>검사 항목을 늘리면</td>
+<td>총계가 는다</td>
+<td>검사 정의를 다시 써야 한다</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>마지막 줄이 함정이다. 회귀 검사는 항목을 늘리면 총계가 늘어난다. 약속 검사는 항목이 아니라 「문장이 참인가」를 보므로, 항목을 늘려도 총계 약속은 그대로다.</p>
+<h2 id="검사-30개가-실제로-잰-것"><span class="num">03</span>검사 <span class="nw">30개</span>가 실제로 잰 것</h2>
+<p><code>verify_brief_integrity.py</code>는 특강에서 말하는 다섯 묶음을 실물로 확인한다. 오늘 오전 실행 결과는 30검사 전부 통과였다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-17/brief-integrity.png" alt="터미널 화면: kofiu-harness의 verify_brief_integrity.py 실행 출력. 규칙 16개 변형, 법령 7종, 조문 63개, 3기관 프리셋 52건에서 23경보, 마스킹 8건에서 5쌍, 통과 30 실패 0이 보인다." width="820" height="1029" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>2026-12-17 오전 실행한 실제 출력. 마지막 줄이 `통과 30 / 실패 0 (총 30검사)`다.</figcaption></figure>
+
+<p>검사가 잰 값은 다음과 같다.</p>
+<ul>
+<li>규칙 <span class="nw">13개</span> 번호(R1~R13), 변형 <span class="nw">16개</span>, 임계값 <span class="nw">32개</span>, CTR 기준 <span class="nw">1,000만원</span></li>
+<li>모든 규칙에 근거 조문과 대응 절차가 붙어 있는지 — 누락 <span class="nw">0건</span></li>
+<li>법령 <span class="nw">7종</span>, 조문 <span class="nw">63개</span>(법 45 + 시행령·규정 18), 원문 인용 <span class="nw">13건</span>, 빠른 조회 17키</li>
+<li>기관 프리셋 <span class="nw">3종</span> — 금융정보분석원 <span class="nw">52건</span>→23경보(위험도 100), 관세청 <span class="nw">9건</span>→3경보(24), 공정위 <span class="nw">10건</span>→3경보(28)</li>
+<li>경보마다 근거 조문이 연결됐는지 — 23/23, 3/3, 3/3</li>
+<li>마스킹 <span class="nw">8건</span>(성명 3·계좌 5), 가명 5쌍, 원문 잔존 <span class="nw">0건</span>, 역복원 <span class="nw">1건</span> 동작</li>
+<li>브라우저 자산이 포털과 같은 MD5인지, Windows·macOS 실행기가 있는지, 콘솔 UTF-8 고정인지</li>
+</ul>
+<p>문제는 판정 문턱이다. 출력에 이렇게 찍힌다.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>✓ 법령·시행령 조문 60개 이상(문서 표기 63조문)  — 법 45 + 시행령·규정 18 = 63조문
+</code></pre></div>
+<p>검사는 <code>60개 이상</code>을 본다. 조문이 63에서 61로 줄어도 통과한다. 약속한 숫자는 63인데, 검사가 지키는 숫자는 60이다. 조문 두 개가 사라지는 동안 아무 검사도 울지 않는다.</p>
+<h2 id="417은-어디에서-왔나"><span class="num">04</span>417은 어디에서 왔나</h2>
+<p>오늘 오전 9시 <span class="nw">30분</span>, 라이브 포털 <code>kofiu.archives.ai.kr/harness/</code>는 HTTP 200으로 열렸고 <code>417/417</code>을 두 번 보여 줬다. 저장소 쪽 출처는 네 곳이다.</p>
+<ul>
+<li><code>417/417</code> — <code>portal/index.html</code> 547행과 572행</li>
+<li><code>portal/lecture_deck.html</code> 2885행 — <code>검사 417개</code>, 2907행 — <code>417개 검사</code></li>
+<li><code>portal/docs-EXTENDING_FOR_YOUR_AGENCY.html</code> 474행 — 항목별 내역</li>
+<li><code>scripts/verify_brief_integrity.py</code> 5행·7행 — 검사기 자신의 주석</li>
+</ul>
+<p>474행의 내역을 더하면 46 + 41 + 37 + 20 + 121 + 46 + 36 = 347이다. 오늘 출력의 총계는 526이다. 세 숫자가 모두 다르다.</p>
+<p>어느 쪽도 거짓말은 아니다. 페이지는 어느 시점의 총계를 적어 둔 것이고, 코드는 그 뒤로 자랐다. 다만 그 사이에 아무도 다시 세지 않았다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-17/run-all-tests.png" alt="터미널 화면: run_all_tests.py 마지막 12줄. 합성 거래 50,000건 처리에 5.14초가 걸려 9,719건/초였고, 전체 통과 총계는 46+41+37+28+121+46+51+47+17+14+78=526 검사다." width="820" height="301" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>같은 날 두 번 돌린 출력의 끝. 총계 526과 <span class="nw">5만 건</span> 처리 <span class="nw">5.14초</span>가 함께 찍힌다.</figcaption></figure>
+
+<h2 id="숫자가-새는-세-구멍"><span class="num">05</span>숫자가 새는 세 구멍</h2>
+<p>첫째 구멍은 총계다. 페이지에 적힌 값과 오늘 출력을 비교하는 코드가 없다.</p>
+<p>둘째 구멍은 속도다. 슬라이드는 <span class="nw">5만 건</span> 합성 거래를 <span class="nw">2.6초</span>라고 적고, <span class="nw">6개</span> 기관 <span class="nw">52건</span>을 <span class="nw">0.31초</span>라고 적는다. 오늘 이 기기에서 <span class="nw">5만 건</span>은 <span class="nw">5.14초</span>(<span class="nw">9,719건</span>/초)와 <span class="nw">5.17초</span>(<span class="nw">9,663건</span>/초)였다.</p>
+<p>측정 조건이 같은지 확인할 수 없어서 <span class="nw">2.6초</span>가 틀렸다고 말할 수는 없다. 확실한 것은 어느 검사도 이 숫자를 재지 않는다는 점이다.</p>
+<p>셋째 구멍은 문장 속 수치다. 「<span class="nw">52건</span> → 23경보」는 검사가 잰다. 「<span class="nw">0.31초</span>」는 안 잰다. 같은 문장 안에서 한 수치는 지켜지고 다른 수치는 방치된다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 표기값을 측정값에서 만드는 순서. 검사를 실행해 총계를 파싱하고, claims.json 한 곳에 적고, 페이지를 빌드할 때 그 값을 주입하며, 커밋 전 검사가 표기값과 측정값을 비교해 다르면 실패한다. 아래쪽에 오늘 20줄 대조 스크립트의 첫 실행 결과 MISMATCH 417 대 526이 적힌다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">표기값을 측정값에서 만들면 새지 않는다</text>
+
+  <rect x="26" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="101" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">1. 검사 실행</text>
+  <text x="101" y="112" font-size="10" fill="#475569" text-anchor="middle">run_all_tests.py</text>
+  <text x="101" y="130" font-size="10" fill="#475569" text-anchor="middle">총계 526</text>
+
+  <rect x="206" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="281" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">2. 한 곳에 적기</text>
+  <text x="281" y="112" font-size="10" fill="#475569" text-anchor="middle">claims.json</text>
+  <text x="281" y="130" font-size="10" fill="#475569" text-anchor="middle">tests: 526</text>
+
+  <rect x="386" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="461" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">3. 페이지 주입</text>
+  <text x="461" y="112" font-size="10" fill="#475569" text-anchor="middle">빌드가 숫자를 넣는다</text>
+  <text x="461" y="130" font-size="10" fill="#475569" text-anchor="middle">손으로 안 쓴다</text>
+
+  <rect x="566" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="641" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">4. 커밋 전 대조</text>
+  <text x="641" y="112" font-size="10" fill="#475569" text-anchor="middle">표기 == 측정</text>
+  <text x="641" y="130" font-size="10" fill="#475569" text-anchor="middle">아니면 exit 1</text>
+
+  <line x1="176" y1="104" x2="204" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="197,100 206,104 197,108" fill="#475569"/>
+  <line x1="356" y1="104" x2="384" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="377,100 386,104 377,108" fill="#475569"/>
+  <line x1="536" y1="104" x2="564" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="557,100 566,104 557,108" fill="#475569"/>
+
+  <rect x="716" y="66" width="158" height="76" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="795" y="92" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">5. 페이지</text>
+  <text x="795" y="112" font-size="10" fill="#14532d" text-anchor="middle">검사 526개</text>
+  <text x="795" y="130" font-size="10" fill="#14532d" text-anchor="middle">강의·포털·README</text>
+  <line x1="716" y1="104" x2="708" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="716,100 707,104 716,108" fill="#475569"/>
+
+  <rect x="26" y="176" width="848" height="88" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="202" font-size="11" fill="#c9d5e1">$ python3 claims_check.py run-all-tests.txt portal/index.html</text>
+  <text x="44" y="224" font-size="11" fill="#c9d5e1">measured  526   (run_all_tests 출력의 총계)</text>
+  <text x="44" y="246" font-size="11" fill="#ff7b72">MISMATCH — 페이지를 고치거나, 약속을 코드에서 만든다</text>
+
+  <rect x="26" y="286" width="848" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="44" y="308" font-size="11" fill="#9a3412">417을 손으로 고치면 다음에 또 낡는다. 숫자를 만드는 곳을 하나로 두고, 페이지는 그것을 읽는다.</text>
+  <text x="44" y="328" font-size="11" fill="#9a3412">이 글에서 그 배선은 제안까지다. 저장소에는 아직 커밋하지 않았다.</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>표기값을 측정값에서 주입하고, 커밋 전에 두 값을 대조한다. 오늘 <span class="nw">20줄</span> 대조 스크립트의 첫 실행은 MISMATCH였다.</figcaption></figure>
+
+<h2 id="20줄로-대조하는-코드"><span class="num">06</span><span class="nw">20줄</span>로 대조하는 코드</h2>
+<p>글에 실을 수 있는 크기로 대조 스크립트를 만들었다. 페이지에서 「검사」 문맥에 붙은 <code>N/N</code>만 골라 오늘 총계와 비교한다.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/claims_check.py</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>import re, sys
+
+out = open(sys.argv[1], encoding=&quot;utf-8&quot;).read()
+page = open(sys.argv[2], encoding=&quot;utf-8&quot;).read()
+
+measured = int(re.search(r&quot;=\s*([\d,]+)\s*검사&quot;, out).group(1).replace(&quot;,&quot;, &quot;&quot;))
+
+claimed = set()
+for m in re.finditer(r&quot;(\d[\d,]*)\s*/\s*\1&quot;, page):
+    ctx = page[max(0, m.start() - 60): m.end() + 30]
+    if &quot;검사&quot; in ctx or &quot;테스트&quot; in ctx or &quot;회귀&quot; in ctx:
+        claimed.add(int(m.group(1).replace(&quot;,&quot;, &quot;&quot;)))
+
+print(f&quot;measured  {measured}&quot;)
+print(f&quot;claimed   {sorted(claimed)}&quot;)
+ok = sorted(claimed) == [measured]
+sys.exit(0 if ok else 1)
+</code></pre></div>
+<p>첫 실행에서 <code>measured 526</code>, <code>claimed [417]</code>, <code>MISMATCH</code>, 종료코드 1이 나왔다. 3주 전에 쓴 문장이 오늘 처음으로 실패한 셈이다.</p>
+<p>이 스크립트는 페이지를 고치지 않는다. 고칠 곳을 알려 줄 뿐이다. 417을 526으로 바꾸는 일은 배포본 동기화와 강의 자료 수정을 거쳐야 하므로 이 글에서는 손대지 않았다.</p>
+<h2 id="판정-문턱을-약속에-맞추는-일"><span class="num">07</span>판정 문턱을 약속에 맞추는 일</h2>
+<p><code>60개 이상</code> 같은 문턱은 검사를 느슨하게 만든다. 약속이 63이라면 문턱도 63이어야 한다. 62로 줄면 조문 하나가 사라진 것을 잡아야 한다.</p>
+<p>느슨한 문턱을 쓰는 이유는 분명하다. 조문을 하나 추가할 때마다 검사를 고치기 싫어서다. 그래서 문턱을 <code>claims.json</code> 에서 읽게 한다. 약속이 바뀌면 그 파일 한 줄만 고친다.</p>
+<ul>
+<li>검사는 <code>claims.json</code> 의 값을 읽는다</li>
+<li>페이지도 같은 값을 읽는다</li>
+<li>둘 중 하나만 바뀌면 커밋 전 대조가 실패한다</li>
+</ul>
+<h2 id="오늘-확인한-것과-확인하지-못한-것"><span class="num">08</span>오늘 확인한 것과 확인하지 못한 것</h2>
+<p>확인한 값은 모두 오늘 실행한 출력에서 가져왔다.</p>
+<ul>
+<li>약속 검사 30/30 통과, 회귀 검사 526/526 통과</li>
+<li><span class="nw">50,000건</span> 처리 <span class="nw">5.14초</span>와 <span class="nw">5.17초</span>(두 번 측정), <span class="nw">9,663~9,719건</span>/초</li>
+<li>라이브 포털의 <code>417/417</code> 표기, 저장소 네 곳의 표기 위치</li>
+<li>페이지 항목별 합 347, 출력 총계 526, 표기 417</li>
+</ul>
+<p>확인하지 못한 값도 적는다.</p>
+<ul>
+<li>417이 어느 시점의 총계였는지 — 그때의 출력을 보관하지 않았다</li>
+<li><span class="nw">2.6초</span>와 <span class="nw">0.31초</span>의 측정 조건 — 기기·데이터·버전 기록이 없다</li>
+<li>다른 기관 배포본의 표기 — 이 글에서는 저장소 사본만 확인했다</li>
+</ul>
+<p>숫자를 지키는 일은 검사를 늘리는 일과 다르다. 검사는 코드를 지키고, 약속은 문장을 지킨다. 문장을 지키려면 문장과 출력을 같은 자리에 놓고 비교해야 한다.</p>
+<hr />
+<ul>
+<li>kofiu-harness — https://github.com/changgi/kofiu-harness</li>
+<li>라이브 포털 — https://kofiu.archives.ai.kr/harness/</li>
+<li>마스킹 벤치마크(정밀도·재현율) 글 — https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#숫자는-코드보다-페이지에서-오래-산다">숫자는 코드보다 페이지에서 오래 산다</a></li><li><a href="#회귀-검사와-약속-검사는-서로-다른-질문에-답한다">회귀 검사와 약속 검사는 서로 다른 질문에 답한다</a></li><li><a href="#검사-30개가-실제로-잰-것">검사 30개가 실제로 잰 것</a></li><li><a href="#417은-어디에서-왔나">417은 어디에서 왔나</a></li><li><a href="#숫자가-새는-세-구멍">숫자가 새는 세 구멍</a></li><li><a href="#20줄로-대조하는-코드">20줄로 대조하는 코드</a></li><li><a href="#판정-문턱을-약속에-맞추는-일">판정 문턱을 약속에 맞추는 일</a></li><li><a href="#오늘-확인한-것과-확인하지-못한-것">오늘 확인한 것과 확인하지 못한 것</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html&text=강의에 적은 「검사 417개」를 오늘 다시 돌리면 몇 개일까" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/audit-found-my-checker.html"><span>이전 글</span><b>39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

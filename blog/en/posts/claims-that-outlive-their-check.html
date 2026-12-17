@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Slide Says 417 Tests Pass. How Many Pass Today? — Records & Reasoning</title>
+<meta name="description" content="A lecture deck and a live portal both say 417 tests pass in kofiu-harness. This morning the same command printed 526. Thirty integrity checks guard the numbers we promise, and none of them counted this one. A 20-line comparison script failed on its first run.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Slide Says 417 Tests Pass. How Many Pass Today?">
+<meta property="og:description" content="A lecture deck and a live portal both say 417 tests pass in kofiu-harness. This morning the same command printed 526. Thirty integrity checks guard the numbers we promise, and none of them counted this one. A 20-line comparison script failed on its first run.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/claims-drift-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Slide Says 417 Tests Pass. How Many Pass Today?">
+<meta name="twitter:description" content="A lecture deck and a live portal both say 417 tests pass in kofiu-harness. This morning the same command printed 526. Thirty integrity checks guard the numbers we promise, and none of them counted this one. A 20-line comparison script failed on its first run.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/claims-drift-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Slide Says 417 Tests Pass. How Many Pass Today?", "description": "A lecture deck and a live portal both say 417 tests pass in kofiu-harness. This morning the same command printed 526. Thirty integrity checks guard the numbers we promise, and none of them counted this one. A 20-line comparison script failed on its first run.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html", "image": "https://changgi.archives.ai.kr/blog/og/claims-drift-en.png", "keywords": "Evals, Auditability, Regression, Docs, PublicSectorAI", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/claims-that-outlive-their-check.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>The Slide Says 417 Tests Pass. How Many Pass Today?</h1>
+      <p class="article__dek">Regression suites compare yesterday&#x27;s code with today&#x27;s. Claim checks compare a sentence on a page with today&#x27;s output. Between those two comparisons sit totals, timings and in-line figures that no test reads. Here is what filling that gap looked like.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 17, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>7 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Evals</span><span class="tagline">Auditability</span><span class="tagline">Regression</span><span class="tagline">Docs</span><span class="tagline">PublicSectorAI</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Is the figure 「417 tests pass」 on our lecture deck still true today?</p>
+      <p class="brief__ans">The same command printed 526 passing checks this morning. The itemized list on the page sums to 347, so 417 is not reproducible either. A 20-line comparison script reported MISMATCH on its first run.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers who publish performance numbers in decks and READMEs</li><li>Reviewers verifying claims inside AI-generated documents</li><li>Teams shipping tools into public-sector environments</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#numbers-age-on-pages-not-in-code"><span class="n">01</span><span>Numbers age on pages, not in code</span></a></li><li><a href="#regression-and-claim-checks-answer-different-questions"><span class="n">02</span><span>Regression and claim checks answer different questions</span></a></li><li><a href="#what-thirty-checks-actually-read"><span class="n">03</span><span>What thirty checks actually read</span></a></li><li><a href="#where-417-came-from"><span class="n">04</span><span>Where 417 came from</span></a></li><li><a href="#three-leaks"><span class="n">05</span><span>Three leaks</span></a></li><li><a href="#twenty-lines-that-compare"><span class="n">06</span><span>Twenty lines that compare</span></a></li><li><a href="#thresholds-should-match-promises"><span class="n">07</span><span>Thresholds should match promises</span></a></li><li><a href="#verified-today-and-not"><span class="n">08</span><span>Verified today, and not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — Regression vs claim</li><li>L2 — What 30 checks read</li><li>L3 — Three leaks</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">The lecture deck for the December 21 session carries the line &ldquo;417 tests pass&rdquo;. This morning the same command printed 526 passing checks.</p>
+<p>No code decided which number was wrong. Nothing compared the figure on the page with the output of the run, so the drift had no way to fail.</p>
+<p>This note records what happened when we ran the thirty claim-integrity checks in <code>kofiu-harness</code>, what they actually read, and the three leaks they leave open.</p>
+<h2 id="numbers-age-on-pages-not-in-code"><span class="num">01</span>Numbers age on pages, not in code</h2>
+<p>Code moves daily. Adding a check raises the total, deleting a rule lowers the variant count. The numbers people read live somewhere else.</p>
+<ul>
+<li><code>417 tests</code> on a lecture slide</li>
+<li><code>417/417</code> on the portal&rsquo;s first screen</li>
+<li><code>417 regression checks</code> in the README and the extension guide</li>
+<li><code>417</code> in the first comment block of the checker script itself</li>
+</ul>
+<p>None of those four is code. A code change cannot break them, because the thing that should break sits outside the build.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: on the left, 526 regression checks compare yesterday's code with today's code. On the right, 30 claim checks compare a number written on a page with today's output. Between them, a dashed box holds the totals, timings and in-line figures that neither side reads.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Two suites compare two different pairs</text>
+
+  <rect x="26" y="58" width="250" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="42" y="84" font-size="12" font-weight="700" fill="#1e293b">Regression · 526 checks</text>
+  <text x="42" y="106" font-size="11" fill="#475569">Does yesterday's behaviour hold?</text>
+
+  <rect x="26" y="140" width="118" height="52" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="85" y="164" font-size="11" fill="#1e3a8a" text-anchor="middle">Code from</text>
+  <text x="85" y="181" font-size="11" fill="#1e3a8a" text-anchor="middle">yesterday</text>
+
+  <rect x="158" y="140" width="118" height="52" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="217" y="164" font-size="11" fill="#1e3a8a" text-anchor="middle">Code from</text>
+  <text x="217" y="181" font-size="11" fill="#1e3a8a" text-anchor="middle">today</text>
+
+  <line x1="146" y1="166" x2="156" y2="166" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="85" y="212" font-size="10" fill="#475569">Same? Pass if yes</text>
+
+  <rect x="624" y="58" width="250" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="640" y="84" font-size="12" font-weight="700" fill="#1e293b">Claim checks · 30</text>
+  <text x="640" y="106" font-size="11" fill="#475569">Is the written figure still true?</text>
+
+  <rect x="624" y="140" width="118" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="683" y="164" font-size="11" fill="#9a3412" text-anchor="middle">Figure on</text>
+  <text x="683" y="181" font-size="11" fill="#9a3412" text-anchor="middle">the page: 417</text>
+
+  <rect x="756" y="140" width="118" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="815" y="164" font-size="11" fill="#9a3412" text-anchor="middle">Output from</text>
+  <text x="815" y="181" font-size="11" fill="#9a3412" text-anchor="middle">today: 526</text>
+
+  <line x1="744" y1="166" x2="754" y2="166" stroke="#c2410c" stroke-width="2"/>
+  <text x="683" y="212" font-size="10" fill="#475569">Same? None of the 30 reads 526</text>
+
+  <rect x="300" y="244" width="300" height="120" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="6 4"/>
+  <text x="450" y="272" font-size="12" font-weight="700" fill="#7f1d1d" text-anchor="middle">Empty in both directions</text>
+  <text x="450" y="298" font-size="11" fill="#7f1d1d" text-anchor="middle">Total: 417 to 526</text>
+  <text x="450" y="320" font-size="11" fill="#7f1d1d" text-anchor="middle">Speed: 2.6s to 5.1s</text>
+  <text x="450" y="342" font-size="11" fill="#7f1d1d" text-anchor="middle">In-line figures (52 to 23 alerts)</text>
+
+  <line x1="276" y1="150" x2="300" y2="290" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="624" y1="150" x2="600" y2="290" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Regression compares code with code; claim checks compare a page with output. The totals, timings and in-line figures sit outside both comparisons.</figcaption></figure>
+
+<h2 id="regression-and-claim-checks-answer-different-questions"><span class="num">02</span>Regression and claim checks answer different questions</h2>
+<p>Both suites live in one repository, and their names invite confusion. Laid side by side, the difference is clear.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Regression <code>run_all_tests.py</code></th>
+<th>Claim check <code>verify_brief_integrity.py</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Does yesterday&rsquo;s behaviour hold?</td>
+<td>Is the written figure still true?</td>
+</tr>
+<tr>
+<td>Compares</td>
+<td>Yesterday&rsquo;s output with today&rsquo;s</td>
+<td>A sentence on a page with today&rsquo;s output</td>
+</tr>
+<tr>
+<td>Today</td>
+<td>526 checks passed</td>
+<td>30 checks passed</td>
+</tr>
+<tr>
+<td>A failure points at</td>
+<td>Code we just changed</td>
+<td>A sentence written last month</td>
+</tr>
+<tr>
+<td>Adding a check</td>
+<td>Raises the total</td>
+<td>Requires rewording the promise</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The last row hides the trap. A regression suite grows its total whenever someone adds coverage. A claim check compares meaning, so adding coverage leaves the promised total untouched.</p>
+<h2 id="what-thirty-checks-actually-read"><span class="num">03</span>What thirty checks actually read</h2>
+<p><code>verify_brief_integrity.py</code> verifies the five blocks the lecture promises. This morning all thirty checks passed.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-17/brief-integrity.png" alt="Terminal capture: output of verify_brief_integrity.py in kofiu-harness, listing 16 rule variants, 7 statutes, 63 articles, an agency preset running 52 records to 23 alerts, 8 masked rows mapped to 5 pseudonyms, and a final line reading 30 passed with 0 failed." width="820" height="1029" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Actual output from the morning of 17 December 2026. The tool prints in Korean; the closing line reads 30 passed, 0 failed, 30 checks total.</figcaption></figure>
+
+<p>The measured values:</p>
+<ul>
+<li>13 numbered rules (R1 to R13), 16 variants, 32 thresholds, a cash-transaction threshold of 10,000,000 won</li>
+<li>Every rule carries a cited provision and a matching procedure — zero missing</li>
+<li>7 statutes, 63 articles (45 in the acts, 18 in decrees and regulations), 13 verbatim quotations, 17 quick-lookup keys</li>
+<li>Three agency presets: the financial intelligence unit maps 52 records to 23 alerts at risk 100, customs maps 9 to 3 at 24, the fair trade commission maps 10 to 3 at 28</li>
+<li>Every alert links to a cited provision — 23/23, 3/3 and 3/3</li>
+<li>Masking over 8 records (3 names, 5 accounts) produces 5 pseudonyms, zero residual text and one working reverse lookup</li>
+<li>Browser assets match the portal by MD5, launchers exist for Windows and macOS, and the Windows console is pinned to UTF-8</li>
+</ul>
+<p>The weakness is in the pass threshold, printed openly in the output.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>✓ Law and decree articles: at least 60 (page states 63 articles) — 45 acts + 18 decrees = 63 articles
+</code></pre></div>
+<p>The check reads &ldquo;at least 60&rdquo;. If the knowledge base drops from 63 articles to 61, the check stays green. The page promises 63; the check guards 60. Two articles can vanish without a single test noticing.</p>
+<h2 id="where-417-came-from"><span class="num">04</span>Where 417 came from</h2>
+<p>At <span class="nw">09:30</span> this morning the live portal at <code>kofiu.archives.ai.kr/harness/</code> returned HTTP 200 and displayed <code>417/417</code> twice. In the repository the figure appears in four places.</p>
+<ul>
+<li><code>417/417</code> in <code>portal/index.html</code>, at lines 547 and 572</li>
+<li><code>portal/lecture_deck.html</code>, line 2885 — 417 tests, line 2907 — 417 checks</li>
+<li><code>portal/docs-EXTENDING_FOR_YOUR_AGENCY.html</code>, line 474 — the itemized breakdown</li>
+<li><code>scripts/verify_brief_integrity.py</code>, lines 5 and 7 — the checker&rsquo;s own header</li>
+</ul>
+<p>Add the breakdown on line 474 and you get 46 + 41 + 37 + 20 + 121 + 46 + 36 = 347. Today&rsquo;s output totals 526. Three different totals describe the same system.</p>
+<p>None of them is a lie. The page recorded a total at some earlier point and the code kept growing. In between, nobody recounted.</p>
+<p>The shape of the growth explains the gap. The page lists seven blocks. Today&rsquo;s run reports eleven: 46, 41, 37, 28, 121, 46, 51, 47, 17, 14 and 78 checks, in that order. Six of those totals have no matching item on the page, and two page items (20 and 36) appear nowhere in today&rsquo;s output under the same description. Nothing on either side records the mapping, so a reader comparing 417 with 526 cannot tell which block moved.</p>
+<p>That matters more in a public-sector setting than in a personal project. A figure on a slide becomes a promise to a room of practitioners, and some of them will install the tool and run the command themselves. When their total differs from the slide, the slide loses authority for every other number in the deck, including the ones that are still exact.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-17/run-all-tests.png" alt="Terminal capture: the final twelve lines of run_all_tests.py. A benchmark of 50,000 synthetic transactions finished in 5.14 seconds at 9,719 rows per second, and the last line sums eleven sections to 526 passing checks." width="820" height="301" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The tail of a run from the same morning: a total of 526, alongside 5.14 seconds for 50,000 rows.</figcaption></figure>
+
+<h2 id="three-leaks"><span class="num">05</span>Three leaks</h2>
+<p>The first leak is the total. Nothing compares the number on the page with the number the run prints.</p>
+<p>The second leak is timing. The slide states 2.6 seconds for 50,000 synthetic transactions and 0.31 seconds for 52 records across six agencies. On this machine today, 50,000 rows took 5.14 seconds (9,719 rows per second) and, on a second run, 5.17 seconds (9,663 rows per second).</p>
+<p>Without matching measurement conditions we cannot call 2.6 seconds wrong. What is certain: no check reads that number.</p>
+<p>The third leak is the figure inside a sentence. &ldquo;52 records to 23 alerts&rdquo; is measured. &ldquo;0.31 seconds&rdquo; is not. One sentence holds a guarded number and an unguarded one.</p>
+<p>A fourth leak hides in version strings. The extension guide names kofiu-harness v1.5 in one paragraph and v1.2.0 in its footer, on the same page. Neither refers to the commit that produced today&rsquo;s output, so a reader cannot place either figure on a timeline.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: a five-step loop where a run produces a total, the total is written to one claims file, the build injects it into pages, a pre-commit comparison fails on mismatch, and the page displays the injected number. Below it, a terminal block shows measured 526 against claimed 417 and a MISMATCH result.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Generate the figure from the run, then compare</text>
+
+  <rect x="26" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="101" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">1. Run checks</text>
+  <text x="101" y="112" font-size="10" fill="#475569" text-anchor="middle">run_all_tests.py</text>
+  <text x="101" y="130" font-size="10" fill="#475569" text-anchor="middle">total 526</text>
+
+  <rect x="206" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="281" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">2. One source</text>
+  <text x="281" y="112" font-size="10" fill="#475569" text-anchor="middle">claims.json</text>
+  <text x="281" y="130" font-size="10" fill="#475569" text-anchor="middle">tests: 526</text>
+
+  <rect x="386" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="461" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">3. Inject</text>
+  <text x="461" y="112" font-size="10" fill="#475569" text-anchor="middle">the build writes it</text>
+  <text x="461" y="130" font-size="10" fill="#475569" text-anchor="middle">nobody types it</text>
+
+  <rect x="566" y="66" width="150" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="641" y="92" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">4. Compare</text>
+  <text x="641" y="112" font-size="10" fill="#475569" text-anchor="middle">claimed vs measured</text>
+  <text x="641" y="130" font-size="10" fill="#475569" text-anchor="middle">mismatch exits 1</text>
+
+  <line x1="176" y1="104" x2="204" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="197,100 206,104 197,108" fill="#475569"/>
+  <line x1="356" y1="104" x2="384" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="377,100 386,104 377,108" fill="#475569"/>
+  <line x1="536" y1="104" x2="564" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="557,100 566,104 557,108" fill="#475569"/>
+
+  <rect x="716" y="66" width="158" height="76" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="795" y="92" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">5. Pages</text>
+  <text x="795" y="112" font-size="10" fill="#14532d" text-anchor="middle">526 checks</text>
+  <text x="795" y="130" font-size="10" fill="#14532d" text-anchor="middle">deck, portal, README</text>
+  <line x1="716" y1="104" x2="708" y2="104" stroke="#475569" stroke-width="2"/>
+  <polygon points="716,100 707,104 716,108" fill="#475569"/>
+
+  <rect x="26" y="176" width="848" height="88" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="202" font-size="11" fill="#c9d5e1">$ python3 claims_check.py run-all-tests.txt portal/index.html</text>
+  <text x="44" y="224" font-size="11" fill="#c9d5e1">measured  526   (total from run_all_tests output)</text>
+  <text x="44" y="246" font-size="11" fill="#ff7b72">MISMATCH — fix the page, or generate the promise from code</text>
+
+  <rect x="26" y="286" width="848" height="52" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="44" y="308" font-size="11" fill="#9a3412">Editing 417 by hand ages the same way. Keep one place that produces the number and let pages read it.</text>
+  <text x="44" y="328" font-size="11" fill="#9a3412">The wiring in this post stops at a proposal; it is not committed to the repository yet.</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Generate the figure from the run and compare before committing. The 20-line script reported MISMATCH on its first run.</figcaption></figure>
+
+<h2 id="twenty-lines-that-compare"><span class="num">06</span>Twenty lines that compare</h2>
+<p>A comparison script small enough to print in a post reads the total from the run and the headline <code>N/N</code> figure from the page.</p>
+<div class="code"><div class="code__bar"><span class="fname">scripts/claims_check.py</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>import re, sys
+
+run = open(sys.argv[1], encoding=&quot;utf-8&quot;).read()
+page = open(sys.argv[2], encoding=&quot;utf-8&quot;).read()
+
+measured = int(re.search(r&quot;=\s*([\d,]+)\s*&quot;, run).group(1).replace(&quot;,&quot;, &quot;&quot;))
+pairs = {int(n.replace(&quot;,&quot;, &quot;&quot;)) for n in re.findall(r&quot;(\d[\d,]*)\s*/\s*\1&quot;, page)}
+claimed = max(pairs)          # the page's headline test count
+
+print(f&quot;measured {measured} / claimed {claimed}&quot;)
+sys.exit(0 if claimed == measured else 1)
+</code></pre></div>
+<p>The repository version narrows candidate pairs by the words around them, so a risk score of <code>100/100</code> never enters the comparison. That filter is dropped here to keep the listing free of one language&rsquo;s keywords; the comparison itself is unchanged.</p>
+<p>The first run printed <code>measured 526</code>, <code>claimed 417</code> and exit code 1. A sentence written three weeks ago failed a check for the first time.</p>
+<p>The script does not repair the page. It points at what to repair. Replacing 417 with 526 would require editing the deck and syncing a standalone copy, so this post leaves that work where it belongs.</p>
+<h2 id="thresholds-should-match-promises"><span class="num">07</span>Thresholds should match promises</h2>
+<p>A threshold like &ldquo;at least 60&rdquo; makes a check loose. If the promise is 63, the threshold belongs at 63, because losing a single article should turn the check red.</p>
+<p>Teams loosen the threshold for a practical reason: adding an article would otherwise force an edit. Reading both numbers from a claims file removes that friction.</p>
+<ul>
+<li>The check reads its threshold from <code>claims.json</code></li>
+<li>The page reads its figure from the same file</li>
+<li>A change to one without the other fails the pre-commit comparison</li>
+</ul>
+<h2 id="verified-today-and-not"><span class="num">08</span>Verified today, and not</h2>
+<p>Every value below comes from output produced today.</p>
+<ul>
+<li>Claim checks: 30 passed, 0 failed. Regression checks: 526 passed.</li>
+<li>50,000 rows in 5.14 seconds and 5.17 seconds across two runs, 9,663 to 9,719 rows per second.</li>
+<li>The live portal still shows <code>417/417</code>; the figure appears in four places in the repository.</li>
+<li>The page breakdown sums to 347, the run prints 526, the page states 417.</li>
+</ul>
+<p>Three values could not be established.</p>
+<ul>
+<li>Which build the 417 belonged to — no stored output from that period.</li>
+<li>The conditions behind 2.6 seconds and 0.31 seconds — no record of machine, dataset or version.</li>
+<li>Other agency deployments — only the repository copy was checked here.</li>
+</ul>
+<p>Guarding a number is a different job from extending a test suite. A suite guards code; a promise guards a sentence. The sentence holds only when something compares it with today&rsquo;s output.</p>
+<hr />
+<ul>
+<li>kofiu-harness — https://github.com/changgi/kofiu-harness</li>
+<li>Live portal — https://kofiu.archives.ai.kr/harness/</li>
+<li>Earlier note on masking precision and recall — https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#numbers-age-on-pages-not-in-code">Numbers age on pages, not in code</a></li><li><a href="#regression-and-claim-checks-answer-different-questions">Regression and claim checks answer different questions</a></li><li><a href="#what-thirty-checks-actually-read">What thirty checks actually read</a></li><li><a href="#where-417-came-from">Where 417 came from</a></li><li><a href="#three-leaks">Three leaks</a></li><li><a href="#twenty-lines-that-compare">Twenty lines that compare</a></li><li><a href="#thresholds-should-match-promises">Thresholds should match promises</a></li><li><a href="#verified-today-and-not">Verified today, and not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html&text=The Slide Says 417 Tests Pass. How Many Pass Today?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/audit-found-my-checker.html"><span>Previous</span><b>All 39 Pages Returned 200. My Auditor Reported Four Broken Links</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

@@ -124,6 +124,22 @@ CARDS = [
          title="How Field Scripts\nBecame a 48-Skill\nZero-CDN Catalog", size=74,
          sub="ai-dev-toolkit v3.58.0 · 48 skills · 22 engines · 5/5 doctor checks",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="claims-drift-ko", lang="ko", kicker="에이전트·Evals · 7분",
+         title="강의에 적은 417개를\n오늘 세면 526개다", size=74,
+         sub="약속 검사 30건 · 회귀 검사 526건 · 20줄 대조가 첫 실행에 MISMATCH",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="claims-drift-en", lang="en", kicker="Agents & Evals · 7 min",
+         title="The Slide Says 417\nTests Pass. Today It\nPrints 526", size=76,
+         sub="30 claim checks · 526 regression checks · a 20-line comparison fails",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="audit-check-ko", lang="ko", kicker="아키텍처·운영 · 7분",
+         title="39쪽이 전부 200인데\n감사기는 깨진 링크\n4개라고 했다", size=72,
+         sub="사이트맵 39쪽 · 내부 링크 66개 · 오탐 4건 · 놓친 카드 404 6건",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="audit-check-en", lang="en", kicker="Architecture & Ops · 7 min",
+         title="All 39 Pages\nReturned 200. The\nAuditor Said 4 Broke", size=74,
+         sub="39 pages · 66 internal paths · 4 false positives · 6 cards missed",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """
