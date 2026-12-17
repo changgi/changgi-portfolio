@@ -1219,7 +1219,7 @@ def build_career(path, en):
         ("zero-leak-ai-guard", L("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 0B 전송 · 시험 89건 · 12.15 심사 제출", "Chrome extension guarding AI prompts — 13 detectors, 0 B out, 89 tests, in review"), "changgi.archives.ai.kr/zero-leak"),
         ("archive-tools", L("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"),
          "archive-tools-web.archives.ai.kr"),
-        ("kofiu-harness", L("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 외부 전송 0B · 루프백 로컬 sLLM", "zero-byte AI harness — 690 checks (edge suites included), 0 B out, loopback local sLLM"),
+        ("kofiu-harness", L("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 기관 프리셋 4종 · 외부 전송 0B · 로컬 sLLM", "zero-byte AI harness — 690 checks, four agency presets, 0 B out, local sLLM"),
          "kofiu.archives.ai.kr/harness"),
         ("korea-archive-mcp", L("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"),
          "korea.archives.ai.kr"),
@@ -1500,7 +1500,7 @@ def build_doc_html(path, en):
         ("aim-christmas-carols", ("크리스마스 캐럴 4곡 — 국악·댄스·재즈·발라드 공개 출품 · 국악 99위", "Four Christmas carols — gugak, dance, jazz and ballad, published; 99th on the gugak chart"), "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f"),
         ("zero-leak-ai-guard", ("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 외부 전송 0바이트 · 단위 54/54·E2E 35/35 · 12.15 스토어 심사 제출", "Chrome extension that guards AI prompts — 13 detectors, 0 B out, 54/54 unit and 35/35 E2E, submitted for store review 15 Dec"), "https://changgi.archives.ai.kr/zero-leak/"),
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
-        ("kofiu-harness", ("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 외부 전송 0B · 루프백 로컬 sLLM", "zero-byte AI harness — 690 checks (edge suites included), 0 B out, loopback local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
+        ("kofiu-harness", ("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 기관 프리셋 4종 · 외부 전송 0B · 로컬 sLLM", "zero-byte AI harness — 690 checks, four agency presets, 0 B out, local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
         ("korea-archive-mcp", ("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"), "https://korea.archives.ai.kr/"),
     ]:
         g.append('<tr><td style="width:22%"><b>' + name + '</b></td><td>' + (desc[0] if not en else desc[1]) + '</td><td class="d" style="width:26%"><a href="' + url + '">' + url.replace("https://", "").rstrip("/") + '</a></td></tr>')
