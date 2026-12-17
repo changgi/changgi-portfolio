@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T08:52:48+09:00",
+  "updated": "2026-12-17T09:11:21+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -122,6 +122,28 @@
       "posted_at": "2026-12-16T08:52:48+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7538752075095199744/",
       "chars": 1057
+    },
+    {
+      "slug": "audit-found-my-checker",
+      "title": "All 39 Pages Returned 200. My Auditor Reported Four Broken Links",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/audit-found-my-checker.html",
+      "file": "blog/linkedin/audit-found-my-checker.md",
+      "status": "posted",
+      "generated_at": "2026-12-17T09:07:47+09:00",
+      "posted_at": "2026-12-17T09:11:21+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539119681421598721/",
+      "chars": 1095
+    },
+    {
+      "slug": "claims-that-outlive-their-check",
+      "title": "The Slide Says 417 Tests Pass. How Many Pass Today?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html",
+      "file": "blog/linkedin/claims-that-outlive-their-check.md",
+      "status": "posted",
+      "generated_at": "2026-12-17T09:07:47+09:00",
+      "posted_at": "2026-12-17T09:09:00+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7539119358854320128/",
+      "chars": 1181
     }
   ]
 }
