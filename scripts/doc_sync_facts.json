@@ -60,7 +60,18 @@
       "source": "changgi/kofiu-harness@9289f0f README §검증 — `python3 scripts/run_all_tests.py --edge` → 697개 검사 통과 · 0 실패",
       "stale": ["588/588"],
       "severity": "warn",
-      "why": "588/588은 12-07 경계 동기화 실측. 지금 --edge 전체는 697이라 표기가 갈린다 — 화면 문구를 바꿀지는 사람이 정한다."
+      "why": "588/588은 2026-12-07 경계 동기화 실측이다. 지금 --edge 전체는 697(깨끗한 클론 527)이라 표기가 갈린다 — 도판 03 화면 문구는 2026-12-17에 357·527 / 526·697 으로 정정했고, 도판 그림(SVG·PNG)은 12-08 스냅샷이라 그대로 둔다."
+    },
+    {
+      "id": "kofiu-checks-clean",
+      "project": "kofiu-harness",
+      "label": "검사 수 (깨끗한 클론 · --fast / --edge)",
+      "value": "357 / 527",
+      "as_of": "2026-12-17",
+      "source": "changgi/kofiu-harness@cfb4555 — `python3 scripts/run_all_tests.py --fast` → 357 검사 · 0 실패 · 건너뜀 3 suite, `--fast --edge` → 527",
+      "stale": [],
+      "severity": "info",
+      "why": "이 저장소만 클론한 상태의 값. 강의 저장소(agency-presets/)와 사이트 자산이 없으면 3개 suite가 건너뛰어 357/527이고, 자산까지 있으면 526/697이다 — architecture.html 도판 03 은 두 값을 조건과 함께 적는다."
     },
     {
       "id": "archive-golden",

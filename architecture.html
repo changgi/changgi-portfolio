@@ -496,8 +496,8 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
       </div>
 
       <ul class="para-facts">
-        <li><b>526/526</b><span><span class="i-ko">검사</span><span class="i-en">checks</span></span></li>
-        <li><b>588/588</b><span><span class="i-ko">경계 동기화</span><span class="i-en">boundary parity</span></span></li>
+        <li><b>357 · 527</b><span><span class="i-ko">검사 · 엣지 포함</span><span class="i-en">checks, with edge</span></span></li>
+        <li><b>526 · 697</b><span><span class="i-ko">자산 포함 환경</span><span class="i-en">with assets</span></span></li>
         <li><b>0 bytes</b><span><span class="i-ko">외부 전송</span><span class="i-en">transmitted</span></span></li>
         <li><b>52 → 23</b><span><span class="i-ko">표본 → 경보</span><span class="i-en">sample → alerts</span></span></li>
       </ul>
@@ -542,7 +542,7 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
           </div>
           <div class="lyr">
             <dt><span class="badge" aria-hidden="true">⑥</span><span class="i-ko">배포·게이트</span><span class="i-en">Deployment &amp; gates</span></dt>
-            <dd><span class="i-ko">ANA 스탠드얼론 ZIP 3종(2,131파일 · 60.7MiB · OS별) · Windows 네이티브 실행 · 망분리 QA 155/155 · 포털 QA 137/137. 검사 526/526과 경계 588/588을 통과하지 못하면 배포하지 않습니다.</span><span class="i-en">Three standalone ANA archives (2,131 files, 60.7MiB, per OS), native Windows launch, 155/155 air-gap QA and 137/137 portal QA. Nothing ships without 526/526 checks and 588/588 boundary parity.</span></dd>
+            <dd><span class="i-ko">ANA 스탠드얼론 ZIP 3종(2,131파일 · 60.7MiB · OS별) · Windows 네이티브 실행 · 망분리 QA 155/155 · 포털 QA 137/137. 깨끗한 클론(이 저장소만 받은 상태)에서 검사 357과 엣지 포함 527, 강의·사이트 자산까지 있는 환경에서 526/697을 통과하지 못하면 배포하지 않습니다.</span><span class="i-en">Three standalone ANA archives (2,131 files, 60.7MiB, per OS), native Windows launch, 155/155 air-gap QA and 137/137 portal QA. Nothing ships unless a clean clone passes 357 checks (527 with the edge suites) — or 526 and 697 where the lecture and site assets are present.</span></dd>
           </div>
         </dl>
       </div>
