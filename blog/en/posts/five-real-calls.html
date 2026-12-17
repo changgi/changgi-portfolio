@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>191 Green Tests, Then One Real Phone Call Broke Four Things — Records & Reasoning</title>
+<meta name="description" content="A voice agent deployed with 191 passing tests took a real phone call and broke in four ways within three minutes and three seconds: the greeting and the first answer disagreed, one recognizer fragment changed the transaction amount, a hang-up phrase was ignored, and the silence prompt repeated 19 times. After the repairs 229 tests pass and the hold-and-handoff path works on a live line.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/five-real-calls.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="191 Green Tests, Then One Real Phone Call Broke Four Things">
+<meta property="og:description" content="A voice agent deployed with 191 passing tests took a real phone call and broke in four ways within three minutes and three seconds: the greeting and the first answer disagreed, one recognizer fragment changed the transaction amount, a hang-up phrase was ignored, and the silence prompt repeated 19 times. After the repairs 229 tests pass and the hold-and-handoff path works on a live line.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/five-real-calls-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="191 Green Tests, Then One Real Phone Call Broke Four Things">
+<meta name="twitter:description" content="A voice agent deployed with 191 passing tests took a real phone call and broke in four ways within three minutes and three seconds: the greeting and the first answer disagreed, one recognizer fragment changed the transaction amount, a hang-up phrase was ignored, and the silence prompt repeated 19 times. After the repairs 229 tests pass and the hold-and-handoff path works on a live line.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/five-real-calls-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "191 Green Tests, Then One Real Phone Call Broke Four Things", "description": "A voice agent deployed with 191 passing tests took a real phone call and broke in four ways within three minutes and three seconds: the greeting and the first answer disagreed, one recognizer fragment changed the transaction amount, a hang-up phrase was ignored, and the silence prompt repeated 19 times. After the repairs 229 tests pass and the hold-and-handoff path works on a live line.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html", "image": "https://changgi.archives.ai.kr/blog/og/five-real-calls-en.png", "keywords": "VoiceAI, Twilio, IntentionalFriction, LiveCalls, Agents", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/five-real-calls.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>191 Green Tests, Then One Real Phone Call Broke Four Things</h1>
+      <p class="article__dek">A unit test sees one turn. A phone call sees the order between turns. This is what a voice agent needed to be tested for, why green tests missed all four defects, and what it took to make the agent stop a transaction and hand the decision to a person.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 18, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">VoiceAI</span><span class="tagline">Twilio</span><span class="tagline">IntentionalFriction</span><span class="tagline">LiveCalls</span><span class="tagline">Agents</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Can one real phone call find four defects in a build whose tests all pass?</p>
+      <p class="brief__ans">The build had 191 passing tests when the first call went out. In 3 minutes 3 seconds it broke four ways. After the repairs 229 tests pass, and a later call showed the hold and the handoff working.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers deploying voice agents on real phone lines</li><li>Product owners deciding how much judgment an AI agent may hold</li><li>Anyone whose green test suite met production</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#a-test-sees-one-turn-a-call-sees-the-order"><span class="n">01</span><span>A test sees one turn, a call sees the order</span></a></li><li><a href="#the-greeting-and-the-first-answer-disagreed"><span class="n">02</span><span>The greeting and the first answer disagreed</span></a></li><li><a href="#one-fragment-turned-12-million-into-22-million"><span class="n">03</span><span>One fragment turned 12 million into 22 million</span></a></li><li><a href="#a-call-does-not-end-when-the-caller-says-goodbye"><span class="n">04</span><span>A call does not end when the caller says goodbye</span></a></li><li><a href="#after-the-fix-the-same-sentences-go-back-on-the-line"><span class="n">05</span><span>After the fix, the same sentences go back on the line</span></a></li><li><a href="#making-an-agent-say-stop-needs-something-to-stop-on"><span class="n">06</span><span>Making an agent say stop needs something to stop on</span></a></li><li><a href="#a-number-read-aloud-is-still-a-number"><span class="n">07</span><span>A number read aloud is still a number</span></a></li><li><a href="#recording-is-switched-on-for-a-window-then-off"><span class="n">08</span><span>Recording is switched on for a window, then off</span></a></li><li><a href="#what-today-measured"><span class="n">09</span><span>What today measured</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — What green tests miss</li><li>L2 — Four sentences from one call</li><li>L3 — Designing the stop</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At <span class="nw">01:00</span> on December 18 I called the voice agent running in production. The build serving that call had passed all 191 of its tests nine minutes earlier.</p>
+<p>Three minutes and three seconds later the call ended with four defects on the log. The greeting and the first answer disagreed about whether the call was being recorded. One recognizer fragment turned a 12 million won transaction into 22 million. A caller saying they would hang up did not end the call. The silence prompt ran 19 times.</p>
+<p>Five calls went out that night in total, 649 seconds on the line. The later ones confirmed the repairs and, in one case, found the sixth defect.</p>
+<h2 id="a-test-sees-one-turn-a-call-sees-the-order"><span class="num">01</span>A test sees one turn, a call sees the order</h2>
+<p>The 191 tests worked one turn at a time: feed an utterance, check the verdict, the reply and the masking. The transcript was assumed correct text, the previous turn&rsquo;s state was fixed by the test, and the test decided when the call ended.</p>
+<p>A real line touches each of those assumptions. The recognizer truncates a word, the caller interrupts a reply, the same setting gets read by two code paths that disagree. None of it shows up when a test controls both ends.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: the left panel lists what the 191 unit tests see, a single utterance producing a single verdict with an exact transcript and test-controlled state. The right panel lists what the three-minute call showed: a truncated word, two code paths disagreeing on one setting, an interruption, an unbounded silence check and a hang-up phrase that was not recognized.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">What the test covers and what the call covers</text>
+
+  <rect x="26" y="56" width="410" height="242" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="82" font-size="12" font-weight="700" fill="#1e293b">The 191 unit tests see</text>
+  <text x="44" y="110" font-size="11" fill="#475569">- one utterance, one verdict</text>
+  <text x="44" y="136" font-size="11" fill="#475569">- transcript fixed as exact text</text>
+  <text x="44" y="162" font-size="11" fill="#475569">- previous state set by the test</text>
+  <text x="44" y="188" font-size="11" fill="#475569">- end condition set by the test</text>
+  <text x="44" y="214" font-size="11" fill="#475569">- reply latency awaited by the test</text>
+  <text x="44" y="252" font-size="10" fill="#166534">Every defect inside that frame was caught</text>
+  <text x="44" y="274" font-size="10" fill="#475569">191 passing, deployed 00:53 Live</text>
+
+  <rect x="464" y="56" width="410" height="242" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="482" y="82" font-size="12" font-weight="700" fill="#1e293b">The 3 minute 3 second call showed</text>
+  <text x="482" y="110" font-size="11" fill="#7f1d1d">- the recognizer cut a word to one syllable</text>
+  <text x="482" y="136" font-size="11" fill="#7f1d1d">- two paths read one setting differently</text>
+  <text x="482" y="162" font-size="11" fill="#7f1d1d">- the caller interrupted a reply</text>
+  <text x="482" y="188" font-size="11" fill="#7f1d1d">- the silence check had no cap</text>
+  <text x="482" y="214" font-size="11" fill="#7f1d1d">- the hang-up phrase mapped to nothing</text>
+  <text x="482" y="252" font-size="10" fill="#991b1b">All of it lives in order, timing and input</text>
+  <text x="482" y="274" font-size="10" fill="#475569">4 defects, 229 tests after the repair</text>
+
+  <rect x="26" y="312" width="848" height="32" rx="6" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="333" font-size="11" fill="#c9d5e1">Adding turns to the left panel does not shrink the right panel. That list needs a real line.</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Growing the left list and shrinking the right list are different jobs. The right list only appears when a phone rings.</figcaption></figure>
+
+<h2 id="the-greeting-and-the-first-answer-disagreed"><span class="num">02</span>The greeting and the first answer disagreed</h2>
+<p>Here is the event log from that call, as the live desk recorded it.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-18/call4-log-en.png" alt="Terminal capture: the event log of the live call, translated from Korean. At 0 seconds the call starts. At 22.29 the caller is told the call is recorded, and the agent answers that it is not, flagged as a contradiction. At 70.28 a threshold fragment becomes 22 million. At 156.69 the hang-up phrase maps to unknown and the call stays open. From 164 to 308 seconds the silence prompt repeats 19 times." width="820" height="239" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The 22.29 line is the first defect. The caller's greeting said the call was recorded, and the agent's answer in the same second said it was not.</figcaption></figure>
+
+<p>Two places were reading the setting. The TwiML that opens the call checked whether a recording window was open and wrote a matching greeting. The agent&rsquo;s reply read only the deployment environment variable. That night recording was enabled through a time-limited window opened with an operations key, and the environment variable stayed <code>false</code> from start to finish.</p>
+<p>Two sources of truth will eventually disagree. The recording state now comes from one module and travels in the session state, so both paths read the same value. A regression test compares the greeting and the first reply for the same sentence.</p>
+<h2 id="one-fragment-turned-12-million-into-22-million"><span class="num">03</span>One fragment turned 12 million into 22 million</h2>
+<p>At 45.59 the caller described cashing out 12 million won of coins and sending the money abroad. The system recorded it as a case worth 12 million.</p>
+<p>At 70.28 the caller asked how the 10 million won threshold would apply. The recognizer cut the word &ldquo;threshold&rdquo; down to its first syllable. The fragment looked like an amount, the extractor treated it as a second transaction, and the case total became 22 million.</p>
+<p>Nothing on the desk flagged it. Both numbers sit inside a normal range.</p>
+<p>The repair is one rule: a short utterance with no channel, no subject noun and no transfer verb, carrying only a statutory threshold value, is a threshold question. Ten million and thirty million won appear constantly in these consultations because the law uses them as reporting thresholds. Mixing one into a transaction total changes the reporting obligation itself.</p>
+<h2 id="a-call-does-not-end-when-the-caller-says-goodbye"><span class="num">04</span>A call does not end when the caller says goodbye</h2>
+<p>At 156.69 the caller said they would hang up and said goodbye. The verdict came back as a decline, and the call stayed open.</p>
+<p>The end-intent list had no hang-up family. It has one now, covering the ways Korean callers announce they are leaving the line.</p>
+<p>Meanwhile the silence monitor kept working. It asked &ldquo;are you still there?&rdquo; every eight seconds with no cap, 19 times between 164.73 and 308.77 seconds, after the caller had already said goodbye. The monitor now caps at two prompts, then thanks the caller and ends.</p>
+<p>Three of the four defects came from handling outside input. The fourth came from judging one piece of state in two places. The tests were green because none of them had ever created those four situations.</p>
+<h2 id="after-the-fix-the-same-sentences-go-back-on-the-line"><span class="num">05</span>After the fix, the same sentences go back on the line</h2>
+<p>The repairs shipped in four commits, and the suite grew with each deployment.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Deployment</th>
+<th>What it fixed</th>
+<th style="text-align: right;">Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nw">01:05</span></td>
+<td>the four defects and the hold verdict</td>
+<td style="text-align: right;">201</td>
+</tr>
+<tr>
+<td><span class="nw">01:12</span></td>
+<td>spoken-number masking, intentional friction</td>
+<td style="text-align: right;">213</td>
+</tr>
+<tr>
+<td><span class="nw">01:20</span></td>
+<td>hold when the case and the doubt share one sentence</td>
+<td style="text-align: right;">214</td>
+</tr>
+<tr>
+<td><span class="nw">07:36</span></td>
+<td>two side effects of the pause tag in vertical speech</td>
+<td style="text-align: right;">229</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The <span class="nw">01:07</span> call was a regression run. The same scenario went out again and checked the verdict, the cited articles, four threshold values and the greeting. It also found a fifth defect. The caller read a phone number aloud as Korean syllables, and masking reported zero matches because the digits had arrived as syllables.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-18/call4-tests.png" alt="Terminal capture: the full test suite run. Four progress lines end with 229 passed, 1 warning in 16.01s." width="820" height="176" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The full suite rerun today: 229 passing. The build that took the first call had 191.</figcaption></figure>
+
+<h2 id="making-an-agent-say-stop-needs-something-to-stop-on"><span class="num">06</span>Making an agent say stop needs something to stop on</h2>
+<p>The product makes one decision and holds it. The agent never approves a transaction. When a transaction looks suspicious it tells the caller to stop, lays out the grounds and the open questions, and hands the final judgment and the customer conversation to a compliance officer.</p>
+<p>A published case shaped the design. KakaoBank announced its AI safety call bot in November 2026 and described giving the bot the job of stopping rather than persuading. The bank reported preventive contact on about 100,000 suspicious transactions in the first month and a 54 percent rise in transfer cancellations against the same period a year earlier (Electronic Times, 2026-11-05). The AI buys time and a person does the persuading.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: the condition that makes the agent hold. An utterance arrives and the reporting verdict runs first. If a case is detected and the caller pushes ahead without confidence, in the same turn or the previous one, the agent holds the transaction and hands it to a person. With no case the call continues with normal guidance and no hold.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">The agent stops only when a case and a doubt meet</text>
+
+  <rect x="26" y="64" width="150" height="66" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="101" y="90" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">Utterance</text>
+  <text x="101" y="112" font-size="10" fill="#475569" text-anchor="middle">recognize, mask</text>
+
+  <line x1="176" y1="97" x2="216" y2="97" stroke="#475569" stroke-width="2"/>
+  <polygon points="209,93 218,97 209,101" fill="#475569"/>
+
+  <rect x="218" y="52" width="180" height="90" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="308" y="80" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Reporting verdict</text>
+  <text x="308" y="102" font-size="10" fill="#1e3a8a" text-anchor="middle">STR, CTR, KYC</text>
+  <text x="308" y="124" font-size="10" fill="#1e3a8a" text-anchor="middle">articles and thresholds</text>
+
+  <rect x="218" y="188" width="180" height="80" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="308" y="214" font-size="11" font-weight="700" fill="#9a3412" text-anchor="middle">Doubt marker</text>
+  <text x="308" y="236" font-size="10" fill="#9a3412" text-anchor="middle">"can I just proceed?"</text>
+  <text x="308" y="254" font-size="10" fill="#9a3412" text-anchor="middle">this turn and the last</text>
+
+  <line x1="308" y1="142" x2="308" y2="186" stroke="#475569" stroke-width="2"/>
+  <polygon points="304,179 308,188 312,179" fill="#475569"/>
+
+  <line x1="398" y1="97" x2="438" y2="70" stroke="#475569" stroke-width="1.5"/>
+  <line x1="398" y1="228" x2="438" y2="228" stroke="#475569" stroke-width="1.5"/>
+
+  <rect x="440" y="40" width="200" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="64" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">No case, normal guidance</text>
+  <text x="540" y="86" font-size="10" fill="#14532d" text-anchor="middle">no hold</text>
+
+  <rect x="440" y="188" width="200" height="80" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="540" y="214" font-size="11" font-weight="700" fill="#7f1d1d" text-anchor="middle">Hold and hand off</text>
+  <text x="540" y="236" font-size="10" fill="#7f1d1d" text-anchor="middle">"do not proceed with that"</text>
+  <text x="540" y="254" font-size="10" fill="#7f1d1d" text-anchor="middle">the officer decides</text>
+
+  <rect x="672" y="40" width="202" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="688" y="64" font-size="11" font-weight="700" fill="#334155">What the tests pin down</text>
+  <text x="688" y="90" font-size="10" fill="#334155">- no case, no hold</text>
+  <text x="688" y="112" font-size="10" fill="#334155">- both conditions in one</text>
+  <text x="688" y="130" font-size="10" fill="#334155">  sentence still holds</text>
+  <text x="688" y="152" font-size="10" fill="#334155">- after a hold it states</text>
+  <text x="688" y="170" font-size="10" fill="#334155">  grounds only, no approval</text>
+  <text x="688" y="192" font-size="10" fill="#334155">- no code path executes</text>
+  <text x="688" y="210" font-size="10" fill="#334155">  a transaction</text>
+  <text x="688" y="238" font-size="10" fill="#166534">Stopping is cheap to undo.</text>
+  <text x="688" y="256" font-size="10" fill="#166534">Sending is not.</text>
+
+  <rect x="26" y="300" width="848" height="76" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="326" font-size="11" fill="#c9d5e1">13.9 CALLER  "...I am not sure. Can I just go ahead with it?"</text>
+  <text x="44" y="348" font-size="11" fill="#5ddb92">23.9 AGENT   "One moment. Do not proceed with that transaction as it is."</text>
+  <text x="44" y="368" font-size="10" fill="#7d8da3">01:21 call: the first time the hold and the handoff ran on a live line</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The hold needs a case verdict and a doubt marker at once. Loosen either and consultations freeze, tighten either and the agent pushes ahead alone.</figcaption></figure>
+
+<p>The <span class="nw">01:14</span> call found the flaw in that design. The caller put the case and the doubt in one sentence, and the hold did not fire, because the hold check read only the previous turn&rsquo;s verdict. It now includes the verdict made by the current turn and runs before the case branch. At <span class="nw">01:21</span> the hold and the handoff worked on a live line for the first time.</p>
+<h2 id="a-number-read-aloud-is-still-a-number"><span class="num">07</span>A number read aloud is still a number</h2>
+<p>The <span class="nw">01:26</span> call tested masking alone. The caller read a phone number as Korean syllables, and the agent answered that the number had been masked and the original never stored. The statistics reported <code>masked_total 1</code> for one phone number, with zero stored characters.</p>
+<p>Masking here means the consultation record can never yield the original again. That is why the raw character count is tracked separately and checked for zero.</p>
+<h2 id="recording-is-switched-on-for-a-window-then-off"><span class="num">08</span>Recording is switched on for a window, then off</h2>
+<p>The demo needed audio from a real call. Instead of flipping an environment variable, I added a recording window opened with an operations key. It expires on its own within 1 to 120 minutes, and the call closes it when the conversation ends.</p>
+<p>What the five calls left behind:</p>
+<ul>
+<li>five recordings of 183, 183, 159, 78 and 46 seconds, all downloaded and then deleted at Twilio (204)</li>
+<li>zero recordings in the Twilio account list</li>
+<li>after the calls, no recording instruction in <code>/twiml</code> and no recording notice in the greeting</li>
+<li><code>false</code> on the recording switch in <code>/stats</code>, and zero stored characters</li>
+</ul>
+<p>The five calls add up to 649 seconds. Six defects came out of those ten minutes and forty-nine seconds, and four of them in the first three.</p>
+<h2 id="what-today-measured"><span class="num">09</span>What today measured</h2>
+<ul>
+<li>5 calls, 649 seconds, 6 defects: 4 in the first call, spoken-number masking in the second, the missed hold in the third</li>
+<li>tests 191 before the repair, 214 after the last commit that night, 229 today</li>
+<li>the <span class="nw">01:21</span> call held the transaction and handed it off; the <span class="nw">01:26</span> call masked one phone number with zero stored characters</li>
+<li>five recordings deleted at Twilio with status 204, and zero left in the account</li>
+</ul>
+<p>What this does not show matters as much. The caller in every recording is the AI assistant playing a role, not a bank employee. The desk in the demo video is drawn from the same call data rather than screen-recorded live, because the screencast frame timestamps drifted from the audio by several seconds.</p>
+<p>The pause tags added to the vertical speech have an unknown duration in the audio itself. Only the next recording will show how the Google TTS voice reads a 240 millisecond break, and whether the result sounds like a breath or like a dropped line. A statistic can be correct while the ear disagrees.</p>
+<p>Adding tests now means moving sentences out of live calls and into the suite. Many of the 229 came out of the first three minutes on the line.</p>
+<hr />
+<ul>
+<li>Call record: <code>deliverables/twilio-voice-ai-20270125/demo-call-4/transcript-call4.md</code></li>
+<li>Session state and deploy history: <code>deliverables/twilio-voice-ai-20270125/STATUS-20261218.md</code></li>
+<li>Repository: https://github.com/changgi/twilio-voice-law-agent</li>
+<li>KakaoBank AI call bot coverage: https://www.etnews.com/20261105000161</li>
+<li>Previous post: My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First. — https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#a-test-sees-one-turn-a-call-sees-the-order">A test sees one turn, a call sees the order</a></li><li><a href="#the-greeting-and-the-first-answer-disagreed">The greeting and the first answer disagreed</a></li><li><a href="#one-fragment-turned-12-million-into-22-million">One fragment turned 12 million into 22 million</a></li><li><a href="#a-call-does-not-end-when-the-caller-says-goodbye">A call does not end when the caller says goodbye</a></li><li><a href="#after-the-fix-the-same-sentences-go-back-on-the-line">After the fix, the same sentences go back on the line</a></li><li><a href="#making-an-agent-say-stop-needs-something-to-stop-on">Making an agent say stop needs something to stop on</a></li><li><a href="#a-number-read-aloud-is-still-a-number">A number read aloud is still a number</a></li><li><a href="#recording-is-switched-on-for-a-window-then-off">Recording is switched on for a window, then off</a></li><li><a href="#what-today-measured">What today measured</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html&text=191 Green Tests, Then One Real Phone Call Broke Four Things" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/claims-that-outlive-their-check.html"><span>Previous</span><b>The Slide Says 417 Tests Pass. How Many Pass Today?</b></a><a class="next" href="../posts/my-scanner-flagged-22562.html"><span>Next</span><b>My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First.</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

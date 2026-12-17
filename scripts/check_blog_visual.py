@@ -39,6 +39,8 @@ PAGES = [
     ("ko-toolkit", "/blog/posts/field-to-product-toolkit-catalog.html"),
     ("ko-claims", "/blog/posts/claims-that-outlive-their-check.html"),
     ("ko-audit", "/blog/posts/audit-found-my-checker.html"),
+    ("ko-scanner", "/blog/posts/my-scanner-flagged-22562.html"),
+    ("ko-calls", "/blog/posts/five-real-calls.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -54,6 +56,8 @@ PAGES = [
     ("en-toolkit", "/blog/en/posts/field-to-product-toolkit-catalog.html"),
     ("en-claims", "/blog/en/posts/claims-that-outlive-their-check.html"),
     ("en-audit", "/blog/en/posts/audit-found-my-checker.html"),
+    ("en-scanner", "/blog/en/posts/my-scanner-flagged-22562.html"),
+    ("en-calls", "/blog/en/posts/five-real-calls.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

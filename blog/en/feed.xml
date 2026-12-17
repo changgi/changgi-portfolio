@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:06:06 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:55:32 +0900</lastBuildDate>
+    <item>
+      <title>My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First.</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>A static analyzer I wrote scanned all 239 of my GitHub repositories and returned 22,562 findings. Triaging them showed 93 percent were false positives or informational, and six rounds of fixing the scanner brought the same corpus to 2,856. The 70 real findings stayed at 71.</description>
+    </item>
+    <item>
+      <title>191 Green Tests, Then One Real Phone Call Broke Four Things</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>A voice agent deployed with 191 passing tests took a real phone call and broke in four ways within three minutes and three seconds: the greeting and the first answer disagreed, one recognizer fragment changed the transaction amount, a hang-up phrase was ignored, and the silence prompt repeated 19 times. After the repairs 229 tests pass and the hold-and-handoff path works on a live line.</description>
+    </item>
     <item>
       <title>The Slide Says 417 Tests Pass. How Many Pass Today?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html</link>

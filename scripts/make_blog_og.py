@@ -140,6 +140,22 @@ CARDS = [
          title="All 39 Pages\nReturned 200. The\nAuditor Said 4 Broke", size=74,
          sub="39 pages · 66 internal paths · 4 false positives · 6 cards missed",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="scanner-fix-ko", lang="ko", kicker="정적분석·오탐 · 9분",
+         title="내 저장소 239개에서\n22,562건이 잡혔을 때", size=60,
+         sub="239개 저장소 · 22,562 → 2,856건 · 오탐 확정 6,932 → 137 · 실탐 70 → 71",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="scanner-fix-en", lang="en", kicker="SAST & Evals · 9 min",
+         title="My Scanner Flagged\n22,562 Findings. I Fixed\nthe Scanner First.", size=54,
+         sub="239 repos · 22,562 to 2,856 findings · real findings 70 to 71",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="five-calls-ko", lang="ko", kicker="음성AI·실통화 · 8분",
+         title="테스트 191건이\n초록인 채로 건 전화", size=64,
+         sub="통화 5건 649초 · 결함 6건 · 테스트 191 → 229",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="five-calls-en", lang="en", kicker="Voice AI & Agents · 8 min",
+         title="191 Green Tests,\nThen One Phone Call\nBroke Four Things", size=56,
+         sub="5 calls · 649 seconds · 6 defects · tests 191 to 229",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """
