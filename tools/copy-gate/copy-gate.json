@@ -20,10 +20,10 @@
       "slop": 0.2,
       "grade": "A+",
       "p90": 0.0,
-      "max": 18.5,
+      "max": 12.8,
       "findings": 8,
       "s1": [],
-      "chars": 568360
+      "chars": 568389
     },
     {
       "path": "gallery.html",
