@@ -63,3 +63,17 @@ py -3 tests\verify_all.py --json result.json
 - 외부 CSS는 최대 6개까지 따라갑니다. 그 뒤의 규칙은 판정하지 않습니다.
 - extended는 소유하지 않은 사이트에서 실패해도 게이트가 아닙니다(기본값). `--strict`는 우리 페이지에만 쓰세요.
 - `nomodule` 스크립트는 실행되지 않으므로 E9 통과로 봅니다(v1.2.1). 레거시 브라우저용 폴리필을 렌더 블로킹으로 오판하지 않기 위함입니다.
+
+## 이 검사기 자체가 가짜 통과하지 않는지 (2026-12-17)
+
+감사기가 늘 통과하면 감사기가 아니라 장식입니다. 포트폴리오 쪽 `scripts/test_gates_negative.py` 가
+일부러 결함을 넣은 표본을 먹여 이 감사기(그리고 블로그 문체·수치 동기화·글 관문)가 실제로 멈추는지 확인합니다.
+
+```bash
+python3 scripts/test_gates_negative.py
+# 깨진 HTML → 24.4 D(항목 8개 실패) · 정상 HTML → 100.0 A+ ·
+# 변이(img alt·footer·transition:all·focus-visible 삭제) → 그 항목에서만 감점
+```
+
+감사기 본체는 `ai-dev-toolkit` `skills/web-release-gate/scripts/audit_ui_craft.py` 에 있고,
+경로는 `AI_DEV_TOOLKIT` 환경변수로 바꿉니다(기본: 포트폴리오 옆 `ai-dev-toolkit`).
