@@ -185,7 +185,7 @@
           <li><b>3</b><span class="i-ko">공개 MCP 서버</span><span class="i-en">public MCP servers</span></li>
           <li><b>45</b><span class="i-ko">MCP 도구 합계</span><span class="i-en">MCP tools in total</span></li>
           <li><b>10,084</b><span class="i-ko">법정 보존기간</span><span class="i-en">retention periods</span></li>
-          <li><b>526/526</b><span class="i-ko">0바이트 하네스 검사</span><span class="i-en">zero-byte harness checks</span></li>
+          <li><b>690/690</b><span class="i-ko">통합 검사(엣지 포함)</span><span class="i-en">integration checks, edge suites included</span></li>
         </ul>
       </div>
 
@@ -609,8 +609,8 @@
             <div class="px6-body">
               <p class="px6-k">Safety &amp; Eval · <span class="i-ko">가드레일</span><span class="i-en">guardrails</span></p>
               <h3><span class="i-ko">답을 검사해 공개한다 — 골든 181/181</span><span class="i-en">Nothing ships until it is checked</span></h3>
-              <p class="px6-d"><span class="i-ko">연합 채널 골든 <b>181/181 오류 0</b>, 0바이트 하네스 검사 <b>526/526</b>, 계약 39/39. 원문 <b>□</b>는 한 글자도 고치지 않고, 모든 변경은 승인과 로그로 남기며, 마지막 판단은 사람이 합니다(Human Review).</span><span class="i-en">The federated golden set: <b>181 cases, zero errors</b>; <b>526/526</b> zero-byte harness checks; contract 39/39. A damaged <b>□</b> is never overwritten, every change is approved and logged, and a human reviews last.</span></p>
-              <ul class="px6-chips"><li><span class="i-ko">골든 <b>181/181</b></span><span class="i-en">golden <b>181/181</b></span></li><li><span class="i-ko">검사 <b>526/526</b></span><span class="i-en"><b>526/526</b> checks</span></li><li><span class="i-ko">□ 불변</span><span class="i-en">□ untouched</span></li><li>Human Review</li></ul>
+              <p class="px6-d"><span class="i-ko">연합 채널 골든 <b>181/181 오류 0</b>, 통합 검사(엣지 포함) <b>690/690</b>, 계약 39/39. 원문 <b>□</b>는 한 글자도 고치지 않고, 모든 변경은 승인과 로그로 남기며, 마지막 판단은 사람이 합니다(Human Review).</span><span class="i-en">The federated golden set: <b>181 cases, zero errors</b>; <b>690/690</b> integration checks, edge suites included; contract 39/39. A damaged <b>□</b> is never overwritten, every change is approved and logged, and a human reviews last.</span></p>
+              <ul class="px6-chips"><li><span class="i-ko">골든 <b>181/181</b></span><span class="i-en">golden <b>181/181</b></span></li><li><span class="i-ko">검사 <b>690/690</b></span><span class="i-en"><b>690/690</b> checks</span></li><li><span class="i-ko">□ 불변</span><span class="i-en">□ untouched</span></li><li>Human Review</li></ul>
             </div>
           </li>
           <li class="px6-row">
@@ -760,7 +760,7 @@
                 <h4><span class="i-ko">우리가 정한 것</span><span class="i-en">What we settled</span></h4>
                 <ul>
                   <li><span class="i-ko">업무 하네스는 엑셀·CSV를 <b>브라우저 안에서만</b> 계산합니다. 0B 모니터 실측 — 6파일 52행 · 46ms · <b>외부 전송 0B</b>(KOFIU-0B).</span><span class="i-en">The work harness calculates Excel and CSV <b>inside the browser only</b>. Measured by the 0B monitor — 6 files, 52 rows, 46 ms, <b>0 B outbound</b> (KOFIU-0B).</span></li>
-                  <li><span class="i-ko">하네스 검사 <b>526/526</b>, 이상거래 규칙 R1~R13, 7대 금융법 63조문을 내장했습니다.</span><span class="i-en"><b>526/526</b> harness checks, rules R1–R13, and 63 articles from seven finance statutes built in.</span></li>
+                  <li><span class="i-ko">통합 검사 <b>690/690</b>, 이상거래 규칙 R1~R13, 7대 금융법 63조문을 내장했습니다.</span><span class="i-en"><b>690/690</b> integration checks, rules R1–R13, and 63 articles from seven finance statutes built in.</span></li>
                   <li><span class="i-ko">MCP 서버는 문서 ID·검색어 같은 <b>질의만</b> 받고, 기관 파일을 통째로 올리지 않습니다. 다만 질의 자체가 외부로 나가는 통신이므로 망분리 예외 심의가 필요합니다.</span><span class="i-en">MCP servers receive <b>queries only</b> — document IDs, search terms — never a whole institutional file. That is still outbound communication, so an air-gap exception review is required.</span></li>
                   <li><span class="i-ko">개인정보는 붙이기 전에 <b>0바이트 마스킹</b>으로 가립니다. 같은 인물·계좌를 파일 간 같은 가명 코드로 바꿔 <b>비식별화·복원 xlsx</b>를 브라우저에서 바로 내려받고, 경계 매칭·긴 토큰 우선 치환으로 <b>3단계 원클릭 복호화</b>가 됩니다. 실행 중 네트워크 요청 <b>0건</b>.</span><span class="i-en">Personal data is masked <b>at zero bytes</b> before it is attached: the same person or account becomes the same pseudonym across files, the de-identified and restore copies download from the browser, and boundary matching with longest-token-first substitution makes <b>three-step one-click re-identification</b> possible. Network requests while running: <b>zero</b>.</span></li>
                   <li><span class="i-ko">공개 전 문서는 <b>Veil</b>로 브라우저에서 개인정보 14유형을 찾아 유형별로 가린 사본과 변경 대장을 만들고, 원본 파일은 저장하지도 보내지도 않습니다(단위 28/28 · 화면 실조작 41/41 · design-17 100.0 A+).</span><span class="i-en">Before publication, <b>Veil</b> finds fourteen kinds of personal data inside the browser and produces a redacted copy and a change log; the original is neither stored nor sent (28/28 unit, 41/41 live actions, design-17 100.0 A+).</span></li>

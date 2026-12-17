@@ -23,17 +23,17 @@
       "max": 18.5,
       "findings": 8,
       "s1": [],
-      "chars": 567798
+      "chars": 568360
     },
     {
       "path": "gallery.html",
       "slop": 2.3,
       "grade": "A+",
       "p90": 1.2,
-      "max": 10.2,
+      "max": 5.3,
       "findings": 2,
       "s1": [],
-      "chars": 6923
+      "chars": 6940
     },
     {
       "path": "books.html",
@@ -63,7 +63,7 @@
       "max": 12.8,
       "findings": 2,
       "s1": [],
-      "chars": 31874
+      "chars": 31907
     },
     {
       "path": "nature-archive.html",
@@ -93,7 +93,7 @@
       "max": 4.1,
       "findings": 2,
       "s1": [],
-      "chars": 13297
+      "chars": 13301
     },
     {
       "path": "hub/index.html",
@@ -143,7 +143,7 @@
       "max": 0.0,
       "findings": 0,
       "s1": [],
-      "chars": 11000
+      "chars": 11036
     },
     {
       "path": "assets/docs/song-changgi-career-record-20261217-en.pdf (텍스트)",
@@ -153,7 +153,7 @@
       "max": 10.2,
       "findings": 3,
       "s1": [],
-      "chars": 17993
+      "chars": 18000
     }
   ],
   "failures": []

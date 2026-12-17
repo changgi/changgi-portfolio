@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 228점과 1:1로 맞춘다.",
  "items": [
@@ -956,8 +956,8 @@
    "status": "live",
    "url": "https://nextsast.archives.ai.kr/",
    "summary": {
-    "ko": "규칙 154·HTTP API 213·테스트 1,034로 세운 정적 분석(SAST) 도구 v7.1.0 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었다.",
-    "en": "A static analysis tool with 154 rules, HTTP API 213 and 1,034 tests, v7.1.0 — SAST, 99 ISMS-P controls, forensics and SBOM in one place."
+    "ko": "규칙 171·HTTP API 213·테스트 1,310으로 세운 정적 분석(SAST) 도구 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었다.",
+    "en": "A static analysis tool with 171 rules, HTTP API 213 and 1,310 tests — SAST, 99 ISMS-P controls, forensics and SBOM in one place."
    },
    "caps": {
     "export": [
@@ -8336,7 +8336,7 @@
      "ws"
     ]
    },
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "stats": {
     "pstn_calls": 3,
     "longest_call_s": 185,
@@ -8371,7 +8371,7 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "stats": {
     "tracks": 4,
     "genres": 4,

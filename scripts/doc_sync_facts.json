@@ -43,35 +43,49 @@
     {
       "id": "kofiu-checks",
       "project": "kofiu-harness",
-      "label": "전체 검사 수",
-      "value": "526",
-      "as_of": "2026-12-15",
-      "source": "changgi/kofiu-harness@9289f0f README §검증 — `bash scripts/run_all_tests.sh` → 526개 검사 통과 · 0 실패 (`--edge` 697)",
-      "stale": ["417/417", "417 검사", "회귀 417", "417개 검사", "448검사", "448 검사", "448 checks"],
+      "label": "통합 검사(엣지 포함 · 자산 환경)",
+      "value": "690",
+      "as_of": "2026-12-17",
+      "source": "changgi/kofiu-harness README §성분(2026-12-17 깨끗한 클론 실측) — `--fast` 회귀 395(자산 519) · `--fast --edge` 565(자산 포함 690) · 게이트 자기시험 3/3 · E2E 3/3",
+      "stale": [
+        "526/526",
+        "526 검사",
+        "526 checks",
+        "526·697",
+        "357·527",
+        "357 · 527",
+        "357·527(자산 526·697)"
+      ],
       "severity": "fail",
-      "why": "417은 출판 게이트(47검사)를 더하기 전 수다. 12-15 이후 전체 검사는 526이다."
+      "why": "526은 12-15 출판 게이트까지 포함한 값이었다. 12-17 캠코 프리셋(38검사)을 더한 뒤 다시 잰 값이 회귀 395(자산 519)·엣지 565(자산 690)다. 화면의 머리 수치는 엣지 포함 통합 690, 조건은 architecture.html 도판 03 에 함께 적는다."
     },
     {
       "id": "kofiu-edge",
       "project": "kofiu-harness",
       "label": "경계(edge) 검사 수",
-      "value": "697",
-      "as_of": "2026-12-15",
-      "source": "changgi/kofiu-harness@9289f0f README §검증 — `python3 scripts/run_all_tests.py --edge` → 697개 검사 통과 · 0 실패",
-      "stale": ["588/588"],
+      "value": "565 / 690",
+      "as_of": "2026-12-17",
+      "source": "changgi/kofiu-harness README §성분 — 깨끗한 클론 565 · 자산 포함 690",
+      "stale": [
+        "588/588",
+        "697"
+      ],
       "severity": "warn",
-      "why": "588/588은 2026-12-07 경계 동기화 실측이다. 지금 --edge 전체는 697(깨끗한 클론 527)이라 표기가 갈린다 — 도판 03 화면 문구는 2026-12-17에 357·527 / 526·697 으로 정정했고, 도판 그림(SVG·PNG)은 12-08 스냅샷이라 그대로 둔다."
+      "why": "697은 12-15 값. 12-17 캠코 프리셋을 더한 엣지 포함 값은 565(깨끗한 클론)·690(자산 포함)이다."
     },
     {
       "id": "kofiu-checks-clean",
       "project": "kofiu-harness",
       "label": "검사 수 (깨끗한 클론 · --fast / --edge)",
-      "value": "357 / 527",
+      "value": "395 / 565",
       "as_of": "2026-12-17",
-      "source": "changgi/kofiu-harness@cfb4555 — `python3 scripts/run_all_tests.py --fast` → 357 검사 · 0 실패 · 건너뜀 3 suite, `--fast --edge` → 527",
-      "stale": [],
+      "source": "changgi/kofiu-harness README §성분 — 깨끗한 클론에서 `--fast` 395 · `--fast --edge` 565",
+      "stale": [
+        "357/527",
+        "357 · 527"
+      ],
       "severity": "info",
-      "why": "이 저장소만 클론한 상태의 값. 강의 저장소(agency-presets/)와 사이트 자산이 없으면 3개 suite가 건너뛰어 357/527이고, 자산까지 있으면 526/697이다 — architecture.html 도판 03 은 두 값을 조건과 함께 적는다."
+      "why": "357/527은 캠코 프리셋(38검사) 전 값이다."
     },
     {
       "id": "archive-golden",
@@ -80,7 +94,10 @@
       "value": "181",
       "as_of": "2026-12-17",
       "source": "work/korea-archive-mcp/tests/golden.json cases 181 (실물 계수)",
-      "stale": ["180/180", "골든 180"],
+      "stale": [
+        "180/180",
+        "골든 180"
+      ],
       "severity": "fail",
       "why": "12-07 시점 180케이스. 이후 케이스가 늘어 181이다.",
       "probe": {
@@ -115,23 +132,149 @@
       "id": "nextsast-tests",
       "project": "nextsast",
       "label": "pytest 통과 수",
-      "value": "1,034",
-      "as_of": "2026-12-11",
-      "source": "work/nextsast/README.md 아카이브 정보 — 1,034 passed / 0 failed / 2 skipped (1,036 수집)",
-      "stale": ["1,031"],
+      "value": "1,310",
+      "as_of": "2026-12-17",
+      "source": "work/nextsast README §성분 — 1,310 passed / 0 failed / 2 skipped (1,312 수집) · CI run 50055698759 단위 테스트 로그 1,316 passed",
+      "stale": [
+        "1,034",
+        "1,031",
+        "1,032",
+        "1,036 수집"
+      ],
       "severity": "warn",
-      "why": "1,031은 12-07 실행값. 12-11 실측은 1,034. 단 12-15 커밋 메시지는 1,032 통과·2 실패(bandit 미설치)라 저장소 안에서도 값이 갈린다 — 재측정 필요."
+      "why": "1,034는 12-11 값. 12-17 4차 정리 뒤 저장소가 문서에 등록한 값은 1,310(1,312 수집)이고, 같은 날 CI 로그는 1,316을 찍었다 — 사이트에는 저장소가 등록한 1,310을 적고 CI 값은 여기 남긴다."
     },
     {
       "id": "nextsast-rules",
       "project": "nextsast",
       "label": "SAST 룰 수",
-      "value": "154",
-      "as_of": "2026-12-11",
-      "source": "work/nextsast/README.md 첫머리 — Ultra Rule 154개(Ultra 135 + 멀티언어 19)",
-      "stale": ["룰 171", "171 룰", "171 rules"],
+      "value": "171",
+      "as_of": "2026-12-17",
+      "source": "work/nextsast `python3 -c \"from rules.rules_v5 import get_all_rules; print(len(get_all_rules()))\"` → 171(ID 중복 제거) · scanner/hybrid_runner.py 가 지정 룰셋을 실제로 쓰도록 12-17 배선 수정",
+      "stale": [
+        "룰 154",
+        "154 룰",
+        "154 rules",
+        "SAST 154"
+      ],
       "severity": "warn",
-      "why": "12-15 커밋 메시지는 룰 171(Ultra 135)이라 적는다. README·배지는 154 — 어느 쪽이 룰 집합 전체인지 확인이 필요하다."
+      "why": "154는 Ultra 룰 카탈로그(엔진 61+확장 28+part3 46=135 · 멀티언어 19)이고, 스캔에 실제로 도는 룰셋은 v5 확장까지 합친 171이다. 12-17 전에는 L1 엔진이 기본 66개로만 돌아 지정 룰셋이 반영되지 않았다."
+    },
+    {
+      "id": "credentials-total",
+      "project": "credentials",
+      "label": "수료·자격 합계",
+      "value": "3,574",
+      "as_of": "2026-12-17",
+      "source": "MS Learn 배지 3,541 + 여덟 기관 33(OpenAI 1·Claude 1·Google 8·AWS 10·Kaggle 3·Hugging Face 4·IBM 2·Coursera 4)",
+      "stale": [
+        "3,502",
+        "3,151",
+        "3,034",
+        "2,978",
+        "2,807",
+        "삼천삼십사"
+      ],
+      "severity": "fail",
+      "why": "12-16판 3,502(MS 3,469+33) → 12-17 256차 3,574(MS 3,541+33)."
+    },
+    {
+      "id": "mslearn-badges",
+      "project": "mslearn",
+      "label": "모듈 배지",
+      "value": "3,541",
+      "as_of": "2026-12-17",
+      "source": "deliverables/mslearn-heavy-runner/round256-progress.md · stats-r256-final.png · final-achievements-r256.json (modules 3,541)",
+      "stale": [
+        "3,469",
+        "3,118",
+        "3,001",
+        "2,945",
+        "2,774"
+      ],
+      "severity": "fail",
+      "why": "256차(12-17 19:31) 최종 프로필 값. 카탈로그 모듈 3,535 와의 6건 차이는 카탈로그에 없는 레거시·은퇴 모듈이다."
+    },
+    {
+      "id": "mslearn-trophies",
+      "project": "mslearn",
+      "label": "경로 트로피",
+      "value": "855",
+      "as_of": "2026-12-17",
+      "source": "round256-progress.md · stats-r256-final.png (Trophies 855) · final-achievements-r256.json (learningpaths 855)",
+      "stale": [
+        "831",
+        "806",
+        "795",
+        "746",
+        "733"
+      ],
+      "severity": "fail",
+      "why": "256차 최종값. 855는 카탈로그 경로 848 + 레거시 7이다."
+    },
+    {
+      "id": "mslearn-achievements",
+      "project": "mslearn",
+      "label": "총 성취",
+      "value": "4,396",
+      "as_of": "2026-12-17",
+      "source": "final-achievements-r256.json totalCount 4,396 (modules 3,541 + learningpaths 855)",
+      "stale": [
+        "4,323",
+        "3,949",
+        "3,740",
+        "3,520"
+      ],
+      "severity": "fail",
+      "why": "256차 성취 API 실측 합계."
+    },
+    {
+      "id": "mslearn-xp",
+      "project": "mslearn",
+      "label": "XP",
+      "value": "5,474,225",
+      "as_of": "2026-12-17",
+      "source": "profile-r256-final.png · stats-r256-final.png — 5,474,225 / 50,000,000 XP · Level 20",
+      "stale": [
+        "4,824,775",
+        "4,532,800",
+        "4,239,425",
+        "4,150,025"
+      ],
+      "severity": "fail",
+      "why": "256차 최종값."
+    },
+    {
+      "id": "toolkit-version",
+      "project": "ai-dev-toolkit",
+      "label": "판",
+      "value": "3.62.0",
+      "as_of": "2026-12-17",
+      "source": "changgi/ai-dev-toolkit@117bfd5 VERSION 3.62.0 · CHANGELOG 「3.62.0 — bigwork-30s」",
+      "stale": [
+        "3.61.0",
+        "3.60.0",
+        "3.57.2",
+        "3.56.1"
+      ],
+      "severity": "fail",
+      "why": "12-17 bigwork-30s 게이트(24검사)를 더한 판."
+    },
+    {
+      "id": "toolkit-skills",
+      "project": "ai-dev-toolkit",
+      "label": "스킬 수",
+      "value": "52종",
+      "as_of": "2026-12-17",
+      "source": "git ls-tree origin/main -d skills/ → 52 · CHANGELOG 「skills/index.json 51→52」",
+      "stale": [
+        "51종",
+        "51 skills",
+        "48종",
+        "48 skills"
+      ],
+      "severity": "fail",
+      "why": "bigwork-30s 를 더해 51→52."
     }
   ]
 }

@@ -67,6 +67,17 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 12-17 밤 — MS Learn 카탈로그 전량 취득(256차) · kofiu 통합 690 · nextsast 171 · 툴킷 3.62.0 (2026-12-17 23:20)
+
+- **MS Learn 256차로 카탈로그를 다 걸었습니다** — 12.17 19:31 공개 프로필 실측 **배지 3,541 · 경로 트로피 855 · 성취 4,396 · 5,474,225 / 50,000,000 XP · 수준 20** 이고, 카탈로그의 **모듈 3,535 · 경로 848 을 전부 마쳐 미취득 0** 입니다(프로필 배지 3,541 과의 6건 차이는 카탈로그에 없는 레거시·은퇴 모듈). 256회차는 그날 남아 있던 모듈 여섯 개와 그 사이 새로 게시된 두 개, 여덟 모듈 66단원·평가 37문을 전부 1차 100%로 마쳤습니다. 증빙은 `deliverables/mslearn-heavy-runner/`(round256-progress.md · profile-r256-final.png · stats-r256-final.png · final-achievements-r256.json).
+- **수료·자격 3,151 → 3,574건** — Microsoft Learn 3,541 + 여덟 기관 33. `#credentials` 제목·리드·KPI·목록·카드·이미지 alt·og, `gallery.html` 을 KO/EN 함께 맞췄습니다.
+- **증빙 카드 다시 그림** — `work/pf-mslearn-card/make_card_r256.py` 가 256차 프로필 화면의 이메일을 가리고 잉크색 띠에 `3,541 · 855 · 4,396` / `5,474,225 / 50,000,000 XP · Lv.20` / `2026.12.17 19:31` 을 그려 `assets/img/credentials/mslearn-profile.webp`(1600×1000) · `-card.webp`(800×500)를 다시 만들었습니다.
+- **핵심 저장소 수치 12-17 실측으로 동기화** — `kofiu-harness` **통합 검사 690**(엣지 포함 · 자산 환경, 깨끗한 클론 565 · 회귀 395/519), `nextsast` **활성 규칙 171**(`rules_v5.get_all_rules()` ID 중복 제거 — L1 배선 수정으로 지정 룰셋이 실제로 돕니다) · **pytest 1,310 통과**(1,312 수집), `archive-bm-tools` **회귀 505/505** · 이관 조문 근거 **30/30** · 인용 조문 해소 **65/65** · 저신뢰(0.15 미만) HITL 표시, `ai-dev-toolkit` **v3.62.0(스킬 52종)** — `bigwork-30s`·`deploy-e2e-gate` 신설, Bun 1.4.5 판 고정, CI 전체 점검 **Windows 34/34 · Linux 48/48**(같은 날 수동 실행, 툴킷 3.61.0 기준).
+- **툴킷 카탈로그 다시 구움** — `ai-dev-toolkit@117bfd5` 의 `scripts/build_catalog.py` 로 `toolkit/index.html` 을 다시 만들어 **스킬 52종(v3.62.0)·엔진 22종**으로 맞췄습니다(외부 CDN 0 · 사이트 내비 링크만 ../로 유지).
+- **이력서·경력기술서 12.17판 재빌드** — `build-resume.py` 로 국문 1쪽·5쪽, 영문 1쪽·5쪽과 `.doc` 2종을 다시 만들었습니다(자격 3,574건 · MS Learn 3,541/4,396/2026.12.17 · kofiu 통합 690 · nextsast 171·1,310 · 툴킷 v3.62.0 52종). 빌더 자기검사 **네 벌 모두 문제 0**. 20261209~16판은 옛 링크 호환용 사본으로 남겼습니다.
+- **사실 표** — `scripts/doc_sync_facts.json` 에 `credentials-total`·`mslearn-badges/trophies/achievements/xp`·`toolkit-version/skills` 를 새로 넣고, `kofiu-checks`(690)·`kofiu-edge`(565/690)·`kofiu-checks-clean`(395/565)·`nextsast-tests`(1,310)·`nextsast-rules`(171)를 12-17 실측으로 올렸습니다.
+- **검증** — `verify_doc_sync --gate` **어긋남 0** · `test_gates_negative` **15항목 통과**(실제 사이트 42면 어긋남 0) · `copy_gate --check` **14장 실패 0** · `ui-craft` strict(index·architecture·gallery·public-ax·toolkit·hub) **core 6/6 · ext 9/9 · 100.0 A+**.
+
 ## 12-17 저녁 — 도판 03 수치 정정 · 이력서 12.17판 · E2E 배포 관문 (2026-12-17 14:10)
 
 - **도판 03 수치 정정** — `architecture.html` 의 구 값 `588/588`(12-07 경계 동기화)을 지웠습니다. 지금 실측은 **깨끗한 클론 357(엣지 포함 527) · 강의·사이트 자산이 있으면 526(엣지 697)** 이고, 화면에는 두 값을 **조건과 함께** 적었습니다. 도판 그림(SVG·PNG)은 12-08 스냅샷이라 그대로 두고 캡션의 기준일로 밝힙니다. 사실 표에 `kofiu-checks-clean`(357/527)을 등록해 다시 어긋나면 배포가 멈춥니다.
@@ -1415,11 +1426,11 @@ AJ그룹(`Mailstamp`·`Disposalline`)과 AK그룹(`Webline`·`Impactline`)에서
 |---|---|
 | `council-hub` | 12명 → **41명(5그룹)** · 백엔드 19모듈 · REST API **97** · 19,771줄 (v9.5) |
 | `powerlingo` | 확장판 **v3.0.0** — 원서 **37권**(초급7·중급17·고급13) · 사전 **2,735항목** · 숙어 90종 · LibriVox 낭독 |
-| `archive-bm-tools` | MCP 도구 **12종** · 라이브 실호출 **22/22** · 0.2초 응답 · 스킬 45 · 10,084행 |
+| `archive-bm-tools` | MCP 도구 **13종** · 회귀 **505/505** · 라이브 실호출 **22/22** · 0.2초 응답 · 스킬 45 · 10,084행 |
 | `korea-archive-mcp` | 대표 주소를 **korea.archives.ai.kr/channels**로(구 vercel.app) · 43채널·도구 20종 |
-| `kofiu-harness` | **v1.2.0** · 7대 금융법 **63조문** · 검사 **526/526** · 외부 전송 0바이트 |
+| `kofiu-harness` | **v1.2.0** · 7대 금융법 **63조문** · 통합 검사 **690**(엣지 포함 · 자산 환경, 깨끗한 클론 565) · 외부 전송 0바이트 |
 | `semi-dashboard` | 개인 자산 API 잠금 뒤 **소유자 키**(`/api/owner-login`)로 열고, 키 없는 방문자는 안내면(`/welcome`) — 47.0 F 오류 화면에서 100.0 A+로 복구 |
-| `nextsast` | 테스트 **1,034**(1,036 수집·2 skip) · 규칙 154 · HTTP API 213 (v7.1.0) |
+| `nextsast` | 테스트 **1,310**(1,312 수집·2 skip) · 활성 규칙 **171** · HTTP API 213 |
 | `nara-ai-project` | 질의 게이트(관련도 0 문서를 채우지 않음) · 11단계·도구 47 |
 | `archives-restore-kr` | **v2.4.0** · 복원 사례 45건 · 사례마다 `?q=`로 국가기록원 원문 검색에 인계 |
 | `open-go-kr-archive` | **v1.1.0** · 원문정보 공개 목록 **112만 건** |
