@@ -1003,6 +1003,28 @@
         }
       },
       {
+        "id": "archive-channels",
+        "project": "korea-archive-mcp",
+        "label": "연합 검색 채널",
+        "value": "43",
+        "as_of": "2026-12-17",
+        "source": "work/korea-archive-mcp/README.md — 8개국 43개 채널(국내 20·국외 21·자체 2) · 도구 20종",
+        "stale": [],
+        "severity": "info",
+        "why": "지난 값 표기가 확인되지 않아 지킴이로만 등록했다(새 표기가 생기면 stale 에 추가한다)."
+      },
+      {
+        "id": "zero-leak-ai-guard",
+        "project": "zero-leak-ai-guard",
+        "label": "단위·E2E 시험",
+        "value": "54 / 35",
+        "as_of": "2026-12-15",
+        "source": "index.html zero-leak-ai-guard 카드 — 단위 시험 54건 · Chromium E2E 35건(35/35), v1.0.0 제출",
+        "stale": [],
+        "severity": "info",
+        "why": "확장프로그램 저장소가 이 작업 환경에 없어 실물 대조는 못 했다. 화면 표기만 등록해 두고, 저장소가 붙으면 probe 를 단다."
+      },
+      {
         "id": "nextsast-tests",
         "project": "nextsast",
         "label": "pytest 통과 수",
