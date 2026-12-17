@@ -1,0 +1,98 @@
+{
+  "root": "/workspace/work/changgi-portfolio",
+  "results": [
+    {
+      "case": "blog_style · 국문 금지 문체 3종을 error 로",
+      "ok": true,
+      "detail": "잡은 규칙 ['A-8', 'D-2', 'D-6'] (기대 ['A-8', 'D-2', 'D-6'])",
+      "skipped": false
+    },
+    {
+      "case": "blog_style · 영문 금지 문체를 error 로",
+      "ok": true,
+      "detail": "잡은 규칙 ['EN-6']",
+      "skipped": false
+    },
+    {
+      "case": "blog_style · 멀쩡한 글은 통과(거짓 양성 없음)",
+      "ok": true,
+      "detail": "error 0 · warn 0",
+      "skipped": false
+    },
+    {
+      "case": "blog_style · 코드 블록 안 문구는 세지 않음(마스킹)",
+      "ok": true,
+      "detail": "error 0",
+      "skipped": false
+    },
+    {
+      "case": "blog_style · 발행 글에 결함을 넣으면 잡음",
+      "ok": true,
+      "detail": "audit-found-my-checker.md: error 0 → 1",
+      "skipped": false
+    },
+    {
+      "case": "ui-craft · 깨진 HTML을 감점",
+      "ok": true,
+      "detail": "점수 24.4 D · 못 잡은 항목 없음",
+      "skipped": false
+    },
+    {
+      "case": "ui-craft · 정상 페이지 100.0 A+",
+      "ok": true,
+      "detail": "점수 100.0 A+ · strict True",
+      "skipped": false
+    },
+    {
+      "case": "ui-craft · 항목 하나만 지운 변이를 그 항목에서 잡음",
+      "ok": true,
+      "detail": "img-alt=잡음(90.0) · footer=잡음(90.0) · transition-all=잡음(95.6) · focus=잡음(95.6)",
+      "skipped": false
+    },
+    {
+      "case": "ui-craft · 감사기 자체 시험 통과",
+      "ok": true,
+      "detail": "exit 0 · ALL PASS — 발행 게이트 4종이 2026-12-08 실전 결함을 양방향으로 잡고, 점수는 건드리지 않습니다.",
+      "skipped": false
+    },
+    {
+      "case": "doc-sync · 옛 수치를 현재 주장으로 쓰면 잡음",
+      "ok": true,
+      "detail": "어긋남 1건",
+      "skipped": false
+    },
+    {
+      "case": "doc-sync · 맞는 수치는 조용함",
+      "ok": true,
+      "detail": "지적 0건",
+      "skipped": false
+    },
+    {
+      "case": "doc-sync · 날짜가 붙은 기록은 봐줌",
+      "ok": true,
+      "detail": "상태 ['history']",
+      "skipped": false
+    },
+    {
+      "case": "doc-sync · keep 표시를 따름",
+      "ok": true,
+      "detail": "상태 ['keep']",
+      "skipped": false
+    },
+    {
+      "case": "doc-sync · 실제 사이트 42면 전수",
+      "ok": true,
+      "detail": "어긋남 0 · 실물 불일치 0 · 확인 2",
+      "skipped": false
+    },
+    {
+      "case": "copy_gate · 나쁜 글/좋은 글 가르기",
+      "ok": true,
+      "detail": "exit 0 · 통과 — 관문이 두 방향으로 갈린다",
+      "skipped": false
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "skipped": 0
+}

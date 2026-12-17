@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updated": "2026-12-17",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 verify_doc_sync.py 가 잡는다. 값은 실제로 확인한 것만 적고, 확인한 날(as_of)과 출처(source)를 같이 남긴다.",
+  "scan": [
+    "index.html",
+    "gallery.html",
+    "books.html",
+    "books-exhibition.html",
+    "public-ax.html",
+    "architecture.html",
+    "retro-2026.html",
+    "nature-archive.html",
+    "zero-leak/index.html",
+    "hub/index.html",
+    "toolkit/index.html",
+    "README.md",
+    "blog/**/*.html"
+  ],
+  "history_window_lines": 8,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b\\d{2}\\.\\d{2}\\s?(?:오전|낮|밤|새벽|정오)",
+    "\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?\\s+\\d{1,2},?\\s+20\\d{2}\\b",
+    "\\b\\d{1,2}\\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+20\\d{2}\\b",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {
+    "books.html": "출간본 면 — 『내 책상 위 조용한 천재 비서』(2026-12-05 기준)의 장 제목·각주를 원문 그대로 옮겼다",
+    "books-exhibition.html": "출간본 전시장 — 인쇄된 책의 수치를 표지·소개에 그대로 적었다"
+  },
+  "history_files": {
+    "retro-2026.html": "2026년 회고 — 달마다 그때 확인한 값을 적은 기록",
+    "blog/mvp-tracker.html": "MVP 기여 트래커 — 버전(v1.x)·날짜별 기여 기록이라 지난 값을 고치면 이력이 거짓이 된다",
+    "blog/en/mvp-tracker.html": "MVP 기여 트래커 — 버전(v1.x)·날짜별 기여 기록이라 지난 값을 고치면 이력이 거짓이 된다",
+    "blog/posts/**": "발행된 글 — 발행일 시점의 값을 그대로 둔다(고쳐 쓰면 기사가 거짓이 된다)",
+    "blog/en/posts/**": "발행된 글 — 발행일 시점의 값을 그대로 둔다(고쳐 쓰면 기사가 거짓이 된다)"
+  },
+  "facts": [
+    {
+      "id": "kofiu-checks",
+      "project": "kofiu-harness",
+      "label": "전체 검사 수",
+      "value": "526",
+      "as_of": "2026-12-15",
+      "source": "changgi/kofiu-harness@9289f0f README §검증 — `bash scripts/run_all_tests.sh` → 526개 검사 통과 · 0 실패 (`--edge` 697)",
+      "stale": ["417/417", "417 검사", "회귀 417", "417개 검사", "448검사", "448 검사", "448 checks"],
+      "severity": "fail",
+      "why": "417은 출판 게이트(47검사)를 더하기 전 수다. 12-15 이후 전체 검사는 526이다."
+    },
+    {
+      "id": "kofiu-edge",
+      "project": "kofiu-harness",
+      "label": "경계(edge) 검사 수",
+      "value": "697",
+      "as_of": "2026-12-15",
+      "source": "changgi/kofiu-harness@9289f0f README §검증 — `python3 scripts/run_all_tests.py --edge` → 697개 검사 통과 · 0 실패",
+      "stale": ["588/588"],
+      "severity": "warn",
+      "why": "588/588은 12-07 경계 동기화 실측. 지금 --edge 전체는 697이라 표기가 갈린다 — 화면 문구를 바꿀지는 사람이 정한다."
+    },
+    {
+      "id": "archive-golden",
+      "project": "korea-archive-mcp",
+      "label": "골든 회귀 케이스",
+      "value": "181",
+      "as_of": "2026-12-17",
+      "source": "work/korea-archive-mcp/tests/golden.json cases 181 (실물 계수)",
+      "stale": ["180/180", "골든 180"],
+      "severity": "fail",
+      "why": "12-07 시점 180케이스. 이후 케이스가 늘어 181이다.",
+      "probe": {
+        "kind": "json_len",
+        "path": "../korea-archive-mcp/tests/golden.json",
+        "field": "cases"
+      }
+    },
+    {
+      "id": "nextsast-tests",
+      "project": "nextsast",
+      "label": "pytest 통과 수",
+      "value": "1,034",
+      "as_of": "2026-12-11",
+      "source": "work/nextsast/README.md 아카이브 정보 — 1,034 passed / 0 failed / 2 skipped (1,036 수집)",
+      "stale": ["1,031"],
+      "severity": "warn",
+      "why": "1,031은 12-07 실행값. 12-11 실측은 1,034. 단 12-15 커밋 메시지는 1,032 통과·2 실패(bandit 미설치)라 저장소 안에서도 값이 갈린다 — 재측정 필요."
+    },
+    {
+      "id": "nextsast-rules",
+      "project": "nextsast",
+      "label": "SAST 룰 수",
+      "value": "154",
+      "as_of": "2026-12-11",
+      "source": "work/nextsast/README.md 첫머리 — Ultra Rule 154개(Ultra 135 + 멀티언어 19)",
+      "stale": ["룰 171", "171 룰", "171 rules"],
+      "severity": "warn",
+      "why": "12-15 커밋 메시지는 룰 171(Ultra 135)이라 적는다. README·배지는 154 — 어느 쪽이 룰 집합 전체인지 확인이 필요하다."
+    }
+  ]
+}

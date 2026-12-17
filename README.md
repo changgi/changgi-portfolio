@@ -67,6 +67,14 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 12-17 낮 — 올리브영 테크 컨퍼런스 반영 · 새 게이트 2종 · 수치 동기화 (2026-12-17 11:20)
+
+- **가짜 통과 방지 자가검증 `scripts/test_gates_negative.py`** — 블로그 문체·UI 크래프트·수치 동기화·글 관문 네 게이트에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다. **15항목 통과** — 국문 금지 문체 3종(A-8·D-2·D-6)·영문(EN-6)을 error로 잡고, 깨진 HTML은 24.4 D, 항목 하나만 지운 변이(img alt·footer·transition:all·focus)는 그 항목에서 잡습니다(90.0·90.0·95.6·95.6). 감사기 자체 시험도 통과합니다. 보고서 `reports/gates-negative-20261217.json`.
+- **문서–코드 수치 동기화 게이트 `scripts/verify_doc_sync.py`** — `scripts/doc_sync_facts.json`에 사실별 지금 값·지난 값·근거를 적고, README·포트폴리오·블로그 42면에서 지난 값이 현재 주장으로 남아 있으면 실패합니다. 날짜나 커밋 해시가 붙은 기록, 발행된 글·회고·MVP 트래커, `doc-sync:keep` 표시, 인쇄된 책의 수치는 봐줍니다. `korea-archive-mcp` 골든 케이스는 `tests/golden.json`을 다시 세어(181) 문서와 대조합니다.
+- **수치 동기화** — `kofiu-harness` **417/417 → 526/526**(12-15 출판 게이트 포함 전체 검사, `9289f0f` README §검증)을 `index.html` 히어로·카드·칩, `architecture.html` 도판·게이트 서술·각주, `public-ax.html` 7곳, `README.md` 2곳에서 맞췄습니다. 카드 칩의 448(12-07 값)도 526으로. 책 표지·책 카드(출간본 2026-12-05 기준)는 `doc-sync:keep`으로 그대로 둡니다.
+- **카피** — 경력 소개 리드에 Agentic AI·Guardrails·Evals & E2E·문서 코드 동기화를 실적 문장으로 넣고, 해시태그에 `#Guardrails`·`#평가·E2E 자동검증`, 이력서 절에 직무 키워드 한 줄, `architecture.html` 「만든 방법」에 두 게이트 설명을 넣었습니다. `copy_gate --check` 14장 실패 0 · `ui-craft` strict 3면 100.0 A+.
+- **남은 판단** — `588/588`(12-07 경계 동기화)은 지금 `--edge` 전체 697과 표기가 갈립니다. 문구를 바꿀지는 사람이 정합니다(게이트는 확인 필요로만 남깁니다).
+
 ## 12-16 낮 — Twilio 실통화 데모 공개 · AiM 캐럴 4곡 · 전시장 228점 (2026-12-16 13:10)
 
 - **전시장 226 → 228점** — `voice-aml-desk`(특금법 음성 상담 에이전트, G2 · 공공·법령 · LIVE, 번호 +1 650-252-2401)와 `aim-christmas-carols`(AiM 차트 크리스마스 캐럴 4곡, G3 · 자동화·콘텐츠 · LIVE)를 카드 #227·#228로 걸고, `hub/catalog.json`(228항목)·`hub/hub-nav.js`·`hub/index.html`·`architecture.html` 숫자를 같은 번호로 맞췄습니다.
@@ -124,7 +132,7 @@ Chrome Web Store 심사에 내는 확장프로그램(Zero-Leak AI Guard v1.0.0)�
 창기님 지적: **"AI 말투 좀 고쳐줘. 상단에 있는 글들과 제목은 사람들은 쓰지 않는 내용과 말투얌"**(12.15 04:01, `#credentials` 캡처와 함께). 지적한 세 문장을 포함해 상단 제목·리드를 전부 다시 썼습니다.
 
 - **제목을 숫자·단위·명사로** — `12.09–14, 삼천삼십사. 무엇을 들었고, 무엇이 가능해졌는지.` → **`2026.12.09–14 · 9개 기관 / 수료·자격 3,050건`** · `아홉 기관, 3,034건을 한 줄에 하나씩` → **`9개 기관 수료·자격 3,050건 — 한 줄 한 건`** · `다섯 종, 열 권을 세웠습니다. 그리고 오늘, 시집 한 권.` → **`실무서 5종(한·영 10권) · 시집 1종`** · `이백스물네 점, 전부 지금 열려 있습니다.` → **`작품 224점 · 5개 제품군`** · `51.6초, 하루의 기록.` → **`메이킹 필름 51.6초`** · `기록을 다루는 공무원이 AI를 만드는 이유.` → **`규정을 내부 기준으로 번역하고, AI로 운영합니다.`** · `한 장으로 보는 이력서.` → **`이력서 · 경력기술서`**(books·특별전·공공AX 제목도 같은 규칙으로). `tools/copy-rewrite/rewrite-20261215.py` 가 옛 문장을 하나씩 대조해 바꾸고, 못 찾으면 파일을 되돌립니다.
-- **현업 표준 용어로 서술** — 토스 JD의 `AI 거버넌스 · 모델 리스크 관리 · 규제 준수(Compliance) · 내부 기준 번역 · 외부 LLM 반출 통제(Zero-Leak) · 설명가능성(XAI) · End-to-End · 과제 발굴 · 타당성 검증(PoC) · 문제 정의 → 가설 → 지표(Metric) → 검증` 과 6대 기업 공통 표준인 `Agentic AI 보안관리(AI SPM) · MCP/Agent 보안 아키텍처 · DevSecOps / AI SAST · 데이터 거버넌스 · ECM(기업 콘텐츠·기록관리)` 를 **이미 있는 실적에만** 붙였습니다 — `nextsast`(24개 언어 AI SAST·ISMS-P 99통제·SBOM), `kofiu-harness`(63조문 근거·0바이트 반출 통제·417/417), `archive-tools`·`archive-bm-tools`(43채널·법정 보존기간 12도구). 없는 MAU·금융 프로덕션 경험은 쓰지 않았습니다.
+- **현업 표준 용어로 서술** — 토스 JD의 `AI 거버넌스 · 모델 리스크 관리 · 규제 준수(Compliance) · 내부 기준 번역 · 외부 LLM 반출 통제(Zero-Leak) · 설명가능성(XAI) · End-to-End · 과제 발굴 · 타당성 검증(PoC) · 문제 정의 → 가설 → 지표(Metric) → 검증` 과 6대 기업 공통 표준인 `Agentic AI 보안관리(AI SPM) · Guardrails(승인 경계·읽기 전용) · MCP/Agent 보안 아키텍처 · DevSecOps / AI SAST · Evals & E2E 자동 검증 · 문서–코드 수치 동기화 · 데이터 거버넌스 · ECM(기업 콘텐츠·기록관리)` 를 **이미 있는 실적에만** 붙였습니다 — `nextsast`(24개 언어 AI SAST·ISMS-P 99통제·SBOM), `kofiu-harness`(63조문 근거·0바이트 반출 통제·526/526), `archive-tools`·`archive-bm-tools`(43채널·법정 보존기간 12도구). 없는 MAU·금융 프로덕션 경험은 쓰지 않았습니다.
 - **MS Learn 205차** — 배지 **3,017** · 트로피 **810** · 성취 **3,827** · **4,657,600 / 50,000,000 XP**(수준 20) → 수료·자격 **3,050건**(3,017 + 33). `index.html` 11곳·`gallery.html` 4곳의 수치와 카드 캡션·alt를 함께 바꿨습니다.
 - **관문이 이중언어 제목을 재도록 고침** — `ai-dev-toolkit` `headline_audit.py` 1.1.0: 한 제목 안의 국문·영문(`span.i-ko`/`i-en`)을 **언어 구간으로 나눠** 재고(국문 34/46자, 영문 80/110자), 숫자 표기 규칙은 **제목에만** 적용합니다(리드의 "종이 한 장"은 정상 산문). `--deep` 을 주면 카드·책 장 제목(h3)까지 잽니다.
 - **검증** — `copy_gate --check` 5면 **FAIL 0**(PASS·WARN) · `ui-craft` strict **5/5 100.0 A+** · `scripts/copy_gate.py` 14장 통과 · 변경 전/후 1440px 스크린샷 `tools/copy-gate/shots/`.
@@ -1402,7 +1410,7 @@ AJ그룹(`Mailstamp`·`Disposalline`)과 AK그룹(`Webline`·`Impactline`)에서
 | `powerlingo` | 확장판 **v3.0.0** — 원서 **37권**(초급7·중급17·고급13) · 사전 **2,735항목** · 숙어 90종 · LibriVox 낭독 |
 | `archive-bm-tools` | MCP 도구 **12종** · 라이브 실호출 **22/22** · 0.2초 응답 · 스킬 45 · 10,084행 |
 | `korea-archive-mcp` | 대표 주소를 **korea.archives.ai.kr/channels**로(구 vercel.app) · 43채널·도구 20종 |
-| `kofiu-harness` | **v1.2.0** · 7대 금융법 **63조문** · 회귀 **417/417** · 외부 전송 0바이트 |
+| `kofiu-harness` | **v1.2.0** · 7대 금융법 **63조문** · 검사 **526/526** · 외부 전송 0바이트 |
 | `semi-dashboard` | 개인 자산 API 잠금 뒤 **소유자 키**(`/api/owner-login`)로 열고, 키 없는 방문자는 안내면(`/welcome`) — 47.0 F 오류 화면에서 100.0 A+로 복구 |
 | `nextsast` | 테스트 **1,034**(1,036 수집·2 skip) · 규칙 154 · HTTP API 213 (v7.1.0) |
 | `nara-ai-project` | 질의 게이트(관련도 0 문서를 채우지 않음) · 11단계·도구 47 |

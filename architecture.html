@@ -496,7 +496,7 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
       </div>
 
       <ul class="para-facts">
-        <li><b>417/417</b><span><span class="i-ko">회귀</span><span class="i-en">regression</span></span></li>
+        <li><b>526/526</b><span><span class="i-ko">검사</span><span class="i-en">checks</span></span></li>
         <li><b>588/588</b><span><span class="i-ko">경계 동기화</span><span class="i-en">boundary parity</span></span></li>
         <li><b>0 bytes</b><span><span class="i-ko">외부 전송</span><span class="i-en">transmitted</span></span></li>
         <li><b>52 → 23</b><span><span class="i-ko">표본 → 경보</span><span class="i-en">sample → alerts</span></span></li>
@@ -542,7 +542,7 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
           </div>
           <div class="lyr">
             <dt><span class="badge" aria-hidden="true">⑥</span><span class="i-ko">배포·게이트</span><span class="i-en">Deployment &amp; gates</span></dt>
-            <dd><span class="i-ko">ANA 스탠드얼론 ZIP 3종(2,131파일 · 60.7MiB · OS별) · Windows 네이티브 실행 · 망분리 QA 155/155 · 포털 QA 137/137. 회귀 417/417과 경계 588/588을 통과하지 못하면 배포하지 않습니다.</span><span class="i-en">Three standalone ANA archives (2,131 files, 60.7MiB, per OS), native Windows launch, 155/155 air-gap QA and 137/137 portal QA. Nothing ships without 417/417 regression and 588/588 boundary parity.</span></dd>
+            <dd><span class="i-ko">ANA 스탠드얼론 ZIP 3종(2,131파일 · 60.7MiB · OS별) · Windows 네이티브 실행 · 망분리 QA 155/155 · 포털 QA 137/137. 검사 526/526과 경계 588/588을 통과하지 못하면 배포하지 않습니다.</span><span class="i-en">Three standalone ANA archives (2,131 files, 60.7MiB, per OS), native Windows launch, 155/155 air-gap QA and 137/137 portal QA. Nothing ships without 526/526 checks and 588/588 boundary parity.</span></dd>
           </div>
         </dl>
       </div>
@@ -556,6 +556,7 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
           <p><span class="i-ko">구조도는 보기 좋으라고 있는 그림이 아닙니다. 어긋난 것을 찾아내는 도구입니다. 그래서 조판도 <b>명세 → 렌더 → 감사</b>의 세 단계를 거치게 만들었습니다.</span><span class="i-en">A diagram is not decoration; it is an instrument for finding what is out of place. So even the layout runs through three steps: <b>spec, render, audit</b>.</span></p>
           <p><span class="i-ko">글자 폭을 실측해 줄을 바꾸고, 접힌 줄 수가 카드 높이를 정하며, 페이지 높이는 마지막 요소에서 끝납니다. 그래서 넘침·겹침·잘림이 구조적으로 생길 수 없습니다. SVG와 2배 PNG는 같은 좌표 모델을 쓰고, 같은 명세면 매번 같은 파일이 나옵니다.</span><span class="i-en">Lines break against measured glyph widths, the number of folded lines sets each card’s height, and the page ends where the last element ends — so overflow, overlap and clipping cannot structurally occur. The SVG and the 2× PNG share one coordinate model, and the same spec produces byte-identical files every time.</span></p>
           <p><span class="i-ko">감사는 20항목입니다 — 글자 넘침 1px, 겹침, 상자 이탈, 폰트에 없는 글자(□), 보이지 않는 글자, 잘린 테두리, 허공을 가리키는 화살표까지 잡습니다. 시험은 결함 17건을 일부러 만들어 그 검사만 실패하는지 확인했고, 37건이 모두 통과합니다.</span><span class="i-en">The audit has twenty checks: a single pixel of overflow, overlaps, text escaping its box, glyphs missing from the font, invisible text, clipped borders, arrows pointing at nothing. The test suite deliberately breaks seventeen things to prove each check fails alone — and all thirty-seven assertions pass.</span></p>
+          <p><span class="i-ko">같은 방식을 사이트 전체로 넓혔습니다. 글 문체·화면·수치를 재는 게이트마다 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 시험하고(<code>scripts/test_gates_negative.py</code>), README·포트폴리오·블로그가 인용한 수치가 코드와 어긋나면 배포 전에 멈춥니다(<code>scripts/verify_doc_sync.py</code>). 한 번 맞추고 끝내는 대신, 어긋나는 순간 다시 맞춰지게 해 두는 쪽입니다.</span><span class="i-en">The same method now covers the site. Every style, layout and figure gate is fed planted defects to prove it turns red (<code>scripts/test_gates_negative.py</code>), and a number quoted in the README, the portfolio or a post that no longer matches the code stops the deploy (<code>scripts/verify_doc_sync.py</code>). The aim is not to get the numbers right once, but to have them corrected the moment they drift.</span></p>
           <ul class="method-facts">
             <li>20/20 × 5</li>
             <li>37/37 PASS</li>
@@ -614,7 +615,7 @@ html[data-theme="light"] .zoom-cue{background:rgba(255,253,248,.9);color:var(--g
     </div>
     <div class="foot-source">
       <b><span class="i-ko">출처 · 갱신</span><span class="i-en">Sources</span></b>
-      <span><span class="i-ko">각 저장소의 시험·측정 결과 — archive-tools MCP v1.3.1(2026-12-10) · 전시장 도판 218점(2026-12-11, 현재 228점) · kofiu-harness 도판 v1.2.0(2026-12-11, 현재 v1.4.0 — 448검사)</span><span class="i-en">Each repository’s own tests — archive-tools MCP v1.3.1 (10 Dec 2026), the gallery plate (11 Dec 2026; 226 works today), kofiu-harness plate v1.2.0 (11 Dec 2026; v1.4.0 today, 448 checks)</span></span>
+      <span><span class="i-ko">각 저장소의 시험·측정 결과 — archive-tools MCP v1.3.1(2026-12-10) · 전시장 도판 218점(2026-12-11, 현재 228점) · kofiu-harness 도판 v1.2.0(2026-12-11, 현재 — 526검사)</span><span class="i-en">Each repository’s own tests — archive-tools MCP v1.3.1 (10 Dec 2026), the gallery plate (11 Dec 2026; 226 works today), kofiu-harness plate v1.2.0 (11 Dec 2026; 526 checks today)</span></span>
       <span><span class="i-ko">버전 v2026.12.14 · 최종 갱신 2026-12-14</span><span class="i-en">Version v2026.12.14 · updated 14 Dec 2026</span></span>
     </div>
     <p class="foot-legal">© 2026 <span class="i-ko">송창기</span><span class="i-en">Song Chang-gi</span> · changgi.archives.ai.kr — <span class="i-ko">이 페이지의 수치는 각 저장소의 시험·측정 결과입니다.</span><span class="i-en">Every figure comes from the repositories’ own tests.</span></p>
