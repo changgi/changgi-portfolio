@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T09:11:21+09:00",
+  "updated": "2026-12-18T09:01:29+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -144,6 +144,28 @@
       "posted_at": "2026-12-17T09:09:00+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7539119358854320128/",
       "chars": 1181
+    },
+    {
+      "slug": "five-real-calls",
+      "title": "191 Green Tests, Then One Real Phone Call Broke Four Things",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/five-real-calls.html",
+      "file": "blog/linkedin/five-real-calls.md",
+      "status": "posted",
+      "generated_at": "2026-12-18T08:57:33+09:00",
+      "posted_at": "2026-12-18T09:01:29+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7539479475743342592/",
+      "chars": 1377
+    },
+    {
+      "slug": "my-scanner-flagged-22562",
+      "title": "My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First.",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html",
+      "file": "blog/linkedin/my-scanner-flagged-22562.md",
+      "status": "posted",
+      "generated_at": "2026-12-18T08:57:33+09:00",
+      "posted_at": "2026-12-18T09:01:28+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7539479372072857600/",
+      "chars": 1337
     }
   ]
 }
