@@ -36,7 +36,7 @@ Records management covers everything from the moment a record is created to the 
 
 The Toss Bank Loan article describes its domain as “100,000 TPS is less thrilling than 100,000 conditionals.” Records management reads much the same: the hard part is not 100,000 transactions per second but 116 ways to write a retention period. A rate divides by conditions; a retention period divides by spelling, start date and the day a rule takes effect.
 
-This piece is a Q&A about where the tools I built for this domain started and where they landed. My day job is planning and running records-management training at the National Archives of Korea. I did not join as a developer. Every workshop produced questions, and every question sent me back through the statutes. I started writing the answers as code, and the repositories grew to 239. Five of them carry this story.
+This piece is a Q&A about where the tools I built for this domain started and where they landed. My day job is planning and running records-management training at the National Archives of Korea. Every workshop produced questions, and every question sent me back through the statutes. I started writing the answers as code, and the repositories grew to 239. Five of them carry this story.
 
 ## Q. What does the records domain actually do?
 
