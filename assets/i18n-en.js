@@ -33,6 +33,10 @@
     '행사별 필터': 'Filter by event',
     '지원 현황': 'Applications',
     '주요 섹션': 'Main sections',
+    /* ── 2026-12-19 B2B 홍보 허브 부품 ─────────────────── */
+    '디지털 명함 — 송창기': 'Digital business card — Song Chang-gi',
+    '핵심 수치': 'Key figures',
+    '희망 영역': 'Area',
     '기관 유형': 'Institution type',
     '목적': 'Purpose',
     '시간과 규모': 'Time and size',

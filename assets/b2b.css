@@ -1,0 +1,186 @@
+/* ─────────────────────────────────────────────────────────────
+   B2B 홍보 허브 부품 (2026.12.19) — index.html · /services/index.html
+   · 상단 내비 '더 보기' 드롭다운 (.nav-more)
+   · 히어로 디지털 명함 (.bizcard) — 4대 핵심 영역 · 핵심 수치 배지
+   · 기관·실적 신뢰 월 (#clients · .cw-*)
+   · 강의 허브 3대 카드 (#lecture-hub · .lh-*)
+   · 1분 의뢰 폼 (#quick-request · .b2b-*)
+   tokens(--bg·--card·--ink·--gold·--line·--serif·--mono)는 exhibit.css 것을 그대로 쓴다.
+   KO/EN 은 .i-ko · .i-en (exhibit.css) — data-lang 으로 전환. 외부 요청 0.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── 상단 내비: 더 보기 ─────────────────────────────────── */
+/* 헤더의 stacking context(z-index:1)가 main과 같아, 열린 메뉴가 main 뒤로 들어가던 것 방지 */
+.site-head{z-index:60}
+.nav-more{position:relative;flex:none}
+.nav-more>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:44px;min-width:44px;padding:10px 12px;
+  font-size:13.5px;color:var(--ink2);cursor:pointer;border-radius:2px;white-space:nowrap;user-select:none;
+  transition:color .2s var(--ease)}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-more>summary::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.4px solid currentColor;
+  border-bottom:1.4px solid currentColor;transform:rotate(45deg);transition:transform .2s var(--ease)}
+.nav-more>summary:hover,.nav-more[open]>summary{color:var(--gold)}
+.nav-more[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:75;width:min(460px,calc(100vw - 32px));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;padding:10px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:2px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45)}
+html[data-theme="light"] .nav-more-menu{box-shadow:0 18px 40px rgba(60,45,20,.18)}
+.nav-more-menu a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;
+  font-size:13.5px;color:var(--ink2);border-radius:2px;text-decoration:none;white-space:nowrap}
+.nav-more-menu a:hover,.nav-more-menu a:focus-visible{color:var(--gold);background:var(--card)}
+.nav-more-menu a small{font:500 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}
+
+@media (max-width:767px){
+  /* 모바일: 헤더 3줄째 — 가로 스크롤 .nav 가 남은 폭을 갖고 '더 보기'가 그 옆에 선다 */
+  .nav{order:3;flex:1 1 auto;width:auto;max-width:calc(100% - 74px);min-width:0;margin:0;padding:0 0 6px}
+  .nav-more{order:3;flex:none;align-self:flex-start}
+  .nav-more>summary{padding:10px 4px 10px 9px;font-size:12.5px}
+  /* 열려 있을 때는 b2b.js가 position:fixed 로 화면 안에 앉힌다 — 가로 넘침 0 */
+  .nav-more-menu{width:auto}
+}
+
+/* ── 히어로 디지털 명함 ─────────────────────────────────── */
+.bizcard{position:relative;margin:26px 0 0;padding:18px 22px 16px;background:var(--card);
+  border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bizcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--gold2) 38%,transparent 100%)}
+.bizcard-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bizcard-kicker{margin:0;font:500 10px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.bizcard-live{display:inline-flex;align-items:center;gap:6px;font:500 10px/1.2 var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.bizcard-live i{width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent);flex:none}
+.bizcard-id{margin-top:10px}
+.bizcard-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0}
+.bizcard-name b{font:600 clamp(24px,2.6vw,30px)/1.15 var(--serif);letter-spacing:.01em;color:var(--ink)}
+.bizcard-roman{font:500 9.5px/1 var(--mono);letter-spacing:.3em;color:var(--gold)}
+.bizcard-role{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.bizcard-role b{color:var(--ink);font-weight:600}
+.bizcard-sub{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.bizcard-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:14px 0 0;padding:0;
+  list-style:none;border-top:1px solid var(--line2)}
+.bizcard-areas li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;row-gap:1px;
+  padding:10px 0 9px;border-bottom:1px solid var(--line2);min-width:0}
+.bizcard-areas .ba-no{grid-row:1 / 3;font:500 10px/1.7 var(--mono);letter-spacing:.08em;color:var(--gold)}
+.bizcard-areas b{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+.bizcard-areas .ba-desc{font-size:12px;line-height:1.45;color:var(--muted)}
+.bizcard-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;padding:0;list-style:none}
+.bizcard-badges li{min-width:0}
+.bizcard-badges a{display:flex;flex-direction:column;gap:3px;min-height:44px;padding:4px 10px 2px;
+  border-left:1px solid var(--line2);text-decoration:none;color:var(--muted);font-size:11px;line-height:1.35}
+.bizcard-badges li:first-child a{padding-left:0;border-left:0}
+.bizcard-badges b{font:600 clamp(18px,2vw,23px)/1.05 var(--serif);color:var(--gold);letter-spacing:-.01em}
+.bizcard-badges a:hover b{color:var(--gold2)}
+.bizcard-badges a:hover{color:var(--ink)}
+.bizcard-badges a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+@media (max-width:560px){
+  .bizcard{padding:16px 16px 14px}
+  .bizcard-areas{grid-template-columns:1fr}
+  .bizcard-badges{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .bizcard-badges li:nth-child(odd) a{padding-left:0;border-left:0}
+}
+
+/* ── 기관·실적 신뢰 월 ─────────────────────────────────── */
+.cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);align-items:start}
+.cw-col{min-width:0}
+.cw-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:12px;
+  border-bottom:1px solid var(--line);font:600 16px/1.4 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+.cw-no{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--gold)}
+.cw-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.cw-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;align-items:start;
+  padding:13px 14px;background:var(--card);border:1px solid var(--line2);border-left:2px solid var(--gold);
+  border-radius:2px;transition:border-color .22s var(--ease),transform .22s var(--ease)}
+.cw-card:hover{border-color:var(--line);border-left-color:var(--gold);transform:translateY(-2px)}
+.cw-badge{display:grid;place-items:center;min-height:34px;padding:5px 2px;border:1px solid var(--line);
+  border-radius:2px;font:600 9.5px/1.15 var(--mono);letter-spacing:.06em;text-align:center;color:var(--gold)}
+.cw-body{min-width:0}
+.cw-body b{display:block;font:600 15.5px/1.32 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.cw-role{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.cw-role code{font:500 12px/1.2 var(--mono);letter-spacing:0;color:var(--gold)}
+.cw-tag{display:inline-block;margin-top:6px;font:500 10px/1.3 var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+
+@media (max-width:980px){
+  .cw-grid{grid-template-columns:1fr;gap:26px}
+}
+
+/* ── 강의 허브 3대 카드 ─────────────────────────────────── */
+.lh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);
+  margin:0;padding:0;list-style:none}
+.lh-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px 22px 20px;
+  background:var(--card);border:1px solid var(--line2);border-radius:2px;
+  transition:border-color .24s var(--ease),transform .24s var(--ease)}
+.lh-card:hover{border-color:var(--line);transform:translateY(-3px)}
+.lh-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lh-no{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--gold)}
+.lh-live{display:inline-flex;align-items:center;gap:6px;font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+.lh-live i{width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent);flex:none}
+.lh-card h3{margin:0;font:600 clamp(20px,2vw,24px)/1.3 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+.lh-url{margin:0;font:500 11.5px/1.5 var(--mono);letter-spacing:.01em;color:var(--gold);word-break:break-all}
+.lh-desc{margin:0;font-size:14px;line-height:1.68;color:var(--ink2)}
+.lh-pts{display:flex;flex-direction:column;gap:7px;margin:2px 0 0;padding:0;list-style:none}
+.lh-pts li{position:relative;padding-left:13px;font-size:13px;line-height:1.55;color:var(--ink2)}
+.lh-pts li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold)}
+.lh-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line2)}
+.lh-acts .btn{font-size:13px}
+
+@media (max-width:1020px){
+  .lh-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lh-card{padding:22px 18px 18px}
+  .lh-acts .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* ── 1분 의뢰 폼 ────────────────────────────────────────── */
+#quick-request{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:92px}
+.svc-main #quick-request{margin-top:0;margin-bottom:clamp(24px,3.2vw,40px)}
+.b2b-req{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,44px);
+  align-items:start;padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:2px}
+.b2b-req-head{min-width:0}
+.b2b-req-title{margin:0 0 12px;font:700 clamp(22px,2.4vw,30px)/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.b2b-req-sub{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.b2b-req-points{display:flex;flex-direction:column;gap:7px;margin:16px 0 0;padding:0;list-style:none;
+  font-size:13px;line-height:1.55;color:var(--ink2)}
+.b2b-req-points li{position:relative;padding-left:13px}
+.b2b-req-points li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold)}
+.b2b-req-points b{color:var(--ink);font-weight:600}
+.b2b-form{min-width:0;display:flex;flex-direction:column;gap:12px}
+.b2b-f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.b2b-f{display:flex;flex-direction:column;gap:6px;min-width:0;border:0;margin:0;padding:0}
+.b2b-f-label{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.b2b-f-label em{font-style:normal;color:var(--gold)}
+.b2b-f input[type="text"]{width:100%;min-height:46px;padding:10px 12px;background:var(--bg2);
+  border:1px solid var(--line2);border-radius:2px;color:var(--ink);font:400 14px/1.4 var(--sans);letter-spacing:-.003em}
+.b2b-f input[type="text"]::placeholder{color:var(--muted);opacity:.78}
+.b2b-f input[type="text"]:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.b2b-f input[aria-invalid="true"]{border-color:#c96a50}
+.b2b-areas{display:flex;flex-wrap:wrap;gap:8px}
+.b2b-area{position:relative;display:inline-flex;cursor:pointer}
+.b2b-area input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.b2b-area>span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);
+  border-radius:2px;font-size:13.5px;color:var(--ink2);background:var(--bg2);
+  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+.b2b-area:hover>span{border-color:var(--gold);color:var(--gold)}
+.b2b-area input:checked+span{background:var(--gold);border-color:var(--gold);color:#171208;font-weight:700}
+.b2b-area input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.b2b-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+.b2b-acts .btn{font-size:14px}
+.b2b-status{font-size:12.5px;line-height:1.5;color:var(--gold);min-height:1.5em}
+.b2b-privacy{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:900px){
+  .b2b-req{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .b2b-f-grid{grid-template-columns:1fr}
+  .b2b-acts .btn{flex:1 1 auto;justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nav-more>summary,.nav-more>summary::after,.cw-card,.lh-card,.b2b-area>span{transition:none}
+  .cw-card:hover,.lh-card:hover{transform:none}
+}
