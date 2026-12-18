@@ -3,283 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>개인정보처리방침 — Zero-Leak AI Guard (Chrome 확장프로그램)</title>
-<meta name="description" content="Zero-Leak AI Guard의 개인정보처리방침. 수집하는 개인정보 0건, 외부 서버 전송 0바이트, 제3자 제공 0건 — 입력창의 텍스트는 브라우저 안에서만 처리됩니다. 국문·영문 전문.">
-<meta name="author" content="송창기">
-<link rel="canonical" href="https://changgi.archives.ai.kr/zero-leak/privacy.html">
-<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/zero-leak/privacy.html">
-<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/zero-leak/privacy.html#en">
-<link rel="alternate" hreflang="x-default" href="https://changgi.archives.ai.kr/zero-leak/privacy.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Zero-Leak AI Guard">
-<meta property="og:title" content="개인정보처리방침 — Zero-Leak AI Guard">
-<meta property="og:description" content="수집 0건 · 외부 전송 0바이트 · 제3자 제공 0건. 입력창의 텍스트는 브라우저 안에서만 처리됩니다. Chrome Web Store 제출용 방침(국문·영문).">
-<meta property="og:url" content="https://changgi.archives.ai.kr/zero-leak/privacy.html">
-<meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf8f1">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/img/og.png">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="zero-leak.css">
+<title>Zero-Leak AI Guard — 개인정보처리방침 / Privacy Policy</title>
+<style>
+  :root{
+    --bg:#F7F8F6; --card:#FFFFFF; --ink:#12171B; --ink2:#3B454D; --mut:#6C767E;
+    --line:#E3E6E1; --accent:#0E9E7C;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.72;letter-spacing:-0.01em}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 88px}
+  header{display:flex;align-items:center;gap:11px;margin-bottom:34px}
+  .mark{width:32px;height:32px;border-radius:9px;background:rgba(14,158,124,.12);color:var(--accent);display:grid;place-items:center}
+  .mark svg{width:18px;height:18px}
+  .brand{font-size:13px;font-weight:700;color:var(--ink2)}
+  .brand em{font-style:normal;font-weight:500;color:var(--mut);margin-left:6px}
+  h1{font-size:27px;font-weight:700;letter-spacing:-0.03em;line-height:1.3}
+  .meta{margin-top:10px;font-size:12px;color:var(--mut)}
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .box b{display:block;font-size:22px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .box span{font-size:11.5px;color:var(--mut);font-weight:550}
+  section{margin-top:30px}
+  h2{font-size:14px;font-weight:700;letter-spacing:-0.01em;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  p,li{font-size:13.5px;color:var(--ink2)}
+  p+p{margin-top:9px}
+  ul{margin:8px 0 0 2px;display:flex;flex-direction:column;gap:7px}
+  li{list-style:none;display:flex;gap:9px}
+  li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:9px;flex:0 0 5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#EFF1ED;border-radius:4px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:650;color:var(--ink);background:#FBFCFA;font-size:11.5px}
+  td:first-child{white-space:nowrap;font-weight:600;color:var(--ink2)}
+  .en{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+  .en h1{font-size:23px}
+  .foot{margin-top:44px;font-size:11.5px;color:var(--mut)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(14,158,124,.35)}
+  a:hover{border-color:var(--accent)}
+  @media (max-width:560px){ .summary{grid-template-columns:1fr} h1{font-size:22px} .wrap{padding:36px 18px 64px} }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로</a>
+<div class="wrap">
+  <header>
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 4.6 5.4v6.1c0 4.5 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.4 7.4-9.9V5.4L12 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 12.1l1.9 1.9 3.6-3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="brand">Zero-Leak AI Guard <em>개인정보처리방침 · Privacy Policy</em></span>
+  </header>
 
-<header class="site">
-  <div class="wrap site__in">
-    <a class="brand" href="index.html" aria-label="Zero-Leak AI Guard — 제품 소개">
-      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 4.6 5.4v6.1c0 4.5 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.4 7.4-9.9V5.4L12 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 12.1l1.9 1.9 3.6-3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="brand__name">Zero-Leak AI Guard<em>개인정보처리방침 · Privacy Policy</em></span>
-    </a>
-    <nav class="site__nav" aria-label="주요">
-      <a href="index.html">제품 소개</a>
-      <a href="privacy.html" aria-current="page">개인정보처리방침</a>
-      <a class="nav__back" href="../index.html" aria-label="송창기 포트폴리오로 돌아가기">← <span class="lbl">포트폴리오</span></a>
-    </nav>
+  <h1>민감정보 원문은 브라우저 밖으로 나가지 않습니다</h1>
+  <p class="meta">시행일 2026년 12월 15일 · 버전 1.1.0 · 최종 개정 2026년 12월 19일</p>
+
+  <div class="summary">
+    <div class="box"><b>0 B</b><span>입력창 원문·민감정보 전송</span></div>
+    <div class="box"><b>1</b><span>네트워크 목적지 (Pro 라이선스 검증)</span></div>
+    <div class="box"><b>0</b><span>제3자 제공·판매 (추적·광고 없음)</span></div>
   </div>
-</header>
 
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.0.0</p>
-      <h1>브라우저 밖으로 나가는<br>데이터는 없습니다</h1>
-      <p class="meta">시행일 <b>2026년 12월 15일</b> · 버전 <b>1.0.0</b> · 최종 개정 <b>2026년 12월 15일</b></p>
-      <ul class="kpi">
-        <li><b>0</b><span>수집하는 개인정보</span></li>
-        <li><b>0 B</b><span>외부 서버 전송</span></li>
-        <li><b>0</b><span>제3자 제공·판매</span></li>
-      </ul>
-
-      <nav class="toc" aria-label="목차">
-        <p>목차 · Contents</p>
-        <ul>
-          <li><a href="#p1">1. 하는 일</a></li>
-          <li><a href="#p2">2. 수집하는 개인정보</a></li>
-          <li><a href="#p3">3. 브라우저에 남는 것</a></li>
-          <li><a href="#p4">4. 네트워크·원격 코드</a></li>
-          <li><a href="#p5">5. 권한과 이유</a></li>
-          <li><a href="#p6">6. 제3자 제공</a></li>
-          <li><a href="#p7">7. 사용자의 선택</a></li>
-          <li><a href="#p8">8. 방침의 변경</a></li>
-          <li><a href="#p9">9. 문의</a></li>
-          <li><a href="#en" hreflang="en" lang="en">English</a></li>
-        </ul>
-      </nav>
-    </div>
+  <section>
+    <h2>1. 확장프로그램이 하는 일</h2>
+    <p>Zero-Leak AI Guard(이하 "확장프로그램")는 ChatGPT, Claude, Gemini, Perplexity의 입력창에 입력·붙여넣기된 텍스트에서 민감정보(주민등록번호, 계좌번호, 카드번호, API 키 등 13종 + Pro의 사용자 지정 룰·프리셋)를 <strong>사용자의 브라우저 안에서만</strong> 탐지하고, 사용자가 버튼을 눌렀을 때 가명(예: <code>[주민번호_1]</code>)으로 치환하거나 일부를 마스킹합니다.</p>
   </section>
 
-  <div class="doc">
-    <div class="wrap">
+  <section>
+    <h2>2. 수집·이용하는 개인정보</h2>
+    <p><strong>없습니다.</strong> 확장프로그램은 계정, 이름, 이메일, 위치, 검색 기록, 방문 기록 등 어떤 개인정보도 수집하지 않으며, 입력된 텍스트나 탐지 결과를 개발자 또는 제3자에게 전송하지 않습니다.</p>
+    <p>입력창의 텍스트는 탐지와 치환을 위해 <strong>현재 탭의 메모리</strong>에서만 처리되고, 처리가 끝나면 보관되지 않습니다.</p>
+    <p>무료 플랜은 네트워크를 전혀 사용하지 않습니다. 유료 <strong>Pro 라이선스 키를 직접 입력해 활성화·확인·해제할 때에만</strong> 결제 대행사 Polar의 라이선스 API로 아래 항목을 보냅니다. 입력창 텍스트·탐지 결과·가명 대응표는 이 요청에 포함되지 않습니다.</p>
+    <ul>
+      <li>라이선스 키(사용자가 입력한 값)</li>
+      <li>기기 라벨(예: <code>Zero-Leak AI Guard · Chrome (Win32)</code>)과 활성화 ID</li>
+      <li>확장프로그램의 판매 조직 식별자(organization ID)와 제품(혜택) 식별자</li>
+    </ul>
+    <p>쿠키·리퍼러는 보내지 않으며(<code>credentials: omit</code>, <code>referrerPolicy: no-referrer</code>), 받은 응답은 라이선스 상태 확인에만 사용합니다. Pro 결제 버튼을 누르면 브라우저가 Polar 결제 페이지(<code>buy.polar.sh</code>)를 새 탭으로 엽니다. 결제 정보 처리는 Polar의 개인정보처리방침을 따릅니다.</p>
+  </section>
 
-      <section class="sec sec--first" id="p1">
-        <h2>1. 확장프로그램이 하는 일</h2>
-        <p>Zero-Leak AI Guard(이하 "확장프로그램")는 ChatGPT, Claude, Gemini, Perplexity의 입력창에 입력·붙여넣기된 텍스트에서 민감정보(주민등록번호, 계좌번호, 카드번호, API 키 등 13종)를 <strong>사용자의 브라우저 안에서만</strong> 탐지하고, 사용자가 버튼을 눌렀을 때 가명(예: <code>[주민번호_1]</code>)으로 치환하거나 일부를 마스킹합니다.</p>
-      </section>
+  <section>
+    <h2>3. 브라우저에 남는 것 (모두 사용자 기기 안)</h2>
+    <table>
+      <tr><th>항목</th><th>내용</th><th>보관 위치·기간</th></tr>
+      <tr><td>설정</td><td>카테고리 켜짐/꺼짐, 언어, 사용자 지정 키워드·정규식 룰, 프리셋 선택, 기본 동작 방식</td><td><code>chrome.storage.local</code> · 사용자가 삭제하거나 확장을 제거할 때까지</td></tr>
+      <tr><td>보호 건수</td><td>날짜별 보호한 항목 <em>개수</em>와 카테고리별 개수 (원문 아님)</td><td><code>chrome.storage.local</code> · 최근 60일</td></tr>
+      <tr><td>가명 대응표</td><td><code>[주민번호_1]</code> ↔ 원문 (세션 한정)</td><td><code>chrome.storage.session</code>(메모리 전용) · 브라우저 종료 시 자동 삭제, 최근 500건</td></tr>
+      <tr><td>Pro 라이선스</td><td>라이선스 키, 활성화 ID, 기기 라벨, 마지막 확인 시각·유효 상태</td><td><code>chrome.storage.local</code> · 비활성화하거나 확장을 제거할 때까지</td></tr>
+      <tr><td>감사 로그 (Pro)</td><td>보호 이벤트의 시각, 모드(가명/마스킹), 건수, 탐지 유형별 개수, AI 사이트 호스트명 — <strong>원문·민감값 0건</strong></td><td><code>chrome.storage.local</code> · 최근 500건, 사용자가 지우거나 확장 제거 시 삭제</td></tr>
+    </table>
+    <p style="margin-top:12px">가명 대응표는 <strong>디스크에 기록되지 않습니다</strong>. 팝업의 "오늘 보호" 숫자와 Pro 감사 로그는 원문과 무관한 메타데이터뿐입니다. 감사 로그는 Pro 사용자에게만 기록되며 CSV·JSON으로 내보낼 수 있습니다.</p>
+  </section>
 
-      <section class="sec" id="p2">
-        <h2>2. 수집·이용하는 개인정보</h2>
-        <p><strong>없습니다.</strong> 확장프로그램은 계정, 이름, 이메일, 위치, 검색 기록, 방문 기록 등 어떤 개인정보도 수집하지 않으며, 입력된 텍스트나 탐지 결과를 개발자 또는 제3자에게 전송하지 않습니다.</p>
-        <p>입력창의 텍스트는 탐지와 치환을 위해 <strong>현재 탭의 메모리</strong>에서만 처리되고, 처리가 끝나면 보관되지 않습니다.</p>
-      </section>
+  <section>
+    <h2>4. 네트워크 통신과 원격 코드</h2>
+    <ul>
+      <li>무료 플랜은 어떤 서버와도 통신하지 않습니다(텔레메트리·분석·광고 없음).</li>
+      <li>Pro 라이선스 검증 시에만 <code>https://api.polar.sh/v1/customer-portal/license-keys/{activate,validate,deactivate}</code> 로 라이선스 키·기기 라벨·활성화 ID를 보냅니다. 이 밖의 외부 요청은 없습니다.</li>
+      <li>라이선스 확인은 24시간마다, 그리고 팝업에서 [지금 확인]을 누를 때 수행합니다. 서버에 연결할 수 없으면 마지막으로 유효했던 확인 시각을 기준으로 최대 7일(grace period) 동안 Pro 기능을 유지합니다.</li>
+      <li>원격에서 내려받는 코드가 없습니다. 모든 코드는 설치 패키지에 포함되어 있습니다.</li>
+      <li>탐지 엔진은 정규식과 체크섬 연산만 사용하는 순수 자바스크립트이며, 외부 API·AI 모델을 호출하지 않습니다.</li>
+    </ul>
+  </section>
 
-      <section class="sec" id="p3">
-        <h2>3. 브라우저에 남는 것 (모두 사용자 기기 안)</h2>
-        <div class="tablewrap">
-          <table>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">보관 위치·기간</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>설정</td><td>카테고리 켜짐/꺼짐, 언어, 사용자 지정 키워드, 기본 동작 방식</td><td><code>chrome.storage.local</code> · 사용자가 삭제하거나 확장을 제거할 때까지</td></tr>
-              <tr><td>보호 건수</td><td>날짜별 보호한 항목 <em>개수</em>와 카테고리별 개수 (원문 아님)</td><td><code>chrome.storage.local</code> · 최근 60일</td></tr>
-              <tr><td>가명 대응표</td><td><code>[주민번호_1]</code> ↔ 원문 (세션 한정)</td><td><code>chrome.storage.session</code>(메모리 전용) · 브라우저 종료 시 자동 삭제, 최근 500건</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>가명 대응표는 <strong>디스크에 기록되지 않습니다</strong>. 팝업의 "오늘 보호" 숫자는 원문과 무관한 개수 정보입니다.</p>
-      </section>
+  <section>
+    <h2>5. 권한과 사용 이유</h2>
+    <table>
+      <tr><th>권한</th><th>이유</th></tr>
+      <tr><td><code>storage</code></td><td>설정, 보호 건수(숫자), 세션 가명 대응표, Pro 라이선스 상태·감사 로그를 브라우저 안에 보관하기 위해</td></tr>
+      <tr><td><code>https://chatgpt.com/*</code></td><td>해당 사이트 입력창 위에 가드 배너를 표시하기 위해</td></tr>
+      <tr><td><code>https://claude.ai/*</code></td><td>동일</td></tr>
+      <tr><td><code>https://gemini.google.com/*</code></td><td>동일</td></tr>
+      <tr><td><code>https://www.perplexity.ai/*</code></td><td>동일</td></tr>
+      <tr><td><code>https://api.polar.sh/*</code></td><td>Pro 라이선스 키 활성화·검증·비활성화 요청에만 사용</td></tr>
+    </table>
+    <p style="margin-top:12px">위 4개 AI 사이트 외의 웹페이지에는 접근하지 않으며, <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code> 권한은 요청하지 않습니다.</p>
+  </section>
 
-      <section class="sec" id="p4">
-        <h2>4. 네트워크 통신과 원격 코드</h2>
-        <ul class="bullets">
-          <li>확장프로그램은 어떤 서버와도 통신하지 않습니다(텔레메트리·분석·광고 없음).</li>
-          <li>원격에서 내려받는 코드가 없습니다. 모든 코드는 설치 패키지에 포함되어 있습니다.</li>
-          <li>탐지 엔진은 정규식과 체크섬 연산만 사용하는 순수 자바스크립트이며, 외부 API·AI 모델을 호출하지 않습니다.</li>
-        </ul>
-      </section>
+  <section>
+    <h2>6. 제3자 제공·판매</h2>
+    <p>개발자는 어떤 데이터도 제공받거나 판매하지 않습니다. 광고·추적 스크립트를 포함하지 않습니다. Pro 라이선스 검증을 위해 결제 대행사 Polar에 위 2·4항의 라이선스 정보만 전송합니다.</p>
+  </section>
 
-      <section class="sec" id="p5">
-        <h2>5. 권한과 사용 이유</h2>
-        <div class="tablewrap">
-          <table>
-            <thead>
-              <tr><th scope="col">권한</th><th scope="col">이유</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>storage</code></td><td>설정, 보호 건수(숫자), 세션 가명 대응표를 브라우저 안에 보관하기 위해</td></tr>
-              <tr><td><code>https://chatgpt.com/*</code></td><td>해당 사이트 입력창 위에 가드 배너를 표시하기 위해</td></tr>
-              <tr><td><code>https://claude.ai/*</code></td><td>동일</td></tr>
-              <tr><td><code>https://gemini.google.com/*</code></td><td>동일</td></tr>
-              <tr><td><code>https://www.perplexity.ai/*</code></td><td>동일</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>위 4개 사이트 외의 웹페이지에는 접근하지 않으며, <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code> 권한은 요청하지 않습니다.</p>
-      </section>
+  <section>
+    <h2>7. 사용자의 선택</h2>
+    <ul>
+      <li>팝업에서 카테고리별 탐지를 끄거나, 확장프로그램을 비활성화·삭제할 수 있습니다.</li>
+      <li>Pro 팝업의 [이 기기에서 비활성화]로 서버 활성 해제와 로컬 라이선스 정보 삭제를 할 수 있고, [지우기]로 감사 로그를 삭제할 수 있습니다.</li>
+      <li>확장프로그램을 삭제하면 로컬에 저장된 설정·라이선스·감사 로그도 함께 삭제됩니다.</li>
+      <li>세션 대응표는 브라우저 창을 닫으면 자동으로 사라집니다.</li>
+    </ul>
+  </section>
 
-      <section class="sec" id="p6">
-        <h2>6. 제3자 제공·판매</h2>
-        <p>제공하거나 판매하는 데이터가 없습니다. 광고·추적 스크립트를 포함하지 않습니다.</p>
-      </section>
+  <section>
+    <h2>8. 방침의 변경</h2>
+    <p>내용이 바뀌면 이 페이지의 버전과 개정일을 갱신하고, 중요한 변경은 확장프로그램 업데이트 노트에 함께 표시합니다.</p>
+  </section>
 
-      <section class="sec" id="p7">
-        <h2>7. 사용자의 선택</h2>
-        <ul class="bullets">
-          <li>팝업에서 카테고리별 탐지를 끄거나, 확장프로그램을 비활성화·삭제할 수 있습니다.</li>
-          <li>확장프로그램을 삭제하면 로컬에 저장된 설정과 건수도 함께 삭제됩니다.</li>
-          <li>세션 대응표는 브라우저 창을 닫으면 자동으로 사라집니다.</li>
-        </ul>
-      </section>
+  <section>
+    <h2>9. 문의</h2>
+    <p>개발자: 송창기 · 이메일: <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
+  </section>
 
-      <section class="sec" id="p8">
-        <h2>8. 방침의 변경</h2>
-        <p>내용이 바뀌면 이 페이지의 버전과 개정일을 갱신하고, 중요한 변경은 확장프로그램 업데이트 노트에 함께 표시합니다.</p>
-      </section>
+  <!-- ================= English ================= -->
+  <div class="en">
+    <h1>Prompt text never leaves your browser</h1>
+    <p class="meta">Effective 15 December 2026 · Version 1.1.0 · Last updated 19 December 2026</p>
 
-      <section class="sec" id="p9">
-        <h2>9. 문의</h2>
-        <p>개발자: 송창기 · 이메일: <a class="inline" href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
-      </section>
-
-      <!-- ================= English ================= -->
-      <div class="en" id="en" lang="en">
-        <p class="eyebrow"><i aria-hidden="true"></i>Privacy Policy <span>·</span> English</p>
-        <h2>Nothing leaves your browser</h2>
-        <p class="meta">Effective <b>15 December 2026</b> · Version <b>1.0.0</b> · Last updated <b>15 December 2026</b></p>
-
-        <ul class="kpi">
-          <li><b>0</b><span>personal data collected</span></li>
-          <li><b>0 B</b><span>sent to any server</span></li>
-          <li><b>0</b><span>sold or shared</span></li>
-        </ul>
-
-        <section class="sec">
-          <h3>1. What the extension does</h3>
-          <p>Zero-Leak AI Guard detects sensitive data (Korean resident and alien registration numbers, bank accounts, card numbers, API keys and more — 13 categories) in the prompt box of ChatGPT, Claude, Gemini and Perplexity, <strong>entirely inside your browser</strong>. When you press a button, it rewrites the text with pseudonyms such as <code>[RRN_1]</code> or masks part of each value.</p>
-        </section>
-
-        <section class="sec">
-          <h3>2. Personal data we collect</h3>
-          <p><strong>None.</strong> The extension collects no account data, name, email address, location, search or browsing history. The text you type is never sent to the developer or to any third party.</p>
-          <p>Prompt text is processed <strong>in the memory of the current tab</strong> for detection and rewriting only, and is not retained afterwards.</p>
-        </section>
-
-        <section class="sec">
-          <h3>3. What is stored on your device</h3>
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr><th scope="col">Item</th><th scope="col">Content</th><th scope="col">Where / how long</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Settings</td><td>Category switches, language, custom keywords, default action</td><td><code>chrome.storage.local</code> — until you clear it or remove the extension</td></tr>
-                <tr><td>Counts</td><td>Number of protected items per day and per category (never the text)</td><td><code>chrome.storage.local</code> — last 60 days</td></tr>
-                <tr><td>Pseudonym map</td><td><code>[RRN_1]</code> ↔ original value, for the current session</td><td><code>chrome.storage.session</code> (memory only) — cleared when the browser closes, capped at 500 entries</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>The pseudonym map is <strong>never written to disk</strong>. The "protected today" number is a plain count with no link to the text.</p>
-        </section>
-
-        <section class="sec">
-          <h3>4. Network access and remote code</h3>
-          <ul class="bullets">
-            <li>The extension makes no network requests of any kind — no telemetry, analytics or advertising.</li>
-            <li>No remote code is loaded or executed. All code ships inside the installed package.</li>
-            <li>The detector is plain JavaScript using regular expressions and checksum arithmetic; it calls no external API or AI model.</li>
-          </ul>
-        </section>
-
-        <section class="sec">
-          <h3>5. Permissions and why</h3>
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr><th scope="col">Permission</th><th scope="col">Purpose</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>storage</code></td><td>Keep settings, protected counts and the session pseudonym map locally</td></tr>
-                <tr><td><code>https://chatgpt.com/*</code></td><td>Show the guard banner above that site's prompt box</td></tr>
-                <tr><td><code>https://claude.ai/*</code></td><td>Same</td></tr>
-                <tr><td><code>https://gemini.google.com/*</code></td><td>Same</td></tr>
-                <tr><td><code>https://www.perplexity.ai/*</code></td><td>Same</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>The extension does not access any other website and does not request <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code> or <code>clipboardRead</code>.</p>
-        </section>
-
-        <section class="sec">
-          <h3>6. Sharing and selling</h3>
-          <p>No data is shared, sold or transferred. No advertising or tracking scripts are bundled.</p>
-        </section>
-
-        <section class="sec">
-          <h3>7. Your choices</h3>
-          <ul class="bullets">
-            <li>Turn individual categories off in the popup, or disable/remove the extension at any time.</li>
-            <li>Removing the extension deletes its locally stored settings and counts.</li>
-            <li>The session pseudonym map disappears when you close the browser.</li>
-          </ul>
-        </section>
-
-        <section class="sec">
-          <h3>8. Changes to this policy</h3>
-          <p>If this policy changes, the version and date above are updated, and significant changes are noted in the extension's release notes.</p>
-        </section>
-
-        <section class="sec">
-          <h3>9. Contact</h3>
-          <p>Developer: Changgi Song · Email: <a class="inline" href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
-        </section>
-      </div>
-
+    <div class="summary">
+      <div class="box"><b>0 B</b><span>prompt text or sensitive data sent</span></div>
+      <div class="box"><b>1</b><span>network destination (Pro license check)</span></div>
+      <div class="box"><b>0</b><span>sold or shared (no tracking or ads)</span></div>
     </div>
-  </div>
-</main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="foot-h">Zero-Leak AI Guard</p>
-      <p>ChatGPT · Claude · Gemini · Perplexity 입력창의 민감정보를 브라우저 안에서만 처리하는 Chrome 확장프로그램입니다. v1.0.0 · Manifest V3.</p>
-    </div>
-    <div>
-      <p class="foot-h">문서</p>
+    <section>
+      <h2>1. What the extension does</h2>
+      <p>Zero-Leak AI Guard detects sensitive data (Korean resident and alien registration numbers, bank accounts, card numbers, API keys and more — 13 categories plus Pro custom rules and presets) in the prompt box of ChatGPT, Claude, Gemini and Perplexity, <strong>entirely inside your browser</strong>. When you press a button, it rewrites the text with pseudonyms such as <code>[RRN_1]</code> or masks part of each value.</p>
+    </section>
+
+    <section>
+      <h2>2. Personal data we collect</h2>
+      <p><strong>None.</strong> The extension collects no account data, name, email address, location, search or browsing history. The text you type is never sent to the developer or to any third party.</p>
+      <p>Prompt text is processed <strong>in the memory of the current tab</strong> for detection and rewriting only, and is not retained afterwards.</p>
+      <p>The Free plan makes no network requests at all. Only when you enter and activate, verify or deactivate a Pro license key does the extension send the items below to the license API of the payment provider Polar. Prompt text, detection results and the pseudonym map are never part of that request.</p>
       <ul>
-        <li><a href="privacy.html">개인정보처리방침</a></li>
-        <li><a href="index.html">제품 소개</a></li>
-        <li><a href="../index.html">송창기 포트폴리오</a></li>
-        <li><a href="mailto:warpies@gmail.com">warpies@gmail.com</a></li>
+        <li>the license key you entered</li>
+        <li>a device label (for example <code>Zero-Leak AI Guard · Chrome (Win32)</code>) and the activation ID</li>
+        <li>the seller organization ID and benefit ID of the extension</li>
       </ul>
-    </div>
-    <div>
-      <p class="foot-h">표기</p>
+      <p>No cookies or referrer are sent (<code>credentials: omit</code>, <code>referrerPolicy: no-referrer</code>), and responses are used only to determine license status. Pressing a Pro checkout button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new tab; payment data is handled under Polar's own privacy policy.</p>
+    </section>
+
+    <section>
+      <h2>3. What is stored on your device</h2>
+      <table>
+        <tr><th>Item</th><th>Content</th><th>Where / how long</th></tr>
+        <tr><td>Settings</td><td>Category switches, language, custom keywords and regex rules, chosen presets, default action</td><td><code>chrome.storage.local</code> — until you clear it or remove the extension</td></tr>
+        <tr><td>Counts</td><td>Number of protected items per day and per category (never the text)</td><td><code>chrome.storage.local</code> — last 60 days</td></tr>
+        <tr><td>Pseudonym map</td><td><code>[RRN_1]</code> ↔ original value, for the current session</td><td><code>chrome.storage.session</code> (memory only) — cleared when the browser closes, capped at 500 entries</td></tr>
+        <tr><td>Pro license</td><td>License key, activation ID, device label, last verification time and validity</td><td><code>chrome.storage.local</code> — until you deactivate or remove the extension</td></tr>
+        <tr><td>Audit log (Pro)</td><td>Time, mode (pseudonym/mask), count, per-type counts and AI site hostname of each protection event — <strong>no prompt text or sensitive values</strong></td><td><code>chrome.storage.local</code> — last 500 events; deleted when you clear it or remove the extension</td></tr>
+      </table>
+      <p style="margin-top:12px">The pseudonym map is <strong>never written to disk</strong>. The "protected today" number and the Pro audit log contain only metadata with no link to the text. The audit log is recorded for Pro users only and can be exported as CSV or JSON.</p>
+    </section>
+
+    <section>
+      <h2>4. Network access and remote code</h2>
       <ul>
-        <li>시행일 2026.12.15</li>
-        <li>버전 1.0.0</li>
-        <li>한국어 · English</li>
-        <li>외부 요청 0건</li>
+        <li>The Free plan makes no network requests of any kind — no telemetry, analytics or advertising.</li>
+        <li>Only for Pro license verification does the extension send the license key, device label and activation ID to <code>https://api.polar.sh/v1/customer-portal/license-keys/{activate,validate,deactivate}</code>. No other external request is made.</li>
+        <li>The license is re-verified every 24 hours and whenever you press Re-check now in the popup. If the server cannot be reached, Pro stays active for up to 7 days (grace period) counting from the last successful verification.</li>
+        <li>No remote code is loaded or executed. All code ships inside the installed package.</li>
+        <li>The detector is plain JavaScript using regular expressions and checksum arithmetic; it calls no external API or AI model.</li>
       </ul>
-    </div>
-    <p class="foot-note"><span>© 2026 송창기</span><span>Zero-Leak AI Guard v1.0.0 · 이 방침은 영문과 국문이 같은 내용을 담고 있습니다. This policy is provided in Korean and English with identical content.</span></p>
+    </section>
+
+    <section>
+      <h2>5. Permissions and why</h2>
+      <table>
+        <tr><th>Permission</th><th>Purpose</th></tr>
+        <tr><td><code>storage</code></td><td>Keep settings, protected counts, the session pseudonym map, Pro license state and audit log locally</td></tr>
+        <tr><td><code>https://chatgpt.com/*</code></td><td>Show the guard banner above that site's prompt box</td></tr>
+        <tr><td><code>https://claude.ai/*</code></td><td>Same</td></tr>
+        <tr><td><code>https://gemini.google.com/*</code></td><td>Same</td></tr>
+        <tr><td><code>https://www.perplexity.ai/*</code></td><td>Same</td></tr>
+        <tr><td><code>https://api.polar.sh/*</code></td><td>Used only to activate, validate and deactivate a Pro license key</td></tr>
+      </table>
+      <p style="margin-top:12px">The extension does not access any other website and does not request <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code> or <code>clipboardRead</code>.</p>
+    </section>
+
+    <section>
+      <h2>6. Sharing and selling</h2>
+      <p>The developer receives and sells no data. No advertising or tracking scripts are bundled. For Pro license verification only, the license information described in sections 2 and 4 is sent to the payment provider Polar.</p>
+    </section>
+
+    <section>
+      <h2>7. Your choices</h2>
+      <ul>
+        <li>Turn individual categories off in the popup, or disable/remove the extension at any time.</li>
+        <li>In the Pro popup, "Deactivate this device" releases the server activation and clears the local license information, and "Clear" deletes the audit log.</li>
+        <li>Removing the extension deletes its locally stored settings, license and audit log.</li>
+        <li>The session pseudonym map disappears when you close the browser.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Changes to this policy</h2>
+      <p>If this policy changes, the version and date above are updated, and significant changes are noted in the extension's release notes.</p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>Developer: Changgi Song · Email: <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
+    </section>
   </div>
-</footer>
+
+  <p class="foot">Zero-Leak AI Guard v1.1.0 · 이 방침은 영문과 국문이 같은 내용을 담고 있습니다. This policy is provided in Korean and English with identical content.</p>
+</div>
 </body>
 </html>
