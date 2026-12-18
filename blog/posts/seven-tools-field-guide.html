@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다 — 기록과 추론</title>
+<meta name="description" content="공공 기록과 금융 감독 현장에서 쓰는 도구 일곱 개를 12월 18일 라이브에서 다시 쟀다. 42개 기록 채널이 8.1초에 응답했고 여섯 기관 거래 52건이 0.31초에 경보 23건이 됐고 171룰 회귀 시험 1,396건이 통과했다. 자리마다 무엇을 맡기고 무엇을 사람이 남기는지 정리했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/seven-tools-field-guide.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다">
+<meta property="og:description" content="공공 기록과 금융 감독 현장에서 쓰는 도구 일곱 개를 12월 18일 라이브에서 다시 쟀다. 42개 기록 채널이 8.1초에 응답했고 여섯 기관 거래 52건이 0.31초에 경보 23건이 됐고 171룰 회귀 시험 1,396건이 통과했다. 자리마다 무엇을 맡기고 무엇을 사람이 남기는지 정리했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/seven-tools-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다">
+<meta name="twitter:description" content="공공 기록과 금융 감독 현장에서 쓰는 도구 일곱 개를 12월 18일 라이브에서 다시 쟀다. 42개 기록 채널이 8.1초에 응답했고 여섯 기관 거래 52건이 0.31초에 경보 23건이 됐고 171룰 회귀 시험 1,396건이 통과했다. 자리마다 무엇을 맡기고 무엇을 사람이 남기는지 정리했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/seven-tools-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다", "description": "공공 기록과 금융 감독 현장에서 쓰는 도구 일곱 개를 12월 18일 라이브에서 다시 쟀다. 42개 기록 채널이 8.1초에 응답했고 여섯 기관 거래 52건이 0.31초에 경보 23건이 됐고 171룰 회귀 시험 1,396건이 통과했다. 자리마다 무엇을 맡기고 무엇을 사람이 남기는지 정리했다.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html", "image": "https://changgi.archives.ai.kr/blog/og/seven-tools-ko.png", "keywords": "MCP, 공공기록, 보안, 도구가이드, 실측", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/seven-tools-field-guide.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다</h1>
+      <p class="article__dek">도구를 고르는 기준은 기능 목록이 아니라 &#x27;어디서 멈추는가&#x27;다. 찾기·읽기·판정·마스킹·통화·코드·붙여넣기, 일곱 자리에서 각 도구가 무엇을 계산하고 무엇을 확인 대상으로 남기는지, 오늘 잰 값과 함께 적는다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 18일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MCP</span><span class="tagline">공공기록</span><span class="tagline">보안</span><span class="tagline">도구가이드</span><span class="tagline">실측</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">AI에 붙여넣어도 되는지, 어느 도구를 열어야 하는지 매번 헷갈린다면 판단 기준이 있나?</p>
+      <p class="brief__ans">도구 일곱 개는 기능이 아니라 멈추는 자리로 갈린다. <span class="nw">12월 18일</span> 라이브에서 42채널 37정상·<span class="nw">52건</span> 23경보·회귀 <span class="nw">1,396건</span>을 다시 쟀고 자리마다 무엇을 맡기고 무엇을 남길지 정리했다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>공공기관에서 AI 도구 도입을 검토하는 실무자</li><li>기록관리·금융 감독 업무에 AI를 붙이려는 개발자</li><li>내가 만든 도구를 남에게 권하기 전에 기준을 세우려는 사람</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#일곱-도구는-저마다-다른-자리에서-멈춘다"><span class="n">01</span><span>일곱 도구는 저마다 다른 자리에서 멈춘다</span></a></li><li><a href="#기록이-어디-있는지-모를-때는-검색부터-연다"><span class="n">02</span><span>기록이 어디 있는지 모를 때는 검색부터 연다</span></a></li><li><a href="#글자가-깨진-자료는-읽히게-만드는-데서-멈춘다"><span class="n">03</span><span>글자가 깨진 자료는 읽히게 만드는 데서 멈춘다</span></a></li><li><a href="#언제-버릴지-정하는-일은-후보까지-맡기고-확정은-남긴다"><span class="n">04</span><span>언제 버릴지 정하는 일은 후보까지 맡기고 확정은 남긴다</span></a></li><li><a href="#밖으로-못-나가는-엑셀은-브라우저-안에서-마스킹하고-판정한다"><span class="n">05</span><span>밖으로 못 나가는 엑셀은 브라우저 안에서 마스킹하고 판정한다</span></a></li><li><a href="#전화로-받는-판단은-멈추는-쪽에-맡긴다"><span class="n">06</span><span>전화로 받는 판단은 멈추는 쪽에 맡긴다</span></a></li><li><a href="#넘겨받은-코드는-0건을-안전으로-읽지-않는다"><span class="n">07</span><span>넘겨받은 코드는 <span class="nw">0건</span>을 안전으로 읽지 않는다</span></a></li><li><a href="#붙여넣기-직전-한-번-더-세는-자리"><span class="n">08</span><span>붙여넣기 직전 한 번 더 세는 자리</span></a></li><li><a href="#일곱-자리를-지나면-남는-규칙-세-가지"><span class="n">09</span><span>일곱 자리를 지나면 남는 규칙 세 가지</span></a></li><li><a href="#오늘-아침에-다시-잰-값"><span class="n">10</span><span>오늘 아침에 다시 잰 값</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 자료가 나가는 자리</li><li>2층 — 판정을 맡기는 자리</li><li>3층 — 결과를 확인하는 자리</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 18일</span> 오전, 라이브 화면 일곱 개를 차례로 열었다. 화면마다 붙은 숫자를 오늘 값으로 다시 읽으려는 것이었다. <span class="nw">42개</span> 기록 채널이 <span class="nw">8.1초</span>에 응답했고 여섯 기관 거래 <span class="nw">52건</span>이 <span class="nw">0.31초</span>에 경보 <span class="nw">23건</span>이 됐고 171룰 회귀 시험 <span class="nw">1,396건</span>이 통과했다.</p>
+<p>이 도구들은 한 제품군이 아니다. 만든 시기도 쓰는 사람도 다르다. 그런데 실무에서 받는 질문은 매번 같은 한 문장으로 돌아온다. &ldquo;이거 AI에 넣어도 되나요?&rdquo; 그 물음이 걸리는 자리가 달라서 도구가 일곱 개가 됐다.</p>
+<p>오늘 다시 잰 값과 함께, 어떤 자리에서 어느 도구를 열고 무엇을 확인해야 하는지 적는다.</p>
+<h2 id="일곱-도구는-저마다-다른-자리에서-멈춘다"><span class="num">01</span>일곱 도구는 저마다 다른 자리에서 멈춘다</h2>
+<p>갈라 보면 두 무리다. 질의나 통화처럼 자료가 경계 밖으로 나가는 자리에 놓인 도구가 셋이고 원문이 기기 안에서만 도는 자리에 놓인 도구가 넷이다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 396" role="img" aria-label="도해: 도구 일곱 개를 자료가 경계를 넘는지로 나눈 지도. 위층은 밖으로 나가는 쪽으로 korea-archive-mcp의 질의, 통화 감독관의 전화 회선, Zero-Leak AI Guard의 입력창 앞이다. 아래층은 기기 안에서 끝나는 쪽으로 archive-tools, archive-bm-tools, kofiu-harness, NextSAST다. 가운데 점선이 기관·회선 경계다.">
+  <rect x="0" y="0" width="900" height="396" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="32" font-size="15" font-weight="700" fill="#0f172a">자료가 경계를 넘는 자리와 넘지 않는 자리</text>
+
+  <text x="26" y="58" font-size="11" font-weight="700" fill="#9a3412">밖으로 나가는 쪽 — 나가는 것은 질의·통화·붙여넣은 문장</text>
+  <rect x="26" y="68" width="262" height="86" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="42" y="92" font-size="12" font-weight="700" fill="#7c2d12">korea-archive-mcp</text>
+  <text x="42" y="112" font-size="10" fill="#9a3412">질의가 43개 기관으로 나간다</text>
+  <text x="42" y="130" font-size="10" fill="#9a3412">원문은 주소와 함께 돌아온다</text>
+
+  <rect x="306" y="68" width="262" height="86" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="322" y="92" font-size="12" font-weight="700" fill="#7c2d12">통화 감독관</text>
+  <text x="322" y="112" font-size="10" fill="#9a3412">전화 회선이 곧 경계다</text>
+  <text x="322" y="130" font-size="10" fill="#9a3412">원문 저장 0바이트</text>
+
+  <rect x="586" y="68" width="288" height="86" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="602" y="92" font-size="12" font-weight="700" fill="#7c2d12">Zero-Leak AI Guard</text>
+  <text x="602" y="112" font-size="10" fill="#9a3412">외부 AI 입력창 바로 앞</text>
+  <text x="602" y="130" font-size="10" fill="#9a3412">가명으로 바꾼 뒤에 보낸다</text>
+
+  <line x1="26" y1="176" x2="874" y2="176" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="26" y="196" font-size="10" fill="#475569">기관·회선 경계 — 넘는 순간 남의 망과 남의 약관이 걸린다</text>
+
+  <text x="26" y="226" font-size="11" font-weight="700" fill="#166534">안에서 끝나는 쪽 — 브라우저와 PC 밖으로 나가지 않는다</text>
+  <rect x="26" y="236" width="196" height="92" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="42" y="258" font-size="11" font-weight="700" fill="#14532d">archive-tools</text>
+  <text x="42" y="276" font-size="10" fill="#166534">고문서 판독</text>
+  <text x="42" y="294" font-size="10" fill="#166534">도구 16종 읽기 전용</text>
+  <text x="42" y="312" font-size="10" fill="#166534">빈칸은 가설로만</text>
+
+  <rect x="238" y="236" width="196" height="92" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="254" y="258" font-size="11" font-weight="700" fill="#14532d">archive-bm-tools</text>
+  <text x="254" y="276" font-size="10" fill="#166534">보존기간·처분 판정</text>
+  <text x="254" y="294" font-size="10" fill="#166534">서버 전송 0바이트</text>
+  <text x="254" y="312" font-size="10" fill="#166534">결정은 담당자</text>
+
+  <rect x="450" y="236" width="196" height="92" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="466" y="258" font-size="11" font-weight="700" fill="#14532d">kofiu-harness</text>
+  <text x="466" y="276" font-size="10" fill="#166534">망분리 분석·마스킹</text>
+  <text x="466" y="294" font-size="10" fill="#166534">브라우저 JavaScript</text>
+  <text x="466" y="312" font-size="10" fill="#166534">모델 없이도 동작</text>
+
+  <rect x="662" y="236" width="212" height="92" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="678" y="258" font-size="11" font-weight="700" fill="#14532d">NextSAST</text>
+  <text x="678" y="276" font-size="10" fill="#166534">코드 정적 분석</text>
+  <text x="678" y="294" font-size="10" fill="#166534">PC 안에서 끝난다</text>
+  <text x="678" y="312" font-size="10" fill="#166534">기본 스캔 전송 0바이트</text>
+
+  <rect x="26" y="344" width="848" height="34" rx="6" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="366" font-size="11" fill="#c9d5e1">어느 쪽이든 확인 자리는 같다 — 도구가 남긴 후보와 근거를 사람이 다시 본다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>질의만 나가는 도구와 원문이 나가는 도구는 사고의 크기가 다르다. 그래서 같은 날 같은 기준으로 재지 않고 자리마다 다른 값을 잰다.</figcaption></figure>
+
+<p>이 글은 그 일곱 자리를 순서대로 지나간다. 각 자리에서 세 가지만 적는다. 언제 여는지, 오늘 잰 값이 무엇인지, 그리고 결과에서 무엇을 확인해야 하는지.</p>
+<h2 id="기록이-어디-있는지-모를-때는-검색부터-연다"><span class="num">02</span>기록이 어디 있는지 모를 때는 검색부터 연다</h2>
+<p>보고서 한 편에 19세기 조선 관련 자료가 필요하다고 하자. 국내 기관 넷, 해외 문서고 넷을 각각 열어 검색어를 바꿔 넣는 일이 반나절이다. 그 반나절을 줄이는 도구가 <code>korea-archive-mcp</code>이고, 연결은 한 줄이면 끝난다.</p>
+<p>연결은 한 줄이다. 로그인도 API 키도 필요 없다.</p>
+<div class="code"><div class="code__bar"><span class="fname">커넥터 등록</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>claude mcp add --transport http korea-archive https://korea.archives.ai.kr/api/mcp
+</code></pre></div>
+<p>붙으면 도구 <span class="nw">20종</span>이 열린다. 해외 <span class="nw">6종</span>(TNA·NARA·IA·Gallica·Europeana)과 국내 <span class="nw">9종</span>(한국사DB·국가기록원·국립중앙도서관·서울기록원·정보공개포털 등), 그리고 교차 수집·권리 판단·보고서 틀 같은 유틸 <span class="nw">5종</span>이다. 응답마다 소장기관과 원문 주소가 붙는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-kam.png" alt="라이브 화면: 채널 상태판 요약. 12월 18일 10시 4분 실측에 정상 37·경고 0·조회 실패 3·기관 차단 2·자체 1로 표시되고, 0건과 다르게 표시한다는 문장과 유형별 요약(국내 18/20, 국외 14/17, 집계 1/1)이 이어진다." width="820" height="500" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">12월 18일</span> 10시 <span class="nw">7분</span>, 채널 상태판. 실패한 채널은 <span class="nw">0건</span>으로 적히지 않는다. 실패라고 적히고 이유가 함께 붙으며 판독할 수 없는 응답은 본문 앞부분까지 보여 준다.</figcaption></figure>
+
+<p>오늘 10시 <span class="nw">7분</span>에 <span class="nw">42개</span> 채널을 실제로 호출한 값은 이렇다. 정상 37, 오류 3, 차단 2. 전체 점검 <span class="nw">8,118ms</span>, 가장 느린 채널 <span class="nw">6,122ms</span>. 오류 셋은 미국 국무부 외교문서 시리즈(FRUS) 판독 불가, 미국 NARA(HTTP 429), 국가기록원(코드 04)이다. 차단 둘은 미국 의회도서관(HTTP 403)과 서울정보소통광장 접속 실패다.</p>
+<p>이 숫자를 읽을 때 확인할 것이 하나 있다. 실패한 채널이 &ldquo;<span class="nw">0건</span>&rdquo;으로 표시되는지다. <span class="nw">0건</span>과 조회 실패는 정반대인데 화면에서는 둘 다 숫자 0으로 보일 수 있다. 이 도구는 <span class="nw">12월 15일</span>에 429 응답을 자기 오류로 세던 분류기를 고쳤고 지금은 429를 &ldquo;일시 조회 불가 — <span class="nw">0건</span> 아님&rdquo;으로 적는다.</p>
+<p>확인하지 못한 값도 화면에 적혀 있다. 검색 정밀도와 재현율은 사람이 만든 정답 목록이 아직 없어서 재지 못했다. 도구 소개에 붙은 사실 라벨은 종합 B등급, 검증 7/8, 측정불가 3으로 스스로를 매긴다. 못 잰 항목을 감점하지 않고 따로 빼 두는 방식이다.</p>
+<h2 id="글자가-깨진-자료는-읽히게-만드는-데서-멈춘다"><span class="num">03</span>글자가 깨진 자료는 읽히게 만드는 데서 멈춘다</h2>
+<p>자료를 찾았는데 원문이 초서와 이두로 적혀 있고 먹이 번져 □로 남은 자리가 있으면 판독 자리로 넘어간다. 이때 여는 것이 <code>archive-tools</code>다.</p>
+<p><span class="nw">1분</span> 체험실은 문서 한 장을 고르면 원문, 현대어, 빈칸 근거, 해설 카드 순서로 내려간다. 도구 <span class="nw">16종</span>은 전부 읽기 전용이다. 지금 코퍼스는 문서 <span class="nw">726건</span>, 소장처 <span class="nw">131곳</span>, 빈칸 756자리다. 이 가운데 <span class="nw">373자리</span>에 후보 글자와 신뢰도, 근거 규칙이 붙었다. 규칙 <span class="nw">86종</span>이 그 판단을 맡는다.</p>
+<p>남은 <span class="nw">383자리</span>는 여전히 미해결이다. 이 도구가 지키는 원칙이 그 숫자에 드러난다. 빈칸은 지우지 않고 원문 자리에 그대로 둔다. 대신 후보와 근거를 붙여 미확정 가설로 내려 주고 확정은 사람이 원문 이미지를 보고 한다. 절반에 가까운 자리에 근거가 붙지 않았다고 해서 그 자리를 추정으로 메우지 않는다.</p>
+<p>3D 전시관 203편과 Opus 5.5 해설 200편도 같은 규칙 위에 있다. 해설은 원문과 현대어 한 쌍에 교차검증 <span class="nw">270건</span>을 붙여 두었다. 수업이나 전시에서 &ldquo;이 글자는 아직 모른다&rdquo;고 말할 수 있어야 자료가 자료로 남는다.</p>
+<h2 id="언제-버릴지-정하는-일은-후보까지-맡기고-확정은-남긴다"><span class="num">04</span>언제 버릴지 정하는 일은 후보까지 맡기고 확정은 남긴다</h2>
+<p>보존기간과 처분은 기록관리 담당자의 일상이다. 생산현황 통보, 이관, 공개, 평가, 폐기가 해마다 돌아오고 그때마다 법령 표를 편다. 이 자리의 도구는 <code>archive-bm-tools</code>(플러그인 이름 <code>records-skills</code>)다.</p>
+<div class="code"><div class="code__bar"><span class="fname">Claude Code 플러그인 설치</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>/plugin marketplace add changgi/archive-bm-tools
+/plugin install records-skills@changgi-archive-bm-tools
+</code></pre></div>
+<p>페이지에는 법정 보존기간 10,084행, 법정 최소 51행(<span class="nw">28개</span> 법령), 도구 <span class="nw">13종</span>, 단위과제 1,329행, 처분 일정 타임라인 1,200철이 들어 있다. 일괄 판정은 <span class="nw">50건</span>까지 한 번에 돌고 결과는 공문서(.doc)와 CSV로 나온다. 페이지 안 시험은 <span class="nw">176건</span>이 전부 통과했고 판정 과정은 서버로 나가지 않는다.</p>
+<p>첫 화면에 이 도구의 경계가 한 줄로 적혀 있다. &ldquo;점검과 서식은 스크립트가, 판단과 제출은 담당자.&rdquo; 계산은 도구가 하고 결재와 제출은 사람이 한다.</p>
+<p>여기서 확인할 것이 하나 더 있다. 같은 &ldquo;영구&rdquo;라도 생산연도에 따라 기한이 갈린다. 코드는 종전 규정의 종료연도+11(부칙 제17조①)과 <span class="nw">2027년 4월 14일</span> 시행 개정으로 바뀐 이관 범위를 나눠 계산하고 어느 쪽도 확정할 수 없는 건은 판정 대신 &ldquo;보류 — 개정 시행령 확인&rdquo;으로 남긴다. 모르는 것을 추정으로 채우지 않는 쪽을 택한 것이다. 화면의 판정을 읽을 때 근거 조문이 함께 붙어 있는지 먼저 보는 이유가 여기 있다.</p>
+<h2 id="밖으로-못-나가는-엑셀은-브라우저-안에서-마스킹하고-판정한다"><span class="num">05</span>밖으로 못 나가는 엑셀은 브라우저 안에서 마스킹하고 판정한다</h2>
+<p>금융회사 거래 파일은 외부 AI에 올릴 수 없다. 망분리 환경이면 더 그렇다. 여섯 기관의 서로 다른 양식을 맞추고 의심거래를 찾는 일은 사람 손으로 반나절이 걸린다. 그 자리에서 여는 도구가 <code>kofiu-harness</code>이고 판정은 브라우저 안에서 끝난다.</p>
+<p>브라우저에서 열고 파일을 넣으면 세 단계가 그 자리에서 돈다. 개인정보를 <span class="nw">0바이트</span>로 마스킹하고 규칙 R1~R13으로 의심거래를 찾고 근거 조문을 붙여 STR 초안을 만든다. 파일이 서버로 올라가지 않는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-kofiu.png" alt="라이브 화면: FIU 하네스 첫 화면. 제목 아래에 국민·신한·농협·신협에 가상자산거래소·핀테크까지 여섯 개 파일을 넣으면 0.31초 만에 자금 흐름이 된다고 적혀 있고 그 아래에 4대 에이전트와 5대 스킬이 R1~R13으로 스머핑을 찾고 7개 법령 조문을 붙인다고 이어진다." width="820" height="488" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">12월 18일</span> 라이브 첫 화면. 이 문장 아래에 <span class="nw">6개</span> 기관 <span class="nw">52건</span> 실행 결과가 위험도 100/100으로 붙는다.</figcaption></figure>
+
+<p>샘플 실행 값은 이렇다. 여섯 기관 거래 <span class="nw">52건</span>에서 경보 <span class="nw">23건</span>, 처리 <span class="nw">0.31초</span>, 위험도 100/100. 마스킹은 <span class="nw">49건</span>이 걸렸고 지식 근거는 <span class="nw">7개</span> 법령 <span class="nw">45개</span> 조문이다. 관세청, 공정위, 캠코용 프리셋도 있어 열 이름과 임계치만 바꾸면 다른 기관 업무가 된다.</p>
+<p>여기서 확인할 것이 마스킹 정밀도다. 이 도구의 마스킹은 재현을 먼저 챙긴다. 합성 300문서 실측에서 계좌번호 재현 <span class="nw">100%</span>, 정밀 76.3%였다. 주민등록번호는 재현 <span class="nw">100%</span>, 정밀 <span class="nw">79.5%</span>, 전화번호는 재현 <span class="nw">100%</span>, 정밀 71.5%다. 전화번호 쪽 과잉의 이유는 화면에 적혀 있다. 기관 대표번호도 함께 가린다.</p>
+<p>재현 <span class="nw">100%</span>는 놓치지 않는다는 뜻이고 정밀 <span class="nw">76%</span>는 네 건 중 한 건가량이 실제로는 가릴 필요 없는 값이었다는 뜻이다. 상담 기록을 남에게 넘길 때 과잉으로 가린 쪽이 낫다. 다만 그 사실을 알고 마스킹 목록을 한 번 눈으로 봐야 한다. 경보 <span class="nw">23건</span>도 같은 성격이다. 규칙이 만든 후보이고 보고 여부는 준법감시 절차가 정한다.</p>
+<h2 id="전화로-받는-판단은-멈추는-쪽에-맡긴다"><span class="num">06</span>전화로 받는 판단은 멈추는 쪽에 맡긴다</h2>
+<p>같은 판단을 전화로 받아야 하면 <code>통화 감독관(Voice AML Desk)</code>을 연다. Twilio 번호로 걸면 같은 두뇌가 받고 번호 없이 시뮬레이터로도 돌려 볼 수 있다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-voice.png" alt="라이브 화면: 통화 감독관 시뮬레이터 첫 화면. 통화 시작·말하기·종료 버튼과 대기 중 표시가 있고, 통화 시작을 누르면 상담원이 먼저 인사한다는 안내가 보인다. 부제에는 근거 조문 인용, 개인정보 즉시 마스킹, 원문 0바이트가 적혀 있다." width="820" height="368" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>브라우저 안에서 음성을 합성하는 시뮬레이터. 실제 판단은 전화 회선을 지나온 문장으로 한다.</figcaption></figure>
+
+<p><span class="nw">12월 18일</span> 새벽에 실제 회선으로 건 통화는 다섯 통, 합계 649초다. 첫 통화 <span class="nw">3분</span> <span class="nw">3초</span>에 결함 네 건이 나왔고 고친 배포본에서 보류와 사람 인계가 동작하는 것을 01시 <span class="nw">21분</span> 통화에서 확인했다. 시험은 <span class="nw">229건</span>까지 늘었고 통화에서 나온 문장이 그대로 시험이 됐다.</p>
+<p>이 도구가 멈추는 조건은 두 가지가 함께 있을 때다. 거래 사건이 잡히고 발신자가 &ldquo;그냥 진행해도 되나요&rdquo; 같은 망설임을 보일 때. 사건만으로 멈추면 상담이 서고 망설임만 보면 AI가 혼자 밀어붙인다. 승인 코드는 넣지 않았다. 이 에이전트가 할 수 있는 일은 근거를 정리해 사람에게 넘기는 데까지다.</p>
+<p>통화 한 건의 결함 목록과 고친 과정은 다른 글에 따로 적었다. 여기서 기억할 값은 하나다. 단위 시험 <span class="nw">191건</span>이 초록이던 배포본이 실제 회선 한 통에 결함 네 건을 드러냈다.</p>
+<h2 id="넘겨받은-코드는-0건을-안전으로-읽지-않는다"><span class="num">07</span>넘겨받은 코드는 <span class="nw">0건</span>을 안전으로 읽지 않는다</h2>
+<p>외주든 자체 개발이든 코드를 넘겨받으면 결함 목록과 조치 순서가 먼저다. 이 자리에서 여는 도구가 <code>NextSAST</code>이고, 스캔은 PC 안에서 끝난다.</p>
+<div class="code"><div class="code__bar"><span class="fname">설치와 첫 스캔</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>bash install.sh
+python3 main.py scan --path ./target
+</code></pre></div>
+<p>룰 <span class="nw">171개</span>(Ultra 135), 언어 <span class="nw">24개</span>, 에이전트 <span class="nw">21개</span>가 PC 안에서 돈다. 기본 스캔은 외부로 나가지 않는다. CVE 인텔 수집과 파일 해시 조회는 명령을 켤 때만 나가고 그 둘을 빼면 전송 0바이트다. <span class="nw">12월 18일</span> 실측으로 171룰 회귀 시험 <span class="nw">1,396건</span>이 통과했고 <span class="nw">2건</span>이 건너뛰었다. 저장소 전체 시험은 <span class="nw">1,032건</span> 통과, <span class="nw">2건</span> 실패인데 실패 두 건은 이 PC에 bandit이 없어서 생긴 것이다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-ns.png" alt="라이브 화면: NextSAST 첫 화면. 받은 코드가 안전한지 어디부터 고칠지까지를 다루며 24개 언어, 룰 171개(Ultra 135), 에이전트 21개가 한 저장소에서 돈다고 적혀 있다." width="820" height="488" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>제품 첫 화면은 룰 수와 언어 수를 먼저 말한다. 그 숫자가 실제로 도는지는 회귀 시험과 라벨 코퍼스로 따로 잰다.</figcaption></figure>
+
+<p>여기서 확인할 값은 재현율이다. 합성 취약 코드 14파일을 스캔했을 때 <span class="nw">257건</span>이 잡혔고 88.1초다. 그런데 취약한 파일 <span class="nw">14개</span> 중 탐지가 붙은 파일은 <span class="nw">9개</span>, 64.3%다. Go, C#, GraphQL, Dockerfile, CI yml 다섯 종류는 규칙이 없어서 놓쳤다. &ldquo;<span class="nw">0건</span>&rdquo;이 나왔을 때 안전하다고 말할 수 없는 이유가 여기 있다.</p>
+<p>같은 날 라벨 코퍼스 <span class="nw">190건</span>으로 잰 정밀도와 재현율은 모두 1.000이었다. 이 코퍼스는 회귀 시험 파일이 이미 지키고 있던 (오탐 0 + 탐지 유지) 쌍에서 뽑았기 때문에 <span class="nw">100%</span>가 구조적으로 보장된다. 그 숫자를 품질의 증거로 쓰려면 코퍼스가 무엇으로 만들어졌는지 같이 봐야 한다.</p>
+<p>자기탐지 결과도 함께 적어 둔다. 자기 저장소를 같은 파일 정책으로 스캔하면 <span class="nw">0건</span>, 정책을 풀면 <span class="nw">734건</span>이다. 그리고 같은 커밋이 push에서는 초록, 예약 실행에서는 빨강이었다. 트리거를 바꾸면 판정이 갈린다. 한쪽만 보고 &ldquo;통과&rdquo;라고 말하지 않는다.</p>
+<h2 id="붙여넣기-직전-한-번-더-세는-자리"><span class="num">08</span>붙여넣기 직전 한 번 더 세는 자리</h2>
+<p>마지막 자리는 사람 손끝에 있다. 사내 자료를 ChatGPT, Claude, Gemini, Perplexity 입력창에 붙이기 직전이다. 이 자리의 도구는 크롬 확장 <code>Zero-Leak AI Guard</code>다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-zl.png" alt="라이브 화면: Zero-Leak AI Guard 소개 페이지. 붙여넣기 전에 브라우저가 먼저 본다고 적혀 있고 ChatGPT·Claude·Gemini·Perplexity 입력창의 주민등록번호·계좌번호·카드번호·API 키를 브라우저 안에서만 찾아 가명으로 바꾼다고 설명한다. 서버 0대, 외부 전송 0바이트, 민감정보 13종, 사이트 4개." width="820" height="488" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>권한은 네 사이트에만 열려 있다. 그 밖의 페이지는 읽지 않고 어떤 서버와도 통신하지 않는다.</figcaption></figure>
+
+<p>탐지 대상은 <span class="nw">13종</span>이다. 주민등록번호는 생년월일 유효성과 가중치 체크섬까지 보고 카드번호는 Luhn 알고리즘을 쓴다. 사업자등록번호와 법인등록번호도 각자의 체크섬을 통과해야 후보가 된다. 겹치는 후보는 우선순위와 시작 위치로 풀어서 한 구간이 두 번 치환되지 않게 한다.</p>
+<p>값은 이렇다. 사이트 <span class="nw">4곳</span>, 서버 0대, 외부 전송 <span class="nw">0바이트</span>. 실제 Chromium에 확장을 올린 E2E <span class="nw">35건</span>이 35/35 통과했고 매니페스트와 권한을 검사하는 단위 시험은 <span class="nw">54건</span>이 통과했다. 가명 대응표는 세션 메모리에만 있고 최대 <span class="nw">500건</span>이다.</p>
+<p>여기서 확인할 것이 하나 있다. 브라우저를 닫으면 대응표가 사라진다. 나중에 AI 답변의 <code>[주민번호_1]</code>을 원문으로 되돌릴 일이 있다면 같은 세션 안에서 해야 한다. 크롬 웹스토어에는 제출했고 심사 결과는 아직 나오지 않았다. 승인 전이므로 지금 쓸 수 있는 경로는 개발자 모드 로드다.</p>
+<h2 id="일곱-자리를-지나면-남는-규칙-세-가지"><span class="num">09</span>일곱 자리를 지나면 남는 규칙 세 가지</h2>
+<p>첫째, 실패를 <span class="nw">0건</span>으로 읽지 않는 표지가 있는 도구를 쓴다. NARA가 429를 돌려줄 때 채널 상태판은 &ldquo;일시 조회 불가, <span class="nw">0건</span> 아님&rdquo;이라고 적는다. 빈칸 <span class="nw">383자리</span>는 &ldquo;미해결&rdquo;로 남고 확정할 수 없는 처분은 &ldquo;보류&rdquo;로 남는다.</p>
+<p>둘째, 숫자에는 범위를 붙여 읽는다. 같은 저장소의 시험이 <span class="nw">1,032건</span>이기도 <span class="nw">1,396건</span>이기도 한 이유는 세는 대상이 다르기 때문이다. 채널 성공률 <span class="nw">90.5%</span>는 <span class="nw">12월 14일</span> 값이고 오늘 42채널 값은 37정상·3오류·2차단이다. 어느 날 값인지, 몇 개를 셌는지가 숫자보다 먼저다.</p>
+<p>셋째, 도구가 남기는 것은 후보와 근거이고 확정은 사람 몫이다. 이 경계를 코드로 옮긴 형태가 셋이다. 빈칸은 가설로만 내려오고 경보는 근거 목록으로 남고 전화 에이전트는 승인 대신 사람에게 넘긴다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="도해: 판정이 나가기까지의 네 칸. 도구 계산, 후보와 근거, 사람 확인, 확정과 제출 순으로 이어지고 각 칸 아래에 실제 산출물이 붙는다. 도구 계산에는 경보 23건·빈칸 373자리·결함 목록이, 사람 확인에는 원문 이미지·조문·정상 샘플이, 확정에는 STR 제출·인용·폐기가 있다.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="32" font-size="15" font-weight="700" fill="#0f172a">판정이 나가기까지 네 칸 — 도구는 두 칸, 사람은 두 칸</text>
+
+  <rect x="26" y="56" width="196" height="150" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="42" y="82" font-size="11" font-weight="700" fill="#1e293b">① 도구 계산</text>
+  <text x="42" y="106" font-size="10" fill="#475569">· 52건 → 경보 23건</text>
+  <text x="42" y="126" font-size="10" fill="#475569">· 빈칸 756자리 → 후보 373</text>
+  <text x="42" y="146" font-size="10" fill="#475569">· 14파일 → 257건</text>
+  <text x="42" y="166" font-size="10" fill="#475569">· 코드 10,084행</text>
+  <text x="42" y="190" font-size="10" fill="#64748b">재현 명령과 조건이 붙는다</text>
+
+  <line x1="222" y1="131" x2="252" y2="131" stroke="#475569" stroke-width="2"/>
+  <polygon points="245,127 254,131 245,135" fill="#475569"/>
+
+  <rect x="254" y="56" width="196" height="150" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="270" y="82" font-size="11" font-weight="700" fill="#1e293b">② 후보와 근거</text>
+  <text x="270" y="106" font-size="10" fill="#475569">· 후보 글자·신뢰도</text>
+  <text x="270" y="126" font-size="10" fill="#475569">· 근거 규칙 86종</text>
+  <text x="270" y="146" font-size="10" fill="#475569">· 근거 조문·부칙</text>
+  <text x="270" y="166" font-size="10" fill="#475569">· 마스킹 목록</text>
+  <text x="270" y="190" font-size="10" fill="#64748b">확정 대신 남는 자리</text>
+
+  <line x1="450" y1="131" x2="480" y2="131" stroke="#475569" stroke-width="2"/>
+  <polygon points="473,127 482,131 473,135" fill="#475569"/>
+
+  <rect x="482" y="56" width="196" height="150" rx="8" fill="#eef6ff" stroke="#93c5fd"/>
+  <text x="498" y="82" font-size="11" font-weight="700" fill="#1e3a8a">③ 사람 확인</text>
+  <text x="498" y="106" font-size="10" fill="#1e3a8a">· 원문 이미지 대조</text>
+  <text x="498" y="126" font-size="10" fill="#1e3a8a">· 조문·부칙 원문</text>
+  <text x="498" y="146" font-size="10" fill="#1e3a8a">· 정상 샘플 검토</text>
+  <text x="498" y="166" font-size="10" fill="#1e3a8a">· 마스킹 목록 육안</text>
+  <text x="498" y="190" font-size="10" fill="#1e3a8a">기계가 대신할 수 없는 칸</text>
+
+  <line x1="678" y1="131" x2="708" y2="131" stroke="#475569" stroke-width="2"/>
+  <polygon points="701,127 710,131 701,135" fill="#475569"/>
+
+  <rect x="710" y="56" width="164" height="150" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="726" y="82" font-size="11" font-weight="700" fill="#14532d">④ 확정·제출</text>
+  <text x="726" y="106" font-size="10" fill="#166534">· STR 보고</text>
+  <text x="726" y="126" font-size="10" fill="#166534">· 인용·공개</text>
+  <text x="726" y="146" font-size="10" fill="#166534">· 폐기·이관</text>
+  <text x="726" y="166" font-size="10" fill="#166534">· 사람 인계</text>
+  <text x="726" y="190" font-size="10" fill="#166534">결재란이 남는 칸</text>
+
+  <rect x="26" y="228" width="848" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="42" y="252" font-size="11" font-weight="700" fill="#7f1d1d">②와 ③을 건너뛰면 숫자가 결론처럼 읽힌다</text>
+  <text x="42" y="274" font-size="10" fill="#991b1b">경보 23건은 보고 결정이 아니고 빈칸 373자리는 판독 확정이 아니고 스캔 0건은 안전 선언이 아니다</text>
+
+  <rect x="26" y="300" width="848" height="56" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="324" font-size="11" fill="#c9d5e1">도구를 고르는 질문은 "무엇을 할 수 있나"가 아니라 "어디서 멈추나"다</text>
+  <text x="44" y="344" font-size="10" fill="#7d8da3">멈추는 자리가 화면에 적혀 있지 않은 도구는 결과도 읽을 수 없다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>일곱 도구가 같은 구조를 쓴다. 계산과 근거까지가 기계 몫이고 확인과 확정이 사람 몫으로 남는다.</figcaption></figure>
+
+<h2 id="오늘-아침에-다시-잰-값"><span class="num">10</span>오늘 아침에 다시 잰 값</h2>
+<ul>
+<li>기록 검색: 등록 43채널 중 42채널 실측, 정상 37·오류 3·차단 2, 전체 <span class="nw">8,118ms</span>, 최장 <span class="nw">6,122ms</span> (<span class="nw">12월 18일</span> 10시 <span class="nw">7분</span>)</li>
+<li>고문서: 문서 <span class="nw">726건</span>·소장처 <span class="nw">131곳</span>, 빈칸 <span class="nw">756자리</span> 중 <span class="nw">373자리</span>에 근거, 규칙 <span class="nw">86종</span>, 3D 전시관 203편</li>
+<li>보존기간: 법정 10,084행·최소 51행(<span class="nw">28개</span> 법령), 도구 <span class="nw">13종</span>, 단위과제 1,329행, 페이지 시험 176/176</li>
+<li>망분리 분석: <span class="nw">6개</span> 기관 <span class="nw">52건</span> → 경보 <span class="nw">23건</span>·<span class="nw">0.31초</span>, 마스킹 <span class="nw">49건</span>, <span class="nw">7개</span> 법령 <span class="nw">45개</span> 조문, 계좌 마스킹 정밀 <span class="nw">76.3%</span>·재현 <span class="nw">100%</span></li>
+<li>음성: 실통화 5통 <span class="nw">649초</span>, 시험 <span class="nw">229건</span>, 보류·인계 동작 확인(01시 <span class="nw">21분</span>), 원문 저장 <span class="nw">0바이트</span></li>
+<li>코드: 룰 <span class="nw">171개</span>, 회귀 시험 <span class="nw">1,396건</span> 통과·<span class="nw">2건</span> 건너뜀, 샘플 14파일 <span class="nw">257건</span>·<span class="nw">88.1초</span>, 파일 재현율 9/14, 자기탐지 <span class="nw">0건</span></li>
+<li>입력창: 민감정보 <span class="nw">13종</span>, 사이트 <span class="nw">4곳</span>, 외부 전송 <span class="nw">0바이트</span>, E2E 35/35, 단위 54/54</li>
+</ul>
+<p>확인하지 못한 것도 적는다. 크롬 웹스토어 심사 결과는 아직 없다. 기록 검색의 정밀도와 재현율은 정답 목록이 없어 재지 못했다. 고문서 빈칸 <span class="nw">383자리</span>는 근거가 붙지 않은 채 남아 있다. NextSAST의 파일 재현율 <span class="nw">64.3%</span>는 합성 샘플 <span class="nw">14개</span>의 값이고 실제 기관 코드의 성능이 아니다.</p>
+<p>도구가 늘어날수록 판단은 줄지 않는다. 멈추는 자리가 화면에 적혀 있는지만 확인하면, 어느 도구를 열어야 하는지는 그 자리에서 정해진다.</p>
+<hr />
+<ul>
+<li>KOREA ARCHIVE 통합검색(MCP) — https://korea.archives.ai.kr</li>
+<li>고문서 한 장 <span class="nw">1분</span> 체험실(archive-tools) — https://archive-tools-web.archives.ai.kr/presentation/studio.html?tour=1</li>
+<li>records-skills(archive-bm-tools) — https://archive-bm-tools-web.archives.ai.kr/promo/</li>
+<li>FIU 하네스(kofiu-harness) — https://kofiu.archives.ai.kr/harness/</li>
+<li>통화 감독관 시뮬레이터 — https://twilio-voice-law-agent.onrender.com/simulator</li>
+<li>NextSAST — https://nextsast.archives.ai.kr/</li>
+<li>Zero-Leak AI Guard — https://changgi.archives.ai.kr/zero-leak/</li>
+<li><span class="nw">12월 18일</span> 라이브 채널 상태 — https://korea.archives.ai.kr/api/channels/status</li>
+<li>단위 시험 <span class="nw">191건</span>이 초록이던 배포본에 실제로 전화를 걸었던 기록 — https://changgi.archives.ai.kr/blog/posts/five-real-calls.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#일곱-도구는-저마다-다른-자리에서-멈춘다">일곱 도구는 저마다 다른 자리에서 멈춘다</a></li><li><a href="#기록이-어디-있는지-모를-때는-검색부터-연다">기록이 어디 있는지 모를 때는 검색부터 연다</a></li><li><a href="#글자가-깨진-자료는-읽히게-만드는-데서-멈춘다">글자가 깨진 자료는 읽히게 만드는 데서 멈춘다</a></li><li><a href="#언제-버릴지-정하는-일은-후보까지-맡기고-확정은-남긴다">언제 버릴지 정하는 일은 후보까지 맡기고 확정은 남긴다</a></li><li><a href="#밖으로-못-나가는-엑셀은-브라우저-안에서-마스킹하고-판정한다">밖으로 못 나가는 엑셀은 브라우저 안에서 마스킹하고 판정한다</a></li><li><a href="#전화로-받는-판단은-멈추는-쪽에-맡긴다">전화로 받는 판단은 멈추는 쪽에 맡긴다</a></li><li><a href="#넘겨받은-코드는-0건을-안전으로-읽지-않는다">넘겨받은 코드는 0건을 안전으로 읽지 않는다</a></li><li><a href="#붙여넣기-직전-한-번-더-세는-자리">붙여넣기 직전 한 번 더 세는 자리</a></li><li><a href="#일곱-자리를-지나면-남는-규칙-세-가지">일곱 자리를 지나면 남는 규칙 세 가지</a></li><li><a href="#오늘-아침에-다시-잰-값">오늘 아침에 다시 잰 값</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html&text=AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/my-scanner-flagged-22562.html"><span>이전 글</span><b>내 저장소 239개에서 22,562건이 잡혔을 때, 나는 코드부터 고치지 않았다</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

@@ -41,6 +41,7 @@ PAGES = [
     ("ko-audit", "/blog/posts/audit-found-my-checker.html"),
     ("ko-scanner", "/blog/posts/my-scanner-flagged-22562.html"),
     ("ko-calls", "/blog/posts/five-real-calls.html"),
+    ("ko-tools", "/blog/posts/seven-tools-field-guide.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -58,6 +59,7 @@ PAGES = [
     ("en-audit", "/blog/en/posts/audit-found-my-checker.html"),
     ("en-scanner", "/blog/en/posts/my-scanner-flagged-22562.html"),
     ("en-calls", "/blog/en/posts/five-real-calls.html"),
+    ("en-tools", "/blog/en/posts/seven-tools-field-guide.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

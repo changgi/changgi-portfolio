@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:02:09 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:21:19 +0900</lastBuildDate>
+    <item>
+      <title>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>공공 기록과 금융 감독 현장에서 쓰는 도구 일곱 개를 12월 18일 라이브에서 다시 쟀다. 42개 기록 채널이 8.1초에 응답했고 여섯 기관 거래 52건이 0.31초에 경보 23건이 됐고 171룰 회귀 시험 1,396건이 통과했다. 자리마다 무엇을 맡기고 무엇을 사람이 남기는지 정리했다.</description>
+    </item>
     <item>
       <title>내 저장소 239개에서 22,562건이 잡혔을 때, 나는 코드부터 고치지 않았다</title>
       <link>https://changgi.archives.ai.kr/blog/posts/my-scanner-flagged-22562.html</link>

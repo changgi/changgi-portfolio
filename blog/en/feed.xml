@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:02:09 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:21:19 +0900</lastBuildDate>
+    <item>
+      <title>Seven Places Where &quot;Can I Put This in an AI?&quot; Gets Answered</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/seven-tools-field-guide.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/seven-tools-field-guide.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Seven tools built for Korean public records and financial supervision, measured again on 18 December 2026. Forty-two archive channels answered in 8.1 seconds, 52 transactions became 23 alerts in 0.31 seconds, and 1,396 regression tests passed. Here is which tool to open at which stop, and what each one leaves for a person to check.</description>
+    </item>
     <item>
       <title>My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First.</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</link>

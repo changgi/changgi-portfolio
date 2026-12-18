@@ -156,6 +156,14 @@ CARDS = [
          title="191 Green Tests,\nThen One Phone Call\nBroke Four Things", size=56,
          sub="5 calls · 649 seconds · 6 defects · tests 191 to 229",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="seven-tools-ko", lang="ko", kicker="실전 가이드 · 도구 7개 · 11분",
+         title="AI에 넣어도 되는지\n묻는 일은 일곱 번\n멈춘다", size=70,
+         sub="42채널 37정상 · 52건 23경보 · 회귀 1,396건 · 18일에 다시 쟀다",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="seven-tools-en", lang="en", kicker="Field guide · 7 tools · 12 min",
+         title="Seven Places Where\n'Can I Put This in an AI?'\nGets Answered", size=62,
+         sub="42 channels · 52 transactions · 1,396 tests, measured again",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """
