@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다 — 기록과 추론</title>
+<meta name="description" content="기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다">
+<meta property="og:description" content="기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/domain-arch-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다">
+<meta name="twitter:description" content="기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/domain-arch-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다", "description": "기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/domain-arch-ko.png", "keywords": "기록관리, 도메인 아키텍처, 0바이트, MCP, 공공 AX", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/records-domain-architecture.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다</h1>
+      <p class="article__dek">토스뱅크 Loan 도메인 아티클이 대출을 「10만 TPS보다 짜릿한 10만 개의 조건문」이라고 소개하듯, 기록관리에서는 처리량보다 조건이 어렵다. 한 건의 누락도 허용하지 않는 도메인에서 도구가 자란 과정을 Q&amp;A로 적는다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 19일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">기록관리</span><span class="tagline">도메인 아키텍처</span><span class="tagline">0바이트</span><span class="tagline">MCP</span><span class="tagline">공공 AX</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">「이 기록, 언제까지 보관하나요?」라는 질문 하나가 왜 <span class="nw">239개</span> 저장소를 만들었을까?</p>
+      <p class="brief__ans">기록관리 도메인의 제약이 아키텍처를 정했다. 116가지 보존기간 표기는 판정 엔진으로, 반출 불가 원문은 <span class="nw">0바이트</span> 경계로, 200으로 오는 차단은 네 갈래 판정으로, <span class="nw">239개</span> 저장소는 171룰 검사기로 묶었다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>기록관리·공공기관 현장에서 AI 도구를 직접 만드는 실무자</li><li>도메인 제약이 코드가 되는 과정을 보고 싶은 개발자</li><li>여러 기관의 기록을 한 검색으로 다뤄야 하는 기획자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#q-기록관리-도메인은-무엇을-하는-곳인가요"><span class="n">01</span><span>Q. 기록관리 도메인은 무엇을 하는 곳인가요?</span></a></li><li><a href="#q-첫-도구는-무엇이었나요-보존기간과-처분-판정"><span class="n">02</span><span>Q. 첫 도구는 무엇이었나요? — 보존기간과 처분 판정</span></a></li><li><a href="#q-폐쇄망-pc에서는-ai를-어떻게-쓰나요-0바이트-경계"><span class="n">03</span><span>Q. 폐쇄망 PC에서는 AI를 어떻게 쓰나요? — <span class="nw">0바이트</span> 경계</span></a></li><li><a href="#q-43개-기관은-어떻게-한-검색으로-묶나요-차단을-세는-게이트웨이"><span class="n">04</span><span>Q. <span class="nw">43개</span> 기관은 어떻게 한 검색으로 묶나요? — 차단을 세는 게이트웨이</span></a></li><li><a href="#q-239개-저장소는-누가-지키나요-171룰-검사기"><span class="n">05</span><span>Q. <span class="nw">239개</span> 저장소는 누가 지키나요? — 171룰 검사기</span></a></li><li><a href="#도메인이-아키텍처를-결정한-네-가지-순간"><span class="n">06</span><span>도메인이 아키텍처를 결정한 네 가지 순간</span></a></li><li><a href="#오늘-아침에도-숫자를-다시-잰다"><span class="n">07</span><span>오늘 아침에도 숫자를 다시 잰다</span></a></li><li><a href="#q-그래서-기록관리에서-ai는-어디까지-맡길-수-있나요"><span class="n">08</span><span>Q. 그래서 기록관리에서 AI는 어디까지 맡길 수 있나요?</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 기록 한 건의 일생</li><li>2층 — 세 개의 경계</li><li>3층 — 도메인이 정한 네 가지 결정</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">「이 기록, 언제까지 보관해야 하나요?」 12월의 기록관리 교육에서 자주 듣는 질문이다. 법령 처분 기준표에는 영구, 준영구, <span class="nw">30년</span>, <span class="nw">10년</span>, <span class="nw">5년</span>, <span class="nw">3년</span>, <span class="nw">1년</span>이 있다. 막상 처분 기준표 10,084행을 열어 보니 보존기간 표기가 116가지로 갈라졌다.</p>
+<p>기록관리는 기록이 만들어지는 순간부터 폐기되거나 영구히 남는 날까지의 일을 다룬다. 대출이 신청에서 상환까지 길게는 <span class="nw">40년</span>을 가듯, 기록은 <span class="nw">5년</span>·<span class="nw">10년</span>·<span class="nw">30년</span> 또는 영구를 지나 평가심의에서 끝난다. 속도 자랑이 통하지 않는 자리다. 한 건의 누락, 한 표기의 오독이 곧 오류다.</p>
+<p>토스뱅크 Loan 도메인 아티클은 그 도메인을 「<span class="nw">10만 </span>TPS보다 짜릿한 <span class="nw">10만 개</span>의 조건문」이라고 소개한다. 기록관리도 비슷하다. 「<span class="nw">10만 건</span> 처리보다 어려운 116가지 보존기간 표기」다. 금리가 여러 조건으로 갈리듯, 보존기간은 표기·기산일·법령 시행일에 따라 수만 갈래로 갈린다.</p>
+<p>이 글은 그 도메인에서 내가 만든 도구가 어디서 출발해 어디까지 왔는지 Q&amp;A로 적는다. 본업은 국가기록원에서 기록관리 전문교육을 기획하고 운영하는 일이다. 전공도 기록관리였고 개발자로 입사한 사람도 아니다. 교육 자료를 만들 때마다 현장 질문이 쏟아졌고 질문마다 법령을 뒤지느라 시간이 걸렸다. 그래서 답을 코드로 옮기기 시작했고 어느새 저장소가 <span class="nw">239개</span>가 됐다. 그중 이 이야기의 주인공은 다섯이다.</p>
+<h2 id="q-기록관리-도메인은-무엇을-하는-곳인가요"><span class="num">01</span>Q. 기록관리 도메인은 무엇을 하는 곳인가요?</h2>
+<p>기록은 생산·접수에서 시작해 분류로 묶이고 보존기간을 받는다. <span class="nw">5년</span>·<span class="nw">10년</span>·<span class="nw">30년</span> 뒤 이관을 거쳐 평가심의에서 폐기 또는 영구보존으로 갈린다. 이 긴 흐름의 매 단계에 규칙을 붙이고 그 규칙을 누가 봐도 같은 답이 나오게 만드는 일이 기록관리다.</p>
+<p>다른 도메인과 다른 점은 세 자리에서 드러난다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>겪는 어려움</th>
+<th>기록관리에서의 모습</th>
+<th>시스템에 요구하는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>트래픽보다 조건이 어렵다</td>
+<td>보존기간 표기 116가지 · 기준표 10,084행 · 법령 <span class="nw">6,338개</span></td>
+<td>표기를 데이터로 읽고 조문을 규칙으로 옮긴다</td>
+</tr>
+<tr>
+<td>호흡이 길다</td>
+<td><span class="nw">5년</span>·<span class="nw">10년</span>·<span class="nw">30년</span>·영구. 오늘 정한 규칙이 <span class="nw">30년</span> 뒤 폐기 심의에 쓰인다</td>
+<td>바뀌는 규칙과 바뀌지 않는 계산을 가른다</td>
+</tr>
+<tr>
+<td>오류가 에러로 드러나지 않는다</td>
+<td>기관 차단이 HTTP 200으로 돌아오고 그럴듯하게 채운 빈칸은 오류로 보이지 않는다</td>
+<td>&ldquo;확인 불가&rdquo;를 정식 출력으로 둔다</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>세 줄은 이 글의 목차이기도 하다. 각각이 어떤 도구가 됐는지 차례로 본다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 기록 한 건의 일생. 생산·접수, 분류(단위과제 1,329개), 보존기간(표기 116가지), 이관(5·10·30년 뒤), 평가심의 다섯 단계를 지나 폐기·이관·보류 세 갈래로 끝난다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">기록 한 건의 일생 — 생산에서 평가까지, 판정은 세 갈래로 끝난다</text>
+
+  <rect x="26" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="38" y="78" font-size="10" letter-spacing="1" fill="#b45309">01</text>
+  <text x="38" y="104" font-size="14" font-weight="700" fill="#0f172a">생산·접수</text>
+  <text x="38" y="128" font-size="11" fill="#475569">만들고 받는다</text>
+
+  <rect x="197" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="209" y="78" font-size="10" letter-spacing="1" fill="#b45309">02</text>
+  <text x="209" y="104" font-size="14" font-weight="700" fill="#0f172a">분류</text>
+  <text x="209" y="128" font-size="11" fill="#475569">단위과제 1,329개</text>
+
+  <rect x="368" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="380" y="78" font-size="10" letter-spacing="1" fill="#b45309">03</text>
+  <text x="380" y="104" font-size="14" font-weight="700" fill="#0f172a">보존기간</text>
+  <text x="380" y="128" font-size="11" fill="#475569">표기 116가지</text>
+
+  <rect x="539" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="551" y="78" font-size="10" letter-spacing="1" fill="#b45309">04</text>
+  <text x="551" y="104" font-size="14" font-weight="700" fill="#0f172a">이관</text>
+  <text x="551" y="128" font-size="11" fill="#475569">5·10·30년 뒤</text>
+
+  <rect x="710" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="722" y="78" font-size="10" letter-spacing="1" fill="#b45309">05</text>
+  <text x="722" y="104" font-size="14" font-weight="700" fill="#0f172a">평가심의</text>
+  <text x="722" y="128" font-size="11" fill="#475569">이관·폐기·보류</text>
+
+  <path d="M186 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M357 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M528 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M699 95 l8 5 -8 5z" fill="#b45309"/>
+
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <path d="M789 144 V178 H515 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar1)"/>
+  <path d="M661 178 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar1)"/>
+  <path d="M807 178 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar1)"/>
+
+  <rect x="450" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="464" y="240" font-size="13.5" font-weight="700" fill="#0f172a">폐기</text>
+  <text x="464" y="262" font-size="10.5" fill="#475569">보존기간 만료</text>
+
+  <rect x="596" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="610" y="240" font-size="13.5" font-weight="700" fill="#0f172a">이관</text>
+  <text x="610" y="262" font-size="10.5" fill="#475569">영구보존으로 간다</text>
+
+  <rect x="742" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="756" y="240" font-size="13.5" font-weight="700" fill="#0f172a">보류</text>
+  <text x="756" y="262" font-size="10.5" fill="#475569">확인 불가 · 대기</text>
+
+  <rect x="26" y="292" width="842" height="84" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="318" font-size="11.5" fill="#c9d5e1">판정은 세 갈래다 — 이관 / 폐기 / 보류. 보류도 정식 답이다. 확정할 수 없다는 뜻을 달고 나온다.</text>
+  <text x="44" y="344" font-size="11" fill="#c9d5e1">기준표를 데이터로 두면 바뀌는 것은 표뿐이다. 계산과 판정은 코드가 하고 같은 입력에 같은 답을 낸다.</text>
+  <text x="44" y="364" font-size="10.5" fill="#7d8da3">기준표 10,084행 · 법령 6,338개 · 보존기간 표기 116가지 · 단위과제 1,329개</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 기록은 다섯 단계를 지나 평가심의에서 끝난다. 세 번째 상자인 보존기간 표기가 116가지로 갈라지고 보류는 세 번째 판정이다.</figcaption></figure>
+
+<h2 id="q-첫-도구는-무엇이었나요-보존기간과-처분-판정"><span class="num">02</span>Q. 첫 도구는 무엇이었나요? — 보존기간과 처분 판정</h2>
+<p>첫 질문은 「이 단위과제, 언제 폐기해도 되나요?」였다. 교육 현장에서 가장 많이 나오는 질문이고 답이 가장 자주 틀리는 자리이기도 하다.</p>
+<p>법령 처분 기준표는 카탈로그 10,084행, 법령 <span class="nw">6,338개</span>, 법정 최소 기준 <span class="nw">51종</span>(<span class="nw">28개</span> 법령)이다. 표를 그대로 옮겨 놓고도 판정이 어렵다. 표기가 하나로 모이지 않는다. 영구와 준영구는 숫자로 적히지 않는다. <span class="nw">30년</span>과 <span class="nw">5년</span> 사이에도 월·일·시 단위가 끼어들고 &ldquo;<span class="nw">1년</span> 이상&rdquo;과 &ldquo;<span class="nw">1년</span> 미만&rdquo;은 같은 칸으로 보면 안 된다. 116가지 표기를 한 척도로 줄 세우는 파서가 먼저 필요했다.</p>
+<div class="code"><div class="code__bar"><span class="fname">archive-bm-tools/mcp/lib/rules.js (축약)</span><span class="lang">js</span><button type="button" class="code__copy">복사</button></div><pre><code>// 보존기간을 한 척도로 세운다 — 영구 &gt; 준영구 &gt; 연수 &gt; 월 &gt; 일 &gt; 시
+export const RANK = { 영구: 1e6, 준영구: 1e5, '30년': 30, '20년': 20, '10년': 10, '5년': 5, '3년': 3, '2년': 2, '1년': 1 };
+
+export function rankOf(period) {
+  const raw = String(period ?? '').replace(/\s+/g, '');
+  const p = raw.replace(/이상|이내|이하|정도|까지/g, '');
+  if (/^영구/.test(p)) return RANK.영구;
+  if (/^준영구/.test(p)) return RANK.준영구;
+  const under = /미만/.test(raw) ? 0.1 : 0;          // '1년 미만'은 1년보다 짧다
+  const m = p.match(/^(\d{1,3})년/);
+  if (m) return Math.max(0, (RANK[`${m[1]}년`] ?? Number(m[1])) - under);
+  // 개월·일·시도 같은 척도로 내린다 … 읽지 못하면 null — 0년으로 바꾸지 않는다
+  return null;
+}
+</code></pre></div>
+<p>순위를 처음에는 영구=9, 준영구=8, <span class="nw">30년</span>=7처럼 매겼다. 그러자 <span class="nw">40년</span>·<span class="nw">25년</span>이 영구보다 위로 올라가고 <span class="nw">6개월</span>이 <span class="nw">1년</span>보다 길어졌다. 연수는 숫자 그대로, 영구와 준영구는 그 위의 자리로 두고 나서야 정렬이 맞았다. 읽지 못한 표기는 <span class="nw">0년</span>으로 바꾸지 않고 <code>null</code>로 남긴다. 모르는 값을 기본값으로 덮으면 그 순간 판정이 조용히 틀린다.</p>
+<p>판정은 세 갈래다. 이관, 폐기, 보류. 보류에는 이유가 붙는다. 법정 최소 기준보다 짧으면 &ldquo;미달&rdquo;, 표기를 읽지 못하면 &ldquo;기간을 읽지 못함&rdquo;, 해당 기준이 없으면 &ldquo;법정 최소 기준 없음 — 기관 자체 판단&rdquo;이다. 영구 기록물의 기산은 부칙 제17조①에 따라 종료연도+<span class="nw">11년</span>으로 계산하고 2027-04-14 시행 개정을 기다려야 하는 건은 계산하지 않고 <code>보류 — 개정 시행령 확인</code>으로 남긴다.</p>
+<p>이 판정 엔진은 도구 <span class="nw">12종</span>으로 나왔다. 보존기간 조회, 폐기·이관 판정, 법령 근거 대조, <span class="nw">50건</span>까지 묶는 일괄 판정, 처분 일정 시뮬레이터, 단위과제 1,329행 검색, 그리고 심의안건서·의결서·통지서다. 판정 하나가 공문서로 이어져야 현장에서 쓸 수 있다.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p><span class="nw">12월 13일</span> 다시 잰 값이다. 경계 판정 35/35, 일괄 판정 183/183, <span class="nw">50건</span> 배치 p50 <span class="nw">0.369ms</span>·p95 <span class="nw">0.828ms</span>(<span class="nw">200회</span>). 같은 입력의 CSV와 <code>.doc</code>은 여섯 번 만들어도 해시가 같았다. 읽지 못한 행은 10,084행 가운데 한 행, 기간 칸에 &ldquo;<span class="nw">1945년</span>&rdquo;이라고 적힌 행이었다.</p>
+</aside>
+<h2 id="q-폐쇄망-pc에서는-ai를-어떻게-쓰나요-0바이트-경계"><span class="num">03</span>Q. 폐쇄망 PC에서는 AI를 어떻게 쓰나요? — <span class="nw">0바이트</span> 경계</h2>
+<p>두 번째 질문은 「이 엑셀을 AI에 붙여넣어도 되나요?」다. <span class="nw">12월 12일</span> 글에서 다룬 질문인데, 기록관리 도메인에서는 더 자주 나온다. 이곳의 자료에는 주민등록번호와 성명이 붙어 있다.</p>
+<p>답의 뼈대는 「붙여넣지 마세요, 붙여넣을 필요가 없게 만드세요」다. 원본 파일은 브라우저를 떠나지 않는다. 브라우저 안에서 마스킹하고 같은 사람과 같은 계좌에는 같은 가명 코드를 붙이고 분석과 판정까지 그 안에서 끝낸다. 매핑표는 로컬에만 있고 복원도 브라우저 안에서 한다. 마지막에는 <code>fetch</code>·<code>XMLHttpRequest</code>·<code>sendBeacon</code>을 감싼 계수기가 몇 바이트가 나갔는지 화면에 그대로 보여 준다. 전송 함수를 부르지 않았다는 주장 대신 숫자 <span class="nw">0바이트</span>를 내미는 방식이다.</p>
+<p>분석은 금융정보분석원의 업무 하네스로 만들었다. 7대 금융법 63조문, 자금세탁 의심 거래 규칙 R1~R13, 기관 프리셋 네 가지다. <span class="nw">6개</span> 기관의 합성 거래 <span class="nw">52건</span>을 넣으면 <span class="nw">0.31초</span> 만에 경보 <span class="nw">23건</span>이 되고 가상 거래 <span class="nw">2만 건</span>은 <span class="nw">1.3초</span> 안에 <span class="nw">231건</span>을 찾아냈다. 브라우저 엔진과 파이썬 CLI는 <span class="nw">2만 건</span>까지 <span class="nw">231건</span>을 1:1로 맞췄고 정규식과 날짜 규칙을 동기화한 경계 시험은 588/588을 통과했다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-19/kofiu-tests-1219.png" alt="터미널 화면: kofiu-harness 통합 검사를 2026년 12월 19일 07시 6분에 다시 돌린 출력. 합성 거래 50,000건에서 탐지 4.13초에 경보 6,149건, 합계 5.41초(9,234건/초)가 나오고 전체 통과 527 검사가 찍힌다." width="820" height="259" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">12월 19일</span> 아침에 다시 돌린 통합 검사 <span class="nw">527개</span>가 모두 통과했다. 합성 거래 <span class="nw">5만 건</span>은 <span class="nw">5.41초</span> 걸려 경보 <span class="nw">6,149건</span>을 냈다.</figcaption></figure>
+
+<p>마스킹은 재현율만 좇으면 정밀도가 망가진다. 합성 거래문서 <span class="nw">300건</span>·1,961셀을 <span class="nw">0.05초</span>에 훑은 평가에서 계좌번호를 <span class="nw">100%</span> 가렸더니 사업자등록번호와 기관 대표번호 <span class="nw">227건</span>이 함께 사라졌고 구분자 없는 계좌번호 <span class="nw">73건</span>과 메모 속에만 있던 성명 <span class="nw">65건</span>은 그대로 남았다. 그래서 마스킹 규칙은 무엇을 가리는지만큼 무엇을 가리지 않는지를 함께 적어 둔다. 법인명·날짜·금액은 남긴다. 이걸 가리면 분석 자체가 안 된다.</p>
+<h2 id="q-43개-기관은-어떻게-한-검색으로-묶나요-차단을-세는-게이트웨이"><span class="num">04</span>Q. <span class="nw">43개</span> 기관은 어떻게 한 검색으로 묶나요? — 차단을 세는 게이트웨이</h2>
+<p>세 번째 질문은 반대편에서 왔다. 「국내외 기록관 <span class="nw">43곳</span>을 한 번에 검색할 수는 없나요?」 8개국 <span class="nw">43개</span> 채널(국내 20·국외 21·자체 2)을 하나의 문으로 묶었다. 형식이 제각각이고 응답이 느리고 무엇보다 자주 막힌다.</p>
+<p>가장 까다로운 사례는 차단이 성공처럼 돌아오는 것이다. 국사편찬위원회 한국사DB가 자동 요청을 WAF로 막기 시작한 날, 응답 코드는 200이었고 본문은 <span class="nw">1,751바이트</span>에서 끊겼다. HTTP 클라이언트는 &ldquo;응답이 잘렸다&rdquo;고만 적었고 우리 코드는 &ldquo;결과 <span class="nw">0건</span>&rdquo;으로 읽을 뻔했다. 그래서 판정을 네 갈래로 나눴다. 결과 페이지, 기관이 밝힌 확정 <span class="nw">0건</span>, WAF 차단, 판정 불가. &ldquo;검색 결과가 없다&rdquo;와 &ldquo;우리가 차단됐다&rdquo;가 갈린다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-19/channels-1219.png" alt="라이브 화면: 채널 상태판. 2026년 12월 19일 07시 3분 실측으로 42곳 실측, 정상 37, 연결·0건 0, 조회 실패 3, 기관 차단 2, 자체 1, 미점검 0으로 표시되고 유형별 요약에 42곳 실측 평균 2.2초, 주의 = 연결·0건 0 · 기관 차단 2 · 조회 실패 3을 우회하지 않고 그대로 센다고 적혀 있다." width="820" height="480" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">12월 19일</span> 07시 <span class="nw">3분</span> 상태판. <span class="nw">43개</span> 채널 가운데 <span class="nw">42곳</span>을 실측했고 기관 차단 <span class="nw">2곳</span>과 조회 실패 <span class="nw">3곳</span>은 <span class="nw">0건</span>과 따로 센다.</figcaption></figure>
+
+<p>게이트웨이에 둔 장치는 네 가지다. 등록된 <span class="nw">43개</span> 채널 밖의 주소를 부르지 못하게 하는 허용 목록, 소스별 <span class="nw">12초</span>와 <span class="nw">9초</span>의 타임박스, 같은 질의를 <span class="nw">6시간</span> 재사용하는 캐시, 분당 <span class="nw">60회</span>의 제한이다. 압축을 풀면 커지는 CSV는 <span class="nw">1MB</span> 상한에서 400을 돌려준다. 차단은 우회하지 않는다. 브라우저인 척하는 UA도 프록시도 쓰지 않고 화면에 &ldquo;기관 WAF 차단&rdquo;이라고 적고 대체 경로를 안내한다.</p>
+<p>11월과 12월 사이 골든 회귀 <span class="nw">180건</span>을 다시 돌렸을 때 통과 <span class="nw">156건</span>, 기관 차단 <span class="nw">7건</span>, 경고 <span class="nw">13건</span>, 오류 <span class="nw">5건</span>이 나왔다. 오류 <span class="nw">5건</span>은 모두 미국 NARA가 돌려준 HTTP 429였다. 같은 서버의 상태판은 그 실패를 &ldquo;일시 조회 불가 · <span class="nw">0건</span> 아님&rdquo;이라고 적는데 도구는 그 <span class="nw">15바이트</span>를 &ldquo;우리 회귀&rdquo;로 셌다. 그 분류 결함은 아직 고치지 못한 목록에 남아 있다.</p>
+<h2 id="q-239개-저장소는-누가-지키나요-171룰-검사기"><span class="num">05</span>Q. <span class="nw">239개</span> 저장소는 누가 지키나요? — 171룰 검사기</h2>
+<p>네 번째 질문은 내 쪽에서 나왔다. 「내가 만든 <span class="nw">239개</span> 저장소는 누가 검사하나?」 그래서 정적 분석기 <code>nextsast</code>로 내 GitHub 저장소 <span class="nw">239개</span>를 한 번에 훑었다. 대상은 <span class="nw">12,374개</span> 파일, 룰은 <span class="nw">171개</span>(Ultra 135)다. 결과는 <span class="nw">22,562건</span>이었다.</p>
+<p>그 숫자를 받으면 코드를 고치고 싶어진다. 나는 검사기부터 열었다. 룰 하나가 <span class="nw">239개</span> 저장소 가운데 <span class="nw">232곳</span>에서 걸린다는 건 그 룰이 흔한 문자열을 잡고 있다는 뜻이다. 실제로 결함 다섯이 대부분을 만들었다. <code>DES\s*\(</code>가 <code>includes(</code> 안에 걸렸고 <code>z-index:2147483000</code>이 계좌번호로 잡히고 비밀을 숨기는 정답 패턴 <code>${{ secrets.X }}</code>가 유출로 불렸다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>회차</th>
+<th style="text-align: right;">총계</th>
+<th>남은 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1회차 (12-17)</td>
+<td style="text-align: right;">22,562</td>
+<td>CRITICAL 3,564</td>
+</tr>
+<tr>
+<td>5대 오탐 패치</td>
+<td style="text-align: right;">13,753</td>
+<td>오탐(확정) 6,932 → 137, 실탐 70 → 71</td>
+</tr>
+<tr>
+<td>2차 오탐 정리</td>
+<td style="text-align: right;">3,620</td>
+<td><code>KR-GOV-KISA-4-03-ASSERT</code> 6,327 → 94, L1 룰 <span class="nw">66개</span>만 돌던 사실 발견</td>
+</tr>
+<tr>
+<td>3차 필터·L1 105룰</td>
+<td style="text-align: right;">2,937</td>
+<td>CRITICAL 355</td>
+</tr>
+<tr>
+<td>171룰 전환</td>
+<td style="text-align: right;">3,683</td>
+<td>룰을 늘리니 총계가 늘었다</td>
+</tr>
+<tr>
+<td>자기탐지·판정표 보강</td>
+<td style="text-align: right;">2,856</td>
+<td>자기탐지 484 → 0, CRITICAL 201</td>
+</tr>
+<tr>
+<td>바뀐 저장소 <span class="nw">5곳</span> 재스캔 (12-18 <span class="nw">20:10</span>)</td>
+<td style="text-align: right;">2,821</td>
+<td>CRITICAL 186</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>줄어든 것은 소음이었고 진짜 볼 것은 그대로 남았다. 오탐(확정) <span class="nw">6,932건</span>이 <span class="nw">137건</span>으로 줄어드는 동안 실탐은 <span class="nw">70건</span>에서 <span class="nw">71건</span>이 됐다. 코드는 그대로인데 저장소별 위험 점수 평균은 3.5에서 9.8로 올랐다. 오탐이 위험도를 부풀리고 있었다는 뜻이다. 회귀 시험 <span class="nw">63건</span>은 결함마다 &ldquo;오탐 <span class="nw">0건</span>&rdquo;과 &ldquo;실제 취약은 그대로 탐지&rdquo;를 한 쌍으로 고정했고 전체 시험 <span class="nw">1,398개</span>가 통과했다.</p>
+<h2 id="도메인이-아키텍처를-결정한-네-가지-순간"><span class="num">06</span>도메인이 아키텍처를 결정한 네 가지 순간</h2>
+<p>여기까지가 도구가 자란 이야기다. 다시 보면, 아키텍처를 정한 것은 기술 선택이 아니라 도메인의 제약이었다. 네 장면으로 줄여 본다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 442" role="img" aria-label="도해: 도메인 제약이 아키텍처를 정한다. 보존기간 표기 116가지는 표기 파서와 판정 엔진이 됐고 경계 35/35와 일괄 183/183으로 검증했다. 원문 반출 금지는 브라우저 안 0바이트 경계가 됐고 전송 0바이트와 2만 건 1.3초로 확인했다. 43개 기관의 차단은 게이트웨이와 네 갈래 판정이 됐고 골든 180건과 42/43 실측으로 확인했다. 239개 저장소는 검사기를 먼저 검사하는 과정이 됐고 22,562건에서 2,821건으로 줄었다.">
+  <rect x="0" y="0" width="900" height="442" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">도메인 제약이 아키텍처를 정한다 — 네 제약, 네 결정, 네 증거</text>
+  <text x="40" y="62" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#b45309">도메인 제약</text>
+  <text x="332" y="62" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#b45309">아키텍처 결정</text>
+  <text x="652" y="62" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#b45309">실측 증거</text>
+
+  <rect x="26" y="72" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="99" font-size="12.5" font-weight="700" fill="#0f172a">보존기간 표기 116가지</text>
+  <text x="40" y="121" font-size="10.5" fill="#475569">법령 6,338개 · 최소기준 51종(28개 법령)</text>
+  <rect x="318" y="72" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="99" font-size="12.5" font-weight="700" fill="#0f172a">표기 파서 + 판정 엔진</text>
+  <text x="332" y="121" font-size="10.5" fill="#475569">기산일 · 시행 스위치 · 보류 6사유</text>
+  <rect x="638" y="72" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="99" font-size="12.5" font-weight="700" fill="#0f172a">경계 35/35 · 일괄 183/183</text>
+  <text x="652" y="121" font-size="10.5" fill="#475569">50건 배치 p50 0.369ms</text>
+  <path d="M303 103 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 103 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="156" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="183" font-size="12.5" font-weight="700" fill="#0f172a">원문은 밖으로 나갈 수 없다</text>
+  <text x="40" y="205" font-size="10.5" fill="#475569">폐쇄망 · 개인정보 반출 금지</text>
+  <rect x="318" y="156" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="183" font-size="12.5" font-weight="700" fill="#0f172a">브라우저 안 0바이트 경계</text>
+  <text x="332" y="205" font-size="10.5" fill="#475569">마스킹 · 가명 코드 · 전송 계수기</text>
+  <rect x="638" y="156" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="183" font-size="12.5" font-weight="700" fill="#0f172a">전송 0바이트</text>
+  <text x="652" y="205" font-size="10.5" fill="#475569">2만 건 1.3초 · 경보 231건</text>
+  <path d="M303 187 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 187 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="240" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="267" font-size="12.5" font-weight="700" fill="#0f172a">43개 기관, 차단이 200으로 온다</text>
+  <text x="40" y="289" font-size="10.5" fill="#475569">8개국 · 국내 20·국외 21·자체 2</text>
+  <rect x="318" y="240" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="267" font-size="12.5" font-weight="700" fill="#0f172a">게이트웨이 하나 + 네 갈래 판정</text>
+  <text x="332" y="289" font-size="10.5" fill="#475569">허용 목록 · 타임박스 · 캐시 · 60회/분</text>
+  <rect x="638" y="240" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="267" font-size="12.5" font-weight="700" fill="#0f172a">골든 180 · 42/43 실측</text>
+  <text x="652" y="289" font-size="10.5" fill="#475569">정상 37 · 조회 실패 3 · 차단 2</text>
+  <path d="M303 271 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 271 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="324" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="351" font-size="12.5" font-weight="700" fill="#0f172a">내 저장소 239개</text>
+  <text x="40" y="373" font-size="10.5" fill="#475569">12,374파일 · 171룰</text>
+  <rect x="318" y="324" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="351" font-size="12.5" font-weight="700" fill="#0f172a">검사기를 먼저 검사한다</text>
+  <text x="332" y="373" font-size="10.5" fill="#475569">오탐 판정표 · 회귀 시험 63건</text>
+  <rect x="638" y="324" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="351" font-size="12.5" font-weight="700" fill="#0f172a">22,562 → 2,821건</text>
+  <text x="652" y="373" font-size="10.5" fill="#475569">오탐 6,932 → 137 · CRITICAL 186</text>
+  <path d="M303 355 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 355 l10 5 -10 5z" fill="#b45309"/>
+
+  <text x="26" y="423" font-size="10.5" fill="#64748b">제약이 결정을 낳고 결정은 숫자로 검증된다. 네 줄 모두 2026년 12월에 직접 잰 값이다.</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 왼쪽 칸의 제약이 가운데 칸의 결정을 만들었고 오른쪽 칸의 숫자가 그 결정을 검증했다.</figcaption></figure>
+
+<ol class="steps">
+<li><b>바뀌는 규칙과 바뀌지 않는 계산을 가른다</b><p>법령 표기와 기준표는 데이터로 두고 순위 계산과 판정은 코드에 둔다. 표가 개정되면 데이터만 바꾸고 새 규칙은 회귀 시험으로 고정한다. 같은 규칙을 두 언어로 구현해도 <span class="nw">808자리</span> 대조까지 불일치가 <span class="nw">0건</span>이어야 한다.</p></li>
+<li><b>모르면 보류를 출력한다</b><p>빈칸을 그럴듯하게 채우면 오류는 사라지는 대신 보이지 않게 된다. 고문서 <span class="nw">748건</span> 가운데 <span class="nw">179건</span>에 <span class="nw">756자리</span> 빈칸이 있고 후보를 낸 자리는 <span class="nw">373자리</span>(높음 15·중간 31·낮음 327), 나머지 <span class="nw">383자리</span>는 이유 코드를 달고 비워 두었다. 판독을 덮지 않고 근거와 신뢰도만 붙였다.</p></li>
+<li><b>원문이 나가는 경로를 없앤다</b><p>모델을 믿게 설득하는 대신 경로를 지운다. 마스킹·집계·판정이 브라우저 안에서 끝나고 전송 계수기가 나간 바이트를 화면에 적는다. 계산은 코드가, 설명과 초안은 모델이 맡는다.</p></li>
+<li><b>같은 입력이면 같은 답, 검사기도 검사 대상이다</b><p>같은 파일을 두 번 채점해 시각 필드를 뺀 JSON의 해시가 같은지 확인하고 증적은 단계마다 앞 단계 해시를 물게 서명한다. 검사기 자신이 자기 시험 파일에 잡히던 <span class="nw">484건</span>은 <span class="nw">0건</span>으로 만들었다.</p></li>
+</ol>
+
+<h2 id="오늘-아침에도-숫자를-다시-잰다"><span class="num">07</span>오늘 아침에도 숫자를 다시 잰다</h2>
+<p>수치를 슬라이드나 글에 적는 순간, 그 수치는 약속이 된다. 그래서 수치마다 다시 재는 검사를 붙인다. 기록관리 특강 자료에 적어 둔 「검사 <span class="nw">417개</span> 통과」를 같은 명령으로 다시 돌려 보니 <span class="nw">12월 15일</span>에는 <span class="nw">526개</span>, <span class="nw">12월 18일</span> 코드에서는 <span class="nw">527개</span>가 나왔다. 대조기를 새로 만들어 첫 실행에 돌렸더니 526과 417이 어긋나 멈췄다. 슬라이드의 숫자는 그대로인데 코드는 자랐다.</p>
+<p>이 블로그의 글 한 편도 같은 규율로 발행한다. 빌드, 문체(국문 29규칙·영문 15규칙), 상단 브리핑, <span class="nw">390px</span> 넘침, 조판 꼬리 줄, UI 점수의 여섯 관문을 지나야 나온다. 이 글의 수치도 각 절에 적은 날짜에 직접 실행해 확인한 값이다.</p>
+<h2 id="q-그래서-기록관리에서-ai는-어디까지-맡길-수-있나요"><span class="num">08</span>Q. 그래서 기록관리에서 AI는 어디까지 맡길 수 있나요?</h2>
+<p>계산과 판정과 마스킹은 코드가 맡는다. 모델은 그 결과를 설명하거나 초안을 쓰는 자리에서 쓴다. 산수를 모델에 맡기면 틀린 숫자가 그럴듯한 문장에 실려 나오고 판정을 모델에 맡기면 같은 질문에 다른 답이 나온다. 감사 자리에서 설명할 수 없는 결과는 도구로 부르지 않는다.</p>
+<p>남은 것도 분명하다. <span class="nw">12월 19일</span> 기준으로 <span class="nw">43개</span> 채널 가운데 <span class="nw">3곳</span>은 조회 실패였고 <span class="nw">2곳</span>은 기관 차단이었다. 유효 탐지 <span class="nw">2,821건</span>의 상당수는 사람이 판정표로 나눠 봐야 하고 HTTP 429를 &ldquo;우리 회귀&rdquo;로 세는 분류 결함도 남아 있다. 이 목록은 다음 회차의 첫째 줄이 된다.</p>
+<p>「이 기록, 언제까지 보관하나요?」 이제 이 질문에 답할 수 있다. 표기가 116가지여도 같은 질문에 같은 답을 내는 도구가 있다. 도메인이 아키텍처를 정했고 그 아키텍처가 다음 도구의 기본값이 됐다.</p>
+<aside class="callout">
+<div class="callout__label">확인할 수 있는 주소</div>
+<ul>
+<li>43채널 기록 검색 상태판 — https://korea.archives.ai.kr/channels</li>
+<li>보존기간·처분 판정 12도구 — https://archive-bm-tools-web.archives.ai.kr/promo/</li>
+<li><span class="nw">0바이트</span> 마스킹·판정 하네스 — https://kofiu.archives.ai.kr/harness/</li>
+<li>고문서 빈칸 체험실 — https://archive-tools-web.archives.ai.kr/presentation/studio.html</li>
+<li>정적 분석기 NextSAST — https://nextsast.archives.ai.kr/</li>
+</ul>
+</aside>
+<p><em>이 글의 수치는 <span class="nw">2026년 12월 19일</span> 기준으로 직접 실행해 확인한 값이다. <span class="nw">12월 13일</span>·15일·17일·18일에 잰 값은 그 날짜를 밝혔다. 수치는 기능이 바뀌면 달라지므로 인용 전에 링크에서 현재 값을 확인하기를 권한다.</em></p>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#q-기록관리-도메인은-무엇을-하는-곳인가요">Q. 기록관리 도메인은 무엇을 하는 곳인가요?</a></li><li><a href="#q-첫-도구는-무엇이었나요-보존기간과-처분-판정">Q. 첫 도구는 무엇이었나요? — 보존기간과 처분 판정</a></li><li><a href="#q-폐쇄망-pc에서는-ai를-어떻게-쓰나요-0바이트-경계">Q. 폐쇄망 PC에서는 AI를 어떻게 쓰나요? — 0바이트 경계</a></li><li><a href="#q-43개-기관은-어떻게-한-검색으로-묶나요-차단을-세는-게이트웨이">Q. 43개 기관은 어떻게 한 검색으로 묶나요? — 차단을 세는 게이트웨이</a></li><li><a href="#q-239개-저장소는-누가-지키나요-171룰-검사기">Q. 239개 저장소는 누가 지키나요? — 171룰 검사기</a></li><li><a href="#도메인이-아키텍처를-결정한-네-가지-순간">도메인이 아키텍처를 결정한 네 가지 순간</a></li><li><a href="#오늘-아침에도-숫자를-다시-잰다">오늘 아침에도 숫자를 다시 잰다</a></li><li><a href="#q-그래서-기록관리에서-ai는-어디까지-맡길-수-있나요">Q. 그래서 기록관리에서 AI는 어디까지 맡길 수 있나요?</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html&text=「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/seven-tools-field-guide.html"><span>이전 글</span><b>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

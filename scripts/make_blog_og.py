@@ -164,6 +164,14 @@ CARDS = [
          title="Seven Places Where\n'Can I Put This in an AI?'\nGets Answered", size=62,
          sub="42 channels · 52 transactions · 1,396 tests, measured again",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="domain-arch-ko", lang="ko", kicker="도메인 아키텍처 · 11분",
+         title="「이 기록, 언제까지\n보관하나요?」에 답하려다\n239개 저장소", size=64,
+         sub="116가지 표기 · 0바이트 경계 · 43개 기관 · 22,562 → 2,821건",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="domain-arch-en", lang="en", kicker="Domain architecture · 11 min",
+         title="“How Long Must This\nRecord Be Kept?”\nA Domain, 239 Repositories", size=58,
+         sub="116 spellings · zero-byte boundary · 43 institutions · 22,562 to 2,821",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

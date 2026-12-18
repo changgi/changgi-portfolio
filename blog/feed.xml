@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:28:05 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:14:11 +0900</lastBuildDate>
+    <item>
+      <title>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.</description>
+    </item>
     <item>
       <title>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다</title>
       <link>https://changgi.archives.ai.kr/blog/posts/seven-tools-field-guide.html</link>

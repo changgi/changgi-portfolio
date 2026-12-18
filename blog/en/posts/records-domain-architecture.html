@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture — Records & Reasoning</title>
+<meta name="description" content="The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture">
+<meta property="og:description" content="The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/domain-arch-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture">
+<meta name="twitter:description" content="The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/domain-arch-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture", "description": "The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html", "image": "https://changgi.archives.ai.kr/blog/og/domain-arch-en.png", "keywords": "Records Management, Domain Architecture, Zero Leak, MCP, Public AX", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/records-domain-architecture.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture</h1>
+      <p class="article__dek">The Toss Bank Loan article calls its domain “100,000 TPS is less thrilling than 100,000 conditionals.” Records management reads much the same: conditions are harder than throughput. This is a Q&amp;A on how a domain that allows no missing record shaped the tools, from a field question to 239 repositories.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 19, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Records Management</span><span class="tagline">Domain Architecture</span><span class="tagline">Zero Leak</span><span class="tagline">MCP</span><span class="tagline">Public AX</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Why does one question — “how long must this record be kept?” — take 239 repositories to answer?</p>
+      <p class="brief__ans">Records constraints set the architecture: 116 retention spellings became a verdict engine, a no-egress rule a zero-byte boundary, an HTTP 200 block a four-way verdict, and 239 repositories a 171-rule scanner.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Public-sector staff building AI tools for records work</li><li>Developers who want to see how domain constraints become code</li><li>Planners who search across many institutions at once</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#q-what-does-the-records-domain-actually-do"><span class="n">01</span><span>Q. What does the records domain actually do?</span></a></li><li><a href="#q-what-was-the-first-tool-retention-and-disposition"><span class="n">02</span><span>Q. What was the first tool? — retention and disposition</span></a></li><li><a href="#q-how-do-you-use-ai-on-a-closed-network-pc-the-zero-byte-boundary"><span class="n">03</span><span>Q. How do you use AI on a closed-network PC? — the zero-byte boundary</span></a></li><li><a href="#q-how-do-you-put-43-institutions-behind-one-search-a-gateway-that-counts-blocks"><span class="n">04</span><span>Q. How do you put 43 institutions behind one search? — a gateway that counts blocks</span></a></li><li><a href="#q-who-guards-the-239-repositories-a-171-rule-scanner"><span class="n">05</span><span>Q. Who guards the 239 repositories? — a 171-rule scanner</span></a></li><li><a href="#four-moments-when-the-domain-decided-the-architecture"><span class="n">06</span><span>Four moments when the domain decided the architecture</span></a></li><li><a href="#on-a-december-morning-the-numbers-are-measured-again"><span class="n">07</span><span>On a December morning, the numbers are measured again</span></a></li><li><a href="#q-so-how-far-can-ai-be-trusted-in-records-work"><span class="n">08</span><span>Q. So how far can AI be trusted in records work?</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — The life of one record</li><li>L2 — Three boundaries</li><li>L3 — Four domain decisions</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At a records-management workshop this month, an attendee asked the question I hear most: “How long must this record be kept?” The legal disposition table says permanent, semi-permanent, 30 years, 10 years, 5 years, 3 years, 1 year. When I opened the 10,084 rows of that table, the retention values split into 116 different spellings.</p>
+<p>Records management covers everything from the moment a record is created to the day it is destroyed or kept for good. A loan runs up to 40 years from application to repayment; a record runs 5, 10 or 30 years, or permanent, through transfer and appraisal. Throughput is not the hard part here. One missing record or one misread spelling is an error.</p>
+<p>The Toss Bank Loan article describes its domain as “100,000 TPS is less thrilling than 100,000 conditionals.” Records management reads much the same: the hard part is not 100,000 transactions per second but 116 ways to write a retention period. A rate divides by conditions; a retention period divides by spelling, start date and the day a rule takes effect.</p>
+<p>This piece is a Q&amp;A about where the tools I built for this domain started and where they landed. My day job is planning and running records-management training at the National Archives of Korea. I did not join as a developer. Every workshop produced questions, and every question sent me back through the statutes. I started writing the answers as code, and the repositories grew to 239. Five of them carry this story.</p>
+<h2 id="q-what-does-the-records-domain-actually-do"><span class="num">01</span>Q. What does the records domain actually do?</h2>
+<p>A record is created or received, filed, assigned a retention period, transferred after 5, 10 or 30 years, and then appraised into one of three endings: destroyed, transferred permanent archive, or held. Records management attaches a rule to every step and makes the rule produce the same answer for anyone who asks.</p>
+<p>Three things separate it from other domains.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>What it looks like in records work</th>
+<th>What the system must do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conditions beat throughput</td>
+<td>116 retention spellings · 10,084 table rows · 6,338 statutes</td>
+<td>Read spellings as data, turn articles into rules</td>
+</tr>
+<tr>
+<td>The horizon is long</td>
+<td>5, 10, 30 years, permanent. A rule set today is cited in a disposal review 30 years from now</td>
+<td>Split changing rules from unchanging calculation</td>
+</tr>
+<tr>
+<td>Errors do not arrive as errors</td>
+<td>An institutional block returns HTTP 200, and a plausible gap-fill looks like an answer</td>
+<td>Make “cannot confirm” a first-class output</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Those three lines also map the sections below.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: the life of one record. Five stages — creation, filing (1,329 unit tasks), retention (116 spellings), transfer (after 5, 10 or 30 years), appraisal — lead to three endings: destroy, transfer, hold.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">The life of one record — from creation to appraisal, three endings</text>
+
+  <rect x="26" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="38" y="78" font-size="10" letter-spacing="1" fill="#b45309">01</text>
+  <text x="38" y="104" font-size="14" font-weight="700" fill="#0f172a">Creation</text>
+  <text x="38" y="128" font-size="11" fill="#475569">made or received</text>
+
+  <rect x="197" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="209" y="78" font-size="10" letter-spacing="1" fill="#b45309">02</text>
+  <text x="209" y="104" font-size="14" font-weight="700" fill="#0f172a">Filing</text>
+  <text x="209" y="128" font-size="11" fill="#475569">1,329 unit tasks</text>
+
+  <rect x="368" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="380" y="78" font-size="10" letter-spacing="1" fill="#b45309">03</text>
+  <text x="380" y="104" font-size="14" font-weight="700" fill="#0f172a">Retention</text>
+  <text x="380" y="128" font-size="11" fill="#475569">116 spellings</text>
+
+  <rect x="539" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="551" y="78" font-size="10" letter-spacing="1" fill="#b45309">04</text>
+  <text x="551" y="104" font-size="14" font-weight="700" fill="#0f172a">Transfer</text>
+  <text x="551" y="128" font-size="11" fill="#475569">after 5–30 years</text>
+
+  <rect x="710" y="56" width="158" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="722" y="78" font-size="10" letter-spacing="1" fill="#b45309">05</text>
+  <text x="722" y="104" font-size="14" font-weight="700" fill="#0f172a">Appraisal</text>
+  <text x="722" y="128" font-size="10.5" fill="#475569">destroy · transfer · hold</text>
+
+  <path d="M186 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M357 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M528 95 l8 5 -8 5z" fill="#b45309"/>
+  <path d="M699 95 l8 5 -8 5z" fill="#b45309"/>
+
+  <defs>
+    <marker id="ar-en-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <path d="M789 144 V178 H515 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar-en-1)"/>
+  <path d="M661 178 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar-en-1)"/>
+  <path d="M807 178 V206" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#ar-en-1)"/>
+
+  <rect x="450" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="464" y="240" font-size="13.5" font-weight="700" fill="#0f172a">Destroy</text>
+  <text x="464" y="262" font-size="10.5" fill="#475569">retention expired</text>
+
+  <rect x="596" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="610" y="240" font-size="13.5" font-weight="700" fill="#0f172a">Transfer</text>
+  <text x="610" y="262" font-size="10.5" fill="#475569">permanent archive</text>
+
+  <rect x="742" y="210" width="130" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="756" y="240" font-size="13.5" font-weight="700" fill="#0f172a">Hold</text>
+  <text x="756" y="262" font-size="10.5" fill="#475569">cannot decide yet</text>
+
+  <rect x="26" y="292" width="842" height="84" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="318" font-size="11.5" fill="#c9d5e1">A verdict has three endings: transfer, destroy, hold. A hold is a formal answer, not a failure.</text>
+  <text x="44" y="344" font-size="11" fill="#c9d5e1">Keep the spellings as data and the calculation as code. Same input, same verdict.</text>
+  <text x="44" y="364" font-size="10.5" fill="#7d8da3">10,084 catalog rows · 6,338 statutes · 116 retention spellings · 1,329 unit tasks</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. A record passes five stages and ends at appraisal. The third box, retention, is where the table splits into 116 spellings; hold is the third verdict.</figcaption></figure>
+
+<h2 id="q-what-was-the-first-tool-retention-and-disposition"><span class="num">02</span>Q. What was the first tool? — retention and disposition</h2>
+<p>The first question was “Can this unit task be destroyed yet?” It is the most common question in the classroom and the place where answers go wrong most often.</p>
+<p>The statutory disposition catalogue holds 10,084 rows drawn from 6,338 statutes, with 51 legal minimum standards across 28 statutes. Copying the table is easy. The verdict is hard because the spelling never comes as one thing. Permanent and semi-permanent are not numbers. Between 30 years and 5 years sit months, days and hours, and “one year or more” and “less than one year” are different cells. A parser had to put 116 spellings on one scale first.</p>
+<div class="code"><div class="code__bar"><span class="fname">archive-bm-tools/mcp/lib/rules.js (excerpt, keys translated)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>// Put retention periods on one scale — permanent &gt; semi &gt; years &gt; months &gt; days &gt; hours
+export const RANK = { permanent: 1e6, semi: 1e5, '30y': 30, '20y': 20, '10y': 10, '5y': 5, '3y': 3, '2y': 2, '1y': 1 };
+
+export function rankOf(period) {
+  const raw = String(period ?? '').replace(/\s+/g, '');
+  const p = raw.replace(/or more|within|at most|about|up to/g, '');
+  if (/^permanent/.test(p)) return RANK.permanent;
+  if (/^semi/.test(p)) return RANK.semi;
+  const under = /less than/.test(raw) ? 0.1 : 0;       // &quot;less than 1y&quot; is shorter than 1y
+  const m = p.match(/^(\d{1,3})y/);
+  if (m) return Math.max(0, (RANK[`${m[1]}y`] ?? Number(m[1])) - under);
+  // months, days and hours drop onto the same scale … unreadable returns null, not 0
+  return null;
+}
+</code></pre></div>
+<p>The first ranking gave permanent a 9, semi-permanent an 8 and 30 years a 7. On that scale a 40-year or 25-year period sorted above permanent, and six months ranked longer than one year. The fix was to keep years as their own number and place permanent and semi-permanent above them. An unreadable value returns <code>null</code>, not 0. Replacing an unknown with a default makes the verdict quietly wrong.</p>
+<p>The verdict has three branches: transfer, destroy, hold. A hold carries a reason: “below the legal minimum”, “could not read the period”, or “no statutory minimum — the institution decides”. For permanent records the clock starts at the end year plus 11 under the supplementary provisions of Article 17①; where the 2027-04-14 amendment must be awaited, the engine does not calculate and leaves a row marked “hold — awaiting amended enforcement decree”.</p>
+<p>The engine ships as 12 tools: lookup, disposal verdict, statutory basis check, batch verdict for up to 50 rows, a disposal schedule simulator, search over 1,329 unit tasks, and the three appraisal documents — agenda, resolution and notice. A verdict has to reach a document before a records officer can use it.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Re-run on December 13. Boundary cases 35/35, batch 183/183, a 50-row batch at p50 <span class="nw">0.369 ms</span> and p95 <span class="nw">0.828 ms</span> over 200 runs. The same input produced the same hash for CSV and <code>.doc</code> across six builds. One row out of 10,084 could not be read: its period cell said “1945”.</p>
+</aside>
+<h2 id="q-how-do-you-use-ai-on-a-closed-network-pc-the-zero-byte-boundary"><span class="num">03</span>Q. How do you use AI on a closed-network PC? — the zero-byte boundary</h2>
+<p>The second question is “Can I paste this spreadsheet into an AI?” I wrote about it on December 12, and it arrives even more often in records work. Here the spreadsheet carries resident registration numbers and names rather than transaction lines.</p>
+<p>The spine of the answer is the same: do not paste; make pasting unnecessary. The original file never leaves the browser. Masking, an alias code for the same person and the same account, analysis and the verdict all finish inside the page. The mapping table stays local, and restoration also runs in the browser. A meter wrapped around <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code> shows the byte count on screen. Instead of claiming that no request was made, the page shows the number 0 bytes.</p>
+<p>Analysis was built as an FIU work harness: 63 articles from seven financial statutes, rules R1–R13 for suspicious-transaction patterns, and four agency presets. Six agencies’ synthetic 52 transactions become 23 alerts in 0.31 seconds; 20,000 synthetic transactions yield 231 alerts in 1.3 seconds. The browser engine and the Python CLI agree on all 231 findings out of 20,000, and the boundary suite of 588 checks passed after the regex and date rules were synchronised.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-19/kofiu-tests-1219.png" alt="Terminal capture: a kofiu-harness integration test run on December 19, 2026 at 07:06. Over 50,000 synthetic transactions, detection takes 4.13 s and produces 6,149 alerts, the total is 5.41 s (9,234 per second), and the run ends with all 527 checks passing." width="820" height="259" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The 527-check integration suite passed again on the morning of December 19. Over 50,000 synthetic transactions it produced 6,149 alerts in 5.41 seconds.</figcaption></figure>
+
+<p>Masking that chases only recall ruins precision. In an evaluation over 300 synthetic documents and 1,961 cells, run in 0.05 seconds, masking <span class="nw">100%</span> of account numbers also erased 227 business registration numbers and agency phone numbers, while 73 account numbers without separators and 65 names that appeared only inside notes stayed visible. So the masking rules state what they do not mask as clearly as what they mask. Corporate names, dates and amounts stay. Mask those and the analysis has nothing left.</p>
+<h2 id="q-how-do-you-put-43-institutions-behind-one-search-a-gateway-that-counts-blocks"><span class="num">04</span>Q. How do you put 43 institutions behind one search? — a gateway that counts blocks</h2>
+<p>The third question came from the other side: “Can we search all 43 archives and libraries at once?” Eight countries, 43 channels — 20 domestic, 21 overseas, 2 of our own — behind a single door. Formats differ, responses are slow, and above all they block.</p>
+<p>The hardest case is a block that comes back as success. The day the National Institute of Korean History’s database began blocking automated requests with a WAF, the response code was 200 and the body stopped at 1,751 bytes. The HTTP client reported a truncated response, and our code almost read it as zero results. So the verdict became four-way: a result page, a confirmed zero from the institution, a WAF block, and cannot determine. “No results” and “we were blocked” now land in different cells.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-19/channels-1219.png" alt="Live screen: the channel status board. Measured at 07:03 on December 19, 2026: 42 channels measured, 37 OK, 0 linked-with-zero-results, 3 lookup failures, 2 blocked by the institution, 1 in-house, 0 unmeasured. The type summary shows 42 measured at an average of 2.2 seconds and says blocks and failures are counted separately from zero results and never bypassed." width="820" height="480" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The status board at <span class="nw">07:03</span> on December 19. 42 of 43 channels were measured; 2 institutional blocks and 3 lookup failures are counted apart from zero results.</figcaption></figure>
+
+<p>The gateway holds four devices: an allowlist so that only the 43 registered channels can be called, per-source timeboxes of 12 and 9 seconds, a six-hour cache for the same query, and a limit of 60 requests a minute. A CSV that expands when decompressed meets a <span class="nw">1 MB</span> cap and a 400. Blocks are not bypassed. No browser-like user agent and no proxy: the page says “blocked by the institution’s WAF” and points to an alternative route.</p>
+<p>Re-running the 180-case golden suite across November and December gave 156 passes, 7 institutional blocks, 13 warnings and 5 errors. All five errors were HTTP 429 from the U.S. NARA. The status board on the same server labels that failure “temporarily unavailable, not zero”, while the tool counted those 15 bytes as our regression. That classifier defect is still on the unfinished list.</p>
+<h2 id="q-who-guards-the-239-repositories-a-171-rule-scanner"><span class="num">05</span>Q. Who guards the 239 repositories? — a 171-rule scanner</h2>
+<p>“Who scans the 239 repositories I made?” I pointed my static analyzer <code>nextsast</code> at all 239 of my GitHub repositories in one run: 12,374 files, 171 rules (135 Ultra). It returned 22,562 findings.</p>
+<p>A number that size invites editing code. I opened the scanner first. One rule firing in 232 of 239 repositories is catching a common string. Five defects did most of it: <code>DES\s*\(</code> matched inside <code>includes(</code>, <code>z-index:2147483000</code> looked like an account number, and the correct secret-hiding pattern <code>${{ secrets.X }}</code> was reported as a leak.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th style="text-align: right;">Total</th>
+<th>What stayed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First pass (12-17)</td>
+<td style="text-align: right;">22,562</td>
+<td>CRITICAL 3,564</td>
+</tr>
+<tr>
+<td>Five false-positive fixes</td>
+<td style="text-align: right;">13,753</td>
+<td>confirmed false positives 6,932 → 137; real findings 70 → 71</td>
+</tr>
+<tr>
+<td>Second cleanup</td>
+<td style="text-align: right;">3,620</td>
+<td><code>KR-GOV-KISA-4-03-ASSERT</code> 6,327 → 94; only 66 of 171 L1 rules were running</td>
+</tr>
+<tr>
+<td>Third pass</td>
+<td style="text-align: right;">2,937</td>
+<td>CRITICAL 355</td>
+</tr>
+<tr>
+<td>171-rule switch</td>
+<td style="text-align: right;">3,683</td>
+<td>more rules, more findings</td>
+</tr>
+<tr>
+<td>Self-detection and verdict table</td>
+<td style="text-align: right;">2,856</td>
+<td>self-detections 484 → 0; CRITICAL 201</td>
+</tr>
+<tr>
+<td>Rescan of five changed repos (12-18 <span class="nw">20:10</span>)</td>
+<td style="text-align: right;">2,821</td>
+<td>CRITICAL 186</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>What fell was noise; what mattered stayed. Confirmed false positives fell from 6,932 to 137 while real findings moved from 70 to 71. The average repository risk score rose from 3.5 to 9.8 with the code unchanged: false positives had been inflating the risk. The 63 regression tests lock each defect as a pair — zero false positives and the true vulnerability still detected — and the full suite of 1,398 tests passed.</p>
+<h2 id="four-moments-when-the-domain-decided-the-architecture"><span class="num">06</span>Four moments when the domain decided the architecture</h2>
+<p>Looking back, the architecture was set by the domain’s constraints more than by any technology choice. Four moments.</p>
+<ol class="steps">
+<li><b>Split changing rules from unchanging calculation</b><p>Statute spellings and the catalog live as data; ranking and verdicts live as code. When the table is amended, the data changes and a regression test pins the new rule. Two implementations in two languages were compared across 808 positions with zero mismatches.</p></li>
+<li><b>Print a hold when you do not know</b><p>A plausible gap-fill hides the error instead of removing it. In a 748-document corpus, 179 documents hold 756 lacuna positions. Candidates were offered at 373 (15 high, 31 medium, 327 low); 383 carry a reason code and stay blank.</p></li>
+<li><b>Remove the path out</b><p>Masking, aggregation and verdicts run inside the browser, and an egress meter shows the bytes that left. Code does the calculation; the model writes explanations and drafts.</p></li>
+<li><b>Same input, same answer; the scanner is also a scan target</b><p>Score the same file twice and compare the JSON hash with the timestamp field removed; chain each evidence step to the previous hash and sign it. The 484 self-detections in my own scanner went to zero after the verdict table was fixed.</p></li>
+</ol>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 442" role="img" aria-label="Diagram: domain constraints decide the architecture. 116 retention spellings became a spelling parser and verdict engine, proven by bounds 35/35 and batch 183/183. The no-egress rule became a zero-byte browser boundary, proven by 0 bytes out and 20,000 rows in 1.3 s. Blocks from 43 institutions became one gateway with a four-way verdict, proven by golden 180 and a 42/43 live measurement. My 239 repositories led to testing the scanner first, and findings fell from 22,562 to 2,821.">
+  <rect x="0" y="0" width="900" height="442" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Domain constraints decide the architecture — four constraints, four proofs</text>
+  <text x="40" y="62" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#b45309">DOMAIN CONSTRAINT</text>
+  <text x="332" y="62" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#b45309">ARCHITECTURE DECISION</text>
+  <text x="652" y="62" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#b45309">MEASURED PROOF</text>
+
+  <rect x="26" y="72" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="99" font-size="12.5" font-weight="700" fill="#0f172a">116 retention spellings</text>
+  <text x="40" y="121" font-size="10.5" fill="#475569">6,338 statutes · 51 minimum standards</text>
+  <rect x="318" y="72" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="99" font-size="12.5" font-weight="700" fill="#0f172a">Spelling parser + verdict engine</text>
+  <text x="332" y="121" font-size="10.5" fill="#475569">start date · switches · 6 hold reasons</text>
+  <rect x="638" y="72" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="99" font-size="12.5" font-weight="700" fill="#0f172a">Bounds 35/35 · batch 183/183</text>
+  <text x="652" y="121" font-size="10.5" fill="#475569">50 rows p50 0.369 ms</text>
+  <path d="M303 103 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 103 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="156" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="183" font-size="12.5" font-weight="700" fill="#0f172a">Originals cannot leave the network</text>
+  <text x="40" y="205" font-size="10.5" fill="#475569">closed network · PII egress ban</text>
+  <rect x="318" y="156" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="183" font-size="12.5" font-weight="700" fill="#0f172a">Zero-byte boundary in the browser</text>
+  <text x="332" y="205" font-size="10.5" fill="#475569">masking · alias codes · egress meter</text>
+  <rect x="638" y="156" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="183" font-size="12.5" font-weight="700" fill="#0f172a">0 bytes out</text>
+  <text x="652" y="205" font-size="10.5" fill="#475569">20,000 rows in 1.3 s · 231 alerts</text>
+  <path d="M303 187 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 187 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="240" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="267" font-size="12.5" font-weight="700" fill="#0f172a">43 institutions, a block returns 200</text>
+  <text x="40" y="289" font-size="10.5" fill="#475569">8 countries · 20 home · 21 abroad · 2 own</text>
+  <rect x="318" y="240" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="267" font-size="12.5" font-weight="700" fill="#0f172a">One gateway + four-way verdict</text>
+  <text x="332" y="289" font-size="10.5" fill="#475569">allowlist · timebox · cache · 60 per min</text>
+  <rect x="638" y="240" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="267" font-size="12.5" font-weight="700" fill="#0f172a">Golden 180 · 42/43 today</text>
+  <text x="652" y="289" font-size="10.5" fill="#475569">37 ok · 3 lookup failures · 2 blocked</text>
+  <path d="M303 271 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 271 l10 5 -10 5z" fill="#b45309"/>
+
+  <rect x="26" y="324" width="272" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="351" font-size="12.5" font-weight="700" fill="#0f172a">My own 239 repositories</text>
+  <text x="40" y="373" font-size="10.5" fill="#475569">12,374 files · 171 rules</text>
+  <rect x="318" y="324" width="300" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="332" y="351" font-size="12.5" font-weight="700" fill="#0f172a">Test the scanner before the code</text>
+  <text x="332" y="373" font-size="10.5" fill="#475569">false-positive verdict table · 63 regression tests</text>
+  <rect x="638" y="324" width="236" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="652" y="351" font-size="12.5" font-weight="700" fill="#0f172a">22,562 → 2,821 findings</text>
+  <text x="652" y="373" font-size="10.5" fill="#475569">false positives 6,932 → 137 · CRITICAL 186</text>
+  <path d="M303 355 l10 5 -10 5z" fill="#b45309"/>
+  <path d="M623 355 l10 5 -10 5z" fill="#b45309"/>
+
+  <text x="26" y="423" font-size="10.5" fill="#64748b">A constraint yields a decision; a number tests it. All four rows were measured in December 2026.</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The left column’s constraints produced the decisions in the middle, and the numbers on the right tested them.</figcaption></figure>
+
+<h2 id="on-a-december-morning-the-numbers-are-measured-again"><span class="num">07</span>On a December morning, the numbers are measured again</h2>
+<p>Once a number goes on a slide or into a post, it becomes a promise. So a check runs behind it. Running the same command on the “417 checks pass” in a training deck returned 526 on December 15 and 527 on the December 18 code. A new comparison script stopped on its first run because 526 and 417 disagreed. The slide had stayed the same while the code had grown.</p>
+<p>Each post on this blog passes the same gates: build, style (29 Korean and 15 English rules), the brief box, overflow at <span class="nw">390 px</span>, typesetting tail lines, and a UI score. The numbers in this piece were measured directly on the dates named in each section.</p>
+<h2 id="q-so-how-far-can-ai-be-trusted-in-records-work"><span class="num">08</span>Q. So how far can AI be trusted in records work?</h2>
+<p>Code owns calculation, verdicts and masking. The model writes the explanation of a result or a first draft. Ask a model for arithmetic and a wrong number arrives inside a plausible sentence; ask it for a verdict and the same question gets different answers. A result that cannot be explained in an audit is not a tool.</p>
+<p>Plenty is still open. On December 19, 3 of the 43 channels failed to respond and 2 were blocked by their institutions. Many of the 2,821 valid findings need human triage, and the classifier still calls HTTP 429 our regression. That list becomes the first line of the next session.</p>
+<p>“How long must this record be kept?” The question now has an answer. Even with 116 spellings, a tool gives the same answer to the same question. The domain decided the architecture, and that architecture became the default for the next tool.</p>
+<aside class="callout">
+<div class="callout__label">Where to check</div>
+<ul>
+<li>43-channel records search and status board — https://korea.archives.ai.kr/channels</li>
+<li>12 tools for retention and disposition — https://archive-bm-tools-web.archives.ai.kr/promo/</li>
+<li>Zero-byte masking and analysis harness — https://kofiu.archives.ai.kr/harness/</li>
+<li>Classical-document lacuna explorer — https://archive-tools-web.archives.ai.kr/presentation/studio.html</li>
+<li>NextSAST static analyzer — https://nextsast.archives.ai.kr/</li>
+</ul>
+</aside>
+<p><em>Numbers in this piece were measured directly as of December 19, 2026; measurements from December 13, 15, 17 and 18 keep their date. Values change with the code, so check the live links before quoting.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#q-what-does-the-records-domain-actually-do">Q. What does the records domain actually do?</a></li><li><a href="#q-what-was-the-first-tool-retention-and-disposition">Q. What was the first tool? — retention and disposition</a></li><li><a href="#q-how-do-you-use-ai-on-a-closed-network-pc-the-zero-byte-boundary">Q. How do you use AI on a closed-network PC? — the zero-byte boundary</a></li><li><a href="#q-how-do-you-put-43-institutions-behind-one-search-a-gateway-that-counts-blocks">Q. How do you put 43 institutions behind one search? — a gateway that counts blocks</a></li><li><a href="#q-who-guards-the-239-repositories-a-171-rule-scanner">Q. Who guards the 239 repositories? — a 171-rule scanner</a></li><li><a href="#four-moments-when-the-domain-decided-the-architecture">Four moments when the domain decided the architecture</a></li><li><a href="#on-a-december-morning-the-numbers-are-measured-again">On a December morning, the numbers are measured again</a></li><li><a href="#q-so-how-far-can-ai-be-trusted-in-records-work">Q. So how far can AI be trusted in records work?</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html&text=“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/seven-tools-field-guide.html"><span>Previous</span><b>Seven Places Where &quot;Can I Put This in an AI?&quot; Gets Answered</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

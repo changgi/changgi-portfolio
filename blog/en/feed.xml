@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:28:05 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:14:11 +0900</lastBuildDate>
+    <item>
+      <title>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.</description>
+    </item>
     <item>
       <title>Seven Places Where &quot;Can I Put This in an AI?&quot; Gets Answered</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/seven-tools-field-guide.html</link>
