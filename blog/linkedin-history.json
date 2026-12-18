@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18T10:25:14+09:00",
+  "updated": "2026-12-19T07:21:48+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -177,6 +177,17 @@
       "posted_at": "2026-12-18T10:25:14+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539500656248909824/",
       "chars": 1071
+    },
+    {
+      "slug": "records-domain-architecture",
+      "title": "“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html",
+      "file": "blog/linkedin/records-domain-architecture.md",
+      "status": "posted",
+      "generated_at": "2026-12-19T07:16:49+09:00",
+      "posted_at": "2026-12-19T07:21:48+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539816273048879104/",
+      "chars": 1348
     }
   ]
 }
