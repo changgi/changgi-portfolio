@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 18 Dec 2026 08:55:32 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:02:09 +0900</lastBuildDate>
     <item>
       <title>My Scanner Flagged 22,562 Findings in My Own Repos. I Fixed the Scanner First.</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</link>

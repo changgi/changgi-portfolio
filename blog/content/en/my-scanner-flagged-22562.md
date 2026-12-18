@@ -213,7 +213,7 @@ PATTERN = r"eval\s*\("                # nextsast:ignore KR-GOV-KISA-1-02-CODE-00
 <figcaption>276 regression tests, each pairing zero false positives with the real vulnerable sample still being caught. Run again today at the fourth-round commit.</figcaption>
 </figure>
 
-Each regression test bundles two claims about one defect. Normal code in, zero findings out. The vulnerable sample for the same rule, still caught. Four severity tests joined in the fifth round for 280, and the full suite passes 1,396 tests.
+Each regression test bundles two claims about one defect. Normal code in, zero findings out. The vulnerable sample for the same rule, still caught. Four severity tests joined in the fifth round for 280, and the full suite stood at 1,396 passing tests in the sixth round.
 
 <figure>
 <svg viewBox="0 0 900 340" role="img" aria-label="Diagram: totals across six rescans of the same 239 repositories. First pass 22,562 findings, first patch 13,753, second 3,620, third 2,937, 171-rule baseline 3,683, sixth round 2,856. Bar length follows the count, and only the rule-set change rises.">
@@ -264,7 +264,7 @@ Untriaged findings fell from 788 to 30. Each verdict now stores its evidence as 
 - Sixth round: 2,856 findings (CRITICAL 201, HIGH 1,736, MEDIUM 312, LOW 394, INFO 213)
 - Confirmed false positives 6,932 to 137, real 70 to 71, needs-review 527 to 481
 - Average risk score 3.5 to 61.6; 61 repositories down, 178 level, 0 up
-- Regression tests 276 at the fourth-round commit, rerun today; full suite 1,396 passing
+- Regression tests 276 at the fourth-round commit, rerun today; full suite 1,396 passing at the sixth round
 - Clone and scan time 853 seconds on the first pass, 586 on the sixth
 
 Some values stay uncertain. The 66-rule baseline ran at 14:33 and the final 171-rule run later that evening, so commits landed in between and the 66-rule side carries about 20 findings of drift. Only the five-repository pilot, measured on one clone, compares the two rule sets exactly.
