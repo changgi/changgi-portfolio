@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보처리방침 — Korea Archive 43 (Chrome 확장프로그램)</title>
-<meta name="description" content="Korea Archive 43의 개인정보처리방침. 수집하는 개인정보 0건, 확장이 보내는 외부 전송 0바이트, 제3자 제공 0건 — 선택 텍스트와 검색어는 브라우저 안에서만 처리됩니다. 국문·영문 전문.">
+<meta name="description" content="Korea Archive 43의 개인정보처리방침. 수집하는 개인정보 0건, 검색어·인용 외부 전송 0바이트 — 선택 텍스트와 검색어는 브라우저 안에서만 처리되고, Pro 라이선스 검증만 Polar API(api.polar.sh)로 이뤄집니다. 국문·영문 전문.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/korea-archive-43/privacy.html">
 <link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/korea-archive-43/privacy.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Korea Archive 43">
 <meta property="og:title" content="개인정보처리방침 — Korea Archive 43">
-<meta property="og:description" content="수집 0건 · 확장이 보내는 외부 전송 0바이트 · 제3자 제공 0건. 선택한 텍스트와 검색어는 브라우저 안에서만 처리됩니다. Chrome Web Store 제출용 방침(국문·영문).">
+<meta property="og:description" content="수집 0건 · 검색어·인용 외부 전송 0바이트 · 제3자 제공·판매 0건. 선택한 텍스트와 검색어는 브라우저 안에서만 처리되고 Pro 라이선스 검증만 Polar API로 이뤄집니다. Chrome Web Store 제출용 방침(국문·영문).">
 <meta property="og:url" content="https://changgi.archives.ai.kr/korea-archive-43/privacy.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -47,13 +47,13 @@
 <main id="main">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.0.0</p>
-      <h1>브라우저 밖으로 보내는<br>데이터는 없습니다</h1>
-      <p class="meta">시행일 <b>2026년 12월 19일</b> · 버전 <b>1.0.0</b> · 최종 개정 <b>2026년 12월 19일</b></p>
+      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.1.0</p>
+      <h1>검색어와 인용은<br>브라우저 밖으로 나가지 않습니다</h1>
+      <p class="meta">시행일 <b>2026년 12월 19일</b> · 버전 <b>1.1.0</b> · 최종 개정 <b>2026년 12월 19일</b></p>
       <ul class="kpi">
         <li><b>0</b><span>수집하는 개인정보</span></li>
-        <li><b>0 B</b><span>확장이 보내는 외부 전송</span></li>
-        <li><b>0</b><span>제3자 제공·판매</span></li>
+        <li><b>1곳</b><span>외부 통신 — Polar 라이선스 API (Pro 시)</span></li>
+        <li><b>0 B</b><span>검색어·인용 외부 전송</span></li>
       </ul>
 
       <nav class="toc" aria-label="목차">
@@ -85,6 +85,7 @@
       <section class="sec" id="p2">
         <h2>2. 수집·이용하는 개인정보</h2>
         <p><strong>없습니다.</strong> 확장프로그램은 계정, 이름, 이메일, 위치, 방문 기록, 웹페이지 내용 등 어떤 개인정보도 수집·전송하지 않습니다.</p>
+        <p>다만 사용자가 Pro 라이선스 키를 직접 입력해 활성화할 때에 한해, 라이선스 확인을 위해 <strong>라이선스 키(<code>KA43-XXXX-XXXX-XXXX</code>)·기기 라벨(예: “Korea Archive 43 · Chrome (Linux)”)·활성화 ID·organization/benefit ID</strong>가 Polar.sh 라이선스 API(<code>https://api.polar.sh</code>)로 전송됩니다. 검색어·선택한 텍스트·인용 내용은 이때도 전송되지 않습니다. 결제와 카드 정보는 Polar.sh에서 처리하며, 확장프로그램은 결제 정보를 받지 않습니다.</p>
         <p>웹페이지에서 드래그한 텍스트는 사용자가 우클릭 메뉴의 <strong>「Korea Archive 43에서 검색」</strong>을 눌렀을 때만 크롬이 확장프로그램에 전달하며, 사이드패널에 검색어를 넘기는 동안 <code>chrome.storage.session</code>(메모리)에만 잠시 머뭅니다.</p>
       </section>
 
@@ -97,7 +98,9 @@
             </thead>
             <tbody>
               <tr><td>설정</td><td>표시 언어, 검색 범위(전체·국내·국외·자체), 선택한 기록관, 마지막 검색어</td><td><code>chrome.storage.local</code> · 사용자가 지우거나 확장을 제거할 때까지</td></tr>
-              <tr><td>최근 검색</td><td>검색어·선택 채널·범위·시각 (최대 10건)</td><td><code>chrome.storage.local</code> · 패널의 「최근 검색 → 지우기」 또는 확장 제거 시 삭제</td></tr>
+              <tr><td>최근 검색</td><td>검색어·선택 채널·범위·시각 (Free 최대 5건 · Pro 최대 50건)</td><td><code>chrome.storage.local</code> · 패널의 「최근 검색 → 지우기」 또는 확장 제거 시 삭제</td></tr>
+              <tr><td>저장 프리셋</td><td>사용자가 저장한 검색 조건(이름·검색어·선택 채널) (Free 최대 2개 · Pro 최대 200개)</td><td><code>chrome.storage.local</code> · 「×」로 삭제 또는 확장 제거 시 삭제</td></tr>
+              <tr><td>라이선스 정보 (Pro)</td><td>라이선스 키, 마지막 확인 시각, 기기 활성화 ID·라벨, 활성 기기 수</td><td><code>chrome.storage.local</code> · 「이 기기에서 비활성화」 또는 확장 제거 시 삭제</td></tr>
               <tr><td>컨텍스트 메뉴 전달값</td><td>우클릭한 선택 텍스트</td><td><code>chrome.storage.session</code>(메모리 전용) · 브라우저 종료 시 자동 삭제</td></tr>
             </tbody>
           </table>
@@ -108,9 +111,10 @@
       <section class="sec" id="p4">
         <h2>4. 네트워크 통신과 원격 코드</h2>
         <ul class="bullets">
-          <li>확장프로그램은 어떤 서버와도 통신하지 않습니다(<code>fetch</code>·<code>XMLHttpRequest</code>·<code>WebSocket</code> 없음, 텔레메트리·분석·광고 없음).</li>
+          <li>검색·로컬 필터·인용·보존기간 조회·대량 내보내기·리포트 생성은 모두 <strong>브라우저 안에서</strong> 실행되며 서버와 통신하지 않습니다(텔레메트리·분석·광고 없음).</li>
+          <li>확장프로그램이 스스로 보내는 외부 요청은 <strong>Pro 라이선스 검증 한 곳뿐</strong>입니다: <code>https://api.polar.sh/v1/customer-portal/license-keys/{activate,validate,deactivate}</code>. 24시간마다 재확인하며, 서버에 닿지 않으면 마지막 확인 기준 7일까지 Pro를 유지합니다. 요청 본문에는 라이선스 키·기기 라벨·활성화 ID·organization/benefit ID만 담고, 쿠키·리퍼러는 보내지 않습니다(<code>credentials: omit</code>, <code>referrerPolicy: no-referrer</code>).</li>
           <li>사용자가 [찾기]를 누르면 크롬이 새 탭에서 <code>korea.archives.ai.kr</code>의 검색 페이지를 엽니다. 이는 사용자가 직접 여는 일반 웹 방문이며, 확장프로그램이 데이터를 전송하는 것이 아닙니다. 방문한 페이지에는 해당 사이트의 개인정보처리방침이 적용됩니다.</li>
-          <li>보존기간·법령 바로가기(<code>archive-bm-tools-web.archives.ai.kr</code>)도 사용자가 링크를 눌렀을 때만 새 탭으로 열립니다.</li>
+          <li>보존기간·법령 바로가기(<code>archive-bm-tools-web.archives.ai.kr</code>)와 패널·팝업 하단의 「다른 도구」 링크도 사용자가 눌렀을 때만 새 탭으로 열립니다.</li>
           <li>원격에서 내려받는 코드가 없습니다. 43개 기록관 카탈로그와 법령 퀵 레퍼런스는 설치 패키지에 내장된 데이터입니다. CSP는 <code>script-src 'self'</code>입니다.</li>
         </ul>
       </section>
@@ -125,16 +129,17 @@
             <tbody>
               <tr><td><code>contextMenus</code></td><td>텍스트를 선택했을 때 우클릭 메뉴에 「Korea Archive 43에서 검색」을 추가하기 위해</td></tr>
               <tr><td><code>sidePanel</code></td><td>페이지 옆 사이드패널에 검색·인용·보존기간 화면을 표시하기 위해</td></tr>
-              <tr><td><code>storage</code></td><td>언어·선택 채널·최근 검색(최대 10건)을 이 기기에만 보관하기 위해</td></tr>
+              <tr><td><code>storage</code></td><td>언어·선택 채널·최근 검색·저장 프리셋·라이선스 정보를 이 기기에만 보관하기 위해</td></tr>
+              <tr><td><code>https://api.polar.sh/*</code><br>(호스트 권한)</td><td>Pro 라이선스 키 활성화·검증·비활성화 때만 Polar 라이선스 API에 접속하기 위해. 다른 사이트에는 접근하지 않습니다.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>호스트 권한(<code>host_permissions</code>)을 요청하지 않으므로 <strong>어떤 웹페이지에도 스크립트를 주입하거나 페이지 내용을 읽지 않습니다.</strong> <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code> 권한도 요청하지 않습니다. 복사 버튼은 사용자가 누를 때 브라우저의 클립보드 쓰기 기능만 사용합니다.</p>
+        <p><code>api.polar.sh</code> 외에는 호스트 권한을 요청하지 않으며, <code>content_scripts</code>를 등록하지 않으므로 <strong>어떤 웹페이지에도 스크립트를 주입하거나 페이지 내용을 읽지 않습니다.</strong> <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code> 권한도 요청하지 않습니다. 복사 버튼은 사용자가 누를 때 브라우저의 클립보드 쓰기 기능만 사용합니다.</p>
       </section>
 
       <section class="sec" id="p6">
         <h2>6. 제3자 제공·판매</h2>
-        <p>제공하거나 판매하는 데이터가 없습니다. 광고·추적 스크립트를 포함하지 않습니다.</p>
+        <p>데이터를 판매하지 않습니다. Pro 라이선스 확인을 위해 라이선스 키와 기기 라벨이 결제 대행사 Polar.sh(Polar Software, Inc.)로 전송될 뿐, 그 밖에 제3자에게 제공하는 데이터가 없습니다. 광고·추적 스크립트를 포함하지 않습니다.</p>
       </section>
 
       <section class="sec" id="p7">
@@ -143,6 +148,7 @@
           <li>패널·팝업의 「최근 검색 → 지우기」로 기록을 즉시 삭제할 수 있습니다.</li>
           <li>확장프로그램을 삭제하면 로컬에 저장된 설정과 최근 검색도 함께 삭제됩니다.</li>
           <li>사이드패널에 전달되는 선택 텍스트는 브라우저를 닫으면 남지 않습니다.</li>
+          <li>Pro 라이선스는 「Pro 탭 → 이 기기에서 비활성화」로 해제하고 로컬 정보를 지울 수 있습니다.</li>
         </ul>
       </section>
 
@@ -159,13 +165,13 @@
       <!-- ================= English ================= -->
       <div class="en" id="en" lang="en">
         <p class="eyebrow"><i aria-hidden="true"></i>Privacy Policy <span>·</span> English</p>
-        <h2>Nothing is sent outside your browser</h2>
-        <p class="meta">Effective <b>19 December 2026</b> · Version <b>1.0.0</b> · Last updated <b>19 December 2026</b></p>
+        <h2>Search keywords and citations never leave your browser</h2>
+        <p class="meta">Effective <b>19 December 2026</b> · Version <b>1.1.0</b> · Last updated <b>19 December 2026</b></p>
 
         <ul class="kpi">
           <li><b>0</b><span>personal data collected</span></li>
-          <li><b>0 B</b><span>sent by the extension</span></li>
-          <li><b>0</b><span>shared or sold</span></li>
+          <li><b>1</b><span>destination — Polar license API (Pro only)</span></li>
+          <li><b>0 B</b><span>keywords or citations sent</span></li>
         </ul>
 
         <section class="sec">
@@ -176,6 +182,7 @@
         <section class="sec">
           <h3>2. Personal data we collect</h3>
           <p><strong>None.</strong> The extension collects and sends no account data, name, email address, location, browsing history or page content.</p>
+          <p>Only when you enter a Pro license key to activate it, the <strong>license key (<code>KA43-XXXX-XXXX-XXXX</code>), device label (e.g. “Korea Archive 43 · Chrome (Linux)”), activation ID and organization/benefit ID</strong> are sent to the Polar.sh license API (<code>https://api.polar.sh</code>) to verify the license. Search keywords, selected text and citations are never sent. Payment and card details are handled by Polar.sh; the extension never receives payment information.</p>
           <p>Text you drag on a web page is passed to the extension by Chrome only when you click <strong>Search Korea Archive 43</strong> in the right-click menu, and stays only in <code>chrome.storage.session</code> (memory) while it is handed to the side panel.</p>
         </section>
 
@@ -188,7 +195,9 @@
               </thead>
               <tbody>
                 <tr><td>Settings</td><td>Language, search scope (all / Korea / overseas / own), selected archives, last keyword</td><td><code>chrome.storage.local</code> — until you clear it or remove the extension</td></tr>
-                <tr><td>Recent searches</td><td>Keyword, selected channels, scope and time (up to 10 entries)</td><td><code>chrome.storage.local</code> — cleared by “Recent searches → Clear” or by removing the extension</td></tr>
+                <tr><td>Recent searches</td><td>Keyword, selected channels, scope and time (Free up to 5 · Pro up to 50)</td><td><code>chrome.storage.local</code> — cleared by “Recent searches → Clear” or by removing the extension</td></tr>
+                <tr><td>Saved presets</td><td>Search setups you saved (name, keyword, selected channels) (Free up to 2 · Pro up to 200)</td><td><code>chrome.storage.local</code> — removed with “×” or by removing the extension</td></tr>
+                <tr><td>License data (Pro)</td><td>License key, last check time, device activation ID and label, active device count</td><td><code>chrome.storage.local</code> — cleared by “Deactivate this device” or by removing the extension</td></tr>
                 <tr><td>Context-menu handoff</td><td>The selected text you right-clicked</td><td><code>chrome.storage.session</code> (memory only) — cleared when the browser closes</td></tr>
               </tbody>
             </table>
@@ -199,9 +208,10 @@
         <section class="sec">
           <h3>4. Network access and remote code</h3>
           <ul class="bullets">
-            <li>The extension makes no network requests of any kind — no <code>fetch</code>, <code>XMLHttpRequest</code> or <code>WebSocket</code>, no telemetry, analytics or advertising.</li>
+            <li>Search, local filtering, citations, the retention lookup, bulk export and report generation all run <strong>inside your browser</strong> and contact no server (no telemetry, analytics or advertising).</li>
+            <li>The only request the extension makes on its own is <strong>Pro license verification</strong>: <code>https://api.polar.sh/v1/customer-portal/license-keys/{activate,validate,deactivate}</code>. It re-checks every 24 hours and keeps Pro for up to 7 days offline on the last verified state. The request body holds only the license key, device label, activation ID and organization/benefit ID; no cookies or referrer are sent (<code>credentials: omit</code>, <code>referrerPolicy: no-referrer</code>).</li>
             <li>When you press Search, Chrome opens the search page on <code>korea.archives.ai.kr</code> in a new tab. That is a normal web visit you initiate, not data sent by the extension; the site's own privacy policy applies to that visit.</li>
-            <li>The retention and statute quick links (<code>archive-bm-tools-web.archives.ai.kr</code>) also open in a new tab only when you click them.</li>
+            <li>The retention and statute quick links (<code>archive-bm-tools-web.archives.ai.kr</code>) and the “More tools” links at the bottom of the panel and popup also open in a new tab only when you click them.</li>
             <li>No remote code is loaded or executed. The 43-archive catalog and legal quick reference are data bundled in the installed package. The CSP is <code>script-src 'self'</code>.</li>
           </ul>
         </section>
@@ -216,16 +226,17 @@
               <tbody>
                 <tr><td><code>contextMenus</code></td><td>Add “Search Korea Archive 43” to the right-click menu when text is selected</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Show the search, citation and retention panel beside the page</td></tr>
-                <tr><td><code>storage</code></td><td>Keep language, selected channels and recent searches (up to 10) on this device only</td></tr>
+                <tr><td><code>storage</code></td><td>Keep language, selected channels, recent searches, saved presets and license data on this device only</td></tr>
+                <tr><td><code>https://api.polar.sh/*</code><br>(host permission)</td><td>Reach the Polar license API only when activating, validating or deactivating a Pro license key. No other site is accessible.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The extension requests no host permissions, so it <strong>never injects scripts into, or reads the content of, any web page.</strong> It does not request <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code> or <code>clipboardRead</code>. The copy button uses the browser's clipboard write only when you press it.</p>
+          <p>Apart from <code>api.polar.sh</code> the extension requests no host permissions and registers no <code>content_scripts</code>, so it <strong>never injects scripts into, or reads the content of, any web page.</strong> It does not request <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code> or <code>clipboardRead</code>. The copy button uses the browser's clipboard write only when you press it.</p>
         </section>
 
         <section class="sec">
           <h3>6. Sharing and selling</h3>
-          <p>No data is shared, sold or transferred. No advertising or tracking scripts are bundled.</p>
+          <p>Data is never sold. The license key and device label are sent to the payment processor Polar.sh (Polar Software, Inc.) only to verify a Pro license; no other data is shared with any third party. No advertising or tracking scripts are bundled.</p>
         </section>
 
         <section class="sec">
@@ -234,6 +245,7 @@
             <li>Clear your search history immediately with “Recent searches → Clear” in the panel or popup.</li>
             <li>Removing the extension deletes its locally stored settings and recent searches.</li>
             <li>Text handed to the side panel is gone when you close the browser.</li>
+            <li>A Pro license can be released and its local data cleared with “Pro tab → Deactivate this device”.</li>
           </ul>
         </section>
 
@@ -256,7 +268,7 @@
   <div class="wrap foot-grid">
     <div>
       <p class="foot-h">Korea Archive 43</p>
-      <p>웹에서 선택한 역사 키워드를 국내외 43개 기록관 통합검색과 인용·보존기간으로 이어 주는 Chrome 확장프로그램입니다. v1.0.0 · Manifest V3.</p>
+      <p>웹에서 선택한 역사 키워드를 국내외 43개 기록관 통합검색과 인용·보존기간으로 이어 주는 Chrome 확장프로그램입니다. v1.1.0 · Manifest V3.</p>
     </div>
     <div>
       <p class="foot-h">문서</p>
@@ -271,12 +283,12 @@
       <p class="foot-h">표기</p>
       <ul>
         <li>시행일 2026.12.19</li>
-        <li>버전 1.0.0</li>
+        <li>버전 1.1.0</li>
         <li>한국어 · English</li>
-        <li>확장 외부 요청 0건</li>
+        <li>외부 통신은 Pro 라이선스 검증(Polar)만</li>
       </ul>
     </div>
-    <p class="foot-note"><span>© 2026 송창기</span><span>Korea Archive 43 v1.0.0 · 이 방침은 영문과 국문이 같은 내용을 담고 있습니다. This policy is provided in Korean and English with identical content.</span></p>
+    <p class="foot-note"><span>© 2026 송창기</span><span>Korea Archive 43 v1.1.0 · 이 방침은 영문과 국문이 같은 내용을 담고 있습니다. This policy is provided in Korean and English with identical content.</span></p>
   </div>
 </footer>
 <script src="../assets/hub-nav.js" defer></script>
