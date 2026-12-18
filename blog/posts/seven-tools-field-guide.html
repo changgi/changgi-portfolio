@@ -192,7 +192,7 @@
 
 </div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption><span class="nw">12월 18일</span> 라이브 첫 화면. 이 문장 아래에 <span class="nw">6개</span> 기관 <span class="nw">52건</span> 실행 결과가 위험도 100/100으로 붙는다.</figcaption></figure>
 
-<p>샘플 실행 값은 이렇다. 여섯 기관 거래 <span class="nw">52건</span>에서 경보 <span class="nw">23건</span>, 처리 <span class="nw">0.31초</span>, 위험도 100/100. 마스킹은 <span class="nw">49건</span>이 걸렸고 지식 근거는 <span class="nw">7개</span> 법령 <span class="nw">45개</span> 조문이다. 관세청, 공정위, 캠코용 프리셋도 있어 열 이름과 임계치만 바꾸면 다른 기관 업무가 된다.</p>
+<p>샘플 실행 값은 이렇다. 여섯 기관 거래 <span class="nw">52건</span>에서 경보 <span class="nw">23건</span>, 처리 <span class="nw">0.31초</span>, 위험도 100/100. 마스킹은 <span class="nw">49건</span>이 걸렸고 지식 근거는 <span class="nw">7개</span> 법령 <span class="nw">63개</span> 조문이다. 기관 프리셋은 FIU와 관세청, 공정위, 캠코 네 가지라 열 이름과 임계치만 바꾸면 다른 기관 업무가 된다.</p>
 <p>여기서 확인할 것이 마스킹 정밀도다. 이 도구의 마스킹은 재현을 먼저 챙긴다. 합성 300문서 실측에서 계좌번호 재현 <span class="nw">100%</span>, 정밀 76.3%였다. 주민등록번호는 재현 <span class="nw">100%</span>, 정밀 <span class="nw">79.5%</span>, 전화번호는 재현 <span class="nw">100%</span>, 정밀 71.5%다. 전화번호 쪽 과잉의 이유는 화면에 적혀 있다. 기관 대표번호도 함께 가린다.</p>
 <p>재현 <span class="nw">100%</span>는 놓치지 않는다는 뜻이고 정밀 <span class="nw">76%</span>는 네 건 중 한 건가량이 실제로는 가릴 필요 없는 값이었다는 뜻이다. 상담 기록을 남에게 넘길 때 과잉으로 가린 쪽이 낫다. 다만 그 사실을 알고 마스킹 목록을 한 번 눈으로 봐야 한다. 경보 <span class="nw">23건</span>도 같은 성격이다. 규칙이 만든 후보이고 보고 여부는 준법감시 절차가 정한다.</p>
 <h2 id="전화로-받는-판단은-멈추는-쪽에-맡긴다"><span class="num">06</span>전화로 받는 판단은 멈추는 쪽에 맡긴다</h2>
@@ -202,7 +202,7 @@
 
 </div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>브라우저 안에서 음성을 합성하는 시뮬레이터. 실제 판단은 전화 회선을 지나온 문장으로 한다.</figcaption></figure>
 
-<p><span class="nw">12월 18일</span> 새벽에 실제 회선으로 건 통화는 다섯 통, 합계 649초다. 첫 통화 <span class="nw">3분</span> <span class="nw">3초</span>에 결함 네 건이 나왔고 고친 배포본에서 보류와 사람 인계가 동작하는 것을 01시 <span class="nw">21분</span> 통화에서 확인했다. 시험은 <span class="nw">229건</span>까지 늘었고 통화에서 나온 문장이 그대로 시험이 됐다.</p>
+<p><span class="nw">12월 18일</span> 새벽에 실제 회선으로 건 통화는 다섯 통, 합계 649초다. 이 화면의 지식 근거는 <span class="nw">7개</span> 법령 <span class="nw">45개</span> 조문이다. 첫 통화 <span class="nw">3분</span> <span class="nw">3초</span>에 결함 네 건이 나왔고 고친 배포본에서 보류와 사람 인계가 동작하는 것을 01시 <span class="nw">21분</span> 통화에서 확인했다. 시험은 <span class="nw">229건</span>까지 늘었고 통화에서 나온 문장이 그대로 시험이 됐다.</p>
 <p>이 도구가 멈추는 조건은 두 가지가 함께 있을 때다. 거래 사건이 잡히고 발신자가 &ldquo;그냥 진행해도 되나요&rdquo; 같은 망설임을 보일 때. 사건만으로 멈추면 상담이 서고 망설임만 보면 AI가 혼자 밀어붙인다. 승인 코드는 넣지 않았다. 이 에이전트가 할 수 있는 일은 근거를 정리해 사람에게 넘기는 데까지다.</p>
 <p>통화 한 건의 결함 목록과 고친 과정은 다른 글에 따로 적었다. 여기서 기억할 값은 하나다. 단위 시험 <span class="nw">191건</span>이 초록이던 배포본이 실제 회선 한 통에 결함 네 건을 드러냈다.</p>
 <h2 id="넘겨받은-코드는-0건을-안전으로-읽지-않는다"><span class="num">07</span>넘겨받은 코드는 <span class="nw">0건</span>을 안전으로 읽지 않는다</h2>
@@ -295,7 +295,7 @@ python3 main.py scan --path ./target
 <li>기록 검색: 등록 43채널 중 42채널 실측, 정상 37·오류 3·차단 2, 전체 <span class="nw">8,118ms</span>, 최장 <span class="nw">6,122ms</span> (<span class="nw">12월 18일</span> 10시 <span class="nw">7분</span>)</li>
 <li>고문서: 문서 <span class="nw">726건</span>·소장처 <span class="nw">131곳</span>, 빈칸 <span class="nw">756자리</span> 중 <span class="nw">373자리</span>에 근거, 규칙 <span class="nw">86종</span>, 3D 전시관 203편</li>
 <li>보존기간: 법정 10,084행·최소 51행(<span class="nw">28개</span> 법령), 도구 <span class="nw">13종</span>, 단위과제 1,329행, 페이지 시험 176/176</li>
-<li>망분리 분석: <span class="nw">6개</span> 기관 <span class="nw">52건</span> → 경보 <span class="nw">23건</span>·<span class="nw">0.31초</span>, 마스킹 <span class="nw">49건</span>, <span class="nw">7개</span> 법령 <span class="nw">45개</span> 조문, 계좌 마스킹 정밀 <span class="nw">76.3%</span>·재현 <span class="nw">100%</span></li>
+<li>망분리 분석: <span class="nw">6개</span> 기관 <span class="nw">52건</span> → 경보 <span class="nw">23건</span>·<span class="nw">0.31초</span>, 마스킹 <span class="nw">49건</span>, <span class="nw">7개</span> 법령 <span class="nw">63개</span> 조문, 계좌 마스킹 정밀 <span class="nw">76.3%</span>·재현 <span class="nw">100%</span></li>
 <li>음성: 실통화 5통 <span class="nw">649초</span>, 시험 <span class="nw">229건</span>, 보류·인계 동작 확인(01시 <span class="nw">21분</span>), 원문 저장 <span class="nw">0바이트</span></li>
 <li>코드: 룰 <span class="nw">171개</span>, 회귀 시험 <span class="nw">1,396건</span> 통과·<span class="nw">2건</span> 건너뜀, 샘플 14파일 <span class="nw">257건</span>·<span class="nw">88.1초</span>, 파일 재현율 9/14, 자기탐지 <span class="nw">0건</span></li>
 <li>입력창: 민감정보 <span class="nw">13종</span>, 사이트 <span class="nw">4곳</span>, 외부 전송 <span class="nw">0바이트</span>, E2E 35/35, 단위 54/54</li>

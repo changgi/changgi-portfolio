@@ -148,7 +148,7 @@ Transaction files from financial companies cannot go to an external AI, and in a
 
 Open it in a browser and load the files. Three stages run on the spot: personal data is masked with zero bytes leaving, rules R1 to R13 look for suspicious transactions, and the cited provisions are attached to a draft STR. The files never go to a server.
 
-The sample run: 52 transactions from six institutions produced 23 alerts in 0.31 seconds at risk score 100 of 100. Masking hit 49 values, and the knowledge base covers 7 statutes and 45 provisions. Presets for the Korea Customs Service, the Fair Trade Commission and KAMCO change only column names and thresholds.
+The sample run: 52 transactions from six institutions produced 23 alerts in 0.31 seconds at risk score 100 of 100. Masking hit 49 values, and the knowledge base covers 7 statutes and 63 provisions. Four agency presets (the FIU, the Korea Customs Service, the Fair Trade Commission and KAMCO) change only column names and thresholds.
 
 The check here is masking precision. This tool is built for recall first. Across 300 synthetic documents, account numbers scored 100% recall and 76.3% precision. Resident registration numbers scored 100% recall and 79.5% precision, phone numbers 100% recall and 71.5% precision. The screen says why phone numbers over-redact: institutional switchboard numbers are masked too.
 
@@ -158,7 +158,7 @@ Recall of 100% means nothing gets past. Precision of 76.3% means about one value
 
 The same judgement over a phone line is the Voice AML Desk. Dial the Twilio number and the same logic answers; without a number, the browser simulator runs the flow.
 
-Five real calls were placed on the morning of 18 December, 649 seconds in total. The first call showed four defects in three minutes and three seconds. After the fixes, a call at 01:21 confirmed that the hold and the handover to a human work. The test suite grew to 229 cases, and sentences from the calls became the tests.
+Five real calls were placed on the morning of 18 December, 649 seconds in total. The desk's legal knowledge base holds 7 statutes and 45 provisions. The first call showed four defects in three minutes and three seconds. After the fixes, a call at 01:21 confirmed that the hold and the handover to a human work. The test suite grew to 229 cases, and sentences from the calls became the tests.
 
 The agent holds only when two things appear together: a transaction event, and hesitation from the caller, such as "should I just go ahead?" Holding on the event alone stops the conversation; holding on hesitation alone lets the agent push ahead. There is no approval code in the system. The agent's job ends at arranging evidence for a person.
 
@@ -262,7 +262,7 @@ Third, a tool should leave candidates and evidence, with confirmation left to a 
 - Search: 42 of 43 registered channels measured, 37 green, 3 errors, 2 blocked, 8,118 ms total, 6,122 ms slowest (18 December, 10:07 KST)
 - Old documents: 726 documents from 131 collections, 373 of 756 gaps with evidence, 86 rules, 203 exhibition pieces
 - Retention: 10,084 statutory rows, 51 minimum rows across 28 statutes, 13 tools, 1,329 unit-task rows, 176 of 176 in-page tests
-- Air-gapped analysis: 52 transactions from six institutions to 23 alerts in 0.31 seconds, 49 masked values, 7 statutes and 45 provisions, account-masking precision 76.3% with 100% recall
+- Air-gapped analysis: 52 transactions from six institutions to 23 alerts in 0.31 seconds, 49 masked values, 7 statutes and 63 provisions, account-masking precision 76.3% with 100% recall
 - Voice: five real calls totalling 649 seconds, 229 tests, hold and handover confirmed at 01:21, 0 bytes of raw text stored
 - Code: 171 rules, 1,396 regression tests passed with 2 skipped, 14 sample files to 257 findings in 88.1 seconds, 9 of 14 files with a finding, 0 self-scan findings
 - Input box: 13 categories, 4 sites, 0 bytes transferred, 35 of 35 end-to-end checks, 54 of 54 unit tests
