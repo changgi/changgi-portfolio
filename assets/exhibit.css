@@ -329,6 +329,7 @@ html[data-theme="light"] .share-toast{background:rgba(255,255,255,.97);color:#1c
 
 /* ── 의뢰 ──────────────────────────────────── */
 .offer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.offer-more{margin:18px 0 0}
 .offer{display:flex;flex-direction:column;padding:24px 20px;background:var(--card);border:1px solid var(--line2);border-radius:2px;
   transition:border-color .28s var(--ease),transform .28s var(--ease)}
 .offer:hover{border-color:var(--line);transform:translateY(-3px)}

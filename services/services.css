@@ -1,0 +1,150 @@
+/* ─────────────────────────────────────────────────────────────
+   /services/ — 기관·기업 AI 3단 상품 페이지 (2026.12.19)
+   changgi.archives.ai.kr/services/
+
+   · assets/exhibit.css 의 토큰(--bg·--ink·--gold·--line…)과
+     헤더·버튼·푸터 조판을 그대로 쓰고, 이 면에서만 쓰는 배치만 더한다.
+   · KO/EN 은 .i-ko · .i-en (exhibit.css 규칙) — data-lang 으로 전환.
+   · 외부 요청 0 — 폰트는 ../assets/fonts/fonts.css 안에서만.
+   · 390px 가로 넘침 0 · 터치 44px · prefers-reduced-motion 대응.
+   ───────────────────────────────────────────────────────────── */
+
+.svc-main{position:relative;z-index:1}
+
+/* ── 머리 ─────────────────────────────────────── */
+.svc-hero{padding:clamp(42px,6vw,84px) 0 clamp(30px,4vw,52px);border-bottom:1px solid var(--line2)}
+.svc-hero .sec-no{margin-bottom:18px}
+.svc-h1{margin:0 0 20px;font:700 clamp(30px,4.6vw,56px)/1.14 var(--serif);letter-spacing:-.025em;max-width:24ch;word-break:keep-all}
+.svc-h1 em{font-style:normal;color:var(--gold)}
+.svc-lead{max-width:60ch;margin:0 0 24px;color:var(--ink2);font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.75}
+.svc-lead b{color:var(--ink);font-weight:600}
+.svc-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.svc-facts li{border:1px solid var(--line2);border-radius:2px;padding:9px 12px;
+  font:500 12px/1.25 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.svc-facts b{color:var(--gold);font-weight:700}
+.svc-cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ── 01 · 세 상품 카드 ────────────────────────── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.svc-card{display:flex;flex-direction:column;gap:12px;padding:26px 22px 20px;background:var(--card);
+  border:1px solid var(--line2);border-radius:2px;transition:border-color .24s var(--ease),transform .24s var(--ease)}
+.svc-card:hover{border-color:var(--line);transform:translateY(-3px)}
+.svc-card-no{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--gold)}
+.svc-card h3{margin:0;font:600 clamp(19px,1.9vw,23px)/1.32 var(--serif);letter-spacing:-.012em}
+.svc-card-tag{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.svc-card p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+.svc-card ul{display:flex;flex-direction:column;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.svc-card ul li{position:relative;padding-left:13px;font-size:14px;line-height:1.58;color:var(--ink2)}
+.svc-card ul li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold)}
+.svc-card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.svc-card-foot span{font:500 11px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.svc-card-foot a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--gold);
+  font-size:13.5px;font-weight:600;text-decoration:none}
+.svc-card-foot a:hover{color:var(--gold2)}
+.svc-card-foot a svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 02 · 상품 상세 ───────────────────────────── */
+.svc-detail{border-top:1px solid var(--line2);padding-top:clamp(28px,3.6vw,44px);margin-top:clamp(28px,3.6vw,44px);scroll-margin-top:92px}
+.svc-detail:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.svc-detail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:14px}
+.svc-detail-no{font:600 12px/1 var(--mono);letter-spacing:.16em;color:var(--gold)}
+.svc-detail-head h3{font:600 clamp(23px,2.8vw,34px)/1.24 var(--serif);letter-spacing:-.018em}
+.svc-detail-head span.svc-detail-tag{font:500 12px/1.3 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.svc-detail-lead{max-width:64ch;margin:0 0 22px;font-size:15.5px;line-height:1.78;color:var(--ink2)}
+.svc-detail-lead b{color:var(--ink);font-weight:600}
+.svc-detail-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.svc-block{margin:0 0 20px}
+.svc-block:last-child{margin-bottom:0}
+.svc-block h4{margin:0 0 10px;font:600 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.svc-block p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+.svc-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.svc-list li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.62;color:var(--ink2)}
+.svc-list li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--gold)}
+.svc-list b{color:var(--ink);font-weight:600}
+.svc-list code{font:500 12.5px/1 var(--mono);color:var(--gold);background:transparent}
+
+.svc-terms{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:4px 16px}
+.svc-terms dl{margin:0}
+.svc-terms div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line2)}
+.svc-terms div:first-child{border-top:0}
+.svc-terms dt{font:500 11px/1.5 var(--mono);letter-spacing:.06em;color:var(--gold)}
+.svc-terms dd{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.svc-terms dd b{color:var(--ink)}
+.svc-note{margin:14px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+/* ── 03 · 비교표 ──────────────────────────────── */
+.svc-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:2px;background:var(--card)}
+.svc-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.svc-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.svc-table th,.svc-table td{padding:13px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line2)}
+.svc-table tr:first-child th{border-top:0}
+.svc-table thead th{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.svc-table tbody th{font:600 14px/1.45 var(--serif);letter-spacing:-.005em;color:var(--ink);min-width:150px}
+.svc-table td{color:var(--ink2)}
+.svc-table td b{color:var(--ink)}
+.svc-table tbody tr:hover{background:rgba(230,189,114,.05)}
+html[data-theme="light"] .svc-table tbody tr:hover{background:rgba(125,90,32,.05)}
+.svc-scroll-hint{display:none;margin:8px 0 0;font:500 11px/1.4 var(--mono);color:var(--muted)}
+
+/* ── 04 · 진행 절차 ───────────────────────────── */
+.svc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin:0;padding:0;list-style:none;
+  border-top:1px solid var(--line2);padding-top:22px}
+.svc-steps li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.svc-steps li>span{grid-row:1 / 3;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--gold);padding-top:4px}
+.svc-steps b{font-size:14.5px}
+.svc-steps p{font-size:13.5px;line-height:1.62;color:var(--muted);margin:0}
+
+/* ── 05 · 문의 · 유료 도구 ────────────────────── */
+.svc-contact-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.svc-contact-card{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:24px 22px}
+.svc-contact-card h3{margin:0 0 8px;font:600 19px/1.3 var(--serif);letter-spacing:-.01em}
+.svc-contact-card p{margin:0 0 16px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.svc-contact-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.svc-contact-acts .btn{font-size:13.5px}
+.svc-contact-line{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.svc-contact-line a{color:var(--ink2);min-height:44px;display:inline-flex;align-items:center}
+.svc-contact-line a:hover{color:var(--gold)}
+.svc-pro{border-top:1px solid var(--line2);margin-top:16px;padding-top:14px}
+.svc-pro b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.svc-pro p{margin:0 0 10px}
+.svc-pro-links{display:flex;flex-wrap:wrap;gap:8px}
+.svc-pro-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:2px;
+  font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.svc-pro-links a:hover{border-color:var(--gold);color:var(--gold)}
+.svc-pro-links a.primary{background:var(--gold);border-color:var(--gold);color:#171208}
+.svc-pro-links a.primary:hover{background:var(--gold2);border-color:var(--gold2);color:#171208}
+
+/* ── FAQ ──────────────────────────────────────── */
+.svc-faq{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line2)}
+.svc-faq details{border-bottom:1px solid var(--line2)}
+.svc-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:12px 2px;
+  cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);list-style:none}
+.svc-faq summary::-webkit-details-marker{display:none}
+.svc-faq summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--gold);flex:none}
+.svc-faq details[open] summary::after{content:"−"}
+.svc-faq summary:hover{color:var(--gold)}
+.svc-faq details p{margin:0 0 16px;padding-right:clamp(8px,3vw,32px);font-size:14.5px;line-height:1.72;color:var(--ink2)}
+
+/* ── 반응형 ───────────────────────────────────── */
+@media (max-width:1080px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+}
+@media (max-width:860px){
+  .svc-detail-grid,.svc-contact-grid{grid-template-columns:1fr}
+  .svc-scroll-hint{display:block}
+}
+@media (max-width:640px){
+  .svc-grid{grid-template-columns:1fr}
+  .svc-steps{grid-template-columns:1fr;gap:16px}
+  .svc-card{padding:22px 18px 16px}
+  .svc-terms{padding:4px 14px}
+  .svc-terms div{grid-template-columns:1fr;gap:3px}
+  .svc-contact-card{padding:20px 16px}
+  .svc-facts li{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .svc-card{transition:none}
+  .svc-card:hover{transform:none}
+}

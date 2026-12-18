@@ -260,6 +260,15 @@
     ] }
   ];
 
+  /* 전환 — 228개 앱 패널 맨 위에 붙는 4개 목적지 (2026-12-19)
+     [한국어 이름, 주소, 한국어 힌트, English name, English hint] */
+  var CONVERT = [
+    ['서비스 안내 — 기관·기업 AI 특강·하네스·보안 진단', 'https://changgi.archives.ai.kr/services/', '특강·견적', 'Services & pricing', 'training · quote'],
+    ['Zero-Leak AI Guard (Chrome 확장)', 'https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb', '외부 전송 0바이트', 'Zero-Leak AI Guard (Chrome)', '0 bytes sent'],
+    ['Korea Archive 43', 'https://korea.archives.ai.kr/', '43채널 기록관 검색', 'Korea Archive 43', '43 record channels'],
+    ['강의·자문 문의 — 카톡 @lecture_qna', 'http://pf.kakao.com/_wtexmX/chat', '카톡 · 메일', 'Lecture & advisory', 'KakaoTalk · email']
+  ];
+
   /* 전시 점수는 목록에서 센다 — 항목을 더하면 표기가 따라온다 */
   var TOTAL = GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0);
 
@@ -321,6 +330,11 @@
     '#hubnav-panel[data-open="1"]{display:block}',
     '#hubnav-panel h4{margin:12px 8px 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;color:var(--hn-fg)}',
     '#hubnav-panel h4.on{opacity:1;color:var(--hn-acc)}',
+    '#hubnav-panel h4.hubnav-cv-h{opacity:1;color:var(--hn-acc);margin:4px 8px 6px;padding-top:2px}',
+    '#hubnav-panel .hubnav-cv-wrap{position:sticky;top:-10px;z-index:3;background:var(--hn-bg);padding:4px 0 6px;margin:-4px 0 6px;border-bottom:1px solid var(--hn-sep)}',
+    '#hubnav-panel a.hubnav-cv{font-weight:600;color:var(--hn-acc)}',
+    '#hubnav-panel a.hubnav-cv small{opacity:.85;color:var(--hn-acc)}',
+    '#hubnav-panel .hubnav-cv-sep{margin:8px 0 0}',
     '#hubnav-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 8px;',
     'border-radius:2px;text-decoration:none;color:inherit;font-size:13px;line-height:1.25}',
     '#hubnav-panel a:hover,#hubnav-panel a:focus-visible{background:var(--hn-hover)}',
@@ -375,6 +389,34 @@
       panel.textContent = '';
       var here = currentTarget();
       var currentHeading = null;
+      /* 맨 위 — 전환 4곳 (서비스 · 유료 도구 · 검색 · 문의). 패널이 현재 그룹으로 스크롤돼도
+         top에 붙어 있어 늘 보인다. */
+      var cvwrap = document.createElement('div');
+      cvwrap.className = 'hubnav-cv-wrap';
+      var cvh = document.createElement('h4');
+      cvh.className = 'hubnav-cv-h';
+      cvh.textContent = lang === 'en' ? 'Services · Tools · Contact' : '서비스 · 도구 · 문의';
+      cvwrap.appendChild(cvh);
+      CONVERT.forEach(function (it) {
+        var ca = document.createElement('a');
+        ca.className = 'hubnav-cv';
+        ca.href = it[1];
+        if (!/^https?:\/\/changgi\.archives\.ai\.kr\//.test(it[1]) && /^https?:/.test(it[1])) {
+          ca.target = '_blank';
+          ca.rel = 'noopener';
+        }
+        var cn = document.createElement('span');
+        cn.textContent = lang === 'en' ? it[3] : it[0];
+        var ch = document.createElement('small');
+        ch.textContent = lang === 'en' ? it[4] : it[2];
+        ca.appendChild(cn);
+        ca.appendChild(ch);
+        cvwrap.appendChild(ca);
+      });
+      var cvsep = document.createElement('div');
+      cvsep.className = 'hubnav-cv-sep';
+      cvwrap.appendChild(cvsep);
+      panel.appendChild(cvwrap);
       GROUPS.forEach(function (g) {
         var h = document.createElement('h4');
         var mine = g.id === myGroup;
@@ -418,7 +460,9 @@
       btn.setAttribute('aria-expanded', String(on));
       if (on) {
         var cur = panel.__current;
-        if (cur) panel.scrollTop = Math.max(0, cur.offsetTop - 46);
+        var cvb = panel.querySelector('.hubnav-cv-wrap');
+        var off = (cvb ? cvb.offsetHeight : 44) + 10;
+        if (cur) panel.scrollTop = Math.max(0, cur.offsetTop - off);
         else panel.scrollTop = 0;
         var f = panel.querySelector('a');
         if (f) f.focus({ preventScroll: true });
