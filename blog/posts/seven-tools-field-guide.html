@@ -174,6 +174,11 @@
 <h2 id="글자가-깨진-자료는-읽히게-만드는-데서-멈춘다"><span class="num">03</span>글자가 깨진 자료는 읽히게 만드는 데서 멈춘다</h2>
 <p>자료를 찾았는데 원문이 초서와 이두로 적혀 있고 먹이 번져 □로 남은 자리가 있으면 판독 자리로 넘어간다. 이때 여는 것이 <code>archive-tools</code>다.</p>
 <p><span class="nw">1분</span> 체험실은 문서 한 장을 고르면 원문, 현대어, 빈칸 근거, 해설 카드 순서로 내려간다. 도구 <span class="nw">16종</span>은 전부 읽기 전용이다. 지금 코퍼스는 문서 <span class="nw">726건</span>, 소장처 <span class="nw">131곳</span>, 빈칸 756자리다. 이 가운데 <span class="nw">373자리</span>에 후보 글자와 신뢰도, 근거 규칙이 붙었다. 규칙 <span class="nw">86종</span>이 그 판단을 맡는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-at.png" alt="라이브 화면: 고문서 한 장 1분 실전 체험실 상단. v1.3 운영 중 16도구 표시와 심사위원 1분 투어, 빈칸 추론 퀴즈·빈칸 체험관·203편 3D 전시관 링크가 있고, 본문은 판독·번역·해제가 붙은 문서 726건 가운데 여섯 장을 골라 읽는 순서를 그대로 따라가게 만들었다고 적는다." width="820" height="448" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>설치도 가입도 없다. 화면의 수치는 이 순간 서버가 돌려준 응답이라는 문장이 함께 붙어 있다.</figcaption></figure>
+
 <p>남은 <span class="nw">383자리</span>는 여전히 미해결이다. 이 도구가 지키는 원칙이 그 숫자에 드러난다. 빈칸은 지우지 않고 원문 자리에 그대로 둔다. 대신 후보와 근거를 붙여 미확정 가설로 내려 주고 확정은 사람이 원문 이미지를 보고 한다. 절반에 가까운 자리에 근거가 붙지 않았다고 해서 그 자리를 추정으로 메우지 않는다.</p>
 <p>3D 전시관 203편과 Opus 5.5 해설 200편도 같은 규칙 위에 있다. 해설은 원문과 현대어 한 쌍에 교차검증 <span class="nw">270건</span>을 붙여 두었다. 수업이나 전시에서 &ldquo;이 글자는 아직 모른다&rdquo;고 말할 수 있어야 자료가 자료로 남는다.</p>
 <h2 id="언제-버릴지-정하는-일은-후보까지-맡기고-확정은-남긴다"><span class="num">04</span>언제 버릴지 정하는 일은 후보까지 맡기고 확정은 남긴다</h2>
@@ -181,6 +186,11 @@
 <div class="code"><div class="code__bar"><span class="fname">Claude Code 플러그인 설치</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>/plugin marketplace add changgi/archive-bm-tools
 /plugin install records-skills@changgi-archive-bm-tools
 </code></pre></div>
+<figure class="fig"><div class="fig__scroll">
+<img src="../assets/2026-12-18/tool-bm.png" alt="라이브 화면: records-skills 페이지 상단. v2.28.0 스킬 45종 표시와 함께 점검과 서식은 스크립트가, 판단과 제출은 담당자라는 문장이 있고, 그 아래에 플러그인 설치 명령 두 줄이 복사 상자로 붙어 있다." width="820" height="448" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>설치 명령 두 줄이 첫 화면에 있다. 판단 기준은 그 아래 탭 열세 개에 나뉘어 있다.</figcaption></figure>
+
 <p>페이지에는 법정 보존기간 10,084행, 법정 최소 51행(<span class="nw">28개</span> 법령), 도구 <span class="nw">13종</span>, 단위과제 1,329행, 처분 일정 타임라인 1,200철이 들어 있다. 일괄 판정은 <span class="nw">50건</span>까지 한 번에 돌고 결과는 공문서(.doc)와 CSV로 나온다. 페이지 안 시험은 <span class="nw">176건</span>이 전부 통과했고 판정 과정은 서버로 나가지 않는다.</p>
 <p>첫 화면에 이 도구의 경계가 한 줄로 적혀 있다. &ldquo;점검과 서식은 스크립트가, 판단과 제출은 담당자.&rdquo; 계산은 도구가 하고 결재와 제출은 사람이 한다.</p>
 <p>여기서 확인할 것이 하나 더 있다. 같은 &ldquo;영구&rdquo;라도 생산연도에 따라 기한이 갈린다. 코드는 종전 규정의 종료연도+11(부칙 제17조①)과 <span class="nw">2027년 4월 14일</span> 시행 개정으로 바뀐 이관 범위를 나눠 계산하고 어느 쪽도 확정할 수 없는 건은 판정 대신 &ldquo;보류 — 개정 시행령 확인&rdquo;으로 남긴다. 모르는 것을 추정으로 채우지 않는 쪽을 택한 것이다. 화면의 판정을 읽을 때 근거 조문이 함께 붙어 있는지 먼저 보는 이유가 여기 있다.</p>

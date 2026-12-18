@@ -119,6 +119,12 @@ claude mcp add --transport http korea-archive https://korea.archives.ai.kr/api/m
 
 1분 체험실은 문서 한 장을 고르면 원문, 현대어, 빈칸 근거, 해설 카드 순서로 내려간다. 도구 16종은 전부 읽기 전용이다. 지금 코퍼스는 문서 726건, 소장처 131곳, 빈칸 756자리다. 이 가운데 373자리에 후보 글자와 신뢰도, 근거 규칙이 붙었다. 규칙 86종이 그 판단을 맡는다.
 
+<figure>
+<img src="../assets/2026-12-18/tool-at.png" alt="라이브 화면: 고문서 한 장 1분 실전 체험실 상단. v1.3 운영 중 16도구 표시와 심사위원 1분 투어, 빈칸 추론 퀴즈·빈칸 체험관·203편 3D 전시관 링크가 있고, 본문은 판독·번역·해제가 붙은 문서 726건 가운데 여섯 장을 골라 읽는 순서를 그대로 따라가게 만들었다고 적는다." width="820" height="448" loading="lazy" decoding="async">
+<figcaption>설치도 가입도 없다. 화면의 수치는 이 순간 서버가 돌려준 응답이라는 문장이 함께 붙어 있다.</figcaption>
+</figure>
+
+
 남은 383자리는 여전히 미해결이다. 이 도구가 지키는 원칙이 그 숫자에 드러난다. 빈칸은 지우지 않고 원문 자리에 그대로 둔다. 대신 후보와 근거를 붙여 미확정 가설로 내려 주고 확정은 사람이 원문 이미지를 보고 한다. 절반에 가까운 자리에 근거가 붙지 않았다고 해서 그 자리를 추정으로 메우지 않는다.
 
 3D 전시관 203편과 Opus 5.5 해설 200편도 같은 규칙 위에 있다. 해설은 원문과 현대어 한 쌍에 교차검증 270건을 붙여 두었다. 수업이나 전시에서 "이 글자는 아직 모른다"고 말할 수 있어야 자료가 자료로 남는다.
@@ -132,6 +138,11 @@ claude mcp add --transport http korea-archive https://korea.archives.ai.kr/api/m
 /plugin marketplace add changgi/archive-bm-tools
 /plugin install records-skills@changgi-archive-bm-tools
 ```
+
+<figure>
+<img src="../assets/2026-12-18/tool-bm.png" alt="라이브 화면: records-skills 페이지 상단. v2.28.0 스킬 45종 표시와 함께 점검과 서식은 스크립트가, 판단과 제출은 담당자라는 문장이 있고, 그 아래에 플러그인 설치 명령 두 줄이 복사 상자로 붙어 있다." width="820" height="448" loading="lazy" decoding="async">
+<figcaption>설치 명령 두 줄이 첫 화면에 있다. 판단 기준은 그 아래 탭 열세 개에 나뉘어 있다.</figcaption>
+</figure>
 
 페이지에는 법정 보존기간 10,084행, 법정 최소 51행(28개 법령), 도구 13종, 단위과제 1,329행, 처분 일정 타임라인 1,200철이 들어 있다. 일괄 판정은 50건까지 한 번에 돌고 결과는 공문서(.doc)와 CSV로 나온다. 페이지 안 시험은 176건이 전부 통과했고 판정 과정은 서버로 나가지 않는다.
 
