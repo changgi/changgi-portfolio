@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19T09:07:51+09:00",
+  "updated": "2026-12-20T07:37:09+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -199,6 +199,28 @@
       "posted_at": "2026-12-19T09:07:51+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539843086932250624/",
       "chars": 1483
+    },
+    {
+      "slug": "astranomy-harness-numbers",
+      "title": "GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html",
+      "file": "blog/linkedin/astranomy-harness-numbers.md",
+      "status": "posted",
+      "generated_at": "2026-12-20T07:31:56+09:00",
+      "posted_at": "2026-12-20T07:37:09+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540182549944238080/",
+      "chars": 1540
+    },
+    {
+      "slug": "data-moat-to-eval",
+      "title": "Does the Company With the Most Data Still Win?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html",
+      "file": "blog/linkedin/data-moat-to-eval.md",
+      "status": "posted",
+      "generated_at": "2026-12-20T07:31:56+09:00",
+      "posted_at": "2026-12-20T07:37:09+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540183049943314432/",
+      "chars": 1690
     }
   ]
 }
