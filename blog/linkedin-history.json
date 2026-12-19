@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19T07:21:48+09:00",
+  "updated": "2026-12-19T09:07:51+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -188,6 +188,17 @@
       "posted_at": "2026-12-19T07:21:48+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539816273048879104/",
       "chars": 1348
+    },
+    {
+      "slug": "agent-gates-88-tests",
+      "title": "When an Agent Says 'Done', What Do You Check?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html",
+      "file": "blog/linkedin/agent-gates-88-tests.md",
+      "status": "posted",
+      "generated_at": "2026-12-19T09:02:30+09:00",
+      "posted_at": "2026-12-19T09:07:51+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539843086932250624/",
+      "chars": 1483
     }
   ]
 }
