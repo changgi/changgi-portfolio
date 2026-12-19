@@ -26,9 +26,11 @@
 <link rel="apple-touch-icon" href="assets/img/og.png">
 <link rel="preload" href="assets/fonts/noto-sans-kr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero/hero-bg.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/exhibit.css">
 <link rel="stylesheet" href="assets/b2b.css">
+<link rel="stylesheet" href="assets/hero-layer.css">
 <script>
 /* 언어는 화면을 그리기 전에 정한다(깜빡임·재요청 없음): ?lang=en|ko → 저장값 → 기본 ko */
 (function () {
@@ -153,6 +155,16 @@
 
   <!-- ───────────── HERO ───────────── -->
   <section class="hero">
+    <div class="hero-layers" aria-hidden="true">
+      <div class="hero-layer hero-layer-bg">
+        <img src="assets/hero/hero-bg.webp" width="1344" height="756" alt="" loading="eager" decoding="async" fetchpriority="high">
+      </div>
+      <div class="hero-layer hero-layer-papers">
+        <img src="assets/hero/hero-mid-papers.webp" width="1344" height="756" alt="" loading="eager" decoding="async">
+      </div>
+      <div class="hero-layer hero-layer-glow"></div>
+      <div class="hero-layer hero-layer-veil"></div>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eb-dot" aria-hidden="true"></span><span class="i-ko">국가기록원 기록관리교육센터 · 인공지능 담당</span><span class="i-en">National Archives of Korea · AI, Records Education Center</span></p>
@@ -7953,5 +7965,6 @@
 <script src="hub/hub-nav.js" data-group="hub" defer></script>
 <script src="assets/hub-nav.js" defer></script>
 <script src="assets/b2b.js" defer></script>
+<script src="assets/hero-layer.js" defer></script>
 </body>
 </html>
