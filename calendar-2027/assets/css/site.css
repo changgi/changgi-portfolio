@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;white-space:nowrap;padding:0 14px;border-radius:999px;font-size:1rem;font-weight:500;color:var(--ink-soft);transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
 .nav a:hover{background:var(--card);color:var(--ink)}
-@media(max-width:640px){.nav a{padding:0 9px;font-size:.86rem}.nav a[href="#about"]{display:none}.brand small{display:none}.brand{font-size:.98rem}}
+@media(max-width:640px){.site-head .wrap{gap:6px}.nav{gap:0}.nav a{padding:0 7px;font-size:.82rem}.nav a[href="#about"]{display:none}.brand small{display:none}.brand{font-size:.95rem;white-space:nowrap;gap:8px}#monthChips{justify-content:flex-start}}
 
 /* ── hero ───────────────────────────────────────────── */
 .hero{padding:clamp(52px,8vw,108px) 0 var(--space-12)}
