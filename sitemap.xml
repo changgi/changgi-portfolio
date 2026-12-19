@@ -10,8 +10,8 @@
   <url><loc>https://changgi.archives.ai.kr/retro-2026.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/gallery.html</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://changgi.archives.ai.kr/nature-archive.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://changgi.archives.ai.kr/blog/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://changgi.archives.ai.kr/blog/en/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/en/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/posts/claims-that-outlive-their-check.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/en/posts/claims-that-outlive-their-check.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/posts/audit-found-my-checker.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -26,6 +26,10 @@
   <url><loc>https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/posts/agent-gates-88-tests.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/posts/pii-eval-precision-recall.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://changgi.archives.ai.kr/blog/posts/field-to-product-toolkit-catalog.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

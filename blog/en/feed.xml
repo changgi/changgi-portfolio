@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 19 Dec 2026 08:48:34 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:28:29 +0900</lastBuildDate>
+    <item>
+      <title>Does the Company With the Most Data Still Win?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>A 40,000-demonstration scaling study found environment and object diversity matter more than demo count. DROID opened 350 hours across 564 scenes; π0.5 improved from 3 to 104 training locations; NVIDIA&#x27;s Cosmos 3 turns generation and action prediction into one open model. What remains as a moat is evaluation, measured again with my trajectory-eval-harness.</description>
+    </item>
+    <item>
+      <title>GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>On NVIDIA&#x27;s RoboLab-120 table, the 74.8% belongs to Agentic Policy, not to the model alone. The same GPT-6 Astra scored 66.3% without a harness. The bill was 13.37 seconds per call, 30.9M tokens ($36.40) per successful episode, and five episodes per task. As a monitor, Astra intervened on 14.5% of steps and 64.4% of interventions were grasp failures.</description>
+    </item>
     <item>
       <title>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html</link>

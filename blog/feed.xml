@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 08:48:34 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:28:29 +0900</lastBuildDate>
+    <item>
+      <title>데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>환경·물체의 다양성이 시연 개수보다 먼저라는 데이터 스케일링 법칙(arXiv 2410.18647), 12개월 동안 50명이 모아 350시간을 공개한 DROID, 장소 3곳에서 104곳으로 늘며 성능이 오른 π0.5, 합성 데이터를 내놓는 NVIDIA Cosmos 3를 차례로 놓고, 남는 자산이 평가와 검증 하네스임을 우리 trajectory-eval-harness 실측으로 확인한다.</description>
+    </item>
+    <item>
+      <title>GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>NVIDIA Astranomy의 RoboLab-120 표에서 74.8%(Agentic Policy)는 모델 단독 점수가 아니었다. 같은 모델이 하네스 없이 66.3%를 냈고 그 대가는 호출당 13.37초, 성공 1회에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다. 감독자로 앉힌 경우 개입의 64.4%는 잡기 실패였다.</description>
+    </item>
     <item>
       <title>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다</title>
       <link>https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html</link>

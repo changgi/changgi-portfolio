@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness? — Records & Reasoning</title>
+<meta name="description" content="On NVIDIA&#x27;s RoboLab-120 table, the 74.8% belongs to Agentic Policy, not to the model alone. The same GPT-6 Astra scored 66.3% without a harness. The bill was 13.37 seconds per call, 30.9M tokens ($36.40) per successful episode, and five episodes per task. As a monitor, Astra intervened on 14.5% of steps and 64.4% of interventions were grasp failures.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?">
+<meta property="og:description" content="On NVIDIA&#x27;s RoboLab-120 table, the 74.8% belongs to Agentic Policy, not to the model alone. The same GPT-6 Astra scored 66.3% without a harness. The bill was 13.37 seconds per call, 30.9M tokens ($36.40) per successful episode, and five episodes per task. As a monitor, Astra intervened on 14.5% of steps and 64.4% of interventions were grasp failures.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/astranomy-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?">
+<meta name="twitter:description" content="On NVIDIA&#x27;s RoboLab-120 table, the 74.8% belongs to Agentic Policy, not to the model alone. The same GPT-6 Astra scored 66.3% without a harness. The bill was 13.37 seconds per call, 30.9M tokens ($36.40) per successful episode, and five episodes per task. As a monitor, Astra intervened on 14.5% of steps and 64.4% of interventions were grasp failures.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/astranomy-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?", "description": "On NVIDIA's RoboLab-120 table, the 74.8% belongs to Agentic Policy, not to the model alone. The same GPT-6 Astra scored 66.3% without a harness. The bill was 13.37 seconds per call, 30.9M tokens ($36.40) per successful episode, and five episodes per task. As a monitor, Astra intervened on 14.5% of steps and 64.4% of interventions were grasp failures.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html", "image": "https://changgi.archives.ai.kr/blog/og/astranomy-en.png", "keywords": "AI Agents, Harness, Robotics, Evaluation, GPT-6 Astra", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/astranomy-harness-numbers.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?</h1>
+      <p class="article__dek">The number most quoted after Fortune&#x27;s November 13 story on OpenAI&#x27;s robotics team came from NVIDIA Seattle Robotics Lab&#x27;s Astranomy (October 14, 2026). I reread the tables, footnotes and limitations section to pull out the figures the headline left out.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 20, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">AI Agents</span><span class="tagline">Harness</span><span class="tagline">Robotics</span><span class="tagline">Evaluation</span><span class="tagline">GPT-6 Astra</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">When a general model beats specialized robot policies, what numbers are missing from the headline?</p>
+      <p class="brief__ans">The <span class="nw">74.8%</span> came from GPT-6 Astra inside a persistent Codex harness. Without it the same model scored <span class="nw">66.3%</span>. The bill: 13.37 s per call, 30.9M tokens ($36.40) per successful episode, five episodes per task.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers evaluating agent and robot policies</li><li>Developers weighing monitor patterns and harness design</li><li>Readers checking the primary numbers behind a headline</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-748-belongs-to-the-third-policy-form"><span class="n">01</span><span>The <span class="nw">74.8%</span> belongs to the third policy form</span></a></li><li><a href="#what-the-harness-added-was-memory"><span class="n">02</span><span>What the harness added was memory</span></a></li><li><a href="#the-number-under-the-headline-runs-1856-seconds-a-call"><span class="n">03</span><span>The number under the headline runs 18.56 seconds a call</span></a></li><li><a href="#as-a-monitor-astra-intervened-on-145-of-steps-and-644-were-grasp-failures"><span class="n">04</span><span>As a monitor, Astra intervened on <span class="nw">14.5%</span> of steps and <span class="nw">64.4%</span> were grasp failures</span></a></li><li><a href="#five-episodes-per-task-cannot-settle-748-against-663"><span class="n">05</span><span>Five episodes per task cannot settle <span class="nw">74.8%</span> against <span class="nw">66.3%</span></span></a></li><li><a href="#fortunes-headline-and-openais-account-say-different-things"><span class="n">06</span><span>Fortune’s headline and OpenAI’s account say different things</span></a></li><li><a href="#what-my-own-harness-measured-again-today"><span class="n">07</span><span>What my own harness measured again today</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — Three policy forms</li><li>L2 — Numbers behind the headline</li><li>L3 — Intervention log and limits</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On November 13, 2026, Fortune published a story titled “OpenAI disbands its stand-alone robotics team as its general AI models start running robots.” The number most often quoted alongside it is <span class="nw">74.8%</span>, from NVIDIA Seattle Robotics Lab. On December 20 I opened the Astranomy project page and the Fortune article directly and reread the tables, the footnotes and the limitations section.</p>
+<p>Astranomy is “Astranomy: An empirical study of GPT-6 Astra as a native robot policy” (CoRL 2026 LBR, October 14, 2026), by Jenai Xuning Yang, Ashna Khetan and Shun Zhang. It asks one question: can a general-purpose model control a robot through an interface specified in the prompt at inference time, with no fine-tuning on robot policy data?</p>
+<p>The answer came from placing GPT-6 Astra in three roles on the same RoboLab-120 benchmark. Every external figure below was read from the project page and the RoboLab paper on December 20. The figures from my own tools come from rerunning their verify.sh and demo that same day.</p>
+<h2 id="the-748-belongs-to-the-third-policy-form"><span class="num">01</span>The <span class="nw">74.8%</span> belongs to the third policy form</h2>
+<p>Astranomy wrapped the same model in three different surroundings. Direct Policy calls the API directly for an action chunk and keeps no conversation history between calls. Agentic Policy runs Astra in a persistent Codex session that keeps earlier messages, plans and action calls, with optional tools for image inspection, computation and notes.</p>
+<p>Orchestrated Policy has Astra review trajectories proposed by Cosmos3-Nano-Policy, a WAM fine-tuned on DROID data for the target robot. Astra can accept a 15-step proposal, edit it, or issue an end-effector target directly to intervene.</p>
+<p>On the RoboLab-120 table, ranks 1 through 3 are all GPT-6 Astra. The difference did not come from the model.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Policy</th>
+<th>Success rate (SR)</th>
+<th style="text-align: right;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Agentic Policy (Astra + persistent Codex session)</td>
+<td><span class="nw">74.8%</span></td>
+<td style="text-align: right;">83.6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Orchestrated Policy (Astra monitor + Cosmos3-Nano)</td>
+<td><span class="nw">66.5%</span></td>
+<td style="text-align: right;">79.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Direct Policy · EEF</td>
+<td><span class="nw">66.3%</span></td>
+<td style="text-align: right;">76.7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lakeside (top specialized policy on the leaderboard)</td>
+<td><span class="nw">51.0%</span></td>
+<td style="text-align: right;">65.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Direct Policy · joint positions</td>
+<td><span class="nw">50.2%</span></td>
+<td style="text-align: right;">63.7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FLUX 3 Action</td>
+<td><span class="nw">42.9%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cosmos3-Nano-Policy (WAM)</td>
+<td><span class="nw">36.8%</span></td>
+<td style="text-align: right;">51.9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>π0.5 (VLA)</td>
+<td><span class="nw">28.0%</span></td>
+<td style="text-align: right;">43.4</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Score counts partial task completion. Adding a session and history to the same model moved Agentic Policy 8.5 points above Direct EEF. Agentic also leads Lakeside, the strongest leaderboard reference at <span class="nw">51.0%</span>, by 23.8 points.</p>
+<p>Orchestrated Policy, by contrast, finished 0.2 points above Direct. Putting a monitor over a specialized model&rsquo;s proposed actions scored lower than letting Astra generate actions itself inside the session. The paper leaves open how best to combine Astra with specialized VLAs or WAMs: which decisions to delegate, when to review or intervene, and whether the gain justifies the added latency and cost.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: the same GPT-6 Astra in three policy forms on RoboLab-120. Direct Policy EEF 66.3 percent, Agentic Policy 74.8 percent, Orchestrated Policy 66.5 percent. The top specialized leaderboard policy Lakeside is 51.0 percent.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Same GPT-6 Astra, three policy forms — RoboLab-120 success rate</text>
+
+  <rect x="26" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="16" font-weight="700" fill="#0f172a">Direct Policy</text>
+  <text x="44" y="108" font-size="11" fill="#475569">Direct API calls · no history between calls</text>
+  <text x="44" y="126" font-size="11" fill="#475569">Action chunk 3–15 · EEF targets</text>
+  <text x="44" y="178" font-size="30" font-weight="700" fill="#475569">66.3%</text>
+  <text x="44" y="200" font-size="11" fill="#475569">SCORE 76.7</text>
+  <text x="44" y="234" font-size="10.5" fill="#64748b">18.56 s/call · 97.0% inference</text>
+  <text x="44" y="252" font-size="10.5" fill="#64748b">160k tokens · $1.96 / success</text>
+
+  <rect x="314" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="84" font-size="16" font-weight="700" fill="#0f172a">Agentic Policy</text>
+  <text x="332" y="108" font-size="11" fill="#475569">Persistent Codex session · history, tools</text>
+  <text x="332" y="126" font-size="11" fill="#475569">One target held 1–5 control steps</text>
+  <text x="332" y="178" font-size="30" font-weight="700" fill="#b45309">74.8%</text>
+  <text x="332" y="200" font-size="11" fill="#475569">SCORE 83.6</text>
+  <text x="332" y="234" font-size="10.5" fill="#64748b">13.37 s/call · 97.8% inference</text>
+  <text x="332" y="252" font-size="10.5" fill="#64748b">30.9M tokens · $36.40 / success</text>
+
+  <rect x="602" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="620" y="84" font-size="16" font-weight="700" fill="#0f172a">Orchestrated Policy</text>
+  <text x="620" y="108" font-size="11" fill="#475569">Cosmos3 proposal → Astra review</text>
+  <text x="620" y="126" font-size="11" fill="#475569">Accept / edit / direct EEF control</text>
+  <text x="620" y="178" font-size="30" font-weight="700" fill="#475569">66.5%</text>
+  <text x="620" y="200" font-size="11" fill="#475569">SCORE 79.1</text>
+  <text x="620" y="234" font-size="10.5" fill="#64748b">11.50 s + 2.74 s · 94.9% inference</text>
+  <text x="620" y="252" font-size="10.5" fill="#64748b">11.0M tokens · $17.72 / success</text>
+
+  <rect x="26" y="288" width="848" height="86" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="316" font-size="12.5" fill="#c9d5e1">Ranks 1–3 are the same model · the difference sits in session, history and monitor</text>
+  <text x="44" y="340" font-size="11" fill="#c9d5e1">Top specialized reference Lakeside 51.0% · Agentic leads by 23.8 points</text>
+  <text x="44" y="362" font-size="10.5" fill="#7d8da3">RoboLab-120 · 5 episodes per task (fixed seeds 0–4) · significance not established</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The same GPT-6 Astra wrapped in three forms and run on RoboLab-120. Ranks <span class="nw">1–3 </span>are the same model; the gap sits in the session, the history and the monitor structure.</figcaption></figure>
+
+<h2 id="what-the-harness-added-was-memory"><span class="num">02</span>What the harness added was memory</h2>
+<p>Astranomy ran ablations on a 30-task subset, changing one surrounding element at a time. For Agentic Policy it varied five history conditions on a 23-task subset. Keeping the full conversation history scored 23/23, <span class="nw">100.0%</span>. Keeping only visual history dropped to 13/23, <span class="nw">56.5%</span>. Text history alone scored 20/23, <span class="nw">87.0%</span>.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Retained history (23 tasks)</th>
+<th style="text-align: right;">Successes</th>
+<th style="text-align: right;">SR</th>
+<th style="text-align: right;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full history (text + visual)</td>
+<td style="text-align: right;">23/23</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Full text + recent visual history</td>
+<td style="text-align: right;">22/23</td>
+<td style="text-align: right;"><span class="nw">95.7%</span></td>
+<td style="text-align: right;">95.7</td>
+</tr>
+<tr>
+<td>Text history only</td>
+<td style="text-align: right;">20/23</td>
+<td style="text-align: right;"><span class="nw">87.0%</span></td>
+<td style="text-align: right;">94.9</td>
+</tr>
+<tr>
+<td>Recent text + recent visual history</td>
+<td style="text-align: right;">17/23</td>
+<td style="text-align: right;"><span class="nw">73.9%</span></td>
+<td style="text-align: right;">78.3</td>
+</tr>
+<tr>
+<td>Visual history only (no text)</td>
+<td style="text-align: right;">13/23</td>
+<td style="text-align: right;"><span class="nw">56.5%</span></td>
+<td style="text-align: right;">61.6</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>In every condition the policy received current images, robot state and motion feedback. Only the amount and kind of retained history changed. Text history alone beat visual history alone by 30.5 points.</p>
+<p>Tools made a 2.0-point difference on 30 tasks: <span class="nw">88.0%</span> with tools enabled against <span class="nw">86.0%</span> with them disabled. The paper says performance does not appear to be affected by explicit tool use. Explicit planning scored <span class="nw">86.0%</span> as the default, <span class="nw">90.0%</span> with the planning instruction removed, and <span class="nw">81.0%</span> with planning discouraged, over 150, 150 and 147 episodes. Removing the planning instruction gave the highest pooled success.</p>
+<p>For Direct Policy, the current observation alone scored <span class="nw">49.3%</span> and three recent observations scored <span class="nw">72.7%</span>, with no further gain from longer or denser sampling. Adding in-context demonstrations sometimes let Astra grasp an object on the first attempt, yet demonstration-conditioned episodes needed <span class="nw">8.8%</span> more control steps on average.</p>
+<p>Across these ablations, the harness paid off through persistent text and visual history, not through smarter reasoning or extra tool calls. Keeping a record of what was tried and how far the task got is what moved the score.</p>
+<h2 id="the-number-under-the-headline-runs-1856-seconds-a-call"><span class="num">03</span>The number under the headline runs 18.56 seconds a call</h2>
+<p>Next to the success table sits a runtime table. Direct Policy EEF averaged 18.56 seconds per inference call, and inference accounted for <span class="nw">97.0%</span> of the estimated episode walltime. Agentic Policy averaged 13.37 seconds per call and <span class="nw">97.8%</span>. Orchestrated Policy added 11.50 seconds for Astra decisions and 2.74 seconds for Cosmos action inference, for <span class="nw">94.9%</span>.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th style="text-align: right;">Latency per call</th>
+<th style="text-align: right;">Inference share</th>
+<th style="text-align: right;">Tokens · cost per successful episode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct Policy · EEF</td>
+<td style="text-align: right;">18.56 s</td>
+<td style="text-align: right;"><span class="nw">97.0%</span></td>
+<td style="text-align: right;">160k · $1.96</td>
+</tr>
+<tr>
+<td>Direct Policy · joint positions</td>
+<td style="text-align: right;">20.19 s</td>
+<td style="text-align: right;"><span class="nw">97.4%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Direct Policy · B-spline</td>
+<td style="text-align: right;">21.68 s</td>
+<td style="text-align: right;"><span class="nw">97.0%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Agentic Policy</td>
+<td style="text-align: right;">13.37 s</td>
+<td style="text-align: right;"><span class="nw">97.8%</span></td>
+<td style="text-align: right;">30.9M · $36.40</td>
+</tr>
+<tr>
+<td>Orchestrated Policy</td>
+<td style="text-align: right;">11.50 s + 2.74 s</td>
+<td style="text-align: right;"><span class="nw">94.9%</span></td>
+<td style="text-align: right;">11.0M · $17.72</td>
+</tr>
+<tr>
+<td>Reference · π0.5 (VLA)</td>
+<td style="text-align: right;"><span class="nw">46.96 ms</span></td>
+<td style="text-align: right;"><span class="nw">4.6%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Reference · FLUX 3 Action (WAM)</td>
+<td style="text-align: right;"><span class="nw">397.74 ms</span></td>
+<td style="text-align: right;"><span class="nw">16.1%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Reference · Cosmos3-Nano-Policy (WAM)</td>
+<td style="text-align: right;"><span class="nw">713.76 ms</span></td>
+<td style="text-align: right;"><span class="nw">25.6%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The three reference rows were not measured under the same conditions. The project page notes that the π0.5, FLUX 3 Action and Cosmos3-Nano-Policy latencies are medians per predicted action chunk reported by Black Forest Labs on H200 in BF16. The Astra figures are averages that include network delay, so they sit in separate rows.</p>
+<p>In the paper&rsquo;s yogurt example, a successful episode took an estimated 3 minutes 57 seconds once inference waiting was included, against about 5.2 seconds of action execution.</p>
+<p>Cost follows the same shape. Agentic Policy spent an average of 30.9M tokens and $36.40 per successful episode, against 160k tokens and $1.96 for Direct Policy. Dividing the two gives 193 times the tokens and 18.6 times the cost. The step from <span class="nw">51.0%</span> to <span class="nw">74.8%</span> arrives with a robot that waits while the model thinks and a per-call bill attached.</p>
+<p>The study design is spelled out as well. Policies ran zero-shot on RoboLab with the DROID robot, control at 15 Hz, and the simulation paused during inference. Every policy saw three views (left shoulder, right shoulder, wrist), each resized to 384×216 pixels. GPT-6 Astra ran at medium reasoning effort with a cap of 8,192 completion tokens per call, including reasoning and action or tool output. Simulations ran on NVIDIA L40s GPUs, with five episodes per task on fixed seeds <span class="nw">0–4.</span></p>
+<h2 id="as-a-monitor-astra-intervened-on-145-of-steps-and-644-were-grasp-failures"><span class="num">04</span>As a monitor, Astra intervened on <span class="nw">14.5%</span> of steps and <span class="nw">64.4%</span> were grasp failures</h2>
+<p>Rollout traces from Orchestrated Policy show Astra intervening on <span class="nw">14.5%</span> of all simulation steps. Grouping consecutive intervention decisions into blocks yields 4,254 blocks, whose primary issue was classified with Qwen3.5-35B-A3B. Ten tasks had no interventions at all.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: why Astra took over from Cosmos across 4,254 intervention blocks. Grasping failure 64.4 percent, wrong target or plan 20.2 percent, placement or manipulation failure 11.4 percent, transport failure 3.7 percent, unclear 0.3 percent.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Why Astra took over from Cosmos — 4,254 intervention blocks</text>
+  <text x="26" y="56" font-size="11" fill="#475569">Intervened on 14.5% of all simulation steps · 10 tasks needed no intervention</text>
+
+  <text x="26" y="102" font-size="12" font-weight="700" fill="#0f172a">Grasping failure</text>
+  <rect x="220" y="84" width="399" height="24" rx="4" fill="#b45309"/>
+  <text x="629" y="101" font-size="12" font-weight="700" fill="#0f172a">64.4%</text>
+
+  <text x="26" y="146" font-size="12" fill="#0f172a">Wrong target or plan</text>
+  <rect x="220" y="128" width="125" height="24" rx="4" fill="#92400e"/>
+  <text x="355" y="145" font-size="12" font-weight="700" fill="#0f172a">20.2%</text>
+
+  <text x="26" y="190" font-size="12" fill="#0f172a">Placement / manipulation</text>
+  <rect x="220" y="172" width="71" height="24" rx="4" fill="#a16207"/>
+  <text x="301" y="189" font-size="12" font-weight="700" fill="#0f172a">11.4%</text>
+
+  <text x="26" y="234" font-size="12" fill="#0f172a">Transport failure</text>
+  <rect x="220" y="216" width="23" height="24" rx="4" fill="#ca8a04"/>
+  <text x="253" y="233" font-size="12" font-weight="700" fill="#0f172a">3.7%</text>
+
+  <text x="26" y="278" font-size="12" fill="#0f172a">Unclear</text>
+  <rect x="220" y="260" width="3" height="24" rx="1" fill="#eab308"/>
+  <text x="233" y="277" font-size="12" font-weight="700" fill="#0f172a">0.3%</text>
+
+  <rect x="26" y="304" width="848" height="38" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="328" font-size="11" fill="#c9d5e1">Classifier Qwen3.5-35B-A3B · consecutive decisions grouped into blocks · includes prevented mistakes · Orchestrated 66.5%</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Why Astra, sitting as the monitor, took over from Cosmos3-Nano-Policy. Grasping failure made up <span class="nw">64.4%</span> of interventions.</figcaption></figure>
+
+<p>Grasping failure is the largest block at <span class="nw">64.4%</span>. Wrong target or plan accounts for <span class="nw">20.2%</span>, placement or manipulation failure <span class="nw">11.4%</span>, transport failure <span class="nw">3.7%</span> and unclear <span class="nw">0.3%</span>. Section 6 of the paper describes failed rollouts where the gripper keeps adjusting around an object without securing it, or objects are displaced without reaching the intended destination. Online motion correction does not necessarily produce physical progress on hard grasps.</p>
+<p>The classification includes anticipated mistakes prevented before execution, groups consecutive interventions into blocks, and relies on a single VLM classifier. Even with those limits, it records where a monitor steps in and why. Logging the intervention and its reason as a block is what makes a later comparison possible on the same terms.</p>
+<h2 id="five-episodes-per-task-cannot-settle-748-against-663"><span class="num">05</span>Five episodes per task cannot settle <span class="nw">74.8%</span> against <span class="nw">66.3%</span></h2>
+<p>The first item in Section 7, Study Limitations, is statistical significance. Inference cost and wall-clock time limited the number of repeated trials, and the authors state that they have not established the statistical significance of the reported differences between configurations, particularly the smaller gaps in the ablations. The results provide evidence of capability and suggest which design choices warrant further investigation; they are not definitive evidence of a parameter&rsquo;s effect.</p>
+<p>The scope limits are explicit. The evaluation covers general-purpose pick-and-place manipulation on RoboLab-120. It excludes contact-rich tasks such as insertion or assembly, very long-horizon mobile manipulation, and highly dynamic tasks that demand fast reactions. Because the simulation is paused during inference, the study does not test responsiveness while the environment keeps changing. The model interface is observed only from outside, so the analysis is limited to inputs, outputs and inference-time parameters that could be varied.</p>
+<p>The benchmark itself: the RoboLab paper (arXiv 2604.09860, v4 dated August 14, 2026, RSS 2026) describes RoboLab-120 as 120 pick-and-place tasks split into 65 simple, 38 moderate and 18 complex, and across competency axes into 44 relational, 91 visual and 36 procedural. Policies are trained exclusively on real-world DROID data, and the paper reports benchmark-level correlation with real-world benchmarks. Five episodes across 120 tasks gives 600 episodes per policy configuration.</p>
+<p>Read the table as evidence that a general model inside a harness scored above specialized policies. Do not treat 8.5 points or 23.8 points as settled to the decimal. The same caution applies to the 2.0-point gaps in the 30-task ablations.</p>
+<h2 id="fortunes-headline-and-openais-account-say-different-things"><span class="num">06</span>Fortune&rsquo;s headline and OpenAI&rsquo;s account say different things</h2>
+<p>The Fortune story by Wen Shao, published November 13, carries the headline “OpenAI disbands its stand-alone robotics team…” Fortune reported that OpenAI had disbanded its stand-alone robotics team and reassigned the researchers. OpenAI confirmed the reorganization when Fortune asked. A company spokesperson said robotics remains a core part of OpenAI&rsquo;s long-term vision, and Fortune reports OpenAI portrayed the reorganization as a sign of commitment to robotics rather than a retreat.</p>
+<p>The reassignment: the robotics research team moved to the main research team under Chief Research Officer Mark Chen, while the applied robotics and hardware teams moved to the larger Applied organization under President Greg Brockman. The article adds context. OpenAI&rsquo;s booth #208 at CoRL sat empty. The early robotics team was wound down in 2020, rebuilt as a stand-alone team in 2024 with a Figure partnership that ended in February 2025, and Sam Altman is targeting a first public humanoid demonstration in 2027. Fortune also notes reported operating losses of $10.9 billion in the most recent quarter, a new funding round and a possible IPO in early 2027.</p>
+<p>NVIDIA&rsquo;s study returns as the supporting evidence. Fortune says OpenAI found that general-purpose frontier models including GPT-6 Astra can be applied directly to robotics, and that this discovery motivated the move. Guanya Shi of Carnegie Mellon read the change as a signal that OpenAI sees robotics as “no longer a special problem.” Russ Tedrake of MIT and Walden Robotics told Fortune that robotics companies still hold an advantage in deployment experience and the data collected in real workplaces. Pete Florence of Generalist said it is unclear which model will dominate robotics over the long run.</p>
+<p>The distinction worth keeping is between the headline and the company&rsquo;s own words. The headline says disband; OpenAI says the team was integrated into main research to accelerate the work. Both sentences are in the article. Rather than settle which word is right, the sections above checked the conditions behind the <span class="nw">74.8%</span> the article cites.</p>
+<h2 id="what-my-own-harness-measured-again-today"><span class="num">07</span>What my own harness measured again today</h2>
+<p>The same question works on my side. Does structure around the model change the score, and what has to be recorded when it does? On the morning of December 20 I reran two skills from ai-dev-toolkit 3.73.0 (commit e03e791).</p>
+<p>prompt-craft-kit 1.2.0 passed 50 unit tests through <code>bash skills/prompt-craft-kit/verify.sh</code>. Its library of 30 builds and 11 pipelines received PASS (100 points) under gates PC-1 to PC-17, and the gates caught 17 of 17 deliberately broken copies. It holds 22 presets and 17 gates.</p>
+<p>trajectory-eval-harness 1.0.0 passed 40 tests through <code>bash skills/trajectory-eval-harness/verify.sh</code>. Gates TE-1 to TE-10 passed 9 of 9 artifacts and caught 12 of 12 broken copies. The demo produced four traces, two forks (both fixed), two comparisons and one audit.</p>
+<p>The better comparison reported delta +0.2292 with a <span class="nw">95%</span> interval of [+0.1042, +0.3333] and verdict better. Of five condition axes (model, agent, harness, agent_options, config), only agent_options differed, so the result is attributed to single_axis:agent_options. A repeat comparison under identical conditions reported delta 0, interval [−0.125, +0.104] and verdict uncertain. Task classes were fixed 3, improved 1, regressed 1, same_pass 2, same_flaky 1 and broken 0.</p>
+<p>The audit covered four trials with two successes, a cost per success of $0.01600625, and failed spend of $0.0181375 out of $0.0320125 (<span class="nw">56.7%</span>). The 40 unit tests and 12 gate self-tests passed in the same run.</p>
+<div class="code"><div class="code__bar"><span class="fname">work/teh-demo-1220/compare/compare_better.json (excerpt)</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
+  &quot;comparison&quot;: {
+    &quot;delta&quot;: 0.22916666666666669,
+    &quot;low&quot;: 0.10416666666666669,
+    &quot;high&quot;: 0.33333333333333337,
+    &quot;verdict&quot;: &quot;better&quot;,
+    &quot;method&quot;: &quot;run-level-bootstrap&quot;,
+    &quot;axes&quot;: {&quot;model&quot;: &quot;match&quot;, &quot;agent&quot;: &quot;match&quot;, &quot;harness&quot;: &quot;match&quot;,
+             &quot;agent_options&quot;: &quot;differs&quot;, &quot;config&quot;: &quot;match&quot;},
+    &quot;attribution&quot;: &quot;single_axis:agent_options&quot;,
+    &quot;resamples&quot;: 10000, &quot;level&quot;: 0.95, &quot;seed&quot;: 294
+  }
+}
+</code></pre></div>
+<p>This is not the same experiment as Astranomy. The demo uses the sample-fix-git taskset and four synthetic traces to check the harness itself. The direction still overlaps. Persistent session history moves the same model&rsquo;s score; interventions, forks and failure reasons have to be logged as blocks before a later comparison can stand; and a score needs cost, latency, repeat count and an interval beside it. The <a href="https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html">five CS329Z gates and 88 tests</a> I published on December 19 sit in the same place.</p>
+<aside class="callout">
+<div class="callout__label">Links</div>
+<ul>
+<li>Astranomy project page — https://research.nvidia.com/labs/srl/projects/astranomy/</li>
+<li>Astranomy blog post (October 7, 2026) — https://research.nvidia.com/labs/srl/post/astranomy/</li>
+<li>Fortune article (November 13, 2026, Wen Shao) — https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/</li>
+<li>RoboLab paper (arXiv 2604.09860) — https://arxiv.org/abs/2604.09860</li>
+<li>RoboLab leaderboard — https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html</li>
+<li>DROID dataset — https://droid-dataset.github.io/</li>
+</ul>
+<p>The two skills live in the private <code>ai-dev-toolkit</code> repository at 3.73.0 (commit <code>e03e791</code>). The address goes in here once the repository can be made public.</p>
+</aside>
+<p><em>The external figures in this piece were read directly from the NVIDIA Seattle Robotics Lab project page and the Fortune article on December 20, 2026. The tool figures come from running verify.sh and demo that same day. Gates and reports change with the code, so check the originals for current values before citing them.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-748-belongs-to-the-third-policy-form">The 74.8% belongs to the third policy form</a></li><li><a href="#what-the-harness-added-was-memory">What the harness added was memory</a></li><li><a href="#the-number-under-the-headline-runs-1856-seconds-a-call">The number under the headline runs 18.56 seconds a call</a></li><li><a href="#as-a-monitor-astra-intervened-on-145-of-steps-and-644-were-grasp-failures">As a monitor, Astra intervened on 14.5% of steps and 64.4% were grasp failures</a></li><li><a href="#five-episodes-per-task-cannot-settle-748-against-663">Five episodes per task cannot settle 74.8% against 66.3%</a></li><li><a href="#fortunes-headline-and-openais-account-say-different-things">Fortune’s headline and OpenAI’s account say different things</a></li><li><a href="#what-my-own-harness-measured-again-today">What my own harness measured again today</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html&text=GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/records-domain-architecture.html"><span>Previous</span><b>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture</b></a><a class="next" href="../posts/data-moat-to-eval.html"><span>Next</span><b>Does the Company With the Most Data Still Win?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

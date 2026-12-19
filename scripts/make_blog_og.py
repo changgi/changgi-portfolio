@@ -180,6 +180,22 @@ CARDS = [
          title="When an Agent Says\n'Done', What Do\nYou Check?", size=68,
          sub="19 lectures · 5 gates · 88 tests · pass@2 83.3% vs 50%",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="astranomy-ko", lang="ko", kicker="AI 에이전트 · 로보틱스 · 12분",
+         title="GPT-6 Astra의 74.8%\n이긴 건 모델일까\n하네스일까?", size=62,
+         sub="66.3% → 74.8% · 18.56초/호출 · 3,090만 토큰 · 태스크당 5회",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="astranomy-en", lang="en", kicker="AI agents · Robotics · 12 min",
+         title="GPT-6 Astra Scored\n74.8%. The Model,\nor the Harness?", size=64,
+         sub="66.3% → 74.8% · 18.56 s/call · 30.9M tokens · 5 episodes per task",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="data-moat-ko", lang="ko", kicker="데이터 아키텍처 · 12분",
+         title="데이터를 가장 많이\n모은 회사가 이긴다는 말,\n지금도 맞을까?", size=60,
+         sub="40,000 시연 · DROID 350시간 공개 · Cosmos 3 · 평가가 남는 자산",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="data-moat-en", lang="en", kicker="Data architecture · 12 min",
+         title="Does the Company\nWith the Most Data\nStill Win?", size=68,
+         sub="40,000 demos · DROID 350 h open · Cosmos 3 · evaluation remains",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

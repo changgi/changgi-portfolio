@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the Company With the Most Data Still Win? — Records & Reasoning</title>
+<meta name="description" content="A 40,000-demonstration scaling study found environment and object diversity matter more than demo count. DROID opened 350 hours across 564 scenes; π0.5 improved from 3 to 104 training locations; NVIDIA&#x27;s Cosmos 3 turns generation and action prediction into one open model. What remains as a moat is evaluation, measured again with my trajectory-eval-harness.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Does the Company With the Most Data Still Win?">
+<meta property="og:description" content="A 40,000-demonstration scaling study found environment and object diversity matter more than demo count. DROID opened 350 hours across 564 scenes; π0.5 improved from 3 to 104 training locations; NVIDIA&#x27;s Cosmos 3 turns generation and action prediction into one open model. What remains as a moat is evaluation, measured again with my trajectory-eval-harness.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/data-moat-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does the Company With the Most Data Still Win?">
+<meta name="twitter:description" content="A 40,000-demonstration scaling study found environment and object diversity matter more than demo count. DROID opened 350 hours across 564 scenes; π0.5 improved from 3 to 104 training locations; NVIDIA&#x27;s Cosmos 3 turns generation and action prediction into one open model. What remains as a moat is evaluation, measured again with my trajectory-eval-harness.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/data-moat-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Does the Company With the Most Data Still Win?", "description": "A 40,000-demonstration scaling study found environment and object diversity matter more than demo count. DROID opened 350 hours across 564 scenes; π0.5 improved from 3 to 104 training locations; NVIDIA's Cosmos 3 turns generation and action prediction into one open model. What remains as a moat is evaluation, measured again with my trajectory-eval-harness.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html", "image": "https://changgi.archives.ai.kr/blog/og/data-moat-en.png", "keywords": "Robot Data, Data Scaling, Synthetic Data, Evaluation, Harness", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/data-moat-to-eval.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Does the Company With the Most Data Still Win?</h1>
+      <p class="article__dek">On December 20, 2026 I read the primary sources directly: arXiv 2410.18647, the DROID dataset page, the π0.5 paper, NVIDIA&#x27;s Cosmos 3 announcement and the Astranomy project page. I also reran the comparison verdict and audit values from my own tools that same day.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 20, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Robot Data</span><span class="tagline">Data Scaling</span><span class="tagline">Synthetic Data</span><span class="tagline">Evaluation</span><span class="tagline">Harness</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Is “we own the most robot data” still a moat?</p>
+      <p class="brief__ans">Diversity comes first. A 40,000-demo study found power-law gains from environments and objects; DROID opened 350 hours over 564 scenes; π0.5 went from 3 to 104 locations. Synthetic data and evaluation harnesses remain.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Leaders weighing robot and AI data strategy</li><li>Engineers building benchmarks and evaluation harnesses</li><li>Readers asking what synthetic data can and cannot replace</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#a-40000-demonstration-study-put-environment-count-before-demo-count"><span class="n">01</span><span>A 40,000-demonstration study put environment count before demo count</span></a></li><li><a href="#droid-collected-350-hours-with-50-people-over-12-months-and-published-it"><span class="n">02</span><span>DROID collected 350 hours with 50 people over 12 months and published it</span></a></li><li><a href="#from-3-locations-to-104-performance-followed"><span class="n">03</span><span>From 3 locations to 104, performance followed</span></a></li><li><a href="#synthetic-data-arrives-to-relieve-the-collection-bottleneck"><span class="n">04</span><span>Synthetic data arrives to relieve the collection bottleneck</span></a></li><li><a href="#when-data-is-open-and-synthetic-the-asset-that-remains-is-evaluation"><span class="n">05</span><span>When data is open and synthetic, the asset that remains is evaluation</span></a></li><li><a href="#what-my-evaluate-trace-fork-compare-audit-tools-measured-today"><span class="n">06</span><span>What my evaluate → trace → fork → compare → audit tools measured today</span></a></li><li><a href="#what-i-could-not-confirm-and-how-far-these-numbers-reach"><span class="n">07</span><span>What I could not confirm and how far these numbers reach</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — Variety over volume</li><li>L2 — Open and synthetic data</li><li>L3 — Remaining moat: evaluation</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">“We have the most data, so we win, right?” That question comes up often in the field. On December 20 I opened four primary sources on robot learning data and read them directly: arXiv 2410.18647 on data scaling laws, the DROID dataset that released 350 hours, π0.5 with its location-count experiment, and NVIDIA&rsquo;s Cosmos 3 announcement on synthetic data.</p>
+<p>Read side by side, the data moat does not stay in one place. This piece follows the numbers that show where collecting and owning lots of data gets weaker, and what remains as an asset after that. At the end it adds values I reran that same day with my own comparison and audit tools.</p>
+<h2 id="a-40000-demonstration-study-put-environment-count-before-demo-count"><span class="num">01</span>A 40,000-demonstration study put environment count before demo count</h2>
+<p>arXiv 2410.18647, “Data Scaling Laws in Imitation Learning for Robotic Manipulation,” is by Fanqi Lin, Yingdong Hu, Pingyue Sheng, Chuan Wen, Jiacheng You and Yang Gao at Tsinghua University, Shanghai Qi Zhi Institute and Shanghai AI Laboratory. Version 1 went up on October 24, 2024 and v4 on June 26, 2026. The project page lists it as an ICLR 2025 Oral presentation.</p>
+<p>The study covers more than 40,000 demonstrations and more than 15,000 real-world robot rollouts. Demonstrations were collected with hand-held UMI grippers and modeled with Diffusion Policy. The authors analyze Pour Water and Mouse Arrangement as case studies, then validate a proposed collection strategy on Fold Towels and Unplug Charger.</p>
+<p>Three findings: generalization to new objects, new environments and environment-object pairs follows a roughly power-law relationship with the number of training environments, objects and pairs. Increasing environment and object diversity beats increasing the absolute number of demonstrations. Once the number of demonstrations per environment or object passes a threshold, adding more has minimal effect.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>What was measured</th>
+<th>What the paper found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the gain scales on</td>
+<td>Generalization follows a power law in training environments, objects and environment-object pairs</td>
+</tr>
+<tr>
+<td>Number of demonstrations</td>
+<td>Weaker effect than environment and object diversity; past a threshold, extra demonstrations have little effect</td>
+</tr>
+<tr>
+<td>Efficient allocation</td>
+<td>32 environments × 1 unique object each × 50 demonstrations → <span class="nw">90%</span> success in new environments and new objects</td>
+</tr>
+<tr>
+<td>Collection cost</td>
+<td>Four collectors in one afternoon → two new tasks at about <span class="nw">90%</span> success in 8 new environments and objects</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The study targets single-task policies. The authors state that task-level generalization is out of scope at this stage.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: two ways to place 1,600 demonstrations. All 1,600 in one environment has little return past a threshold. 32 environments with one object each and 50 demonstrations reached about 90 percent success in new environments with unseen objects.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Two ways to place 1,600 demonstrations — the collection strategy proposed</text>
+
+  <rect x="26" y="56" width="400" height="220" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="14" font-weight="700" fill="#0f172a">All 1,600 in one environment</text>
+  <rect x="44" y="102" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="126" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="150" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="174" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <text x="44" y="222" font-size="11.5" fill="#475569">Past the threshold, extra demonstrations have little effect</text>
+  <text x="44" y="244" font-size="11.5" fill="#475569">Generalization to new scenes must be measured separately</text>
+
+  <rect x="474" y="56" width="400" height="220" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="492" y="84" font-size="14" font-weight="700" fill="#0f172a">32 environments × 1 object × 50 demos</text>
+  <rect x="492" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="538" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="584" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="630" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="676" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="722" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="768" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="814" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="492" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="538" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="584" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="630" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="676" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="722" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="768" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="814" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <text x="492" y="196" font-size="26" font-weight="700" fill="#b45309">90%</text>
+  <text x="492" y="222" font-size="11.5" fill="#475569">Success in new environments and on new objects</text>
+  <text x="492" y="244" font-size="11.5" fill="#475569">Total demonstrations: the same 1,600 as on the left</text>
+
+  <rect x="26" y="292" width="848" height="46" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="320" font-size="11.5" fill="#c9d5e1">40,000+ demonstrations · 15,000+ real rollouts · hand-held UMI grippers · Diffusion Policy · single-task policies</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The paper concludes that environment and object diversity matter more than demonstration count and proposes 32 environments with one unique object and 50 demonstrations each (1,600 total). The left panel is a schematic showing the same 1,600 placed in one environment for comparison.</figcaption></figure>
+
+<h2 id="droid-collected-350-hours-with-50-people-over-12-months-and-published-it"><span class="num">02</span>DROID collected 350 hours with 50 people over 12 months and published it</h2>
+<p>DROID (Distributed Robot Interaction Dataset) holds 76,000 demonstration trajectories and 350 hours of interaction data, collected across 564 scenes and 86 tasks by 50 data collectors in North America, Asia and Europe over 12 months. The site lists 13 institutions and 1,417 camera viewpoints with intrinsic and extrinsic stereo calibration.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>DROID official page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demonstration trajectories</td>
+<td>76,000</td>
+</tr>
+<tr>
+<td>Interaction data</td>
+<td>350 hours</td>
+</tr>
+<tr>
+<td>Scenes</td>
+<td>564</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>86</td>
+</tr>
+<tr>
+<td>Data collectors</td>
+<td>50 (North America, Asia, Europe)</td>
+</tr>
+<tr>
+<td>Institutions</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Collection period</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td>Camera viewpoints</td>
+<td>1,417</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The DROID team open-sourced the full dataset, policy training code and a hardware setup guide. In its experiments, co-training with DROID beat the next best method by 22 percentage points absolute in distribution and 17 points out of distribution. The 1,417 camera viewpoints make the point that this is a different kind of data from many demos shot in one good scene.</p>
+<p>The published DROID became a base for other work. The RoboLab paper evaluates only policies trained on real-world DROID data, and Cosmos3-Nano-Policy in Astranomy&rsquo;s monitor experiment is a WAM fine-tuned on DROID. The asset built by 13 institutions over 12 months became a download that anyone can take.</p>
+<h2 id="from-3-locations-to-104-performance-followed"><span class="num">03</span>From 3 locations to 104, performance followed</h2>
+<p>π0.5 is the VLA model Physical Intelligence posted to arXiv (2504.16054) on April 22, 2025. Its feature is co-training across heterogeneous sources. About 400 hours of data collected with mobile manipulators in around 100 real home environments sit alongside data from other robots, lab tasks, semantic subtask prediction, human language instructions and web data.</p>
+<p>Per the paper, the overwhelming majority of training examples in the first training phase (<span class="nw">97.6%</span>) do not come from mobile manipulators performing household tasks. The rest comes from those other sources.</p>
+<p>The location-scaling experiment stands out. The authors split mobile manipulation data by training location into 3,12,22,53,82 and 104 places, trained on each, and evaluated in mock home environments not seen in training. Training steps were fixed at 40k so each model saw the same number of unique samples. The paper says performance on the test tasks generally improves with more training locations, and the 104-location model matched a control trained directly on data from the test homes.</p>
+<p>In Astranomy&rsquo;s RoboLab-120 zero-shot evaluation, the same π0.5 scored <span class="nw">28.0%</span> (score 43.4). That is a different benchmark and a different robot, so the two numbers are not a like-for-like comparison. Still, the gap between that specialized policy and the <span class="nw">74.8%</span> of a general model inside a harness is wide.</p>
+<h2 id="synthetic-data-arrives-to-relieve-the-collection-bottleneck"><span class="num">04</span>Synthetic data arrives to relieve the collection bottleneck</h2>
+<p>Cosmos 3 was announced at NVIDIA GTC Taipei on May 31, 2026 (June 1 in Korea). NVIDIA&rsquo;s press release describes it as an open world foundation model for physical AI built on a mixture-of-transformers architecture that combines vision reasoning, world generation and action prediction in one system. It natively understands and generates text, images, video, ambient sound and actions.</p>
+<p>By the Hugging Face blog, the line-up is Super at 64B parameters (a 32B reasoner plus a 32B generator) and Nano at 16B (8B plus 8B). The press release says it was trained on billions of samples across text, image, video, sound and action trajectories. Suggested uses include a vision language model, a world model that simulates environments and a backbone for world action models.</p>
+<p>Synthetic data came out with the model. Five synthetic dataset collections are on Hugging Face: Embodied-Robot-Scenes, Physical-Interaction-Scenes, Digital-Human-Scenes, Autonomous-Driving-Scenarios and Warehouse-Operations-Scenes. NVIDIA also announced the Cosmos Coalition with Agile Robots, Black Forest Labs, Generalist, LTX, Runway and Skild AI.</p>
+<p>How far synthetic data can stand in for collection is still open. In the same period, the Astranomy table lists Cosmos3-Nano-Policy at <span class="nw">36.8%</span> success on RoboLab-120 (score 51.9). The open WAM fine-tuned on DROID trails Lakeside, the top specialized reference at <span class="nw">51.0%</span>, and sits 38.0 points below the general-model Agentic policy at <span class="nw">74.8%</span>. NVIDIA&rsquo;s blog says a post-trained Cosmos 3 Nano policy leads RoboLab; I did not confirm which report is newer, because the Astranomy table is dated October 14, 2026 and the conditions may differ.</p>
+<h2 id="when-data-is-open-and-synthetic-the-asset-that-remains-is-evaluation"><span class="num">05</span>When data is open and synthetic, the asset that remains is evaluation</h2>
+<p>Set the four sources side by side and they line up. A law from 40,000 demonstrations says environment count matters more than demonstration count. DROID&rsquo;s 350 hours are public. Synthetic data tools ship as open models. Collecting lots of data is still expensive, yet the time you can keep it locked up is getting shorter.</p>
+<p>The moat then concentrates in three places. First, a collection network for environment and object diversity that is expensive to copy: the paper says four collectors can reach about <span class="nw">90%</span> success in new environments and objects for two new tasks in one afternoon. Second, a synthetic data pipeline: a single model that couples generation and action prediction like Cosmos 3 lowers the cost of producing data. Third, evaluation.</p>
+<p>Evaluation is a bundle of tasks, conditions, repeat counts and a verdict rule. RoboLab-120 splits 120 pick-and-place tasks into 65 simple, 38 moderate and 18 complex, across 44 relational, 91 visual and 36 procedural competency axes. The RoboLab paper (arXiv 2604.09860 v4) restricts evaluation to policies trained on real-world DROID data and runs five episodes per policy. It reports benchmark-level correlation between RoboLab-120 scores and real-world benchmarks.</p>
+<p>Astranomy records its protocol even more tightly: 15 Hz control, simulation paused during inference, three views at 384×216, medium reasoning effort, an 8,192 completion-token cap per call, fixed seeds <span class="nw">0–4 </span>and five episodes per task. Writing those conditions down lets the next study measure with the same ruler. Its classification of 4,254 intervention blocks is also an evaluation item for where a monitor steps in.</p>
+<p>A claim like “our evaluation knows which failures it catches and which it misses” sits closer to a moat than “we collected the most data.” The side that has the conditions behind each number, the repeat count and the taxonomy of failures sees the next improvement first.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: where the data moat moves. Yesterday's moat is lots of collected data, private ownership and repeated collection in one environment. What weakened it: diversity beats volume in a 40,000-demo study, DROID 350 hours is public, Cosmos 3 synthetic data is public, and π0.5 scales from 3 to 104 locations. What remains: a diversity collection network, a synthetic data pipeline, and an evaluation and verification harness.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Where the data moat moves</text>
+
+  <rect x="26" y="56" width="250" height="286" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="10" letter-spacing="1" fill="#64748b">YESTERDAY'S MOAT</text>
+  <text x="44" y="116" font-size="14" font-weight="700" fill="#0f172a">Lots of collected data</text>
+  <text x="44" y="140" font-size="11.5" fill="#475569">Private ownership</text>
+  <text x="44" y="162" font-size="11.5" fill="#475569">Repeated collection in one scene</text>
+  <text x="44" y="212" font-size="11" fill="#64748b">Built on the assumption that</text>
+  <text x="44" y="230" font-size="11" fill="#64748b">more demos win</text>
+
+  <path d="M284 199 H310" stroke="#b45309" stroke-width="2"/>
+  <path d="M304 192 l8 7 -8 7z" fill="#b45309"/>
+
+  <rect x="322" y="56" width="250" height="286" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="340" y="84" font-size="10" letter-spacing="1" fill="#64748b">WHAT WEAKENED IT</text>
+  <text x="340" y="116" font-size="12" font-weight="700" fill="#0f172a">Diversity beats volume</text>
+  <text x="340" y="136" font-size="10.5" fill="#475569">40,000 demos · power-law gain</text>
+  <text x="340" y="166" font-size="12" font-weight="700" fill="#0f172a">DROID is public</text>
+  <text x="340" y="186" font-size="10.5" fill="#475569">76k trajectories · 350 h · 564 scenes</text>
+  <text x="340" y="216" font-size="12" font-weight="700" fill="#0f172a">Cosmos 3 synthetic data</text>
+  <text x="340" y="236" font-size="10.5" fill="#475569">open model · 5 dataset collections</text>
+  <text x="340" y="266" font-size="12" font-weight="700" fill="#0f172a">π0.5 location scaling</text>
+  <text x="340" y="286" font-size="10.5" fill="#475569">3 → 104 locations · performance up</text>
+
+  <path d="M580 199 H606" stroke="#b45309" stroke-width="2"/>
+  <path d="M600 192 l8 7 -8 7z" fill="#b45309"/>
+
+  <rect x="618" y="56" width="256" height="286" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="636" y="84" font-size="10" letter-spacing="1" fill="#b45309">WHAT REMAINS</text>
+  <text x="636" y="116" font-size="12.5" font-weight="700" fill="#0f172a">① Diversity collection network</text>
+  <text x="636" y="136" font-size="10.5" fill="#475569">4 people · one afternoon · 8 new envs 90%</text>
+  <text x="636" y="166" font-size="12.5" font-weight="700" fill="#0f172a">② Synthetic data pipeline</text>
+  <text x="636" y="186" font-size="10.5" fill="#475569">Cosmos 3 Super 64B · Nano 16B</text>
+  <text x="636" y="216" font-size="12.5" font-weight="700" fill="#0f172a">③ Evaluation harness</text>
+  <text x="636" y="236" font-size="10.5" fill="#475569">RoboLab-120 · TE-1~TE-10</text>
+  <text x="636" y="286" font-size="10.5" fill="#64748b">Conditions, repeats, verdict rules:</text>
+  <text x="636" y="304" font-size="10.5" fill="#64748b">whoever holds them sees gains first</text>
+
+  <rect x="26" y="358" width="848" height="40" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="383" font-size="11" fill="#c9d5e1">DROID is public · synthetic data is public · what remains is evaluation and a verification harness</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. How the data moat moves from ownership toward evaluation. The four sources in the middle panel weaken the assumptions on the left, and three assets remain on the right.</figcaption></figure>
+
+<h2 id="what-my-evaluate-trace-fork-compare-audit-tools-measured-today"><span class="num">06</span>What my evaluate → trace → fork → compare → audit tools measured today</h2>
+<p>My tools ask the same question. On the morning of December 20 I reran trajectory-eval-harness 1.0.0 and prompt-craft-kit 1.2.0 from ai-dev-toolkit 3.73.0 (commit e03e791).</p>
+<p>trajectory-eval-harness re-creates the Evaluate → Trace → Fork loop, Repeat-Noise separation and Cost-per-Success audit of a2sys Agent Studio v0.1.0 using only the Python standard library. It has five commands (record, trace, fork, compare, audit) and gates TE-1 to TE-10.</p>
+<p><code>bash skills/trajectory-eval-harness/verify.sh</code> passed 40 unit tests, passed 9 of 9 artifacts under the 10 gates, caught 12 of 12 broken copies and reported zero doctor problems. Its comparisons require at least 5 repeats, 10,000 bootstrap resamples, seed 294 and a <span class="nw">95%</span> interval.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Run on December 20, 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compare better</td>
+<td>delta +0.2292 · <span class="nw">95%</span> interval [+0.1042, +0.3333] · verdict better</td>
+</tr>
+<tr>
+<td>attribution</td>
+<td>single_axis:agent_options (one of five axes differs)</td>
+</tr>
+<tr>
+<td>task classes</td>
+<td>fixed 3 · improved 1 · regressed 1 · same_pass 2 · same_flaky 1 · broken 0</td>
+</tr>
+<tr>
+<td>compare noise (same conditions repeated)</td>
+<td>delta 0 · interval [−0.125, +0.104] · verdict uncertain</td>
+</tr>
+<tr>
+<td>fork</td>
+<td>2 fixed (append_user_message Δllm_calls −1, edit_tool_result Δllm_calls −2)</td>
+</tr>
+<tr>
+<td>audit</td>
+<td>4 trials · 2 resolved · $0.01600625 per success · failed spend $0.0181375 of $0.0320125 (<span class="nw">56.7%</span>)</td>
+</tr>
+<tr>
+<td>gates</td>
+<td>TE-1 to TE-10 · weights sum 100 · 9/9 artifacts PASS</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<div class="code"><div class="code__bar"><span class="fname">work/teh-demo-1220/audit/audit.json (excerpt)</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
+  &quot;summary&quot;: {
+    &quot;trials&quot;: 4,
+    &quot;resolved&quot;: 2,
+    &quot;success_rate&quot;: 0.5,
+    &quot;total_cost_usd&quot;: 0.0320125,
+    &quot;cost_per_success&quot;: 0.01600625,
+    &quot;duration_per_success_ms&quot;: 13922.5,
+    &quot;steps_per_success&quot;: 8.5,
+    &quot;tool_calls_per_success&quot;: 8.5,
+    &quot;cost_of_failed&quot;: 0.0181375,
+    &quot;total_prompt_tokens&quot;: 37150,
+    &quot;total_completion_tokens&quot;: 1280,
+    &quot;total_cached_tokens&quot;: 24200,
+    &quot;top_cost_trace_id&quot;: &quot;t-improved-001&quot;,
+    &quot;top_cost_usd&quot;: 0.011175
+  }
+}
+</code></pre></div>
+<p>prompt-craft-kit 1.2.0 passed 50 unit tests, 30 library builds and 11 pipelines received PASS (100 points) under PC-1 to PC-17, and the gates caught 17 of 17 broken copies. It has 22 presets and 17 gates. The <a href="https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html">five CS329Z gates and 88 tests</a> I published on December 19 sit in the same place.</p>
+<p>These values come from the tool checking itself on the sample-fix-git taskset and four synthetic traces, not from production data. The procedure is the same. Rerunning the same conditions to see whether delta 0 lands in an interval that includes zero, and checking whether an apparent improvement sits outside the noise, is part of the evaluation.</p>
+<h2 id="what-i-could-not-confirm-and-how-far-these-numbers-reach"><span class="num">07</span>What I could not confirm and how far these numbers reach</h2>
+<p>Some values were left out because I could not confirm them. A planning note mentioned “52 buildings” for DROID, which I did not find on the official page. I used only the scene count of 564, 86 tasks, 50 collectors, 13 institutions, 76,000 demonstrations, 350 hours and 1,417 camera viewpoints.</p>
+<p>The data scaling law comes from single-task policies with hand-held UMI grippers and Diffusion Policy. I did not extend it to generalist VLAs or multitask models. The four tasks are Pour Water, Mouse Arrangement, Fold Towels and Unplug Charger.</p>
+<p>For π0.5&rsquo;s location experiment I quoted the qualitative trend the paper reports, that performance generally improves with more training locations. I did not read exact per-bar values from Figures 8 and 9, so none appear here. Synthetic data is described from NVIDIA&rsquo;s announcement; I did not generate any and measure its performance. The <span class="nw">36.8%</span> for Cosmos3-Nano-Policy comes from Astranomy&rsquo;s zero-shot run on the DROID robot with five episodes per task.</p>
+<p>The values from my tools are synthetic demo output. They pin the harness itself and say nothing about the performance of an agent or a model.</p>
+<aside class="callout">
+<div class="callout__label">Links</div>
+<ul>
+<li>arXiv 2410.18647, Data Scaling Laws in Imitation Learning for Robotic Manipulation — https://arxiv.org/abs/2410.18647</li>
+<li>Data Scaling Laws project page — https://data-scaling-laws.github.io/</li>
+<li>DROID dataset — https://droid-dataset.github.io/</li>
+<li>DROID paper (arXiv 2403.12945) — https://arxiv.org/abs/2403.12945</li>
+<li>π0.5 (arXiv 2504.16054) — https://arxiv.org/abs/2504.16054</li>
+<li>π0.5 blog (April 22, 2025) — https://www.pi.website/blog/pi05</li>
+<li>NVIDIA Cosmos 3 press release — https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai</li>
+<li>Hugging Face Cosmos 3 — https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai</li>
+<li>Astranomy project page — https://research.nvidia.com/labs/srl/projects/astranomy/</li>
+<li>RoboLab paper (arXiv 2604.09860) — https://arxiv.org/abs/2604.09860</li>
+</ul>
+<p>The two skills live in the private <code>ai-dev-toolkit</code> repository at 3.73.0 (commit <code>e03e791</code>). The address goes in here once the repository can be made public.</p>
+</aside>
+<p><em>The external figures in this piece were confirmed directly from arXiv, the DROID page, the π0.5 paper, NVIDIA&rsquo;s announcement and the Astranomy project page on December 20, 2026. The tool figures come from running verify.sh and demo that same day. Gates and reports change with the code, so check the originals for current values before citing them.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#a-40000-demonstration-study-put-environment-count-before-demo-count">A 40,000-demonstration study put environment count before demo count</a></li><li><a href="#droid-collected-350-hours-with-50-people-over-12-months-and-published-it">DROID collected 350 hours with 50 people over 12 months and published it</a></li><li><a href="#from-3-locations-to-104-performance-followed">From 3 locations to 104, performance followed</a></li><li><a href="#synthetic-data-arrives-to-relieve-the-collection-bottleneck">Synthetic data arrives to relieve the collection bottleneck</a></li><li><a href="#when-data-is-open-and-synthetic-the-asset-that-remains-is-evaluation">When data is open and synthetic, the asset that remains is evaluation</a></li><li><a href="#what-my-evaluate-trace-fork-compare-audit-tools-measured-today">What my evaluate → trace → fork → compare → audit tools measured today</a></li><li><a href="#what-i-could-not-confirm-and-how-far-these-numbers-reach">What I could not confirm and how far these numbers reach</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html&text=Does the Company With the Most Data Still Win?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/astranomy-harness-numbers.html"><span>Previous</span><b>GPT-6 Astra Scored 74.8%. Did the Model Win, or the Harness?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

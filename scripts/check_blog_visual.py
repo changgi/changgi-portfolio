@@ -44,6 +44,8 @@ PAGES = [
     ("ko-tools", "/blog/posts/seven-tools-field-guide.html"),
     ("ko-domain", "/blog/posts/records-domain-architecture.html"),
     ("ko-agentgates", "/blog/posts/agent-gates-88-tests.html"),
+    ("ko-astranomy", "/blog/posts/astranomy-harness-numbers.html"),
+    ("ko-moat", "/blog/posts/data-moat-to-eval.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -64,6 +66,8 @@ PAGES = [
     ("en-tools", "/blog/en/posts/seven-tools-field-guide.html"),
     ("en-domain", "/blog/en/posts/records-domain-architecture.html"),
     ("en-agentgates", "/blog/en/posts/agent-gates-88-tests.html"),
+    ("en-astranomy", "/blog/en/posts/astranomy-harness-numbers.html"),
+    ("en-moat", "/blog/en/posts/data-moat-to-eval.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

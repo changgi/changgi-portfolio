@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까? — 기록과 추론</title>
+<meta name="description" content="환경·물체의 다양성이 시연 개수보다 먼저라는 데이터 스케일링 법칙(arXiv 2410.18647), 12개월 동안 50명이 모아 350시간을 공개한 DROID, 장소 3곳에서 104곳으로 늘며 성능이 오른 π0.5, 합성 데이터를 내놓는 NVIDIA Cosmos 3를 차례로 놓고, 남는 자산이 평가와 검증 하네스임을 우리 trajectory-eval-harness 실측으로 확인한다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?">
+<meta property="og:description" content="환경·물체의 다양성이 시연 개수보다 먼저라는 데이터 스케일링 법칙(arXiv 2410.18647), 12개월 동안 50명이 모아 350시간을 공개한 DROID, 장소 3곳에서 104곳으로 늘며 성능이 오른 π0.5, 합성 데이터를 내놓는 NVIDIA Cosmos 3를 차례로 놓고, 남는 자산이 평가와 검증 하네스임을 우리 trajectory-eval-harness 실측으로 확인한다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/data-moat-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?">
+<meta name="twitter:description" content="환경·물체의 다양성이 시연 개수보다 먼저라는 데이터 스케일링 법칙(arXiv 2410.18647), 12개월 동안 50명이 모아 350시간을 공개한 DROID, 장소 3곳에서 104곳으로 늘며 성능이 오른 π0.5, 합성 데이터를 내놓는 NVIDIA Cosmos 3를 차례로 놓고, 남는 자산이 평가와 검증 하네스임을 우리 trajectory-eval-harness 실측으로 확인한다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/data-moat-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?", "description": "환경·물체의 다양성이 시연 개수보다 먼저라는 데이터 스케일링 법칙(arXiv 2410.18647), 12개월 동안 50명이 모아 350시간을 공개한 DROID, 장소 3곳에서 104곳으로 늘며 성능이 오른 π0.5, 합성 데이터를 내놓는 NVIDIA Cosmos 3를 차례로 놓고, 남는 자산이 평가와 검증 하네스임을 우리 trajectory-eval-harness 실측으로 확인한다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html", "image": "https://changgi.archives.ai.kr/blog/og/data-moat-ko.png", "keywords": "로봇 데이터, 데이터 스케일링, 합성 데이터, 평가, 하네스", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/data-moat-to-eval.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?</h1>
+      <p class="article__dek">2026년 12월 20일에 arXiv 2410.18647 원문, DROID 공식 페이지, π0.5 논문, NVIDIA Cosmos 3 발표문과 Astranomy 프로젝트 페이지를 직접 읽고 수치를 확인했다. 우리 도구의 비교 판정과 감사 값도 같은 날 다시 실행했다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 20일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">로봇 데이터</span><span class="tagline">데이터 스케일링</span><span class="tagline">합성 데이터</span><span class="tagline">평가</span><span class="tagline">하네스</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">로봇 AI에서 데이터를 많이 가진 쪽이 이긴다는 말은 지금도 맞을까요?</p>
+      <p class="brief__ans">개수보다 환경·물체의 다양성이 먼저다. <span class="nw">40,000개</span> 시연으로 잰 법칙이 그렇고, DROID는 <span class="nw">350시간</span>을 공개했고, π0.5는 장소 <span class="nw">104곳</span>에서 성능이 올랐다. 합성 데이터와 평가 설계가 남는 자산이다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>로봇·AI 데이터 전략을 검토하는 실무자</li><li>평가 하네스와 벤치마크를 만드는 엔지니어</li><li>합성 데이터의 효과와 한계를 궁금해하는 독자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#시연-40000개로-잰-법칙은-개수보다-환경-수를-먼저-봤다"><span class="n">01</span><span>시연 <span class="nw">40,000개</span>로 잰 법칙은 개수보다 환경 수를 먼저 봤다</span></a></li><li><a href="#12개월-동안-50명이-모은-droid-350시간은-공개됐다"><span class="n">02</span><span><span class="nw">12개월</span> 동안 <span class="nw">50명</span>이 모은 DROID <span class="nw">350시간</span>은 공개됐다</span></a></li><li><a href="#장소-3곳에서-104곳으로-늘자-성능이-따라-올랐다"><span class="n">03</span><span>장소 <span class="nw">3곳</span>에서 <span class="nw">104곳</span>으로 늘자 성능이 따라 올랐다</span></a></li><li><a href="#합성-데이터가-수집-병목을-메우는-쪽에서-나왔다"><span class="n">04</span><span>합성 데이터가 수집 병목을 메우는 쪽에서 나왔다</span></a></li><li><a href="#데이터가-공개되고-합성되면-남는-자산은-평가다"><span class="n">05</span><span>데이터가 공개되고 합성되면 남는 자산은 평가다</span></a></li><li><a href="#우리-evaluate-trace-fork-compare-audit으로-다시-잰-값"><span class="n">06</span><span>우리 evaluate → trace → fork → compare → audit으로 다시 잰 값</span></a></li><li><a href="#확인하지-못한-것과-이-숫자가-닿는-범위"><span class="n">07</span><span>확인하지 못한 것과 이 숫자가 닿는 범위</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 많음보다 다양한 데이터</li><li>2층 — 개방과 합성 데이터</li><li>3층 — 남는 해자, 평가</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">「우리 데이터가 제일 많으니까 이기겠죠?」 현장에서 자주 듣는 말이다. 나는 <span class="nw">12월 20일</span>에 로봇 학습 데이터에 관한 1차 자료 네 편을 직접 열어 읽었다. 데이터 스케일링 법칙을 다룬 arXiv 2410.18647, <span class="nw">350시간</span>을 공개한 DROID 데이터셋, 장소 수를 늘려 가며 성능을 잰 π0.5, 합성 데이터를 내놓은 NVIDIA Cosmos 3 발표문이다.</p>
+<p>읽고 나니 데이터 해자는 한 자리에 머물러 있지 않았다. 이 글은 네 자료에서 확인한 숫자로 많이 모으고 나만 가진 데이터가 약해지는 자리를 따라간다. 그 뒤에 남는 자산이 무엇인지도 본다. 마지막에는 우리가 만든 비교·감사 도구로 같은 날 다시 잰 값을 붙인다.</p>
+<h2 id="시연-40000개로-잰-법칙은-개수보다-환경-수를-먼저-봤다"><span class="num">01</span>시연 <span class="nw">40,000개</span>로 잰 법칙은 개수보다 환경 수를 먼저 봤다</h2>
+<p>arXiv 2410.18647 「Data Scaling Laws in Imitation Learning for Robotic Manipulation」은 칭화대·상하이 치즈 연구소·상하이 AI 연구소의 Fanqi Lin, Yingdong Hu, Pingyue Sheng, Chuan Wen, Jiacheng You, Yang Gao가 썼다. <span class="nw">2024년 10월 24일</span>에 첫 판이 올라왔고 <span class="nw">2026년 6월 26일</span>에 v4가 올라와 있다. 프로젝트 페이지에는 ICLR 2025 Oral 발표라고 적혀 있다.</p>
+<p>연구는 시연 <span class="nw">40,000개</span>가 넘고 실제 로봇 롤아웃이 <span class="nw">15,000회</span>가 넘는다. 손에 들고 쓰는 UMI 그리퍼로 사람 시연을 모았고 Diffusion Policy로 학습했다. 물 붓기(Pour Water)와 마우스 정리(Mouse Arrangement)를 사례로 분석한 뒤, 수건 접기(Fold Towels)와 충전기 뽑기(Unplug Charger)로 제안한 수집 전략을 검증했다.</p>
+<p>논문이 확인한 법칙은 셋이다. 새 물체·새 환경·환경-물체 쌍에 대한 일반화가 학습 환경 수, 물체 수, 쌍의 수에 대해 대략 거듭제곱 법칙을 따른다. 환경과 물체의 다양성을 늘리는 쪽이 시연 개수를 늘리는 쪽보다 훨씬 효과가 크다. 환경이나 물체당 시연 수는 일정 임계점을 넘으면 더 늘려도 효과가 작다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>본 것</th>
+<th>논문이 확인한 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무엇을 불리나</td>
+<td>학습 환경 수·물체 수·환경-물체 쌍의 수에서 일반화가 거듭제곱 법칙을 따름</td>
+</tr>
+<tr>
+<td>시연 개수</td>
+<td>환경·물체 다양성보다 효과가 작음. 임계점 이후 추가 시연은 효과가 작음</td>
+</tr>
+<tr>
+<td>효율적인 배분</td>
+<td>환경 <span class="nw">32개</span> · 환경마다 고유 물체 <span class="nw">1종</span> · 시연 <span class="nw">50개</span> → 새 환경·새 물체에서 <span class="nw">90%</span> 성공</td>
+</tr>
+<tr>
+<td>수집 비용</td>
+<td>수집자 <span class="nw">4명</span>이 한 오후 → 새 과제 <span class="nw">2종</span>을 새 환경 <span class="nw">8곳</span>·새 물체에서 약 <span class="nw">90%</span> 성공</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>이 실험의 대상은 단일 과제 정책이다. 저자들도 과제 수준 일반화는 다루지 않았다고 적는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 시연 1,600개의 두 가지 배분. 한 환경에 1,600개를 넣는 방식은 임계점을 넘으면 효과가 작다. 32개 환경에 물체 1종씩 시연 50개를 넣는 방식은 새 환경과 새 물체에서 90퍼센트 성공을 냈다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">시연 1,600개를 놓는 두 가지 방법 — 논문이 제안한 수집 전략</text>
+
+  <rect x="26" y="56" width="400" height="220" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="14" font-weight="700" fill="#0f172a">한 환경에 1,600개</text>
+  <rect x="44" y="102" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="126" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="150" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <rect x="44" y="174" width="364" height="18" rx="3" fill="#cbd5e1"/>
+  <text x="44" y="222" font-size="11.5" fill="#475569">임계점을 넘으면 시연을 더 넣어도 효과가 작다</text>
+  <text x="44" y="244" font-size="11.5" fill="#475569">새 환경·새 물체로의 일반화는 따로 재야 한다</text>
+
+  <rect x="474" y="56" width="400" height="220" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="492" y="84" font-size="14" font-weight="700" fill="#0f172a">환경 32개 × 물체 1종 × 시연 50개</text>
+  <rect x="492" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="538" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="584" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="630" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="676" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="722" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="768" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="814" y="102" width="42" height="18" rx="3" fill="#b45309"/>
+  <rect x="492" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="538" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="584" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="630" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="676" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="722" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="768" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <rect x="814" y="126" width="42" height="18" rx="3" fill="#d97706"/>
+  <text x="492" y="196" font-size="26" font-weight="700" fill="#b45309">90%</text>
+  <text x="492" y="222" font-size="11.5" fill="#475569">새 환경과 새 물체에서 성공</text>
+  <text x="492" y="244" font-size="11.5" fill="#475569">합계 시연 수는 왼쪽과 같은 1,600개다</text>
+
+  <rect x="26" y="292" width="848" height="46" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="320" font-size="11.5" fill="#c9d5e1">시연 40,000개 이상 · 실제 롤아웃 15,000회 이상 · 손에 든 UMI 그리퍼 · Diffusion Policy · 단일 과제 정책</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 논문은 환경과 물체의 다양성이 시연 개수보다 중요하다고 결론짓고, 환경 <span class="nw">32개</span>에 고유 물체 <span class="nw">1종</span>·시연 50개씩(합계 <span class="nw">1,600개</span>)을 모으는 전략을 제시했다. 왼쪽은 같은 <span class="nw">1,600개</span>를 한 환경에 넣은 경우를 비교용으로 그린 구조 도해다.</figcaption></figure>
+
+<h2 id="12개월-동안-50명이-모은-droid-350시간은-공개됐다"><span class="num">02</span><span class="nw">12개월</span> 동안 <span class="nw">50명</span>이 모은 DROID <span class="nw">350시간</span>은 공개됐다</h2>
+<p>DROID(Distributed Robot Interaction Dataset)는 <span class="nw">76,000개</span> 시연 궤적, <span class="nw">350시간</span> 상호작용 데이터다. <span class="nw">564개</span> 장면과 <span class="nw">86개</span> 과제에서 모았고, 북미·아시아·유럽의 수집가 <span class="nw">50명</span>이 <span class="nw">12개월</span> 동안 <span class="nw">13개</span> 기관에서 수집했다. 내·외부 보정이 붙은 카메라 시점은 1,417개다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>DROID 공식 페이지 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시연 궤적</td>
+<td><span class="nw">76,000개</span></td>
+</tr>
+<tr>
+<td>상호작용 시간</td>
+<td><span class="nw">350시간</span></td>
+</tr>
+<tr>
+<td>장면</td>
+<td><span class="nw">564개</span></td>
+</tr>
+<tr>
+<td>과제</td>
+<td><span class="nw">86개</span></td>
+</tr>
+<tr>
+<td>수집가</td>
+<td><span class="nw">50명</span> (북미·아시아·유럽)</td>
+</tr>
+<tr>
+<td>기관</td>
+<td><span class="nw">13곳</span></td>
+</tr>
+<tr>
+<td>기간</td>
+<td><span class="nw">12개월</span></td>
+</tr>
+<tr>
+<td>카메라 시점</td>
+<td><span class="nw">1,417개</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>DROID 팀은 데이터셋 전체와 정책 학습 코드, 로봇 하드웨어 재현 안내를 공개했다. 실험에서도 DROID를 함께 학습한 정책이 같은 분포에서 다음 최고 방법보다 22%포인트 절대값으로, 분포 밖에서 17%포인트 높은 성공률을 냈다. 카메라 시점 1,417개라는 숫자는 잘 찍은 한 환경에서 많이 모으는 것과 다른 종류의 데이터라는 점을 보여 준다.</p>
+<p>공개된 DROID는 다른 연구의 기반이 됐다. RoboLab 논문은 평가 대상 정책을 모두 실제 DROID 데이터로만 학습했다고 적는다. Astranomy가 감독자 실험에 쓴 Cosmos3-Nano-Policy도 DROID 데이터로 미세조정한 WAM이다. <span class="nw">12개월</span>, <span class="nw">50명</span>, <span class="nw">13개</span> 기관이 만든 <span class="nw">350시간</span>짜리 자산이 누구나 내려받는 바닥이 됐다.</p>
+<h2 id="장소-3곳에서-104곳으로-늘자-성능이-따라-올랐다"><span class="num">03</span>장소 <span class="nw">3곳</span>에서 <span class="nw">104곳</span>으로 늘자 성능이 따라 올랐다</h2>
+<p>π0.5는 Physical Intelligence가 <span class="nw">2025년 4월 22일</span> arXiv에 올린(2504.16054) VLA 모델이다. 여러 출처를 섞어 학습(co-training)하는 구조가 특징이다. 모바일 매니퓰레이터로 여러 실제 가정집에서 모은 데이터는 약 <span class="nw">400시간</span>, 약 <span class="nw">100개</span> 가정 환경이다.</p>
+<p>논문에 따르면 첫 학습 단계에서 모바일 매니퓰레이터의 가사 과제 데이터가 아닌 곳에서 오는 학습 예시가 97.6%다. 다른 로봇 데이터, 실험실 과제 데이터, 고수준 의미 과제 예측, 사람이 준 언어 지시, 웹 데이터에서 만든 예시다.</p>
+<p>장소 수 스케일링 실험이 눈에 띈다. 모바일 매니퓰레이션 데이터를 학습 장소 3, 12, 22, 53, 82, <span class="nw">104곳</span>으로 나눠 후학습을 하고, 학습에서 본 적 없는 모의 가정 환경에서 평가했다. 학습 스텝은 40k로 맞춰 각 모델이 같은 수의 고유 샘플을 보게 했다. 논문은 학습 장소 수가 늘수록 성공률과 언어 지시 따라가기 성능이 일반적으로 올라갔다고 적는다. <span class="nw">104곳</span> 모델은 테스트 가정의 데이터로 직접 학습한 대조군과 비슷한 성적에 도달했다.</p>
+<p>같은 π0.5가 Astranomy의 RoboLab-120 제로샷 평가에서는 <span class="nw">28.0%</span>(완료 점수 43.4)를 냈다. 서로 다른 데이터와 로봇으로 학습된 정책을 다른 시뮬레이션에서 잰 값이니 같은 자로 잰 비교는 아니다. 그래도 특화 데이터를 가진 정책의 점수가 범용 모델과 하네스의 <span class="nw">74.8%</span>와 크게 벌어졌다는 사실은 눈여겨볼 만하다.</p>
+<h2 id="합성-데이터가-수집-병목을-메우는-쪽에서-나왔다"><span class="num">04</span>합성 데이터가 수집 병목을 메우는 쪽에서 나왔다</h2>
+<p><span class="nw">2026년 5월 31일</span>(한국 시간 <span class="nw">6월 1일</span>) NVIDIA GTC Taipei에서 Cosmos 3가 공개됐다. NVIDIA 보도자료는 Cosmos 3를 물리 AI용 공개 월드 파운데이션 모델로 소개한다. mixture-of-transformers 구조로 시각 추론, 월드 생성, 행동 예측을 한 시스템에 합쳤다. 텍스트·이미지·비디오·주변 소리·행동을 네이티브로 이해하고 생성한다.</p>
+<p>규모는 허깅페이스 블로그 기준 Super 64B(추론부 32B + 생성부 32B), Nano 16B(8B + 8B)다. 보도자료는 텍스트·이미지·비디오·소리·행동 궤적 전반에 걸쳐 수십억 샘플로 학습했다고 적는다. 용도로는 비전 언어 모델, 환경을 시뮬레이션하는 월드 모델, 로봇 정책을 위한 월드 액션 모델의 백본을 든다.</p>
+<p>합성 데이터 산출물도 함께 나왔다. 허깅페이스에 Embodied-Robot-Scenes, Physical-Interaction-Scenes, Digital-Human-Scenes, Autonomous-Driving-Scenarios, Warehouse-Operations-Scenes 다섯 합성 데이터셋 묶음이 공개됐다. NVIDIA는 Cosmos Coalition에 Agile Robots, Black Forest Labs, Generalist, LTX, Runway, Skild AI가 참여한다고 밝혔다.</p>
+<p>합성 데이터가 데이터 수집의 한계를 어디까지 대신하는지는 아직 열려 있다. 같은 시기 Astranomy 표에서 Cosmos3-Nano-Policy는 RoboLab-120에서 <span class="nw">36.8%</span>(완료 점수 51.9)를 냈다. DROID로 미세조정한 공개 WAM이 특화 정책 참조 최고인 Lakeside <span class="nw">51.0%</span>에 못 미치고, 범용 모델 Agentic(<span class="nw">74.8%</span>)과도 38.0포인트 차이였다. NVIDIA 블로그는 Cosmos 3 Nano를 후학습한 정책이 RoboLab에서 1위라고 적었다. 지금 확인한 Astranomy 표(<span class="nw">2026년 10월 14일</span>)와는 조건이나 시점이 다를 수 있어 어느 쪽이 최신인지는 확인하지 않았다.</p>
+<h2 id="데이터가-공개되고-합성되면-남는-자산은-평가다"><span class="num">05</span>데이터가 공개되고 합성되면 남는 자산은 평가다</h2>
+<p>네 자료를 나란히 놓으면 결이 맞는다. <span class="nw">40,000개</span> 시연으로 환경 수가 시연 수보다 중요하다는 법칙이 나왔고, <span class="nw">350시간</span>짜리 DROID는 공개됐고, 합성 데이터 도구는 오픈 모델로 나왔다. 데이터를 많이 모으는 비용은 여전히 비싸다. 그래도 모은 데이터를 잠가 둘 수 있는 시간은 짧아지고 있다.</p>
+<p>그때 해자를 만드는 자리는 세 군데로 모인다. 첫째, 값싸게 모으기 어려운 환경·물체 다양성을 확보하는 수집망이다. 논문은 수집자 <span class="nw">4명</span>이 한 오후면 새 과제 <span class="nw">2종</span>의 새 환경 <span class="nw">8곳</span>·새 물체 일반화를 <span class="nw">90%</span>까지 올린다고 적는다. 둘째, 합성 데이터 파이프라인이다. Cosmos 3처럼 생성과 행동 예측을 한 모델로 묶는 도구가 나오면 데이터 생산 비용이 내려간다. 셋째, 평가다.</p>
+<p>평가는 과제, 조건, 반복, 판정 규칙의 묶음이다. RoboLab-120은 <span class="nw">120개</span> 집기·놓기 과제를 쉬움 65·보통 38·어려움 <span class="nw">18개</span>로 나누고, 능력 축을 시각 44·절차 91·관계 <span class="nw">36개</span>로 잡았다. RoboLab 논문(arXiv 2604.09860 v4)은 평가 대상을 실제 DROID 데이터로만 학습한 정책으로 한정하고 정책마다 5 에피소드씩 돌린다. 본문은 RoboLab-120 성적이 실제 벤치마크와 벤치마크 수준의 상관을 보였다고 적는다.</p>
+<p>Astranomy는 평가 규칙을 더 촘촘히 적었다. 15Hz 제어, 추론 중 시뮬레이션 정지, 384×216 세 시점, medium 추론 강도, 호출당 8,192 완료 토큰 상한, 고정 시드 0~4, 태스크당 5 에피소드. 이 조건을 그대로 적어 두어야 다음 연구가 같은 자로 다시 잴 수 있다. 개입 블록 <span class="nw">4,254개</span>의 원인 분류도 감독자가 어디에서 개입하는지를 재는 평가 항목이 된다.</p>
+<p>우리 데이터가 제일 많다는 명제보다 우리 평가가 어떤 실패를 잡고 어떤 실패를 놓치는지 안다는 명제가 해자에 가깝다. 숫자가 나온 조건과 반복 횟수, 틀린 이유의 분류를 가진 쪽이 다음 개선을 먼저 본다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="도해: 데이터 해자가 옮겨 가는 구조. 왼쪽 어제의 해자는 많이 모은 데이터와 한 환경에서의 반복 수집이다. 가운데 무엇이 약하게 했는지는 다양성이 개수보다 중요하다는 법칙, DROID 350시간 공개, Cosmos 3 합성 데이터 공개, π0.5의 장소 104곳 스케일링이다. 오른쪽 남은 자산은 다양성 수집망, 합성 데이터 파이프라인, 평가와 검증 하네스다.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">데이터 해자는 어디로 옮겨 가나</text>
+
+  <rect x="26" y="56" width="250" height="286" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="10" letter-spacing="1" fill="#64748b">어제의 해자</text>
+  <text x="44" y="116" font-size="14" font-weight="700" fill="#0f172a">많이 모은 데이터</text>
+  <text x="44" y="140" font-size="11.5" fill="#475569">비공개 소유</text>
+  <text x="44" y="162" font-size="11.5" fill="#475569">한 환경에서 반복 수집</text>
+  <text x="44" y="212" font-size="11" fill="#64748b">시연 개수를 늘리는 쪽이</text>
+  <text x="44" y="230" font-size="11" fill="#64748b">이긴다는 가정 위에 섰다</text>
+
+  <path d="M284 199 H310" stroke="#b45309" stroke-width="2"/>
+  <path d="M304 192 l8 7 -8 7z" fill="#b45309"/>
+
+  <rect x="322" y="56" width="250" height="286" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="340" y="84" font-size="10" letter-spacing="1" fill="#64748b">무엇이 약하게 했나</text>
+  <text x="340" y="116" font-size="12" font-weight="700" fill="#0f172a">다양성 &gt; 개수</text>
+  <text x="340" y="136" font-size="10.5" fill="#475569">시연 40,000개 · 거듭제곱 법칙</text>
+  <text x="340" y="166" font-size="12" font-weight="700" fill="#0f172a">DROID 공개</text>
+  <text x="340" y="186" font-size="10.5" fill="#475569">76k 궤적 · 350시간 · 564 장면</text>
+  <text x="340" y="216" font-size="12" font-weight="700" fill="#0f172a">Cosmos 3 합성 데이터</text>
+  <text x="340" y="236" font-size="10.5" fill="#475569">공개 오픈 모델 · 5개 데이터셋</text>
+  <text x="340" y="266" font-size="12" font-weight="700" fill="#0f172a">π0.5 장소 스케일링</text>
+  <text x="340" y="286" font-size="10.5" fill="#475569">장소 3곳 → 104곳 · 성능 상승</text>
+
+  <path d="M580 199 H606" stroke="#b45309" stroke-width="2"/>
+  <path d="M600 192 l8 7 -8 7z" fill="#b45309"/>
+
+  <rect x="618" y="56" width="256" height="286" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="636" y="84" font-size="10" letter-spacing="1" fill="#b45309">남은 자산</text>
+  <text x="636" y="116" font-size="12.5" font-weight="700" fill="#0f172a">① 다양성 수집망</text>
+  <text x="636" y="136" font-size="10.5" fill="#475569">4명·한 오후 → 새 환경 8곳 90%</text>
+  <text x="636" y="166" font-size="12.5" font-weight="700" fill="#0f172a">② 합성 데이터 파이프라인</text>
+  <text x="636" y="186" font-size="10.5" fill="#475569">Cosmos 3 Super 64B · Nano 16B</text>
+  <text x="636" y="216" font-size="12.5" font-weight="700" fill="#0f172a">③ 평가·검증 하네스</text>
+  <text x="636" y="236" font-size="10.5" fill="#475569">RoboLab-120 · TE-1~TE-10</text>
+  <text x="636" y="286" font-size="10.5" fill="#64748b">조건·반복·판정 규칙을 가진 쪽이</text>
+  <text x="636" y="304" font-size="10.5" fill="#64748b">다음 개선을 먼저 본다</text>
+
+  <rect x="26" y="358" width="848" height="40" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="383" font-size="11" fill="#c9d5e1">DROID 공개 · 합성 데이터 공개 · 남는 자산은 평가와 검증 하네스다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 데이터 해자가 소유에서 평가 쪽으로 옮겨 가는 구조. 중간 칸의 네 자료가 왼쪽 해자의 가정을 약하게 만들고, 오른쪽 세 자산이 남는다.</figcaption></figure>
+
+<h2 id="우리-evaluate-trace-fork-compare-audit으로-다시-잰-값"><span class="num">06</span>우리 evaluate → trace → fork → compare → audit으로 다시 잰 값</h2>
+<p>우리 쪽 도구도 같은 질문을 잰다. <span class="nw">12월 20일</span> 오전에 ai-dev-toolkit 3.73.0(커밋 e03e791)의 trajectory-eval-harness 1.0.0과 prompt-craft-kit 1.2.0을 다시 돌렸다.</p>
+<p>trajectory-eval-harness는 a2sys Agent Studio v0.1.0의 Evaluate → Trace → Fork 루프와 Repeat-Noise 분리 비교, Cost-per-Success 감사를 표준 라이브러리 Python만으로 다시 만든 것이다. 기록(record), 추적(trace), 분기(fork), 비교(compare), 감사(audit) 다섯 명령과 게이트 TE-1~TE-10을 가진다.</p>
+<p><code>bash skills/trajectory-eval-harness/verify.sh</code>는 단위 시험 <span class="nw">40개</span> 통과, 게이트 <span class="nw">10개</span>로 산출물 9/9 PASS, 망가뜨린 사본 12/12 검출, doctor 문제 <span class="nw">0건</span>이었다. 반복 비교는 최소 <span class="nw">5회</span>, 부트스트랩 <span class="nw">10,000회</span>, 시드 294, <span class="nw">95%</span> 구간을 쓴다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th><span class="nw">2026년 12월 20일</span> 실행 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compare better</td>
+<td>delta +0.2292 · <span class="nw">95%</span> 구간 [+0.1042, +0.3333] · verdict better</td>
+</tr>
+<tr>
+<td>귀속</td>
+<td>single_axis:agent_options (다섯 축 중 하나만 다름)</td>
+</tr>
+<tr>
+<td>과제 분류</td>
+<td>fixed 3 · improved 1 · regressed 1 · same_pass 2 · same_flaky 1 · broken 0</td>
+</tr>
+<tr>
+<td>compare noise (같은 조건 반복)</td>
+<td>delta 0 · 구간 [−0.125, +0.104] · verdict uncertain</td>
+</tr>
+<tr>
+<td>fork</td>
+<td><span class="nw">2건</span> 모두 fixed (append_user_message Δllm_calls −1, edit_tool_result Δllm_calls −2)</td>
+</tr>
+<tr>
+<td>audit</td>
+<td>4 trial · 성공 2 · 성공당 $0.01600625 · 실패 지출 $0.0181375 / $0.0320125 (<span class="nw">56.7%</span>)</td>
+</tr>
+<tr>
+<td>게이트</td>
+<td>TE-1~TE-10 · 가중치 합 100 · 산출물 9/9 PASS</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<div class="code"><div class="code__bar"><span class="fname">work/teh-demo-1220/audit/audit.json (축약)</span><span class="lang">json</span><button type="button" class="code__copy">복사</button></div><pre><code>{
+  &quot;summary&quot;: {
+    &quot;trials&quot;: 4,
+    &quot;resolved&quot;: 2,
+    &quot;success_rate&quot;: 0.5,
+    &quot;total_cost_usd&quot;: 0.0320125,
+    &quot;cost_per_success&quot;: 0.01600625,
+    &quot;duration_per_success_ms&quot;: 13922.5,
+    &quot;steps_per_success&quot;: 8.5,
+    &quot;tool_calls_per_success&quot;: 8.5,
+    &quot;cost_of_failed&quot;: 0.0181375,
+    &quot;total_prompt_tokens&quot;: 37150,
+    &quot;total_completion_tokens&quot;: 1280,
+    &quot;total_cached_tokens&quot;: 24200,
+    &quot;top_cost_trace_id&quot;: &quot;t-improved-001&quot;,
+    &quot;top_cost_usd&quot;: 0.011175
+  }
+}
+</code></pre></div>
+<p>prompt-craft-kit 1.2.0은 <code>bash skills/prompt-craft-kit/verify.sh</code>로 단위 시험 <span class="nw">50개</span> 통과, 라이브러리 30빌드와 파이프라인 <span class="nw">11종</span>이 PC-1~PC-17 판정 PASS(100점), 망가뜨린 사본 17/17 검출이었다. 프리셋 <span class="nw">22종</span>, 관문 17개다. <span class="nw">12월 19일</span>에 공개한 <a href="https://changgi.archives.ai.kr/blog/posts/agent-gates-88-tests.html">CS329Z 게이트 <span class="nw">5종</span>·<span class="nw">88개</span> 시험</a>도 같은 자리에 있다.</p>
+<p>이 값들은 sample-fix-git 과제 세트와 합성 트레이스 <span class="nw">4건</span> 위에서 도구 자체를 검사한 결과다. 실제 배포 데이터로 잰 성과가 아니다. 그래도 절차는 같다. 같은 조건을 한 번 더 돌렸을 때 delta 0, 구간이 0을 포함한 uncertain이 나오는지, 개선으로 보이는 차이가 잡음 바깥인지 확인하는 일이 평가의 일부다.</p>
+<h2 id="확인하지-못한-것과-이-숫자가-닿는-범위"><span class="num">07</span>확인하지 못한 것과 이 숫자가 닿는 범위</h2>
+<p>먼저 확인하지 못해 뺀 값이 있다. 계획서에 있던 DROID <span class="nw">52개</span> 건물은 DROID 공식 페이지에서 찾지 못했다. 페이지에 적힌 장면 <span class="nw">564개</span>, 과제 <span class="nw">86개</span>, 수집가 <span class="nw">50명</span>, 기관 <span class="nw">13곳</span>, 시연 <span class="nw">76,000개</span>, <span class="nw">350시간</span>, 카메라 시점 <span class="nw">1,417개</span>만 썼다.</p>
+<p>데이터 스케일링 법칙은 단일 과제 정책을 손에 든 UMI 그리퍼와 Diffusion Policy로 잰 결과다. 범용 VLA나 멀티태스크 모델에 그대로 적용되는 법칙으로 넓혀 읽지 않았다. 과제도 물 붓기, 마우스 정리, 수건 접기, 충전기 뽑기 네 가지다.</p>
+<p>π0.5의 장소 수 실험은 논문 본문이 일반적으로 성능이 올라간다고 적은 경향을 인용했다. Figure 8과 9의 막대별 정확한 수치는 이 글에서 읽지 않아 적지 않았다. 합성 데이터는 NVIDIA 발표문의 설명이며, 우리가 직접 만들어 성능을 재지는 않았다. Cosmos3-Nano-Policy의 <span class="nw">36.8%</span>는 Astranomy가 DROID 로봇·태스크당 5 에피소드 조건에서 제로샷으로 잰 값이다.</p>
+<p>우리 도구 값은 합성 데모 출력이다. 하네스 자체를 고정하는 숫자이지 에이전트나 모델의 성능은 재지 않는다.</p>
+<aside class="callout">
+<div class="callout__label">확인할 수 있는 주소</div>
+<ul>
+<li>arXiv 2410.18647 Data Scaling Laws in Imitation Learning for Robotic Manipulation — https://arxiv.org/abs/2410.18647</li>
+<li>데이터 스케일링 법칙 프로젝트 페이지 — https://data-scaling-laws.github.io/</li>
+<li>DROID 데이터셋 — https://droid-dataset.github.io/</li>
+<li>DROID 논문 (arXiv 2403.12945) — https://arxiv.org/abs/2403.12945</li>
+<li>π0.5 (arXiv 2504.16054) — https://arxiv.org/abs/2504.16054</li>
+<li>π0.5 블로그 (2025-04-22) — https://www.pi.website/blog/pi05</li>
+<li>NVIDIA Cosmos 3 보도자료 — https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai</li>
+<li>Hugging Face Cosmos 3 — https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai</li>
+<li>Astranomy 프로젝트 페이지 — https://research.nvidia.com/labs/srl/projects/astranomy/</li>
+<li>RoboLab 논문 (arXiv 2604.09860) — https://arxiv.org/abs/2604.09860</li>
+</ul>
+<p>스킬 <span class="nw">2종</span>은 비공개 저장소 <code>ai-dev-toolkit</code> 3.73.0(커밋 <code>e03e791</code>)에 있다. 공개할 수 있게 되면 주소를 여기에 덧붙인다.</p>
+</aside>
+<p><em>이 글의 외부 수치는 <span class="nw">2026년 12월 20일</span>에 arXiv 원문, DROID 공식 페이지, π0.5 논문, NVIDIA 발표문과 Astranomy 프로젝트 페이지에서 직접 확인한 값이다. 우리 도구 수치는 같은 날 verify.sh와 demo를 실행해 다시 잰 값이다. 수치는 기능이 바뀌면 달라지므로 인용 전에 원문에서 현재 값을 확인하기를 권한다.</em></p>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#시연-40000개로-잰-법칙은-개수보다-환경-수를-먼저-봤다">시연 40,000개로 잰 법칙은 개수보다 환경 수를 먼저 봤다</a></li><li><a href="#12개월-동안-50명이-모은-droid-350시간은-공개됐다">12개월 동안 50명이 모은 DROID 350시간은 공개됐다</a></li><li><a href="#장소-3곳에서-104곳으로-늘자-성능이-따라-올랐다">장소 3곳에서 104곳으로 늘자 성능이 따라 올랐다</a></li><li><a href="#합성-데이터가-수집-병목을-메우는-쪽에서-나왔다">합성 데이터가 수집 병목을 메우는 쪽에서 나왔다</a></li><li><a href="#데이터가-공개되고-합성되면-남는-자산은-평가다">데이터가 공개되고 합성되면 남는 자산은 평가다</a></li><li><a href="#우리-evaluate-trace-fork-compare-audit으로-다시-잰-값">우리 evaluate → trace → fork → compare → audit으로 다시 잰 값</a></li><li><a href="#확인하지-못한-것과-이-숫자가-닿는-범위">확인하지 못한 것과 이 숫자가 닿는 범위</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html&text=데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/astranomy-harness-numbers.html"><span>이전 글</span><b>GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

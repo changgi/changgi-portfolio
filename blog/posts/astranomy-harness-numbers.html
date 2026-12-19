@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까? — 기록과 추론</title>
+<meta name="description" content="NVIDIA Astranomy의 RoboLab-120 표에서 74.8%(Agentic Policy)는 모델 단독 점수가 아니었다. 같은 모델이 하네스 없이 66.3%를 냈고 그 대가는 호출당 13.37초, 성공 1회에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다. 감독자로 앉힌 경우 개입의 64.4%는 잡기 실패였다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/astranomy-harness-numbers.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?">
+<meta property="og:description" content="NVIDIA Astranomy의 RoboLab-120 표에서 74.8%(Agentic Policy)는 모델 단독 점수가 아니었다. 같은 모델이 하네스 없이 66.3%를 냈고 그 대가는 호출당 13.37초, 성공 1회에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다. 감독자로 앉힌 경우 개입의 64.4%는 잡기 실패였다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/astranomy-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="에이전트 &amp; 하네스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?">
+<meta name="twitter:description" content="NVIDIA Astranomy의 RoboLab-120 표에서 74.8%(Agentic Policy)는 모델 단독 점수가 아니었다. 같은 모델이 하네스 없이 66.3%를 냈고 그 대가는 호출당 13.37초, 성공 1회에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다. 감독자로 앉힌 경우 개입의 64.4%는 잡기 실패였다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/astranomy-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?", "description": "NVIDIA Astranomy의 RoboLab-120 표에서 74.8%(Agentic Policy)는 모델 단독 점수가 아니었다. 같은 모델이 하네스 없이 66.3%를 냈고 그 대가는 호출당 13.37초, 성공 1회에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다. 감독자로 앉힌 경우 개입의 64.4%는 잡기 실패였다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html", "image": "https://changgi.archives.ai.kr/blog/og/astranomy-ko.png", "keywords": "AI 에이전트, 하네스, 로보틱스, 평가, GPT-6 Astra", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/astranomy-harness-numbers.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>에이전트 &amp; 하네스</span>
+      </nav>
+      <h1>GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?</h1>
+      <p class="article__dek">2026년 11월 13일 Fortune의 &#x27;OpenAI, 독립 로보틱스 팀 해체&#x27; 보도 뒤에 서 있던 근거 하나가 NVIDIA Seattle Robotics Lab의 Astranomy(2026년 10월 14일)였다. 프로젝트 페이지의 표와 각주, 한계 절까지 다시 읽고 헤드라인에 빠진 숫자를 옮긴다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 20일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>13분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>에이전트 &amp; 하네스</span>
+      </div>
+      <div class="article__tags"><span class="tagline">AI 에이전트</span><span class="tagline">하네스</span><span class="tagline">로보틱스</span><span class="tagline">평가</span><span class="tagline">GPT-6 Astra</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">범용 모델이 로봇 특화 정책을 이겼다는 소식에서 빠진 숫자는 무엇인가요?</p>
+      <p class="brief__ans"><span class="nw">74.8%</span>는 모델 단독이 아니라 Codex 하네스가 함께 낸 값이다. 하네스 없이 같은 모델은 66.3%였고 대가는 호출당 <span class="nw">13.37초</span>, 성공 <span class="nw">1회</span>에 3,090만 토큰(36.40달러), 태스크당 5회뿐인 시험이었다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>에이전트와 로봇 정책을 평가하는 엔지니어</li><li>감독자 패턴과 하네스 설계를 검토하는 개발자</li><li>헤드라인 뒤의 1차 자료를 확인하려는 독자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#748는-세-번째-정책-형태의-점수였다"><span class="n">01</span><span><span class="nw">74.8%</span>는 세 번째 정책 형태의 점수였다</span></a></li><li><a href="#하네스를-붙였을-때-올라간-건-기억이었다"><span class="n">02</span><span>하네스를 붙였을 때 올라간 건 기억이었다</span></a></li><li><a href="#헤드라인-밖에서-기다린-시간은-1856초였다"><span class="n">03</span><span>헤드라인 밖에서 기다린 시간은 18.56초였다</span></a></li><li><a href="#감독자-astra는-145의-스텝에서-개입했고-644가-잡기-실패였다"><span class="n">04</span><span>감독자 Astra는 <span class="nw">14.5%</span>의 스텝에서 개입했고 <span class="nw">64.4%</span>가 잡기 실패였다</span></a></li><li><a href="#태스크당-5-에피소드로는-748와-663의-차이를-확정하지-못한다"><span class="n">05</span><span>태스크당 5 에피소드로는 <span class="nw">74.8%</span>와 <span class="nw">66.3%</span>의 차이를 확정하지 못한다</span></a></li><li><a href="#fortune의-제목과-openai의-설명은-서로-다르다"><span class="n">06</span><span>Fortune의 제목과 OpenAI의 설명은 서로 다르다</span></a></li><li><a href="#우리-하네스에서-다시-잰-숫자"><span class="n">07</span><span>우리 하네스에서 다시 잰 숫자</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 세 가지 정책 형태</li><li>2층 — 헤드라인 밖의 숫자</li><li>3층 — 개입 기록과 한계</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">2026년 11월 13일</span> Fortune은 「OpenAI disbands its stand-alone robotics team as its general AI models start running robots」라는 제목의 기사를 냈다. 그 기사와 뒤따른 논의에서 가장 많이 인용된 숫자가 NVIDIA Seattle Robotics Lab의 74.8%다. 나는 <span class="nw">12월 20일</span>에 Astranomy 프로젝트 페이지와 기사 원문을 직접 열어 표, 각주, 한계 절을 다시 읽었다.</p>
+<p>Astranomy는 「Astranomy: An empirical study of GPT-6 Astra as a native robot policy」(CoRL 2026 LBR, <span class="nw">2026년 10월 14일</span>)다. 저자는 Jenai Xuning Yang·Ashna Khetan·Shun Zhang 세 사람이다. 질문은 하나였다. 범용 모델이 로봇 정책용 미세조정 없이, 추론 시점에 프롬프트로 지정한 인터페이스만으로 로봇을 제어할 수 있는가.</p>
+<p>답을 내는 방법은 GPT-6 Astra를 세 가지 역할에 앉혀 같은 RoboLab-120 벤치마크에서 재는 것이었다. 아래 숫자는 <span class="nw">12월 20일</span>에 프로젝트 페이지와 RoboLab 논문 원문에서 확인한 값이다. 우리 도구 쪽 숫자는 같은 날 verify.sh와 demo를 직접 실행해 다시 쟀다.</p>
+<h2 id="748는-세-번째-정책-형태의-점수였다"><span class="num">01</span><span class="nw">74.8%</span>는 세 번째 정책 형태의 점수였다</h2>
+<p>Astranomy는 같은 모델에 주변 장치를 세 가지로 바꿔 붙였다. Direct Policy는 하네스 없이 API를 바로 호출해 행동 덩어리를 받는다. 호출 사이에 대화 기록을 남기지 않는다. Agentic Policy는 지속적인 Codex 세션 안에서 Astra를 돌린다. 이전 대화와 계획, 행동 호출을 계속 들고 있고 이미지 검사·계산·메모를 위한 선택 도구를 쓸 수 있다.</p>
+<p>Orchestrated Policy는 Cosmos3-Nano-Policy가 제안한 궤적을 Astra가 검토하는 구조다. Cosmos3-Nano-Policy는 목표 로봇에 맞춰 DROID 데이터로 미세조정한 WAM이다. Astra는 15스텝 제안을 수락하거나, 제안을 편집하거나, 직접 말단장치 목표를 내어 개입한다.</p>
+<p>RoboLab-120 표에서 1~3위는 모두 GPT-6 Astra다. 차이는 모델에서 나오지 않았다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>순위</th>
+<th>정책</th>
+<th>성공률(SR)</th>
+<th style="text-align: right;">완료 점수(SCORE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Agentic Policy (Astra + 지속 Codex 세션)</td>
+<td><span class="nw">74.8%</span></td>
+<td style="text-align: right;">83.6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Orchestrated Policy (Astra 감독 + Cosmos3-Nano)</td>
+<td><span class="nw">66.5%</span></td>
+<td style="text-align: right;">79.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Direct Policy · EEF</td>
+<td><span class="nw">66.3%</span></td>
+<td style="text-align: right;">76.7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lakeside (리더보드 최고 특화 정책)</td>
+<td><span class="nw">51.0%</span></td>
+<td style="text-align: right;">65.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Direct Policy · 관절 위치</td>
+<td><span class="nw">50.2%</span></td>
+<td style="text-align: right;">63.7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FLUX 3 Action</td>
+<td><span class="nw">42.9%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cosmos3-Nano-Policy (WAM)</td>
+<td><span class="nw">36.8%</span></td>
+<td style="text-align: right;">51.9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>π0.5 (VLA)</td>
+<td><span class="nw">28.0%</span></td>
+<td style="text-align: right;">43.4</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>표의 SCORE는 과제의 부분 완료까지 반영한 평균 점수다. 같은 모델에 세션과 기록을 붙인 Agentic 구성이 Direct EEF보다 8.5포인트 높게 나왔다. Agentic은 리더보드 참조 정책 가운데 가장 높은 Lakeside(<span class="nw">51.0%</span>)보다 23.8포인트 앞선다.</p>
+<p>반대로 Orchestrated는 Direct보다 0.2포인트 높은 데 그쳤다. 특화 모델의 행동 제안에 감독자를 앉히는 방식이, Astra가 직접 행동을 생성하는 Agentic 구성보다 낮았다. 논문은 어떤 결정을 위임하고 언제 개입할지를 두고 특화 정책과 범용 모델을 어떻게 조합할지가 열린 문제라고 적는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 같은 GPT-6 Astra를 세 가지 형태로 돌린 RoboLab-120 성공률. Direct Policy EEF 66.3퍼센트, Agentic Policy 74.8퍼센트, Orchestrated Policy 66.5퍼센트. 리더보드 최고 특화 정책 Lakeside는 51.0퍼센트다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">같은 GPT-6 Astra, 세 가지 정책 형태 — RoboLab-120 성공률</text>
+
+  <rect x="26" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="84" font-size="16" font-weight="700" fill="#0f172a">Direct Policy</text>
+  <text x="44" y="108" font-size="11" fill="#475569">API 직접 호출 · 호출 사이 기록 없음</text>
+  <text x="44" y="126" font-size="11" fill="#475569">행동 덩어리 3~15개 · EEF 목표</text>
+  <text x="44" y="178" font-size="30" font-weight="700" fill="#475569">66.3%</text>
+  <text x="44" y="200" font-size="11" fill="#475569">SCORE 76.7</text>
+  <text x="44" y="234" font-size="10.5" fill="#64748b">18.56초/호출 · 추론 97.0%</text>
+  <text x="44" y="252" font-size="10.5" fill="#64748b">160k 토큰 · $1.96 / 성공</text>
+
+  <rect x="314" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="84" font-size="16" font-weight="700" fill="#0f172a">Agentic Policy</text>
+  <text x="332" y="108" font-size="11" fill="#475569">지속 Codex 세션 · 기록 + 선택 도구</text>
+  <text x="332" y="126" font-size="11" fill="#475569">목표 하나를 1~5 제어 스텝 유지</text>
+  <text x="332" y="178" font-size="30" font-weight="700" fill="#b45309">74.8%</text>
+  <text x="332" y="200" font-size="11" fill="#475569">SCORE 83.6</text>
+  <text x="332" y="234" font-size="10.5" fill="#64748b">13.37초/호출 · 추론 97.8%</text>
+  <text x="332" y="252" font-size="10.5" fill="#64748b">30.9M 토큰 · $36.40 / 성공</text>
+
+  <rect x="602" y="56" width="272" height="214" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="620" y="84" font-size="16" font-weight="700" fill="#0f172a">Orchestrated Policy</text>
+  <text x="620" y="108" font-size="11" fill="#475569">Cosmos3 제안 → Astra 검토·개입</text>
+  <text x="620" y="126" font-size="11" fill="#475569">수락 / 편집 / 직접 EEF 제어</text>
+  <text x="620" y="178" font-size="30" font-weight="700" fill="#475569">66.5%</text>
+  <text x="620" y="200" font-size="11" fill="#475569">SCORE 79.1</text>
+  <text x="620" y="234" font-size="10.5" fill="#64748b">11.50초 + 2.74초 · 추론 94.9%</text>
+  <text x="620" y="252" font-size="10.5" fill="#64748b">11.0M 토큰 · $17.72 / 성공</text>
+
+  <rect x="26" y="288" width="848" height="86" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="316" font-size="12.5" fill="#c9d5e1">1~3위 모두 같은 모델 · 차이는 세션·기록·감독 구조에서 나왔다</text>
+  <text x="44" y="340" font-size="11" fill="#c9d5e1">리더보드 최고 특화 정책 Lakeside 51.0% · Agentic이 23.8포인트 앞선다</text>
+  <text x="44" y="362" font-size="10.5" fill="#7d8da3">RoboLab-120 · 태스크당 5 에피소드(고정 시드 0~4) · 통계적 유의성 미확립</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 같은 GPT-6 Astra를 세 가지 형태로 감싸 RoboLab-120에서 돌린 결과. 1~3위가 모두 같은 모델이고 차이는 세션과 기록, 감독 구조에서 나왔다.</figcaption></figure>
+
+<h2 id="하네스를-붙였을-때-올라간-건-기억이었다"><span class="num">02</span>하네스를 붙였을 때 올라간 건 기억이었다</h2>
+<p>Astranomy는 <span class="nw">30개</span> 과제 하위 집합에서 주변 요소를 하나씩 바꿔 보는 실험(ablation)을 했다. Agentic Policy의 기록 조건 다섯 가지 가운데 전체 대화 기록을 유지한 경우가 <span class="nw">23개</span> 과제에서 23/23, 100.0%였다. 시각 기록만 남긴 경우는 13/23, <span class="nw">56.5%</span>로 떨어졌다. 텍스트 기록만 남긴 경우는 20/23, 87.0%였다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>남긴 기록 (<span class="nw">23개</span> 과제)</th>
+<th style="text-align: right;">성공</th>
+<th style="text-align: right;">SR</th>
+<th style="text-align: right;">SCORE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 기록 (텍스트 + 시각)</td>
+<td style="text-align: right;">23/23</td>
+<td style="text-align: right;"><span class="nw">100.0%</span></td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>전체 텍스트 + 최근 시각 기록</td>
+<td style="text-align: right;">22/23</td>
+<td style="text-align: right;"><span class="nw">95.7%</span></td>
+<td style="text-align: right;">95.7</td>
+</tr>
+<tr>
+<td>텍스트 기록만</td>
+<td style="text-align: right;">20/23</td>
+<td style="text-align: right;"><span class="nw">87.0%</span></td>
+<td style="text-align: right;">94.9</td>
+</tr>
+<tr>
+<td>최근 텍스트 + 최근 시각 기록</td>
+<td style="text-align: right;">17/23</td>
+<td style="text-align: right;"><span class="nw">73.9%</span></td>
+<td style="text-align: right;">78.3</td>
+</tr>
+<tr>
+<td>시각 기록만 (텍스트 없음)</td>
+<td style="text-align: right;">13/23</td>
+<td style="text-align: right;"><span class="nw">56.5%</span></td>
+<td style="text-align: right;">61.6</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>표 A4의 조건에서 모든 정책은 현재 이미지와 로봇 상태, 동작 피드백을 함께 받는다. 남긴 기록의 양과 종류만 달랐다. 시각 기록만 있을 때보다 텍스트 기록만 있을 때 성공률이 30.5포인트 높다는 점이 눈에 띈다.</p>
+<p>도구를 허용한 경우는 도구를 끈 경우보다 <span class="nw">30개</span> 과제에서 <span class="nw">88.0%</span> 대 <span class="nw">86.0%</span>로 2.0포인트 높았다. 논문은 도구 사용이 성능에 뚜렷한 영향을 주지 않는 것으로 보인다고 적는다. 명시적 계획을 요구한 기본 설정은 86.0%였고 계획 지시를 뺀 조건은 <span class="nw">90.0%</span>, 계획 작성을 아예 막은 조건은 81.0%였다. <span class="nw">30개</span> 과제에서 각 150·150·147 에피소드를 돌린 값이다. 논문은 계획 지시를 빼야 통합 성공률이 가장 높았다고 정리한다.</p>
+<p>Direct Policy 쪽에서는 현재 관측만 준 경우가 <span class="nw">49.3%</span>, 최근 관측 세 개를 준 경우가 72.7%였다. 그보다 길거나 촘촘한 관측은 더 올라가지 않았다. 시연을 문맥에 넣은 조건은 첫 시도에 집는 경우가 생겼지만 에피소드 전체의 제어 스텝 수는 평균 <span class="nw">8.8%</span> 늘었다.</p>
+<p>이 실험에서 하네스가 바꾼 것은 더 똑똑한 추론이나 더 많은 도구 호출 쪽에서 나오지 않았다. 이전에 무엇을 시도했고 어디까지 진행됐는지를 텍스트와 시각 기록으로 계속 들고 있는 데서 나왔다. 기록을 남기는 일이 점수가 된다는 뜻이다.</p>
+<h2 id="헤드라인-밖에서-기다린-시간은-1856초였다"><span class="num">03</span>헤드라인 밖에서 기다린 시간은 18.56초였다</h2>
+<p>표의 성공률 옆에는 런타임 표가 붙어 있다. Direct Policy EEF의 호출당 추론 시간은 평균 18.56초였고 추론이 에피소드 추정 소요 시간의 <span class="nw">97.0%</span>를 차지했다. Agentic Policy는 호출당 <span class="nw">13.37초</span>, 97.8%다. Orchestrated Policy는 Astra 결정 <span class="nw">11.50초</span>에 Cosmos 동작 추론 <span class="nw">2.74초</span>를 더해 94.9%다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>구성</th>
+<th style="text-align: right;">호출당 지연</th>
+<th style="text-align: right;">추론 비중</th>
+<th style="text-align: right;">성공 1회당 토큰·비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct Policy · EEF</td>
+<td style="text-align: right;"><span class="nw">18.56초</span></td>
+<td style="text-align: right;"><span class="nw">97.0%</span></td>
+<td style="text-align: right;">160k · $1.96</td>
+</tr>
+<tr>
+<td>Direct Policy · 관절 위치</td>
+<td style="text-align: right;"><span class="nw">20.19초</span></td>
+<td style="text-align: right;"><span class="nw">97.4%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Direct Policy · B-스플라인</td>
+<td style="text-align: right;"><span class="nw">21.68초</span></td>
+<td style="text-align: right;"><span class="nw">97.0%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Agentic Policy</td>
+<td style="text-align: right;"><span class="nw">13.37초</span></td>
+<td style="text-align: right;"><span class="nw">97.8%</span></td>
+<td style="text-align: right;">30.9M · $36.40</td>
+</tr>
+<tr>
+<td>Orchestrated Policy</td>
+<td style="text-align: right;"><span class="nw">11.50초</span> + <span class="nw">2.74초</span></td>
+<td style="text-align: right;"><span class="nw">94.9%</span></td>
+<td style="text-align: right;">11.0M · $17.72</td>
+</tr>
+<tr>
+<td>참고 · π0.5 (VLA)</td>
+<td style="text-align: right;"><span class="nw">46.96ms</span></td>
+<td style="text-align: right;"><span class="nw">4.6%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>참고 · FLUX 3 Action (WAM)</td>
+<td style="text-align: right;"><span class="nw">397.74ms</span></td>
+<td style="text-align: right;"><span class="nw">16.1%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>참고 · Cosmos3-Nano-Policy (WAM)</td>
+<td style="text-align: right;"><span class="nw">713.76ms</span></td>
+<td style="text-align: right;"><span class="nw">25.6%</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>참고 세 줄은 같은 조건에서 잰 값이 아니다. 프로젝트 페이지는 π0.5·FLUX 3 Action·Cosmos3-Nano-Policy의 지연을 Black Forest Labs가 H200 BF16에서 보고한 동작 덩어리당 중앙값이라고 밝힌다. Astra 수치는 네트워크 지연을 포함한 평균이다. 측정 조건이 다르므로 줄을 나눠 두었다.</p>
+<p>논문에 나온 성공 예시를 하나 보면 요거트를 그릇에 담는 과제는 추론 대기 시간을 넣으면 추정 <span class="nw">3분</span> <span class="nw">57초</span>가 걸렸고 실제 동작 시간은 약 5.2초였다.</p>
+<p>비용도 적지 않다. Agentic Policy는 성공한 에피소드 한 번에 평균 3,090만 토큰, 36.40달러를 썼다. Direct Policy의 16만 토큰, 1.96달러와 비교하면 토큰으로는 <span class="nw">193배</span>, 비용으로는 18.6배다. 두 값을 단순히 나눈 비율이다. 성공률 <span class="nw">74.8%</span>를 <span class="nw">51.0%</span>보다 높이는 대가로 로봇이 다음 행동을 기다리는 시간과 호출 단가를 함께 치른 셈이다.</p>
+<p>실험 조건도 표에 적혀 있다. RoboLab에서 DROID 로봇을 제로샷으로 평가했고 제어는 15Hz, 추론 중에는 시뮬레이션을 멈췄다. 세 시점(왼쪽 어깨·오른쪽 어깨·손목) 이미지를 모두 384×216으로 줄여 보여 줬다. GPT-6 Astra는 medium 추론 강도로 돌렸고 호출당 상한은 추론과 행동·도구 출력을 합쳐 8,192 완료 토큰이다. 시뮬레이션은 NVIDIA L40s GPU에서 돌렸고 태스크마다 고정 시드 <span class="nw">0~4</span>로 5 에피소드만 수행했다.</p>
+<h2 id="감독자-astra는-145의-스텝에서-개입했고-644가-잡기-실패였다"><span class="num">04</span>감독자 Astra는 <span class="nw">14.5%</span>의 스텝에서 개입했고 <span class="nw">64.4%</span>가 잡기 실패였다</h2>
+<p>Orchestrated Policy의 롤아웃 추적을 보면 Astra는 전체 시뮬레이션 스텝의 <span class="nw">14.5%</span>에서 개입했다. 연달아 이어진 개입 결정을 블록으로 묶으니 4,254개였고 논문은 이 블록의 주된 문제를 Qwen3.5-35B-A3B로 분류했다. 개입이 한 번도 없었던 과제는 10개였다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: Orchestrated Policy에서 Astra가 개입한 블록 4,254개의 원인 분류. 잡기 실패 64.4퍼센트, 잘못된 대상·계획 20.2퍼센트, 배치·조작 실패 11.4퍼센트, 운송 실패 3.7퍼센트, 불명 0.3퍼센트.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Astra가 Cosmos 동작을 대신한 이유 — 개입 블록 4,254개</text>
+  <text x="26" y="56" font-size="11" fill="#475569">전체 시뮬레이션 스텝의 14.5%에서 개입 · 과제 10개는 개입 없음</text>
+
+  <text x="26" y="102" font-size="12" font-weight="700" fill="#0f172a">잡기 실패</text>
+  <rect x="220" y="84" width="399" height="24" rx="4" fill="#b45309"/>
+  <text x="629" y="101" font-size="12" font-weight="700" fill="#0f172a">64.4%</text>
+
+  <text x="26" y="146" font-size="12" fill="#0f172a">잘못된 대상·계획</text>
+  <rect x="220" y="128" width="125" height="24" rx="4" fill="#92400e"/>
+  <text x="355" y="145" font-size="12" font-weight="700" fill="#0f172a">20.2%</text>
+
+  <text x="26" y="190" font-size="12" fill="#0f172a">배치·조작 실패</text>
+  <rect x="220" y="172" width="71" height="24" rx="4" fill="#a16207"/>
+  <text x="301" y="189" font-size="12" font-weight="700" fill="#0f172a">11.4%</text>
+
+  <text x="26" y="234" font-size="12" fill="#0f172a">운송 실패</text>
+  <rect x="220" y="216" width="23" height="24" rx="4" fill="#ca8a04"/>
+  <text x="253" y="233" font-size="12" font-weight="700" fill="#0f172a">3.7%</text>
+
+  <text x="26" y="278" font-size="12" fill="#0f172a">불명</text>
+  <rect x="220" y="260" width="3" height="24" rx="1" fill="#eab308"/>
+  <text x="233" y="277" font-size="12" font-weight="700" fill="#0f172a">0.3%</text>
+
+  <rect x="26" y="304" width="848" height="38" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="328" font-size="11" fill="#c9d5e1">분류 Qwen3.5-35B-A3B · 연속 개입 결정을 블록으로 묶음 · 실행 전 예방 포함 · Orchestrated 66.5%</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 감독자로 앉은 Astra가 Cosmos3-Nano-Policy의 동작을 대신한 이유. 개입의 <span class="nw">64.4%</span>가 잡기 실패였다.</figcaption></figure>
+
+<p>가장 큰 항목은 잡기 실패(<span class="nw">64.4%</span>)다. 잘못된 대상이나 계획이 <span class="nw">20.2%</span>, 배치·조작 실패가 <span class="nw">11.4%</span>, 운송 실패가 <span class="nw">3.7%</span>, 불명이 0.3%다. 논문 6절은 실패 롤아웃에서 그리퍼가 물체를 확보하지 못한 채 주변을 계속 조정하거나, 물체를 옮겼지만 목적지에 닿지 못하는 장면을 적는다. 온라인 동작 교정이 어려운 잡기 과제에서 물리적 진전으로 이어지지 않는다는 관찰이다.</p>
+<p>이 분류는 실행 전에 막은 예상 실수까지 포함하고 연속 개입을 묶은 블록 단위이며 분류기가 VLM 한 종류라는 한계가 있다. 그래도 감독자가 어디를 고쳐 주는지를 숫자로 남긴 기록이다. 개입과 실패 이유를 블록으로 남겨야 나중에 같은 조건으로 다시 비교할 수 있다.</p>
+<h2 id="태스크당-5-에피소드로는-748와-663의-차이를-확정하지-못한다"><span class="num">05</span>태스크당 5 에피소드로는 <span class="nw">74.8%</span>와 <span class="nw">66.3%</span>의 차이를 확정하지 못한다</h2>
+<p>논문 7절 Study Limitations의 첫 항목은 통계적 유의성이다. 추론 비용과 벽시계 시간 때문에 반복 시험 수가 제한됐고 저자들은 세 정책 사이의 차이, 특히 작은 ablation 차이의 통계적 유의성을 확립하지 못했다고 적는다. 보고된 숫자는 능력의 증거이며 어떤 설계 선택이 더 낫다는 확정 증거로 다루면 안 된다는 설명이다.</p>
+<p>범위 제한도 분명하다. 평가는 RoboLab-120의 일반 집기·놓기 조작에 한정됐다. 삽입이나 조립처럼 접촉이 많은 과제, 아주 긴 모바일 조작, 빠른 반응이 필요한 동적 과제는 다루지 않았다. 추론 중 시뮬레이션을 멈췄으므로 환경이 계속 변하는 동안의 반응성도 시험하지 않았다. 모델 제공 서버 내부는 볼 수 없어, 관찰된 입출력과 바꿀 수 있는 추론 시점 파라미터만 분석했다고 밝힌다.</p>
+<p>벤치마크 자체의 규모도 보자. RoboLab 논문(arXiv 2604.09860, v4 <span class="nw">2026년 8월 14일</span>, RSS 2026)은 RoboLab-120을 난이도별 쉬움 65·보통 38·어려움 <span class="nw">18개</span> 과제, 능력 축으로 시각 44·절차 91·관계 <span class="nw">36개</span>로 구성된 <span class="nw">120개</span> 집기·놓기 과제로 소개한다. 평가 대상 정책은 모두 실제 DROID 데이터로만 학습했고 논문은 RoboLab-120 성적이 실제 벤치마크와 벤치마크 수준의 상관을 보였다고 적는다. 정책 구성마다 <span class="nw">120개</span> 과제에 5 에피소드씩이면 600 에피소드다.</p>
+<p>그래서 이 표를 읽는 법은 이렇다. 범용 모델이 하네스와 함께 특화 정책보다 높은 점수를 냈다는 능력 증거로 읽는다. 8.5포인트나 23.8포인트를 소수점까지 믿을 근거로 쓰지 않는다. <span class="nw">30개</span> 과제 ablation의 2포인트 차이도 마찬가지다.</p>
+<h2 id="fortune의-제목과-openai의-설명은-서로-다르다"><span class="num">06</span>Fortune의 제목과 OpenAI의 설명은 서로 다르다</h2>
+<p><span class="nw">11월 13일</span> Fortune 기자 Wen Shao의 기사 제목은 「OpenAI disbands its stand-alone robotics team…」이다. Fortune은 OpenAI가 독립 로보틱스 팀을 해체하고 연구자들을 다른 팀으로 재배치했다고 썼다. Fortune이 확인을 요청했을 때 OpenAI는 재편이 맞다고 확인했다. OpenAI 대변인은 로보틱스가 장기 비전의 핵심으로 남아 있다고 말했고 Fortune은 OpenAI가 이 재편을 철수가 아닌 로보틱스에 대한 약속으로 설명했다고 전한다.</p>
+<p>구체적인 재배치는 이렇다. 로보틱스 연구 팀은 최고연구책임자(CRO) Mark Chen 아래 메인 리서치 팀으로, 응용 로보틱스와 하드웨어 팀은 사장 Greg Brockman 아래의 Applied 조직으로 옮겼다. 기사에는 문맥도 실려 있다. CoRL 현장의 OpenAI 부스 208은 비어 있었고 초기 로보틱스 팀은 <span class="nw">2020년</span>에 정리했으며 <span class="nw">2024년</span> 팀을 다시 꾸려 Figure와 협력했다가 <span class="nw">2025년</span> 2월에 끝났다. Sam Altman은 휴머노이드 첫 공개 시연 목표를 <span class="nw">2027년</span>으로 잡았다. Fortune은 최근 분기 영업손실이 109억 달러로 보도됐고 새 투자 유치와 <span class="nw">2027년</span> 초 IPO 가능성을 앞두고 비용 절감 압박을 받는다고 덧붙였다.</p>
+<p>기사의 근거로 다시 NVIDIA 연구가 나온다. Fortune은 OpenAI가 GPT-6 Astra 같은 범용 모델이 로보틱스에 직접 적용될 수 있음을 확인했고 그 발견이 독립 팀을 정리한 계기가 됐다고 적는다. 기사에 등장하는 카네기멜런대 Guanya Shi는 이번 변화를 OpenAI가 로보틱스를 더 이상 특별한 문제로 보지 않는다는 신호로 읽었다. MIT 교수이자 Walden Robotics CEO인 Russ Tedrake는 로보틱스 회사가 현장 배치 경험과 그 데이터에서 여전히 우위가 있다고 말했다. Generalist 공동창업자 Pete Florence는 어느 모델이 장기적으로 로보틱스를 지배할지 불확실하다는 쪽이다.</p>
+<p>우리 글에서 구분할 것은 제목과 당사자 설명이다. 기사 제목은 해체(disband)라고 적었고 OpenAI는 메인 리서치 팀으로 통합해 가속한다고 설명했다. 두 문장 모두 기사에 실려 있다. 어느 쪽이 맞는지 따지는 대신, 기사가 근거로 댄 <span class="nw">74.8%</span>가 어떤 조건에서 나온 숫자인지 앞 절들에서 확인했다.</p>
+<h2 id="우리-하네스에서-다시-잰-숫자"><span class="num">07</span>우리 하네스에서 다시 잰 숫자</h2>
+<p>우리 쪽에도 같은 질문을 던져 볼 수 있다. 모델 밖의 구조가 점수를 바꾸는가, 그때 무엇을 남겨야 하는가. <span class="nw">12월 20일</span> 오전에 ai-dev-toolkit 3.73.0(커밋 e03e791)의 두 스킬을 다시 돌렸다.</p>
+<p>prompt-craft-kit 1.2.0은 <code>bash skills/prompt-craft-kit/verify.sh</code>로 단위 시험 <span class="nw">50개</span>가 통과했고 라이브러리 30빌드와 파이프라인 <span class="nw">11종</span>이 게이트 PC-1~PC-17 판정으로 PASS(100점)를 받았으며 일부러 망가뜨린 사본 <span class="nw">17개</span>를 게이트가 17/17 잡았다. 프리셋 <span class="nw">22종</span>, 관문 17개다.</p>
+<p>trajectory-eval-harness 1.0.0은 <code>bash skills/trajectory-eval-harness/verify.sh</code>로 시험 <span class="nw">40개</span>가 통과했고 게이트 TE-1~TE-10으로 산출물 9/9 PASS, 망가뜨린 사본 12/12를 잡았다. 데모는 trace <span class="nw">4건</span>, fork <span class="nw">2건</span>(fixed), compare <span class="nw">2건</span>, audit <span class="nw">1건</span>이다.</p>
+<p>compare better의 판정은 delta +0.2292, <span class="nw">95%</span> 구간 [+0.1042, +0.3333], verdict better였다. 조건 축 다섯(model·agent·harness·agent_options·config) 가운데 agent_options 하나만 달라 single_axis:agent_options로 귀속됐다. 같은 조건을 한 번 더 돌린 compare noise는 delta 0, 구간 [−0.125, +0.104], verdict uncertain이었다. 과제 분류는 fixed 3·improved 1·regressed 1·same_pass 2·same_flaky 1·broken 0이다.</p>
+<p>audit은 <span class="nw">4개</span> trial 가운데 성공 <span class="nw">2건</span>, 성공당 비용 0.01600625달러, 실패한 지출이 전체 0.0320125달러의 0.0181375달러(<span class="nw">56.7%</span>)였다. 단위 시험 <span class="nw">40개</span>와 게이트 자체 시험 <span class="nw">12개</span>는 같은 실행에서 통과했다.</p>
+<div class="code"><div class="code__bar"><span class="fname">work/teh-demo-1220/compare/compare_better.json (축약)</span><span class="lang">json</span><button type="button" class="code__copy">복사</button></div><pre><code>{
+  &quot;comparison&quot;: {
+    &quot;delta&quot;: 0.22916666666666669,
+    &quot;low&quot;: 0.10416666666666669,
+    &quot;high&quot;: 0.33333333333333337,
+    &quot;verdict&quot;: &quot;better&quot;,
+    &quot;method&quot;: &quot;run-level-bootstrap&quot;,
+    &quot;axes&quot;: {&quot;model&quot;: &quot;match&quot;, &quot;agent&quot;: &quot;match&quot;, &quot;harness&quot;: &quot;match&quot;,
+             &quot;agent_options&quot;: &quot;differs&quot;, &quot;config&quot;: &quot;match&quot;},
+    &quot;attribution&quot;: &quot;single_axis:agent_options&quot;,
+    &quot;resamples&quot;: 10000, &quot;level&quot;: 0.95, &quot;seed&quot;: 294
+  }
+}
+</code></pre></div>
+<p>이 숫자들은 Astranomy와 같은 종류의 실험은 아니다. 우리 데모는 sample-fix-git 과제 세트와 합성 트레이스 <span class="nw">4건</span>으로 하네스 자체를 검사하는 값이다. 그래도 방향은 겹친다. 지속 세션과 기록이 같은 모델의 점수를 바꾸고 개입·분기·실패 이유를 블록으로 남겨야 나중에 비교할 수 있으며 점수 옆에 비용·지연·반복 횟수와 신뢰구간을 함께 적어야 한다. <span class="nw">12월 19일</span>에 공개한 <a href="https://changgi.archives.ai.kr/blog/posts/agent-gates-88-tests.html">CS329Z 게이트 <span class="nw">5종</span>·<span class="nw">88개</span> 시험</a>도 같은 자리에 있다.</p>
+<aside class="callout">
+<div class="callout__label">확인할 수 있는 주소</div>
+<ul>
+<li>Astranomy 프로젝트 페이지 — https://research.nvidia.com/labs/srl/projects/astranomy/</li>
+<li>Astranomy 블로그 글 (2026-10-07) — https://research.nvidia.com/labs/srl/post/astranomy/</li>
+<li>Fortune 기사 (2026-11-13, Wen Shao) — https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/</li>
+<li>RoboLab 논문 (arXiv 2604.09860) — https://arxiv.org/abs/2604.09860</li>
+<li>RoboLab 리더보드 — https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html</li>
+<li>DROID 데이터셋 — https://droid-dataset.github.io/</li>
+</ul>
+<p>스킬 <span class="nw">2종</span>은 비공개 저장소 <code>ai-dev-toolkit</code> 3.73.0(커밋 <code>e03e791</code>)에 있다. 공개할 수 있게 되면 주소를 여기에 덧붙인다.</p>
+</aside>
+<p><em>이 글의 외부 수치는 <span class="nw">2026년 12월 20일</span>에 NVIDIA Seattle Robotics Lab 프로젝트 페이지와 Fortune 기사 원문에서 직접 읽었고 우리 도구 수치는 같은 날 verify.sh와 demo를 실행해 확인한 값이다. 수치는 기능이 바뀌면 달라지므로 인용 전에 원문에서 현재 값을 확인하기를 권한다.</em></p>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#748는-세-번째-정책-형태의-점수였다">74.8%는 세 번째 정책 형태의 점수였다</a></li><li><a href="#하네스를-붙였을-때-올라간-건-기억이었다">하네스를 붙였을 때 올라간 건 기억이었다</a></li><li><a href="#헤드라인-밖에서-기다린-시간은-1856초였다">헤드라인 밖에서 기다린 시간은 18.56초였다</a></li><li><a href="#감독자-astra는-145의-스텝에서-개입했고-644가-잡기-실패였다">감독자 Astra는 14.5%의 스텝에서 개입했고 64.4%가 잡기 실패였다</a></li><li><a href="#태스크당-5-에피소드로는-748와-663의-차이를-확정하지-못한다">태스크당 5 에피소드로는 74.8%와 66.3%의 차이를 확정하지 못한다</a></li><li><a href="#fortune의-제목과-openai의-설명은-서로-다르다">Fortune의 제목과 OpenAI의 설명은 서로 다르다</a></li><li><a href="#우리-하네스에서-다시-잰-숫자">우리 하네스에서 다시 잰 숫자</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/astranomy-harness-numbers.html&text=GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/records-domain-architecture.html"><span>이전 글</span><b>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다</b></a><a class="next" href="../posts/data-moat-to-eval.html"><span>다음 글</span><b>데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>
