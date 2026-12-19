@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 07:28:30 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:48:34 +0900</lastBuildDate>
     <item>
       <title>「이 기록, 언제까지 보관하나요?」에 답하려다 239개 저장소를 만들었습니다</title>
       <link>https://changgi.archives.ai.kr/blog/posts/records-domain-architecture.html</link>
@@ -14,6 +14,14 @@
       <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
       <category>아키텍처 &amp; 보안</category>
       <description>기록관리 도메인의 제약은 도구의 모양을 정했다. 116가지 보존기간 표기는 판정 엔진으로, 원문 반출 금지는 0바이트 하네스로, 200으로 돌아오는 차단은 네 갈래 판정으로, 239개 저장소는 171룰 검사기로 이어졌다.</description>
+    </item>
+    <item>
+      <title>에이전트가 「다 됐습니다」라고 말할 때, 우리는 무엇을 검사하나요?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/agent-gates-88-tests.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/agent-gates-88-tests.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>스탠퍼드 CS329Z 19강을 컨텍스트·평가·심사자·멀티에이전트·가드레일 다섯 게이트로 옮겨 88개 시험으로 고정했다. 같은 평균 50%가 pass@2 83.3%와 50%로 갈리고, 같은 답을 두 순서로 보여 주면 첫 자리가 100% 이기는 일을 숫자로 잡는다.</description>
     </item>
     <item>
       <title>AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다</title>

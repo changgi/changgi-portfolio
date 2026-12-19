@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 19 Dec 2026 07:28:30 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:48:34 +0900</lastBuildDate>
     <item>
       <title>“How Long Must This Record Be Kept?” How a Records Domain Decided the Architecture</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/records-domain-architecture.html</link>
@@ -14,6 +14,14 @@
       <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
       <category>Architecture &amp; Security</category>
       <description>The constraints of records management shaped every tool I built. 116 ways to spell a retention period became a verdict engine, a no-egress rule became a zero-byte browser boundary, a block returned as HTTP 200 became a four-way verdict, and 239 repositories ended up behind a 171-rule scanner.</description>
+    </item>
+    <item>
+      <title>When an Agent Says &#x27;Done&#x27;, What Do You Check?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>I turned Stanford&#x27;s CS329Z into five deterministic gates — context, evals, LLM judge, multi-agent failure modes and guardrails — and pinned them with 88 tests. The same 50% average splits into pass@2 83.3% or 50%, and a judge that picks the first slot 100% of the time fails on position bias.</description>
     </item>
     <item>
       <title>Seven Places Where &quot;Can I Put This in an AI?&quot; Gets Answered</title>

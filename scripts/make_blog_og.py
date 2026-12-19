@@ -172,6 +172,14 @@ CARDS = [
          title="“How Long Must This\nRecord Be Kept?”\nA Domain, 239 Repositories", size=58,
          sub="116 spellings · zero-byte boundary · 43 institutions · 22,562 to 2,821",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="agent-gates-ko", lang="ko", kicker="AI 에이전트 · 평가 · 11분",
+         title="에이전트가 「다 됐습니다」\n라고 할 때 우리는\n무엇을 검사하나", size=60,
+         sub="19강 → 게이트 5종 · 88테스트 · pass@2 83.3% vs 50%",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="agent-gates-en", lang="en", kicker="AI agents · Evaluation · 11 min",
+         title="When an Agent Says\n'Done', What Do\nYou Check?", size=68,
+         sub="19 lectures · 5 gates · 88 tests · pass@2 83.3% vs 50%",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

@@ -43,6 +43,7 @@ PAGES = [
     ("ko-calls", "/blog/posts/five-real-calls.html"),
     ("ko-tools", "/blog/posts/seven-tools-field-guide.html"),
     ("ko-domain", "/blog/posts/records-domain-architecture.html"),
+    ("ko-agentgates", "/blog/posts/agent-gates-88-tests.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -62,6 +63,7 @@ PAGES = [
     ("en-calls", "/blog/en/posts/five-real-calls.html"),
     ("en-tools", "/blog/en/posts/seven-tools-field-guide.html"),
     ("en-domain", "/blog/en/posts/records-domain-architecture.html"),
+    ("en-agentgates", "/blog/en/posts/agent-gates-88-tests.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 
