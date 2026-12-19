@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 달력 — 세 가지 테마 | 십이지파 프렌즈 · 그 빛나는 기록 · Archive AI</title>
+<meta name="description" content="2027년 대한민국 공휴일을 정확히 반영한 세 가지 테마의 2027 달력. 십이지파 프렌즈, 그 빛나는 기록 팬 캘린더, Archive AI 빌더 캘린더 — 웹에서 넘겨보고 PDF·PNG로 내려받으세요.">
+<link rel="canonical" href="https://changgi.archives.ai.kr/calendar-2027/">
+<meta property="og:url" content="https://changgi.archives.ai.kr/calendar-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 Calendar Pack">
+<meta property="og:title" content="2027년 달력 — 세 가지 테마 | 십이지파 프렌즈 · 그 빛나는 기록 · Archive AI">
+<meta property="og:description" content="2027년 대한민국 공휴일을 정확히 반영한 세 가지 테마의 2027 달력. PDF 3종 · PNG 39장 · 인터랙티브 웹 뷰어.">
+<meta property="og:image" content="https://changgi.archives.ai.kr/calendar-2027/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027년 달력 세 가지 테마 — 십이지파 프렌즈, 그 빛나는 기록, Archive AI 빌더 캘린더">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="2027 Calendar Pack 처음으로">
+      <span class="mark" aria-hidden="true"></span>
+      <span>캘린더 2027 <small>CALENDAR PACK</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#viewer">달력 보기</a>
+      <a href="#themes">세 가지 테마</a>
+      <a href="#download">다운로드</a>
+      <a href="#about">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">2027 Calendar Collection · 세 가지 테마</p>
+        <h1>2027년,<br>세 가지 시선으로<br><em>한 해를</em> 담다.</h1>
+        <p class="lede">십이지파 프렌즈 · 그 빛나는 기록 · Archive AI 빌더 캘린더.
+          2027년 실제 달력(대한민국 공휴일·대체공휴일)을 그대로 담은 인쇄용 PDF 3종과
+          폰 배경용 PNG 39장을, 웹에서 바로 넘겨볼 수 있습니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">PDF · PNG 내려받기</a>
+          <a class="btn btn-ghost" href="#viewer">달력 넘겨보기</a>
+        </div>
+      </div>
+      <ul class="hero-proof" aria-label="패키지 요약">
+        <li><b>3</b><span>테마</span></li>
+        <li><b>39</b><span>월별 카드 (PNG)</span></li>
+        <li><b>72</b><span>관공서 공휴일</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="viewer" id="viewer">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive Viewer</p>
+          <h2>세 테마, 열두 달 — 넘겨보고, 공휴일을 확인하세요</h2>
+          <p>테마와 달을 바꾸면 달력·일러스트·문구가 함께 바뀝니다. 공휴일 날짜에 마우스를 올리거나 눌러 보세요.</p>
+        </div>
+        <div class="theme-tabs" role="group" aria-label="테마 선택">
+          <button type="button" class="theme-tab" data-theme="1" aria-pressed="true"><span class="dot" style="background:#ff7a1a"></span>🌈 십이지파 프렌즈</button>
+          <button type="button" class="theme-tab" data-theme="2" aria-pressed="false"><span class="dot" style="background:#e8b45a"></span>🎬 그 빛나는 기록</button>
+          <button type="button" class="theme-tab" data-theme="3" aria-pressed="false"><span class="dot" style="background:#ff5a1f"></span>🔥 Archive AI 빌더</button>
+        </div>
+      </div>
+
+      <div class="viewer-card" id="viewerCard" data-theme="1" tabindex="0" aria-label="2027년 달력 뷰어 — 좌우 화살표로 달 이동">
+        <div class="art" id="artPanel"></div>
+        <div class="viewer-body">
+          <div class="month-bar">
+            <button type="button" class="arrow" id="prevMonth" aria-label="이전 달 보기">←</button>
+            <div class="month-id">
+              <span class="num" id="monthNum">01</span>
+              <div><div class="ko" id="monthKo">1월</div><div class="en" id="monthEn">JANUARY</div></div>
+            </div>
+            <button type="button" class="arrow" id="nextMonth" aria-label="다음 달 보기">→</button>
+          </div>
+          <div class="m-quote">
+            <p class="q" id="quoteQ"></p>
+            <p class="v" id="quoteV"></p>
+          </div>
+          <div class="cal" id="calGrid" role="grid"></div>
+          <div class="hol-row" id="holidayRow" aria-label="이 달의 공휴일"></div>
+        </div>
+      </div>
+
+      <div class="month-chips" id="monthChips" role="group" aria-label="월 선택"></div>
+      <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Three Themes</p>
+          <h2>오늘의 기분에 맞는 달력, 세 가지</h2>
+          <p>세 테마 모두 표지 + 1~12월 13쪽으로 구성됩니다. 인쇄용 A4 가로 PDF와 1080×1920(2배 고해상도) PNG를 함께 제공합니다.</p>
+        </div>
+      </div>
+      <div class="cards3">
+        
+        <article class="tcard">
+          <div class="thumb"><img src="assets/img/thumbs/thumb-theme1.jpg" alt="십이지파 프렌즈 미리보기" loading="lazy" width="1000" height="750"></div>
+          <div class="body">
+            <p class="kicker">🌈 THEME 01 · TWELVE TRIBES FRIENDS</p>
+            <h3>십이지파 프렌즈</h3>
+            <p><strong>창세기 49장 · 열두 지파 · 개역한글</strong></p>
+            <p>1월 르우벤·방울콩부터 12월 베냐민·네모콩까지. 열두 지파 친구들이 열두 달에 차례로 찾아옵니다.</p>
+            <div class="links">
+              <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme1-twelve-tribes-friends.pdf" download>PDF 내려받기</a>
+              <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme1-png.zip" download>PNG 13장 ZIP</a>
+              <a class="btn btn-sm btn-ghost" href="?theme=1&amp;month=1#viewer">1월부터 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="tcard">
+          <div class="thumb"><img src="assets/img/thumbs/thumb-theme2.jpg" alt="그 빛나는 기록 미리보기" loading="lazy" width="1000" height="750"></div>
+          <div class="body">
+            <p class="kicker">🎬 THEME 02 · THE SHINING CHRONICLE</p>
+            <h3>그 빛나는 기록</h3>
+            <p><strong>실사 웹툰 컷 · 공식 포스터 · 명대사</strong></p>
+            <p>한 장의 악보, 일곱 해의 손. 《그 빛나는 기록》의 명장면과 명대사, 고린도전서 13장 말씀을 12달에 담았습니다.</p>
+            <div class="links">
+              <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme2-the-shining-chronicle.pdf" download>PDF 내려받기</a>
+              <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme2-png.zip" download>PNG 13장 ZIP</a>
+              <a class="btn btn-sm btn-ghost" href="?theme=2&amp;month=1#viewer">1월부터 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="tcard">
+          <div class="thumb"><img src="assets/img/thumbs/thumb-theme3.jpg" alt="Archive AI · 빌더 캘린더 미리보기" loading="lazy" width="1000" height="750"></div>
+          <div class="body">
+            <p class="kicker">🔥 THEME 03 · ARCHIVE AI · 2027 BUILDER CALENDAR</p>
+            <h3>Archive AI · 빌더 캘린더</h3>
+            <p><strong>12 프로젝트 · 12 빌더 인사이트</strong></p>
+            <p>archive-tools부터 십이지파 프렌즈까지 — 2026년에 만들고 검증한 12개 프로젝트와 매달 한 문장의 빌더 인사이트.</p>
+            <div class="links">
+              <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme3-archive-ai-builder.pdf" download>PDF 내려받기</a>
+              <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme3-png.zip" download>PNG 13장 ZIP</a>
+              <a class="btn btn-sm btn-ghost" href="?theme=3&amp;month=1#viewer">1월부터 보기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Download</p>
+          <h2>테마별 PDF 3종 · PNG 39장 내려받기</h2>
+          <p>PDF는 표지 + 1~12월 13쪽(A4 가로 · 인쇄용), PNG는 2160×3840 고해상도 13장(폰 배경·인스타 스토리용)입니다.</p>
+        </div>
+      </div>
+      <div class="dl-list">
+        
+        <div class="dl-row">
+          <div><h3>테마 1 · 십이지파 프렌즈</h3><p>A4 가로 · 13쪽 · 십이지파 프렌즈 12명 + 창세기 49장 구절</p></div>
+          <div class="dl-actions">
+            <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme1-twelve-tribes-friends.pdf" download>PDF 내려받기 <span aria-hidden="true">·</span> 1.9 MB</a>
+            <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme1-png.zip" download>PNG 13장 ZIP <span aria-hidden="true">·</span> 3.7 MB</a>
+          </div>
+          <div class="dl-actions"><a class="btn btn-sm btn-ghost" href="?theme=1&amp;month=1#viewer">웹에서 보기</a></div>
+        </div>
+        <div class="dl-row">
+          <div><h3>테마 2 · 그 빛나는 기록</h3><p>A4 가로 · 13쪽 · 《그 빛나는 기록》 12컷 + 고린도전서 13장</p></div>
+          <div class="dl-actions">
+            <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme2-the-shining-chronicle.pdf" download>PDF 내려받기 <span aria-hidden="true">·</span> 2.9 MB</a>
+            <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme2-png.zip" download>PNG 13장 ZIP <span aria-hidden="true">·</span> 45.9 MB</a>
+          </div>
+          <div class="dl-actions"><a class="btn btn-sm btn-ghost" href="?theme=2&amp;month=1#viewer">웹에서 보기</a></div>
+        </div>
+        <div class="dl-row">
+          <div><h3>테마 3 · Archive AI · 빌더 캘린더</h3><p>A4 가로 · 13쪽 · Archive AI 프로젝트 12선 + 빌더 인사이트</p></div>
+          <div class="dl-actions">
+            <a class="btn btn-sm btn-primary" href="assets/pdf/2027-calendar-theme3-archive-ai-builder.pdf" download>PDF 내려받기 <span aria-hidden="true">·</span> 887 KB</a>
+            <a class="btn btn-sm btn-ghost" href="assets/zip/2027-calendar-theme3-png.zip" download>PNG 13장 ZIP <span aria-hidden="true">·</span> 3.1 MB</a>
+          </div>
+          <div class="dl-actions"><a class="btn btn-sm btn-ghost" href="?theme=3&amp;month=1#viewer">웹에서 보기</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">About &amp; Sources</p>
+          <h2>2027년 달력, 이렇게 검증했습니다</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>① 달력 정확성 100%</h3>
+          <ul>
+            <li>Python <code>calendar</code> 모듈로 2027년 365일 전수 계산 (2027-01-01 금요일)</li>
+            <li>2027년 월력요항(우주항공청, 2026-06-29) 공휴일 24일·대체공휴일 7일 반영</li>
+            <li>관공서 공휴일 72일 · 주 5일제 기관 휴일 119일</li>
+            <li>일요일 시작 7열 그리드 · 공휴일ㆍ대체공휴일 표시</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <h3>② 테마별 수록 내용</h3>
+          <ul>
+            <li><b>테마 1</b> — 십이지파 프렌즈 12명(창세기 49장 · 개역한글)</li>
+            <li><b>테마 2</b> — 《그 빛나는 기록》 실사 웹툰 컷·포스터 12컷 + 명대사 + 고린도전서 13장</li>
+            <li><b>테마 3</b> — Archive AI 프로젝트 12선 + 빌더 인사이트·핵심 지표</li>
+            <li>표지 1쪽 + 월별 12쪽 = 테마당 13쪽</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <h3>③ 제작 자산 · 출처</h3>
+          <ul>
+            <li>성경 구절: 개역한글 (창세기 49장 · 고린도전서 13장)</li>
+            <li>공휴일: 2027년 월력요항 · 관공서의 공휴일에 관한 규정</li>
+            <li>《그 빛나는 기록》 이미지: 자체 제작 실사 웹툰 컷·공식 포스터</li>
+            <li>십이지파 프렌즈: 자체 제작 오리지널 캐릭터 (SVG 100%)</li>
+            <li>글꼴: Noto Sans KR · Noto Serif KR (SIL Open Font License)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fbrand"><span class="mark" aria-hidden="true" style="display:inline-block;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ff7a1a 0 33%,#e8b45a 33% 66%,#f7f3ea 66% 100%)"></span>캘린더 2027</div>
+        <p class="copy">© 2026 송창기 · All rights reserved.</p>
+        <p class="ver">버전 v1.0.0 · 2026-12-19 · 3 THEMES · 39 CARDS</p>
+      </div>
+      <div>
+        <h4>둘러보기</h4>
+        <ul>
+          <li><a href="#viewer">달력 보기</a></li>
+          <li><a href="#themes">세 가지 테마</a></li>
+          <li><a href="#download">다운로드</a></li>
+          <li><a href="https://github.com/changgi/changgi-portfolio/tree/main/calendar-2027" rel="noopener">GitHub 저장소</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>다운로드</h4>
+        <ul>
+          <li><a href="assets/pdf/2027-calendar-theme1-twelve-tribes-friends.pdf" download>테마 1 PDF — 십이지파 프렌즈</a></li>
+          <li><a href="assets/pdf/2027-calendar-theme2-the-shining-chronicle.pdf" download>테마 2 PDF — 그 빛나는 기록</a></li>
+          <li><a href="assets/pdf/2027-calendar-theme3-archive-ai-builder.pdf" download>테마 3 PDF — Archive AI · 빌더 캘린더</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>출처 · 라이선스</h4>
+        <p>성경 구절 — 개역한글</p>
+        <p>2027년 월력요항 — 우주항공청(2026-06-29) · 관공서의 공휴일에 관한 규정</p>
+        <p>《그 빛나는 기록》 · 십이지파 프렌즈 — 자체 제작 자산</p>
+        <p>글꼴 — Noto Sans KR · Noto Serif KR (OFL)</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

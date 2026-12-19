@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://changgi.archives.ai.kr/calendar-2027/sitemap.xml
