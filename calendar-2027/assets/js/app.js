@@ -28,7 +28,7 @@
     for (var m = 1; m <= 12; m++) {
       html += '<button type="button" class="m-chip" data-month="' + m + '" aria-pressed="' + (m === state.month) + '" aria-label="' + m + '월 보기">' + m + '월</button>';
     }
-    chipsEl.innerHTML = html;
+    chipsEl.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 월 번호(1~12)만으로 만든 칩 버튼 HTML
     $$('.m-chip', chipsEl).forEach(function (b) {
       b.addEventListener('click', function () { setMonth(parseInt(b.getAttribute('data-month'), 10)); });
     });
@@ -47,19 +47,19 @@
     if (state.theme === 1) {
       artEl.style.setProperty('--art-soft', md.palette[1] || '#ffe7d2');
       artEl.style.setProperty('--art-bg', '#fff5e6');
-      artEl.innerHTML =
+      artEl.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 데이터 data.js의 정적 값 + escapeHtml 처리
         '<img class="art-char" src="assets/img/theme1/ch-' + md.id + '.webp" alt="' + md.display + ' 캐릭터" width="420" height="420">' +
         '<div class="badge">' + mo.month + '월 · ' + escapeHtml(md.tribe) + '</div>' +
         '<div class="caption dark">상징 · ' + escapeHtml(md.symbol) + ' · ' + escapeHtml(md.kind) + '</div>';
     } else if (state.theme === 2) {
       artEl.style.removeProperty('--art-soft'); artEl.style.removeProperty('--art-bg');
-      artEl.innerHTML =
+      artEl.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 데이터 data.js와 escapeHtml(md.title)만 사용
         '<img class="art-photo" src="assets/img/theme2/m-' + pad2(mo.month) + '.webp" alt="' + escapeHtml(md.title) + '">' +
         '<div class="art-grad"></div>' +
         '<div class="caption">' + escapeHtml(md.image_kind) + ' · 《그 빛나는 기록》</div>';
     } else {
       artEl.style.removeProperty('--art-soft'); artEl.style.removeProperty('--art-bg');
-      artEl.innerHTML =
+      artEl.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 데이터 data.js의 글자를 모두 escapeHtml 처리
         '<div class="art-type">' +
         '<div class="idx">PROJECT ' + pad2(mo.month) + ' / 12 · ' + escapeHtml(md.tag) + '</div>' +
         '<div><div class="metric"><b>' + escapeHtml(md.metric) + '</b><span>' + escapeHtml(md.unit) + '</span></div>' +
@@ -83,7 +83,7 @@
     var kst = new Date(Date.UTC(parseInt(iso[0], 10), parseInt(iso[1], 10) - 1, parseInt(iso[2], 10), 12));
     var wk = ['일', '월', '화', '수', '목', '금', '토'][kst.getUTCDay()];
     var kindLabel = { 'substitute': '대체공휴일', 'lunar': '음력 명절', 'national': '국경일', 'statutory': '공휴일', 'memorial': '기념일' }[hol.kind] || '공휴일';
-    tooltip.innerHTML = '<strong>' + parseInt(iso[1], 10) + '월 ' + parseInt(iso[2], 10) + '일 (' + wk + ') · ' + escapeHtml(hol.name) + '</strong>' +
+    tooltip.innerHTML = '<strong>' + parseInt(iso[1], 10) + '월 ' + parseInt(iso[2], 10) + '일 (' + wk + ') · ' + escapeHtml(hol.name) + '</strong>' + /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 숫자·고정 요일 라벨·escapeHtml(hol.name)만 사용 */
       '<span>2027년 ' + parseInt(iso[1], 10) + '월 ' + parseInt(iso[2], 10) + '일 · ' + kindLabel + ' · 대한민국 관공서 공휴일</span>';
     tooltip.hidden = false;
     if (pin) { pinnedEl = targetEl; } else if (pinnedEl !== targetEl) { pinnedEl = null; }
@@ -124,7 +124,7 @@
       });
     });
     html += '</div>';
-    gridEl.innerHTML = html;
+    gridEl.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 달력 데이터(data.js) 템플릿, 글자 필드는 escapeHtml 처리
 
     $$('.cell.hol', gridEl).forEach(function (el) {
       var iso = el.getAttribute('data-date');
@@ -137,14 +137,14 @@
       el.addEventListener('mouseleave', function () { hideTooltip(false); });
       el.addEventListener('focus', function () { if (pinnedEl !== el) showTooltip(el, hol, iso, false); });
       el.addEventListener('blur', function () { hideTooltip(false); });
-      el.addEventListener('click', function (ev) { ev.preventDefault(); showTooltip(el, hol, iso, true); try { el.focus({ preventScroll: true }); } catch (e2) {} });
+      el.addEventListener('click', function (ev) { ev.preventDefault(); showTooltip(el, hol, iso, true); try { el.focus({ preventScroll: true }); } catch (e2) {} });  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — preventScroll 미지원 브라우저의 선택적 포커스 예외(의도적 무시)
     });
   }
 
   function renderHolidays(mo) {
     if (!mo.holidays.length) {
       var obs = (mo.observances || []).slice(0, 2).map(function (o) { return o.day + '일 ' + o.name; }).join(' · ');
-      holidaysEl.innerHTML = '<div class="hol-empty">이 달의 공휴일 없음' + (obs ? ' · ' + escapeHtml(obs) : '') + '</div>';
+      holidaysEl.innerHTML = '<div class="hol-empty">이 달의 공휴일 없음' + (obs ? ' · ' + escapeHtml(obs) : '') + '</div>';  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 공휴일 데이터의 이름을 escapeHtml(obs) 처리
       return;
     }
     var html = '';
@@ -152,7 +152,7 @@
       var sub = h.kind === 'substitute' ? ' (대체)' : '';
       html += '<button type="button" class="hol-chip" data-date="' + h.date + '"><b>' + h.day + '일</b> ' + escapeHtml(h.name) + sub + '</button>';
     });
-    holidaysEl.innerHTML = html;
+    holidaysEl.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 내장 공휴일 데이터 템플릿, 이름은 escapeHtml(h.name) 처리
     $$('.hol-chip', holidaysEl).forEach(function (b) {
       b.addEventListener('click', function () {
         var iso = b.getAttribute('data-date');
@@ -163,7 +163,7 @@
         mo.weeks.forEach(function (w) { w.forEach(function (c) { if (c && c.day === dd) cellData = c; }); });
         var hol = cellData && cellData.holidays ? cellData.holidays[0] : null;
         showTooltip(cell, hol, iso, true);
-        try { cell.focus({ preventScroll: true }); } catch (e2) {}
+        try { cell.focus({ preventScroll: true }); } catch (e2) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — preventScroll 미지원 브라우저의 선택적 포커스 예외(의도적 무시)
       });
     });
   }
@@ -180,13 +180,13 @@
     monthEn.textContent = mo.name_en_upper;
     if (state.theme === 1) {
       quoteQ.textContent = '“' + md.tagline + '”';
-      quoteV.innerHTML = '<b>' + escapeHtml(md.verse_ref) + ' · 개역한글</b>' + escapeHtml(md.verse_text);
+      quoteV.innerHTML = '<b>' + escapeHtml(md.verse_ref) + ' · 개역한글</b>' + escapeHtml(md.verse_text);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml 처리한 내장 성경 구절 데이터
     } else if (state.theme === 2) {
       quoteQ.textContent = '“' + md.quote + '”';
-      quoteV.innerHTML = '<b>' + escapeHtml(md.verse_ref) + ' · 개역한글</b>' + escapeHtml(md.verse_text);
+      quoteV.innerHTML = '<b>' + escapeHtml(md.verse_ref) + ' · 개역한글</b>' + escapeHtml(md.verse_text);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml 처리한 내장 성경 구절 데이터
     } else {
       quoteQ.textContent = '“' + md.insight + '”';
-      quoteV.innerHTML = '<b>' + escapeHtml(md.metric_desc) + '</b>' + escapeHtml(md.desc);
+      quoteV.innerHTML = '<b>' + escapeHtml(md.metric_desc) + '</b>' + escapeHtml(md.desc);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml 처리한 내장 문구 데이터
     }
     renderGrid(mo);
     renderHolidays(mo);
@@ -225,7 +225,7 @@
     if (t0 >= 1 && t0 <= 3) state.theme = t0;
     if (m0 >= 1 && m0 <= 12) state.month = m0;
     if ((t0 >= 1 && t0 <= 3) || (m0 >= 1 && m0 <= 12)) render();
-  } catch (e) {}
+  } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 주소 딥링크 파라미터 파싱 실패는 기본값으로 대체(의도적 무시)
 
   // 공유용 링크: 월 바뀔 때 URL 해시 갱신 (뒤로가기 부담 없이 replaceState)
   window.CAL2027_VIEW = { setMonth: setMonth, setTheme: setTheme, state: state };

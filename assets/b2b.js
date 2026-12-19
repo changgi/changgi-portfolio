@@ -85,7 +85,7 @@
   if (!form) return;
 
   var MAIL = 'warpies@gmail.com';
-  var KAKAO = 'http://pf.kakao.com/_wtexmX/chat';
+  var KAKAO = 'https://pf.kakao.com/_wtexmX/chat';
   var org = document.getElementById('b2bOrg');
   var name = document.getElementById('b2bName');
   var date = document.getElementById('b2bDate');
@@ -189,7 +189,7 @@
       var text = m.subject + '\n\n' + m.body;
       var lang = curLang();
       // 카톡 창은 클릭과 같은 순간에 열어 팝업 차단을 피한다
-      try { window.open(KAKAO, '_blank', 'noopener'); } catch (err) {}
+      try { window.open(KAKAO, '_blank', 'noopener'); } catch (err) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 팝업 차단 예외는 의도적으로 무시(카톡 창 열기)
       function done(ok) { say(ok ? MSG[lang].copied : MSG[lang].copyFail); }
       function fallback() {
         var ta = document.createElement('textarea');

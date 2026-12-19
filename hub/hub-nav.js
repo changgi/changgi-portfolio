@@ -266,7 +266,7 @@
     ['서비스 안내 — 기관·기업 AI 특강·하네스·보안 진단', 'https://changgi.archives.ai.kr/services/', '특강·견적', 'Services & pricing', 'training · quote'],
     ['Zero-Leak AI Guard (Chrome 확장)', 'https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb', '외부 전송 0바이트', 'Zero-Leak AI Guard (Chrome)', '0 bytes sent'],
     ['Korea Archive 43', 'https://korea.archives.ai.kr/', '43채널 기록관 검색', 'Korea Archive 43', '43 record channels'],
-    ['강의·자문 문의 — 카톡 @lecture_qna', 'http://pf.kakao.com/_wtexmX/chat', '카톡 · 메일', 'Lecture & advisory', 'KakaoTalk · email']
+    ['강의·자문 문의 — 카톡 @lecture_qna', 'https://pf.kakao.com/_wtexmX/chat', '카톡 · 메일', 'Lecture & advisory', 'KakaoTalk · email']
   ];
 
   /* 전시 점수는 목록에서 센다 — 항목을 더하면 표기가 따라온다 */

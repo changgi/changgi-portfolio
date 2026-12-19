@@ -34,7 +34,7 @@
   if (off) return;
 
   var BASE = 'https://changgi.archives.ai.kr/';
-  var KAKAO = 'http://pf.kakao.com/_wtexmX/chat';
+  var KAKAO = 'https://pf.kakao.com/_wtexmX/chat';
   var CWS = 'https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb';
   var KA43 = 'https://korea.archives.ai.kr/';
 
