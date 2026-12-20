@@ -956,8 +956,8 @@
    "status": "live",
    "url": "https://nextsast.archives.ai.kr/",
    "summary": {
-    "ko": "규칙 171·HTTP API 213·테스트 1,310으로 세운 정적 분석(SAST) 도구 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었다.",
-    "en": "A static analysis tool with 171 rules, HTTP API 213 and 1,310 tests — SAST, 99 ISMS-P controls, forensics and SBOM in one place."
+    "ko": "규칙 171·HTTP API 213·테스트 1,310으로 세운 정적 분석(SAST) 도구 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었고, CI 게이트 28개 저장소에 적용했습니다.",
+    "en": "SAST with 171 rules, HTTP API 213 and 1,310 tests — ISMS-P 99 controls, forensics, SBOM; CI gate in 28 repositories."
    },
    "caps": {
     "export": [
@@ -970,11 +970,11 @@
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-11",
+   "updated": "2026-12-20",
    "repo": "changgi/nextsast",
    "stats": {
-    "tests": 1034,
-    "rules": 154,
+    "tests": 1310,
+    "rules": 171,
     "apis": 213
    }
   },
