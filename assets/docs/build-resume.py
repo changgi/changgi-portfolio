@@ -310,6 +310,12 @@ EDUCATION = [
 
 PRESS_ALL = [
     ("2026.12.20",
+     "제2회 대전국제AI영화제 — 《한 그릇 더 / ONE MORE BOWL》 AI Narrative Shorts 출품 · DIAIF2983",
+     "2nd Daejeon International AI Film Festival — “One More Bowl”, AI Narrative Shorts, DIAIF2983",
+     "FilmFreeway 대전국제AI영화제 · AI Narrative Shorts · 접수번호 DIAIF2983 · 주문 #31599818 · 3분 56초 · 1920×1080 · 영문 자막 · Higgsfield Muse Video 2.0 · 2026.12.20 22:33 KST 접수 · In Consideration(Undecided) · 선정 발표 2027.02.28 · 출품료 Gold Fee $15.00 + FilmFreeway Gold 월 $14.99 = $29.99",
+     "FilmFreeway, Daejeon International AI Film Festival · AI Narrative Shorts · tracking number DIAIF2983 · order #31599818 · 3 min 56 s, 1920×1080, English subtitles · Higgsfield Muse Video 2.0 · filed 20 Dec 2026, 22:33 KST · In Consideration · notification 28 Feb 2027 · $29.99 in all",
+     [("영화제 페이지", "https://filmfreeway.com/DaejeonAI")]),
+    ("2026.12.20",
      "크롬 확장 2종 Chrome 웹 스토어 공개 · 영상 공모전 4개 대회 6건 접수 · KDP 영어판 2종 심사 제출",
      "Two Chrome extensions live on Chrome Web Store · six film entries at four festivals · two KDP editions in review",
      "Zero-Leak AI Guard v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20 공개 · NextSAST GitHub PR Guard v1.0.0 Edge In review(Store ID 0RDCKDHZ4Q6C) · Flick 《첫눈의 온도》·《그 빛나는 기록》 EP02 · 제주 《할머니의 이름》(JEJU27-XRPZC)·《첫눈의 온도》(JEJU27-MG8PC) · Chicago 《빈칸》 · AARON 《첫눈의 온도》 · KDP MCP in the Real World·What the Season Left Behind In review",
@@ -607,7 +613,7 @@ RESEARCH = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
+            "2026-12-20 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -706,8 +712,8 @@ def build_onepage(path, en):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     ry -= 2
-    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · NEXMUSE 2027 《사라지지 않아》 접수(NEX-2027-000264) · Dobogó 파운딩 디렉터 신청(창기 스튜디오) · 경남관광·한국벤처투자·부산 AI 영상 출품(2026.12.13) · SIADAFF 출품권 결제 · 매경 AladdinX 대기 196번째",
-                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · NEXMUSE 2027 entry NEX-2027-000264 · Dobogó founding-director application (Changgi Studio) · Gyeongnam, KVIC and Busan AI film entries (13 Dec 2026) · SIADAFF entry pass · Maeil AladdinX waitlist, 196th"), "KR", 6.6, colw):
+    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 대전국제AI영화제 《한 그릇 더》 접수(DIAIF2983) · OMNI: ERRATA 《사진에 없는 사람》 접수(ERRATA6155) · 에임무비 《그 빛나는 기록》 제1화(AA27-0006) · AI 불씨 Track 2 v3 · 기록지기 3회차 · NEXMUSE 2027 《사라지지 않아》 접수(NEX-2027-000264) · Dobogó 파운딩 디렉터 신청(창기 스튜디오) · 경남관광·한국벤처투자·부산 AI 영상 출품(2026.12.13) · SIADAFF 출품권 결제 · 매경 AladdinX 대기 196번째",
+                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · Daejeon International AI Film Festival entry DIAIF2983 · OMNI: ERRATA entry ERRATA6155 · Aim Movie episode 1 AA27-0006 · AI Spark Track 2 v3 · Archive Keeper, third submission · NEXMUSE 2027 entry NEX-2027-000264 · Dobogó founding-director application (Changgi Studio) · Gyeongnam, KVIC and Busan AI film entries (13 Dec 2026) · SIADAFF entry pass · Maeil AladdinX waitlist, 196th"), "KR", 6.6, colw):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     left_end = ry
@@ -843,7 +849,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-20 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1246,9 +1252,7 @@ def build_career(path, en):
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
                      "저서 쪽수는 2026-12-20 기준 11종 17권 1,866쪽(수록 9종 15권 1,368쪽 + 12.18 영문 신간 2종 498쪽)이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-                     "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 20 Dec 2026. "
-                     "Papers, talks and press link to DBpia, dCollection, ministry, Seoul archives and newsroom originals. "
-                     "Book pages are the final 14 December 2026 editions, the three titles of 15 December and the two English titles of 18 December — eleven titles, seventeen volumes, 1,866 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, names and access details are left out. Works: changgi.archives.ai.kr"),
+                     "All figures from National Archives HR and performance records, the Education Centre’s 2026 training records and live measurements on 20 Dec 2026. Internal document numbers, names and access details are left out. Works: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
         d.ensure(9)
         d.text(ln, x0, d.y, "KR", 6.6, MUTED)

@@ -75,6 +75,13 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-20 밤 — 대전국제AI영화제 《한 그릇 더》 DIAIF2983 · 이력서 12.20 밤판 (2026-12-20 23:00)
+
+- **대전국제AI영화제 출품** — 제2회 대전국제AI영화제(FilmFreeway DaejeonAI) AI Narrative Shorts 부문에 《한 그릇 더 / ONE MORE BOWL》 3분 56초 · 1920×1080 · 영문 자막 · Higgsfield Muse Video 2.0을 2026.12.20 22:33 KST에 접수했습니다. 접수번호 **DIAIF2983** · 주문 #31599818 · 상태 **In Consideration**(Judging Status Undecided) · 선정 발표 2027.02.28. 출품료는 Gold Fee $15.00 + FilmFreeway Gold 월 $14.99 = $29.99입니다.
+- **index.html `#submissions`** — 지원 현황 맨 앞에 대전 항목을 넣고, 증빙 카드 두 장(`daejeon-01-order` · `daejeon-02-submissions`, 1600w/800w WebP)으로 `daejeon` 필터를 더했습니다(카드 31 → 33). 함께 빠져 있던 최근 출품 다섯 건을 같은 목록에 넣었습니다 — 세종사이버대 「AI 불씨」 Track 2 v3 · Track 1, LangChain Personal Agent 《기록지기 (Archive Keeper)》 3회차(12.20), OMNI: ERRATA 《사진에 없는 사람》 ERRATA6155(12.19), 에임무비 《그 빛나는 기록》 제1화 AA27-0006(12.18). `#today`에 12.20 밤 카드(N0)를 더했고, `#career`의 강연·언론·공모 목록에도 같은 다섯 건을 넣었습니다.
+- **이력서·경력기술서 12.20 밤판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·5쪽, 영문 1쪽·5쪽, `.doc` 2종을 다시 만들었습니다. `PRESS_ALL` 맨 앞과 1쪽 이력서의 논문·강연 줄에 대전국제AI영화제(DIAIF2983)를 넣고, 1쪽 줄에는 OMNI: ERRATA·에임무비·AI 불씨 v3·기록지기 3회차도 함께 적었습니다. 빌더 자기검사 **네 벌 모두 문제 0**. 20261217판 이전은 옛 링크 호환용 사본 그대로입니다.
+- **검증** — `scripts/verify_doc_sync.py --gate` **어긋남 0** · `scripts/gate_selftest.py` **4/4** · `scripts/test_gates_negative.py` **15항목 통과** · `scripts/copy_gate.py --check` **14장 실패 0**(S1 0).
+
 ## 12-20 — 저서 11종 17권 1,866쪽 · AI 캐럴 12곡 · 이력서 12.20판 (2026-12-20 09:50)
 
 - **판매 중 저서 11종** — 국문 5권(부크크: 『AI, 300년 전의 일기를 펼치다』 17,000원 · 『내 책상 위 조용한 천재 비서』 종이 19,000원·전자 13,900원 · 『혼자서 28개 서비스를 만들었다』 18,000원 · 『108만 건의 의심거래, AI로 30분』 19,000원 · 『43개 국가 기록을 내 AI 비서에게 연결하는 법』 19,000원)과 영문 6권(Amazon: The Secret Diaries of Old Joseon·The Zero-Leak AI Playbook 각 $3.99 · Solo Ship $4.99 · Air-Gapped Finance $5.99 · Practical AI Starts with a Harness $12.99 · Do It Yourself: Step by Step $16.99)입니다. 12.18에 출간한 영문 신간 2종(113쪽·ISBN 979-8-1538-7889-8 / 385쪽·ISBN 979-8-1539-1347-6)을 더해 9종 15권 1,368쪽에서 **11종 17권 1,866쪽**이 됐습니다(1,368 + 113 + 385 = 1,866).
