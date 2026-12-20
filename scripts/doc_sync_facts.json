@@ -121,12 +121,17 @@
       "id": "zero-leak-ai-guard",
       "project": "zero-leak-ai-guard",
       "label": "단위·E2E 시험",
-      "value": "54 / 35",
-      "as_of": "2026-12-15",
-      "source": "index.html zero-leak-ai-guard 카드 — 단위 시험 54건 · Chromium E2E 35건(35/35), v1.0.0 제출",
-      "stale": [],
+      "value": "116 / 35",
+      "as_of": "2026-12-19",
+      "source": "index.html zero-leak-ai-guard 카드 — v1.1.0 단위 시험 116건 · Chromium E2E 35건(35/35) · Chrome Web Store v1.1.0 2026-12-19 공개(zero-leak/index.html · chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb)",
+      "stale": [
+        "단위 시험 54건",
+        "단위 시험 54",
+        "54·35",
+        "Fifty-four unit"
+      ],
       "severity": "info",
-      "why": "확장프로그램 저장소가 이 작업 환경에 없어 실물 대조는 못 했다. 화면 표기만 등록해 두고, 저장소가 붙으면 probe 를 단다."
+      "why": "v1.0.0(12.15) 값이 54/35 였다. v1.1.0(Pro)을 12.19 Chrome Web Store에 공개하며 단위 시험이 116건으로 늘었다. 확장 저장소가 이 작업 환경에 없어 실물 대조는 못 했다."
     },
     {
       "id": "nextsast-tests",

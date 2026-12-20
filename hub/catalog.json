@@ -8252,8 +8252,8 @@
    "url": "https://changgi.archives.ai.kr/zero-leak/",
    "repo": "changgi/changgi-portfolio",
    "summary": {
-    "ko": "AI 입력창의 민감정보 13종을 브라우저 안에서만 찾아 가명 치환·부분 마스킹하는 크롬 확장. 외부 전송 0바이트, 단위 54·E2E 35 통과, 12.15 스토어 심사 제출(승인 전).",
-    "en": "Masks 13 kinds of sensitive data in AI prompts inside the browser alone; zero bytes out; 54 unit and 35 E2E pass."
+    "ko": "AI 입력창의 민감정보 13종을 브라우저 안에서만 찾아 가명 치환·부분 마스킹하는 크롬 확장. 외부 전송 0바이트, 단위 116·E2E 35 통과, 12.19 Chrome 웹 스토어 v1.1.0 공개.",
+    "en": "Chrome extension masking 13 kinds of sensitive data in AI prompts; 0 B out; 116 unit, 35 E2E; v1.1.0 live 19 Dec."
    },
    "caps": {
     "export": [],
@@ -8264,9 +8264,9 @@
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "stats": {
-    "tests": 89,
+    "tests": 151,
     "detectors": 13,
     "host_permissions": 4,
     "bytes_out": 0

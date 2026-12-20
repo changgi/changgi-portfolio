@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 11종 17권 1,866쪽)과 2026-12-16의 전시장 228점·AI 자격 3,574건·크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 6종 판매(12.18 영문 신간 2종 포함)와 AI 캐럴 12곡을 반영한 판(2026-12-20).
+2026-12-07 밤에 세운 저서 특별전(지금 11종 17권 1,866쪽)과 2026-12-16의 전시장 228점·AI 자격 3,574건·크롬 확장 2종 Chrome 웹 스토어 공개(Zero-Leak AI Guard v1.1.0·Korea Archive 43 v1.1.0)·NextSAST GitHub PR Guard v1.0.0 Edge 심사 제출·영상 공모전 4개 대회 6건 접수·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 6종 판매(12.18 영문 신간 2종 포함)와 AI 캐럴 12곡을 반영한 판(2026-12-20).
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
 
@@ -309,6 +309,12 @@ EDUCATION = [
 ]
 
 PRESS_ALL = [
+    ("2026.12.20",
+     "크롬 확장 2종 Chrome 웹 스토어 공개 · 영상 공모전 4개 대회 6건 접수 · KDP 영어판 2종 심사 제출",
+     "Two Chrome extensions live on Chrome Web Store · six film entries at four festivals · two KDP editions in review",
+     "Zero-Leak AI Guard v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20 공개 · NextSAST GitHub PR Guard v1.0.0 Edge In review(Store ID 0RDCKDHZ4Q6C) · Flick 《첫눈의 온도》·《그 빛나는 기록》 EP02 · 제주 《할머니의 이름》(JEJU27-XRPZC)·《첫눈의 온도》(JEJU27-MG8PC) · Chicago 《빈칸》 · AARON 《첫눈의 온도》 · KDP MCP in the Real World·What the Season Left Behind In review",
+     "Zero-Leak AI Guard v1.1.0 live 19 Dec · Korea Archive 43 v1.1.0 live 20 Dec · NextSAST GitHub PR Guard v1.0.0 in review on Edge (Store ID 0RDCKDHZ4Q6C) · Flick: The Temperature of First Snow, That Shining Record EP02 · Jeju: My Grandmother's Name, The Temperature of First Snow · Chicago: The Blank · AARON: The Temperature of First Snow · KDP MCP in the Real World and What the Season Left Behind in review",
+     [("Zero-Leak AI Guard", "https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb")]),
     ("2026.12.14",
      "NEXMUSE 2027 글로벌 AI 뮤직비디오 콘테스트 — 《사라지지 않아 (STILL HERE)》 접수 완료",
      "NEXMUSE 2027 Global AI Music Video Contest — “Still Here” accepted",
@@ -518,9 +524,9 @@ SKILLS_EN = ("Records management (overseas acquisition, special-format arrangeme
 PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출처 없는 추측 금지 · 수치로 검증한 것만 표기"
 PRINCIPLES_EN = "The original stays intact · no guess without evidence · only measured figures are published"
 
-WORKS_KO = ("공개 작품 228점 — 2026-12-16 전수 확인. 문서 AI Doc AI RAG Ops(한국어 문서 OCR + RAG 품질 운영 — pytest 999·996 passed, KORIE 704/1785, 기권 20/20, 개인정보 마스킹, 4채널 쇼케이스, 226) · 크롬 확장 Zero-Leak AI Guard v1.0.0(민감정보 13종 로컬 탐지·가명 치환, 외부 전송 0바이트, 단위 54·E2E 35, 12.15 스토어 심사 제출) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
+WORKS_KO = ("공개 작품 228점 — 2026-12-16 전수 확인. 문서 AI Doc AI RAG Ops(한국어 문서 OCR + RAG 품질 운영 — pytest 999·996 passed, KORIE 704/1785, 기권 20/20, 개인정보 마스킹, 4채널 쇼케이스, 226) · 크롬 확장 Zero-Leak v1.1.0(116·35, 12.19 공개) · Korea Archive 43 v1.1.0(12.20 공개) · NextSAST PR Guard v1.0.0(Edge 심사 중) · 교재→참여형 강의 + QR 20ms 동기화(224) ·  기록관리 MCP 3종(도구 45개) · 망분리 0바이트 AI 업무 하네스 · "
             "고문서 판독·전시 · 공공 기록 검색 43채널 · nextsast(SAST 룰 171·1,310 통과) · 판정 도구 98종(121~218) · 카드뉴스·2.5D 릴스 스킬 4종(219~222) · 강연 실시간 Q&A(223) · 카톡 챗봇 @archive100(문서 748장·3지선다 퀴즈) · ai-dev-toolkit v3.62.0(스킬 52종 — humanizer AI 티 감사·lecture-page 1.2.0·law-semantic-diff Z3 검증·public-sector-gate·deploy-e2e-gate) · Agent Skills 마켓(Agensi) 공개 배포(8단계 보안 스캔 통과) · 저서 17권")
-WORKS_EN = ("228 public works — a Korean document AI (Doc AI RAG Ops: 996/999 tests, KORIE 704/1785, 20/20 abstentions), a Chrome extension (Zero-Leak AI Guard v1.0.0: 13 detectors, 0 B out, 54 unit and 35 E2E tests, in review since 15 Dec), three records MCPs (45 tools), a zero-byte AI harness, "
+WORKS_EN = ("228 public works — a Korean document AI (Doc AI RAG Ops: 996/999 tests, KORIE 704/1785, 20/20 abstentions), two Chrome extensions (Zero-Leak AI Guard v1.1.0, 116+35 tests, 19 Dec; Korea Archive 43 v1.1.0, 20 Dec), NextSAST PR Guard on Edge, three records MCPs (45 tools), a zero-byte AI harness, "
             "old-document reading, 43 channels, a SAST (171 rules, 1,310 tests), 98 judging tools, card-news and 2.5D skills, ai-dev-toolkit v3.62.0 (52 skills), eleven books")
 
 CRED_KO = ("AI 자격·수료 3,574건 (2026.12.09–17) — Microsoft Learn 배지 3,541(성취 4,396 · 2026.12.17 실측) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
@@ -601,7 +607,7 @@ RESEARCH = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
+            "2026-12-20 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -837,7 +843,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 Zero-Leak AI Guard v1.0.0 스토어 심사 제출(2026-12-15) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-20 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1220,7 +1226,7 @@ def build_career(path, en):
     NOW = [
         ("voice-aml-desk", L("특금법 음성 상담 에이전트 — 실통화 3회 · 원문 0자 · pytest 178 · 2분 20초 데모", "AML voice agent — three real calls, 0 characters stored, 178 tests, a 2 min 20 s demo"), "twilio-voice-law-agent.onrender.com"),
         ("aim-christmas-carols", L("크리스마스 캐럴 12곡 — 12장르 공개 출품 · 국악 99위", "Twelve Christmas carols — twelve genres, published; 99th on the gugak chart"), "aimchart.co.kr"),
-        ("zero-leak-ai-guard", L("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 0B 전송 · 시험 89건 · 12.15 심사 제출", "Chrome extension guarding AI prompts — 13 detectors, 0 B out, 89 tests, in review"), "changgi.archives.ai.kr/zero-leak"),
+        ("zero-leak-ai-guard", L("AI 입력창 민감정보 차단 크롬 확장 — 13종 · 0B · 단위 116·E2E 35 · 12.19 스토어 공개", "Chrome extension guarding AI prompts — 13 detectors, 0 B, 116+35 tests, live 19 Dec"), "changgi.archives.ai.kr/zero-leak"),
         ("archive-tools", L("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"),
          "archive-tools-web.archives.ai.kr"),
         ("kofiu-harness", L("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 기관 프리셋 4종 · 외부 전송 0B · 로컬 sLLM", "zero-byte AI harness — 690 checks, four agency presets, 0 B out, local sLLM"),
@@ -1476,8 +1482,8 @@ def build_doc_html(path, en):
             i, (ko_t if not en else en_t), (ko_d if not en else en_d), pp))
     g.append('</table>')
     g.append('<p class="note">' + L(
-        "부크크 국문 5권 판매 중, Amazon KDP 영문 6권 판매 중(12.14 최종본 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM). 시집 1종과 신간 3종 포함 11종 17권 1,866쪽. AI 캐럴 12곡(AiM 차트 공개 출품). 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
-        "Five Korean paperbacks on sale at Bookk, six English titles on Amazon KDP (12.14 final manuscripts ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM). Eleven titles with the poetry collection and three new editions, seventeen volumes, 1,866 pages; twelve AI carols (AiM Chart). Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
+        "부크크 국문 5권 판매 중, Amazon KDP 영문 6권 판매 중(12.14 최종본 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM), 12.20 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 11종 17권 1,866쪽. AI 캐럴 12곡(AiM 차트 공개 출품). 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
+        "Five Korean paperbacks on sale at Bookk, six English titles on Amazon KDP (12.14 final manuscripts ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM), plus two English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Eleven titles with the poetry collection and three new editions, seventeen volumes, 1,866 pages; twelve AI carols (AiM Chart). Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
     g.append('<h2>10. ' + L("연구 · 집필 — 논문 1호 · 에세이 · 기고문 · 차기 저서", "Research and writing — paper, essay, op-ed, next book") + '</h2>')
     g.append('<table><tr><th style="width:12%">' + L("구분", "Kind") + '</th><th style="width:44%">' + L("제목", "Title") + '</th><th>' + L("상태 · 분량", "Status and length") + '</th></tr>')
@@ -1508,7 +1514,7 @@ def build_doc_html(path, en):
     for name, desc, url in [
         ("voice-aml-desk", ("특금법 음성 상담 에이전트 — 실통화 3회 · 원문 0자 · pytest 178 · 2분 20초 데모", "AML voice agent — three real calls, 0 characters stored, 178 tests, a 2 min 20 s demo"), "https://twilio-voice-law-agent.onrender.com/"),
         ("aim-christmas-carols", ("크리스마스 캐럴 12곡 — 12장르 공개 출품 · 국악 99위", "Twelve Christmas carols — twelve genres, published; 99th on the gugak chart"), "https://aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"),
-        ("zero-leak-ai-guard", ("AI 입력창 민감정보 차단 크롬 확장 — 탐지 13종 · 외부 전송 0바이트 · 단위 54/54·E2E 35/35 · 12.15 스토어 심사 제출", "Chrome extension that guards AI prompts — 13 detectors, 0 B out, 54/54 unit and 35/35 E2E, submitted for store review 15 Dec"), "https://changgi.archives.ai.kr/zero-leak/"),
+        ("zero-leak-ai-guard", ("AI 입력창 민감정보 차단 크롬 확장 — 13종 · 0B · 단위 116/116·E2E 35/35 · 12.19 스토어 공개", "Chrome extension that guards AI prompts — 13 detectors, 0 B, 116/116 unit and 35/35 E2E, live 19 Dec"), "https://changgi.archives.ai.kr/zero-leak/"),
         ("archive-tools", ("고문서 조사 MCP — 문서 726건·소장처 131곳 · 도구 13종", "old-document research MCP — 726 documents, 131 collections, 13 tools"), "https://archive-tools-web.archives.ai.kr/"),
         ("kofiu-harness", ("0바이트 AI 업무 하네스 — 통합 검사 690(엣지 포함 · 깨끗한 클론 565) · 기관 프리셋 4종 · 외부 전송 0B · 로컬 sLLM", "zero-byte AI harness — 690 checks, four agency presets, 0 B out, local sLLM"), "https://kofiu.archives.ai.kr/harness/"),
         ("korea-archive-mcp", ("공공 기록 통합검색 MCP — 8개국 43채널 · 도구 20종 · 골든 180/180", "records MCP — 43 channels, 20 tools, golden 180/180"), "https://korea.archives.ai.kr/"),
