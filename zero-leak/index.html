@@ -34,7 +34,7 @@
   <div class="wrap site__in">
     <a class="brand" href="index.html" aria-label="Zero-Leak AI Guard — 제품 소개">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 4.6 5.4v6.1c0 4.5 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.4 7.4-9.9V5.4L12 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 12.1l1.9 1.9 3.6-3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="brand__name">Zero-Leak AI Guard<em>Chrome Extension · v1.0.0</em></span>
+      <span class="brand__name">Zero-Leak AI Guard<em>Chrome Extension · v1.1.0</em></span>
     </a>
     <nav class="site__nav" aria-label="주요">
       <a href="index.html" aria-current="page">제품 소개</a>
@@ -47,12 +47,13 @@
 <main id="main">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.0.0</p>
+      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.1.0</p>
       <h1>붙여넣기 전에<br><em>브라우저가 먼저</em> 봅니다</h1>
       <p class="lede">ChatGPT · Claude · Gemini · Perplexity 입력창에 들어간 주민등록번호·계좌번호·카드번호·API 키를 브라우저 안에서만 찾아, 한 번의 클릭으로 가명으로 바꾸거나 일부를 가립니다. 서버도, 클라우드도, 외부 AI 호출도 없습니다.</p>
       <p class="meta">Chrome <b>116+</b> · 권한 <b>storage + 4개 사이트</b> · 서버 <b>0대</b> · 외부 전송 <b>0바이트</b></p>
       <div class="hero-cta">
-        <a class="btn btn--primary" href="privacy.html">개인정보처리방침 전문</a>
+        <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb?utm_source=portfolio&utm_medium=referral&utm_campaign=cws_download_20261220" target="_blank" rel="noopener">Chrome 웹 스토어에서 설치 ↗</a>
+        <a class="btn" href="privacy.html">개인정보처리방침 전문</a>
         <a class="btn" href="#how">동작 방식 보기</a>
       </div>
       <ul class="kpi">
@@ -109,7 +110,7 @@
 
       <section class="sec" id="storage">
         <h2>무엇을 저장하나요</h2>
-        <p>원문은 저장하지 않습니다. 남는 것은 설정, 날짜별 보호 건수(숫자), 세션 한정 가명 대응표뿐이고 모두 사용자 기기 안에 있습니다.</p>
+        <p>원문은 저장하지 않습니다. 남는 것은 설정, 날짜별 보호 건수(숫자), 세션 한정 가명 대응표(그리고 Pro를 쓰는 경우 라이선스 정보)뿐이고 모두 사용자 기기 안에 있습니다.</p>
         <div class="tablewrap">
           <table>
             <thead>
@@ -119,6 +120,7 @@
               <tr><td>설정</td><td><code>chrome.storage.local</code></td><td>사용자가 삭제하거나 확장을 제거할 때까지</td></tr>
               <tr><td>날짜별 보호 건수(숫자)</td><td><code>chrome.storage.local</code></td><td>최근 60일 · 원문 없음</td></tr>
               <tr><td>가명 대응표</td><td><code>chrome.storage.session</code> (메모리 전용)</td><td>브라우저 종료 시 소멸 · 최대 500건</td></tr>
+              <tr><td>Pro 라이선스 정보</td><td><code>chrome.storage.local</code></td><td>라이선스 키·기기 라벨·활성화 ID (원문·탐지 결과 없음)</td></tr>
             </tbody>
           </table>
         </div>
@@ -129,10 +131,11 @@
         <p>입력창을 읽어야 하는 곳은 프롬프트를 쓰는 네 사이트뿐입니다. 그 외 웹페이지는 읽지 않습니다.</p>
         <ul class="bullets">
           <li><code>https://chatgpt.com/*</code> · <code>https://claude.ai/*</code> · <code>https://gemini.google.com/*</code> · <code>https://www.perplexity.ai/*</code></li>
-          <li><code>storage</code> — 설정·건수·세션 대응표를 기기에 보관하기 위해. 그 밖의 권한은 요청하지 않습니다.</li>
+          <li><code>storage</code> — 설정·건수·세션 대응표를 기기에 보관하기 위해.</li>
+          <li><code>https://api.polar.sh/*</code> — Pro 라이선스 키를 활성화·확인·해제할 때만 라이선스 API에 접속합니다(라이선스 키·기기 라벨·활성화 ID만 전송).</li>
           <li><code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code>, 원격 코드 — 사용하지 않습니다. CSP는 <code>script-src 'self'</code>입니다.</li>
         </ul>
-        <p class="note">확장프로그램은 어떤 서버와도 통신하지 않습니다. 텔레메트리·분석·광고 스크립트가 없고, 원격에서 내려받는 코드도 없습니다.</p>
+        <p class="note">무료 플랜은 어떤 서버와도 통신하지 않습니다. Pro 라이선스 키를 활성화·확인할 때에만 <code>api.polar.sh</code>로 라이선스 키·기기 라벨·활성화 ID가 오갑니다. 텔레메트리·분석·광고 스크립트가 없고, 원격에서 내려받는 코드도 없습니다.</p>
       </section>
 
       <section class="sec" id="check">
@@ -140,14 +143,14 @@
         <ul class="bullets">
           <li>매니페스트·권한·CSP를 검사하는 <code>verify_manifest.py</code> — <code>fetch</code>·<code>XMLHttpRequest</code>·<code>WebSocket</code>·<code>eval</code>·원격 스크립트가 없는지 자동 확인합니다.</li>
           <li>실제 Chromium에 확장을 로드한 E2E <strong>35건 35/35 통과</strong> — 배너 표시, 가명 치환, 부분 마스킹, 복원, 카테고리 끄기까지.</li>
-          <li>제출 패키지 <code>zero-leak-ai-guard-v1.0.0.zip</code>(Manifest V3 · 최소 권한)으로 스토어 심사를 받습니다.</li>
+          <li>Chrome 웹 스토어에 <strong>2026-12-19 v1.1.0</strong>을 공개했습니다(Manifest V3 · 최소 권한).</li>
         </ul>
         <p>개인정보 처리 방식의 전문과 근거는 <a class="inline" href="privacy.html">개인정보처리방침</a>에 항목별로 적어 두었습니다.</p>
       </section>
 
       <section class="sec" id="en">
         <h2>English summary</h2>
-        <p>A Chrome extension (Manifest V3, v1.0.0) that finds Korean resident registration numbers, bank accounts, card numbers, API keys and 9 more categories in the prompt boxes of ChatGPT, Claude, Gemini and Perplexity — <strong>entirely inside your browser</strong>. One click replaces them with labels such as <code>[RRN_1]</code> or masks part of each value.</p>
+        <p>A Chrome extension (Manifest V3, v1.1.0) that finds Korean resident registration numbers, bank accounts, card numbers, API keys and 9 more categories in the prompt boxes of ChatGPT, Claude, Gemini and Perplexity — <strong>entirely inside your browser</strong>. One click replaces them with labels such as <code>[RRN_1]</code> or masks part of each value.</p>
         <p>No server, no cloud, no external AI model, no telemetry. Nothing is collected, sold or transferred; the text is never written to disk. The full policy, in Korean and English, is in the <a class="inline" href="privacy.html#en" hreflang="en" lang="en">privacy policy</a>.</p>
       </section>
 
@@ -159,11 +162,12 @@
   <div class="wrap foot-grid">
     <div>
       <p class="foot-h">Zero-Leak AI Guard</p>
-      <p>ChatGPT · Claude · Gemini · Perplexity 입력창의 민감정보를 브라우저 안에서만 처리하는 Chrome 확장프로그램입니다. v1.0.0 · Manifest V3.</p>
+      <p>ChatGPT · Claude · Gemini · Perplexity 입력창의 민감정보를 브라우저 안에서만 처리하는 Chrome 확장프로그램입니다. v1.1.0 · Manifest V3.</p>
     </div>
     <div>
       <p class="foot-h">문서</p>
       <ul>
+        <li><a href="https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb" target="_blank" rel="noopener">Chrome 웹 스토어 ↗</a></li>
         <li><a href="privacy.html">개인정보처리방침</a></li>
         <li><a href="index.html">제품 소개</a></li>
         <li><a href="../index.html">송창기 포트폴리오</a></li>
@@ -173,10 +177,10 @@
     <div>
       <p class="foot-h">제품 정보</p>
       <ul>
-        <li>버전 1.0.0</li>
+        <li>버전 1.1.0</li>
         <li>Chrome 116+</li>
         <li>한국어 · English</li>
-        <li>외부 요청 0건</li>
+        <li>무료 플랜 외부 요청 0건</li>
       </ul>
     </div>
     <p class="foot-note"><span>© 2026 송창기</span><span>Chrome Web Store 등록용 공개 페이지 · 시행 2026.12.15</span></p>
