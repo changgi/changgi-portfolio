@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — changgi-portfolio(공식 포트폴리오). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 이 저장소의 scripts/verify_doc_sync.py --gate (문서–코드 수치 동기화 — doc_sync_facts.json 15사실, 42면 스캔). 실측(2026-12-20): 어긋남 0 · 확인 0.",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-doc-sync-gate",
+      "why": "망가뜨리지 않은 상태에서 문서–코드 수치 동기화 게이트가 초록인가(어긋남 0)",
+      "mutations": [],
+      "gate": "{py} scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "stale-credentials-total-in-index",
+      "why": "index.html 의 자격·수료 총계를 지난 값(3,574 → 3,502)으로 되돌리면(문서가 옛 수치를 현재 주장으로 남기는 회귀) 게이트가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "index.html",
+          "find": "3,574",
+          "replace": "3,502"
+        }
+      ],
+      "gate": "{py} scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "stale-mslearn-badges-in-index",
+      "why": "index.html 의 MS Learn 배지 수를 지난 값(3,541 → 3,469)으로 되돌리면 게이트가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "index.html",
+          "find": "3,541",
+          "replace": "3,469"
+        }
+      ],
+      "gate": "{py} scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "stale-toolkit-version-in-toolkit",
+      "why": "toolkit/index.html 의 ai-dev-toolkit 판을 지난 값(3.62.0 → 3.61.0)으로 되돌리면 게이트가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "toolkit/index.html",
+          "find": "3.62.0",
+          "replace": "3.61.0"
+        }
+      ],
+      "gate": "{py} scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}

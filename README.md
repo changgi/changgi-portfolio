@@ -67,6 +67,14 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/ci.yml` — push·PR `main` 마다 ① 문서–코드 수치 동기화 ② 게이트 음성 자기시험 ③ 결함 주입 자기시험을 돌립니다(의존성 설치 없음 · python3 표준 라이브러리만).
+
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: `scripts/doc_sync_facts.json` 의 사실 **15개**를 사이트 **56면**(README·`index.html`·`gallery.html`·`books.html`·`books-exhibition.html`·`public-ax.html`·`architecture.html`·`retro-2026.html`·`nature-archive.html`·`zero-leak/index.html`·`hub/index.html`·`toolkit/index.html`·`blog/**/*.html`)과 대조합니다.
+- 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
+
 ## 12-20 — 저서 11종 17권 1,866쪽 · AI 캐럴 12곡 · 이력서 12.20판 (2026-12-20 09:50)
 
 - **판매 중 저서 11종** — 국문 5권(부크크: 『AI, 300년 전의 일기를 펼치다』 17,000원 · 『내 책상 위 조용한 천재 비서』 종이 19,000원·전자 13,900원 · 『혼자서 28개 서비스를 만들었다』 18,000원 · 『108만 건의 의심거래, AI로 30분』 19,000원 · 『43개 국가 기록을 내 AI 비서에게 연결하는 법』 19,000원)과 영문 6권(Amazon: The Secret Diaries of Old Joseon·The Zero-Leak AI Playbook 각 $3.99 · Solo Ship $4.99 · Air-Gapped Finance $5.99 · Practical AI Starts with a Harness $12.99 · Do It Yourself: Step by Step $16.99)입니다. 12.18에 출간한 영문 신간 2종(113쪽·ISBN 979-8-1538-7889-8 / 385쪽·ISBN 979-8-1539-1347-6)을 더해 9종 15권 1,368쪽에서 **11종 17권 1,866쪽**이 됐습니다(1,368 + 113 + 385 = 1,866).
