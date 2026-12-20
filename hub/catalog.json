@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 228점과 1:1로 맞춘다.",
  "items": [
@@ -8350,18 +8350,18 @@
   {
    "id": "aim-christmas-carols",
    "title": {
-    "ko": "AiM 크리스마스 캐럴 4곡 — 국악·댄스·재즈·발라드",
-    "en": "Four AiM Christmas carols — gugak, dance, jazz, ballad"
+    "ko": "AiM 크리스마스 캐럴 12곡 — 국악부터 락까지 12장르",
+    "en": "Twelve AiM Christmas carols — twelve genres, gugak to rock"
    },
    "group": "public",
    "suite": "g3",
    "kind": "web",
    "status": "live",
-   "url": "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f",
+   "url": "https://aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786",
    "repo": "changgi/changgi-portfolio",
    "summary": {
-    "ko": "AiM 차트 크리스마스 캐럴 공모전에 네 곡을 공개 출품. 작사·작곡·보컬·커버 모두 AI 제작, 크레딧 송창기. 「갓 쓴 산타가 온다」는 공개 첫날 국악 99위/134곡.",
-    "en": "Four carols published in the AiM Chart Christmas competition, written, sung and covered with AI and credited to Song Chang-gi; the gugak track reached 99th of 134 on day one."
+    "ko": "AiM 차트 크리스마스 음악 공모전에 12장르 12곡을 공개 출품. 작사·작곡·보컬·커버 모두 AI 제작, 크레딧 송창기. 12곡 합계 30분 11초. 「갓 쓴 산타가 온다」는 공개 첫날 국악 99위/134곡.",
+    "en": "Twelve carols across twelve genres published in the AiM Chart Christmas music competition, written, sung and covered with AI and credited to Song Chang-gi; 30 min 11 s in all; the gugak track reached 99th of 134 on day one."
    },
    "caps": {
     "export": [],
@@ -8371,10 +8371,11 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-17",
+   "updated": "2026-12-20",
    "stats": {
-    "tracks": 4,
-    "genres": 4,
+    "tracks": 12,
+    "genres": 12,
+    "runtime_sec": 1811,
     "gugak_rank": 99,
     "gugak_pool": 134
    }

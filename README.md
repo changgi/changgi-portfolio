@@ -67,6 +67,14 @@ assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 
 CNAME                      changgi.archives.ai.kr
 ```
 
+## 12-20 — 저서 11종 17권 1,866쪽 · AI 캐럴 12곡 · 이력서 12.20판 (2026-12-20 09:50)
+
+- **판매 중 저서 11종** — 국문 5권(부크크: 『AI, 300년 전의 일기를 펼치다』 17,000원 · 『내 책상 위 조용한 천재 비서』 종이 19,000원·전자 13,900원 · 『혼자서 28개 서비스를 만들었다』 18,000원 · 『108만 건의 의심거래, AI로 30분』 19,000원 · 『43개 국가 기록을 내 AI 비서에게 연결하는 법』 19,000원)과 영문 6권(Amazon: The Secret Diaries of Old Joseon·The Zero-Leak AI Playbook 각 $3.99 · Solo Ship $4.99 · Air-Gapped Finance $5.99 · Practical AI Starts with a Harness $12.99 · Do It Yourself: Step by Step $16.99)입니다. 12.18에 출간한 영문 신간 2종(113쪽·ISBN 979-8-1538-7889-8 / 385쪽·ISBN 979-8-1539-1347-6)을 더해 9종 15권 1,368쪽에서 **11종 17권 1,866쪽**이 됐습니다(1,368 + 113 + 385 = 1,866).
+- **책 화면** — `books.html`에 「판매 중 11종」 서점 링크 판(책장 포스터 `assets/img/books/bookshelf-poster.webp`)과 12.18 영문 신간 2종 카드(표지 `b10-en-harness.webp`·`b11-en-diy.webp`), `books-exhibition.html`에 10~11번 서가·진열·3D 북타워 17층, `index.html` `#books`에 「판매 중 11종」 판과 신간 2종 카드를 넣었습니다. 히어로 숫자·제목·각주·`assets/portfolio-summary.js`의 구 수치도 맞췄습니다.
+- **AI 캐럴 12곡** — AiM 차트 크리스마스 음악 공모전에 12장르(국악·댄스·재즈·발라드·동요·클래식·포크·트로트·종교·기독교·OST·시티팝·락)로 12곡 공개 출품(합계 30분 11초, 「갓 쓴 산타가 온다」 국악 99위/134곡 유지). `index.html` 카드 #228·`#today`·`#submissions`에 12곡 제목·장르·개별 링크와 전체 듣기 링크(`aimchart.co.kr/creator/f54df4b3-…`)를 넣고, `gallery.html`에 《열두 곡의 크리스마스》 포스터 카드(`g-aim-carols`)와 영문 신간 2종 카드를 추가했습니다(카드 61 → 64). `hub/catalog.json`·`hub/hub-nav.js`도 12곡으로 고쳤습니다.
+- **이력서·경력기술서 12.20판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·5쪽, 영문 1쪽·5쪽, `.doc` 2종을 다시 만들었습니다(저서 11종 17권 1,866쪽 · AI 캐럴 12곡 · 2026-12-20). 빌더 자기검사 **네 벌 모두 문제 0**. 20261217판은 옛 링크 호환용 사본으로 남겼고, `index.html` 내려받기 링크와 설명은 20261220 파일로 바꿨습니다. `scripts/copy_gate.py`의 문서 목록도 20261220으로 올렸습니다.
+- **검증** — `scripts/verify_doc_sync.py --gate` **어긋남 0** · `scripts/test_gates_negative.py` **15항목 통과** · `scripts/copy_gate.py --check` **14장 실패 0**(보고서 `tools/copy-gate/copy-gate.json`).
+
 ## 12-17 밤 — MS Learn 카탈로그 전량 취득(256차) · kofiu 통합 690 · nextsast 171 · 툴킷 3.62.0 (2026-12-17 23:20)
 
 - **MS Learn 256차로 카탈로그를 다 걸었습니다** — 12.17 19:31 공개 프로필 실측 **배지 3,541 · 경로 트로피 855 · 성취 4,396 · 5,474,225 / 50,000,000 XP · 수준 20** 이고, 카탈로그의 **모듈 3,535 · 경로 848 을 전부 마쳐 미취득 0** 입니다(프로필 배지 3,541 과의 6건 차이는 카탈로그에 없는 레거시·은퇴 모듈). 256회차는 그날 남아 있던 모듈 여섯 개와 그 사이 새로 게시된 두 개, 여덟 모듈 66단원·평가 37문을 전부 1차 100%로 마쳤습니다. 증빙은 `deliverables/mslearn-heavy-runner/`(round256-progress.md · profile-r256-final.png · stats-r256-final.png · final-achievements-r256.json).

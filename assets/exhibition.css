@@ -114,6 +114,7 @@
 .bay-no{font:600 clamp(22px,2.4vw,30px)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
 .bay-covers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bay-covers img{width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;border:1px solid var(--line2)}
+.bay-covers.is-one{grid-template-columns:1fr}
 .bay-body h3{font:600 clamp(17px,1.6vw,20px)/1.42 var(--serif);letter-spacing:-.015em;color:var(--ink)}
 .bay-body h3 em{display:block;margin-top:4px;font-style:normal;font:500 12px/1.4 var(--mono);
   letter-spacing:.04em;color:var(--gold)}
