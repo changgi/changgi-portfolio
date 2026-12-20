@@ -1117,8 +1117,8 @@ def build_career(path, en):
         d.rtext(pp, xr, d.y - 5, "MONO", 6.4, ACC)
         d.y = min(yy, d.y - h) - 2.2
     d.y -= 2
-    for ln in wrap(L("판매 중 — 부크크 국문 5권, Amazon KDP 영문 6권(앞의 네 권 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM). 시집 1종과 신간 3종 포함 11종 17권 1,866쪽. AI 캐럴 12곡(AiM 차트 공개 출품). 특별전 changgi.archives.ai.kr/books-exhibition.html (서가 월·3D 북타워·PART 1~4·독자 질문 보드)",
-                     "On sale — five Korean paperbacks through Bookk and six English titles on Amazon KDP (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM). Eleven titles with the poetry collection and three new editions, seventeen volumes, 1,866 pages; twelve AI carols (AiM Chart). Exhibition: changgi.archives.ai.kr/books-exhibition.html (shelf wall, 3D tower, four parts, reader board)"),
+    for ln in wrap(L("판매 중 — 부크크 국문 5권, Amazon KDP 영문 6권(앞의 네 권 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM). 12.20 KDP 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 11종 17권 1,866쪽. AI 캐럴 12곡(AiM 차트 공개 출품). 특별전 changgi.archives.ai.kr/books-exhibition.html",
+                     "On sale — five Korean paperbacks through Bookk and six English titles on Amazon KDP (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM); two more English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Eleven titles, seventeen volumes, 1,866 pages; twelve AI carols. Exhibition: changgi.archives.ai.kr/books-exhibition.html"),
                    "KR", 6.9, CW - 24):
         d.ensure(10)
         d.text(ln, x0 + 24, d.y, "KR", 6.9, MUTED)
