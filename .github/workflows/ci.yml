@@ -1,0 +1,40 @@
+name: ci
+
+# 공식 포트폴리오(changgi-portfolio) — push·PR 마다 문서–코드 수치 동기화 게이트와
+# 게이트 자기시험 두 종(음성 자기시험 · 결함 주입 자기시험)을 돌린다. 의존성 설치 없음(python3 표준 라이브러리만).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: 문서 수치 동기화 · 게이트 자기시험
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v7
+
+      - name: Python 3.12 설정
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: 문서–코드 수치 동기화
+        run: python3 scripts/verify_doc_sync.py --gate
+
+      - name: 게이트 음성 자기시험 (일부러 결함을 넣은 표본 — 실제로 빨간불이 되는가)
+        run: python3 scripts/test_gates_negative.py
+
+      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
+        run: python3 scripts/gate_selftest.py
