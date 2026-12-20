@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextSAST GitHub PR Guard — 개인정보처리방침 / Privacy Policy</title>
+<style>
+  :root{
+    --bg:#F6F8FA; --card:#FFFFFF; --ink:#0D1722; --ink2:#3A4756; --mut:#667585;
+    --line:#E1E7ED; --accent:#0E7490; --accent-soft:rgba(14,116,144,.10);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.72;letter-spacing:-0.01em}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 88px}
+  header{display:flex;align-items:center;gap:11px;margin-bottom:34px}
+  .mark{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .mark svg{width:18px;height:18px}
+  .brand{font-size:13px;font-weight:700;color:var(--ink2)}
+  .brand em{font-style:normal;font-weight:500;color:var(--mut);margin-left:6px}
+  h1{font-size:27px;font-weight:700;letter-spacing:-0.03em;line-height:1.3}
+  .meta{margin-top:10px;font-size:12px;color:var(--mut)}
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .box b{display:block;font-size:22px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .box span{font-size:11.5px;color:var(--mut);font-weight:550}
+  section{margin-top:30px}
+  h2{font-size:14px;font-weight:700;letter-spacing:-0.01em;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  p,li{font-size:13.5px;color:var(--ink2)}
+  p+p{margin-top:9px}
+  ul{margin:8px 0 0 2px;display:flex;flex-direction:column;gap:7px}
+  li{list-style:none;display:flex;gap:9px}
+  li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:9px;flex:0 0 5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#EEF2F5;border-radius:4px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:650;color:var(--ink);background:#FBFCFD;font-size:11.5px}
+  td:first-child{white-space:nowrap;font-weight:600;color:var(--ink2)}
+  .en{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+  .en h1{font-size:23px}
+  .foot{margin-top:44px;font-size:11.5px;color:var(--mut)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(14,116,144,.35)}
+  a:hover{border-color:var(--accent)}
+  @media (max-width:560px){ .summary{grid-template-columns:1fr} h1{font-size:22px} .wrap{padding:36px 18px 64px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 4.6 5.4v6.1c0 4.5 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.4 7.4-9.9V5.4L12 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 10.2 7.2 12l2 1.8M14.8 10.2 16.8 12l-2 1.8M12.9 9.4l-1.8 5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="brand">NextSAST GitHub PR Guard <em>개인정보처리방침 · Privacy Policy</em></span>
+  </header>
+
+  <h1>코드도, 비밀값도 브라우저 밖으로 나가지 않습니다</h1>
+  <p class="meta">시행일 2026년 12월 19일 · 버전 1.0.0 · 최종 개정 2026년 12월 19일</p>
+
+  <div class="summary">
+    <div class="box"><b>0</b><span>수집하는 개인정보</span></div>
+    <div class="box"><b>0 B</b><span>외부 서버 전송</span></div>
+    <div class="box"><b>0</b><span>제3자 제공·판매</span></div>
+  </div>
+
+  <section>
+    <h2>1. 확장프로그램이 하는 일</h2>
+    <p>NextSAST GitHub PR Guard(이하 "확장프로그램")는 GitHub Pull Request의 Files changed 화면과 코드 파일(blob) 화면에서 <strong>화면에 표시된 추가·변경 코드 줄</strong>을 <strong>사용자의 브라우저 안에서만</strong> 정적 분석합니다. 하드코딩된 자격증명, <code>eval()</code>, SQL 문자열 결합, <code>innerHTML</code>·<code>dangerouslySetInnerHTML</code>, <code>child_process.exec</code>, JWT/PEM 개인키 등 NextSAST 핵심 룰 18종에 해당하는 위험 패턴을 찾아 ① 화면 상단 요약 배너 ② 해당 줄 옆 인라인 경고 배지 ③ 팝업 대시보드 ④ PR 코멘트용 마크다운 요약으로 보여줍니다.</p>
+  </section>
+
+  <section>
+    <h2>2. 수집·이용하는 개인정보</h2>
+    <p><strong>없습니다.</strong> 확장프로그램은 계정, 이름, 이메일, 위치, 검색 기록, 방문 기록 등 어떤 개인정보도 수집하지 않습니다. 저장소 이름·파일 경로·코드 내용·비밀값을 개발자 또는 제3자에게 전송하지 않습니다.</p>
+    <p>검사에 쓰이는 코드 줄은 <strong>현재 탭의 메모리</strong>에서만 처리되고, 검사가 끝나면 원문은 보관되지 않습니다. 탐지 결과에도 비밀값 원문은 남기지 않고 <code>AKIA••••P1R5</code>처럼 마스킹된 조각만 표시합니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 브라우저에 남는 것 (모두 사용자 기기 안)</h2>
+    <table>
+      <tr><th>항목</th><th>내용</th><th>보관 위치·기간</th></tr>
+      <tr><td>설정</td><td>룰별 켜짐/꺼짐, 언어, 배너·인라인 배지 표시 여부</td><td><code>chrome.storage.local</code> · 사용자가 삭제하거나 확장을 제거할 때까지</td></tr>
+      <tr><td>스캔 요약</td><td>탭별 심각도 건수, 룰 ID, 파일 경로, 줄 번호, <strong>마스킹된</strong> 탐지 조각 (원문 아님)</td><td><code>chrome.storage.session</code>(메모리 전용) · 브라우저 종료 시 자동 삭제, 최근 30개 탭</td></tr>
+    </table>
+    <p style="margin-top:12px">스캔 요약은 <strong>디스크에 기록되지 않습니다</strong>. 팝업의 "마크다운 복사"는 사용자가 버튼을 눌렀을 때 요약 텍스트를 클립보드에 쓰기만 하며, 클립보드 내용을 읽거나 저장하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>4. 네트워크 통신과 원격 코드</h2>
+    <ul>
+      <li>확장프로그램은 어떤 서버와도 통신하지 않습니다(텔레메트리·분석·광고 없음).</li>
+      <li>원격에서 내려받는 코드가 없습니다. 모든 코드와 룰셋은 설치 패키지에 포함되어 있습니다.</li>
+      <li>탐지 엔진은 정규식 연산만 사용하는 순수 자바스크립트이며, 외부 API·AI 모델을 호출하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. 권한과 사용 이유</h2>
+    <table>
+      <tr><th>권한</th><th>이유</th></tr>
+      <tr><td><code>storage</code></td><td>룰 설정과 탭별 스캔 요약(마스킹된 조각)을 브라우저 안에 보관하기 위해</td></tr>
+      <tr><td><code>https://github.com/*</code></td><td>GitHub PR Files changed·코드 파일(blob) 화면에서 변경 줄을 읽어 요약 배너와 인라인 경고 배지를 표시하기 위해</td></tr>
+    </table>
+    <p style="margin-top:12px">그 외 웹페이지에는 접근하지 않으며, <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code> 권한은 요청하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 제3자 제공·판매</h2>
+    <p>제공하거나 판매하는 데이터가 없습니다. 광고·추적 스크립트를 포함하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>7. 사용자의 선택</h2>
+    <ul>
+      <li>팝업의 [룰 설정] 탭에서 룰을 하나씩 끄거나 전체를 끌 수 있습니다.</li>
+      <li>배너의 닫기(×)를 누르면 현재 페이지에서 배너가 숨겨집니다.</li>
+      <li>확장프로그램을 삭제하면 로컬에 저장된 설정과 스캔 요약도 함께 삭제됩니다.</li>
+      <li>세션 스캔 요약은 브라우저 창을 닫으면 자동으로 사라집니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 방침의 변경</h2>
+    <p>내용이 바뀌면 이 페이지의 버전과 개정일을 갱신하고, 중요한 변경은 확장프로그램 업데이트 노트에 함께 표시합니다.</p>
+  </section>
+
+  <section>
+    <h2>9. 문의</h2>
+    <p>개발자: 송창기 · 이메일: <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
+  </section>
+
+  <!-- ================= English ================= -->
+  <div class="en">
+    <h1>No code, no secret leaves your browser</h1>
+    <p class="meta">Effective 19 December 2026 · Version 1.0.0 · Last updated 19 December 2026</p>
+
+    <div class="summary">
+      <div class="box"><b>0</b><span>personal data collected</span></div>
+      <div class="box"><b>0 B</b><span>sent to any server</span></div>
+      <div class="box"><b>0</b><span>sold or shared</span></div>
+    </div>
+
+    <section>
+      <h2>1. What the extension does</h2>
+      <p>NextSAST GitHub PR Guard statically analyzes <strong>the added and changed code lines shown on screen</strong> in GitHub pull request Files changed views and code file (blob) views — <strong>entirely inside your browser</strong>. It looks for 18 core NextSAST-style patterns (hardcoded credentials, <code>eval()</code>, SQL string concatenation, <code>innerHTML</code> / <code>dangerouslySetInnerHTML</code>, <code>child_process.exec</code>, JWT/PEM private keys and more) and surfaces them as ① a summary banner at the top, ② an inline warning badge next to the line, ③ a popup dashboard, and ④ a Markdown summary for the PR comment.</p>
+    </section>
+
+    <section>
+      <h2>2. Personal data we collect</h2>
+      <p><strong>None.</strong> The extension collects no account data, name, email address, location, search or browsing history. Repository names, file paths, code contents and secrets are never sent to the developer or to any third party.</p>
+      <p>Code lines are processed <strong>in the memory of the current tab</strong> for detection only and are not retained afterwards. Findings never keep the raw secret — only a masked fragment such as <code>AKIA••••P1R5</code>.</p>
+    </section>
+
+    <section>
+      <h2>3. What is stored on your device</h2>
+      <table>
+        <tr><th>Item</th><th>Content</th><th>Where / how long</th></tr>
+        <tr><td>Settings</td><td>Per-rule switches, language, banner and inline badge visibility</td><td><code>chrome.storage.local</code> — until you clear it or remove the extension</td></tr>
+        <tr><td>Scan summary</td><td>Per-tab severity counts, rule IDs, file path, line number and the <strong>masked</strong> match fragment (never the raw value)</td><td><code>chrome.storage.session</code> (memory only) — cleared when the browser closes, last 30 tabs</td></tr>
+      </table>
+      <p style="margin-top:12px">The scan summary is <strong>never written to disk</strong>. "Copy Markdown" only writes the summary text to the clipboard when you press the button; it never reads or stores clipboard contents.</p>
+    </section>
+
+    <section>
+      <h2>4. Network access and remote code</h2>
+      <ul>
+        <li>The extension makes no network requests of any kind — no telemetry, analytics or advertising.</li>
+        <li>No remote code is loaded or executed. All code and rules ship inside the installed package.</li>
+        <li>The detector is plain JavaScript using regular expressions only; it calls no external API or AI model.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Permissions and why</h2>
+      <table>
+        <tr><th>Permission</th><th>Purpose</th></tr>
+        <tr><td><code>storage</code></td><td>Keep rule settings and per-tab scan summaries (masked fragments only) locally</td></tr>
+        <tr><td><code>https://github.com/*</code></td><td>Read changed lines on GitHub PR Files changed and code file (blob) pages to show the summary banner and inline badges</td></tr>
+      </table>
+      <p style="margin-top:12px">The extension does not access any other website and does not request <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code> or <code>clipboardRead</code>.</p>
+    </section>
+
+    <section>
+      <h2>6. Sharing and selling</h2>
+      <p>No data is shared, sold or transferred. No advertising or tracking scripts are bundled.</p>
+    </section>
+
+    <section>
+      <h2>7. Your choices</h2>
+      <ul>
+        <li>Turn rules on or off in the popup's Rules tab, individually or all at once.</li>
+        <li>Press × on the banner to hide it on the current page.</li>
+        <li>Removing the extension deletes its locally stored settings and scan summary.</li>
+        <li>Session scan summaries disappear when you close the browser.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Changes to this policy</h2>
+      <p>If this policy changes, the version and date above are updated, and significant changes are noted in the extension's release notes.</p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>Developer: Changgi Song · Email: <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></p>
+    </section>
+  </div>
+
+  <p class="foot">NextSAST GitHub PR Guard v1.0.0 · 이 방침은 영문과 국문이 같은 내용을 담고 있습니다. This policy is provided in Korean and English with identical content.</p>
+</div>
+</body>
+</html>
