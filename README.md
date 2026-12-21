@@ -75,6 +75,14 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-21 — FIU 전 직원 특강 완료(고유 참석 50명) · 이력서 12.21판 (2026-12-21)
+
+- **FIU 전 직원 특강 완료** — 금융정보분석원 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 특강을 2026-12-21 14:00–15:07에 진행했습니다(예정 14:00–16:00 · 상시학습 2시간). 채팅 로그 입·퇴장 기록 기준 **고유 참석 50명**(청중 49명 · 강사 포함)이고, 퀴즈에는 11명이 응답해 제도운영과 정진구 님·심사분석1과 이현기 님이 스타벅스 충전식 카드 2만 원권을 받았습니다. 온나라 PC 영상회의 화면 공유가 되지 않아 오프라인 캡처 슬라이드와 포털 QR(kofiu.archives.ai.kr)로 전환했고, 16:00까지 포털 접속·시연을 상시학습으로 인정했습니다. 실제 송출 PPTX는 51장(오프라인 영상 재생 페이지 4장 포함), 오프라인 이미지 완결판은 53장(영상 6편 내장)입니다.
+- **실제 강의 자료 드라이브 백업** — `2026_FIU_생성형AI_특강_패키지` 아래 `08_실제_강의_백업_20261221`(`11mCLlSjRNMSSaZxEKfvAeSC8GOQu0OMq`)에 채팅 로그(원본 CP949 · UTF-8 사본)·실제 송출 PPTX·강의 녹음 M4A·결과 요약을 올렸습니다. 02 폴더의 녹취록 정제본·후속 안내 메일 초안도 `이영기` → `이현기`, 받는 분 `기획행정실 장혜경 님`으로 고쳐 바꿨습니다.
+- **index.html · services/index.html** — `#today` 맨 앞에 특강 완료 카드를 넣고(기존 N0~N3은 N1~N4로 옮김), `#career` 일정·경력 카드·강의 목록의 `32장 체제` 표기를 완료 기준으로 다듬었습니다(「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 · 고유 참석 50명 · 송출 PPTX 51장 · 오프라인 완결판 53장 · 퀴즈 당첨 정진구·이현기 · 화면 공유 불가 시 오프라인 캡처 슬라이드·포털 QR 전환). services의 `예정` 표기도 `완료 · 고유 참석 50명`으로 바꿨습니다.
+- **이력서·경력기술서 12.21판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·5쪽, 영문 1쪽·5쪽, `.doc` 2종을 다시 만들었습니다(빌더 자기검사 네 벌 모두 문제 0). 경력기술서 특강 줄에 완료·참석·송출본·완결판·퀴즈·전환 사실을 넣었고, 20261220판은 옛 링크 호환용 사본으로 남겼으며 index 내려받기 링크를 20261221로 바꿨습니다.
+- **검증** — `python3 scripts/verify_doc_sync.py --gate` **어긋남 0** · `python3 scripts/gate_selftest.py` **4/4** · `python3 scripts/test_gates_negative.py` **15항목 통과** · `python3 scripts/copy_gate.py --check` **14장 실패 0**(보고서 `tools/copy-gate/copy-gate.json`).
+
 ## 12-20 밤 — 대전국제AI영화제 《한 그릇 더》 DIAIF2983 · 이력서 12.20 밤판 (2026-12-20 23:00)
 
 - **대전국제AI영화제 출품** — 제2회 대전국제AI영화제(FilmFreeway DaejeonAI) AI Narrative Shorts 부문에 《한 그릇 더 / ONE MORE BOWL》 3분 56초 · 1920×1080 · 영문 자막 · Higgsfield Muse Video 2.0을 2026.12.20 22:33 KST에 접수했습니다. 접수번호 **DIAIF2983** · 주문 #31599818 · 상태 **In Consideration**(Judging Status Undecided) · 선정 발표 2027.02.28. 출품료는 Gold Fee $15.00 + FilmFreeway Gold 월 $14.99 = $29.99입니다.

@@ -61,8 +61,8 @@ ML = MR = 40
 CW = W - ML - MR
 TOP = H - 36
 BOTTOM = 30
-DATE_DOT = "2026.12.20"
-DATE_WORD = "2026-12-20"
+DATE_DOT = "2026.12.21"
+DATE_WORD = "2026-12-21"
 
 
 def sw(t, f, s):
@@ -380,8 +380,8 @@ PRESS_ALL = [
     ("2026.12.21",
      "금융정보분석원(KoFIU) 전 직원 특강",
      "KoFIU — training for all staff",
-     "「생성형 AI 활용 역량 강화」 120분 · 상시학습 2시간 · 강의 포털·하네스·발표자 콘솔 직접 구축 (kofiu.archives.ai.kr)",
-     "“Building capability with generative AI” — 120 minutes, two accredited hours; lecture portal, harness and presenter console built in-house",
+     "「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 120분 · 상시학습 2시간 · 2026.12.21 14:00–15:07 완료 · 채팅 로그 입·퇴장 기록 기준 고유 참석 50명(청중 49명) · 퀴즈 당첨 제도운영과 정진구·심사분석1과 이현기 · 송출 PPTX 51장·오프라인 이미지 완결판 53장(영상 6편 내장) · 온나라 PC 영상회의 화면 공유 불가 시 오프라인 캡처 슬라이드·포털 QR로 전환 · 강의 포털·하네스·발표자 콘솔 직접 구축(kofiu.archives.ai.kr)",
+     "“FIU generative AI capability” — 120 minutes, two accredited hours; held 21 Dec 2026, 14:00–15:07; 50 unique attendees in the chat log (49 in the audience); quiz winners Jeong Jin-gu (Policy & Operations) and Lee Hyeon-gi (Analysis Division 1); a 51-slide send deck and a 53-slide offline image-complete deck with six embedded videos; when screen sharing failed on the Onnara PC conference system, the session switched to offline capture slides and a portal QR; lecture portal, harness and presenter console built in-house (kofiu.archives.ai.kr)",
      [("kofiu.archives.ai.kr", "https://kofiu.archives.ai.kr/")]),
     ("2026.12.18",
      "공공AX 언컨퍼런스 · UC137 발제 제안 (2026.12.11 미선정)",
@@ -613,7 +613,7 @@ RESEARCH = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
+            "2026-12-21 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -712,8 +712,8 @@ def build_onepage(path, en):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     ry -= 2
-    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21) · 대전국제AI영화제 《한 그릇 더》 접수(DIAIF2983) · OMNI: ERRATA 《사진에 없는 사람》 접수(ERRATA6155) · 에임무비 《그 빛나는 기록》 제1화(AA27-0006) · AI 불씨 Track 2 v3 · 기록지기 3회차 · NEXMUSE 2027 《사라지지 않아》 접수(NEX-2027-000264) · Dobogó 파운딩 디렉터 신청(창기 스튜디오) · 경남관광·한국벤처투자·부산 AI 영상 출품(2026.12.13) · SIADAFF 출품권 결제 · 매경 AladdinX 대기 196번째",
-                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026) · Daejeon International AI Film Festival entry DIAIF2983 · OMNI: ERRATA entry ERRATA6155 · Aim Movie episode 1 AA27-0006 · AI Spark Track 2 v3 · Archive Keeper, third submission · NEXMUSE 2027 entry NEX-2027-000264 · Dobogó founding-director application (Changgi Studio) · Gyeongnam, KVIC and Busan AI film entries (13 Dec 2026) · SIADAFF entry pass · Maeil AladdinX waitlist, 196th"), "KR", 6.6, colw):
+    for ln in wrap(L("서울기록페어 초청 강연(2026.10.23) · 「기록융합 강연회」 5회 기획·운영 총괄(2024) · KoFIU 전 직원 특강(2026.12.21·50명) · 대전국제AI영화제 《한 그릇 더》 접수(DIAIF2983) · OMNI: ERRATA 《사진에 없는 사람》 접수(ERRATA6155) · 에임무비 《그 빛나는 기록》 제1화(AA27-0006) · AI 불씨 Track 2 v3 · 기록지기 3회차 · NEXMUSE 2027 《사라지지 않아》 접수(NEX-2027-000264) · Dobogó 파운딩 디렉터 신청(창기 스튜디오) · 경남관광·한국벤처투자·부산 AI 영상 출품(2026.12.13) · SIADAFF 출품권 결제 · 매경 AladdinX 대기 196번째",
+                     "Seoul Records Fair lecture (23 Oct 2026) · records-convergence series, 5 sessions (2024) · KoFIU all-staff (21 Dec 2026, 50) · Daejeon International AI Film Festival entry DIAIF2983 · OMNI: ERRATA entry ERRATA6155 · Aim Movie episode 1 AA27-0006 · AI Spark Track 2 v3 · Archive Keeper, third submission · NEXMUSE 2027 entry NEX-2027-000264 · Dobogó founding-director application (Changgi Studio) · Gyeongnam, KVIC and Busan AI film entries (13 Dec 2026) · SIADAFF entry pass · Maeil AladdinX waitlist, 196th"), "KR", 6.6, colw):
         d.text(ln, x0, ry, "KR", 6.6, SOFT)
         ry -= 7.4
     left_end = ry
@@ -849,7 +849,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-20 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-21 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,574건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1298,10 +1298,10 @@ def verify(doc_obj):
 def main():
     OUT_DOCS.mkdir(parents=True, exist_ok=True)
     jobs = [
-        ("assets/송창기_이력서_20261220.pdf", build_onepage, False),
-        ("assets/docs/song-changgi-resume-20261220-en.pdf", build_onepage, True),
-        ("assets/docs/송창기_경력기술서_20261220.pdf", build_career, False),
-        ("assets/docs/song-changgi-career-record-20261220-en.pdf", build_career, True),
+        ("assets/송창기_이력서_20261221.pdf", build_onepage, False),
+        ("assets/docs/song-changgi-resume-20261221-en.pdf", build_onepage, True),
+        ("assets/docs/송창기_경력기술서_20261221.pdf", build_career, False),
+        ("assets/docs/song-changgi-career-record-20261221-en.pdf", build_career, True),
     ]
     for rel, fn, en in jobs:
         p = REPO / rel
@@ -1314,38 +1314,42 @@ def main():
     # 옛 링크 호환 — 2026-12-04·12-09에 나눈 주소에는 같은 최신판을 둔다(바이트 동일).
     import shutil
     COMPAT_PDF = [
-        ("assets/송창기_이력서_20261217.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261217-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261217.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261217-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_이력서_20261216.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261216-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261216.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261216-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_이력서_20261215.pdf", "assets/송창기_이력서_20261220.pdf"),
-        ("assets/docs/song-changgi-resume-20261215-en.pdf", "assets/docs/song-changgi-resume-20261220-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261215.pdf", "assets/docs/송창기_경력기술서_20261220.pdf"),
-        ("assets/docs/song-changgi-career-record-20261215-en.pdf", "assets/docs/song-changgi-career-record-20261220-en.pdf"),
-        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261220.pdf"),
+        ("assets/송창기_이력서_20261220.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261220-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261220.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261220-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261217.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261217-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261217.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261217-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261216.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261216-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261216.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261216-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_이력서_20261215.pdf", "assets/송창기_이력서_20261221.pdf"),
+        ("assets/docs/song-changgi-resume-20261215-en.pdf", "assets/docs/song-changgi-resume-20261221-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261215.pdf", "assets/docs/송창기_경력기술서_20261221.pdf"),
+        ("assets/docs/song-changgi-career-record-20261215-en.pdf", "assets/docs/song-changgi-career-record-20261221-en.pdf"),
+        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261221.pdf"),
     ]
     for dst, src in COMPAT_PDF:
         shutil.copyfile(REPO / src, REPO / dst)
@@ -1354,28 +1358,30 @@ def main():
     im = PILImage.open(PROFILE).convert("RGB")
     im = im.resize((700, 875), PILImage.LANCZOS)
     im.save(OUT / "img" / "profile-bw.jpg", format="JPEG", quality=86, optimize=True)
-    for rel, en in [("assets/docs/송창기_경력기술서_20261220.doc", False),
-                    ("assets/docs/song-changgi-career-record-20261220-en.doc", True)]:
+    for rel, en in [("assets/docs/송창기_경력기술서_20261221.doc", False),
+                    ("assets/docs/song-changgi-career-record-20261221-en.doc", True)]:
         n = build_doc_html(REPO / rel, en)
         print(f"{rel} — {n:,}B")
-    for dst, src in [("assets/docs/송창기_경력기술서_20261217.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261217-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261216.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261216-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261215.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261215-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261220-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
-                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261220.doc"),
+    for dst, src in [("assets/docs/송창기_경력기술서_20261220.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261220-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261217.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261217-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261216.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261216-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261215.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261215-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261221-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
+                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261221.doc"),
                      ("assets/docs/song-changgi-career-record-20261210-en.doc",
-                      "assets/docs/song-changgi-career-record-20261220-en.doc"),
+                      "assets/docs/song-changgi-career-record-20261221-en.doc"),
                      ("assets/docs/song-changgi-career-record-20261209-en.doc",
-                      "assets/docs/song-changgi-career-record-20261220-en.doc")]:
+                      "assets/docs/song-changgi-career-record-20261221-en.doc")]:
         shutil.copyfile(REPO / src, REPO / dst)
         print(dst, "— 최신판 사본")
 

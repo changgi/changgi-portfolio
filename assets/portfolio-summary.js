@@ -690,12 +690,12 @@
     },
     {
       d: '2026-12-21',
-      ko: '금융정보분석원(KoFIU) 전 직원 특강',
-      en: 'Korea Financial Intelligence Unit — all-staff lecture',
-      ko2: '「생성형 인공지능(AI) 활용 역량 강화」 · 120분 · 상시학습 2시간',
-      en2: '“Building capability with generative AI” · 120 min · 2 in-service hours',
-      ko3: '회귀 417/417 · 외부 전송 0 B',
-      en3: '417/417 tests · 0 B sent out'
+      ko: '금융정보분석원(KoFIU) 전 직원 특강 (완료)',
+      en: 'Korea Financial Intelligence Unit — all-staff lecture (held)',
+      ko2: '「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 · 120분 · 상시학습 2시간 · 2026.12.21 14:00–15:07 완료 · 채팅 로그 기준 고유 참석 50명(청중 49명)',
+      en2: '“FIU generative AI capability” · 120 min · 2 in-service hours · held 21 Dec 2026, 14:00–15:07 · 50 unique attendees in the chat log (49 in the audience)',
+      ko3: '송출 PPTX 51장 · 오프라인 완결판 53장(영상 6편) · 퀴즈 당첨 정진구(제도운영과)·이현기(심사분석1과)',
+      en3: '51-slide send deck · 53-slide offline deck (6 videos) · quiz winners Jeong Jin-gu and Lee Hyeon-gi'
     },
     {
       d: '2026-12-11',
