@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:25:03 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:38:51 +0900</lastBuildDate>
+    <item>
+      <title>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Public AX</category>
+      <description>On December 21, 2026, I taught a two-hour generative AI workshop for 50 participants at Korea&#x27;s Financial Intelligence Unit (FIU). At 14:44 KST, the government video conferencing client blocked live browser sharing. An offline 53-slide image-complete PPTX (66.3 MB, 6 embedded MP4 demos, 6 live harness captures) and an external web portal (kofiu.archives.ai.kr) kept the session running through a 15:03 quiz with 11 simultaneous answers.</description>
+    </item>
+    <item>
+      <title>What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>An architectural teardown of Zero-Leak AI Guard v1.1.0, a Manifest V3 Chrome extension that detects and masks sensitive data locally inside AI chat inputs with zero-byte prompt egress. Covers 13 built-in detectors, 4 Pro compliance presets, Polar.sh licensing ($4.99/mo or $29 lifetime), and a 95/95 automated manifest and network audit.</description>
+    </item>
     <item>
       <title>What Does a Publishing Gate Catch in an AI-Written Official Draft?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html</link>

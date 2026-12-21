@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:25:03 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:38:51 +0900</lastBuildDate>
+    <item>
+      <title>강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공 AX</category>
+      <description>2026년 12월 21일 금융정보분석원(FIU) 전 직원 50명을 대상으로 온나라 PC 영상회의 특강을 진행했다. 14시 44분 영상회의 버전 제약으로 실시간 웹 시연이 막혔지만, 미리 만든 53장 오프라인 이미지 완결판 PPTX(66.3MB·영상 6편 내장·하네스 캡처 6장)와 외부망 포털(kofiu.archives.ai.kr)로 전환해 15시 03분 퀴즈 11명 동시 응답까지 120분 교육을 완주했다.</description>
+    </item>
+    <item>
+      <title>직원들이 ChatGPT에 데이터를 붙여넣기 전에, 브라우저 확장은 무엇을 어떻게 잡나</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/browser-dlp-zero-leak-guard.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/browser-dlp-zero-leak-guard.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>생성형 AI 웹 채팅창에 민감정보가 들어가기 직전 브라우저 안에서만 탐지·치환하는 Chrome 확장 Zero-Leak AI Guard v1.1.0의 설계와 실측 기록이다. 원문 외부 전송 0바이트 원칙 아래 13종 기본 탐지, Pro 4종 컴플라이언스 프리셋, Polar.sh 유료화(월 $4.99·평생권 $29), 그리고 Python 매니페스트·네트워크 감사 95항목 통과(실패 0) 결과를 정리했다.</description>
+    </item>
     <item>
       <title>AI가 쓴 공문서를 출판처럼 점검하면 무엇이 걸리나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/ai-draft-publish-gate.html</link>

@@ -212,6 +212,22 @@ CARDS = [
          title="What Does a Publishing\nGate Catch in an AI Draft?", size=58,
          sub="101 rules · 44 auto-fixes · D01–D10 · L01–L10",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="fiu-fallback-ko", lang="ko", kicker="현장 운영 · 폐쇄망 · 8분",
+         title="강의 44분 만에 화면 공유가\n막혔을 때, 무엇이 살렸나", size=60,
+         sub="고유 50명 · 53장 66.3MB · 캡처 6장 · 퀴즈 11명 동시 응답",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="fiu-fallback-en", lang="en", kicker="Field Ops · Air-Gapped · 8 min",
+         title="When Screen Sharing Failed\n44 Minutes Into a Live Class", size=56,
+         sub="50 attendees · 53-slide 66.3MB deck · 6 captures · 11 quiz replies",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="zero-leak-dlp-ko", lang="ko", kicker="브라우저 DLP · Zero-Leak · 8분",
+         title="AI 입력창으로 나가기 전에\n브라우저 확장은 무엇을 잡나", size=60,
+         sub="13종+4프리셋 · 원문 0바이트 · 감사 통과 95/95 · Polar 유료화",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="zero-leak-dlp-en", lang="en", kicker="Browser DLP · Zero-Leak · 8 min",
+         title="What Can a Browser Extension\nCatch Before Paste Hits AI?", size=56,
+         sub="13 types + 4 presets · 0-byte egress · 95/95 audit · Polar Live",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

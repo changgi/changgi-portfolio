@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Can a Browser Extension Catch Before Employees Paste Into an AI Chat? — Records & Reasoning</title>
+<meta name="description" content="An architectural teardown of Zero-Leak AI Guard v1.1.0, a Manifest V3 Chrome extension that detects and masks sensitive data locally inside AI chat inputs with zero-byte prompt egress. Covers 13 built-in detectors, 4 Pro compliance presets, Polar.sh licensing ($4.99/mo or $29 lifetime), and a 95/95 automated manifest and network audit.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/browser-dlp-zero-leak-guard.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?">
+<meta property="og:description" content="An architectural teardown of Zero-Leak AI Guard v1.1.0, a Manifest V3 Chrome extension that detects and masks sensitive data locally inside AI chat inputs with zero-byte prompt egress. Covers 13 built-in detectors, 4 Pro compliance presets, Polar.sh licensing ($4.99/mo or $29 lifetime), and a 95/95 automated manifest and network audit.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-dlp-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?">
+<meta name="twitter:description" content="An architectural teardown of Zero-Leak AI Guard v1.1.0, a Manifest V3 Chrome extension that detects and masks sensitive data locally inside AI chat inputs with zero-byte prompt egress. Covers 13 built-in detectors, 4 Pro compliance presets, Polar.sh licensing ($4.99/mo or $29 lifetime), and a 95/95 automated manifest and network audit.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/zero-leak-dlp-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?", "description": "An architectural teardown of Zero-Leak AI Guard v1.1.0, a Manifest V3 Chrome extension that detects and masks sensitive data locally inside AI chat inputs with zero-byte prompt egress. Covers 13 built-in detectors, 4 Pro compliance presets, Polar.sh licensing ($4.99/mo or $29 lifetime), and a 95/95 automated manifest and network audit.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html", "image": "https://changgi.archives.ai.kr/blog/og/zero-leak-dlp-en.png", "keywords": "Browser DLP, Zero-Leak, Chrome Extension, Polar.sh, Privacy", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/browser-dlp-zero-leak-guard.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?</h1>
+      <p class="article__dek">Most AI data leaks start with a busy employee pressing Ctrl+V, not a sophisticated breach. Here is how Zero-Leak AI Guard v1.1.0 stops sensitive fields directly above the input box with zero outbound prompt bytes.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 22, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>4 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Browser DLP</span><span class="tagline">Zero-Leak</span><span class="tagline">Chrome Extension</span><span class="tagline">Polar.sh</span><span class="tagline">Privacy</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Can a browser extension stop sensitive data from hitting AI chats without sending prompt text to a server?</p>
+      <p class="brief__ans">Zero-Leak AI Guard v1.1.0 runs 13 checksum-backed detectors and 4 Pro presets strictly inside browser memory across 4 AI domains, passing all 95 automated manifest and network checks with 0 failures.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Security engineers balancing AI adoption with DLP boundaries</li><li>Extension developers building least-privilege Manifest V3 tools</li><li>Solo makers monetizing local-first privacy tools via Polar.sh</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#pseudonymize-or-partially-mask-right-above-the-chat-input"><span class="n">01</span><span>Pseudonymize or partially mask right above the chat input</span></a></li><li><a href="#thirteen-built-in-detectors-and-four-pro-presets-resolve-overlap-cleanly"><span class="n">02</span><span>Thirteen built-in detectors and four Pro presets resolve overlap cleanly</span></a></li><li><a href="#least-privilege-and-95-automated-checks-back-the-zero-byte-claim"><span class="n">03</span><span>Least privilege and 95 automated checks back the zero-byte claim</span></a></li><li><a href="#polarsh-pro-monetization-and-explicit-boundaries"><span class="n">04</span><span>Polar.sh Pro monetization and explicit boundaries</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 0-byte local detection</li><li>L2 — Least privilege &amp; 95 checks</li><li>L3 — Polar.sh Pro &amp; boundaries</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">Banning generative AI at work rarely stops people from using it; it just pushes them onto personal phones and home laptops. Opening AI chats without guardrails creates the opposite problem: a hurried employee pastes resident registration numbers, bank accounts, <code>.env</code> API keys, or confidential memos straight into the prompt box.</p>
+<p>The architectural question is where to place the checkpoint. Enterprise proxy DLP tools carry heavy deployment overhead that small teams and individual practitioners never adopt. On the other hand, if a browser extension ships pasted text to its own cloud server to scan for secrets, it opens a second leak path while claiming to close the first.</p>
+<p><strong>Zero-Leak AI Guard v1.1.0</strong> takes a strict local-first boundary. Whenever text enters the input box on ChatGPT (<code>chatgpt.com</code>), Claude (<code>claude.ai</code>), Gemini (<code>gemini.google.com</code>), or Perplexity (<code>www.perplexity.ai</code>), detection and replacement run exclusively inside browser memory.</p>
+<h2 id="pseudonymize-or-partially-mask-right-above-the-chat-input"><span class="num">01</span>Pseudonymize or partially mask right above the chat input</h2>
+<p>When a user pastes text into a monitored <code>textarea</code> or <code>contenteditable</code> field, <code>src/content.js</code> (439 lines) renders a Shadow DOM guard banner directly above the input box. The banner reports only category names and counts—never the raw sensitive strings.</p>
+<p>From there, one click chooses between two modes:</p>
+<ul>
+<li><strong>Pseudonymize</strong>: replaces <code>900101-1234568</code> with <code>[ID_1]</code>. When the AI replies using that token, the user pastes the response into the popup&rsquo;s Restore tab, which swaps tokens back to original values using <code>chrome.storage.session</code> (memory-only, capped at 500 entries, erased on browser close).</li>
+<li><strong>Partial mask</strong>: immediately redacts digits into <code>900101-1******</code> when round-trip restoration is unnecessary.</li>
+</ul>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/zero-leak-banner.png" alt="Zero-Leak AI Guard Shadow DOM banner rendered above an AI chat input box">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Zero-Leak AI Guard v1.1.0 Shadow DOM banner above the prompt input. It displays detected counts and one-click Pseudonymize / Partial Mask controls locally.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/zero-leak-restore.png" alt="Zero-Leak AI Guard popup Restore tab converting pseudonym tokens back to original values">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>The popup Restore tab resolves pseudonym tokens in AI replies back to original values from volatile session memory.</figcaption></figure>
+
+<h2 id="thirteen-built-in-detectors-and-four-pro-presets-resolve-overlap-cleanly"><span class="num">02</span>Thirteen built-in detectors and four Pro presets resolve overlap cleanly</h2>
+<p>To keep false positives low, <code>src/detector.js</code> (479 lines) pairs regular expressions with checksums and context rules across 13 base categories:</p>
+<ol>
+<li><strong>National &amp; alien registration IDs</strong>: date validation, gender code, and weighted checksums (including the <code>+2</code> adjustment for alien IDs).</li>
+<li><strong>Passport &amp; driver&rsquo;s license numbers</strong>: regional prefix validation (<code>11–28</code>) and format checks.</li>
+<li><strong>Bank accounts</strong>: 10 Korean bank patterns with explicit ISO-date exclusion so <code>2026-12-22</code> never fires as an account.</li>
+<li><strong>Payment cards</strong>: Luhn checksum across <span class="nw">13–19 </span>digits.</li>
+<li><strong>Phone numbers &amp; emails</strong>: domestic/+82 formats and compact RFC email matching.</li>
+<li><strong>Business &amp; corporate registration numbers</strong>: weighted checksums (<code>1,3,7,1,3,7,1,3,5</code> and alternating <code>1,2</code>).</li>
+<li><strong>API keys &amp; tokens</strong>: <code>sk-</code>, <code>sk-ant-</code>, <code>ghp_</code>, <code>github_pat_</code>, <code>AIza</code>, <code>AKIA</code>, <code>xox*-</code>, <code>glpat-</code>, <code>hf_</code>, <code>npm_</code>, JWTs, PEM private keys, and <code>key=value</code> context.</li>
+<li><strong>Internal network targets</strong>: private IPv4 (<code>10/172.16-31/192.168/127</code>), <code>*.internal|corp|lan|local</code>, and UNC paths.</li>
+<li><strong>Custom keywords</strong>: up to 3 on Free, unlimited on Pro.</li>
+</ol>
+<p>The Pro tier unlocks custom regex rules (<code>/pattern/gi</code>, evaluated up to 200 rules) and four compliance presets (<code>public</code>, <code>finance</code>, <code>medical</code>, <code>dev</code>). Overlapping matches are resolved deterministically by <strong>priority → start offset → length</strong> (<code>base 54–100 &gt; user rule 63 &gt; preset 62 &gt; email 60</code>) so no span is replaced twice.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 350" role="img" aria-label="Diagram: Zero-Leak AI Guard v1.1.0 zero-byte egress boundary. Left box shows browser-local execution across content.js, detector.js, masker.js, and volatile chrome.storage.session. Right box shows the sole outbound endpoint api.polar.sh inside license.js for Pro key checks, verified by 95/95 automated manifest checks.">
+  <rect x="0" y="0" width="900" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Zero-Leak AI Guard v1.1.0 — 0-Byte Prompt Boundary &amp; Polar.sh Separation</text>
+  <rect x="26" y="58" width="560" height="264" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="44" y="86" font-size="13" font-weight="700" fill="#065f46">Browser-Local Sandbox (0 Bytes of Prompt Text Leave the Device)</text>
+  <rect x="44" y="106" width="164" height="90" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="56" y="130" font-size="12" font-weight="700" fill="#0f172a">content.js (439 lines)</text>
+  <text x="56" y="150" font-size="11" fill="#475569">4 AI domains watched</text>
+  <text x="56" y="168" font-size="11" fill="#475569">Shadow DOM guard UI</text>
+  <rect x="224" y="106" width="168" height="90" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="236" y="130" font-size="12" font-weight="700" fill="#0f172a">detector.js (479 lines)</text>
+  <text x="236" y="150" font-size="11" fill="#475569">13 checksum detectors</text>
+  <text x="236" y="168" font-size="11" fill="#475569">4 Pro presets + regex</text>
+  <rect x="408" y="106" width="160" height="90" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="420" y="130" font-size="12" font-weight="700" fill="#0f172a">masker.js (166 lines)</text>
+  <text x="420" y="150" font-size="11" fill="#475569">Pseudonym / partial mask</text>
+  <text x="420" y="168" font-size="11" fill="#475569">Local token restoration</text>
+  <rect x="44" y="214" width="524" height="90" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="58" y="238" font-size="12" font-weight="700" fill="#047857">chrome.storage (background.js, 235 lines)</text>
+  <text x="58" y="260" font-size="11.5" fill="#334155">• storage.session: up to 500 pseudonym pairs (RAM-only, cleared on exit)</text>
+  <text x="58" y="280" font-size="11.5" fill="#334155">• storage.local: daily counts (60d) &amp; Pro audit log (500 entries, 0 raw text)</text>
+
+  <rect x="608" y="58" width="266" height="264" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="626" y="86" font-size="13" font-weight="700" fill="#1e40af">Sole Network Exit (Pro Keys Only)</text>
+  <text x="626" y="114" font-size="12" fill="#334155">• src/license.js (597 lines)</text>
+  <text x="626" y="136" font-size="12" fill="#334155">• Endpoint: api.polar.sh</text>
+  <text x="626" y="158" font-size="12" fill="#334155">• credentials: omit / no-referrer</text>
+  <text x="626" y="180" font-size="12" fill="#334155">• 7-day offline grace · 3 devices</text>
+  <rect x="626" y="214" width="230" height="90" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="640" y="238" font-size="12" font-weight="700" fill="#1d4ed8">Manifest &amp; Source Audit</text>
+  <text x="640" y="260" font-size="11.5" fill="#475569">verify_manifest.py: 95 pass / 0 fail</text>
+  <text x="640" y="280" font-size="11.5" fill="#475569">0 XHR · 0 WebSocket · 0 eval</text>
+</svg>
+</div><p class="fig__hint">Scroll sideways →</p></figure>
+
+<h2 id="least-privilege-and-95-automated-checks-back-the-zero-byte-claim"><span class="num">03</span>Least privilege and 95 automated checks back the zero-byte claim</h2>
+<p>For a security extension, <code>manifest.json</code> matters more than marketing copy. Zero-Leak AI Guard v1.1.0 requests only <code>["storage"]</code> under <code>permissions</code>. It never asks for <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code>, <code>activeTab</code>, <code>cookies</code>, or <code>history</code>.</p>
+<p>Running <code>python3 tools/verify_manifest.py</code> today (December 22) returned <strong>95 passed / 0 failed</strong>. Beyond checking manifest keys, the script scans every JS, HTML, and CSS file under <code>src/</code> and <code>popup/</code> to verify zero occurrences of <code>XMLHttpRequest</code>, <code>WebSocket</code>, <code>EventSource</code>, <code>sendBeacon</code>, <code>eval</code>, or <code>new Function</code>, and confirms that <code>fetch</code> appears in exactly one internal helper inside <code>src/license.js</code>.</p>
+<p>Inside <code>src/background.js</code> (235 lines), the service worker aggregates daily protection counts for 60 days, manages the volatile <code>chrome.storage.session</code> pseudonym map (capped at 500 entries), records Pro audit logs (timestamps, mode, category, count, and site—zero raw text), and re-validates active Pro keys every 24 hours with <code>credentials: "omit"</code> and <code>referrerPolicy: "no-referrer"</code>. Meanwhile, <code>src/masker.js</code> (166 lines) handles deterministic replacement and round-trip restoration without writing sensitive values to disk.</p>
+<div class="code"><div class="code__bar"><span class="fname">json</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
+  &quot;manifest_version&quot;: 3,
+  &quot;permissions&quot;: [&quot;storage&quot;],
+  &quot;host_permissions&quot;: [
+    &quot;https://chatgpt.com/*&quot;,
+    &quot;https://claude.ai/*&quot;,
+    &quot;https://gemini.google.com/*&quot;,
+    &quot;https://www.perplexity.ai/*&quot;,
+    &quot;https://api.polar.sh/*&quot;
+  ],
+  &quot;content_security_policy&quot;: {
+    &quot;extension_pages&quot;: &quot;script-src 'self'; object-src 'self'&quot;
+  }
+}
+</code></pre></div>
+<h2 id="polarsh-pro-monetization-and-explicit-boundaries"><span class="num">04</span>Polar.sh Pro monetization and explicit boundaries</h2>
+<p>Version 1.1.0 introduces a Pro tier ($4.99/month or $29 lifetime) powered by <strong>Polar.sh</strong>. On December 19, after completing DNS TXT domain verification (<code>_polar-challenge.changgi</code>) and payout identity approval, Polar switched to live checkout mode, and the v1.1.0 draft (<code>kiabeiceafhgbcpaaajammnglaedepfb</code>) was submitted to the Chrome Web Store alongside the already-published v1.0.0 release.</p>
+<p>Three design limits are worth stating plainly. First, Pro features are gated on the client (both popup UI and <code>detector.js</code> engine), which is inherent to local-only browser extensions without a remote backend. Second, <code>license.js</code> (597 lines) re-validates keys every 24 hours while granting up to a 7-day offline grace period. Third, the 13 built-in detectors prioritize Korean statutory identifiers, so non-Korean national IDs rely on Pro custom regex rules.</p>
+<p>Sending an internal memo telling staff &ldquo;do not paste secrets into AI&rdquo; rarely survives a deadline. Putting a zero-byte checkpoint directly above the input box—and proving that boundary with 95 automated checks—is a more reliable place to start.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb">Zero-Leak AI Guard on Chrome Web Store (<code>kiabeiceafhgbcpaaajammnglaedepfb</code>)</a></li>
+<li><a href="https://changgi.archives.ai.kr/zero-leak/privacy.html">Zero-Leak AI Guard Privacy Policy (v1.1.0)</a></li>
+<li><a href="https://changgi.archives.ai.kr/">Chang-gi Song Portfolio — Security &amp; Chrome Extensions</a></li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#pseudonymize-or-partially-mask-right-above-the-chat-input">Pseudonymize or partially mask right above the chat input</a></li><li><a href="#thirteen-built-in-detectors-and-four-pro-presets-resolve-overlap-cleanly">Thirteen built-in detectors and four Pro presets resolve overlap cleanly</a></li><li><a href="#least-privilege-and-95-automated-checks-back-the-zero-byte-claim">Least privilege and 95 automated checks back the zero-byte claim</a></li><li><a href="#polarsh-pro-monetization-and-explicit-boundaries">Polar.sh Pro monetization and explicit boundaries</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html&text=What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/ai-draft-publish-gate.html"><span>Previous</span><b>What Does a Publishing Gate Catch in an AI-Written Official Draft?</b></a><a class="next" href="../posts/fiu-offline-portal-fallback.html"><span>Next</span><b>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

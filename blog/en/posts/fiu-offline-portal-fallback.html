@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants — Records & Reasoning</title>
+<meta name="description" content="On December 21, 2026, I taught a two-hour generative AI workshop for 50 participants at Korea&#x27;s Financial Intelligence Unit (FIU). At 14:44 KST, the government video conferencing client blocked live browser sharing. An offline 53-slide image-complete PPTX (66.3 MB, 6 embedded MP4 demos, 6 live harness captures) and an external web portal (kofiu.archives.ai.kr) kept the session running through a 15:03 quiz with 11 simultaneous answers.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants">
+<meta property="og:description" content="On December 21, 2026, I taught a two-hour generative AI workshop for 50 participants at Korea&#x27;s Financial Intelligence Unit (FIU). At 14:44 KST, the government video conferencing client blocked live browser sharing. An offline 53-slide image-complete PPTX (66.3 MB, 6 embedded MP4 demos, 6 live harness captures) and an external web portal (kofiu.archives.ai.kr) kept the session running through a 15:03 quiz with 11 simultaneous answers.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/fiu-fallback-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:section" content="Public AX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants">
+<meta name="twitter:description" content="On December 21, 2026, I taught a two-hour generative AI workshop for 50 participants at Korea&#x27;s Financial Intelligence Unit (FIU). At 14:44 KST, the government video conferencing client blocked live browser sharing. An offline 53-slide image-complete PPTX (66.3 MB, 6 embedded MP4 demos, 6 live harness captures) and an external web portal (kofiu.archives.ai.kr) kept the session running through a 15:03 quiz with 11 simultaneous answers.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/fiu-fallback-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants", "description": "On December 21, 2026, I taught a two-hour generative AI workshop for 50 participants at Korea's Financial Intelligence Unit (FIU). At 14:44 KST, the government video conferencing client blocked live browser sharing. An offline 53-slide image-complete PPTX (66.3 MB, 6 embedded MP4 demos, 6 live harness captures) and an external web portal (kofiu.archives.ai.kr) kept the session running through a 15:03 quiz with 11 simultaneous answers.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html", "image": "https://changgi.archives.ai.kr/blog/og/fiu-fallback-en.png", "keywords": "FIU, Offline-first, Air-gapped, kofiu-harness, Field-to-Product", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/fiu-offline-portal-fallback.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Public AX</span>
+      </nav>
+      <h1>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants</h1>
+      <p class="article__dek">In public-sector remote training, architecture is tested the moment the assumption that &#x27;live browser sharing will work&#x27; breaks. Here is what failed at minute 44 of yesterday&#x27;s FIU workshop and what kept 50 attendees moving.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 22, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>5 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Public AX</span>
+      </div>
+      <div class="article__tags"><span class="tagline">FIU</span><span class="tagline">Offline-first</span><span class="tagline">Air-gapped</span><span class="tagline">kofiu-harness</span><span class="tagline">Field-to-Product</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">How do you keep a hands-on AI workshop running when a government video client blocks live screen sharing mid-class?</p>
+      <p class="brief__ans">Pair a 53-slide, <span class="nw">66.3 MB</span> offline PPTX (6 embedded MP4s, 6 harness captures) with an external zero-byte browser portal (kofiu.archives.ai.kr) so 50 attendees can finish demos and quizzes without live sharing.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Instructors running AI workshops inside air-gapped networks</li><li>Field engineers turning deployment limits into product patterns</li><li>Speakers who want live demos that survive broken screen sharing</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#when-live-browser-sharing-failed-53-offline-slides-took-over"><span class="n">01</span><span>When live browser sharing failed, 53 offline slides took over</span></a></li><li><a href="#six-live-harness-captures-replaced-the-blocked-browser-demo"><span class="n">02</span><span>Six live harness captures replaced the blocked browser demo</span></a></li><li><a href="#a-zero-byte-external-portal-opened-hands-on-practice-for-learners"><span class="n">03</span><span>A zero-byte external portal opened hands-on practice for learners</span></a></li><li><a href="#fifty-six-pages-of-script-and-38-spelled-out-acronyms-locked-the-baseline"><span class="n">04</span><span>Fifty-six pages of script and 38 spelled-out acronyms locked the baseline</span></a></li><li><a href="#turning-field-failures-into-a-pre-flight-checklist"><span class="n">05</span><span>Turning field failures into a pre-flight checklist</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — <span class="nw">14:44</span> screen-share failure</li><li>L2 — 53-slide offline PPTX deck</li><li>L3 — Zero-byte portal and quiz</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At <span class="nw">14:00</span> KST on December 21, 2026, I began a two-hour live remote workshop titled &ldquo;Tailored Generative AI Capability Building for FIU&rdquo; for Korea&rsquo;s Financial Intelligence Unit (FIU). Deduplicated chat attendance logs recorded 50 unique participants—49 civil servants across planning, analysis, policy, and virtual-asset inspection divisions plus myself as the instructor—connecting through the government&rsquo;s On-nara PC video conferencing system.</p>
+<p>At <span class="nw">14:44</span> KST, 44 minutes into the session, the host posted a notice in chat: the On-nara client version was too old to support live web screen sharing, making browser demonstrations impossible. I tried sharing once more and asked, &ldquo;Can you see my screen?&rdquo; The reply came back immediately: &ldquo;Not visible.&rdquo; Every live browser demo I had planned—multi-agency Excel lifecycle analysis and zero-byte PII masking—was suddenly cut off from the main feed.</p>
+<p>Yet the class did not stall. At <span class="nw">15:03</span> KST, 11 attendees submitted simultaneous correct answers to the closing quiz, the main lecture wrapped at <span class="nw">15:07</span>, and attendees continued hands-on portal practice for official training credit until <span class="nw">16:00</span>. This post documents the exact numbers behind the fallback structure built the night before and the morning of the class.</p>
+<h2 id="when-live-browser-sharing-failed-53-offline-slides-took-over"><span class="num">01</span>When live browser sharing failed, 53 offline slides took over</h2>
+<p>Most technical talks assume a presenter can keep a browser tab open and click through a live app. In public-sector and financial video conferencing, older client binaries, firewall rules, aggressive video compression, and dynamic DOM delays break that assumption without warning.</p>
+<p>The night before the workshop, I set a hard rule: the entire two-hour curriculum had to survive inside a single offline file even if both internet access and web sharing failed mid-sentence. Alongside the 47-slide web deck (<code>lecture_deck.html</code>), I compiled an offline image-complete PPTX deck.</p>
+<p>Rather than plain text bullets, the file packed 41 full-bleed 1920x1080 web-deck PNG captures, 6 live captures of <code>kofiu-harness</code> (slides 43 through 48), and 6 embedded MP4 demo videos (<code>media3</code> through <code>media8</code>: <span class="nw">12.94 MB</span>, <span class="nw">22.25 MB</span>, <span class="nw">16.25 MB</span>, <span class="nw">1.04 MB</span>, <span class="nw">0.24 MB</span>, and <span class="nw">0.18 MB</span>). The complete offline file weighed <span class="nw">66.3 MB</span> across 53 slides (<span class="nw">67.4 MB</span> uncompressed), while the broadcast deck used 51 slides with 4 embedded video playback pages and 51 complete speaker-note scripts.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: Dual-track fallback architecture used when On-nara screen sharing failed at 14:44 KST. Left block shows the 14:44 failure across 50 attendees. Center block shows the 53-slide 66.3 MB offline PPTX with 6 embedded MP4s and 6 harness captures. Right block shows the external kofiu.archives.ai.kr portal, QR code, and 15:03 quiz with 11 simultaneous responses.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Dual-Track Fallback Activated After 14:44 KST Screen-Share Failure (Dec 21, 2026)</text>
+  <rect x="26" y="58" width="250" height="270" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="44" y="88" font-size="13" font-weight="700" fill="#9f1239">1. Incident (14:44 KST)</text>
+  <text x="44" y="114" font-size="12" fill="#334155">• Legacy On-nara client version</text>
+  <text x="44" y="136" font-size="12" fill="#334155">• Live browser sharing blocked</text>
+  <text x="44" y="158" font-size="12" fill="#334155">• 50 unique participants (49 learners)</text>
+  <text x="44" y="180" font-size="12" fill="#334155">• 120-min slot (14:00–16:00 KST)</text>
+  <rect x="44" y="210" width="214" height="96" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="58" y="236" font-size="12" font-weight="700" fill="#be123c">Immediate Pivot</text>
+  <text x="58" y="258" font-size="11.5" fill="#475569">Drop live browser tab →</text>
+  <text x="58" y="278" font-size="11.5" fill="#475569">Embedded PPTX media + self-serve portal</text>
+
+  <rect x="304" y="58" width="276" height="270" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="322" y="88" font-size="13" font-weight="700" fill="#1e40af">2. Offline PPTX (Instructor Feed)</text>
+  <text x="322" y="114" font-size="12" fill="#334155">• 53 slides (66.3 MB) / 51 broadcast</text>
+  <text x="322" y="136" font-size="12" fill="#334155">• 6 embedded MP4s (26s demo, 12s flow)</text>
+  <text x="322" y="158" font-size="12" fill="#334155">• 6 live kofiu-harness screenshots</text>
+  <text x="322" y="180" font-size="12" fill="#334155">• 53/53 speaker scripts (56-page PDF)</text>
+  <rect x="322" y="210" width="240" height="96" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="336" y="236" font-size="12" font-weight="700" fill="#1d4ed8">Zero-Network Guarantee</text>
+  <text x="336" y="258" font-size="11.5" fill="#475569">Shows exact 52 rows → 23 alerts</text>
+  <text x="336" y="278" font-size="11.5" fill="#475569">without external screen-share</text>
+
+  <rect x="608" y="58" width="266" height="270" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="626" y="88" font-size="13" font-weight="700" fill="#065f46">3. External Portal (Learner Side)</text>
+  <text x="626" y="114" font-size="12" fill="#334155">• kofiu.archives.ai.kr/?lang=ko</text>
+  <text x="626" y="136" font-size="12" fill="#334155">• Slide QR + chat URL announcements</text>
+  <text x="626" y="158" font-size="12" fill="#334155">• 0-byte client-side R1–R13 analyzer</text>
+  <text x="626" y="180" font-size="12" fill="#334155">• @lecture_qna + 11 quiz replies (15:03)</text>
+  <rect x="626" y="210" width="230" height="96" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="640" y="236" font-size="12" font-weight="700" fill="#047857">Session Outcome</text>
+  <text x="640" y="258" font-size="11.5" fill="#475569">Main talk ended 15:07 KST;</text>
+  <text x="640" y="278" font-size="11.5" fill="#475569">portal practice credited until 16:00</text>
+</svg>
+</div><p class="fig__hint">Scroll sideways →</p></figure>
+
+<h2 id="six-live-harness-captures-replaced-the-blocked-browser-demo"><span class="num">02</span>Six live harness captures replaced the blocked browser demo</h2>
+<p>The most vulnerable part of any AI workshop is the live tool walkthrough. Telling 49 analysts that &ldquo;uploading six agency Excel sheets flags 23 alerts out of 52 rows in 0.31 seconds&rdquo; sounds abstract if they cannot see the interface.</p>
+<p>Between <span class="nw">12:38</span> and <span class="nw">12:39</span> KST on the day of the lecture, I opened <code>kofiu.archives.ai.kr/harness</code> and captured six real states: the landing screen, the six-agency batch analysis (52 rows to 23 alerts), R1–R13 rule evaluation with an STR draft, before-and-after zero-byte PII masking, and the five-mission auto-grader passing 5/5 with verification code <code>KOFIU-5M-KC6W-5OOU</code>. Those six images went straight into slides 43 through 48.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/fiu-harness-home.png" alt="Live capture of the kofiu-harness landing screen embedded on slide 43">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Slide 43: live capture of kofiu-harness taken at <span class="nw">12:38</span> KST on December 21 before the session started.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/fiu-harness-6agencies.png" alt="Six-agency Excel batch analysis showing 23 alerts from 52 rows embedded on slide 44">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Slide 44: six-agency Excel batch analysis (52 rows to 23 alerts). Paired with an embedded 26-second MP4 walkthrough on slide 37, this replaced live screen sharing after <span class="nw">14:44</span> KST.</figcaption></figure>
+
+<p>Because the 26-second harness walkthrough (slide 37) and 12-second fund-lifecycle animation (slide 40) lived inside <code>ppt/media/</code>, the presenter machine could play every step locally with zero outbound network dependency.</p>
+<h2 id="a-zero-byte-external-portal-opened-hands-on-practice-for-learners"><span class="num">03</span>A zero-byte external portal opened hands-on practice for learners</h2>
+<p>While the offline deck carried the visual narrative, the organizer pivoted learners to self-serve practice. In chat, she instructed staff to open the portal directly on external networks and click through the modules. We posted <code>https://kofiu.archives.ai.kr/?lang=ko</code> and its QR code at <span class="nw">15:04</span> and again at <span class="nw">15:15</span> KST.</p>
+<p>What made direct external-network access viable for financial intelligence staff was the client-side execution boundary. The analyzer inside <code>kofiu-harness</code> never uploads uploaded spreadsheets or pasted text to an external LLM API. Browser <code>FileReader</code> and local R1–R13 rules (covering 63 articles across 7 financial laws) execute strictly inside browser memory.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Offline PPTX Deck</th>
+<th>External Web Portal (<code>kofiu.archives.ai.kr</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary role</td>
+<td>Keep instructor feed intact when sharing fails</td>
+<td>Let attendees run 5 missions directly</td>
+</tr>
+<tr>
+<td>Package size</td>
+<td>53 slides (51 broadcast) · <span class="nw">66.3 MB</span> · 6 MP4s</td>
+<td>47-slide web deck · 12 prompts · harness · FAQ</td>
+</tr>
+<tr>
+<td>Data boundary</td>
+<td>Single local file, 0 outbound requests</td>
+<td>0-byte local browser processing</td>
+</tr>
+<tr>
+<td>Live pivot</td>
+<td>Activated immediately at <span class="nw">14:44</span> KST</td>
+<td>Announced at <span class="nw">15:04</span> &amp; <span class="nw">15:15</span>; credited until <span class="nw">16:00</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>For regulated civil servants, the first question is always whether pasted data leaves the agency. When Quiz Question 3 asked whether the analyzer sends files to a server, all 11 respondents at <span class="nw">15:03</span> KST simultaneously chose &ldquo;No, it does not send anything&rdquo;—confirming that the zero-byte boundary was understood in practice, not just in theory.</p>
+<h2 id="fifty-six-pages-of-script-and-38-spelled-out-acronyms-locked-the-baseline"><span class="num">04</span>Fifty-six pages of script and 38 spelled-out acronyms locked the baseline</h2>
+<p>Technical resilience alone does not save a workshop if the pacing loses non-specialists. That morning, I revised the speaker script eight times to enforce a beginner-friendly baseline for civil servants: start from the big picture, spell out every acronym on first appearance, and keep the main talk within 75 minutes so 45 minutes remained for Q&amp;A.</p>
+<p>The resulting 56-page speaker script PDF (<span class="nw">155 KB</span> Markdown source) gave all 53 slides a four-part structure—big picture, core concept, detailed script, and one-line takeaway—plus 38 spelled-out acronyms (<code>AI</code>, <code>LLM</code>, <code>MCP</code>, <code>API</code>, <code>STR</code>, <code>CTR</code>, <code>CDD</code>, <code>EDD</code>, <code>FIU</code>, <code>AML</code>, <code>VASP</code>, <code>RBA</code>, <code>PII</code>, and more) with a dedicated appendix table.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>[Slide 44/53 · 2 min · 14:15] Six Agency Excels at Once — 52 Rows to 23 Alerts
+■ Big Picture: Upload six agency spreadsheets at once and narrow 52 rows to 23 alerts.
+■ Core Concept: STR (Suspicious Transaction Report) evidence stays linked to source rows.
+■ Script: Even if screen sharing is blocked, the table on the right shows which R1–R13 rule fired.
+■ One-Line Takeaway: AI does not replace judgment; it narrows the 23 rows a human must read first.
+</code></pre></div>
+<p>At <span class="nw">13:20</span> KST—40 minutes before start time—I also caught an outdated leaderboard capture on slide 7, replaced <code>ppt/media/image2.png</code> with a fresh <span class="nw">00:17</span> KST measurement (<code>1,448</code> top score, <code>GPT-6.3 Astra (Max) 1,396</code>, <code>Opus 5.5 1,378</code>), re-verified ZIP integrity (<code>testzip()</code>), and updated the broadcast file.</p>
+<h2 id="turning-field-failures-into-a-pre-flight-checklist"><span class="num">05</span>Turning field failures into a pre-flight checklist</h2>
+<p>Yesterday&rsquo;s session reinforced a simple rule for public-sector engineering: never bet a live class on three fragile assumptions—that screen sharing will work, that network speed will hold, or that attendees share your vocabulary. Every constraint discovered in the field belongs in a repeatable checklist:</p>
+<ul>
+<li><strong>Self-contained offline fallback</strong>: pack every critical demo as embedded MP4s and live captures inside one PPTX (<span class="nw">66.3 MB</span> in this run).</li>
+<li><strong>Dual delivery channel</strong>: pair the presenter deck with a static web portal URL and QR code that learners can open independently.</li>
+<li><strong>Zero-byte client boundary</strong>: run hands-on analyzers locally in the browser so security rules do not block participation.</li>
+</ul>
+<p>Live demos look effortless when the network cooperates. When screen sharing died 44 minutes into a class of 50, what kept the workshop alive was six pre-baked captures, six embedded videos, and a zero-byte browser portal.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://kofiu.archives.ai.kr/">FIU Generative AI Workshop Portal (<code>kofiu.archives.ai.kr</code>)</a></li>
+<li><a href="https://github.com/changgi/kofiu-harness">kofiu-harness Repository (<code>changgi/kofiu-harness</code>)</a></li>
+<li><a href="https://qna.archives.ai.kr/">Live Lecture Q&amp;A Board (<code>qna.archives.ai.kr</code>)</a></li>
+<li><a href="https://changgi.archives.ai.kr/">Chang-gi Song Portfolio &amp; Archives</a></li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#when-live-browser-sharing-failed-53-offline-slides-took-over">When live browser sharing failed, 53 offline slides took over</a></li><li><a href="#six-live-harness-captures-replaced-the-blocked-browser-demo">Six live harness captures replaced the blocked browser demo</a></li><li><a href="#a-zero-byte-external-portal-opened-hands-on-practice-for-learners">A zero-byte external portal opened hands-on practice for learners</a></li><li><a href="#fifty-six-pages-of-script-and-38-spelled-out-acronyms-locked-the-baseline">Fifty-six pages of script and 38 spelled-out acronyms locked the baseline</a></li><li><a href="#turning-field-failures-into-a-pre-flight-checklist">Turning field failures into a pre-flight checklist</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html&text=When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/browser-dlp-zero-leak-guard.html"><span>Previous</span><b>What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

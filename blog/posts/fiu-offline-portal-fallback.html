@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나 — 기록과 추론</title>
+<meta name="description" content="2026년 12월 21일 금융정보분석원(FIU) 전 직원 50명을 대상으로 온나라 PC 영상회의 특강을 진행했다. 14시 44분 영상회의 버전 제약으로 실시간 웹 시연이 막혔지만, 미리 만든 53장 오프라인 이미지 완결판 PPTX(66.3MB·영상 6편 내장·하네스 캡처 6장)와 외부망 포털(kofiu.archives.ai.kr)로 전환해 15시 03분 퀴즈 11명 동시 응답까지 120분 교육을 완주했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나">
+<meta property="og:description" content="2026년 12월 21일 금융정보분석원(FIU) 전 직원 50명을 대상으로 온나라 PC 영상회의 특강을 진행했다. 14시 44분 영상회의 버전 제약으로 실시간 웹 시연이 막혔지만, 미리 만든 53장 오프라인 이미지 완결판 PPTX(66.3MB·영상 6편 내장·하네스 캡처 6장)와 외부망 포털(kofiu.archives.ai.kr)로 전환해 15시 03분 퀴즈 11명 동시 응답까지 120분 교육을 완주했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/fiu-fallback-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:section" content="공공 AX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나">
+<meta name="twitter:description" content="2026년 12월 21일 금융정보분석원(FIU) 전 직원 50명을 대상으로 온나라 PC 영상회의 특강을 진행했다. 14시 44분 영상회의 버전 제약으로 실시간 웹 시연이 막혔지만, 미리 만든 53장 오프라인 이미지 완결판 PPTX(66.3MB·영상 6편 내장·하네스 캡처 6장)와 외부망 포털(kofiu.archives.ai.kr)로 전환해 15시 03분 퀴즈 11명 동시 응답까지 120분 교육을 완주했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/fiu-fallback-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나", "description": "2026년 12월 21일 금융정보분석원(FIU) 전 직원 50명을 대상으로 온나라 PC 영상회의 특강을 진행했다. 14시 44분 영상회의 버전 제약으로 실시간 웹 시연이 막혔지만, 미리 만든 53장 오프라인 이미지 완결판 PPTX(66.3MB·영상 6편 내장·하네스 캡처 6장)와 외부망 포털(kofiu.archives.ai.kr)로 전환해 15시 03분 퀴즈 11명 동시 응답까지 120분 교육을 완주했다.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html", "image": "https://changgi.archives.ai.kr/blog/og/fiu-fallback-ko.png", "keywords": "FIU, 오프라인 설계, 폐쇄망, kofiu-harness, Field-to-Product", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/fiu-offline-portal-fallback.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>공공 AX</span>
+      </nav>
+      <h1>강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나</h1>
+      <p class="article__dek">공공기관 실시간 비대면 교육은 &#x27;웹이 당연히 뜰 것&#x27;이라는 가정이 깨지는 순간부터 진짜 설계가 시험대에 오른다. 어제 FIU 특강에서 14시 44분에 실제로 겪은 장애와, 사전 오프라인 패키지가 어떻게 수업을 살렸는지 기록한다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 22일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>6분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>공공 AX</span>
+      </div>
+      <div class="article__tags"><span class="tagline">FIU</span><span class="tagline">오프라인 설계</span><span class="tagline">폐쇄망</span><span class="tagline">kofiu-harness</span><span class="tagline">Field-to-Product</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">공공기관 영상회의에서 실시간 웹 화면 공유가 갑자기 막히면 실습 강의는 어떻게 이어갈 수 있나요?</p>
+      <p class="brief__ans">웹 덱에만 의존하지 않고 53장 <span class="nw">66.3MB</span> 오프라인 이미지 완결판 PPTX(영상 6편·캡처 6장 내장)와 QR 포털(kofiu.archives.ai.kr)을 이중으로 준비해, <span class="nw">14:44</span> 공유 장애 직후 <span class="nw">50명</span> 교육을 끊김 없이 완주했다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>공공·금융기관 폐쇄망 환경에서 AI 실습 교육을 기획하는 강사</li><li>현장 제약을 제품 구조(Field-to-Product)로 옮기는 엔지니어</li><li>실시간 데모 의존도를 낮추고 싶은 기술 발표자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#실시간-웹-시연이-막힌-자리에서-오프라인-53장이-열렸다"><span class="n">01</span><span>실시간 웹 시연이 막힌 자리에서 오프라인 53장이 열렸다</span></a></li><li><a href="#하네스-실습-캡처-6장이-라이브-시연을-대신했다"><span class="n">02</span><span>하네스 실습 캡처 6장이 라이브 시연을 대신했다</span></a></li><li><a href="#외부망-포털과-0바이트-무전송-구조가-청중-실습을-열었다"><span class="n">03</span><span>외부망 포털과 <span class="nw">0바이트</span> 무전송 구조가 청중 실습을 열었다</span></a></li><li><a href="#발표-대본-56쪽과-약어-38종은-초보-눈높이를-고정하는-장치였다"><span class="n">04</span><span>발표 대본 <span class="nw">56쪽</span>과 약어 <span class="nw">38종</span>은 ‘초보 눈높이’를 고정하는 장치였다</span></a></li><li><a href="#현장-장애를-제품-체크리스트로-남긴다"><span class="n">05</span><span>현장 장애를 제품 체크리스트로 남긴다</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — <span class="nw">14:44</span> 온나라 화면 공유 장애</li><li>2층 — 53장 오프라인 완결판 구조</li><li>3층 — 포털·QR 이중화와 현장 지표</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">2026년 12월 21일</span> 오후 2시, 금융정보분석원(FIU) 전 직원을 대상으로 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 특강을 시작했다. 채팅 로그 입·퇴장 기록 기준 중복 제거 고유 참석자는 <span class="nw">50명</span>(강사 포함, 청중 <span class="nw">49명</span>)이었고, 온나라 PC 영상회의를 통한 <span class="nw">120분</span> 실시간 비대면 교육이었다.</p>
+<p>강의 시작 <span class="nw">44분</span> 만인 14시 <span class="nw">44분</span>, 진행 담당자가 채팅창에 공지를 올렸다. &ldquo;온나라PC영상회의 시스템 버전이 낮아서 웹공유가 원활하지 않아서 시연이 어렵게 되었습니다.&rdquo; 나 역시 화면 공유를 다시 시도하며 &ldquo;화면 공유가 되시나요?&rdquo;라고 물었지만 돌아온 답은 &ldquo;보이지 않네요&rdquo;였다. 준비한 <span class="nw">6개</span> 기관 엑셀 자금 생애주기 시연과 무전송 분석기 데모가 실시간 화면에서 막힌 순간이었다.</p>
+<p>그럼에도 강의는 멈추지 않았고, 15시 <span class="nw">03분</span> 퀴즈에 <span class="nw">11명</span>이 동시에 정답을 올리며 본편을 마친 뒤 16시까지 포털 직접 접속 실습으로 이어졌다. 이 글은 그 <span class="nw">44분</span>째의 돌발 상황을 무엇이 버텨냈는지, 강의 전날 밤부터 당일 정오까지 만든 오프라인 대비 구조를 실제 수치로 정리한 기록이다.</p>
+<h2 id="실시간-웹-시연이-막힌-자리에서-오프라인-53장이-열렸다"><span class="num">01</span>실시간 웹 시연이 막힌 자리에서 오프라인 53장이 열렸다</h2>
+<p>일반적인 기술 발표는 브라우저 탭 하나를 띄워 두고 라이브로 클릭하며 진행한다. 하지만 공공·금융기관의 행정망 영상회의에서는 방화벽, 클라이언트 버전 차이, 해상도 압축, 동적 DOM 지연이 언제든 화면 공유를 끊어 놓는다.</p>
+<p>특강 전날 밤 나는 &ldquo;강의실이나 영상회의에서 인터넷·웹 공유가 막혀도 슬라이드 한 파일만으로 <span class="nw">2시간</span>을 끝낼 수 있어야 한다&rdquo;고 기준을 잡았다. 그래서 웹 덱(<code>lecture_deck.html</code>, 47장)과 별도로 <code>FIU_맞춤형_생성형AI_활용_역량_강화_전체강의안_오프라인_이미지완결판.pptx</code>를 만들었다.</p>
+<p>이 파일은 단순 텍스트 슬라이드가 아니라 1920×1080 해상도 웹 덱 캡처 PNG 41장에 <code>kofiu-harness</code> 라이브 실습 캡처 6장(<span class="nw">43~48쪽</span>), 그리고 슬라이드 안에 직접 심은 내장 MP4 영상 6편(media<span class="nw">3~8</span>: <span class="nw">12.94MB</span>, <span class="nw">22.25MB</span>, <span class="nw">16.25MB</span>, <span class="nw">1.04MB</span>, <span class="nw">0.24MB</span>, <span class="nw">0.18MB</span>)을 합쳐 총 <strong>53장, <span class="nw">66.3MB</span></strong>(압축 해제 시 <span class="nw">67.4MB</span>)로 묶은 단일 실행 파일이었다. 실제 송출에는 오프닝 ①과 별도 에디션 <span class="nw">2쪽</span>을 뺀 <strong>51장 송출본</strong>(오프라인 영상 재생 페이지 4장 포함, 발표자 노트 51장 완비)을 올렸다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 온나라 영상회의 화면 공유 장애 시 오프라인 PPTX와 외부망 웹 포털로 분기되는 이중 전달 구조. 14:44 장애 발생 시 좌측 송출 PPTX 51장(영상 4편·캡처 6장)이 강의 흐름을 유지하고, 우측 kofiu.archives.ai.kr 포털과 QR·카카오톡 @lecture_qna가 청중 직접 실습과 퀴즈를 이어받는다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">14:44 화면 공유 장애 직후 작동한 이중 전달 구조 (2026-12-21 FIU 특강)</text>
+  <rect x="26" y="58" width="250" height="270" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="44" y="88" font-size="13" font-weight="700" fill="#9f1239">1. 현장 장애 (14:44 KST)</text>
+  <text x="44" y="114" font-size="12" fill="#334155">• 온나라 PC 영상회의 버전 제약</text>
+  <text x="44" y="136" font-size="12" fill="#334155">• 실시간 웹 화면 공유 불가</text>
+  <text x="44" y="158" font-size="12" fill="#334155">• 청중: 고유 50명 (청중 49명)</text>
+  <text x="44" y="180" font-size="12" fill="#334155">• 배정 시간: 14:00~16:00 (120분)</text>
+  <rect x="44" y="210" width="214" height="96" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="58" y="236" font-size="12" font-weight="700" fill="#be123c">즉시 전환 결정</text>
+  <text x="58" y="258" font-size="11.5" fill="#475569">라이브 브라우저 시연 포기 →</text>
+  <text x="58" y="278" font-size="11.5" fill="#475569">내장 캡처·영상 송출 + 청중 직접 접속</text>
+
+  <rect x="304" y="58" width="276" height="270" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="322" y="88" font-size="13" font-weight="700" fill="#1e40af">2. 오프라인 PPTX (강사 송출)</text>
+  <text x="322" y="114" font-size="12" fill="#334155">• 완결판 53장 (66.3MB) / 송출 51장</text>
+  <text x="322" y="136" font-size="12" fill="#334155">• 내장 MP4 6편 (시연 26초·생애주기 12초)</text>
+  <text x="322" y="158" font-size="12" fill="#334155">• kofiu-harness 라이브 캡처 6장 삽입</text>
+  <text x="322" y="180" font-size="12" fill="#334155">• 발표자 노트 53/53장 스크립트(56쪽)</text>
+  <rect x="322" y="210" width="240" height="96" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="336" y="236" font-size="12" font-weight="700" fill="#1d4ed8">오프라인 보장 범위</text>
+  <text x="336" y="258" font-size="11.5" fill="#475569">인터넷·웹 공유 없이도</text>
+  <text x="336" y="278" font-size="11.5" fill="#475569">52건→23경보 결과 화면 그대로 전달</text>
+
+  <rect x="608" y="58" width="266" height="270" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="626" y="88" font-size="13" font-weight="700" fill="#065f46">3. 외부망 포털·Q&amp;A (청중 직접)</text>
+  <text x="626" y="114" font-size="12" fill="#334155">• kofiu.archives.ai.kr/?lang=ko</text>
+  <text x="626" y="136" font-size="12" fill="#334155">• 슬라이드 QR + 채팅창 URL 이중 안내</text>
+  <text x="626" y="158" font-size="12" fill="#334155">• 0바이트 무전송 브라우저 분석기</text>
+  <text x="626" y="180" font-size="12" fill="#334155">• @lecture_qna + 15:03 퀴즈 11명 응답</text>
+  <rect x="626" y="210" width="230" height="96" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="640" y="236" font-size="12" font-weight="700" fill="#047857">완주 결과</text>
+  <text x="640" y="258" font-size="11.5" fill="#475569">15:07 본편 종료 후</text>
+  <text x="640" y="278" font-size="11.5" fill="#475569">16:00까지 포털 직접 시연 상시학습 인정</text>
+</svg>
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p></figure>
+
+<h2 id="하네스-실습-캡처-6장이-라이브-시연을-대신했다"><span class="num">02</span>하네스 실습 캡처 6장이 라이브 시연을 대신했다</h2>
+<p>화면 공유가 막혔을 때 가장 치명적인 부분은 「kofiu-harness」의 실제 동작 화면이었다. 말로만 &ldquo;<span class="nw">6개</span> 기관 엑셀 <span class="nw">52건</span>을 넣으면 <span class="nw">23건</span>의 경보가 뜹니다&rdquo;라고 설명하면, 청중은 그 도구가 실제로 존재하는지 감을 잡기 어렵다.</p>
+<p>나는 당일 낮 12시 <span class="nw">38~39분</span>, <code>kofiu.archives.ai.kr/harness</code> 라이브 화면을 직접 띄워 첫 화면, <span class="nw">6개</span> 기관 엑셀 일괄 분석(<span class="nw">52건</span> → 23경보), R1~R13 판정과 STR 심사분석서 초안, 개인정보 <span class="nw">0바이트</span> 비식별화 전/후, 실습 미션 <span class="nw">5종</span> 자동 채점(5/5 통과 · 인증 코드 <code>KOFIU-5M-KC6W-5OOU</code>)까지 <strong>6장의 캡처</strong>를 뽑아 슬라이드 <span class="nw">43~48쪽</span>에 넣어 두었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/fiu-harness-home.png" alt="kofiu-harness 라이브 첫 화면 캡처 (슬라이드 43쪽 삽입본)">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>오프라인 완결판 슬라이드 <span class="nw">43쪽</span>에 삽입된 kofiu-harness 첫 화면 라이브 캡처. 2026-12-21 <span class="nw">12:38</span> KST 실측.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/fiu-harness-6agencies.png" alt="6개 기관 엑셀 52건에서 23건 경보를 추출한 kofiu-harness 실습 캡처 (슬라이드 44쪽 삽입본)">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>슬라이드 <span class="nw">44쪽</span>의 <span class="nw">6개</span> 기관 엑셀 일괄 분석 화면(<span class="nw">52건</span> → 23경보). 화면 공유가 막힌 상태에서 이 캡처와 내장 <span class="nw">26초</span> MP4 시연 영상이 라이브 데모를 대체했다.</figcaption></figure>
+
+<p>여기에 <span class="nw">26초</span>짜리 하네스 시연 영상(<span class="nw">37쪽</span>)과 <span class="nw">12초</span>짜리 자금 생애주기 흐름 영상(<span class="nw">40쪽</span>)이 PPTX 내부 <code>ppt/media/</code>에 들어 있었기 때문에, 외부 네트워크 연결이 전혀 없는 상태에서도 &ldquo;클릭 → 분석 → 경보&rdquo; 흐름을 그대로 재생할 수 있었다.</p>
+<h2 id="외부망-포털과-0바이트-무전송-구조가-청중-실습을-열었다"><span class="num">03</span>외부망 포털과 <span class="nw">0바이트</span> 무전송 구조가 청중 실습을 열었다</h2>
+<p>강사 쪽 슬라이드로 흐름을 유지하는 동안, 청중 쪽 실습은 담당자의 안내로 풀렸다. 진행 담당자는 채팅창에 &ldquo;사이트에 접속하셔서 직접 클릭해보시면 됩니다&rdquo;, &ldquo;외부망에서 주소 입력하시어 보시면 됩니다&rdquo;라고 안내했고, 나와 담당자는 15시 <span class="nw">04분</span>과 15시 <span class="nw">15분</span>에 포털 주소(<code>https://kofiu.archives.ai.kr/?lang=ko</code>)와 QR 코드를 다시 띄웠다.</p>
+<p>여기서 중요한 지점은 <strong>왜 금융정보분석원 직원이 외부망 브라우저에서 실습 도구를 바로 열어볼 수 있었는가</strong>다. <code>kofiu-harness</code>의 무전송 분석기는 사용자가 올린 파일이나 입력값을 외부 AI 서버로 보내지 않는다. 브라우저 메모리의 <code>FileReader</code>와 클라이언트 정규식·규칙 엔진(R1~R13, 7대 금융법 63조문)이 로컬에서 바로 판정한다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>오프라인 완결판 PPTX</th>
+<th>외부망 강의 포털 (<code>kofiu.archives.ai.kr</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>화면 공유·망 제약 시 강사 송출 대체</td>
+<td>청중 직접 접속 및 <span class="nw">5종</span> 미션 실습</td>
+</tr>
+<tr>
+<td>규모</td>
+<td>53장(송출 51장) · <span class="nw">66.3MB</span> · 내장 MP4 6편</td>
+<td>웹 덱 47장 · 프롬프트 <span class="nw">12종</span> · 하네스 · FAQ</td>
+</tr>
+<tr>
+<td>데이터 처리</td>
+<td>로컬 파일 단독 실행(외부 요청 <span class="nw">0건</span>)</td>
+<td>브라우저 내 <span class="nw">0바이트</span> 무전송 로컬 분석</td>
+</tr>
+<tr>
+<td>현장 전환</td>
+<td><span class="nw">14:44</span> 화면 공유 장애 직후 즉시 활용</td>
+<td><span class="nw">15:04</span>·<span class="nw">15:15</span> URL/QR 안내 후 <span class="nw">16:00</span>까지 실습</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>실무자가 AI 도구를 두려워하는 첫 번째 이유는 &ldquo;내가 넣은 문서가 회사 밖으로 나가는가&rdquo;다. 퀴즈 3번으로 낸 <strong>&ldquo;무전송 분석기는 파일을 서버로 보내는가?&rdquo;</strong>에 <span class="nw">11명</span>이 동시에 <strong>&ldquo;② 보내지 않는다&rdquo;</strong>를 고른 것은, 그 경계가 말로만 남은 것이 아니라 실제 실습 화면에서 확인됐다는 뜻이다.</p>
+<h2 id="발표-대본-56쪽과-약어-38종은-초보-눈높이를-고정하는-장치였다"><span class="num">04</span>발표 대본 <span class="nw">56쪽</span>과 약어 <span class="nw">38종</span>은 &lsquo;초보 눈높이&rsquo;를 고정하는 장치였다</h2>
+<p>기술 장애만 막는다고 강의가 살아나지는 않는다. 당일 오전까지 나는 발표 스크립트를 여덟 차례 손보며 &ldquo;초보 수준의 공무원 대상이므로 큰 틀부터 설명하고, 약어는 첫 등장마다 풀 스펠링과 의미를 함께 붙이라&rdquo;는 기준을 반영했다.</p>
+<p>그 결과 <code>FIU_특강_전체_발표_스크립트.md</code>(<span class="nw">155KB</span>)와 <span class="nw">56쪽</span> PDF에는 53장 전부에 <code>[장 NN/53 · 분량 · 시각]</code> 머리말과 <code>큰틀 → 핵심 개념 → 발표 대본·화면 세부 설명 → 한 줄 정리</code> 4단 구조가 들어갔고, AI·LLM·MCP·API·STR·CTR·CDD·EDD·FIU·AML·VASP·RBA·PII 등 약어 <strong><span class="nw">38종</span></strong>의 첫 등장 병기와 부록 C 약어 풀이 표를 맞췄다. 타임테이블도 본편 <span class="nw">75분</span>(휴식 <span class="nw">5분</span>·퀴즈 <span class="nw">3분</span>·마무리 <span class="nw">1분</span> 포함) + 질의응답 <span class="nw">45분</span>으로 쪼개 두었다.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>[장 44/53 · 2분 · 14:15] 6개 기관 엑셀, 한 번에 — 52건 → 23경보
+■ 큰틀: 여섯 개 기관 엑셀을 한 번에 올려 52건 중 23건의 경보를 0.31초 만에 추리는 화면입니다.
+■ 핵심 개념: STR(Suspicious Transaction Report, 의심거래보고) 판정 근거를 원문 표와 함께 남깁니다.
+■ 발표 대본: 화면이 안 보이시더라도 슬라이드 오른쪽 표를 보시면, R1부터 R13 규칙 중 어느 조항이 걸렸는지 바로 확인됩니다.
+■ 한 줄 정리: AI가 결론을 내리는 것이 아니라, 담당자가 볼 23건의 우선순위를 좁혀 줍니다.
+</code></pre></div>
+<p>당일 13시 <span class="nw">20분</span>에는 <span class="nw">7쪽</span> 「실시간 AI 성능 리더보드」가 옛 캡처로 남아 있는 것을 발견해, <span class="nw">12월 21일</span> 00시 <span class="nw">17분</span> 실측치(<code>1,448 · GPT-6.3 Astra (Max) 1,396 · Opus 5.5 1,378</code>) 캡처로 긴급 교체하고 ZIP 무결성(<code>testzip()</code>)까지 다시 통과시킨 뒤 송출했다.</p>
+<h2 id="현장-장애를-제품-체크리스트로-남긴다"><span class="num">05</span>현장 장애를 제품 체크리스트로 남긴다</h2>
+<p>어제 특강에서 얻은 교훈은 명확하다. 공공·금융 현장에서는 &ldquo;웹 공유가 될 것&rdquo;, &ldquo;네트워크가 빠를 것&rdquo;, &ldquo;청중이 약어를 알 것&rdquo;이라는 세 가지 가정이 언제든 깨진다. 한 번 현장에서 부딪힌 제약은 다음 강의 때 기억으로 챙기는 대신 <strong>배포 전 검증 체크리스트</strong>로 굳혀야 한다.</p>
+<ul>
+<li><strong>오프라인 단일 파일</strong>: 모든 핵심 시연은 내장 MP4와 라이브 캡처로 PPTX <span class="nw">1개</span> 파일(이번 기준 <span class="nw">66.3MB</span>) 안에 완결한다.</li>
+<li><strong>이중 접속 경로</strong>: 강사용 송출본과 별개로 청중이 외부망에서 바로 열 수 있는 정적 포털 URL·QR을 슬라이드와 채팅 공지에 동시에 둔다.</li>
+<li><strong><span class="nw">0바이트</span> 경계</strong>: 실습 도구는 서버 전송 없이 브라우저 로컬에서 돌아야 보안 설명과 현장 접속이 동시에 풀린다.</li>
+</ul>
+<p>화려한 라이브 데모는 네트워크가 멀쩡할 때만 빛난다. 14시 <span class="nw">44분</span>에 화면 공유가 꺼졌을 때 수업을 끝까지 살린 것은 미리 구워 둔 캡처 6장과 내장 영상 6편, 그리고 브라우저 안에서 <span class="nw">0바이트</span>로 돌아가는 포털이었다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li><a href="https://kofiu.archives.ai.kr/">FIU 생성형 AI 특강 강의 포털 (<code>kofiu.archives.ai.kr</code>)</a></li>
+<li><a href="https://github.com/changgi/kofiu-harness">kofiu-harness 오픈소스 저장소 (<code>changgi/kofiu-harness</code>)</a></li>
+<li><a href="https://qna.archives.ai.kr/">강의 Q&amp;A 실시간 웹 보드 (<code>qna.archives.ai.kr</code>)</a></li>
+<li><a href="https://changgi.archives.ai.kr/">송창기 포트폴리오 — FIU 특강 및 기록관리 아카이브</a></li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#실시간-웹-시연이-막힌-자리에서-오프라인-53장이-열렸다">실시간 웹 시연이 막힌 자리에서 오프라인 53장이 열렸다</a></li><li><a href="#하네스-실습-캡처-6장이-라이브-시연을-대신했다">하네스 실습 캡처 6장이 라이브 시연을 대신했다</a></li><li><a href="#외부망-포털과-0바이트-무전송-구조가-청중-실습을-열었다">외부망 포털과 0바이트 무전송 구조가 청중 실습을 열었다</a></li><li><a href="#발표-대본-56쪽과-약어-38종은-초보-눈높이를-고정하는-장치였다">발표 대본 56쪽과 약어 38종은 ‘초보 눈높이’를 고정하는 장치였다</a></li><li><a href="#현장-장애를-제품-체크리스트로-남긴다">현장 장애를 제품 체크리스트로 남긴다</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/fiu-offline-portal-fallback.html&text=강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/browser-dlp-zero-leak-guard.html"><span>이전 글</span><b>직원들이 ChatGPT에 데이터를 붙여넣기 전에, 브라우저 확장은 무엇을 어떻게 잡나</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>
