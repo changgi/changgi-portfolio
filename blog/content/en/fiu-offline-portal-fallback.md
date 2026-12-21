@@ -90,13 +90,13 @@ The most vulnerable part of any AI workshop is the live tool walkthrough. Tellin
 Between 12:38 and 12:39 KST on the day of the lecture, I opened `kofiu.archives.ai.kr/harness` and captured six real states: the landing screen, the six-agency batch analysis (52 rows to 23 alerts), R1–R13 rule evaluation with an STR draft, before-and-after zero-byte PII masking, and the five-mission auto-grader passing 5/5 with verification code `KOFIU-5M-KC6W-5OOU`. Those six images went straight into slides 43 through 48.
 
 <figure>
-<img src="/blog/assets/fiu-harness-home.png" alt="Live capture of the kofiu-harness landing screen embedded on slide 43">
-<figcaption>Slide 43: live capture of kofiu-harness taken at 12:38 KST on December 21 before the session started.</figcaption>
+<img src="/blog/assets/fiu-harness-home-en.png" alt="Live capture of the English kofiu-harness landing screen">
+<figcaption>English kofiu-harness landing screen showing 0.31s reconciliation across 6 institutions and 52 transactions.</figcaption>
 </figure>
 
 <figure>
-<img src="/blog/assets/fiu-harness-6agencies.png" alt="Six-agency Excel batch analysis showing 23 alerts from 52 rows embedded on slide 44">
-<figcaption>Slide 44: six-agency Excel batch analysis (52 rows to 23 alerts). Paired with an embedded 26-second MP4 walkthrough on slide 37, this replaced live screen sharing after 14:44 KST.</figcaption>
+<img src="/blog/assets/fiu-harness-6agencies-en.png" alt="English kofiu-harness five-mission hands-on section showing 52 rows to 23 alerts">
+<figcaption>English kofiu-harness five-mission hands-on section (52 transactions to 23 alerts, 0 bytes sent). Paired with embedded demos, this replaced live screen sharing after 14:44 KST.</figcaption>
 </figure>
 
 Because the 26-second harness walkthrough (slide 37) and 12-second fund-lifecycle animation (slide 40) lived inside `ppt/media/`, the presenter machine could play every step locally with zero outbound network dependency.

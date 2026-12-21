@@ -46,13 +46,13 @@ From there, one click chooses between two modes:
 - **Partial mask**: immediately redacts digits into `900101-1******` when round-trip restoration is unnecessary.
 
 <figure>
-<img src="/blog/assets/zero-leak-banner.png" alt="Zero-Leak AI Guard Shadow DOM banner rendered above an AI chat input box">
-<figcaption>Zero-Leak AI Guard v1.1.0 Shadow DOM banner above the prompt input. It displays detected counts and one-click Pseudonymize / Partial Mask controls locally.</figcaption>
+<img src="/blog/assets/zero-leak-polar-license-en.png" alt="Zero-Leak AI Guard Pro license key configuration in Polar.sh showing 3 activations and $4.99/mo or $29 lifetime plans">
+<figcaption>Zero-Leak AI Guard Pro license key configuration on Polar.sh (ZLAG prefix, 3-device limit, $4.99/mo monthly and $29 lifetime).</figcaption>
 </figure>
 
 <figure>
-<img src="/blog/assets/zero-leak-restore.png" alt="Zero-Leak AI Guard popup Restore tab converting pseudonym tokens back to original values">
-<figcaption>The popup Restore tab resolves pseudonym tokens in AI replies back to original values from volatile session memory.</figcaption>
+<img src="/blog/assets/zero-leak-polar-account-en.png" alt="Polar.sh account approval, Stripe payout connection, and identity verification status">
+<figcaption>Polar.sh organization review status (Account approved, Payout account connected, Identity verified) enabling live checkout.</figcaption>
 </figure>
 
 ## Thirteen built-in detectors and four Pro presets resolve overlap cleanly
