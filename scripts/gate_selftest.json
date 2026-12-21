@@ -15,12 +15,12 @@
     },
     {
       "id": "stale-credentials-total-in-index",
-      "why": "index.html 의 자격·수료 총계를 지난 값(3,574 → 3,502)으로 되돌리면(문서가 옛 수치를 현재 주장으로 남기는 회귀) 게이트가 0이 아닌 코드로 멈추는가",
+      "why": "index.html 의 자격·수료 총계를 지난 값(3,584 → 3,574)으로 되돌리면(문서가 옛 수치를 현재 주장으로 남기는 회귀) 게이트가 0이 아닌 코드로 멈추는가",
       "mutations": [
         {
           "file": "index.html",
-          "find": "3,574",
-          "replace": "3,502"
+          "find": "3,584",
+          "replace": "3,574"
         }
       ],
       "gate": "{py} scripts/verify_doc_sync.py --gate",

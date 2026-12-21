@@ -75,6 +75,13 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-22 — OpenAI Academy 8개 학습 경로 완주 · 배지 8종·Pathway 수료증 2종 · 수료·자격 3,584건 · 이력서 12.22판 (2026-12-22)
+
+- **OpenAI Academy 8개 학습 경로 완주** — 2026-12-21 22:59~12-22 00:46에 OpenAI API 경로 다섯(Scope AI Solutions · Evaluate AI Applications · Design and Build Agentic Systems · Build with Retrieval-Augmented Generation · Optimize AI Application Performance)과 Codex 경로 셋(Get Started with Codex · Extend Codex Workflows · Scale Codex Across Teams and Systems)을 모두 마쳐 과목 평가 80% 이상으로 통과했습니다. Accredible 배지 8종과 Pathway 수료증 2종(Build With AI - OpenAI API `204871119` · Build with AI - Codex `204870760`, 2026-12-21 발급 · 2027-06-21까지)이 발급됐고, 2026-12-22 공개 지갑 `https://oaiacademy.credential.net/profile/changgisong431401/wallet` 실측은 **11 Credentials · 1 Issuer**(기존 AI Foundations 포함)입니다.
+- **수료·자격 3,574 → 3,584건** — Microsoft Learn 3,541 + 여덟 기관 43(OpenAI Academy 1→11). `#credentials` 제목·리드·KPI·목록·JSON-LD, `gallery.html` 목록·푸터·분류 수(카드 64→66, 수료·자격 11→13)를 KO/EN 함께 맞췄습니다. OpenAI Academy 카드 두 장(`cred-openai-badges`·`cred-openai-pathways`, 갤러리 `g-cred-openai-badges`·`g-cred-openai-pathways`)을 더하고 지갑·수료증·배지 8종의 공개 검증 링크를 각각 적었습니다. 새 증빙 화면은 `assets/img/credentials/openai-academy-wallet*.webp`(1600·800w)와 `openai-academy-pathway*.webp`입니다.
+- **이력서·경력기술서 12.22판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·5쪽, 영문 1쪽·5쪽, `.doc` 2종을 다시 만들었습니다(자격 3,584건 · OpenAI Academy 11 · 2026.12.09–22 · 빌더 자기검사 네 벌 모두 문제 0). 20261221판은 옛 링크 호환용 사본으로 남겼고 `index.html` 내려받기 링크를 20261222로 바꿨습니다.
+- **검증** — `python3 scripts/verify_doc_sync.py --gate` **어긋남 0** · `python3 scripts/gate_selftest.py` **4/4** · `python3 scripts/test_gates_negative.py` **15항목 통과** · `python3 scripts/copy_gate.py --check` **14장 실패 0** · 배포 후 `https://changgi.archives.ai.kr` HTTP 200과 3,584·OpenAI Academy 신규 카드 표시 확인.
+
 ## 12-21 — FIU 전 직원 특강 완료(고유 참석 50명) · 이력서 12.21판 (2026-12-21)
 
 - **FIU 전 직원 특강 완료** — 금융정보분석원 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 특강을 2026-12-21 14:00–15:07에 진행했습니다(공문 기준 14:00–16:00 · 상시학습 2시간). 채팅 로그 입·퇴장 기록 기준 **고유 참석 50명**(청중 49명 · 강사 포함)이고, 퀴즈에는 11명이 응답해 제도운영과 정진구 님·심사분석1과 이현기 님이 스타벅스 충전식 카드 2만 원권을 받았습니다. 온나라 PC 영상회의 화면 공유가 되지 않아 오프라인 캡처 슬라이드와 포털 QR(kofiu.archives.ai.kr)로 전환했고, 16:00까지 포털 접속·시연을 상시학습으로 인정했습니다. 실제 송출 PPTX는 51장(오프라인 영상 재생 페이지 4장 포함), 오프라인 이미지 완결판은 53장(영상 6편 내장)입니다.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 verify_doc_sync.py 가 잡는다. 값은 실제로 확인한 것만 적고, 확인한 날(as_of)과 출처(source)를 같이 남긴다.",
   "scan": [
     "index.html",
@@ -169,10 +169,11 @@
       "id": "credentials-total",
       "project": "credentials",
       "label": "수료·자격 합계",
-      "value": "3,574",
-      "as_of": "2026-12-17",
-      "source": "MS Learn 배지 3,541 + 여덟 기관 33(OpenAI 1·Claude 1·Google 8·AWS 10·Kaggle 3·Hugging Face 4·IBM 2·Coursera 4)",
+      "value": "3,584",
+      "as_of": "2026-12-22",
+      "source": "MS Learn 배지 3,541 + 여덟 기관 43(OpenAI 11·Claude 1·Google 8·AWS 10·Kaggle 3·Hugging Face 4·IBM 2·Coursera 4) — OpenAI Academy 1→11(학습 경로 배지 8종 + Pathway 수료증 2종, 2026-12-22 oaiacademy.credential.net 지갑 11 Credentials 실측)",
       "stale": [
+        "3,574",
         "3,502",
         "3,151",
         "3,034",
@@ -181,7 +182,7 @@
         "삼천삼십사"
       ],
       "severity": "fail",
-      "why": "12-16판 3,502(MS 3,469+33) → 12-17 256차 3,574(MS 3,541+33)."
+      "why": "12-17 256차 3,574(MS 3,541+33) → 12-22 OpenAI Academy 학습 경로 배지 8종·Pathway 수료증 2종 발급으로 3,584(MS 3,541+43)."
     },
     {
       "id": "mslearn-badges",
