@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 20 Dec 2026 07:28:29 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:12:11 +0900</lastBuildDate>
+    <item>
+      <title>What Does a Publishing Gate Catch in an AI-Written Official Draft?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Public AX</category>
+      <description>An 819-character official draft seeded with AI phrasing and spelling errors produced 16 blocking S1 findings, 13 S2 and 5 S3 in the kofiu-harness publish gate. After 15 auto-fixes, three S1 findings remained: an unmatched bracket, a double passive and a missing space after a period. I ran the 89 proofreading rules, 12 AI-style rules, D01-D10 form checks and L01-L10 PDF layout checks on December 21.</description>
+    </item>
+    <item>
+      <title>When an Agent Writes Detection Rules, Who Verifies Them?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/agent-detection-rule-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/agent-detection-rule-gate.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>A Google Cloud blog post says its Detection Engineering agent can compress the testing and deployment lifecycle of a detection rule to under 30 minutes. Those are cited customer and IDC figures. NextSAST verifies rule changes with 325 rule definitions, 337 false-positive pair tests, 1,396 passing tests, four mutation self-checks, and a 5/5 doc-to-code gate.</description>
+    </item>
     <item>
       <title>Does the Company With the Most Data Still Win?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/data-moat-to-eval.html</link>

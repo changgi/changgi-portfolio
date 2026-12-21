@@ -196,6 +196,22 @@ CARDS = [
          title="Does the Company\nWith the Most Data\nStill Win?", size=68,
          sub="40,000 demos · DROID 350 h open · Cosmos 3 · evaluation remains",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="det-rule-gate-ko", lang="ko", kicker="탐지 규칙 · 보안 자동화 · 9분",
+         title="탐지 규칙을 에이전트가\n만들 때, 누가 검증하나", size=62,
+         sub="룰 325 · 오탐 회귀 337 · 전체 1,396 · 결함 주입 4/4",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="det-rule-gate-en", lang="en", kicker="Detection rules · Security automation · 9 min",
+         title="When an Agent Writes\nDetection Rules, Who Checks?", size=56,
+         sub="325 rules · 337 FP/TP pair tests · 1,396 tests · 4/4 mutations",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="ai-draft-gate-ko", lang="ko", kicker="공공 AX · 출판 게이트 · 8분",
+         title="AI가 쓴 공문서를\n출판처럼 점검하면", size=70,
+         sub="교정 89 + AI투 12 · 자동 수정 44 · D01~D10 · L01~L10",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="ai-draft-gate-en", lang="en", kicker="Public AX · Publishing gate · 8 min",
+         title="What Does a Publishing\nGate Catch in an AI Draft?", size=58,
+         sub="101 rules · 44 auto-fixes · D01–D10 · L01–L10",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

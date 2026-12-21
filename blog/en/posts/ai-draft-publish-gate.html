@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does a Publishing Gate Catch in an AI-Written Official Draft? — Records & Reasoning</title>
+<meta name="description" content="An 819-character official draft seeded with AI phrasing and spelling errors produced 16 blocking S1 findings, 13 S2 and 5 S3 in the kofiu-harness publish gate. After 15 auto-fixes, three S1 findings remained: an unmatched bracket, a double passive and a missing space after a period. I ran the 89 proofreading rules, 12 AI-style rules, D01-D10 form checks and L01-L10 PDF layout checks on December 21.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/ai-draft-publish-gate.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="What Does a Publishing Gate Catch in an AI-Written Official Draft?">
+<meta property="og:description" content="An 819-character official draft seeded with AI phrasing and spelling errors produced 16 blocking S1 findings, 13 S2 and 5 S3 in the kofiu-harness publish gate. After 15 auto-fixes, three S1 findings remained: an unmatched bracket, a double passive and a missing space after a period. I ran the 89 proofreading rules, 12 AI-style rules, D01-D10 form checks and L01-L10 PDF layout checks on December 21.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/ai-draft-gate-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:section" content="Public AX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Does a Publishing Gate Catch in an AI-Written Official Draft?">
+<meta name="twitter:description" content="An 819-character official draft seeded with AI phrasing and spelling errors produced 16 blocking S1 findings, 13 S2 and 5 S3 in the kofiu-harness publish gate. After 15 auto-fixes, three S1 findings remained: an unmatched bracket, a double passive and a missing space after a period. I ran the 89 proofreading rules, 12 AI-style rules, D01-D10 form checks and L01-L10 PDF layout checks on December 21.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/ai-draft-gate-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Does a Publishing Gate Catch in an AI-Written Official Draft?", "description": "An 819-character official draft seeded with AI phrasing and spelling errors produced 16 blocking S1 findings, 13 S2 and 5 S3 in the kofiu-harness publish gate. After 15 auto-fixes, three S1 findings remained: an unmatched bracket, a double passive and a missing space after a period. I ran the 89 proofreading rules, 12 AI-style rules, D01-D10 form checks and L01-L10 PDF layout checks on December 21.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html", "image": "https://changgi.archives.ai.kr/blog/og/ai-draft-gate-en.png", "keywords": "Public documents, AI writing style, Publishing gate, kofiu-harness, Layout", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/ai-draft-publish-gate.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Public AX</span>
+      </nav>
+      <h1>What Does a Publishing Gate Catch in an AI-Written Official Draft?</h1>
+      <p class="article__dek">In regulated and on-prem environments an AI draft fails in wording, form and layout. kofiu-harness doc_publish_gate.py v1.0.0 checks the manuscript, the rendered copy and the printed PDF, and records what the machine fixes and what a person still has to decide.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 21, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Public AX</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Public documents</span><span class="tagline">AI writing style</span><span class="tagline">Publishing gate</span><span class="tagline">kofiu-harness</span><span class="tagline">Layout</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">What does a deterministic publishing gate catch in an AI-written public or financial document draft?</p>
+      <p class="brief__ans">The 101-rule gate failed an 819-character draft at S1 16, S2 13, S3 5 and still had 3 S1 after 15 auto-fixes. Ten AI-style hits stay on the human list. A 5-page STR draft PDF passed L01 to L10.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Officials designing AI draft review steps in public agencies</li><li>Developers running internal report and memo generation pipelines</li><li>Technical reviewers weighing deterministic document gates</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#an-official-draft-breaks-three-times-manuscript-rendered-copy-printed-page"><span class="n">01</span><span>An official draft breaks three times: manuscript, rendered copy, printed page</span></a></li><li><a href="#the-101-rules-what-they-check-and-what-they-leave-alone"><span class="n">02</span><span>The 101 rules: what they check and what they leave alone</span></a></li><li><a href="#an-819-character-draft-with-deliberate-ai-tone-produced-16-s1-findings"><span class="n">03</span><span>An 819-character draft with deliberate AI tone produced 16 S1 findings</span></a></li><li><a href="#auto-fix-repaired-15-findings-and-left-3-for-a-human"><span class="n">04</span><span>Auto-fix repaired 15 findings and left 3 for a human</span></a></li><li><a href="#the-rendered-copy-breaks-on-encoding-and-form"><span class="n">05</span><span>The rendered copy breaks on encoding and form</span></a></li><li><a href="#the-printed-copy-is-measured-page-by-page"><span class="n">06</span><span>The printed copy is measured page by page</span></a></li><li><a href="#where-the-gate-sits-in-the-pipeline-and-in-the-browser"><span class="n">07</span><span>Where the gate sits in the pipeline and in the browser</span></a></li><li><a href="#what-the-deterministic-gate-refuses-to-decide"><span class="n">08</span><span>What the deterministic gate refuses to decide</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — Proofreading and AI style</li><li>L2 — Encoding and form checks</li><li>L3 — PDF layout and pipeline</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">I fed an 819-character AI-style official draft to the publish gate in kofiu-harness and got 16 blocking S1 findings. The gate checks the manuscript with 89 proofreading rules and 12 AI-style rules, the rendered copy with D01 to D10 form checks, and the printed PDF with L01 to L10 layout checks; I ran all three stages on December 21.</p>
+<p>In a regulated agency or an air-gapped network, an AI draft is now routine input. The open question is who checks that draft against a fixed standard. Asking a model to rewrite the text gives a different answer each time, so kofiu-harness splits generation from judgment and gives judgment to deterministic rules.</p>
+<h2 id="an-official-draft-breaks-three-times-manuscript-rendered-copy-printed-page"><span class="num">01</span>An official draft breaks three times: manuscript, rendered copy, printed page</h2>
+<p>A book publisher proofs the manuscript, checks the typeset proof, and inspects the printed copy. Official documents break at different layers. In the manuscript, spelling, spacing, loanword spelling and AI writing style fail. In the rendered copy, the UTF-8 BOM, leftover markdown, the approval line, the document number, A4 and margin declarations fail. In the printed PDF, page size, embedded fonts, page numbers, blank pages and text outside the page fail.</p>
+<p><code>scripts/doc_publish_gate.py</code> v1.0.0 handles all three layers. It came out of the book production gate <code>bookk-production-gate</code> and moved to public and financial security documents, a field-to-product path from publishing production into an agency document pipeline. It calls no external API and needs no model: the same input returns the same verdict on a local Python install. That matters in regulated and on-prem networks, and every finding carries a rule ID and a line number.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: the three stages of the kofiu-harness publish gate. The md manuscript stage runs 89 proofreading rules and 12 AI-style rules, 44 auto-fixes, 13 protected spans and P15-P17 table, bracket and spacing checks. The html and doc rendered stage runs D01-D10 encoding and form checks. The pdf stage runs L01-L10 layout checks. The bottom bar lists docs 17 files 66,805 characters S1 0, templates 4 files 2,579 characters S1 0, a 5-page STR draft passing L01-L10, 58 gate checks and 527 total checks.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Manuscript, rendered copy, printed copy: three passes with one standard</text>
+
+  <rect x="26" y="56" width="268" height="238" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="44" y="84" font-size="14" font-weight="700" fill="#0f172a">1. Manuscript (md)</text>
+  <text x="44" y="118" font-size="28" font-weight="700" fill="#b45309">101 rules</text>
+  <text x="44" y="142" font-size="11" fill="#475569">Proofreading 89 + AI style 12</text>
+  <text x="44" y="166" font-size="10.5" fill="#64748b">S1 50 · S2 37 · S3 14</text>
+  <text x="44" y="188" font-size="10.5" fill="#64748b">44 auto-fixes · 13 protected spans</text>
+  <text x="44" y="212" font-size="10.5" fill="#475569">E 11 · M 27 · S 16 · P 14</text>
+  <text x="44" y="230" font-size="10.5" fill="#475569">T 13 · R 6 · Q 2 · A 12</text>
+  <text x="44" y="248" font-size="10.5" fill="#64748b">P15-P17 tables, brackets, spaces</text>
+  <text x="44" y="274" font-size="10.5" fill="#64748b">fixed replacements and quotes only</text>
+
+  <rect x="316" y="56" width="268" height="238" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="334" y="84" font-size="14" font-weight="700" fill="#0f172a">2. Rendered (html, doc)</text>
+  <text x="334" y="118" font-size="28" font-weight="700" fill="#0f172a">D01-D10</text>
+  <text x="334" y="142" font-size="11" fill="#475569">Encoding and document form</text>
+  <text x="334" y="166" font-size="10.5" fill="#64748b">BOM · UTF-8 · U+FFFD · NFD</text>
+  <text x="334" y="186" font-size="10.5" fill="#64748b">Leftover markup · document title</text>
+  <text x="334" y="206" font-size="10.5" fill="#64748b">Approval line · doc number · date</text>
+  <text x="334" y="226" font-size="10.5" fill="#64748b">A4 declaration · print margins</text>
+  <text x="334" y="254" font-size="10.5" fill="#475569">md mode skips D01, D05, D09, D10</text>
+  <text x="334" y="272" font-size="10.5" fill="#475569">and rechecks them on the render</text>
+
+  <rect x="606" y="56" width="268" height="238" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="624" y="84" font-size="14" font-weight="700" fill="#0f172a">3. Printed (pdf)</text>
+  <text x="624" y="118" font-size="28" font-weight="700" fill="#0f172a">L01-L10</text>
+  <text x="624" y="142" font-size="11" fill="#475569">Layout measured page by page</text>
+  <text x="624" y="166" font-size="10.5" fill="#64748b">Pages · A4 ±2 mm · body margins</text>
+  <text x="624" y="186" font-size="10.5" fill="#64748b">Embedded fonts · minimum 7 pt</text>
+  <text x="624" y="206" font-size="10.5" fill="#64748b">Page numbers 80% · blank pages 10%</text>
+  <text x="624" y="226" font-size="10.5" fill="#64748b">Images 300 dpi · text off page</text>
+  <text x="624" y="246" font-size="10.5" fill="#64748b">Printed markup</text>
+  <text x="624" y="274" font-size="10.5" fill="#475569">Measured on the PDF with PyMuPDF</text>
+
+  <rect x="26" y="314" width="848" height="82" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="342" font-size="12.5" fill="#c9d5e1">Today: docs 17 files 66,805 chars S1 0 · templates 4 files 2,579 chars S1 0</text>
+  <text x="44" y="364" font-size="11.5" fill="#c9d5e1">5-page STR draft PDF passes L01-L10 · 58 gate checks · 527 checks in the full suite</text>
+  <text x="44" y="384" font-size="10.5" fill="#7d8da3">Measured 2026-12-21 KST on kofiu-harness commit 2fd3109</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The manuscript stage checks proofreading and AI style, the rendered copy checks encoding and form, and the printed PDF checks layout.</figcaption></figure>
+
+<h2 id="the-101-rules-what-they-check-and-what-they-leave-alone"><span class="num">02</span>The 101 rules: what they check and what they leave alone</h2>
+<p>Running <code>doc_publish_gate.py rules</code> prints 101 rules (89 proofreading, 12 AI style), 44 auto-fixes and 13 protected spans. Severity splits into S1 50, S2 37 and S3 14. The 89 proofreading rules are S1 50, S2 30 and S3 9; the 12 AI-style rules are S2 7 and S3 5. None of the AI-style rules is S1. A draft earns a FAIL verdict from the proofreading S1 rules and from form or layout failures. AI-style hits collect as S2 and S3 on the review list, and a person rewrites the sentence.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Rules</th>
+<th>What it checks</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E loanword spelling</td>
+<td style="text-align: right;">11</td>
+<td>Standard spelling and one form per document</td>
+<td>A common loanword misspelling corrected to the standard form</td>
+</tr>
+<tr>
+<td>M spelling</td>
+<td style="text-align: right;">27</td>
+<td>Frequent endings and words</td>
+<td>A wrong spelling corrected to the standard form</td>
+</tr>
+<tr>
+<td>S spacing</td>
+<td style="text-align: right;">16</td>
+<td>Dependent nouns and auxiliary verbs</td>
+<td>A noun and a particle separated according to the standard</td>
+</tr>
+<tr>
+<td>P punctuation</td>
+<td style="text-align: right;">14</td>
+<td>Periods, quotes, middle dots, stray tags</td>
+<td>Double period to ellipsis, space before punctuation, unmatched bracket</td>
+</tr>
+<tr>
+<td>T passive and translationese</td>
+<td style="text-align: right;">13</td>
+<td>Double passive and literal translations</td>
+<td>Double passive reduced to one, literal connectors rewritten</td>
+</tr>
+<tr>
+<td>R redundancy</td>
+<td style="text-align: right;">6</td>
+<td>Duplicated words</td>
+<td>Redundant hedge removed</td>
+</tr>
+<tr>
+<td>Q quote style</td>
+<td style="text-align: right;">2</td>
+<td>Straight quotes</td>
+<td>Straight double quotes to typographic quotes</td>
+</tr>
+<tr>
+<td>A AI style</td>
+<td style="text-align: right;">12</td>
+<td>Clichés, inflation, address, spoken endings</td>
+<td>Cliché openings, inflated adjectives, spoken endings in an official memo</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">101</td>
+<td>Proofreading 89 + AI style 12</td>
+<td>S1 50 · S2 37 · S3 14</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The 13 protected spans are masked to the same length before any rule runs and are never edited. They cover masking tokens for names and accounts, masked names and account numbers, pseudonym codes, statute citations, dates and times, acronyms such as STR and KoFIU, intentional spelling examples, URLs and code paths. A 306-character document built only from protected forms passed with S1 0, S2 0 and S3 0.</p>
+<h2 id="an-819-character-draft-with-deliberate-ai-tone-produced-16-s1-findings"><span class="num">03</span>An 819-character draft with deliberate AI tone produced 16 S1 findings</h2>
+<p>The test draft carries phrasings seen in AI-written memos: cliché openings, inflated adjectives, an address to the reader, spoken endings, mixed loanword spellings, spacing errors, a double passive, a straight quote and a double period. It also carries masking tokens, statute citations, dates, acronyms and URLs so the protected spans get tested too.</p>
+<p>The gate returned FAIL: S1 16, S2 13 and S3 5 in 819 characters. By group the 34 findings were AI style 10, spelling 5, punctuation 4, loanwords 4, spacing 4, passive and translationese 3, redundancy 3 and quote style 1. None of the protected forms, including the masked name, masked account, statute citation, date, acronym, pseudonym code and intentional spelling example, produced a finding.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Group in the draft</th>
+<th style="text-align: right;">Findings</th>
+<th style="text-align: right;">S1</th>
+<th style="text-align: right;">S2</th>
+<th style="text-align: right;">S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI style (A)</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Spelling (M)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Punctuation (P)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Loanwords (E)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Spacing (S)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Passive and translationese (T)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Redundancy (R)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Quote style (Q)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: the path of the 819-character draft. The draft is S1 16, S2 13 and S3 5, a FAIL. Auto-fix resolves 15 findings and leaves 815 characters with S1 3, S2 11 and S3 5. A person must fix an unmatched bracket (P17), a double passive (T02) and a missing space after a period (P12), and rewrite 10 AI-style hits. A bottom bar notes that 13 protected spans are never judged and a 306-character protected sample passes with S1 0.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">An 819-character draft: S1 16, 15 auto-fixes, three left for a person</text>
+
+  <rect x="26" y="56" width="250" height="220" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="44" y="84" font-size="13" font-weight="700" fill="#0f172a">1. Draft 819 chars (md)</text>
+  <text x="44" y="120" font-size="30" font-weight="700" fill="#dc2626">34 findings</text>
+  <text x="44" y="144" font-size="11" fill="#475569">S1 16 · S2 13 · S3 5</text>
+  <text x="44" y="170" font-size="10.5" fill="#64748b">AI style 10 (S2 5 · S3 5)</text>
+  <text x="44" y="190" font-size="10.5" fill="#64748b">Spelling 5 · loanwords 4</text>
+  <text x="44" y="210" font-size="10.5" fill="#64748b">Spacing 4 · punctuation 4</text>
+  <text x="44" y="230" font-size="10.5" fill="#64748b">Passive 3 · redundancy 3 · quotes 1</text>
+  <text x="44" y="256" font-size="10.5" fill="#475569">Verdict FAIL</text>
+
+  <text x="288" y="170" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+  <text x="286" y="190" font-size="10" fill="#64748b">fix</text>
+
+  <rect x="316" y="56" width="250" height="220" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="334" y="84" font-size="13" font-weight="700" fill="#0f172a">2. Auto-fix 15 findings</text>
+  <text x="334" y="120" font-size="30" font-weight="700" fill="#16a34a">815 chars</text>
+  <text x="334" y="144" font-size="11" fill="#475569">S1 16 to 3 · S2 13 to 11</text>
+  <text x="334" y="170" font-size="10.5" fill="#64748b">Spelling, loanwords, spacing fixed</text>
+  <text x="334" y="190" font-size="10.5" fill="#64748b">Double period to ellipsis</text>
+  <text x="334" y="210" font-size="10.5" fill="#64748b">Straight quotes to typographic quotes</text>
+  <text x="334" y="236" font-size="10.5" fill="#64748b">Fixed replacements and quotes only</text>
+  <text x="334" y="256" font-size="10.5" fill="#475569">Verdict FAIL</text>
+
+  <text x="578" y="170" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+  <text x="576" y="190" font-size="10" fill="#64748b">human</text>
+
+  <rect x="606" y="56" width="268" height="220" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="624" y="84" font-size="13" font-weight="700" fill="#0f172a">3. Left for a person</text>
+  <text x="624" y="120" font-size="30" font-weight="700" fill="#b45309">3 S1</text>
+  <text x="624" y="144" font-size="11" fill="#475569">Plus a review list</text>
+  <text x="624" y="170" font-size="10.5" fill="#64748b">P17 unmatched bracket</text>
+  <text x="624" y="190" font-size="10.5" fill="#64748b">T02 double passive</text>
+  <text x="624" y="210" font-size="10.5" fill="#64748b">P12 missing space after period</text>
+  <text x="624" y="236" font-size="10.5" fill="#64748b">10 AI-style hits need rewriting</text>
+  <text x="624" y="256" font-size="10.5" fill="#64748b">11 S2 items on the review list</text>
+
+  <rect x="26" y="296" width="848" height="84" rx="8" fill="#0d1117" stroke="#334155"/>
+  <text x="44" y="324" font-size="12" fill="#c9d5e1">13 protected spans are never judged: masking tokens, masked names and accounts, pseudonym codes, statute citations, dates, acronyms, URLs</text>
+  <text x="44" y="348" font-size="11.5" fill="#c9d5e1">A 306-character protected-only document passes with S1 0, S2 0, S3 0 (2026-12-21)</text>
+  <text x="44" y="368" font-size="10.5" fill="#7d8da3">Gate: kofiu-harness doc_publish_gate v1.0.0 · md mode</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. How the draft divides between auto-fix and a person. The three remaining S1 findings need a human to read the sentence.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-21/kofiu-gate-bad-en-1221.png" alt="Terminal capture: the 819-character AI-style draft run through the publish gate. Verdict FAIL, md, S1 16 S2 13 S3 5. Warnings D07 for a missing approval line and D08 for a missing doc number. S1 lines show P17 unmatched bracket, E01 to E06 loanword spellings, M01 M02 M05 M16 M20 spelling and ending fixes, P03 space before punctuation, P12 missing space after a period, S04 S10 S14 spacing, and T02 double passive. S2 and S3 lines show A01 A03 A04 A10 AI-style hits and more." width="820" height="612" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The actual gate output on the draft. Of the 16 S1 findings, 13 are spelling, loanwords, spacing, punctuation and passive voice; the 10 AI-style hits are S2 and S3.</figcaption></figure>
+
+<h2 id="auto-fix-repaired-15-findings-and-left-3-for-a-human"><span class="num">04</span>Auto-fix repaired 15 findings and left 3 for a human</h2>
+<p>The <code>fix</code> command applies only safe fixed replacements to a copy of the draft. On the same draft it repaired 15 findings, and the verdict stayed FAIL. S1 fell from 16 to 3 and S2 from 13 to 11. The loanword and spelling fixes, spacing fixes, the double period and the straight quotes were all corrected in one pass.</p>
+<p>The three remaining S1 findings resist mechanical replacement. An unmatched <code>(</code> needs a reader to decide where the sentence closes. The double passive must be judged against the sentence around it. A period glued to the next word (as in a clause running into the next sentence) marks a boundary a machine should not invent. The 10 AI-style findings are not auto-replaced either: turning an inflated adjective into a measured claim is a rewrite.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-21/kofiu-gate-fix-en-1221.png" alt="Terminal capture: publish gate auto-fix result. Auto-fixed 15 issues in one file. The recheck runs on 815 characters with S1 3, S2 11 and S3 5, still FAIL. The three S1 findings are P17 unmatched bracket, T02 double passive and P12 missing space after a period. Eleven S2 items, including 10 AI-style hits, stay on the list." width="820" height="258" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. The recheck after 15 auto-fixes. S1 dropped from 16 to 3, and the remaining three plus the AI-style list go to a person.</figcaption></figure>
+
+<h2 id="the-rendered-copy-breaks-on-encoding-and-form"><span class="num">05</span>The rendered copy breaks on encoding and form</h2>
+<p>A manuscript that passes can still fail after rendering. A <code>.doc</code> written without a BOM, with markdown bold or heading marks left in, no approval line and no A4 or margin declaration fails form checks. A 255-character sample I built that way returned D01 FAIL for a missing UTF-8 BOM, D05 FAIL for two leftover markdown marks, D07 FAIL for a missing approval line, and warnings on D06 title, D08 document number and date, D09 A4 and D10 margins. One inflated adjective inside it was caught as S2.</p>
+<p>In <code>.md</code> mode the same gate skips BOM, leftover markup, page size and margin checks as SKIP and looks again at the rendered copy. That is why <code>md_to_pdf.py</code> runs the gate three times in one execution: manuscript, rendered copy and printed PDF.</p>
+<p>Rerunning the gate on the repository corpus today, <code>docs/*.md</code> returned 17 files, 66,805 characters and S1 0, S2 0, S3 0, all PASS. <code>templates/*.md</code> returned 4 files, 2,579 characters and S1 0, S2 0, S3 0. Draft-stage warnings remain: in 8 of the 17 docs, D07 approval line 7 times, D08 document number and date 6 times and D06 title twice, plus D07 and D08 warnings in 2 of the 4 templates. An S1 count of zero does not mean the document is finished.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-21/kofiu-gate-layout-en-1221.png" alt="Terminal capture, top half: form check of the broken .doc sample returns FAIL, doc, S1 0 S2 1 S3 0, with D01 no UTF-8 BOM FAIL, D05 leftover markup 2 FAIL, D06 no document title WARN, D07 no approval line FAIL, D08 missing doc number and date WARN, D09 no A4 declaration WARN and D10 no margin declaration WARN. Bottom half: layout check of the 5-page STR draft PDF passes L01 5 pages, L02 210.2 by 297.3 mm, L03 narrowest margin 15.1 mm, L04 1 font embedded, L05 7 pt or larger, L06 page numbers 5 of 5, L07 empty pages 0, L08 images 300 dpi or higher, L09 no text outside page bounds, L10 no printed markup." width="820" height="508" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 5. Top: a broken .doc sample fails form checks. Bottom: the 5-page STR draft PDF passes every layout check in the same gate.</figcaption></figure>
+
+<h2 id="the-printed-copy-is-measured-page-by-page"><span class="num">06</span>The printed copy is measured page by page</h2>
+<p>Layout checks read the real PDF. <code>md_to_pdf.py</code> rendered the STR analysis draft into a 5-page, 57,140-byte, 5,626-character PDF, and the gate passed the printed copy with S1 0, S2 0, S3 0. The page measured 210.2 by 297.3 mm, inside A4 plus or minus 2 mm. Body margins were 17.5 mm top, 20.4 mm bottom, 15.1 mm left and 16.7 mm right, with the narrowest at 15.1 mm. One font family was fully embedded, the smallest text was 7 pt or larger, bottom page numbers appeared on 5 of 5 pages, and there were 0 empty pages. Images were <span class="nw">300 dpi</span> or higher, with no text outside the page bounds and no printed markup. L01 through L10 all passed.</p>
+<p>The gate itself is guarded by 58 checks in <code>tests/test_doc_publish_gate.py</code>, organized into eight sections: rule composition, proofreading detection, auto-fix, form, rendered-copy edits, PDF layout, browser gate wiring and automatic runs after generation. The script form of that test passed all 58 checks. The full kofiu-harness suite passed 46+41+37+32+121+46+26+47+17+14+58+42 = 527 checks. In the same run, analyzing 50,000 synthetic transactions produced 6,149 alerts in 3.12 seconds.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="../../assets/2026-12-21/kofiu-gate-docs-en-1221.png" alt="Terminal capture: kofiu-harness publish gate rule summary and repository check. 101 rules (proofreading 89, AI style 12), 44 auto-fixes, 13 protected spans, severity S1 50 S2 37 S3 14, proofreading 50 30 9 and AI style 0 7 5. docs 17 files 66,805 chars S1 0 S2 0 S3 0 PASS with WARN in 8 files (D07 7, D08 6, D06 2). templates 4 files 2,579 chars S1 0 PASS. Publish gate 58 checks passed, full suite 527 checks passed." width="820" height="321" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 6. Rule composition, the repository-wide check, and the actual output of 58 gate checks and 527 checks in the full suite.</figcaption></figure>
+
+<h2 id="where-the-gate-sits-in-the-pipeline-and-in-the-browser"><span class="num">07</span>Where the gate sits in the pipeline and in the browser</h2>
+<p>The gate is wired into the scripts that generate documents. <code>draft_str_report.py</code> runs safe fixes and adds the approval line and date right after building an STR draft, then writes a JSON report. <code>run_full_audit.py</code> checks the summary report, the STR draft and the HTML report, and writes <code>out/full_audit/publish_gate.json</code> plus a gate table on page 9 of the summary. <code>md_to_pdf.py</code> checks manuscript, rendered copy and printed copy in one run, and <code>verify_str_review.py</code> confirms that the <code>.doc</code> produced by the review-letter generator carries a passing gate line. Four <code>.doc</code> generators for plans, masked-data confirmations, completion certificates and STR opinions also run the gate and stamp a line and a badge at the end of the document.</p>
+<p>On the browser side, <code>publish-gate.js</code> carries the same rules into the <code>.doc</code> generators that build files in the page. It checks proofreading and form just before saving, edits only text spans and leaves tags, attributes and style blocks untouched. Today the browser-gate test section was skipped because the lecture site source was not present, and the remaining 58 checks passed.</p>
+<h2 id="what-the-deterministic-gate-refuses-to-decide"><span class="num">08</span>What the deterministic gate refuses to decide</h2>
+<p>The gate does not fix meaning or facts. It looks at spelling and sentences, encoding and form, and layout. Whether a number is right and has a source belongs to a separate check (<code>dual-source-scan</code>, <code>fact-label</code>). It does not make design judgments either; margins, fonts and page numbers are the things a machine can measure. It does not draw diagrams and converts mermaid blocks into tables and link lists for print.</p>
+<p>Auto-fix covers 44 fixed replacements and quote style only. S2 and S3 items that need context stay on a list for a person. The 12 AI-style rules are S2 and S3 for the same reason: an automatic rewrite can look similar while changing the meaning. What the gate offers is a rule ID and a line number for every place a reader should look again.</p>
+<aside class="callout">
+<div class="callout__label">Sources and links</div>
+<ul>
+<li>kofiu-harness public portal — https://kofiu.archives.ai.kr/harness/</li>
+<li>Rule document <code>docs/PUBLISH_GATE.md</code> in the private kofiu-harness repository, commit <code>2fd3109</code></li>
+<li>Earlier post, December 18: &ldquo;Seven Places Where &lsquo;Can I Put This in an AI?&rsquo; Gets Answered&rdquo; — https://changgi.archives.ai.kr/blog/en/posts/seven-tools-field-guide.html</li>
+<li>Earlier post, December 15: &ldquo;What Separates Someone Who Uses AI From Someone You Can Hand a Verdict?&rdquo; — https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html</li>
+</ul>
+<p>The kofiu-harness repository is private. I also read the public portal and the first corpus pass recorded in the December 17 summary (docs 16 files S1 5, S2 58 to S1 0, S2 0; templates 4 files S1 0, S2 3 to S1 0, S2 0). Today&rsquo;s figures come from commands run on December 21, 2026 at commit <code>2fd3109</code>.</p>
+</aside>
+<p><em>Figures in this piece were measured on December 21, 2026 KST by running kofiu-harness <code>doc_publish_gate.py</code> v1.0.0, <code>md_to_pdf.py</code> and <code>run_all_tests.py</code>. The draft sample and the <code>.doc</code> sample were created for this run in a scratch folder outside the repository.</em></p>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#an-official-draft-breaks-three-times-manuscript-rendered-copy-printed-page">An official draft breaks three times: manuscript, rendered copy, printed page</a></li><li><a href="#the-101-rules-what-they-check-and-what-they-leave-alone">The 101 rules: what they check and what they leave alone</a></li><li><a href="#an-819-character-draft-with-deliberate-ai-tone-produced-16-s1-findings">An 819-character draft with deliberate AI tone produced 16 S1 findings</a></li><li><a href="#auto-fix-repaired-15-findings-and-left-3-for-a-human">Auto-fix repaired 15 findings and left 3 for a human</a></li><li><a href="#the-rendered-copy-breaks-on-encoding-and-form">The rendered copy breaks on encoding and form</a></li><li><a href="#the-printed-copy-is-measured-page-by-page">The printed copy is measured page by page</a></li><li><a href="#where-the-gate-sits-in-the-pipeline-and-in-the-browser">Where the gate sits in the pipeline and in the browser</a></li><li><a href="#what-the-deterministic-gate-refuses-to-decide">What the deterministic gate refuses to decide</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html&text=What Does a Publishing Gate Catch in an AI-Written Official Draft?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/agent-detection-rule-gate.html"><span>Previous</span><b>When an Agent Writes Detection Rules, Who Verifies Them?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

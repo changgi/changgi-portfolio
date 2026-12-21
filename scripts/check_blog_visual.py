@@ -46,6 +46,8 @@ PAGES = [
     ("ko-agentgates", "/blog/posts/agent-gates-88-tests.html"),
     ("ko-astranomy", "/blog/posts/astranomy-harness-numbers.html"),
     ("ko-moat", "/blog/posts/data-moat-to-eval.html"),
+    ("ko-detrule", "/blog/posts/agent-detection-rule-gate.html"),
+    ("ko-aidraft", "/blog/posts/ai-draft-publish-gate.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -68,6 +70,8 @@ PAGES = [
     ("en-agentgates", "/blog/en/posts/agent-gates-88-tests.html"),
     ("en-astranomy", "/blog/en/posts/astranomy-harness-numbers.html"),
     ("en-moat", "/blog/en/posts/data-moat-to-eval.html"),
+    ("en-detrule", "/blog/en/posts/agent-detection-rule-gate.html"),
+    ("en-aidraft", "/blog/en/posts/ai-draft-publish-gate.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

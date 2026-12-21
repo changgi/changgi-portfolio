@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 20 Dec 2026 07:28:29 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:12:11 +0900</lastBuildDate>
+    <item>
+      <title>AI가 쓴 공문서를 출판처럼 점검하면 무엇이 걸리나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/ai-draft-publish-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/ai-draft-publish-gate.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공 AX</category>
+      <description>AI 티와 맞춤법 위반을 일부러 넣은 819자 공문 초안을 kofiu-harness 발행 게이트에 넣었더니 S1 16건·S2 13건·S3 5건이 걸렸다. 자동 수정 15건 뒤에도 짝 안 맞는 괄호·이중 피동·마침표 띄어쓰기 3건이 남았다. 교정·교열 89규칙과 AI투 12규칙, 서식 D01~D10, 조판 L01~L10을 12월 21일 직접 실행해 확인했다.</description>
+    </item>
+    <item>
+      <title>탐지 규칙을 에이전트가 만들 때, 누가 그 규칙을 검증하는가</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/agent-detection-rule-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/agent-detection-rule-gate.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>Google Cloud 블로그는 Detection Engineering 에이전트가 탐지 규칙 생성을 자동화해 테스트·배포 수명주기를 30분 미만으로 압축할 수 있다고 적었다. 그 숫자는 Google Cloud가 인용한 고객·IDC 사례다. 우리 NextSAST는 룰 정의 325개, 오탐 회귀 시험 337건, 전체 시험 1,396건, 결함 주입 자기시험 4/4, 문서–코드 동기화 5/5로 규칙 변경을 CI에서 막는다.</description>
+    </item>
     <item>
       <title>데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/data-moat-to-eval.html</link>
