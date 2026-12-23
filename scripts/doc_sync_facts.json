@@ -14,6 +14,7 @@
     "zero-leak/index.html",
     "hub/index.html",
     "toolkit/index.html",
+    "report.html",
     "README.md",
     "blog/**/*.html"
   ],
@@ -34,6 +35,7 @@
   },
   "history_files": {
     "retro-2026.html": "2026년 회고 — 달마다 그때 확인한 값을 적은 기록",
+    "report.html": "활동 보고 타임라인 — 날짜마다 그날 확인한 값을 적은 기록(이후 갱신된 값은 그날의 기록으로 둔다)",
     "blog/mvp-tracker.html": "MVP 기여 트래커 — 버전(v1.x)·날짜별 기여 기록이라 지난 값을 고치면 이력이 거짓이 된다",
     "blog/en/mvp-tracker.html": "MVP 기여 트래커 — 버전(v1.x)·날짜별 기여 기록이라 지난 값을 고치면 이력이 거짓이 된다",
     "blog/posts/**": "발행된 글 — 발행일 시점의 값을 그대로 둔다(고쳐 쓰면 기사가 거짓이 된다)",

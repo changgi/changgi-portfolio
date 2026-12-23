@@ -1,0 +1,142 @@
+/* ─────────────────────────────────────────────────────────────
+   활동 보고 타임라인 (report.html) — 2026-12-24
+   날짜 카드 + 활동 목록 + 하단 날짜 레일 · 전시장 토큰(exhibit.css) 재사용
+   KO/EN 표시 전환 · 다크/라이트 · 외부 CDN 0 · 44px 터치
+   ───────────────────────────────────────────────────────────── */
+
+body{padding-bottom:84px}
+
+/* ── 히어로 ─────────────────────────────────────────── */
+.rp-hero{padding:clamp(34px,4.6vw,64px) 0 clamp(16px,2vw,26px)}
+.rp-eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 10.5px/1 var(--mono);
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rp-eyebrow i{width:26px;height:1px;background:var(--gold);display:block}
+.rp-hero h1{margin-top:14px;font:700 clamp(30px,4.4vw,52px)/1.1 var(--serif);letter-spacing:-.03em;word-break:keep-all}
+.rp-hero h1 em{font-style:normal;color:var(--gold)}
+.rp-lede{margin-top:14px;max-width:760px;font-size:clamp(14.5px,1.05vw,16px);line-height:1.8;color:var(--ink2)}
+.rp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line2);
+  border:1px solid var(--line2);margin-top:clamp(18px,2.4vw,28px)}
+.rp-facts>div{background:var(--bg);padding:12px 15px 13px}
+.rp-facts b{display:block;font:600 clamp(19px,2.1vw,26px)/1.1 var(--serif);color:var(--gold)}
+.rp-facts span{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.rp-note{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+
+/* ── 무대(날짜 카드 + 목록) ─────────────────────────── */
+.rp-main{padding:clamp(10px,1.4vw,18px) 0 clamp(26px,4vw,52px)}
+.rp-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:start;gap:clamp(4px,1.4vw,18px)}
+.rp-days{min-width:0;background:linear-gradient(180deg,#1d1916 0%,#15120f 100%);
+  border:1px solid var(--line);border-radius:3px;padding:clamp(18px,2.6vw,40px)}
+html[data-theme="light"] .rp-days{background:linear-gradient(180deg,#fffdf8 0%,#f7f1e4 100%)}
+
+.rp-day{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:clamp(18px,3vw,46px);align-items:start}
+.rp-day[hidden]{display:none}
+
+/* 날짜 카드 */
+.rp-card{position:sticky;top:88px;align-self:start;border:1px solid var(--gold);border-radius:2px;
+  padding:clamp(16px,2.2vw,24px) clamp(14px,1.8vw,20px);background:transparent}
+.rp-card-date{display:flex;flex-direction:column;align-items:center;margin:0}
+.rp-card-md{font:700 clamp(38px,5vw,60px)/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.rp-card-wd{margin-top:10px;padding-top:10px;width:100%;text-align:center;border-top:1px solid var(--line);
+  font:500 12px/1.3 var(--mono);letter-spacing:.2em;color:var(--gold)}
+html[data-lang="en"] .rp-card-wd{letter-spacing:.12em;text-transform:uppercase}
+.rp-card-sum{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);
+  font-size:13px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+
+/* 활동 목록 */
+.rp-list{list-style:none;margin:0;padding:0;min-width:0}
+.rp-item{padding:clamp(16px,2vw,22px) 0;border-top:1px solid var(--line2)}
+.rp-item:first-child{border-top:0;padding-top:0}
+.rp-item:last-child{padding-bottom:0}
+.rp-area{margin:0;font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rp-title{margin:6px 0 7px;font:600 clamp(18px,1.7vw,22px)/1.42 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.rp-desc{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink2);max-width:66ch}
+.rp-fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:9px 0 0;
+  font:500 12.5px/1.5 var(--mono);letter-spacing:0;color:var(--gold)}
+.rp-fig-k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line2);padding:2px 6px;border-radius:2px}
+
+/* 동작 — 업무보고(↓ ▤) | 보도자료(링크) */
+.rp-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.rp-pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rp-pair-name{display:inline-flex;align-items:center;min-height:44px;padding-right:9px;margin-right:2px;
+  border-right:1px solid var(--line2);font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--ink2);white-space:nowrap}
+.rp-ic{display:grid;place-items:center;width:44px;height:44px;flex:none;
+  border:1px solid var(--line);border-radius:2px;color:var(--ink2);
+  transition:border-color .22s var(--ease),color .22s var(--ease),background-color .22s var(--ease)}
+.rp-ic svg,.rp-lnk svg,.rp-arrow svg,.rp-rail-arrow svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rp-ic:hover,.rp-ic:focus-visible{border-color:var(--gold);color:var(--gold)}
+.rp-lnk{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;
+  border:1px solid var(--line);border-radius:2px;font-size:13px;line-height:1.25;color:var(--ink2);
+  transition:border-color .22s var(--ease),color .22s var(--ease)}
+.rp-lnk svg{flex:none;opacity:.8}
+.rp-lnk:hover,.rp-lnk:focus-visible{border-color:var(--gold);color:var(--gold)}
+
+/* 좌우 화살표 */
+.rp-arrow{position:sticky;top:calc(50vh - 22px);width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;color:var(--ink2);background:var(--bg);
+  transition:border-color .22s var(--ease),color .22s var(--ease)}
+.rp-arrow:hover,.rp-arrow:focus-visible{border-color:var(--gold);color:var(--gold)}
+
+.rp-keys{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+
+/* ── 하단 날짜 레일 ─────────────────────────────────── */
+.rp-rail{position:fixed;left:0;right:0;bottom:0;z-index:70;
+  background:rgba(17,14,12,.95);border-top:1px solid var(--line);
+  backdrop-filter:blur(10px) saturate(120%)}
+html[data-theme="light"] .rp-rail{background:rgba(251,247,238,.97)}
+.rp-rail-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:4px;
+  padding:0 clamp(6px,1.6vw,20px)}
+.rp-rail-arrow{width:44px;height:56px;flex:none;display:grid;place-items:center;color:var(--ink2);
+  border-radius:2px}
+.rp-rail-arrow:hover,.rp-rail-arrow:focus-visible{color:var(--gold)}
+.rp-rail-list{display:flex;flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;
+  scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rp-rail-list::-webkit-scrollbar{display:none}
+.rp-rail-list li{flex:0 0 auto;scroll-snap-align:center}
+.rp-rail-day{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:72px;min-height:56px;padding:5px 10px 4px;
+  border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap;
+  transition:color .2s var(--ease),border-color .2s var(--ease)}
+.rp-rail-day b{font:600 14px/1.2 var(--mono);letter-spacing:.04em}
+.rp-rail-day span{font-size:11px;line-height:1.2;margin-top:3px;color:var(--muted)}
+.rp-rail-day:hover,.rp-rail-day:focus-visible{color:var(--gold)}
+.rp-rail-day[aria-current="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+.rp-rail-day[aria-current="true"] b{color:var(--gold)}
+.rp-rail-day[aria-current="true"] span{color:var(--gold)}
+
+/* ── 반응형 ─────────────────────────────────────────── */
+@media (max-width:960px){
+  .rp-stage{grid-template-columns:minmax(0,1fr)}
+  .rp-arrow{display:none}
+  .rp-day{grid-template-columns:1fr;gap:16px}
+  .rp-card{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center}
+  .rp-card-date{align-items:flex-start;text-align:left}
+  .rp-card-md{font-size:clamp(32px,7vw,44px)}
+  .rp-card-wd{margin-top:4px;padding-top:6px;text-align:left;border-top:0;width:auto;font-size:11px}
+  .rp-card-sum{margin-top:0;padding-top:0;border-top:0;grid-column:2;grid-row:1}
+}
+@media (max-width:640px){
+  .rp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-days{padding:16px 14px}
+  .rp-card{grid-template-columns:1fr;gap:10px}
+  .rp-card-sum{grid-column:1;grid-row:auto;padding-top:10px;border-top:1px solid var(--line2)}
+  .rp-desc{font-size:14px}
+  .rp-act{gap:8px 10px}
+  .rp-pair-links .rp-pair-name{border-right:0;padding-right:2px;margin-right:0;min-height:0}
+  .rp-rail-day{min-width:62px}
+  body{padding-bottom:80px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rp-ic,.rp-lnk,.rp-arrow,.rp-rail-day{transition:none}
+}
+
+/* 인쇄 — 레일·화살표를 감추고 모든 날짜를 그대로 편다 */
+@media print{
+  .rp-rail,.rp-arrow,.rp-keys,.skip{display:none!important}
+  body{padding-bottom:0}
+  .rp-day{display:grid!important;break-inside:avoid-page}
+  .rp-day[hidden]{display:grid!important}
+  .rp-days{background:#fff;border:0;padding:0}
+  .rp-card{position:static}
+}

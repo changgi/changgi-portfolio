@@ -1,0 +1,1507 @@
+{
+  "updated": "2026-12-24",
+  "site": "https://changgi.archives.ai.kr",
+  "page": "report.html",
+  "title": {
+    "ko": "활동 보고 타임라인",
+    "en": "Activity report timeline"
+  },
+  "lede": {
+    "ko": "2026년 12월의 하루하루를 날짜별로 정리했습니다. 날짜를 넘기면 그날의 활동 영역, 성과 지표, 업무보고 PDF와 공개 링크가 바뀝니다.",
+    "en": "Every day of December 2026, one date at a time. Move the date and the day’s areas, figures, report PDFs and public links change with it."
+  },
+  "note": {
+    "ko": "수치는 각 날짜에 공개된 사이트·기록에서 확인되는 것만 적었습니다. 이후 갱신된 값은 그날의 기록으로 남깁니다.",
+    "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
+  },
+  "days": [
+    {
+      "date": "2026-12-23",
+      "md": "12.23",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "NextSAST v7.3.0 토너먼트·가속 · MCP 3종 토큰 −86.1% · 새 책 3권(저서 13종 20권 2,102쪽) · Track B 270곡 · 기술글 3편",
+        "en": "NextSAST v7.3.0 tournament and speed-up · 86.1% fewer tokens across three MCP servers · three new books (13 titles, 20 volumes, 2,102 pp.) · 270 Track B songs · three posts"
+      },
+      "items": [
+        {
+          "slug": "books",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "새 책 3권 — 저서 13종 20권 2,102쪽",
+            "en": "Three new books — 13 titles, 20 volumes, 2,102 pages"
+          },
+          "desc": {
+            "ko": "『숫자로 증명하는 성능 최적화』(국문 82쪽)와 영문 짝 Measuring & Scaling AI Agents and MCP Servers, Ship Your Extension to Chrome, Edge & Firefox(72쪽)를 더했습니다. Ship Your Extension 페이퍼백은 12.23 13:22 KST에 출간됐습니다.",
+            "en": "Added 『숫자로 증명하는 성능 최적화』 (Korean, 82 pp.) with its English pair Measuring & Scaling AI Agents and MCP Servers, and Ship Your Extension to Chrome, Edge & Firefox (72 pp.). The paperback went live at 13:22 KST on 23 December."
+          },
+          "figure": {"ko": "13종 20권 2,102쪽 · ISBN 979-8-1559-4021-0", "en": "13 titles · 20 volumes · 2,102 pp."},
+          "metrics": [
+            {"ko": "저서 11종 17권 1,866쪽 → 13종 20권 2,102쪽 (더한 세 권 236쪽)", "en": "11 titles, 17 volumes, 1,866 pp. → 13 titles, 20 volumes, 2,102 pp. (three volumes, 236 pp. added)"},
+            {"ko": "『숫자로 증명하는 성능 최적화』 국문 A5 82쪽 · 부크크 전자책 742553 심사요청 · 10,900원", "en": "숫자로 증명하는 성능 최적화 — Korean, A5, 82 pp., Bookkku e-book 742553 in review, KRW 10,900"},
+            {"ko": "Measuring & Scaling AI Agents and MCP Servers — 영문 82쪽 · KDP Paperback 8R10B5DTJYJ · ISBN 979-8-1559-8367-5 · $12.99 · Kindle 2027-01-03 09:10 예약", "en": "Measuring & Scaling AI Agents and MCP Servers — English, 82 pp., KDP Paperback 8R10B5DTJYJ, ISBN 979-8-1559-8367-5, $12.99, Kindle pre-order 3 Jan 2027 09:10"},
+            {"ko": "Ship Your Extension to Chrome, Edge & Firefox(국문 『크롬·엣지·파이어폭스 스토어에 내 확장 등록하기』) — 영문 72쪽 · ISBN 979-8-1559-4021-0 · $8.99 · 12.23 13:22 KST 출간", "en": "Ship Your Extension to Chrome, Edge & Firefox — English, 72 pp., ISBN 979-8-1559-4021-0, $8.99, published 23 Dec 13:22 KST"}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html"},
+            {"label": {"ko": "저서 특별전", "en": "Book exhibition"}, "url": "books-exhibition.html"}
+          ]
+        },
+        {
+          "slug": "nextsast",
+          "area": {"ko": "개발·보안", "en": "Engineering & security"},
+          "title": {
+            "ko": "NextSAST v7.3.0 — 후보 토너먼트 자동 채택과 가속",
+            "en": "NextSAST v7.3.0 — automatic candidate tournament and speed-up"
+          },
+          "desc": {
+            "ko": "골든 코퍼스 26항목(TP 14·FP 12)에서 오탐 12→0을 낸 후보 precision-boundaries를 토너먼트가 자동 채택(점수 0.688448)해 반영했습니다. 파일 샤딩 패치로 5,000파일이 64.02초 → 49.43초(단일) · 14.15초(4워커, 3.49×)로 줄었습니다.",
+            "en": "A tournament runner picked the candidate precision-boundaries automatically — 12 false positives down to 0 on the 26-item golden corpus (score 0.688448) — and merged it. File sharding then cut 5,000 files from 64.02 s to 49.43 s on one worker and 14.15 s on four (3.49×)."
+          },
+          "figure": {"ko": "pytest 1,579 · 5,000파일 14.15초(4워커) · 3.49×", "en": "pytest 1,579 · 5,000 files in 14.15 s · 3.49×"},
+          "metrics": [
+            {"ko": "토너먼트 자동 채택 — 점수 0.688448 · 오탐 12→0 · 자기탐지 0 (커밋 ecf5761, CI success 51240318171)", "en": "Tournament auto-pick — score 0.688448, false positives 12→0, self-detection 0 (commit ecf5761, CI success 51240318171)"},
+            {"ko": "가속 — --workers 파일 샤딩 · 5,000파일 64.02초 → 49.43초(단일) · 14.15초(4워커, 3.49×) · 골든 코퍼스 −51.5%", "en": "Speed-up — --workers file sharding, 5,000 files 64.02 s → 49.43 s (single), 14.15 s (4 workers, 3.49×), golden corpus −51.5%"},
+            {"ko": "pytest 1,579 통과 (12.17 1,310 → 1,579)", "en": "pytest 1,579 passed (1,310 on 17 Dec → 1,579)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/nextsast-scan-speedup.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7541373484640194560/"},
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi/nextsast"}
+          ]
+        },
+        {
+          "slug": "mcp",
+          "area": {"ko": "MCP·도구", "en": "MCP & tools"},
+          "title": {
+            "ko": "MCP 3종에 Tool Search 적용 — 도구 목록·대표 응답 토큰 −86.1%",
+            "en": "Tool Search across three MCP servers — 86.1% fewer tokens"
+          },
+          "desc": {
+            "ko": "archive-bm-tools(13→14도구)·archive-tools(16→17도구)·korea-archive-mcp(20도구)에 Tool Search와 summary_only를 적용했습니다. tiktoken cl100k_base 실측 도구 목록·대표 응답 합계가 66,376 → 9,254 토큰. ai-dev-toolkit은 v3.76.0(스킬 70종)이 됐습니다.",
+            "en": "Applied Tool Search and summary_only to archive-bm-tools (13→14 tools), archive-tools (16→17) and korea-archive-mcp (20). Measured with tiktoken cl100k_base, the tool list plus a typical response fell from 66,376 to 9,254 tokens. ai-dev-toolkit reached v3.76.0 (70 skills)."
+          },
+          "figure": {"ko": "66,376 → 9,254 토큰 (−86.1%)", "en": "66,376 → 9,254 tokens (−86.1%)"},
+          "metrics": [
+            {"ko": "ai-dev-toolkit v3.76.0 — 스킬 70종 · Tool Search 스킬 3종 추가", "en": "ai-dev-toolkit v3.76.0 — 70 skills, three Tool Search skills added"},
+            {"ko": "도구 수 — archive-tools 16→17 · archive-bm-tools 13→14 · korea-archive-mcp 20도구", "en": "Tool counts — archive-tools 16→17, archive-bm-tools 13→14, korea-archive-mcp 20"},
+            {"ko": "tiktoken cl100k_base 실측 — 도구 목록·대표 응답 합계 66,376 → 9,254 토큰 (−86.1%)", "en": "tiktoken cl100k_base — tool list plus representative response 66,376 → 9,254 tokens (−86.1%)"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"},
+            {"label": {"ko": "GitHub archive-bm-tools", "en": "GitHub archive-bm-tools"}, "url": "https://github.com/changgi/archive-bm-tools"},
+            {"label": {"ko": "GitHub korea-archive-mcp", "en": "GitHub korea-archive-mcp"}, "url": "https://github.com/changgi/korea-archive-mcp"}
+          ]
+        },
+        {
+          "slug": "track-b",
+          "area": {"ko": "음악·저작권", "en": "Music & rights"},
+          "title": {
+            "ko": "음저협 AI 음악 신탁 대응 — Track B 27편 270곡 작곡 키트",
+            "en": "Preparing for the AI music trust — a 27-episode, 270-song Track B kit"
+          },
+          "desc": {
+            "ko": "2027-01-04 시행을 앞둔 한국음악저작권협회 AI 음악 신탁에 맞춰, 블로그 원작 27편에서 편당 10곡씩 270곡의 가사·리드시트·빈 멜로디 MIDI·반주 가이드 MR·작곡 로그를 만들었습니다. 봉인 검증 270/270, 전 편 키트 검사 ok.",
+            "en": "Ahead of the Korea Music Copyright Association’s AI music trust starting 4 January 2027, built a kit for 270 songs — ten per episode across 27 original blog episodes: lyrics, lead-sheet PDF and PNG, blank-melody MIDI, backing guide MR and a composition log. Seal verification 270/270, every kit check ok."
+          },
+          "figure": {"ko": "270곡 · 27편 · 1,701파일 9.97GB", "en": "270 songs · 27 episodes · 1,701 files, 9.97 GB"},
+          "metrics": [
+            {"ko": "블로그 원작 27편 × 편당 10곡 = 270곡 가사 구조화", "en": "27 original blog episodes × 10 songs = 270 structured lyrics"},
+            {"ko": "봉인 검증 270/270 · verify_track_b_kit.py 전 편 ok(10/10 · 오류 0) · 1,701파일 9.97GB 비공개 업로드", "en": "Seal check 270/270, verify_track_b_kit.py ok for every episode (10/10, 0 errors), 1,701 files (9.97 GB) uploaded privately"},
+            {"ko": "음저협 AI 음악 신탁 시행일 2027-01-04 · 확인 예약 10:00", "en": "KMCA AI music trust effective 4 Jan 2027 · check scheduled for 10:00"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오 오늘", "en": "Portfolio · today"}, "url": "index.html#today"}
+          ]
+        },
+        {
+          "slug": "blog-cases",
+          "area": {"ko": "기술블로그·포트폴리오", "en": "Tech blog & portfolio"},
+          "title": {
+            "ko": "기술글 3편 국·영문 발행 · 첫 화면 「역할 번역」과 대표 프로젝트 4",
+            "en": "Three posts in Korean and English · a rewritten first screen and four selected projects"
+          },
+          "desc": {
+            "ko": "「스캔에서 테스트와 데이터를 빼면」과 「Chrome 한도 2/2에 막혔을 때」 두 글을 국·영문으로 냈습니다(같은 날 NextSAST 가속 글 포함 3편). 첫 화면은 역할 언어로 번역하고, 대표 프로젝트 4종에 「30초 요약 + 사고 과정」(#cases)을 붙였습니다.",
+            "en": "Published two new posts in Korean and English — on re-labelling excluded scanner findings and on shipping one extension to three stores (three posts that day with the NextSAST speed-up). The first screen was rewritten in role language, and four selected projects gained a 30-second summary and reasoning (#cases)."
+          },
+          "figure": {"ko": "국·영문 3편 · LinkedIn 3건 · #cases 4종", "en": "3 posts (KO & EN) · 3 LinkedIn posts · 4 cases"},
+          "metrics": [
+            {"ko": "기술글 3편 국·영문 — nextsast-scan-speedup · excluded-findings-relabeled · three-store-extension-manifest", "en": "Three posts, Korean and English — nextsast-scan-speedup, excluded-findings-relabeled, three-store-extension-manifest"},
+            {"ko": "LinkedIn 게시 3건(12.23 09:12~14:28) · 영문 글 17:21 게시 · Featured 228 live Records × AI tools", "en": "Three LinkedIn posts (09:12–14:28) · English post at 17:21 · Featured “228 live Records × AI tools”"},
+            {"ko": "첫 화면 역할 키워드 6개 · 대표 프로젝트 4종 #cases 「30초 요약 + 사고 과정」 · LinkedIn 한·영 소개 동기화", "en": "Six role keywords on the first screen · four projects with a 30-second summary and reasoning (#cases) · Korean and English LinkedIn About synced"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/excluded-findings-relabeled.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/three-store-extension-manifest.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7541294279504220160/"},
+            {"label": {"ko": "대표 사례 4", "en": "Selected work"}, "url": "index.html#cases"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "md": "12.22",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "OpenAI Academy 8개 학습 경로 8/8 완주(배지 8·수료증 2) · Firefox AMO 확장 2종 제출 · 기술글 2편",
+        "en": "OpenAI Academy 8 of 8 paths complete (8 badges, 2 certificates) · two extensions submitted to Firefox AMO · two posts"
+      },
+      "items": [
+        {
+          "slug": "openai-academy",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "OpenAI Academy 8개 학습 경로 8/8 완주 — 배지 8종·Pathway 수료증 2종",
+            "en": "OpenAI Academy — all 8 learning paths complete, 8 badges and 2 pathway certificates"
+          },
+          "desc": {
+            "ko": "OpenAI API 경로 다섯과 Codex 경로 셋을 모두 마치고(과목 평가 80% 이상), Accredible 배지 8종과 Pathway 수료증 2종이 발급됐습니다. 공개 지갑 실측은 11 Credentials·1 Issuer, 수료·자격은 3,574 → 3,584건이 됐습니다.",
+            "en": "Finished five OpenAI API paths and three Codex paths (course assessments 80% or higher), receiving eight Accredible badges and two pathway certificates. The public wallet shows 11 credentials from 1 issuer; credentials rose from 3,574 to 3,584."
+          },
+          "figure": {"ko": "수료·자격 3,584건 · 배지 8종 · 수료증 2종", "en": "3,584 credentials · 8 badges · 2 certificates"},
+          "metrics": [
+            {"ko": "학습 경로 8/8 — Scope AI Solutions · Evaluate AI Applications · Design and Build Agentic Systems · Build with RAG · Optimize AI Application Performance · Get Started with Codex · Extend Codex Workflows · Scale Codex Across Teams and Systems", "en": "8 of 8 paths — Scope AI Solutions, Evaluate AI Applications, Design and Build Agentic Systems, Build with RAG, Optimize AI Application Performance, Get Started with Codex, Extend Codex Workflows, Scale Codex Across Teams and Systems"},
+            {"ko": "Accredible 배지 8종 · Pathway 수료증 2종(204871119 · 204870760, 2026-12-21 발급 · 2027-06-21까지)", "en": "Eight Accredible badges · two pathway certificates (204871119, 204870760, issued 21 Dec 2026, valid to 21 Jun 2027)"},
+            {"ko": "공개 지갑 실측 11 Credentials · 1 Issuer · 수료·자격 3,574 → 3,584건(MS Learn 3,541 + 여덟 기관 43)", "en": "Public wallet 11 credentials, 1 issuer · credentials 3,574 → 3,584 (MS Learn 3,541 plus 43 from eight institutions)"}
+          ],
+          "links": [
+            {"label": {"ko": "OpenAI Academy 지갑", "en": "OpenAI Academy wallet"}, "url": "https://oaiacademy.credential.net/profile/changgisong431401/wallet"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-cred-openai-badges"},
+            {"label": {"ko": "자격 섹션", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        },
+        {
+          "slug": "firefox-amo",
+          "area": {"ko": "크롬 확장·스토어", "en": "Extensions & stores"},
+          "title": {
+            "ko": "Firefox AMO 개발자 계정 개설·2FA, 확장 2종 제출",
+            "en": "Firefox AMO account with 2FA, two extensions submitted"
+          },
+          "desc": {
+            "ko": "Chrome 게시자 한도 2/2에 이어 Firefox 부가기능 스토어(AMO)에 개발자 계정을 만들고 2단계 인증을 마친 뒤, NextSAST GitHub PR Guard v1.0.0과 공공문체·Humanizer 교정기 v1.0.0을 제출했습니다.",
+            "en": "After the Chrome publisher limit of 2 of 2, opened a Firefox add-ons (AMO) developer account with two-factor authentication and submitted NextSAST GitHub PR Guard v1.0.0 and the Public Style & Humanizer Guard v1.0.0."
+          },
+          "figure": {"ko": "AMO 제출 2종 · 세 브라우저 스토어", "en": "2 submitted to AMO · three browser stores"},
+          "metrics": [
+            {"ko": "Firefox AMO 개발자 계정 개설 · 2단계 인증 완료 (2026-12-22) · 단계별 화면 17종 캡처", "en": "Firefox AMO developer account opened, 2FA complete (22 Dec 2026), 17 step-by-step screens captured"},
+            {"ko": "AMO 제출 2종 — NextSAST GitHub PR Guard(nextsast-github-pr-guard) · 공공문체·Humanizer 교정기(public-style-humanizer-guard), 둘 다 ‘버전 제출됨’", "en": "Submitted to AMO — nextsast-github-pr-guard and public-style-humanizer-guard, both at “version submitted”"},
+            {"ko": "Chrome 웹 스토어 게시 2종(한도 2/2) — Zero-Leak AI Guard v1.1.0 · Korea Archive 43 v1.1.0 · Edge 심사 중 2종", "en": "Live on Chrome Web Store (2 of 2) — Zero-Leak AI Guard v1.1.0, Korea Archive 43 v1.1.0 · two in Edge review"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/three-store-extension-manifest.html"},
+            {"label": {"ko": "Zero-Leak 소개", "en": "Zero-Leak page"}, "url": "zero-leak/"},
+            {"label": {"ko": "Chrome 웹 스토어", "en": "Chrome Web Store"}, "url": "https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 화면 공유가 막힌 특강, 브라우저 확장은 무엇을 잡나",
+            "en": "Two posts — the lecture that lost screen sharing, and what a browser guard catches"
+          },
+          "desc": {
+            "ko": "「강의 시작 44분 만에 화면 공유가 막혔을 때, 무엇이 50명의 실습을 살렸나」와 「직원들이 ChatGPT에 데이터를 붙여넣기 전에, 브라우저 확장은 무엇을 어떻게 잡나」 두 글을 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — what kept a 50-person hands-on session going when screen sharing failed 44 minutes in, and how a browser extension catches sensitive data before it is pasted into ChatGPT."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — fiu-offline-portal-fallback · browser-dlp-zero-leak-guard", "en": "Two posts, Korean and English — fiu-offline-portal-fallback, browser-dlp-zero-leak-guard"},
+            {"ko": "발행 08:30 체제 · LinkedIn 게시 2건(12.23 09:13)", "en": "08:30 publishing slot · two LinkedIn posts (23 Dec 09:13)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/fiu-offline-portal-fallback.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/browser-dlp-zero-leak-guard.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540924179861327872/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "md": "12.21",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "금융정보분석원(FIU) 전 직원 특강 완료(고유 참석 50명·평가 81/100) · 「2026 비 마이 에이전트」 심사 결과 · 기술글 2편",
+        "en": "FIU all-staff lecture delivered (50 unique attendees, 81/100) · Be My Agent 2026 result · two posts"
+      },
+      "items": [
+        {
+          "slug": "fiu-lecture",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "금융정보분석원(FIU) 전 직원 특강 완료",
+            "en": "Financial Intelligence Unit — all-staff lecture delivered"
+          },
+          "desc": {
+            "ko": "「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」를 14:00–15:07(공문 기준 14:00–16:00)에 진행했습니다. 고유 참석 50명, 퀴즈 응답 11명, 심층 평가 81/100. 화면 공유가 막혀 오프라인 캡처 슬라이드와 포털 QR(kofiu.archives.ai.kr)로 전환했습니다.",
+            "en": "Delivered the FIU lecture on using generative AI, 14:00–15:07 (14:00–16:00 per the official notice). Fifty unique attendees, 11 quiz responses, an in-depth rating of 81/100. When screen sharing failed, the session switched to offline captured slides and a portal QR (kofiu.archives.ai.kr)."
+          },
+          "figure": {"ko": "고유 참석 50명 · 평가 81/100 · 완결판 53장", "en": "50 attendees · 81/100 · 53-slide offline deck"},
+          "metrics": [
+            {"ko": "고유 참석 50명(청중 49명·강사 포함) · 퀴즈 응답 11명 · 심층 평가 81/100", "en": "50 unique attendees (49 audience plus lecturer) · 11 quiz responses · in-depth rating 81/100"},
+            {"ko": "이미지 완결판 PPTX 53장(영상 6편 내장) · 실제 송출 PPTX 51장 · 웹 덱 47장 · 스크립트 56쪽(75분 + Q&A 45분)", "en": "Offline image-complete PPTX 53 slides (six videos embedded) · broadcast PPTX 51 · web deck 47 · script 56 pages (75 min plus 45 min Q&A)"},
+            {"ko": "화면 공유 불가(14:44) → 오프라인 캡처 슬라이드·포털 QR 전환 · 16:00까지 포털 접속·시연을 상시학습으로 인정", "en": "Screen sharing failed at 14:44 → offline captured slides and portal QR; portal practice counted as training until 16:00"}
+          ],
+          "links": [
+            {"label": {"ko": "특강 포털", "en": "Lecture portal"}, "url": "https://kofiu.archives.ai.kr/"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/fiu-offline-portal-fallback.html"},
+            {"label": {"ko": "이력", "en": "Career"}, "url": "index.html#career"}
+          ]
+        },
+        {
+          "slug": "be-my-agent",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "「2026 비 마이 에이전트」 심사 결과 — 심사 347팀·수상 20팀 가운데 미수상",
+            "en": "Be My Agent 2026 — not among the 20 winning teams of 347 judged"
+          },
+          "desc": {
+            "ko": "심사 대상 347팀 가운데 수상 20팀에 들지 못했습니다. 출품작 archive-tools(팀 「창기창기」, 접수번호 0381)는 12.12 마감까지 최신화한 뒤 동결했습니다.",
+            "en": "Not among the 20 winning teams out of 347 judged. The entry archive-tools (team “창기창기”, entry 0381) was brought up to date and frozen at the 12 December deadline."
+          },
+          "figure": {"ko": "심사 347팀 · 수상 20팀 · 접수번호 0381", "en": "347 teams judged · 20 winners · entry 0381"},
+          "metrics": [
+            {"ko": "심사 대상 347팀 · 수상 20팀 · 출품작 미수상", "en": "347 teams judged, 20 winners; the entry did not place"},
+            {"ko": "출품작 archive-tools — 팀 「창기창기」 · 접수번호 0381 · 고문서 MCP 13도구 → 출품 당시 203편 3D 가상 전시관", "en": "Entry archive-tools — team 창기창기, entry 0381, records MCP; 203-episode 3D exhibition at submission"},
+            {"ko": "마감 2026-12-12 동결 · 결과 2026-12-21", "en": "Frozen at the deadline on 12 Dec 2026 · result 21 Dec 2026"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"},
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 탐지 규칙을 에이전트가 만들 때 · AI가 쓴 공문서를 출판처럼 점검하면",
+            "en": "Two posts — who verifies agent-written detection rules, and auditing AI-drafted documents like a publication"
+          },
+          "desc": {
+            "ko": "「탐지 규칙을 에이전트가 만들 때, 누가 그 규칙을 검증하는가」와 「AI가 쓴 공문서를 출판처럼 점검하면 무엇이 걸리나?」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — on verifying detection rules written by an agent, and on what an audit finds when an AI-drafted official document is checked like a publication."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — agent-detection-rule-gate · ai-draft-publish-gate", "en": "Two posts, Korean and English — agent-detection-rule-gate, ai-draft-publish-gate"},
+            {"ko": "발행 08:30 · LinkedIn 게시 2건(09:21)", "en": "08:30 slot · two LinkedIn posts (09:21)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/agent-detection-rule-gate.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/ai-draft-publish-gate.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7540571296456380416/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "md": "12.20",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "대전국제AI영화제 《한 그릇 더》 접수(DIAIF2983) · AI 캐럴 12곡 · 저서 11종 17권 1,866쪽 · Korea Archive 43 공개 · 기술글 2편",
+        "en": "Daejeon AI Film Festival entry DIAIF2983 · 12 AI carols · 11 titles, 17 volumes, 1,866 pp. · Korea Archive 43 live · two posts"
+      },
+      "items": [
+        {
+          "slug": "daejeon-film",
+          "area": {"ko": "영상·영화제", "en": "Film & festivals"},
+          "title": {
+            "ko": "제2회 대전국제AI영화제 — 《한 그릇 더 / ONE MORE BOWL》 접수",
+            "en": "2nd Daejeon International AI Film Festival — ONE MORE BOWL entered"
+          },
+          "desc": {
+            "ko": "AI Narrative Shorts 부문에 《한 그릇 더 / ONE MORE BOWL》(3분 56초·1920×1080·영문 자막)을 22:33 KST에 접수했습니다. 접수번호 DIAIF2983, 상태 In Consideration, 선정 발표 2027.02.28.",
+            "en": "Entered ONE MORE BOWL (3 min 56 s, 1920×1080, English subtitles) in the AI Narrative Shorts section at 22:33 KST. Entry DIAIF2983, status In Consideration, selections announced 28 February 2027."
+          },
+          "figure": {"ko": "DIAIF2983 · 3분 56초 · In Consideration", "en": "DIAIF2983 · 3 min 56 s · In Consideration"},
+          "metrics": [
+            {"ko": "접수번호 DIAIF2983 · 주문 #31599818 · 2026-12-20 22:33 KST", "en": "Entry DIAIF2983 · order #31599818 · 20 Dec 2026 22:33 KST"},
+            {"ko": "AI Narrative Shorts · 3분 56초 · 1920×1080 · 영문 자막 · Higgsfield Muse Video 2.0", "en": "AI Narrative Shorts · 3 min 56 s · 1920×1080 · English subtitles · Higgsfield Muse Video 2.0"},
+            {"ko": "상태 In Consideration · 선정 발표 2027-02-28", "en": "Status In Consideration · selections 28 Feb 2027"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "carols",
+          "area": {"ko": "음악·콘텐츠", "en": "Music & content"},
+          "title": {
+            "ko": "AiM 차트 크리스마스 음악 공모전 — AI 캐럴 12곡",
+            "en": "AiM Chart Christmas music contest — twelve AI carols"
+          },
+          "desc": {
+            "ko": "12장르(국악·댄스·재즈·발라드·동요·클래식·포크·트로트·종교·기독교·OST·시티팝·락)로 한 곡씩 12곡을 공개 출품했습니다(합계 30분 11초). 「갓 쓴 산타가 온다」(국악)는 99위/134곡입니다.",
+            "en": "Twelve songs in twelve genres, each published: gugak, dance, jazz, ballad, children’s, classical, folk, trot, religious, Christian, OST, city pop and rock (30 min 11 s in total). “갓 쓴 산타가 온다” (gugak) sits at 99 of 134."
+          },
+          "figure": {"ko": "12곡 · 30분 11초 · 국악 99위/134곡", "en": "12 songs · 30 min 11 s · gugak 99/134"},
+          "metrics": [
+            {"ko": "12장르 × 1곡 = 12곡 공개 출품 · 합계 30분 11초", "en": "12 genres × one song = 12 published entries · 30 min 11 s total"},
+            {"ko": "「갓 쓴 산타가 온다」(국악) 99위/134곡 · 집계 12.25 00:01", "en": "“갓 쓴 산타가 온다” (gugak) 99/134 · chart closes 25 Dec 00:01"},
+            {"ko": "작사·작곡·보컬·커버 AI 제작 · 크레딧 본인 이름", "en": "Lyrics, music, vocals and cover made with AI · credited to the author’s own name"}
+          ],
+          "links": [
+            {"label": {"ko": "AiM 차트", "en": "AiM Chart"}, "url": "https://aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-aim-carols"},
+            {"label": {"ko": "「갓 쓴 산타가 온다」", "en": "“갓 쓴 산타가 온다”"}, "url": "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f"}
+          ]
+        },
+        {
+          "slug": "books",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "판매 중 저서 11종 17권 1,866쪽",
+            "en": "Eleven titles on sale in 17 volumes — 1,866 pages"
+          },
+          "desc": {
+            "ko": "12.18 영문 신간 2종을 더해 9종 15권 1,368쪽에서 11종 17권 1,866쪽이 됐습니다. 부크크 국문 5권과 Amazon KDP 영문 6권입니다.",
+            "en": "Two English titles from 18 December lifted the shelf from 9 titles in 15 volumes (1,368 pp.) to 11 titles in 17 volumes (1,866 pp.) — five Korean titles on Bookkku and six English on Amazon KDP."
+          },
+          "figure": {"ko": "11종 17권 1,866쪽", "en": "11 titles · 17 volumes · 1,866 pp."},
+          "metrics": [
+            {"ko": "국문 5권(부크크) — AI, 300년 전의 일기를 펼치다 17,000원 · 내 책상 위 조용한 천재 비서 19,000원 · 혼자서 28개 서비스를 만들었다 18,000원 · 108만 건의 의심거래, AI로 30분 19,000원 · 43개 국가 기록을 내 AI 비서에게 연결하는 법 19,000원", "en": "Five Korean titles on Bookkku — KRW 17,000 / 19,000 / 18,000 / 19,000 / 19,000"},
+            {"ko": "영문 6권(Amazon KDP) — The Secret Diaries of Old Joseon · The Zero-Leak AI Playbook $3.99 · Solo Ship $4.99 · Air-Gapped Finance $5.99 · Practical AI Starts with a Harness $12.99 · Do It Yourself $16.99", "en": "Six English titles on Amazon KDP — $3.99 · $3.99 · $4.99 · $5.99 · $12.99 · $16.99"},
+            {"ko": "12.18 영문 신간 2종 — 113쪽·385쪽 · 전 권 epubcheck 5.4.0 오류·경고 0", "en": "Two English titles from 18 Dec — 113 pp. and 385 pp. · epubcheck 5.4.0, 0 errors or warnings"}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html"},
+            {"label": {"ko": "저서 특별전", "en": "Book exhibition"}, "url": "books-exhibition.html"}
+          ]
+        },
+        {
+          "slug": "korea-archive-43",
+          "area": {"ko": "크롬 확장", "en": "Extensions"},
+          "title": {
+            "ko": "Korea Archive 43 v1.1.0 Chrome 웹 스토어 공개 · Edge 2종 제출",
+            "en": "Korea Archive 43 v1.1.0 live on the Chrome Web Store · two submitted to Edge"
+          },
+          "desc": {
+            "ko": "43채널 기록관 통합 검색 확장 Korea Archive 43 v1.1.0이 12.20 Chrome 웹 스토어에 공개됐습니다. 게시자 한도 2/2에 이르러 NextSAST GitHub PR Guard와 공공문체·Humanizer 교정기를 Edge 파트너 센터에 제출했습니다.",
+            "en": "Korea Archive 43 v1.1.0, searching 43 archive channels in one place, went live on the Chrome Web Store on 20 December. With the publisher limit at 2 of 2, NextSAST GitHub PR Guard and the Public Style & Humanizer Guard were submitted to the Edge Partner Center."
+          },
+          "figure": {"ko": "Chrome 공개 2종 · Edge 심사 2종", "en": "2 live on Chrome · 2 in Edge review"},
+          "metrics": [
+            {"ko": "Korea Archive 43 v1.1.0 공개 2026-12-20 · 8개국 43채널 기록관 통합 검색", "en": "Korea Archive 43 v1.1.0 live 20 Dec 2026 · 43 archive channels across eight countries"},
+            {"ko": "Chrome 게시자 한도 2/2 — Zero-Leak AI Guard v1.1.0(12.19) · Korea Archive 43 v1.1.0(12.20)", "en": "Chrome publisher limit 2 of 2 — Zero-Leak AI Guard v1.1.0 (19 Dec), Korea Archive 43 v1.1.0 (20 Dec)"},
+            {"ko": "Edge 심사 중 2종 — NextSAST GitHub PR Guard v1.0.0(Store ID 0RDCKDHZ4Q6C) · 공공문체·Humanizer 교정기 v1.0.0(0RDCK9KHZBCZ)", "en": "In Edge review — NextSAST GitHub PR Guard v1.0.0 (Store ID 0RDCKDHZ4Q6C), Public Style & Humanizer Guard v1.0.0 (0RDCK9KHZBCZ)"}
+          ],
+          "links": [
+            {"label": {"ko": "Chrome 웹 스토어", "en": "Chrome Web Store"}, "url": "https://chromewebstore.google.com/detail/nddokpjpcjcahbnoolmkbefdkfploldk"},
+            {"label": {"ko": "Korea Archive 43", "en": "Korea Archive 43"}, "url": "https://korea.archives.ai.kr/"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — GPT-6 Astra의 74.8%, 이긴 건 모델일까 하네스일까 · 데이터 독점에서 평가로",
+            "en": "Two posts — model or harness, and from data moat to evaluation"
+          },
+          "desc": {
+            "ko": "하네스 수치 비교 글과 「데이터를 가장 많이 모은 회사가 이긴다는 말, 지금도 맞을까?」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — a comparison of harness numbers, and whether the data-moat argument still holds."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — astranomy-harness-numbers · data-moat-to-eval", "en": "Two posts, Korean and English — astranomy-harness-numbers, data-moat-to-eval"},
+            {"ko": "발행 08:30 · LinkedIn 게시 2건(07:37)", "en": "08:30 slot · two LinkedIn posts (07:37)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/astranomy-harness-numbers.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/data-moat-to-eval.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540182549944238080/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "md": "12.19",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "Zero-Leak AI Guard v1.1.0(Pro) Chrome 공개·첫 유료화(Polar.sh) · OMNI(시드니) ERRATA6155 · AI 불씨 Track 2 v3 · 기술글 2편",
+        "en": "Zero-Leak AI Guard v1.1.0 (Pro) live on Chrome with first paid plan (Polar.sh) · OMNI Sydney ERRATA6155 · AI Spark Track 2 v3 · two posts"
+      },
+      "items": [
+        {
+          "slug": "zero-leak-pro",
+          "area": {"ko": "크롬 확장·유료화", "en": "Extensions & paid plans"},
+          "title": {
+            "ko": "Zero-Leak AI Guard v1.1.0(Pro) Chrome 웹 스토어 공개 — Polar.sh 첫 유료화",
+            "en": "Zero-Leak AI Guard v1.1.0 (Pro) live on Chrome — first paid plan on Polar.sh"
+          },
+          "desc": {
+            "ko": "AI 입력창의 주민번호·계좌·카드·API 키를 브라우저 안에서만 찾아 막는 확장이 v1.1.0(Pro — 월 $4.99·평생 $29, Polar)으로 Chrome 웹 스토어에 공개됐습니다. 탐지 13종·단위 시험 116건·Chromium E2E 35건 통과, 외부 전송 0바이트.",
+            "en": "The extension that finds and blocks resident numbers, bank accounts, card numbers and API keys inside AI prompt boxes went live on the Chrome Web Store as v1.1.0 (Pro — $4.99 a month or $29 lifetime via Polar). Thirteen detectors, 116 unit tests and 35 Chromium E2E tests pass; 0 bytes leave the browser."
+          },
+          "figure": {"ko": "v1.1.0 Pro · 탐지 13종 · E2E 35/35", "en": "v1.1.0 Pro · 13 detectors · E2E 35/35"},
+          "metrics": [
+            {"ko": "Zero-Leak AI Guard v1.1.0(Pro) Chrome 웹 스토어 공개 2026-12-19", "en": "Zero-Leak AI Guard v1.1.0 (Pro) live on Chrome Web Store, 19 Dec 2026"},
+            {"ko": "Pro — 월 $4.99 · 평생 $29 · Polar.sh 무료·Pro 구독", "en": "Pro — $4.99 a month, $29 lifetime, on Polar.sh"},
+            {"ko": "탐지 13종 · 단위 시험 116건 · Chromium E2E 35건 · 통화 원문 저장 0자 · 외부 전송 0바이트 · 권한 storage와 AI 사이트 4곳", "en": "13 detectors · 116 unit tests · 35 Chromium E2E tests · raw text stored 0 chars · 0 bytes sent · permissions: storage and four AI sites"}
+          ],
+          "links": [
+            {"label": {"ko": "Zero-Leak 소개", "en": "Zero-Leak page"}, "url": "zero-leak/"},
+            {"label": {"ko": "Chrome 웹 스토어", "en": "Chrome Web Store"}, "url": "https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb"}
+          ]
+        },
+        {
+          "slug": "omni-errata",
+          "area": {"ko": "영화제", "en": "Film festival"},
+          "title": {
+            "ko": "OMNI: International AI Film Festival(시드니) — 《사진에 없는 사람》 ERRATA: First Cut 접수",
+            "en": "OMNI: International AI Film Festival (Sydney) — “The One Outside the Frame” entered, ERRATA: First Cut"
+          },
+          "desc": {
+            "ko": "《사진에 없는 사람 / The One Outside the Frame》을 ERRATA: First Cut 부문에 07:53 KST에 접수했습니다. 접수번호 ERRATA6155, 주문 #31471555, 1분 15초·1280×720·24fps·영문 자막 7큐, In Consideration(통보 2027.01.10).",
+            "en": "Entered “The One Outside the Frame” in the ERRATA: First Cut section at 07:53 KST. Entry ERRATA6155, order #31471555, 1 min 15 s, 1280×720, 24 fps, seven English subtitle cues; In Consideration, notification 10 January 2027."
+          },
+          "figure": {"ko": "ERRATA6155 · 75.4초 · In Consideration", "en": "ERRATA6155 · 75.4 s · In Consideration"},
+          "metrics": [
+            {"ko": "접수번호 ERRATA6155 · 주문 #31471555 · 2026-12-19 07:53 KST · 무료($0.00)", "en": "Entry ERRATA6155 · order #31471555 · 19 Dec 2026 07:53 KST · free ($0.00)"},
+            {"ko": "ERRATA: First Cut · 1분 15초(75.375초) · 1280×720 · 24fps · 영문 자막 7큐", "en": "ERRATA: First Cut · 1 min 15 s (75.375 s) · 1280×720 · 24 fps · seven English subtitle cues"},
+            {"ko": "SPLICE FESTIVAL 2027-01-15~17 · In Consideration · 통보 2027-01-10", "en": "SPLICE FESTIVAL, 15–17 Jan 2027 · In Consideration · notification 10 Jan 2027"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "ai-spark",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "세종사이버대 「AI 불씨」 Track 2 v3 제출 — 《문서 도우미》",
+            "en": "Sejong Cyber University “AI Spark” — Track 2 v3, Document Helper"
+          },
+          "desc": {
+            "ko": "Track 2(활용) v3 최종본을 17:18에 제출했습니다. 174초·1280×720·24fps, 우편물·계약서·약 봉투·가정통신문·복지 혜택·전세 체크·기한 달력 7개 탭. 모든 결과에 원문 근거 문장을 붙이고 근거를 못 찾으면 표시합니다.",
+            "en": "Filed the Track 2 v3 final cut at 17:18 — 174 s, 1280×720, 24 fps, with seven tabs (mail, contracts, medicine bags, school notices, benefits, jeonse checks, deadline calendar). Every result carries its source sentence; when none is found, it says so."
+          },
+          "figure": {"ko": "v3 · 174초 · 본선 발표 12.26", "en": "v3 · 174 s · finalists 26 Dec"},
+          "metrics": [
+            {"ko": "Track 2(AI 활용) v3 최종본 2026-12-19 17:18 제출(응답 수정) · 174초 · 1280×720 · 24fps", "en": "Track 2 (AI use) v3 final cut filed 19 Dec 2026 17:18 · 174 s · 1280×720 · 24 fps"},
+            {"ko": "7개 탭 · 모든 결과에 원문 근거 문장 · 근거 없으면 표시", "en": "Seven tabs · source sentence on every result · “not found” shown when none"},
+            {"ko": "Track 1 「불씨를 옮기는 사람」 2026-12-16 21:45 접수 · 본선작 발표 2026-12-26 15:00", "en": "Track 1 “불씨를 옮기는 사람” filed 16 Dec 2026 21:45 · finalists 26 Dec 2026 15:00"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 239개 저장소와 기록 도메인 · 에이전트 게이트 88개 시험",
+            "en": "Two posts — 239 repositories and the records domain, and 88 agent-gate tests"
+          },
+          "desc": {
+            "ko": "「이 기록, 언제까지 보관하나요?에 답하려다 239개 저장소를 만들었습니다」와 「에이전트가 다 됐습니다라고 말할 때, 우리는 무엇을 검사하나요?」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — how answering “how long is this record kept?” led to 239 repositories, and what is checked when an agent says it is done."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — records-domain-architecture · agent-gates-88-tests", "en": "Two posts, Korean and English — records-domain-architecture, agent-gates-88-tests"},
+            {"ko": "LinkedIn 게시 2건(07:21 · 09:07)", "en": "Two LinkedIn posts (07:21, 09:07)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/records-domain-architecture.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/agent-gates-88-tests.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7539843086932250624/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "md": "12.18",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "공공AX 언컨퍼런스 참석(UC137) · 영문 신간 2종 출간 · Twilio Devpost 최종 제출 5/5 · 에임무비 접수 · 기술글 3편",
+        "en": "Public AX unconference (UC137) · two English books published · Twilio Devpost 5/5 · Aim Mov entry · three posts"
+      },
+      "items": [
+        {
+          "slug": "public-ax",
+          "area": {"ko": "학술·행사", "en": "Conference"},
+          "title": {
+            "ko": "공공AX 언컨퍼런스 2026 참석 — 참가번호 UC137",
+            "en": "Public AX Unconference 2026 — attendee UC137"
+          },
+          "desc": {
+            "ko": "12.18 13:00 스페이스쉐어 서울역3센터에서 열린 언컨퍼런스에 참석했습니다. 발제 2건은 12.11 예선에서 미선정, 발제 제안 허브는 공개 자료로 남겼습니다.",
+            "en": "Attended the unconference at Space Share Seoul Station 3 Hall from 13:00 on 18 December. Both talk proposals were not selected on 11 December; the proposal hub remains public."
+          },
+          "figure": {"ko": "참가번호 UC137", "en": "Attendee UC137"},
+          "metrics": [
+            {"ko": "12.18 13:00 스페이스쉐어 서울역3센터 · 참가번호 UC137", "en": "18 Dec 13:00, Space Share Seoul Station 3 Hall · attendee UC137"},
+            {"ko": "발제 2건 등록(12.01) → 예선 결과 미선정(12.11) · 발제 제안 허브 공개", "en": "Two talk proposals registered (1 Dec) → not selected (11 Dec) · proposal hub kept public"}
+          ],
+          "links": [
+            {"label": {"ko": "발제 허브", "en": "Talk hub"}, "url": "public-ax.html"}
+          ]
+        },
+        {
+          "slug": "english-books",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "영문 신간 2종 출간 — Practical AI Starts with a Harness · Do It Yourself",
+            "en": "Two English books published — Practical AI Starts with a Harness and Do It Yourself"
+          },
+          "desc": {
+            "ko": "Practical AI Starts with a Harness(113쪽·ISBN 979-8-1538-7889-8·$12.99)와 Do It Yourself: Step by Step(385쪽·ISBN 979-8-1539-1347-6·$16.99)을 Amazon KDP에 냈습니다. 저서는 9종 15권 1,368쪽이 됐습니다.",
+            "en": "Published Practical AI Starts with a Harness (113 pp., ISBN 979-8-1538-7889-8, $12.99) and Do It Yourself: Step by Step (385 pp., ISBN 979-8-1539-1347-6, $16.99) on Amazon KDP. The shelf became 9 titles in 15 volumes, 1,368 pages."
+          },
+          "figure": {"ko": "2종 · 498쪽 · 9종 15권 1,368쪽", "en": "2 titles · 498 pp. · 9 titles, 15 volumes, 1,368 pp."},
+          "metrics": [
+            {"ko": "Practical AI Starts with a Harness — 113쪽 · 6×9 in · 7 도구 · ISBN 979-8-1538-7889-8 · $12.99", "en": "Practical AI Starts with a Harness — 113 pp., 6×9 in, seven tools, ISBN 979-8-1538-7889-8, $12.99"},
+            {"ko": "Do It Yourself: Step by Step — 385쪽 · 19개 워크플로 · 167개 점검표 항목 · ISBN 979-8-1539-1347-6 · $16.99", "en": "Do It Yourself: Step by Step — 385 pp., 19 workflows, 167 checklist items, ISBN 979-8-1539-1347-6, $16.99"},
+            {"ko": "저서 9종 15권 1,368쪽 · epubcheck 5.4.0 오류·경고 0", "en": "9 titles, 15 volumes, 1,368 pp. · epubcheck 5.4.0, 0 errors or warnings"}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html"},
+            {"label": {"ko": "Amazon Practical AI", "en": "Amazon · Practical AI"}, "url": "https://www.amazon.com/dp/B0HWQGT12T"},
+            {"label": {"ko": "Amazon Do It Yourself", "en": "Amazon · Do It Yourself"}, "url": "https://www.amazon.com/dp/B0HWR9HJRM"}
+          ]
+        },
+        {
+          "slug": "twilio-aimmov",
+          "area": {"ko": "해커톤·공모", "en": "Hackathon & contest"},
+          "title": {
+            "ko": "Twilio Devpost 최종 제출 5/5 · 에임무비 《그 빛나는 기록》 제1화 접수(AA27-0006)",
+            "en": "Twilio final Devpost submission 5/5 · Aim Mov entry AA27-0006"
+          },
+          "desc": {
+            "ko": "「통화 감독관(Voice AML Desk)」을 Devpost에 5/5로 최종 제출(02:12)했습니다. 제1회 에임무비 AI 영화 공모전에는 《그 빛나는 기록》 제1화(5분 34.5초·1920×1080)를 AA27-0006으로 접수했습니다.",
+            "en": "Completed the final Devpost submission (5 of 5 items) for Voice AML Desk at 02:12. Entered episode 1 of 《그 빛나는 기록》 (5 min 34.5 s, 1920×1080) in the 1st Aim Mov AI Film Contest as AA27-0006."
+          },
+          "figure": {"ko": "Devpost 5/5 · AA27-0006", "en": "Devpost 5/5 · AA27-0006"},
+          "metrics": [
+            {"ko": "Twilio Voice AI 「통화 감독관(Voice AML Desk)」 Devpost 최종 제출 5/5 (02:12) · 실통화 3회 · pytest 178 · 원문 저장 0자", "en": "Twilio Voice AI Voice AML Desk — final Devpost submission 5/5 (02:12), three real calls, pytest 178, 0 chars stored"},
+            {"ko": "제1회 에임무비 AI 영화 공모전 — 《그 빛나는 기록》 제1화 · 5분 34.5초 · 1920×1080 · 접수번호 AA27-0006 · 마감 2027-01-10", "en": "1st Aim Mov AI Film Contest — 《그 빛나는 기록》 episode 1, 5 min 34.5 s, 1920×1080, entry AA27-0006, deadline 10 Jan 2027"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"},
+            {"label": {"ko": "YouTube", "en": "YouTube"}, "url": "https://youtu.be/7YY1HRT9NKw"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 3편 발행 — 실제 통화 3건 · 22,562건 스캔 · 일곱 번 멈추는 도구",
+            "en": "Three posts — three real calls, 22,562 findings, and seven tools that pause"
+          },
+          "desc": {
+            "ko": "「테스트 191건이 초록인 채로 건 전화가 3분 만에 결함 4건을 드러냈다」, 「내 저장소 239개에서 22,562건이 잡혔을 때」, 「AI에 넣어도 되는지 묻는 일은 일곱 번 멈춘다」를 국·영문으로 냈습니다.",
+            "en": "Published three posts in Korean and English — a 3-minute real call that exposed four defects tests missed, what happened when 22,562 findings appeared across 239 repositories, and seven moments that pause before anything goes into an AI."
+          },
+          "figure": {"ko": "국·영문 3편 · LinkedIn 3건", "en": "3 posts (KO & EN) · 3 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 3편 국·영문 — five-real-calls · my-scanner-flagged-22562 · seven-tools-field-guide", "en": "Three posts, Korean and English — five-real-calls, my-scanner-flagged-22562, seven-tools-field-guide"},
+            {"ko": "LinkedIn 게시 3건(09:01 · 09:01 · 10:25)", "en": "Three LinkedIn posts (09:01, 09:01, 10:25)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/five-real-calls.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/my-scanner-flagged-22562.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/seven-tools-field-guide.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539479475743342592/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "md": "12.17",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "Microsoft Learn 카탈로그 전량 취득(배지 3,541·5,474,225 XP) · 수치 동기화 게이트 신설 · 핵심 저장소 실측 · 기술글 2편",
+        "en": "Microsoft Learn catalog fully completed (3,541 badges, 5,474,225 XP) · doc–code sync gate added · repositories re-measured · two posts"
+      },
+      "items": [
+        {
+          "slug": "mslearn",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "Microsoft Learn 카탈로그 전량 취득 — 배지 3,541·경로 트로피 855·5,474,225 XP",
+            "en": "Microsoft Learn catalog completed — 3,541 badges, 855 trophies, 5,474,225 XP"
+          },
+          "desc": {
+            "ko": "공개 프로필 실측은 배지 3,541·경로 트로피 855·성취 4,396·5,474,225 / 50,000,000 XP·수준 20입니다. 카탈로그의 모듈 3,535·경로 848을 전부 마쳐 미취득 0. 수료·자격은 3,574건이 됐습니다.",
+            "en": "The public profile read 3,541 badges, 855 path trophies, 4,396 achievements, 5,474,225 of 50,000,000 XP, level 20. All 3,535 modules and 848 paths in the catalog are complete, none left. Credentials reached 3,574."
+          },
+          "figure": {"ko": "배지 3,541 · 855 트로피 · Lv.20 · 미취득 0", "en": "3,541 badges · 855 trophies · Lv.20 · 0 left"},
+          "metrics": [
+            {"ko": "배지 3,541 · 경로 트로피 855 · 성취 4,396 · 5,474,225 / 50,000,000 XP · 수준 20 (2026.12.17 19:31)", "en": "3,541 badges · 855 path trophies · 4,396 achievements · 5,474,225 / 50,000,000 XP · level 20 (17 Dec 19:31)"},
+            {"ko": "카탈로그 모듈 3,535 · 경로 848 전부 완료 · 미취득 0 (256회차)", "en": "Catalog: 3,535 modules and 848 paths all complete, 0 left (round 256)"},
+            {"ko": "수료·자격 3,574건 — Microsoft Learn 3,541 + 여덟 기관 33", "en": "Credentials 3,574 — Microsoft Learn 3,541 plus 33 from eight institutions"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-cred-mslearn"},
+            {"label": {"ko": "자격 섹션", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        },
+        {
+          "slug": "repos",
+          "area": {"ko": "보안·품질", "en": "Security & quality"},
+          "title": {
+            "ko": "핵심 저장소 실측 동기화 — kofiu 690 · NextSAST 171규칙·1,310 · archive-bm-tools 505/505",
+            "en": "Core repositories re-measured — kofiu 690, NextSAST 171 rules and 1,310 tests, archive-bm-tools 505/505"
+          },
+          "desc": {
+            "ko": "kofiu-harness 통합 검사 690(깨끗한 클론 565), NextSAST 활성 규칙 171·pytest 1,310, archive-bm-tools 회귀 505/505·이관 조문 근거 30/30·인용 조문 해소 65/65, ai-dev-toolkit v3.62.0(스킬 52종)을 사이트 수치에 반영했습니다.",
+            "en": "Synced the site to measured figures: kofiu-harness 690 integrated checks (565 on a clean clone), NextSAST 171 active rules and 1,310 pytest tests, archive-bm-tools 505/505 regressions and 30/30 transfer grounds, ai-dev-toolkit v3.62.0 (52 skills)."
+          },
+          "figure": {"ko": "검사 690 · pytest 1,310 · 규칙 171", "en": "690 checks · 1,310 pytest · 171 rules"},
+          "metrics": [
+            {"ko": "kofiu-harness — 통합 검사 690(엣지 포함 · 자산 환경) · 깨끗한 클론 565 · 회귀 395/519", "en": "kofiu-harness — 690 integrated checks (with edge, asset environment), 565 clean clone, 395/519 regression"},
+            {"ko": "NextSAST — 활성 규칙 171 · pytest 1,310 통과(1,312 수집) · archive-bm-tools 회귀 505/505 · 이관 조문 30/30 · 인용 조문 65/65", "en": "NextSAST — 171 active rules, 1,310 pytest passed (1,312 collected) · archive-bm-tools 505/505 regression, 30/30 transfer grounds, 65/65 citations resolved"},
+            {"ko": "ai-dev-toolkit v3.62.0(스킬 52종) · toolkit/index.html 카탈로그 다시 구움 · CI Windows 34/34 · Linux 48/48", "en": "ai-dev-toolkit v3.62.0 (52 skills), toolkit catalog rebuilt · CI Windows 34/34, Linux 48/48"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-bm-tools", "en": "GitHub archive-bm-tools"}, "url": "https://github.com/changgi/archive-bm-tools"},
+            {"label": {"ko": "GitHub nextsast", "en": "GitHub nextsast"}, "url": "https://github.com/changgi/nextsast"},
+            {"label": {"ko": "구조도", "en": "Architecture"}, "url": "architecture.html"}
+          ]
+        },
+        {
+          "slug": "gates",
+          "area": {"ko": "자동화 게이트", "en": "Automated gates"},
+          "title": {
+            "ko": "가짜 통과 방지 자기시험·문서–코드 수치 동기화 게이트 신설",
+            "en": "A negative self-test and a doc–code drift gate added"
+          },
+          "desc": {
+            "ko": "게이트에 일부러 결함을 넣어 실제로 빨간불이 되는지 확인하는 test_gates_negative.py(15항목 통과)와, 사실 15개를 사이트 42면과 대조하는 verify_doc_sync.py를 만들었습니다. 지난 값이 현재 주장으로 남으면 배포가 멈춥니다.",
+            "en": "Built test_gates_negative.py, which feeds each gate a deliberately broken sample to confirm it really turns red (15 items passed), and verify_doc_sync.py, which checks 15 facts against 42 pages and stops the build when a stale value is still claimed as current."
+          },
+          "figure": {"ko": "음성 자기시험 15항목 · 사실 15개 · 42면", "en": "15 negative tests · 15 facts · 42 pages"},
+          "metrics": [
+            {"ko": "test_gates_negative.py — 블로그 문체·UI 크래프트·수치 동기화·글 관문 네 게이트 · 15항목 통과", "en": "test_gates_negative.py — four gates (blog style, UI craft, doc sync, copy), 15 items passed"},
+            {"ko": "verify_doc_sync.py — fact 15개를 사이트 42면과 대조 · 날짜 붙은 기록·발행 글·keep 표시는 봐줌", "en": "verify_doc_sync.py — 15 facts checked against 42 pages, dated records, posts and keep-marked lines exempt"},
+            {"ko": "gate_selftest.py 4/4 · 보고서 reports/gates-negative-20261217.json", "en": "gate_selftest.py 4/4 · report reports/gates-negative-20261217.json"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub verify_doc_sync.py", "en": "GitHub verify_doc_sync.py"}, "url": "https://github.com/changgi/changgi-portfolio/blob/main/scripts/verify_doc_sync.py"},
+            {"label": {"ko": "GitHub test_gates_negative.py", "en": "GitHub test_gates_negative.py"}, "url": "https://github.com/changgi/changgi-portfolio/blob/main/scripts/test_gates_negative.py"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 감사기가 깨진 링크 4개라 한 이유 · 강의 「검사 417개」의 오늘",
+            "en": "Two posts — why the auditor reported four broken links, and re-running the “417 checks” from a lecture"
+          },
+          "desc": {
+            "ko": "「39쪽이 전부 200인데 내 감사기는 깨진 링크 4개라고 했다」와 「강의에 적은 검사 417개를 오늘 다시 돌리면 몇 개일까」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — when 39 pages all returned 200 but the auditor reported four broken links, and what happens when the 417 checks written in a lecture slide are run again today."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — audit-found-my-checker · claims-that-outlive-their-check", "en": "Two posts, Korean and English — audit-found-my-checker, claims-that-outlive-their-check"},
+            {"ko": "LinkedIn 게시 2건(09:09 · 09:11)", "en": "Two LinkedIn posts (09:09, 09:11)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/audit-found-my-checker.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/claims-that-outlive-their-check.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7539119681421598721/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "md": "12.16",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "Twilio 실통화 데모 공개 · AI 캐럴 4곡 · 전시장 228점 · 「AI 불씨」 Track 1 접수 · 기술글 2편",
+        "en": "Twilio real-call demo published · four AI carols · 228 works · AI Spark Track 1 filed · two posts"
+      },
+      "items": [
+        {
+          "slug": "twilio-demo",
+          "area": {"ko": "음성 AI·해커톤", "en": "Voice AI & hackathon"},
+          "title": {
+            "ko": "Twilio 3차 실통화 데모 공개 — 2분 20초",
+            "en": "Twilio real-call demo published — 2 min 20 s"
+          },
+          "desc": {
+            "ko": "3분 5초 PSTN 통화 녹음에서 첫 침묵과 금액 오합산 40초를 덜어낸 2분 20초·1920×1080 편집본을 유튜브에 공개했습니다. 같은 날 금액 오합산을 고친 pytest 178개 통과 판을 Render에 배포했습니다.",
+            "en": "Published a 2 min 20 s, 1920×1080 edit on YouTube, cutting the opening silence and 40 seconds of a miscalculated amount from the 3 min 5 s PSTN recording. The same day, the build with the amount fix and 178 pytest tests passing was deployed to Render."
+          },
+          "figure": {"ko": "실통화 3회 · pytest 178 · 원문 저장 0자", "en": "3 real calls · pytest 178 · 0 chars stored"},
+          "metrics": [
+            {"ko": "3차 실통화 — 3분 5초 PSTN 녹음 → 2분 20초 · 1920×1080 공개 데모 (youtu.be/b6ltHxXqiFU)", "en": "Third real call — 3 min 5 s PSTN recording → 2 min 20 s, 1920×1080 public demo (youtu.be/b6ltHxXqiFU)"},
+            {"ko": "금액 오합산·마지막 대사 잘림 수정 → pytest 178개 통과 판 Render 배포", "en": "Fixed the amount mis-sum and clipped final line → 178 pytest tests passing, deployed to Render"},
+            {"ko": "「통화 감독관(Voice AML Desk)」 — 실통화 3회(45초·44초·3분 5초) · 발화 시작 p50 0.3ms · 통화 원문 저장 0자", "en": "Voice AML Desk — three real calls (45 s, 44 s, 3 min 5 s), speech start p50 0.3 ms, 0 chars of call text stored"}
+          ],
+          "links": [
+            {"label": {"ko": "YouTube", "en": "YouTube"}, "url": "https://youtu.be/b6ltHxXqiFU"},
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "carols",
+          "area": {"ko": "음악", "en": "Music"},
+          "title": {
+            "ko": "AiM 크리스마스 캐럴 4곡 공개 — 「갓 쓴 산타가 온다」 국악 99위/134곡",
+            "en": "Four AiM Christmas carols published — “갓 쓴 산타가 온다” at 99 of 134 in gugak"
+          },
+          "desc": {
+            "ko": "국악·댄스·재즈·발라드 한 곡씩 네 곡을 공개했습니다. 「갓 쓴 산타가 온다」가 공개 첫날 국악 차트 99위/134곡에 들었습니다.",
+            "en": "Published four songs — one each in gugak, dance, jazz and ballad. “갓 쓴 산타가 온다” entered the gugak chart at 99 of 134 on its first day."
+          },
+          "figure": {"ko": "4곡 공개 · 99위/134곡", "en": "4 songs · 99/134"},
+          "metrics": [
+            {"ko": "국악·댄스·재즈·발라드 4곡 공개 (12.16) · 12.20에 12곡으로 확장", "en": "Four songs published (16 Dec) in gugak, dance, jazz, ballad · expanded to 12 on 20 Dec"},
+            {"ko": "「갓 쓴 산타가 온다」 공개 첫날 국악 차트 99위/134곡", "en": "“갓 쓴 산타가 온다” at 99 of 134 in gugak on day one"}
+          ],
+          "links": [
+            {"label": {"ko": "AiM 차트", "en": "AiM Chart"}, "url": "https://aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-aim-carols"}
+          ]
+        },
+        {
+          "slug": "gallery",
+          "area": {"ko": "포트폴리오·전시", "en": "Portfolio & gallery"},
+          "title": {
+            "ko": "전시장 228점 — 「통화 감독관」·AI 캐럴 4곡 등재",
+            "en": "Gallery reaches 228 works — Voice AML Desk and the four carols added"
+          },
+          "desc": {
+            "ko": "voice-aml-desk(#227)와 aim-christmas-carols(#228)를 걸어 전시장이 228점·5개 제품군이 됐습니다.",
+            "en": "Added voice-aml-desk (#227) and aim-christmas-carols (#228), bringing the gallery to 228 works across five product groups."
+          },
+          "figure": {"ko": "전시장 228점 · 5개 제품군", "en": "228 works · 5 product groups"},
+          "metrics": [
+            {"ko": "전시장 226 → 228점 · hub/catalog.json 228항목·hub/index.html 동기화", "en": "Gallery 226 → 228 · hub/catalog.json 228 items and hub/index.html synced"},
+            {"ko": "#227 voice-aml-desk(특금법 음성 상담 에이전트 · LIVE) · #228 aim-christmas-carols(AI 캐럴 4곡 · LIVE)", "en": "#227 voice-aml-desk (AML voice agent, live) · #228 aim-christmas-carols (four carols, live)"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html#catalog"},
+            {"label": {"ko": "제품군 지도", "en": "Product map"}, "url": "hub/"}
+          ]
+        },
+        {
+          "slug": "ai-spark",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "세종사이버대 「AI 불씨」 Track 1 접수 — 「불씨를 옮기는 사람」",
+            "en": "Sejong Cyber University “AI Spark” — Track 1 filed"
+          },
+          "desc": {
+            "ko": "Track 1 「불씨를 옮기는 사람」을 21:45에 접수했습니다. 본선작 발표는 2026.12.26 15:00입니다.",
+            "en": "Filed Track 1, “불씨를 옮기는 사람”, at 21:45. Finalists are announced on 26 December 2026 at 15:00."
+          },
+          "figure": {"ko": "Track 1 · 2026-12-16 21:45 접수", "en": "Track 1 · filed 16 Dec 2026 21:45"},
+          "metrics": [
+            {"ko": "Track 1 「불씨를 옮기는 사람」 2026-12-16 21:45 접수", "en": "Track 1 “불씨를 옮기는 사람” filed 16 Dec 2026 21:45"},
+            {"ko": "본선작 발표 2026-12-26 15:00 · Track 2 v3는 12.19 17:18 제출", "en": "Finalists 26 Dec 2026 15:00 · Track 2 v3 filed 19 Dec 17:18"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 일회성 스크립트에서 48개 스킬로 · PII 평가의 정밀도와 재현율",
+            "en": "Two posts — from one-off scripts to 48 skills, and PII precision and recall"
+          },
+          "desc": {
+            "ko": "「일회성 스크립트가 마흔여덟 개 스킬이 되기까지 무엇이 달랐나」와 「개인정보를 100% 가리면 사업자번호까지 227건 지워집니다」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — what changed between one-off scripts and forty-eight skills, and why masking every personal number also erased 227 business numbers."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — field-to-product-toolkit-catalog · pii-eval-precision-recall", "en": "Two posts, Korean and English — field-to-product-toolkit-catalog, pii-eval-precision-recall"},
+            {"ko": "LinkedIn 게시 2건(08:52)", "en": "Two LinkedIn posts (08:52)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/field-to-product-toolkit-catalog.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/pii-eval-precision-recall.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7538752787250266112/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "md": "12.15",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "신간 3종 압화 에디션(저서 9종 15권 1,368쪽) · Zero-Leak AI Guard 심사 제출 · Doc AI RAG Ops 전시 · 제목 AI 말투 제거 · 기술글 3편",
+        "en": "Three new books (9 titles, 15 volumes, 1,368 pp.) · Zero-Leak AI Guard submitted to Chrome · Doc AI RAG Ops in the gallery · titles rewritten · three posts"
+      },
+      "items": [
+        {
+          "slug": "books",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "신간 3종 압화 에디션 — 저서 9종 15권 1,368쪽",
+            "en": "Three new pressed-leaf editions — 9 titles, 15 volumes, 1,368 pages"
+          },
+          "desc": {
+            "ko": "『말하는 대로 만들어진다: 바이브 코딩』(133쪽)·『이름 없는 기록들의 안부』(61쪽)·『공공금융 온프레미스 AI와 전자문서 지능화 실무』(123쪽) 세 권 317쪽을 더했습니다. epubcheck 5.4.0 오류·경고 0, 부크크 제작 게이트 3권 PASS.",
+            "en": "Added three books totalling 317 pages — 『말하는 대로 만들어진다: 바이브 코딩』 (133 pp.), 『이름 없는 기록들의 안부』 (61 pp.) and 『공공금융 온프레미스 AI와 전자문서 지능화 실무』 (123 pp.). epubcheck 5.4.0 reports 0 errors or warnings; three Bookkku production gates pass."
+          },
+          "figure": {"ko": "9종 15권 1,368쪽 (+317쪽)", "en": "9 titles · 15 volumes · 1,368 pp. (+317)"},
+          "metrics": [
+            {"ko": "『말하는 대로 만들어진다: 바이브 코딩』 A5 133쪽 · 5부 15장", "en": "『말하는 대로 만들어진다: 바이브 코딩』 — A5, 133 pp., 5 parts, 15 chapters"},
+            {"ko": "『이름 없는 기록들의 안부』 A5 61쪽 · 서문 + 다섯 편", "en": "『이름 없는 기록들의 안부』 — A5, 61 pp., preface and five pieces"},
+            {"ko": "『공공금융 온프레미스 AI와 전자문서 지능화 실무』 신국판 123쪽 · 4부 12장 · 부록 2", "en": "『공공금융 온프레미스 AI와 전자문서 지능화 실무』 — 123 pp., 4 parts, 12 chapters, 2 appendices"},
+            {"ko": "1,051 → 1,368쪽 · epubcheck 5.4.0 오류·경고 0 · books.html·books-exhibition.html·gallery.html 반영", "en": "1,051 → 1,368 pp. · epubcheck 5.4.0 clean · reflected in books.html, books-exhibition.html, gallery.html"}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html"},
+            {"label": {"ko": "저서 특별전", "en": "Book exhibition"}, "url": "books-exhibition.html"}
+          ]
+        },
+        {
+          "slug": "zero-leak",
+          "area": {"ko": "크롬 확장", "en": "Extensions"},
+          "title": {
+            "ko": "Zero-Leak AI Guard — Chrome 웹 스토어 심사 제출 · 개인정보처리방침 배치",
+            "en": "Zero-Leak AI Guard — submitted to the Chrome Web Store, privacy policy published"
+          },
+          "desc": {
+            "ko": "Zero-Leak AI Guard v1.0.0을 Chrome 웹 스토어에 심사 제출했고, 스토어가 요구하는 공개 개인정보처리방침을 /zero-leak/privacy.html에 올렸습니다. 탐지 13종·저장 3항목·외부 전송 0바이트.",
+            "en": "Submitted Zero-Leak AI Guard v1.0.0 to the Chrome Web Store and published the public privacy policy it requires at /zero-leak/privacy.html. Thirteen detectors, three stored settings, 0 bytes sent."
+          },
+          "figure": {"ko": "v1.0.0 심사 제출 · 탐지 13종 · E2E 35/35", "en": "v1.0.0 in review · 13 detectors · E2E 35/35"},
+          "metrics": [
+            {"ko": "Zero-Leak AI Guard v1.0.0 Chrome 웹 스토어 심사 제출 (2026-12-15 11:30)", "en": "Zero-Leak AI Guard v1.0.0 submitted to Chrome Web Store (15 Dec 11:30)"},
+            {"ko": "/zero-leak/privacy.html — 국문 9절 + 영문 9절 · /zero-leak/ 제품 소개 1면 · 외부 요청 0", "en": "/zero-leak/privacy.html — nine sections in Korean and English · one-page product introduction · 0 external requests"},
+            {"ko": "탐지 13종 · 권한 4개 사이트 · E2E 35건 35/35 · 12.19 v1.1.0(Pro) 공개", "en": "13 detectors · four site permissions · E2E 35/35 · v1.1.0 (Pro) went live 19 Dec"}
+          ],
+          "links": [
+            {"label": {"ko": "Zero-Leak 소개", "en": "Zero-Leak page"}, "url": "zero-leak/"},
+            {"label": {"ko": "개인정보처리방침", "en": "Privacy policy"}, "url": "zero-leak/privacy.html"}
+          ]
+        },
+        {
+          "slug": "doc-ai-rag-ops",
+          "area": {"ko": "기록관리 AI", "en": "Records AI"},
+          "title": {
+            "ko": "Doc AI RAG Ops 전시 226번째 — KORIE 704/1785(0.3944)",
+            "en": "Doc AI RAG Ops, work #226 — KORIE 704/1785 (0.3944)"
+          },
+          "desc": {
+            "ko": "한국어 복합문서·영수증·공문서·고문서 OCR과 RAG 품질 운영 시스템. pytest 999 total·996 passed·0 failed, 범위 밖 질문 20/20 기권, 목표 0.45 미달을 그대로 공개했습니다.",
+            "en": "An OCR and RAG quality-operations system for Korean mixed documents, receipts, official papers and old documents. pytest 999 total, 996 passed, 0 failed; out-of-scope questions abstained 20/20; the shortfall against the 0.45 target is stated openly."
+          },
+          "figure": {"ko": "pytest 996 passed · KORIE 704/1785 · 50초 쇼케이스", "en": "pytest 996 passed · KORIE 704/1785 · 50 s showcase"},
+          "metrics": [
+            {"ko": "전시장 225 → 228점 · #226 doc-ai-rag-ops (G2 · AI·에이전트 · LIVE) · 제품 소개 /doc-ai-rag-ops/", "en": "Gallery 225 → 228 · #226 doc-ai-rag-ops (G2, AI & agents, live) · product page /doc-ai-rag-ops/"},
+            {"ko": "pytest 999 total · 996 passed · 0 failed · 3 skipped (132파일) · KORIE 704/1785(0.3944) · 범위 밖 질문 20/20 기권", "en": "pytest 999 total, 996 passed, 0 failed, 3 skipped (132 files) · KORIE 704/1785 (0.3944) · out-of-scope abstention 20/20"},
+            {"ko": "50초 쇼케이스 국·영문 2편(1280×720 · 50.083초) · 개인정보 마스킹·감사 로그 · FastAPI /api/v1/metrics", "en": "50 s showcase in Korean and English (1280×720, 50.083 s) · PII masking and audit log · FastAPI /api/v1/metrics"}
+          ],
+          "links": [
+            {"label": {"ko": "Doc AI RAG Ops", "en": "Doc AI RAG Ops"}, "url": "doc-ai-rag-ops/"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-doc-ai-rag-ops"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 3편 발행 — 429 실패 귀속 · 결정적 릴리스 게이트 · 초록불 검사",
+            "en": "Three posts — attributing 429 failures, deterministic release gates, and who checks the green check"
+          },
+          "desc": {
+            "ko": "「기관이 429를 돌려주면 우리 테스트는 그걸 우리 버그로 셉니다」, 「같은 파일을 두 번 채점해도 점수가 같다는 걸 어떻게 증명하나」, 「AI를 잘 쓰는 사람과 판정을 맡길 수 있는 사람은 무엇이 다른가」를 국·영문으로 냈습니다.",
+            "en": "Published three posts in Korean and English — when a 429 is counted as our bug, how to prove a file scores the same twice, and what separates using AI well from being trusted with the verdict."
+          },
+          "figure": {"ko": "국·영문 3편 · LinkedIn 3건", "en": "3 posts (KO & EN) · 3 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 3편 국·영문 — channel-failure-attribution · deterministic-release-gate · who-checks-the-green-check", "en": "Three posts, Korean and English — channel-failure-attribution, deterministic-release-gate, who-checks-the-green-check"},
+            {"ko": "LinkedIn 게시 3건(09:45 · 09:45 · 23:05)", "en": "Three LinkedIn posts (09:45, 09:45, 23:05)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/channel-failure-attribution.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/deterministic-release-gate.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/who-checks-the-green-check.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7538402995449798658/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "md": "12.14",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "Microsoft Learn 수준 20(배지 2,945) · 부크크 5권 입점·KDP 4권 최종본 · 바이브 코딩 페스타 본선 심사 6/6 · NEXMUSE 2027 접수 · 기술글 2편",
+        "en": "Microsoft Learn level 20 (2,945 badges) · five books on Bookkku, four KDP finals · Vibe Coding Festa jury 6/6 · NEXMUSE 2027 entered · two posts"
+      },
+      "items": [
+        {
+          "slug": "mslearn",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "Microsoft Learn 200차 — 수준 20 돌파",
+            "en": "Microsoft Learn round 200 — level 20"
+          },
+          "desc": {
+            "ko": "배지 2,945·경로 트로피 795·성취 3,740·4,532,800 / 50,000,000 XP로 18:57에 수준 20을 돌파했습니다(19:03 실측). 수료·자격은 2,978건이 됐습니다.",
+            "en": "Reached level 20 at 18:57 (measured 19:03) with 2,945 badges, 795 path trophies, 3,740 achievements and 4,532,800 of 50,000,000 XP. Credentials reached 2,978."
+          },
+          "figure": {"ko": "배지 2,945 · 795 트로피 · Lv.20 · 4,532,800 XP", "en": "2,945 badges · 795 trophies · Lv.20 · 4,532,800 XP"},
+          "metrics": [
+            {"ko": "200차 — 배지 2,945 · 경로 트로피 795 · 성취 3,740 · 4,532,800 / 50,000,000 XP · 수준 20 (2026.12.14 19:03)", "en": "Round 200 — 2,945 badges, 795 path trophies, 3,740 achievements, 4,532,800 / 50,000,000 XP, level 20 (14 Dec 19:03)"},
+            {"ko": "한 회차에 4경로 162단원 · +39,050 XP · 배지 +18 · 트로피 +4", "en": "One round: 4 paths, 162 units, +39,050 XP, +18 badges, +4 trophies"},
+            {"ko": "수료·자격 2,978건 — Microsoft Learn 2,945 + 여덟 기관 33", "en": "Credentials 2,978 — Microsoft Learn 2,945 plus 33 from eight institutions"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-cred-mslearn"},
+            {"label": {"ko": "자격 섹션", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        },
+        {
+          "slug": "books",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "부크크 종이책 5권 정식 입점 · KDP 영문 4권 최종본",
+            "en": "Five Korean paperbacks listed on Bookkku · four English KDP finals"
+          },
+          "desc": {
+            "ko": "『AI, 300년 전의 일기를 펼치다』(17,000원) 등 5권이 정식 입점해 교보문고·영풍문고·알라딘·예스24·북센 외부유통 25건이 접수됐습니다. Amazon KDP 영문 4권은 최종본을 제출했습니다.",
+            "en": "Five titles — including 『AI, 300년 전의 일기를 펼치다』 (KRW 17,000) — were listed, with 25 external distribution requests to Kyobo, Youngpoong, Aladin, Yes24 and Booksen. The final files of four English titles were submitted to Amazon KDP."
+          },
+          "figure": {"ko": "부크크 5권 · KDP 4권 · 외부유통 25건", "en": "5 on Bookkku · 4 on KDP · 25 distribution requests"},
+          "metrics": [
+            {"ko": "부크크 726718 · 720495 · 720491 · 720489 · 720486 — 17,000~19,000원 정식 입점", "en": "Bookkku 726718, 720495, 720491, 720489, 720486 — listed at KRW 17,000–19,000"},
+            {"ko": "외부유통 25건 접수 — 교보문고·영풍문고·알라딘·예스24·북센 (최장 4주)", "en": "25 external distribution requests — Kyobo, Youngpoong, Aladin, Yes24, Booksen (up to four weeks)"},
+            {"ko": "KDP 영문 4권 최종본 제출 · 저서 12권 1,051쪽", "en": "Final files of four English KDP titles submitted · 12 volumes, 1,051 pp."}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html"},
+            {"label": {"ko": "저서 특별전", "en": "Book exhibition"}, "url": "books-exhibition.html"}
+          ]
+        },
+        {
+          "slug": "festa-jury",
+          "area": {"ko": "공모전·심사", "en": "Contest & jury"},
+          "title": {
+            "ko": "바이브 코딩 페스타 본선 6작품 심사 6/6 · NEXMUSE 2027 접수 · Dobogó 신청",
+            "en": "Vibe Coding Festa finals judged 6/6 · NEXMUSE 2027 entered · Dobogó application"
+          },
+          "desc": {
+            "ko": "행안부 「2026년 말하는대로, 바이브 코딩 페스타」 본선 6작품을 회원 심사로 모두 평가(93·96·90·92·92·95). 《VERIN — 사라지지 않아》를 NEXMUSE 2027에 접수(NEX-2027-000264)하고 Dobogó 파운딩 디렉터를 신청했습니다.",
+            "en": "Judged all six finals entries of the Ministry of the Interior’s Vibe Coding Festa as a member juror (93, 96, 90, 92, 92, 95). Entered “VERIN — 사라지지 않아” in NEXMUSE 2027 (NEX-2027-000264) and applied as a founding director for Dobogó."
+          },
+          "figure": {"ko": "심사 6/6 · NEX-2027-000264", "en": "Jury 6/6 · NEX-2027-000264"},
+          "metrics": [
+            {"ko": "본선 6작품 회원 심사 6/6 — 점수 93·96·90·92·92·95 · 증빙 카드 2장", "en": "Member jury 6/6 — scores 93, 96, 90, 92, 92, 95 · two evidence cards"},
+            {"ko": "NEXMUSE 2027 — 《VERIN — 사라지지 않아》 3분 02초 · 50컷 · 접수번호 NEX-2027-000264 (2026-12-14)", "en": "NEXMUSE 2027 — “VERIN — 사라지지 않아”, 3 min 2 s, 50 cuts, entry NEX-2027-000264 (14 Dec 2026)"},
+            {"ko": "Dobogó 어워즈 파운딩 디렉터 신청(검토 중 · 2026-12-14 04:41)", "en": "Dobogó Awards founding director application (under review, 14 Dec 2026 04:41)"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-festa-jury"},
+            {"label": {"ko": "YouTube", "en": "YouTube"}, "url": "https://youtu.be/ub0Sxlo-qsI"},
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 규정을 바꾸면 무엇이 뒤집히나 · 발표자가 넘기면 17밀리초 뒤",
+            "en": "Two posts — what flips when a rule changes, and 17 ms behind the presenter"
+          },
+          "desc": {
+            "ko": "「규정을 바꾸면 무엇이 뒤집히는가」와 「발표자가 장을 넘기면 17밀리초 뒤 청중 화면이 따라온다」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — finding counterexamples with Z3 when a rule changes, and a lecture relay that turns a presenter’s page into an audience screen 17 milliseconds later."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — law-semantic-diff · live-lecture-sync", "en": "Two posts, Korean and English — law-semantic-diff, live-lecture-sync"},
+            {"ko": "LinkedIn 게시 2건(08:51 · 08:54)", "en": "Two LinkedIn posts (08:51, 08:54)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/law-semantic-diff.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/live-lecture-sync.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7538028021182787584/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "md": "12.13",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "경남관광·한국벤처투자·부산 AI 영상 공모전 3건 제출 · Coursera Google AI 4강 수료(수료·자격 2,575건) · 기술글 2편",
+        "en": "Three video contests entered (Gyeongnam, KVIC, Busan) · four Coursera Google AI courses (2,575 credentials) · two posts"
+      },
+      "items": [
+        {
+          "slug": "video-contests",
+          "area": {"ko": "영상 공모전", "en": "Video contests"},
+          "title": {
+            "ko": "경남관광·한국벤처투자·부산 AI 영상 공모전 3건 제출",
+            "en": "Three AI video contests entered — Gyeongnam tourism, KVIC, Busan"
+          },
+          "desc": {
+            "ko": "경남관광 AI 콘텐츠 공모전(릴스·카드뉴스 6장), 한국벤처투자 「스타트업에 날개를!」(「천 원의 날개」), 부산 미래 직업·평생교육 AI 영상 공모전(「다음 역은, 미래입니다」 58초)에 냈습니다.",
+            "en": "Entered the Gyeongnam tourism AI content contest (a reel and six card-news cards), the KVIC startup short-video contest (“천 원의 날개”) and the Busan future-jobs AI video contest (“다음 역은, 미래입니다”, 58 s)."
+          },
+          "figure": {"ko": "3건 · 경남·KVIC·부산", "en": "3 entries · Gyeongnam, KVIC, Busan"},
+          "metrics": [
+            {"ko": "2026 경남관광 AI 콘텐츠 공모전 — 「경남, 30초에 담다」 릴스·카드뉴스 6장 · 12.13 게시", "en": "2026 Gyeongnam tourism AI content contest — reel and six card-news cards, posted 13 Dec"},
+            {"ko": "한국벤처투자 「스타트업에 날개를!」 — 「천 원의 날개」 · 17:19 접수 확인", "en": "KVIC startup short-video contest — “천 원의 날개”, filed 17:19"},
+            {"ko": "2026 부산 미래 직업·평생교육 AI 영상 공모전 — 「다음 역은, 미래입니다」 58초 · 1080p · 22:16 접수", "en": "2026 Busan future-jobs and lifelong-learning AI video contest — “다음 역은, 미래입니다”, 58 s, 1080p, filed 22:16"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리 · 경남", "en": "Evidence · Gyeongnam"}, "url": "gallery.html#g-gyeongnam"},
+            {"label": {"ko": "증빙 갤러리 · KVIC", "en": "Evidence · KVIC"}, "url": "gallery.html#g-kvic"},
+            {"label": {"ko": "증빙 갤러리 · 부산", "en": "Evidence · Busan"}, "url": "gallery.html#g-busan"}
+          ]
+        },
+        {
+          "slug": "credentials",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "Coursera 「Google AI」 4강 수료 · MS Learn 169차 — 수료·자격 2,575건",
+            "en": "Four Coursera Google AI courses · MS Learn round 169 — 2,575 credentials"
+          },
+          "desc": {
+            "ko": "Coursera Google AI 4강(②③⑤⑥) 수료증 4장과 Credly 배지 4종을 더해 자격 기관이 9개가 됐고, MS Learn은 배지 2,542·수준 19가 됐습니다. 수료·자격은 2,575건입니다.",
+            "en": "Added four Coursera Google AI course certificates (②③⑤⑥) and four Credly badges, bringing the institutions to nine. Microsoft Learn stood at 2,542 badges, level 19. Credentials reached 2,575."
+          },
+          "figure": {"ko": "수료·자격 2,575건 · 9개 기관", "en": "2,575 credentials · 9 institutions"},
+          "metrics": [
+            {"ko": "Coursera Google AI 4강 — 수료증 ID Y26WEJSZSDRV · 5SJKG9MY157Y · 9BEAV8X5EC4P · RV6JGIJ4UETU · Credly 배지 4종", "en": "Coursera Google AI, four courses — certificate IDs Y26WEJSZSDRV, 5SJKG9MY157Y, 9BEAV8X5EC4P, RV6JGIJ4UETU · four Credly badges"},
+            {"ko": "Microsoft Learn 169차 — 배지 2,542 · 트로피 672 · 성취 3,214 · 3,848,975 XP · 수준 19", "en": "Microsoft Learn round 169 — 2,542 badges, 672 trophies, 3,214 achievements, 3,848,975 XP, level 19"},
+            {"ko": "수료·자격 2,405 → 2,575건 · 자격 기관 8 → 9개", "en": "Credentials 2,405 → 2,575 · institutions 8 → 9"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-cred-coursera"},
+            {"label": {"ko": "자격 섹션", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        },
+        {
+          "slug": "blog",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술글 2편 발행 — 빈칸은 가설로만 남긴다 · 법령의 보존기간을 판정 규칙으로",
+            "en": "Two posts — gaps kept only as hypotheses, and retention periods turned into decision rules"
+          },
+          "desc": {
+            "ko": "「빈칸은 지우지 않고 가설로만 남긴다」와 「법령의 보존기간은 영구·30년·5년이 아니다」를 국·영문으로 냈습니다.",
+            "en": "Published two posts in Korean and English — attaching evidence, confidence and an unresolved code to 756 gaps rather than guessing, and turning 116 retention notations into decision rules."
+          },
+          "figure": {"ko": "국·영문 2편 · LinkedIn 2건", "en": "2 posts (KO & EN) · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "기술글 2편 국·영문 — lacuna-hypothesis-layer · retention-disposition-engine", "en": "Two posts, Korean and English — lacuna-hypothesis-layer, retention-disposition-engine"},
+            {"ko": "LinkedIn 게시 2건(08:54 · 08:56)", "en": "Two LinkedIn posts (08:54, 08:56)"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/lacuna-hypothesis-layer.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/retention-disposition-engine.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/feed/update/urn:li:share:7537666335552688128/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "md": "12.12",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "Frontier Security Hackathon 2027 참가 확정 · 경북 AI 캐럴송 《갓 쓴 산타가 온다》 접수 · 기술블로그 「기록과 추론」 첫 발행",
+        "en": "Frontier Security Hackathon 2027 registered · Gyeongbuk AI carol contest entry · “Records & Reasoning” blog launched"
+      },
+      "items": [
+        {
+          "slug": "frontier",
+          "area": {"ko": "해커톤", "en": "Hackathon"},
+          "title": {
+            "ko": "Frontier Security Hackathon 2027 참가 확정",
+            "en": "Frontier Security Hackathon 2027 — registered"
+          },
+          "desc": {
+            "ko": "AI 에이전트를 공격·방어·보호하는 48시간 온라인 해커톤(상금 $3,000+)에 참가를 확정했습니다. 네 트랙 가운데 에이전트 공급망(MCP 서버·스킬 스캐너·서명·출처 증명)이 만드는 기록관리 MCP와 가장 가깝습니다.",
+            "en": "Confirmed a place in a 48-hour online hackathon to attack, defend and secure AI agents (prize pool $3,000+). Of its four tracks, the agent supply chain — MCP servers, skill scanners, signing and provenance — is closest to the records MCP servers being built."
+          },
+          "figure": {"ko": "2027-01-16~18 · 48시간 온라인 · $3,000+", "en": "16–18 Jan 2027 · 48-hour online · $3,000+"},
+          "metrics": [
+            {"ko": "행사 2027-01-16~18 KST · 48시간 온라인 해커톤 · 신청 완료 2026-12-12", "en": "Event 16–18 Jan 2027 KST · 48-hour online hackathon · registered 12 Dec 2026"},
+            {"ko": "네 트랙 가운데 「에이전트 공급망」 — MCP 서버·스킬 스캐너·서명·출처 증명", "en": "Chosen track: agent supply chain — MCP servers, skill scanners, signing, provenance"}
+          ],
+          "links": [
+            {"label": {"ko": "행사 안내", "en": "Event page"}, "url": "https://luma.com/jdrcdows"},
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "carol",
+          "area": {"ko": "음악", "en": "Music"},
+          "title": {
+            "ko": "경상북도 AI 캐럴송 공모전 — 《갓 쓴 산타가 온다》 접수",
+            "en": "Gyeongbuk AI carol contest — “갓 쓴 산타가 온다” entered"
+          },
+          "desc": {
+            "ko": "안동 하회마을·경주 첨성대·포항 호미곶·울릉도·독도까지 도는 2분 00초 캐럴을 개인 1인 1작품으로 접수했습니다. 12.16 공개 후 국악 차트 99위/134곡에 들었습니다.",
+            "en": "Entered a 2-minute carol that travels from Andong’s Hahoe Village to Gyeongju’s Cheomseongdae, Homigot, Ulleungdo and Dokdo — one entry per person. After its 16 December release it entered the gugak chart at 99 of 134."
+          },
+          "figure": {"ko": "2분 00초 · 국악 99위/134곡", "en": "2 min 00 s · gugak 99/134"},
+          "metrics": [
+            {"ko": "2026 경상북도 AI 캐럴송 공모전 — 개인 1인 1작품 · 12.12 접수 · 수상작 발표 12.21", "en": "2026 Gyeongbuk AI carol contest — one entry per person, filed 12 Dec, winners 21 Dec"},
+            {"ko": "2분 00초 · ElevenLabs Music v2.5(Higgsfield) · 가사·작곡·편곡·보컬 AI 제작", "en": "2 min 00 s · ElevenLabs Music v2.5 (Higgsfield) · lyrics, composition, arrangement and vocals made with AI"},
+            {"ko": "표지는 원곡 파형으로 만든 앨범 카드 · 원곡 미리듣기(mp3 · 2분 · 128 kbps)", "en": "Cover is an album card drawn from the song’s waveform · 2-minute 128 kbps preview included"}
+          ],
+          "links": [
+            {"label": {"ko": "AiM 차트", "en": "AiM Chart"}, "url": "https://www.aimchart.co.kr/album/f11ad156-cc39-4205-897f-9b09fb985a0f"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-carol"}
+          ]
+        },
+        {
+          "slug": "blog-start",
+          "area": {"ko": "기술블로그", "en": "Tech blog"},
+          "title": {
+            "ko": "기술블로그 「기록과 추론」 첫 발행 — 국·영문 2편",
+            "en": "“Records & Reasoning” blog launched — two posts in Korean and English"
+          },
+          "desc": {
+            "ko": "매일 08:30 두 편 체제의 첫날. 「모델에 결정을 더 맡기면 에이전트는 왜 조용히 틀리는가」와 「이 엑셀을 AI에 붙여넣어도 되나요?」를 국·영문으로 내고 LinkedIn에 함께 올렸습니다.",
+            "en": "Day one of a two-posts-a-day 08:30 schedule. Published two posts in Korean and English — why agents fail quietly when given more decisions, and whether this spreadsheet may be pasted into an AI — and shared both on LinkedIn."
+          },
+          "figure": {"ko": "첫 발행 2편 · 국·영문 · LinkedIn 2건", "en": "2 launch posts · KO & EN · 2 LinkedIn posts"},
+          "metrics": [
+            {"ko": "첫 글 — harness-engineering-agentic-ai · zero-leak-mcp-architecture (국·영문)", "en": "Launch posts — harness-engineering-agentic-ai, zero-leak-mcp-architecture (KO & EN)"},
+            {"ko": "LinkedIn 게시 2건(09:40) · giscus 댓글 · 발행 08:30", "en": "Two LinkedIn posts (09:40) · giscus comments · 08:30 slot"}
+          ],
+          "links": [
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/harness-engineering-agentic-ai.html"},
+            {"label": {"ko": "기술블로그", "en": "Tech blog"}, "url": "blog/posts/zero-leak-mcp-architecture.html"},
+            {"label": {"ko": "LinkedIn", "en": "LinkedIn"}, "url": "https://www.linkedin.com/posts/changgi-song-b2914466_aiagents-harnessengineering-mcp-share-7537314958846386176-eceY/"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "md": "12.11",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "AI 교육 실적 11회·94.5시간·325명 · 바이브 코딩 페스타 예선 아차상 · 장관 표창장 실물·상훈 6건 · 시집 사이트 통합 · 한강버스 영상 이력",
+        "en": "AI training 11 sessions, 94.5 hours, 325 trainees · Vibe Coding Festa preliminary award · Minister’s commendation and six awards · poetry collection on site · Hangang Bus video record"
+      },
+      "items": [
+        {
+          "slug": "award",
+          "area": {"ko": "수상", "en": "Award"},
+          "title": {
+            "ko": "「2026 말하는대로, 바이브 코딩 페스타」 예선 아차상",
+            "en": "Vibe Coding Festa 2026 — preliminary runner-up award"
+          },
+          "desc": {
+            "ko": "행정안전부 주최 공모에서 예선 아차상(행안부 소속 60건 중 5~8위 · 상품 10만 원 상당)을 통보받았습니다. 전체 75건 가운데 상위 12명 이내입니다.",
+            "en": "Notified of a preliminary runner-up award in the Ministry of the Interior’s contest — 5th to 8th among the ministry’s 60 entries, with a prize worth KRW 100,000; within the top 12 of 75 entries overall."
+          },
+          "figure": {"ko": "예선 아차상 · 5~8위 · 상품 10만 원 상당", "en": "Preliminary runner-up · 5th–8th · KRW 100,000 prize"},
+          "metrics": [
+            {"ko": "행안부 소속 60건 중 5~8위 (본선 진출 4명 다음 고득점 4명) · 전체 75건 중 상위 12명 이내", "en": "5th–8th of 60 ministry entries · within the top 12 of 75 overall"},
+            {"ko": "2026-12-11 통보 · 상품 10만 원 상당 · 본선 6팀에는 진출하지 않음", "en": "Notified 11 Dec 2026 · KRW 100,000 prize · not among the six finals teams"},
+            {"ko": "출품 2작품 — 브라우저 0바이트 AI 업무 하네스 · 고문서 한 장", "en": "Two entries — a 0-byte browser AI work harness and “고문서 한 장”"}
+          ],
+          "links": [
+            {"label": {"ko": "이력 · 상훈", "en": "Career · awards"}, "url": "index.html#career"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-vibe-coding"}
+          ]
+        },
+        {
+          "slug": "awards-record",
+          "area": {"ko": "수상·증빙", "en": "Awards & evidence"},
+          "title": {
+            "ko": "행정안전부 장관 표창장 실물 등재 · 상훈·수상 6건 정비",
+            "en": "Minister’s commendation added as a real certificate · six awards set in order"
+          },
+          "desc": {
+            "ko": "제 22-10648 호(2022-12-30) 표창장 실물을 갤러리에 걸고, 경력 전수분석 정본 수치로 상훈 6건(공직 2·공모 입상 1·공직 이전 3)을 정비했습니다.",
+            "en": "Hung the actual Minister of the Interior commendation no. 22-10648 (30 Dec 2022) in the gallery and set the awards to six — two in public service, one contest award, three before public service — from the full career analysis."
+          },
+          "figure": {"ko": "표창장 제 22-10648 호 · 상훈·수상 6건", "en": "Commendation 22-10648 · six awards"},
+          "metrics": [
+            {"ko": "행정안전부 장관 표창장 제 22-10648 호 · 2022-12-30 · 혁신행정 유공 · 300dpi 실물", "en": "Minister of the Interior commendation no. 22-10648, 30 Dec 2022, innovation in administration, 300 dpi original"},
+            {"ko": "상훈·수상 6건 — 공직 2 · 공모 입상 1 · 공직 이전 3 (서울특별시장상 제1346호 · 한국정보과학회 우수논문상 · 군산대 튜터상 제8호)", "en": "Six awards — two in public service, one contest award, three earlier (Seoul Mayor’s award no. 1346, KIISE best paper, Kunsan tutor award no. 8)"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리 · 표창장", "en": "Evidence · commendation"}, "url": "gallery.html#g-award-miis"},
+            {"label": {"ko": "이력 · 상훈", "en": "Career · awards"}, "url": "index.html#career"}
+          ]
+        },
+        {
+          "slug": "training",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "2026 기록관리교육센터 AI 교육 실적 — 11회·94.5시간·325명",
+            "en": "2026 records-management training centre AI results — 11 sessions, 94.5 hours, 325 trainees"
+          },
+          "desc": {
+            "ko": "AI 단독 과정 3종 6회를 포함해 AI 교육은 11회·94.5시간·325명(해커톤 포함 343명), 공공AI 누적은 15개 기수 468명입니다. 수강생이 학교앨범 수집도구·국회 요구자료 프로그램·기록물 안내 챗봇을 직접 개발했습니다.",
+            "en": "AI training totalled 11 sessions, 94.5 hours and 325 trainees (343 including the hackathon), with 468 across 15 cohorts of public AI training. Trainees built a school-album collection tool, a National Assembly request programme and a records chatbot themselves."
+          },
+          "figure": {"ko": "11회 · 94.5시간 · 325명 (해커톤 포함 343명)", "en": "11 sessions · 94.5 h · 325 trainees (343 with hackathon)"},
+          "metrics": [
+            {"ko": "AI 단독 과정 3종 6회 190명 · 만족도 92.0·91.4·90.3점 · AI 교과목 4과정 135명 · AI 정책해커톤 18명", "en": "Three stand-alone AI courses, six sessions, 190 people · satisfaction 92.0, 91.4, 90.3 · four AI-subject courses 135 · AI policy hackathon 18"},
+            {"ko": "합계 11회 · 94.5시간 · 325명 (해커톤 포함 343명)", "en": "Total 11 sessions · 94.5 h · 325 people (343 including the hackathon)"},
+            {"ko": "공공AI 누적 15개 기수 468명 — 2024년 154 · 2025년 124 · 2026년 190", "en": "Public AI cumulative, 15 cohorts, 468 people — 154 (2024), 124 (2025), 190 (2026)"}
+          ],
+          "links": [
+            {"label": {"ko": "이력 · 연도별 성과", "en": "Career · yearly results"}, "url": "index.html#career"},
+            {"label": {"ko": "기관·실적", "en": "Clients"}, "url": "index.html#clients"}
+          ]
+        },
+        {
+          "slug": "season-book",
+          "area": {"ko": "저술·출판", "en": "Books"},
+          "title": {
+            "ko": "시집 『계절이 남긴 흔적』 사이트 통합 · 2.5D 패럴랙스 릴스",
+            "en": "Poetry collection “계절이 남긴 흔적” joins the site · a 2.5D parallax reel"
+          },
+          "desc": {
+            "ko": "국문 83쪽·영문 84쪽 A5 시집(시 23편)을 여섯 번째 책으로 넣고 시집 전용 서가를 세웠습니다. 2.5D 패럴랙스 릴스(1080×1920·60fps·8초)도 함께 올렸습니다.",
+            "en": "Added the poetry collection (Korean 83 pp., English 84 pp., A5, 23 poems) as the sixth book with its own shelf. A 2.5D parallax reel (1080×1920, 60 fps, 8 s) went up alongside it."
+          },
+          "figure": {"ko": "83/84쪽 · 시 23편 · 2.5D 릴스 60fps", "en": "83/84 pp. · 23 poems · 2.5D reel 60 fps"},
+          "metrics": [
+            {"ko": "국문 83쪽 · 영문 84쪽 · A5 · 부 5 · 장 11 · 시 23편 · 머리말과 시 「오후의 빵」 전문 공개", "en": "Korean 83 pp., English 84 pp., A5 · 5 parts, 11 chapters, 23 poems · preface and full poem “오후의 빵”"},
+            {"ko": "2.5D 패럴랙스 릴스 — 1080×1920 · 60fps · 8초 · PSNR 44.52dB · 웹 720×1280 185,482B", "en": "2.5D parallax reel — 1080×1920, 60 fps, 8 s, PSNR 44.52 dB · web 720×1280, 185,482 bytes"}
+          ],
+          "links": [
+            {"label": {"ko": "저서 미리보기", "en": "Books preview"}, "url": "books.html#b6"},
+            {"label": {"ko": "압화 표본 특별전", "en": "Pressed-leaf exhibition"}, "url": "nature-archive.html"}
+          ]
+        },
+        {
+          "slug": "hangang-bus",
+          "area": {"ko": "영상·공모", "en": "Video & contest"},
+          "title": {
+            "ko": "한강버스 AI 영상 공모전 출품 이력 등재",
+            "en": "Hangang Bus AI video contest entry added to the record"
+          },
+          "desc": {
+            "ko": "《강 위의 하루》 59.5초·9:16 1080×1920 — 2026-10-09 이메일로 낸 출품을 지원 이력 네 곳에 올렸습니다. 결과는 아직 발표되지 않았습니다.",
+            "en": "“강 위의 하루”, 59.5 s, 9:16, 1080×1920 — the entry emailed on 9 October 2026 was added to four submission records. The result has not yet been announced."
+          },
+          "figure": {"ko": "59.5초 · 9:16 · 2026-10-09 제출", "en": "59.5 s · 9:16 · filed 9 Oct 2026"},
+          "metrics": [
+            {"ko": "AI영상 부문 주제 2 「AI로 상상하는 한강버스의 10년 뒤 모습」 · 개인 · 59.5초 · 9:16(1080×1920)", "en": "AI video, theme 2 — Hangang Bus ten years on, imagined with AI · individual · 59.5 s · 9:16 (1080×1920)"},
+            {"ko": "2026-10-09 13:51 이메일 제출 · 결과 미발표 · 접수증 이미지 없어 글로만 기록", "en": "Emailed 9 Oct 2026 13:51 · result pending · recorded in text only, no receipt image"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"},
+            {"label": {"ko": "이력 · 강연·공모", "en": "Career · contests"}, "url": "index.html#career"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "md": "12.05",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "Claude for Open Source Program 지원 완료 · 포트폴리오 실측 정합(크레딧 118,665원) · 6대 저장소 GitHub Pages",
+        "en": "Applied to Claude for Open Source · portfolio figures reconciled (KRW 118,665 spent) · six repositories on GitHub Pages"
+      },
+      "items": [
+        {
+          "slug": "claude-oss",
+          "area": {"ko": "오픈소스·프로그램", "en": "Open source & programme"},
+          "title": {
+            "ko": "Claude for Open Source Program 지원 — changgi/archive-tools(MIT)",
+            "en": "Applied to the Claude for Open Source Program — changgi/archive-tools (MIT)"
+          },
+          "desc": {
+            "ko": "GitHub @changgi 계정(2015-01-24 개설)으로 요건을 확인하고, MIT 라이선스·원격 MCP 13도구·고문서 726건·자동 테스트 144건을 갖춘 archive-tools로 지원을 마쳤습니다.",
+            "en": "Checked the requirements with the @changgi GitHub account (opened 24 January 2015) and applied with archive-tools — MIT licence, 13 remote MCP tools, 726 old documents and more than 144 automated tests."
+          },
+          "figure": {"ko": "archive-tools · MIT · 13 도구 · 726건", "en": "archive-tools · MIT · 13 tools · 726 docs"},
+          "metrics": [
+            {"ko": "제출 2026-12-05 10:49 · 프로그램 페이지 claude.com/contact-sales/claude-for-oss", "en": "Submitted 5 Dec 2026 10:49 · programme page claude.com/contact-sales/claude-for-oss"},
+            {"ko": "대표 저장소 changgi/archive-tools — MIT · 원격 MCP 13도구 · 고문서 726건 코퍼스 · 자동 테스트 144건 이상", "en": "Lead repository changgi/archive-tools — MIT, 13 remote MCP tools, 726-document corpus, 144+ automated tests"},
+            {"ko": "지원 구분 생태계 공백 기여(Ecosystem Impact) · Claude Max·Claude Code 활용 계획", "en": "Category: Ecosystem Impact · plan for Claude Max and Claude Code"}
+          ],
+          "links": [
+            {"label": {"ko": "프로그램 안내", "en": "Programme page"}, "url": "https://claude.com/contact-sales/claude-for-oss"},
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "portfolio-sync",
+          "area": {"ko": "포트폴리오·기록", "en": "Portfolio & record"},
+          "title": {
+            "ko": "포트폴리오 실측 정합 · 크레딧 집행 118,665원 반영 · 6대 저장소 GitHub Pages",
+            "en": "Portfolio reconciled to measured values · KRW 118,665 spent · six repositories on GitHub Pages"
+          },
+          "desc": {
+            "ko": "10:45 기준 크레딧 집행 118,665원·잔여 481,335원을 포트폴리오에 반영하고, 6대 저장소를 GitHub Pages에 마무리했습니다. 포트폴리오는 개설 이틀 만에 실측 수치를 스스로 맞추기 시작했습니다.",
+            "en": "Reconciled the portfolio to KRW 118,665 spent and KRW 481,335 left as of 10:45, and finished putting six repositories on GitHub Pages. Two days after opening, the portfolio began matching itself to measured figures."
+          },
+          "figure": {"ko": "집행 118,665원 · 잔여 481,335원 · 6대 저장소", "en": "Spent KRW 118,665 · left 481,335 · six repositories"},
+          "metrics": [
+            {"ko": "크레딧 집행 118,665원 · 잔여 481,335원 (2026-12-05 10:45 KST)", "en": "Credit spent KRW 118,665 · remaining 481,335 (5 Dec 2026 10:45 KST)"},
+            {"ko": "6대 저장소 GitHub Pages 완주 · 공개 주소 changgi.archives.ai.kr", "en": "Six repositories completed on GitHub Pages · public address changgi.archives.ai.kr"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"},
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "md": "12.04",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "공식 포트폴리오 개설(changgi.archives.ai.kr) · 바이브 코딩 페스타 2작품 접수 · 공공AX UC137 발제 허브",
+        "en": "Official portfolio opened (changgi.archives.ai.kr) · two entries to Vibe Coding Festa · Public AX UC137 talk hub"
+      },
+      "items": [
+        {
+          "slug": "portfolio-open",
+          "area": {"ko": "포트폴리오", "en": "Portfolio"},
+          "title": {
+            "ko": "송창기 공식 포트폴리오 개설 — changgi.archives.ai.kr",
+            "en": "Song Chang-gi’s official portfolio opened — changgi.archives.ai.kr"
+          },
+          "desc": {
+            "ko": "이력서 A4 1쪽·경력기술서와 함께 공개 저장소 changgi/changgi-portfolio와 도메인 changgi.archives.ai.kr를 열었습니다. 이후 모든 활동의 기준면이 됐습니다.",
+            "en": "Opened the public repository changgi/changgi-portfolio and the domain changgi.archives.ai.kr together with a one-page A4 résumé and a career record. It became the reference surface for everything that followed."
+          },
+          "figure": {"ko": "2026.12.04 개설 · A4 1쪽 이력서", "en": "Opened 4 Dec 2026 · one-page A4 résumé"},
+          "metrics": [
+            {"ko": "공개 저장소 changgi/changgi-portfolio · GitHub Pages · 도메인 changgi.archives.ai.kr (CNAME changgi → changgi.github.io)", "en": "Public repository changgi/changgi-portfolio · GitHub Pages · domain changgi.archives.ai.kr"},
+            {"ko": "이력서 A4 1쪽 PDF · STAR 경력기술서 · 드라이브 백업", "en": "One-page A4 résumé PDF · STAR career record · Drive backup"},
+            {"ko": "개설 2026-12-04 17:18~18:03", "en": "Opened 4 Dec 2026, 17:18–18:03"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"},
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        },
+        {
+          "slug": "vibe-festa",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "「2026 말하는대로, 바이브 코딩 페스타」 2작품 접수 + 메이킹 필름",
+            "en": "Vibe Coding Festa 2026 — two entries filed, plus a making film"
+          },
+          "desc": {
+            "ko": "작품 1 「공공기관 망분리·개인정보 유출 Zero — 브라우저 0바이트 AI 업무 하네스」, 작품 2 「고문서 한 장 — 훼손 원문 빈칸 추정 및 1분 디지털 큐레이션 체험실」을 행정안전부 소속으로 접수했습니다(내 작품 2/2). 15컷·51.6초 메이킹 필름도 만들었습니다.",
+            "en": "Filed two entries under the Ministry of the Interior — a 0-byte browser AI work harness for air-gapped agencies, and “고문서 한 장”, a one-minute digital curation studio that estimates gaps in damaged texts (my works 2/2). Also made a 15-cut, 51.6-second making film."
+          },
+          "figure": {"ko": "2작품 · fe_1c36641e… · fe_402744d1… · 51.6초", "en": "2 entries · 51.6 s making film"},
+          "metrics": [
+            {"ko": "작품 1 — 접수번호 fe_1c36641e-3f94-46c5-8030-d1095c2c494f · 16:06 · 첨부 6건", "en": "Entry 1 — fe_1c36641e-3f94-46c5-8030-d1095c2c494f, 16:06, 6 attachments"},
+            {"ko": "작품 2 — 접수번호 fe_402744d1-09c9-4afe-9773-c861dd43e5c2 · 16:10 · 첨부 5건", "en": "Entry 2 — fe_402744d1-09c9-4afe-9773-c861dd43e5c2, 16:10, 5 attachments"},
+            {"ko": "메이킹 필름 — 15컷 · 51.6초 · 1080p · 실녹음 피아노 BGM", "en": "Making film — 15 cuts, 51.6 s, 1080p, recorded piano BGM"}
+          ],
+          "links": [
+            {"label": {"ko": "메이킹 필름", "en": "Making film"}, "url": "index.html#film"},
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html#g-vibe-coding"},
+            {"label": {"ko": "지원 현황", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "public-ax-hub",
+          "area": {"ko": "발제·행사", "en": "Talk & event"},
+          "title": {
+            "ko": "공공AX 언컨퍼런스 UC137 발제 웹 허브 구축",
+            "en": "Public AX Unconference UC137 — talk web hub built"
+          },
+          "desc": {
+            "ko": "12.01 참가·발제 2건 등록(참가번호 UC137)에 이어, 서버 3종 45도구와 시연 순서를 담은 발제 허브를 열었습니다. 이후 발제 제안 자료로 공개해 두었습니다.",
+            "en": "After registering on 1 December with two talk proposals (attendee UC137), opened a talk hub laying out three servers with 45 tools and the demo order. It remains public as a proposal record."
+          },
+          "figure": {"ko": "UC137 · 서버 3종 · 45도구", "en": "UC137 · 3 servers · 45 tools"},
+          "metrics": [
+            {"ko": "public-ax.html — 다크 네이비 표지 4 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR", "en": "public-ax.html — four navy cover slides, six white body slides, presenter mode (← →), discussion cards, live notes, 0-byte QR"},
+            {"ko": "A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기 · 서버 3종 45도구", "en": "One-page A4 handout PDF (KO/EN) · three servers, 45 tools"}
+          ],
+          "links": [
+            {"label": {"ko": "발제 허브", "en": "Talk hub"}, "url": "public-ax.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "md": "12.01",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "「2026 비 마이 에이전트」 참가 접수(팀 창기창기·0381) · 공공AX 언컨퍼런스 UC137 참가·발제 2건 등록",
+        "en": "Be My Agent 2026 registered (team 창기창기, 0381) · Public AX Unconference UC137 registration and two talk proposals"
+      },
+      "items": [
+        {
+          "slug": "be-my-agent",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "「2026 비 마이 에이전트」 archive-tools로 참가 접수 — 접수번호 0381",
+            "en": "Be My Agent 2026 — registered with archive-tools, entry 0381"
+          },
+          "desc": {
+            "ko": "팀 「창기창기」로 참가 신청을 마치고 접수번호 0381을 받았습니다. 출품작은 고문서 MCP archive-tools — 203편 3D 가상 전시관과 「고문서 한 장」 5분 시연 영상을 함께 냈습니다.",
+            "en": "Registered as team “창기창기” and received entry 0381. The entry is the old-records MCP archive-tools, with a 203-episode 3D virtual exhibition and a 5-minute demo video of “고문서 한 장”."
+          },
+          "figure": {"ko": "접수번호 0381 · 팀 창기창기 · 203편", "en": "Entry 0381 · team 창기창기 · 203 episodes"},
+          "metrics": [
+            {"ko": "참가 신청 완료 2026-12-01 10:28~10:35 · 팀 「창기창기」 · 접수번호 0381", "en": "Registration completed 1 Dec 2026 10:28–10:35 · team 창기창기 · entry 0381"},
+            {"ko": "출품작 archive-tools — 203편 3D 가상 전시관 · 「고문서 한 장」 5분 공식 시연 영상 · 기획서 23쪽", "en": "Entry archive-tools — 203-episode 3D virtual exhibition, 5-minute official demo of “고문서 한 장”, 23-page proposal"},
+            {"ko": "공식 양식 7항목 대응 지원서·증빙 PDF 제작", "en": "Application and evidence PDFs covering all seven official form items"}
+          ],
+          "links": [
+            {"label": {"ko": "공모전 페이지", "en": "Contest page"}, "url": "https://aifactory.space/ko/competitions/9323"},
+            {"label": {"ko": "참가 신청", "en": "Registration"}, "url": "https://arena.aifactory.space/bemyagent"},
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "public-ax-register",
+          "area": {"ko": "행사", "en": "Event"},
+          "title": {
+            "ko": "공공AX 언컨퍼런스 2026 — 참가번호 UC137·발제 2건 등록",
+            "en": "Public AX Unconference 2026 — attendee UC137 and two talk proposals"
+          },
+          "desc": {
+            "ko": "그린 등급을 확인하고 참가 등록을 마친 뒤, 발제 주제 2건을 등록·확정했습니다. 행사는 12.18 13:00 서울역3센터에서 열립니다.",
+            "en": "Checked the green rating, completed registration, then registered and confirmed two talk topics. The event is held on 18 December at 13:00 at Seoul Station Hall 3."
+          },
+          "figure": {"ko": "참가번호 UC137 · 발제 2건", "en": "Attendee UC137 · two proposals"},
+          "metrics": [
+            {"ko": "참가번호 UC137 · 그린 등급 확인 · 2026-12-01 등록", "en": "Attendee UC137 · green rating confirmed · registered 1 Dec 2026"},
+            {"ko": "발제 주제 2건 분할 등록·확정 · 발표자료 에디토리얼 재조판", "en": "Two talk topics split and confirmed · presentation editorial re-typeset"}
+          ],
+          "links": [
+            {"label": {"ko": "발제 허브", "en": "Talk hub"}, "url": "public-ax.html"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,9 @@ assets/books.js            언어 전환(?lang=en·song-lang) · 목차 아코�
 public-ax.html             공공AX 언컨퍼런스 UC137 발제 허브 — 다크 네이비 섹션 표지 01~04 + 화이트 본문 슬라이드 6장 · 발표 모드(← →) · 토론 카드 · 현장 메모 · 0바이트 QR · A4 1쪽 핸드아웃 PDF(KO/EN) 내려받기
 retro-2026.html            2026 회고 티켓 롤 — 12개월 금박 티켓(끌어서 찢기·← →·01~12 바) · 월별 마일스톤 3~4건 · 실제 화면 갤러리 · localStorage 회고 2칸 · KO/EN 전환 · .md 내보내기 · .json 백업·복원
 architecture.html          세 하네스 구조 도판 3장 — archive-tools MCP v1.3.1 · 218점 전시장(12-10 도판, 12.12 기준 223점) · kofiu-harness · 계층별 실측 요약 · 누르면 원본 해상도로 열리는 확대 창(dialog, 100~400%·← →·Esc) · KO/EN 전환(영어는 도판 그림·SVG까지 영어판으로 바뀜) · 외부 요청 0
+report.html                활동 보고 타임라인 — 12.01~12.23 16날짜·59항목 · 날짜 카드+활동 목록+하단 날짜 레일 · 항목마다 업무보고 PDF(내려받기·바로보기)와 보도자료 공개 링크 · 해시 `#d-2026-12-23`·← →·쓸기 · KO/EN·다크/라이트 · 외부 CDN 0 (생성: `tools/activity-report/build.py` ← `data.json`)
+assets/report.css · report.js  활동 보고 타임라인 전용 스타일·동작 — 날짜 넘기기(화살표·레일·키보드·쓸기·해시), 테마·언어 전환
+reports/timeline/          업무보고 PDF 59건 — A4 1쪽 · Noto Sans KR TTF 내장 · 제목·요약·성과 지표·근거 링크
 assets/arch/*              도판 원본 — 확대용 2배 PNG · 벡터 SVG · 화면용 WebP(같은 그림 여섯 벌 KO/EN, 총 2.8MB · 영어판은 `-en` 접미사)
 assets/retro.css            티켓 롤 전용 스타일 — 금박 티켓 판(종이 그라데이션+한 줄기 광택) · 펀치 홀 · prefers-reduced-motion · KO/EN 표시 전환
 assets/retro.js             끌어서 찢기(포인터·터치) · 달 이동(키보드·해시 #m07) · 회고 자동 저장(localStorage, 외부 전송 0B) · .md 내보내기 · .json 백업/불러오기(스키마 검증·확인 후 교체) · 한·영 전환(?lang=en·song-lang)
@@ -74,6 +77,14 @@ CNAME                      changgi.archives.ai.kr
 - 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: `scripts/doc_sync_facts.json` 의 사실 **15개**를 사이트 **56면**(README·`index.html`·`gallery.html`·`books.html`·`books-exhibition.html`·`public-ax.html`·`architecture.html`·`retro-2026.html`·`nature-archive.html`·`zero-leak/index.html`·`hub/index.html`·`toolkit/index.html`·`blog/**/*.html`)과 대조합니다.
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
+
+## 12-24 — 활동 보고 타임라인 페이지 개설 · 날짜별 업무보고 PDF 59건 · 보도자료 공개 링크 (2026-12-24)
+
+- **새 페이지 `/report.html`** — korea.kr 「정부 업무보고」 형식을 본떠, 날짜 카드(12.23 수요일) + 활동 영역별 목록 + 하단 날짜 레일로 넘겨 보는 **활동 보고 타임라인**. 2026-12-01~12-23 가운데 **16날짜·59항목**. 항목마다 「업무보고」 PDF 내려받기·바로보기와 「보도자료」 공개 링크(기술블로그·LinkedIn·YouTube·GitHub·Amazon·AiM 차트 등 39개 주소)를 둡니다. ← → 키·하단 레일·옆으로 쓸기, 주소 해시 `#d-2026-12-23` 공유, KO/EN 전환, 다크/라이트.
+- **업무보고 PDF 59건** — `reports/timeline/<날짜>-<항목>-report.pdf`, 항목마다 A4 1쪽(59/59 모두 1쪽) · Noto Sans KR TTF 내장 · 제목·요약·성과 지표·근거 링크·출처. 빌더 `tools/activity-report/build.py` 하나로 PDF 와 HTML 을 `tools/activity-report/data.json` 에서 함께 만듭니다(외부 CDN 0).
+- **사실만** — 수치는 기존 포트폴리오·README·기록에서 그 날짜에 확인되는 값만 옮겼고, 이후 갱신된 값은 그날의 기록으로 남깁니다(`scripts/doc_sync_facts.json` 의 `history_files` 에 `report.html` 등재).
+- **연결** — `index.html`(더 보기·바닥), `gallery.html`, `architecture.html`, `services/index.html` 내비·바닥에 「활동 보고」 링크 추가 · `sitemap.xml` 12-24 · 새 파일 `report.html`·`assets/report.css`·`assets/report.js`·`tools/activity-report/`·`reports/timeline/`.
+- **검증** — `verify_doc_sync --gate` 어긋남 0 · `gate_selftest.py` 4/4 · `test_gates_negative.py` 통과 10(건너뜀 5: ui-craft·humanizer 없음) · 외부 링크 39개 HTTP 200 확인 · 배포 후 `https://changgi.archives.ai.kr/report.html` HTTP 200.
 
 ## 12-23 오후 — NextSAST v7.3.0 토너먼트·가속(5,000파일 14.15초) · MCP 3종 토큰 −86.1% · Track B 작곡 키트 27편 270곡 · 새 책 3권 · 이력서 12.23 오후판 (2026-12-23 오후)
 
