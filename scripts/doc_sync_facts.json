@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 verify_doc_sync.py 가 잡는다. 값은 실제로 확인한 것만 적고, 확인한 날(as_of)과 출처(source)를 같이 남긴다.",
   "scan": [
     "index.html",
@@ -137,17 +137,20 @@
       "id": "nextsast-tests",
       "project": "nextsast",
       "label": "pytest 통과 수",
-      "value": "1,310",
-      "as_of": "2026-12-17",
-      "source": "work/nextsast README §성분 — 1,310 passed / 0 failed / 2 skipped (1,312 수집) · CI run 50055698759 단위 테스트 로그 1,316 passed",
+      "value": "1,579",
+      "as_of": "2026-12-23",
+      "source": "changgi/nextsast main 8bbfb92 — pytest 1,579 passed / 2 skipped (1,581 수집) · CI run 51252253535 success (2026-12-23). 이전: 1,563 (cfbf8cd 토너먼트) · 1,527 (ecf5761 토너먼트 승자 패치)",
       "stale": [
+        "1,527",
+        "1,310",
+        "1,563",
         "1,034",
         "1,031",
         "1,032",
         "1,036 수집"
       ],
       "severity": "warn",
-      "why": "1,034는 12-11 값. 12-17 4차 정리 뒤 저장소가 문서에 등록한 값은 1,310(1,312 수집)이고, 같은 날 CI 로그는 1,316을 찍었다 — 사이트에는 저장소가 등록한 1,310을 적고 CI 값은 여기 남긴다."
+      "why": "1,034는 12-11, 1,310은 12-17 값. 12-23 v7.3.0 토너먼트·가속 패치 뒤 pytest 는 1,579 passed · 2 skipped (1,581 수집)다. 사이트·이력서·catalog.json 은 1,579 로 맞췄다."
     },
     {
       "id": "nextsast-rules",

@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
  "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 228점과 1:1로 맞춘다.",
  "items": [
@@ -30,10 +30,10 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-08",
+   "updated": "2026-12-23",
    "repo": "changgi/archive-tools",
    "stats": {
-    "tools": 13
+    "tools": 17
    }
   },
   {
@@ -346,11 +346,11 @@
      "/api/mcp"
     ]
    },
-   "updated": "2026-12-11",
+   "updated": "2026-12-23",
    "repo": "changgi/archive-bm-tools",
    "stats": {
     "skills": 45,
-    "tools": 12
+    "tools": 14
    }
   },
   {
@@ -956,8 +956,8 @@
    "status": "live",
    "url": "https://nextsast.archives.ai.kr/",
    "summary": {
-    "ko": "규칙 171·HTTP API 213·테스트 1,310으로 세운 정적 분석(SAST) 도구 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었고, CI 게이트 28개 저장소에 적용했습니다.",
-    "en": "SAST with 171 rules, HTTP API 213 and 1,310 tests — ISMS-P 99 controls, forensics, SBOM; CI gate in 28 repositories."
+    "ko": "규칙 171·HTTP API 213·테스트 1,579로 세운 정적 분석(SAST) 도구 — SAST·ISMS-P 99통제·포렌식·SBOM을 한 화면에 묶었고, CI 게이트 28개 저장소에 적용했습니다. v7.3.0은 병렬 후보 토너먼트로 오탐 12→0을 자동 채택하고 5,000파일을 14.15초(4워커)에 돌립니다.",
+    "en": "SAST with 171 rules, HTTP API 213 and 1,579 tests — ISMS-P 99 controls, forensics, SBOM; CI gate in 28 repositories. Version 7.3.0 auto-adopts a candidate that takes false positives from 12 to 0 and scans 5,000 files in 14.15 s on four workers."
    },
    "caps": {
     "export": [
@@ -970,10 +970,10 @@
     "offline": true,
     "api": []
    },
-   "updated": "2026-12-20",
+   "updated": "2026-12-23",
    "repo": "changgi/nextsast",
    "stats": {
-    "tests": 1310,
+    "tests": 1579,
     "rules": 171,
     "apis": 213
    }
