@@ -61,8 +61,8 @@ ML = MR = 40
 CW = W - ML - MR
 TOP = H - 36
 BOTTOM = 30
-DATE_DOT = "2026.12.22"
-DATE_WORD = "2026-12-22"
+DATE_DOT = "2026.12.23"
+DATE_WORD = "2026-12-23"
 
 
 def sw(t, f, s):
@@ -609,11 +609,157 @@ RESEARCH = [
      "Five parts, 21 chapters, 320–360 Korean pages; chapters 5 and 6 drafted, targeting 2 March 2027"),
 ]
 
+# ── 대표 프로젝트 4 — 30초 요약 + 사고 과정 (2026-12-23 · 카카오뱅크 영입 언박싱 기준) ──
+REP_CASES = [
+    dict(
+        name="kofiu-harness",
+        ko_tag="G2 망분리 워크벤치 · 금융 의심거래 분석 · 2026.12.21 기준",
+        en_tag="G2 air-gapped workbench · transaction analysis · 21 Dec 2026",
+        ko_line="파일이 밖으로 나가지 않는 금융 의심거래 분석 하네스",
+        en_line="A financial transaction analysis harness that never sends the file out",
+        ko_sum=(
+            "외부 AI·SaaS로 파일을 보낼 수 없는 기관 환경에서 의심거래 분석, 개인정보 가림, 결재 문서 초안까지 한 흐름으로 처리할 도구가 없었습니다.",
+            "7대 금융법 63조문과 룰 R1~R13을 코드로 고정하고, 엑셀·CSV를 서버로 보내지 않은 채 브라우저 안에서 계산하는 무전송 분석기(v12)·0바이트 마스킹기·결재용 .doc 생성기 3종을 만들었습니다.",
+            "통합 검사 690(에지 포함 · 깨끗한 클론 565) 통과 · 가상 2만 건에서 브라우저와 CLI가 231/231 같은 결과 · 외부 전송 0바이트 실측 · 12.21 FIU 전 직원 특강(고유 참석 50명)에서 실습에 사용.",
+        ),
+        en_sum=(
+            "Inside an office that cannot send files to outside AI or SaaS, there was no single flow for transaction analysis, PII masking and the draft review memo.",
+            "I pinned 63 clauses from seven finance statutes and rules R1–R13 into code, and built a zero-transmission analyser (v12), a zero-byte PII masker and three review-document generators that run inside the browser without sending a spreadsheet anywhere.",
+            "690 checks passed (edge suites included; 565 on a clean clone); browser engine and CLI agree on 231 of 231 cases over 20,000 synthetic rows; zero bytes sent out, measured; used in hands-on practice at the FIU all-staff lecture on 21 December (50 unique attendees).",
+        ),
+        ko_steps=(
+            ("문제 현상 정의", "특강의 주제는 ‘생성형 AI 활용 역량 강화’였지만, 기관 PC에서는 공개 AI에 자료를 올릴 수 없었습니다. 슬라이드용 데모로는 강의가 끝나면 남는 것이 없었습니다."),
+            ("원인 후보와 핵심 원인 판단 근거", "① 모델 성능 ② 법령 해석의 편차 ③ 데이터가 밖으로 나가는 구조 ④ 사용자 숙련도를 후보로 두었습니다. 핵심은 ③이었습니다. 클라우드 도구는 규정상 쓸 수 없고, 판단 기준인 법령과 룰도 문서에만 있으면 담당자마다 달라집니다."),
+            ("해결책 후보와 선택 이유", "① 외부 SaaS 프롬프트 ② 로컬 LLM 설치 ③ 브라우저 안에서 계산하고 규칙은 코드로 고정 ④ 엑셀 매크로를 비교해 ③을 골랐습니다. 같은 입력에 같은 결과가 나와야 감사와 결재가 되고, 설치 없이 망분리 PC에서 열려야 했기 때문입니다."),
+            ("결과 모니터링·검증 지표", "통합 회귀 690개, 가상 2만 건에서 브라우저 엔진과 Python CLI의 231/231 일치, 화면의 무전송 모니터가 파일 수·행 수·처리 시간과 외부 전송 0 bytes를 요청 기록으로 표시합니다. 특강 당일에는 50명이 같은 포털을 열었습니다."),
+        ),
+        en_steps=(
+            ("Defining what was seen", "The lecture topic was generative-AI capability, yet the office PC could not upload material to a public AI. A slide deck of demos would leave nothing behind when the lecture ended."),
+            ("Candidates and the evidence for the root cause", "Four candidates: model quality, inconsistent reading of the statutes, data leaving the building, and user skill. The central one was the third. However good a cloud model is, the rule forbids sending files out; and if the statutes and rules live only in a document, two officers reach two different answers."),
+            ("Options and why this one", "Options on the table: prompts on an external SaaS; a locally installed LLM; a browser-native rule engine with the rules pinned in code; spreadsheet macros. I chose the third. Audit and approval need the same input to give the same output, and the tool had to open on an air-gapped PC without an install."),
+            ("How the result was monitored", "Monitored by 690 regression checks, a 231-of-231 match between the browser engine and the Python CLI on 20,000 synthetic rows, and a no-transmission monitor on screen that reads request records to show files, rows, time and 0 bytes sent out. On the lecture day 50 people opened the same portal."),
+        ),
+        ko_note="규정·운영 — 결재용 문서는 STR 검토 의견서·개인정보 비식별 처리 확인서·현업 AI 적용 계획서 3종. 기관별 프리셋 3종(금융정보분석원 52건→23경보 · 관세청 9건→3 · 공정거래위원회 10건→3)과 Windows·Linux 오프라인 배포 패키지.",
+        en_note="Rules and operations — three review documents (STR review memo, PII de-identification certificate, AI adoption plan); three agency presets (FIU 52→23 alerts, Korea Customs 9→3, Fair Trade Commission 10→3); an offline package for Windows and Linux.",
+    ),
+    dict(
+        name="NextSAST",
+        ko_tag="G4 개발·도구 · 전 조직 보안 스캔 · 2026.12.17~18 기준",
+        en_tag="G4 utilities · organisation-wide security scan · 17–18 Dec 2026",
+        ko_line="240개 저장소를 전수로 훑는 보안 스캐너 — 먼저 오탐을 고쳤습니다",
+        en_line="A security scanner run across 240 repositories — starting by fixing its own false positives",
+        ko_sum=(
+            "240개 저장소를 릴리스마다 사람이 손으로 점검할 수 없었고, 첫 전수 스캔은 원시 탐지 22,562건을 냈습니다. 96.5%가 엔진 버그 다섯 가지가 만든 오탐·정보성이었습니다.",
+            "단어 경계·문맥 필터·언어별 룰 적용을 고치고, 171룰 기본 전환과 오탐 정리 3라운드, 실탐 상위 저장소 5차 보안 강화, 28개 저장소 CI 게이트를 진행했습니다.",
+            "원시 탐지 22,562 → 2,937건(누적 −87.0%) · 오탐 확정 6,932 → 137(−98.0%) · 자기탐지 484 → 0 · pytest 1,527 통과 · 실제 키 유출 0건.",
+        ),
+        en_sum=(
+            "240 repositories could not be checked by hand at every release, and the first full scan returned 22,562 raw findings. 96.5% were false positives or informational hits traced to five engine bugs.",
+            "I fixed the word-boundary, context-filter and language-rule logic, switched the default to 171 rules, ran three rounds of false-positive cleanup, hardened repositories with real findings over five rounds, and put a CI gate in 28 repositories.",
+            "Raw findings 22,562 down to 2,937 (−87.0%); confirmed false positives 6,932 down to 137 (−98.0%); self-detections 484 down to 0; 1,527 tests passing; no leaked key found.",
+        ),
+        ko_steps=(
+            ("문제 현상 정의", "권한과 언어가 다른 240개 저장소를 한 기준으로 점검해야 했는데, 스캐너의 첫 출력을 그대로 믿을 수 없었습니다. 원시 탐지의 96.5%가 오탐이었습니다."),
+            ("원인 후보와 핵심 원인 판단 근거", "① 코드가 실제로 취약 ② 룰의 단어 경계가 틀림 ③ 주석·문자열·CSS를 구분하지 않음 ④ 룰셋이 일부만 돎 ⑤ 점검할 사람이 부족. 탐지 건을 코드와 한 줄씩 대조하니 핵심은 ②③④였고, L1 엔진이 171룰 가운데 66룰만 쓰고 있던 배선 문제까지 드러났습니다."),
+            ("해결책 후보와 선택 이유", "① 룰을 더 붙인다 ② AI로 경고를 다시 판정한다 ③ 엔진의 오탐 원인을 먼저 고치고 CI에서 코드로 막는다 — ③을 골랐습니다. 오탐이 96.5%인 채로 CI에 세우면 경고가 무시되고, 사람이 모든 경고를 다시 보는 순간 게이트는 작동하지 않기 때문입니다."),
+            ("결과 모니터링·검증 지표", "오탐 확정 6,932 → 137(−98.0%), 자기탐지 484 → 0, pytest 1,527 통과, 240개 저장소 전수 재스캔에서 탐지 2,937건·실제 키 유출 0건. 28개 저장소 CI 게이트가 같은 결함을 merge 전에 멈춥니다."),
+        ),
+        en_steps=(
+            ("Defining what was seen", "240 repositories in different stacks had to be checked against one standard, but the scanner’s first output could not be trusted: 96.5% of raw findings were false."),
+            ("Candidates and the evidence for the root cause", "Five candidates: the code really is vulnerable; the rule’s word boundaries are wrong; comments, strings and CSS are read as code; only part of the rule set runs; there are too few people. Checking findings line by line against code, the central causes were two, three and four — and the wiring that made the L1 engine run only 66 of 171 rules surfaced along the way."),
+            ("Options and why this one", "Options: add more rules; let an AI re-judge every alert; fix the engine’s false-positive causes first and let CI block in code. I chose the third. A gate set on 96.5% false positives gets ignored, and if a person has to re-read every alert, the gate is not working."),
+            ("How the result was monitored", "Measured: confirmed false positives 6,932 to 137 (−98.0%), self-detections 484 to 0, 1,527 tests passing, a full rescan of 240 repositories at 2,937 findings, and zero leaked keys. CI gates in 28 repositories stop the same defect before merge."),
+        ),
+        ko_note="운영 — 매일 20:00 정기 점검이 240개 저장소와 라이브 면을 다시 재고, CI 게이트 28개 저장소 · 활성 규칙 171 · HTTP API 213개 · 24개 언어.",
+        en_note="Operations — a daily 20:00 check re-measures 240 repositories and the live pages; CI gates in 28 repositories · 171 active rules · 213 HTTP endpoints · 24 languages.",
+    ),
+    dict(
+        name="archive-tools",
+        ko_tag="G1 발굴 · 고문서 MCP · 2026.12.10 기준",
+        en_tag="G1 discovery · old-document MCP · 10 Dec 2026",
+        ko_line="고문서 726건을 AI가 읽고 인용하는 MCP — 빈칸은 덮지 않고 근거를 답니다",
+        en_line="An MCP that lets an AI read and cite 726 old documents — gaps are kept, with evidence attached",
+        ko_sum=(
+            "고문서 726건의 판독문에 훼손으로 빈칸(□)이 373자리 남아 있었고, 한 장을 읽으려면 원문·국역·해제를 오가야 했습니다.",
+            "빈칸 추정 엔진 curation_lacuna를 10개 근거 채널로 만들고, 원문 □는 덮지 않고 후보·근거·신뢰도·이유 코드를 별도 가설 층으로 붙였습니다. 공개 MCP v1.3.1(16도구)과 1분 체험실·3D 전시관·수업 활동지로 열었습니다.",
+            "규칙 86종 · 후보 373자리(미해결 41건) · Python과 JS 엔진 808자리 불일치 0 · ci-verify 60/60 · selftest 100/100 · 골든 30/30 · 라이브 8면 100.0 A+.",
+        ),
+        en_sum=(
+            "726 transcribed old documents carry 373 gaps (□) left by damage, and reading one meant moving back and forth between the original, a Korean translation and a commentary.",
+            "I built the gap-inference engine curation_lacuna across ten evidence channels and kept the original □ intact, attaching candidates, evidence, confidence and a reason code as a separate hypothesis layer. It is open as a public MCP v1.3.1 (16 tools), a one-minute studio, a 3D gallery and classroom worksheets.",
+            "86 rules · candidates for 373 gaps (41 unresolved) · 0 mismatches between the Python and JS engines across 808 positions · ci-verify 60/60 · selftest 100/100 · golden 30/30 · eight live pages at 100.0 A+.",
+        ),
+        ko_steps=(
+            ("문제 현상 정의", "사람은 문맥으로 빈칸을 짐작하지만, 그 추측을 원문과 구분해 두지 않으면 기록의 정확성이 무너집니다."),
+            ("원인 후보와 핵심 원인 판단 근거", "① 글자를 못 읽음 ② 문맥을 모름 ③ 어디까지가 추측인지 표시가 없음 ④ 읽을 사람이 없음 — 핵심은 ③이었습니다. 도구가 빈칸을 그럴듯한 글자로 채우면 왜곡이 기록에 남습니다."),
+            ("해결책 후보와 선택 이유", "① 빈칸을 채워 넣는다 ② 그대로 둔다 ③ 별도 가설 층에 후보·근거·신뢰도를 붙인다 — ③을 골랐습니다. 원문 □는 절대 덮지 않고, 관용구·연호·전거·코퍼스 교차·원문 잔획 같은 근거와 신뢰도, 미해결 이유를 함께 내면 읽는 사람이 채택 여부를 정할 수 있습니다."),
+            ("결과 모니터링·검증 지표", "규칙 86종, 후보 373자리, Python과 JS 엔진의 808자리 불일치 0, 골든 30/30, ci-verify 60/60, selftest 100/100. 3중 게이트(근거·환각·안전)와 64자리 16진 0·입력 반사 0을 매 출력에서 확인합니다."),
+        ),
+        en_steps=(
+            ("Defining what was seen", "A person guesses a gap from context, but unless the guess is kept apart from the source text, the accuracy of the record collapses."),
+            ("Candidates and the evidence for the root cause", "Candidates: the characters cannot be read; the context is unknown; nothing marks where the guess begins; nobody is there to read it. The third was central — if a tool fills a gap with a plausible character, the distortion stays in the record."),
+            ("Options and why this one", "Options: fill the gap in; leave it as it is; keep a separate hypothesis layer with candidates, evidence and confidence. I chose the third. The original □ is never overwritten, and each candidate carries its evidence — idiom, era, citation, cross-corpus match, surviving strokes — with a confidence and a reason it stayed unresolved, so the reader decides whether to accept it."),
+            ("How the result was monitored", "Measured: 86 rules, candidates for 373 gaps, 0 mismatch between the Python and JS engines across 808 positions, golden 30/30, ci-verify 60/60, selftest 100/100. Every output passes a triple gate (evidence, hallucination, safety) and is checked for 64-character hex strings and input reflection — both 0."),
+        ),
+        ko_note="교육·전시 — 20개 테마 코스의 1분 도슨트·학생 퀴즈·교사 정답·발문 5장과 수업 활동지(.doc), 국립중앙박물관 스타일 3D 전시홀(4구역 15점). 읽기 전용 MCP라 도구 16종 모두 공개 주소에서 열립니다.",
+        en_note="Teaching and exhibition — twenty themed courses with a one-minute docent, student quiz, teacher answer and five prompts, plus classroom worksheets (.doc), and a 3D exhibition hall in the National Museum style (four zones, 15 objects). The MCP is read-only; all 16 tools answer at a public address.",
+    ),
+    dict(
+        name="FIU 전 직원 특강 · 교육 운영",
+        en_name="FIU all-staff lecture · training operations",
+        ko_tag="G3 교육·미디어 · 기관 특강 기획·운영 · 2026.12.21 기준",
+        en_tag="G3 teaching · lecture design and delivery · 21 Dec 2026",
+        ko_line="온나라 PC영상회의에서도 끊기지 않는 120분 — 53장 이미지 완결판과 QR 포털",
+        en_line="120 minutes that held up on a government video conference — a 53-slide offline edition and a QR portal",
+        ko_sum=(
+            "금융정보분석원 전 직원 대상 120분 특강(상시학습 2시간, 「공공기록물 관리에 관한 법률」 제13조) — 온나라 PC영상회의에서 화면 공유가 막히거나 인터넷이 끊겨도 발표가 이어져야 했습니다.",
+            "공문 기준으로 120분을 3부로 짜고, 53장 이미지 완결판 PPTX(66.3MB · 영상 6편 내장)와 56쪽 발표 스크립트, QR 동기화 포털, 강연자 콘솔을 만들었습니다. 당일 화면 공유가 막히자 캡처 슬라이드와 포털 QR로 즉시 전환했습니다.",
+            "고유 참석 50명(청중 49명) · 퀴즈 응답 11명 · 심층 평가 81/100 · 14:00~15:07 진행(16:00까지 포털 접속을 상시학습으로 인정).",
+        ),
+        en_sum=(
+            "A 120-minute lecture for all FIU staff, counted as two in-service hours under Article 13 of the Public Records Act — on a government video conference where screen sharing could fail or the internet could drop, the lecture had to go on.",
+            "I planned 120 minutes in three parts from the official notice and built a 53-slide image-complete PPTX (66.3 MB, six videos embedded), a 56-page speaker script, a QR-synced portal and a presenter console. When screen sharing failed on the day, I switched to the captured slides and portal QR on the spot.",
+            "50 unique attendees (49 in the audience) · 11 quiz responses · depth evaluation 81/100 · ran 14:00–15:07, with portal access counted to 16:00.",
+        ),
+        ko_steps=(
+            ("문제 현상 정의", "처음 만든 덱은 개발자 용어가 많아 온라인 눈높이와 맞지 않았습니다. 대상은 전 직원이고, 송출 환경은 온나라 PC영상회의였습니다."),
+            ("원인 후보와 핵심 원인 판단 근거", "① 내용이 어려움 ② 시간 배분 ③ 송출 환경 ④ 자료 배포 — 핵심은 ①과 ③이었습니다. 청중은 개발자가 아니고, 발표자 PC와 인터넷이 항상 정상이라는 보장이 없었습니다."),
+            ("해결책 후보와 선택 이유", "① 개발자용 심화 덱 ② 텍스트 위주 덱 ③ 이미지·캡처 중심 + 오프라인 완결판 + 포털 QR — ③을 골랐습니다. 인터넷이 되면 포털에서 실습하고, 안 되면 이미지 완결판 PPTX만으로 영상까지 재생되게 하기 위해서입니다."),
+            ("결과 모니터링·검증 지표", "공문 조건(120분 · 상시학습 2시간 · 전 직원)과 3부 시간표를 맞췄고, 리허설과 링크 점검(9개 주소 200), 당일 채팅 로그의 입·퇴장으로 고유 참석 50명을 셌습니다. 퀴즈 응답 11명, 심층 평가 81/100을 기록으로 남겼습니다."),
+        ),
+        en_steps=(
+            ("Defining what was seen", "The first deck was full of developer vocabulary and did not fit an online audience. The room was all staff, and the delivery channel was a government PC video conference."),
+            ("Candidates and the evidence for the root cause", "Candidates: the content is too hard; the time is badly split; the delivery environment; how materials reach people. The central two were the first and third — the audience are not developers, and neither the presenter’s PC nor the internet was guaranteed."),
+            ("Options and why this one", "Options: a deep dive for developers; a text-heavy deck; image-and-capture first, plus an offline-complete edition and a portal QR. I chose the third. With a connection, staff practise on the portal; without one, the image-complete PPTX alone still plays the videos."),
+            ("How the result was monitored", "I matched the official conditions — 120 minutes, two in-service hours, all staff — and the three-part timetable, checked links and rehearsal (nine addresses at 200), and counted 50 unique attendees from the day’s chat join and leave records. Eleven quiz responses and a depth evaluation of 81/100 were recorded."),
+        ),
+        ko_note="루틴 운영 — 관리자 이수시간 자동화로 같은 문의가 301건→96건으로 줄었고, 2026년에는 AI 단독 과정 3종을 새로 열어 6회 190명이 수료했습니다(만족도 92.0·91.4·90.3). 해마다 같은 방식으로 다시 쓰는 포털이 이 특강의 결과물입니다.",
+        en_note="Routine operations — automating completion hours cut the same enquiry from 301 to 96, and in 2026 three new AI-only courses ran six sessions for 190 completions (satisfaction 92.0 / 91.4 / 90.3). The portal is the reusable part of this lecture, rebuilt the same way each time.",
+    ),
+]
+
+REP_SHORT = [
+    ("kofiu-harness",
+     "망분리에서 외부 SaaS 불가 → 법령 63조문·R1~R13 코드 고정, 무전송 브라우저 분석기 → 690검사·0B·FIU 특강 50명",
+     "air-gapped, no external SaaS → 63 statute clauses and R1–R13 pinned in code, zero-transmission analyser → 690 checks, 0 B, FIU lecture 50"),
+    ("NextSAST",
+     "오탐 96.5%(22,562건 중) → 엔진 버그 5개 수정·171룰 전환 → 탐지 −87.0%·자기탐지 0·CI 28곳",
+     "96.5% false positives of 22,562 → five engine bugs fixed, 171 rules on → findings −87.0%, self-detections 0, 28 CI gates"),
+    ("archive-tools",
+     "고문서 726건 빈칸 373자리 → 원문은 덮지 않고 후보·근거·신뢰도 가설 층, MCP 16도구 → 규칙 86종·A+ 100.0",
+     "726 documents, 373 gaps → a hypothesis layer of candidates, evidence and confidence; 16 MCP tools → 86 rules, A+ 100.0"),
+    ("FIU 특강",
+     "온나라 영상회의 120분 → 53장 이미지 완결판·56쪽 스크립트·QR 포털 → 참석 50명·평가 81/100",
+     "120 min on a government video conference → 53-slide offline edition, 56-page script, QR portal → 50 attendees, 81/100"),
+]
+
+
+
 # ── 1쪽 이력서 ────────────────────────────────────────────────
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-22 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
+            "2026-12-23 · 국가기록원 공식 경력·상훈 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,310 · 툴킷 3.62.0)",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -649,12 +795,22 @@ def build_onepage(path, en):
           x0, d.y, CW, "KR", (7.6, 7.2, 6.9, 6.6), SOFT)
     d.y -= 11 if en else 15
 
-    intro = L("기록을 아는 사람이 AI를 만듭니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꾸는 일을 합니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명하고, 그 과정을 책 열한 종(1,866쪽)과 온라인 특별전으로도 펼쳤습니다.",
-              "The person who knows the records builds the AI. Nine years and nine months at the National Archives — transfer, overseas acquisition, training — now turning them into what an AI can read and cite. Proven by live addresses and measured numbers, not by slides.")
+    intro = L("복잡한 규제·법규·내규와 대국민 절차를 체크리스트·화면·도구로 번역하고, 외부 SaaS를 쓸 수 없는 환경에서는 직접 만들어 개선해 온 실무자입니다. 국가기록원에서 9년 9개월 동안 전자기록 이관·해외기록 수집·전문교육을 맡았고, 지금은 그 기록을 AI가 읽고 인용할 수 있는 형태로 바꿉니다. 기획서 대신 지금 열리는 주소와 실측 수치로 증명합니다.",
+              "I translate complex regulation, statutes, internal rules and public procedures into checklists, screens and tools — and where external SaaS is off limits, I build the tool myself. Nine years and nine months at the National Archives across transfer, overseas acquisition and training, now turning those records into what an AI can read and cite. Proven by live addresses and measured numbers, not by slides.")
     for ln in wrap(intro, "KR", 7.8, CW):
         d.text(ln, x0, d.y, "KR", 7.8, BODY)
         d.y -= 11.6
     d.y -= 3 if en else 6
+
+    # 대표 프로젝트 4 — 30초 요약 (사고 과정 전문은 경력기술서 1-1)
+    d.text(L("대표 프로젝트 4 — 30초 요약", "FOUR PROJECTS — 30-SECOND SUMMARY"), x0, d.y, "MONO", 6.6, ACC, track=1.0)
+    d.rtext(L("사고 과정 — 경력기술서 1-1", "reasoning — career record 1-1"), xr, d.y, "MONO", 6.2, MUTED)
+    d.y -= 9.6
+    for idx, (nm, ko_s, en_s) in enumerate(REP_SHORT, 1):
+        for ln in wrap(f"{idx:02d} {nm} — " + (en_s if en else ko_s), "KR", 6.9, CW):
+            d.text(ln, x0, d.y, "KR", 6.9, BODY)
+            d.y -= 8.8
+    d.y -= 3 if en else 5
 
     # 지표 띠
     band_h = 34
@@ -767,11 +923,11 @@ def build_onepage(path, en):
     d.line(x0, d.y + 6, xr, HAIR, 0.6)
     d.y -= 8
     d.text(L("연도별 공직 성과", "Year by year"), x0, d.y, "SR", 12, INK)
-    d.rtext(L("2021 — 2026 · 근무성적평가·교육실적 · 정량 지표만", "2021 — 2026 · appraisals and training records · measured only"),
-            xr, d.y, "MONO", 6.3, MUTED)
+    d.rtext(L("2023 — 2026 · 근무성적평가·교육실적 · 정량 지표만 (2020–2022 전문은 경력기술서)", "2023 — 2026 · appraisals and training records (2020–2022 in the career record)"),
+            xr, d.y, "KR", 6.3, MUTED)
     d.y -= 14
     # 한 쪽 지면 — 최근 여섯 해만 싣고, 전문은 경력기술서 10항에 적는다.
-    for rec in YEARS[:6]:
+    for rec in YEARS[:4]:
         d.ensure(28)
         d.text(rec["y"], x0, d.y, "SR", 10, ACC)
         d.text(rec["ko_t"] if not en else rec["en_t"], x0 + 30, d.y, "KR-M", 8.2, INK)
@@ -849,7 +1005,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-22 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
+            "2026-12-23 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(11종 17권 1,866쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -902,14 +1058,80 @@ def build_career(path, en):
     # 1. 요약
     d.text(L("1. 한 줄 요약", "1. In one paragraph"), x0, d.y, "SR", 11, INK)
     d.y -= 13
-    summ = L("전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. "
+    summ = L("복잡한 규제·법규·내규와 대국민 절차를 체크리스트·화면·도구로 번역하고, 외부 SaaS를 쓸 수 없는 환경에서는 직접 만들어 개선해 온 실무자입니다. "
+             "전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. "
              "장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다.",
+             "I translate complex regulation, statutes, internal rules and public procedures into checklists, screens and tools — and where external SaaS is off limits, I build the tool myself. "
              "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. "
              "Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses.")
     for ln in wrap(summ, "KR", 8.4, CW):
         d.text(ln, x0, d.y, "KR", 8.4, BODY)
         d.y -= 12.4
     d.y -= 8
+
+    # 1-1. 대표 프로젝트 4 — 30초 요약 + 사고 과정
+    d.ensure(70)
+    d.text(L("1-1. 대표 프로젝트 4 — 30초 요약과 사고 과정", "1-1. Four projects — 30-second summary and the reasoning"), x0, d.y, "SR", 11, INK)
+    d.rtext(L("카카오뱅크 영입 언박싱 기준", "per the KakaoBank hiring notes"), xr, d.y, "KR", 6.2, MUTED)
+    d.y -= 6
+    d.line(x0, d.y, xr, INK, 0.8)
+    d.y -= 10
+    for ln in wrap(L("프로젝트마다 ① 30초 요약(문제·액션·성과)을 먼저 두고, ② 문제 현상 정의 → 원인 후보와 핵심 원인 판단 근거 → 해결책 선택 이유 → 결과 모니터링·검증 지표를 이어 적었습니다. 숫자는 각 프로젝트의 기준일 실측값입니다.",
+                     "Each project opens with a 30-second summary (problem, action, result), then the reasoning: defining the symptom, the candidate causes and the evidence for the one judged central, why this option was chosen, and how the result was monitored. Figures are measured on the date shown."), "KR", 7.2, CW):
+        d.text(ln, x0, d.y, "KR", 7.2, MUTED)
+        d.y -= 9.0
+    d.y -= 5
+
+    SUMLAB_KO = ("문제", "액션", "성과")
+    SUMLAB_EN = ("Problem", "Action", "Result")
+    for ci, c in enumerate(REP_CASES, 1):
+        name = c["name"] if not en else c.get("en_name", c["name"])
+        tag = c["en_tag"] if en else c["ko_tag"]
+        line = c["en_line"] if en else c["ko_line"]
+        summ = c["en_sum"] if en else c["ko_sum"]
+        steps = c["en_steps"] if en else c["ko_steps"]
+        note = c["en_note"] if en else c["ko_note"]
+        d.ensure(104)
+        d.text("%02d" % ci, x0, d.y, "MONO", 7.6, ACC)
+        d.text(name, x0 + 20, d.y, "SR", 11.2, INK)
+        d.rtext(tag, xr, d.y, "KR", 6.2, MUTED)
+        d.y -= 10.5
+        for ln in wrap(line, "KR", 8.3, CW - 20):
+            d.text(ln, x0 + 20, d.y, "KR-M", 8.3, INK)
+            d.y -= 10.2
+        d.y -= 2
+        d.ensure(24)
+        d.text(L("30초 요약", "30-second summary"), x0 + 20, d.y, "KR-M", 7.4, ACC)
+        d.y -= 9.8
+        for li, tv in enumerate(summ):
+            lab = (SUMLAB_EN if en else SUMLAB_KO)[li]
+            lines = wrap(tv, "KR", 7.3, CW - 78)
+            d.ensure(9 + 9.2 * len(lines))
+            d.text(lab, x0 + 20, d.y, "KR-M", 7.3, ACC)
+            for ln in lines:
+                d.text(ln, x0 + 78, d.y, "KR", 7.3, BODY)
+                d.y -= 9.2
+        d.y -= 2
+        d.ensure(24)
+        d.text(L("사고 과정", "Reasoning"), x0 + 20, d.y, "KR-M", 7.4, ACC)
+        d.y -= 9.8
+        for si, (head, tv) in enumerate(steps, 1):
+            head_txt = ("①②③④"[si - 1] + " " if not en else "%d. " % si) + head
+            lines = wrap(tv, "KR", 7.3, CW - 78)
+            d.ensure(10 + 9.2 * len(lines))
+            d.text(head_txt, x0 + 20, d.y, "KR-M", 7.3, INK)
+            d.y -= 9.4
+            for ln in lines:
+                d.text(ln, x0 + 78, d.y, "KR", 7.3, BODY)
+                d.y -= 9.2
+        d.y -= 1.5
+        for ln in wrap(note, "KR", 7.1, CW - 20):
+            d.ensure(8.8)
+            d.text(ln, x0 + 20, d.y, "KR", 7.1, MUTED)
+            d.y -= 8.9
+        d.y -= 3
+        d.line(x0, d.y, xr, HAIR, 0.5)
+        d.y -= 10
 
     # 2. 직무경력
     d.text(L("2. 국가기록원 직무경력 — 여덟 자리", "2. Service record at the National Archives — eight postings"), x0, d.y, "SR", 11, INK)
@@ -1298,10 +1520,10 @@ def verify(doc_obj):
 def main():
     OUT_DOCS.mkdir(parents=True, exist_ok=True)
     jobs = [
-        ("assets/송창기_이력서_20261222.pdf", build_onepage, False),
-        ("assets/docs/song-changgi-resume-20261222-en.pdf", build_onepage, True),
-        ("assets/docs/송창기_경력기술서_20261222.pdf", build_career, False),
-        ("assets/docs/song-changgi-career-record-20261222-en.pdf", build_career, True),
+        ("assets/송창기_이력서_20261223.pdf", build_onepage, False),
+        ("assets/docs/song-changgi-resume-20261223-en.pdf", build_onepage, True),
+        ("assets/docs/송창기_경력기술서_20261223.pdf", build_career, False),
+        ("assets/docs/song-changgi-career-record-20261223-en.pdf", build_career, True),
     ]
     for rel, fn, en in jobs:
         p = REPO / rel
@@ -1314,46 +1536,50 @@ def main():
     # 옛 링크 호환 — 2026-12-04·12-09에 나눈 주소에는 같은 최신판을 둔다(바이트 동일).
     import shutil
     COMPAT_PDF = [
-        ("assets/송창기_이력서_20261221.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261221-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261221.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261221-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261220.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261220-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261220.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261220-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261217.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261217-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261217.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261217-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261216.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261216-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261216.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261216-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_이력서_20261215.pdf", "assets/송창기_이력서_20261222.pdf"),
-        ("assets/docs/song-changgi-resume-20261215-en.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf"),
-        ("assets/docs/송창기_경력기술서_20261215.pdf", "assets/docs/송창기_경력기술서_20261222.pdf"),
-        ("assets/docs/song-changgi-career-record-20261215-en.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"),
-        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261222.pdf"),
+        ("assets/송창기_이력서_20261222.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261222-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261222.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261222-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261221.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261221-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261221.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261221-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261220.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261220-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261220.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261220-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261217.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261217-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261217.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261217-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261216.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261216-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261216.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261216-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261214-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261214.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261214-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261212.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261212-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261212.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261212-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261211.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261211-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261211.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261211-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261210.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/송창기_이력서_20261209.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261210-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/song-changgi-resume-20261209-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261210.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/송창기_경력기술서_20261209.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261210-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/docs/song-changgi-career-record-20261209-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_이력서_20261215.pdf", "assets/송창기_이력서_20261223.pdf"),
+        ("assets/docs/song-changgi-resume-20261215-en.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf"),
+        ("assets/docs/송창기_경력기술서_20261215.pdf", "assets/docs/송창기_경력기술서_20261223.pdf"),
+        ("assets/docs/song-changgi-career-record-20261215-en.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"),
+        ("assets/송창기_포트폴리오_20261204.pdf", "assets/송창기_이력서_20261223.pdf"),
     ]
     for dst, src in COMPAT_PDF:
         shutil.copyfile(REPO / src, REPO / dst)
@@ -1362,32 +1588,34 @@ def main():
     im = PILImage.open(PROFILE).convert("RGB")
     im = im.resize((700, 875), PILImage.LANCZOS)
     im.save(OUT / "img" / "profile-bw.jpg", format="JPEG", quality=86, optimize=True)
-    for rel, en in [("assets/docs/송창기_경력기술서_20261222.doc", False),
-                    ("assets/docs/song-changgi-career-record-20261222-en.doc", True)]:
+    for rel, en in [("assets/docs/송창기_경력기술서_20261223.doc", False),
+                    ("assets/docs/song-changgi-career-record-20261223-en.doc", True)]:
         n = build_doc_html(REPO / rel, en)
         print(f"{rel} — {n:,}B")
-    for dst, src in [("assets/docs/송창기_경력기술서_20261221.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261221-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261220.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261220-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261217.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261217-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261216.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261216-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261215.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261215-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261222-en.doc"),
-                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
-                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261222.doc"),
+    for dst, src in [("assets/docs/송창기_경력기술서_20261222.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261222-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261221.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261221-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261220.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261220-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261217.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261217-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261216.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261216-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261215.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261215-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261214.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261214-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261212.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261212-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261211.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/song-changgi-career-record-20261211-en.doc", "assets/docs/song-changgi-career-record-20261223-en.doc"),
+                     ("assets/docs/송창기_경력기술서_20261210.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
+                     ("assets/docs/송창기_경력기술서_20261209.doc", "assets/docs/송창기_경력기술서_20261223.doc"),
                      ("assets/docs/song-changgi-career-record-20261210-en.doc",
-                      "assets/docs/song-changgi-career-record-20261222-en.doc"),
+                      "assets/docs/song-changgi-career-record-20261223-en.doc"),
                      ("assets/docs/song-changgi-career-record-20261209-en.doc",
-                      "assets/docs/song-changgi-career-record-20261222-en.doc")]:
+                      "assets/docs/song-changgi-career-record-20261223-en.doc")]:
         shutil.copyfile(REPO / src, REPO / dst)
         print(dst, "— 최신판 사본")
 
@@ -1445,8 +1673,30 @@ def build_doc_html(path, en):
 
     g.append('<h2>1. ' + L("한 줄 요약", "In one paragraph") + '</h2>')
     g.append('<p class="body">' + L(
-        "전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. 장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다. 2026년에는 전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성해 6회 190명(만족도 92.0·91.4·90.3점)을 교육했고, 교과목·해커톤까지 합쳐 AI 교육 11회·94.5시간·325명입니다(공공AI 누적 15개 기수 468명).",
-        "A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses. In 2026 three of the nineteen professional courses were rebuilt as AI-only courses — six sessions, 190 completions, satisfaction 92.0 / 91.4 / 90.3 — and AI teaching across courses and a hackathon came to 11 sessions, 94.5 hours and 325 people (15 cohorts and 468 people since 2024).") + '</p>')
+        "복잡한 규제·법규·내규와 대국민 절차를 체크리스트·화면·도구로 번역하고, 외부 SaaS를 쓸 수 없는 환경에서는 직접 만들어 개선해 온 실무자입니다. 전자기록 이관과 해외기록 수집·정리로 9년을 보낸 기록관리 공무원이, 지금은 같은 기록을 AI가 읽고 인용할 수 있는 도구로 바꿉니다. 장애 복구와 운영 자동화는 자체 스크립트로 해결해 왔고(3등급 시스템 2일 복구, 문의 301건→96건), 교육은 수료 인원과 만족도로, 도구는 회귀 시험과 라이브 주소로 검증합니다. 2026년에는 전문교육 19개 가운데 3개를 AI 단독 과정으로 기획·구성해 6회 190명(만족도 92.0·91.4·90.3점)을 교육했고, 교과목·해커톤까지 합쳐 AI 교육 11회·94.5시간·325명입니다(공공AI 누적 15개 기수 468명).",
+        "I translate complex regulation, statutes, internal rules and public procedures into checklists, screens and tools — and where external SaaS is off limits, I build the tool myself. A records officer with nine years in electronic records transfer and overseas acquisition, now turning the same records into tools an AI can read and cite. Outages and routine work were solved with scripts written in-house (a third-tier system back in two days; 301 enquiries down to 96); training is measured by completions and satisfaction, tools by regression tests and live addresses. In 2026 three of the nineteen professional courses were rebuilt as AI-only courses — six sessions, 190 completions, satisfaction 92.0 / 91.4 / 90.3 — and AI teaching across courses and a hackathon came to 11 sessions, 94.5 hours and 325 people (15 cohorts and 468 people since 2024).") + '</p>')
+
+    g.append('<h2>1-1. ' + L("대표 프로젝트 4 — 30초 요약과 사고 과정", "Four projects — 30-second summary and the reasoning") + '</h2>')
+    g.append('<p class="body" style="color:#6f6555">' + L("프로젝트마다 ① 30초 요약(문제·액션·성과)을 먼저 두고, ② 문제 현상 정의 → 원인 후보와 핵심 원인 판단 근거 → 해결책 선택 이유 → 결과 모니터링·검증 지표를 이어 적었습니다. 숫자는 각 프로젝트의 기준일 실측값입니다.", "Each project opens with a 30-second summary (problem, action, result), then the reasoning: defining the symptom, the candidate causes and the evidence for the one judged central, why this option was chosen, and how the result was monitored. Figures are measured on the date shown.") + '</p>')
+    for ci, c in enumerate(REP_CASES, 1):
+        nm = c["name"] if not en else c.get("en_name", c["name"])
+        tag = c["en_tag"] if en else c["ko_tag"]
+        line = c["en_line"] if en else c["ko_line"]
+        summ = c["en_sum"] if en else c["ko_sum"]
+        steps = c["en_steps"] if en else c["ko_steps"]
+        note = c["en_note"] if en else c["ko_note"]
+        labs = ("Problem", "Action", "Result") if en else ("문제", "액션", "성과")
+        g.append('<h3>%02d. %s — %s</h3>' % (ci, nm, line))
+        g.append('<p class="metric">' + tag + ' · ' + L("30초 요약", "30-second summary") + '</p>')
+        g.append('<table>')
+        for li, tv in enumerate(summ):
+            g.append('<tr><th style="width:14%%">%s</th><td>%s</td></tr>' % (labs[li], tv))
+        g.append('</table>')
+        g.append('<p class="body"><b>' + L("사고 과정", "Reasoning") + '</b></p><ol>')
+        for si, (head, tv) in enumerate(steps, 1):
+            g.append('<li><b>%s</b> — %s</li>' % (head, tv))
+        g.append('</ol>')
+        g.append('<p class="body" style="color:#6f6555">' + note + '</p>')
 
     g.append('<h2>2. ' + L("직무경력 — 여덟 자리", "Service record — eight postings") + '</h2>')
     g.append('<table><tr><th style="width:24%">' + L("기간", "Period") + '</th><th style="width:40%">' + L("부서", "Office") + '</th><th>' + L("담당", "Responsibility") + '</th></tr>')

@@ -34,8 +34,8 @@ HUMANIZER = Path(os.environ.get("HUMANIZER",
                                 ROOT.parent / "ai-dev-toolkit" / "skills" / "humanizer" / "scripts" / "humanizer_audit.py"))
 PAGES = ["index.html", "gallery.html", "books.html", "books-exhibition.html", "public-ax.html",
          "nature-archive.html", "retro-2026.html", "architecture.html", "hub/index.html", "toolkit/index.html"]
-DOCS = ["assets/송창기_이력서_20261222.pdf", "assets/docs/song-changgi-resume-20261222-en.pdf",
-        "assets/docs/송창기_경력기술서_20261222.pdf", "assets/docs/song-changgi-career-record-20261222-en.pdf"]
+DOCS = ["assets/송창기_이력서_20261223.pdf", "assets/docs/song-changgi-resume-20261223-en.pdf",
+        "assets/docs/송창기_경력기술서_20261223.pdf", "assets/docs/song-changgi-career-record-20261223-en.pdf"]
 ALLOW = ["J-3", "J-4", "B-1", "A-13", "E-2", "E-5", "E-6", "C-12", "J-2"]
 
 # 장마다 하나씩, **까닭을 적고** 봐주는 규칙. 까닭을 못 적으면 봐주지 않는다.
