@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:21:42+09:00",
+  "updated": "2026-12-23T09:13:17+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -243,6 +243,50 @@
       "posted_at": "2026-12-21T09:21:42+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540572001002946560/",
       "chars": 1622
+    },
+    {
+      "slug": "browser-dlp-zero-leak-guard",
+      "title": "What Can a Browser Extension Catch Before Employees Paste Into an AI Chat?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/browser-dlp-zero-leak-guard.html",
+      "file": "blog/linkedin/browser-dlp-zero-leak-guard.md",
+      "status": "posted",
+      "generated_at": "2026-12-23T09:03:12+09:00",
+      "posted_at": "2026-12-23T09:13:17+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540924318029946880/",
+      "chars": 1450
+    },
+    {
+      "slug": "fiu-offline-portal-fallback",
+      "title": "When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html",
+      "file": "blog/linkedin/fiu-offline-portal-fallback.md",
+      "status": "posted",
+      "generated_at": "2026-12-23T09:03:12+09:00",
+      "posted_at": "2026-12-23T09:13:17+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540924179861327872/",
+      "chars": 1541
+    },
+    {
+      "slug": "excluded-findings-relabeled",
+      "title": "When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html",
+      "file": "blog/linkedin/excluded-findings-relabeled.md",
+      "status": "posted",
+      "generated_at": "2026-12-23T09:03:12+09:00",
+      "posted_at": "2026-12-23T09:12:22+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7541293156831711232/",
+      "chars": 1373
+    },
+    {
+      "slug": "three-store-extension-manifest",
+      "title": "Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html",
+      "file": "blog/linkedin/three-store-extension-manifest.md",
+      "status": "posted",
+      "generated_at": "2026-12-23T09:03:12+09:00",
+      "posted_at": "2026-12-23T09:12:22+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541294279504220160/",
+      "chars": 1713
     }
   ]
 }
