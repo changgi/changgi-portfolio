@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List — Records & Reasoning</title>
+<meta name="description" content="Fifty-one days of building gates around agents and re-measuring the list of what failed. Doc AI RAG Ops closed stage 73 at 06:17 on December 24 with 1,657 of 1,660 tests passing at 96.38% coverage, and NextSAST re-measured its org-wide scan from 22,562 findings down to 2,856 across six runs.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/agent-retro-failure-list.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List">
+<meta property="og:description" content="Fifty-one days of building gates around agents and re-measuring the list of what failed. Doc AI RAG Ops closed stage 73 at 06:17 on December 24 with 1,657 of 1,660 tests passing at 96.38% coverage, and NextSAST re-measured its org-wide scan from 22,562 findings down to 2,856 across six runs.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/agent-retro-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List">
+<meta name="twitter:description" content="Fifty-one days of building gates around agents and re-measuring the list of what failed. Doc AI RAG Ops closed stage 73 at 06:17 on December 24 with 1,657 of 1,660 tests passing at 96.38% coverage, and NextSAST re-measured its org-wide scan from 22,562 findings down to 2,856 across six runs.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/agent-retro-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List", "description": "Fifty-one days of building gates around agents and re-measuring the list of what failed. Doc AI RAG Ops closed stage 73 at 06:17 on December 24 with 1,657 of 1,660 tests passing at 96.38% coverage, and NextSAST re-measured its org-wide scan from 22,562 findings down to 2,856 across six runs.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html", "image": "https://changgi.archives.ai.kr/blog/og/agent-retro-en.png", "keywords": "AI Agents, Release Gates, Retrospective, Harness, Records Management", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/agent-retro-failure-list.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List</h1>
+      <p class="article__dek">A LinkedIn reflection on a year of AI agents echoed our last 51 days. Here are the four threads, each backed by numbers we ran: rechecking the failure list, looking past the answer to intent, retrieval, tools and evidence, domain knowledge, and the size of the goal.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 24, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>13 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">AI Agents</span><span class="tagline">Release Gates</span><span class="tagline">Retrospective</span><span class="tagline">Harness</span><span class="tagline">Records Management</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">How do you trust what an AI agent hands back, and where do you keep the things that failed?</p>
+      <p class="brief__ans">We turned each failure type into a gate. Doc AI RAG Ops finished stage 73 with 1,657 of 1,660 tests passing at <span class="nw">96.38%</span> coverage, and NextSAST re-measured 22,562 findings down to 2,856.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers who set quality bars for agents in production</li><li>Practitioners verifying AI in public-sector and regulated work</li><li>Leaders who want a written record of how the bar was set</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-shape-of-51-days"><span class="n">01</span><span>The shape of 51 days</span></a></li><li><a href="#the-list-of-things-that-failed-becomes-a-growth-metric"><span class="n">02</span><span>The list of things that failed becomes a growth metric</span></a></li><li><a href="#one-failure-type-one-gate-per-stage"><span class="n">03</span><span>One failure type, one gate per stage</span></a></li><li><a href="#how-the-answer-was-built-matters-more-than-that-it-was-right"><span class="n">04</span><span>How the answer was built matters more than that it was right</span></a></li><li><a href="#domain-knowledge-sets-the-number-of-rules"><span class="n">05</span><span>Domain knowledge sets the number of rules</span></a></li><li><a href="#from-faster-work-to-a-redefined-problem"><span class="n">06</span><span>From faster work to a redefined problem</span></a></li><li><a href="#the-list-is-still-open"><span class="n">07</span><span>The list is still open</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — failures become gates</li><li>L2 — measure the whole path</li><li>L3 — domain sets the rules</li><li>L4 — redefine the problem</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 20, Soojin Lee posted a long reflection about a year of building and operating an AI agent (<a href="https://lsjsj92.tistory.com/732">original in Korean</a>). Four threads ran through it: the habit of rechecking a list of things that did not work, looking past the final answer to intent, retrieval, tool choice and evidence, the weight of domain knowledge, and the size of the goal.</p>
+<p>Our own last 51 days lined up with all four. By day I plan and run records-management training at the National Archives of Korea. Outside those hours I build MCP servers and agent harnesses for records and financial-supervision work. The workspace opened on November 4. By the morning of December 24 it held 51 days, 1,375 diary entries and 1,108.8 hours.</p>
+<p>This is a retrospective, not a product tour. It records what we checked while giving work to agents and where we kept the things that failed. I have not quoted any figures from Lee&rsquo;s essay. Every number below comes from our own runs or the reports we collected.</p>
+<h2 id="the-shape-of-51-days"><span class="num">01</span>The shape of 51 days</h2>
+<p>Every day in the workspace lands in a diary. The diary splits into eight teams, and 51 days produced 1,375 entries. Each entry is a small act: find one record, fix one rule, re-measure that rule.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Period · diary</td>
+<td>51 days (Nov 4 – Dec 24, 2026) · 1,375 entries</td>
+</tr>
+<tr>
+<td>Logged hours</td>
+<td>1,108.8 h</td>
+</tr>
+<tr>
+<td>Eight-team split</td>
+<td>operations 222 · content 410 · dev and security 216 · records and public 152 · learning 99 · publishing 115 · lectures 84 · career 77</td>
+</tr>
+<tr>
+<td>Portfolio exhibition</td>
+<td>228 items</td>
+</tr>
+<tr>
+<td>Certificates and badges</td>
+<td>3,584 records</td>
+</tr>
+<tr>
+<td>Books</td>
+<td>13 titles, 20 volumes, 2,102 pages</td>
+</tr>
+<tr>
+<td>Repositories · live pages</td>
+<td>246 · 233 (checked Dec 23, <span class="nw">20:05</span>)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>I list these numbers to show how much of agent work is checking rather than building. Most of the 51 days went into re-measuring places where something already built was wrong.</p>
+<h2 id="the-list-of-things-that-failed-becomes-a-growth-metric"><span class="num">02</span>The list of things that failed becomes a growth metric</h2>
+<p>On December 17 I pointed NextSAST, a static security scanner I wrote, at all 239 of my GitHub repositories. 12,374 files, zero scan failures, 22,562 raw findings. Read alone, the number makes my code look terrible.</p>
+<p>I built the verdict table before touching code. I opened the top rules&rsquo; findings at the actual file and line one by one. <span class="nw">96.5%</span> came from five engine bugs and were false positives or informational. Real key leaks: 0. True positives (low): 70 (<span class="nw">0.3%</span>).</p>
+<p>The five bugs: <code>ULTRA-KR-002</code> read <code>des(</code> inside <code>includes(</code> as DES encryption; <code>ULTRA-GOV-004</code> read approval words in an approval context as CSRF; <code>ULTRA-PII-KR-005</code> read CSS <code>z-index:2147483000</code> as an account number; <code>ULTRA-SC-002</code> read the correct pattern <code>${{ secrets.X }}</code> as a leak; <code>ULTRA-MEM-002</code> applied a C/C++ rule to <code>delete obj.prop</code> in JavaScript.</p>
+<p>After the fix I ran the same 239 repositories again. 22,562 findings became 13,753 (−<span class="nw">39.0%</span>). CRITICAL fell from 3,564 to 773; confirmed false positives fell from 6,932 to 137 (−<span class="nw">98.0%</span>); true positives (low) stayed at 70 to 71. The average risk score (<span class="nw">0–100, </span>higher is safer) rose from 3.5 to 9.8. Almost no code changed, and the score went up.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Bar chart: NextSAST re-measured 239 repositories six times. Scan 1: 22,562 findings. After five engine bug fixes: 13,753 (−39.0%). After the second false-positive pass: 3,620 (cumulative −84.0%). After filter and L1 105 rules: 2,937 (cumulative −87.0%). After the 171-rule switch: 3,683 (cumulative −83.7%). After the fourth verdict table: 2,856 (cumulative −87.3%). Confirmed false positives fell 6,932 to 137 (−98.0%) and true positives (low) held at 70 to 71.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="32" font-size="15" font-weight="700" fill="#0f172a">NextSAST org-wide scan: 22,562 findings down to 2,856</text>
+  <text x="26" y="52" font-size="11.5" fill="#475569">239 repositories · 12,374 files · same engine, six re-measurements (Dec 17–23, 2026)</text>
+  <text x="26" y="78" font-size="11.5" fill="#b45309">Confirmed FP 6,932 → 137 (−98.0%) · True positives (low) 70 → 71 kept · CRITICAL 3,564 → 773</text>
+  <line x1="40" y1="330" x2="860" y2="330" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="50" y="120" width="100" height="210" rx="4" fill="#b45309"/>
+  <text x="100" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">22,562</text>
+  <text x="100" y="348" text-anchor="middle" font-size="10.5" fill="#334155">Scan 1</text>
+  <text x="100" y="364" text-anchor="middle" font-size="10" fill="#b45309">baseline</text>
+  <rect x="185" y="202" width="100" height="128" rx="4" fill="#0f766e"/>
+  <text x="235" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">13,753</text>
+  <text x="235" y="348" text-anchor="middle" font-size="10.5" fill="#334155">5 bug fixes</text>
+  <text x="235" y="364" text-anchor="middle" font-size="10" fill="#b45309">−39.0%</text>
+  <rect x="320" y="296" width="100" height="34" rx="4" fill="#0f766e"/>
+  <text x="370" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3,620</text>
+  <text x="370" y="348" text-anchor="middle" font-size="10.5" fill="#334155">2nd FP pass</text>
+  <text x="370" y="364" text-anchor="middle" font-size="10" fill="#b45309">cum. −84.0%</text>
+  <rect x="455" y="303" width="100" height="27" rx="4" fill="#0f766e"/>
+  <text x="505" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2,937</text>
+  <text x="505" y="348" text-anchor="middle" font-size="10.5" fill="#334155">L1 filter</text>
+  <text x="505" y="364" text-anchor="middle" font-size="10" fill="#b45309">cum. −87.0%</text>
+  <rect x="590" y="296" width="100" height="34" rx="4" fill="#0f766e"/>
+  <text x="640" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3,683</text>
+  <text x="640" y="348" text-anchor="middle" font-size="10.5" fill="#334155">171 rules</text>
+  <text x="640" y="364" text-anchor="middle" font-size="10" fill="#b45309">cum. −83.7%</text>
+  <rect x="725" y="303" width="100" height="27" rx="4" fill="#0f766e"/>
+  <text x="775" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2,856</text>
+  <text x="775" y="348" text-anchor="middle" font-size="10.5" fill="#334155">4th table</text>
+  <text x="775" y="364" text-anchor="middle" font-size="10" fill="#b45309">cum. −87.3%</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The same 239 repositories measured six times with the same engine. What shrank was noise; true positives (low) stayed at 70 to 71.</figcaption></figure>
+
+<p>What shrank was noise; what was worth a look stayed. I kept the pre-patch scan in a separate folder, so any later question about which rule removed what can go back to the original numbers. Each re-scan gets its own run id for the same reason.</p>
+<p>One sentence from this work stuck. Fix a rule and that rule creates new false positives. After the second patch came 119 hits on a Promise <code>reject(</code>, a variable named <code>rc2</code>, the musical direction <code>"des"</code> and an area code <code>031-…</code>. In the third pass it was a UI label <code>Sign-off</code>; in the fourth, <code>const approved = true</code> and a phrase asking for approval. A patch is not finished until the same corpus is measured again.</p>
+<p>On December 23 I put three candidate patches into a parallel tournament against a 26-item golden corpus (TP 14, FP 12). In a 284-second pilot, the <code>precision-boundaries</code> candidate kept hard gates at 4/4 and TP at 14/14 while cutting FP from 12 to 0, winning automatically with a score of 0.688448. The number re-measured on the same yardstick beat the name attached to the patch.</p>
+<h2 id="one-failure-type-one-gate-per-stage"><span class="num">03</span>One failure type, one gate per stage</h2>
+<p>Doc AI RAG Ops, an agent I call Horongi on Meta Muse, grows a different way. It does not add a large feature in one piece. It started at v3 on December 11, closed stage 73 at <span class="nw">06:17</span> on December 24 and opened stage 74 at <span class="nw">06:26</span>. Every stage gets one gate.</p>
+<p>The stage 73 report at <span class="nw">06:17</span> read:</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>Stage 73 complete (06:17)
+1,660 total · 1,657 passed · 0 failed · 3 skipped · 280 files
+Coverage 96.38% (9,615 / 9,976 lines, floor 96.0% PASS)
+Release gate: all stages PASS (exit 0)
+Destructive tool calls without approval: 0 · audit gaps: 0
+OCR severe 84.5247 &lt; 85.0 → review queue 1 · low-quality evidence used: 0 · wrong claims: 0
+</code></pre></div>
+<p>The number I keep looking at is <code>OCR severe 84.5247</code>. It fell short of the 85.0 threshold and went to a review queue of 1. Low-quality evidence used: 0. Wrong claims: 0. Tests hold the structure so that a thing which failed to pass cannot be written down as passed.</p>
+<p>As stages pile up, tests grow and coverage gets a floor. Stage 27: 935/933. Stage 51: 1,484/1,481. Stage 66: 1,604/1,601. Stage 70: 1,636/1,633. Stage 73: 1,660/1,657. The first number is collected, the second is passed. The coverage floor sits at <span class="nw">96.0%</span>.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Line chart: Doc AI RAG Ops test counts by stage. Stage 27: 935 collected, 933 passed. Stage 51: 1,484 of 1,481. Stage 66: 1,604 of 1,601. Stage 70: 1,636 of 1,633. Stage 73: 1,660 of 1,657. Stage 73 completed at 06:17 on December 24 and stage 74 started at 06:26. Coverage floor 96.0%.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="32" font-size="15" font-weight="700" fill="#0f172a">73 gates, 1,660 tests</text>
+  <text x="26" y="52" font-size="11.5" fill="#475569">Each point: collected / passed · coverage floor 96.0% PASS · completed Dec 24 06:17, stage 74 starts 06:26</text>
+  <line x1="70" y1="300" x2="880" y2="300" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="70" y1="110" x2="880" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="66" y="114" text-anchor="end" font-size="10" fill="#64748b">1,700</text>
+  <text x="66" y="304" text-anchor="end" font-size="10" fill="#64748b">900</text>
+  <polyline points="90,291.7 238,161.3 386,159.4 534,132.8 682,125.2 830,119.5" fill="none" stroke="#b45309" stroke-width="2.4"/>
+  <circle cx="90" cy="291.7" r="4.5" fill="#b45309"/>
+  <text x="90" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">935/933</text>
+  <text x="90" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 27</text>
+  <circle cx="238" cy="161.3" r="4.5" fill="#b45309"/>
+  <text x="238" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1,484/1,481</text>
+  <text x="238" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 51</text>
+  <circle cx="386" cy="159.4" r="4.5" fill="#b45309"/>
+  <text x="386" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1,492/1,489</text>
+  <text x="386" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 52</text>
+  <circle cx="534" cy="132.8" r="4.5" fill="#b45309"/>
+  <text x="534" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1,604/1,601</text>
+  <text x="534" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 66</text>
+  <circle cx="682" cy="125.2" r="4.5" fill="#b45309"/>
+  <text x="682" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1,636/1,633</text>
+  <text x="682" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 70</text>
+  <circle cx="830" cy="119.5" r="4.5" fill="#0f172a"/>
+  <text x="830" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1,660/1,657</text>
+  <text x="830" y="322" text-anchor="middle" font-size="10.5" fill="#334155">Stage 73</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Test counts by stage from the Doc AI RAG Ops release gate report at <span class="nw">06:17</span> on December 24. Between stage 51 and stage 73, about a day apart, the suite grew by 176 tests.</figcaption></figure>
+
+<p>Each stage pins one failure type it meets for the first time. Stage 70 was role-based access control (RBAC) and a document grade filter: RBAC matrix accuracy 1.0, leaks 0, and the 78 golden items at zero regression. Stage 71 was query intent routing and abstention on ambiguous questions: routing 1.0, abstention 1.0, unsupported claims 0. Stage 72 was cross-lingual search and concurrency: accuracy 1.0, 50 concurrent users sending 500 queries with 0 errors, p50 <span class="nw">3.832 ms</span>, p95 <span class="nw">37.095 ms</span>, p99 <span class="nw">67.675 ms</span>, 4,238.4 qps.</p>
+<p>Stage 73 added a tool-call approval gate and an OCR quality gate. Destructive tool calls executed without approval: 0. Audit gaps: 0. Stage 74 is cost and token budget guardrails plus a coverage-gap gate for automatically generated evaluation sets.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Failure type pinned</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td>RBAC and document grade filter; golden regression report</td>
+<td>RBAC 1.0 · leaks 0 · 78 golden items, 0 regressions</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Query intent routing; abstention on ambiguous questions</td>
+<td>routing 1.0 · abstention 1.0 · unsupported claims 0</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Cross-lingual search; concurrency load</td>
+<td>accuracy 1.0 · 50 users × 500 queries, 0 errors · p95 <span class="nw">37.095 ms</span> · 4,238.4 qps</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Tool-call approval; OCR quality</td>
+<td>1,657 of 1,660 passed · 280 files · coverage <span class="nw">96.38%</span> · destructive calls without approval 0 · OCR 84.5247 to review queue 1</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Cost and token budget guardrails; synthetic eval coverage</td>
+<td>in progress (started Dec 24, <span class="nw">06:26</span>)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>It did not look like this from the start. Stage 51 closed at 1,484/1,481 at <span class="nw">02:14</span> on December 23, so 176 tests appeared in about a day. The test count went from 1,484 at stage 51 through 1,500 at stage 53, 1,556 at stage 60 and 1,612 at stage 67 to 1,660 at stage 73. A stage adds ten to twenty tests. It grows one step at a time between my checks every 30 minutes.</p>
+<h2 id="how-the-answer-was-built-matters-more-than-that-it-was-right"><span class="num">04</span>How the answer was built matters more than that it was right</h2>
+<p>One line from Lee&rsquo;s essay stayed with me: the final answer can look plausible while the path that produced it is wrong (quoted from the Korean original). I tripped on the same spot twice. A rubric that scores only the answer is always generous.</p>
+<p>On December 19 we turned 19 lectures of Stanford&rsquo;s CS329Z: Engineering AI Agents (Fall 2026) into five gates and ran 88 tests. What struck me that day was the spread, not the mean. Two setups with the same <span class="nw">50%</span> mean scored <span class="nw">83.3%</span> and <span class="nw">50%</span> on pass@2. A judge that picked whichever answer came first <span class="nw">100%</span> of the time was rejected for position bias. A judge that agreed with humans at κ 0.7083 dropped to z 6.908 the moment it counted length.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 460" role="img" aria-label="Diagram: five places before the final answer. 01 Intent: routing 1.0, abstention 1.0, unsupported claims 0. 02 Retrieval: cross-lingual 1.0, OCR 84.5247 to review queue 1. 03 Tool choice: destructive calls without approval 0, audit gaps 0. 04 Evidence: wrong claims 0, low-quality evidence 0. 05 Repeat: 50 users and 500 queries with 0 errors, p95 37.095 ms, 4,238.4 qps. Bottom band: the same 50% mean split into pass@2 83.3% and 50%, and a judge that picked the first slot 100% of the time was rejected for position bias. On 300 synthetic documents and 1,961 cells, account recall was 100%, over-redaction 227, unseparated accounts missed 73, unseen names missed 65.">
+  <rect x="0" y="0" width="900" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="36" font-size="15" font-weight="700" fill="#0f172a">Five places before the final answer, measured every time</text>
+  <text x="26" y="54" font-size="11.5" fill="#475569">Every box holds a number that drops when that step goes wrong</text>
+
+  <rect x="26" y="64" width="160" height="296" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="38" y="88" font-size="10" letter-spacing="1" fill="#b45309">01</text>
+  <text x="38" y="116" font-size="17" font-weight="700" fill="#0f172a">Intent</text>
+  <text x="38" y="146" font-size="10.5" fill="#475569">Did it read the</text>
+  <text x="38" y="164" font-size="10.5" fill="#475569">question right?</text>
+  <text x="38" y="246" font-size="12" font-weight="700" fill="#b45309">Routing 1.0</text>
+  <text x="38" y="268" font-size="12" font-weight="700" fill="#b45309">Abstention 1.0</text>
+  <text x="38" y="290" font-size="10.5" fill="#334155">Unsupported 0</text>
+
+  <rect x="198" y="64" width="160" height="296" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="210" y="88" font-size="10" letter-spacing="1" fill="#b45309">02</text>
+  <text x="210" y="116" font-size="17" font-weight="700" fill="#0f172a">Retrieval</text>
+  <text x="210" y="146" font-size="10.5" fill="#475569">Is the evidence</text>
+  <text x="210" y="164" font-size="10.5" fill="#475569">usable?</text>
+  <text x="210" y="246" font-size="12" font-weight="700" fill="#b45309">Cross-lingual 1.0</text>
+  <text x="210" y="268" font-size="12" font-weight="700" fill="#b45309">OCR 84.5247</text>
+  <text x="210" y="290" font-size="10.5" fill="#334155">→ review queue 1</text>
+
+  <rect x="370" y="64" width="160" height="296" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="382" y="88" font-size="10" letter-spacing="1" fill="#b45309">03</text>
+  <text x="382" y="116" font-size="17" font-weight="700" fill="#0f172a">Tool choice</text>
+  <text x="382" y="146" font-size="10.5" fill="#475569">Did it use only</text>
+  <text x="382" y="164" font-size="10.5" fill="#475569">approved tools?</text>
+  <text x="382" y="246" font-size="12" font-weight="700" fill="#b45309">Destructive calls</text>
+  <text x="382" y="268" font-size="12" font-weight="700" fill="#b45309">without approval 0</text>
+  <text x="382" y="290" font-size="10.5" fill="#334155">Audit gaps 0</text>
+
+  <rect x="542" y="64" width="160" height="296" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="554" y="88" font-size="10" letter-spacing="1" fill="#b45309">04</text>
+  <text x="554" y="116" font-size="17" font-weight="700" fill="#0f172a">Evidence</text>
+  <text x="554" y="146" font-size="10.5" fill="#475569">Did it state</text>
+  <text x="554" y="164" font-size="10.5" fill="#475569">anything unsupported?</text>
+  <text x="554" y="246" font-size="12" font-weight="700" fill="#b45309">Wrong claims 0</text>
+  <text x="554" y="268" font-size="12" font-weight="700" fill="#b45309">Low-quality evid. 0</text>
+  <text x="554" y="290" font-size="10.5" fill="#334155">Threshold in tests</text>
+
+  <rect x="714" y="64" width="160" height="296" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="726" y="88" font-size="10" letter-spacing="1" fill="#b45309">05</text>
+  <text x="726" y="116" font-size="17" font-weight="700" fill="#0f172a">Repeat</text>
+  <text x="726" y="146" font-size="10.5" fill="#475569">Same question,</text>
+  <text x="726" y="164" font-size="10.5" fill="#475569">same answer?</text>
+  <text x="726" y="246" font-size="12" font-weight="700" fill="#b45309">50 users, 500 q.</text>
+  <text x="726" y="268" font-size="12" font-weight="700" fill="#b45309">0 errors</text>
+  <text x="726" y="290" font-size="10.5" fill="#334155">p95 37.095 ms</text>
+  <text x="726" y="310" font-size="10.5" fill="#334155">4,238.4 qps</text>
+
+  <rect x="26" y="374" width="848" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="398" font-size="10.5" fill="#334155">Same 50% mean: pass@2 83.3% vs 50% · a judge that picked the first slot 100% of the time was rejected for position bias</text>
+  <text x="40" y="418" font-size="10.5" fill="#334155">300 synthetic documents (1,961 cells): account recall 100% · over-redaction 227 · unseparated accounts missed 73 · unseen names missed 65</text>
+  <text x="40" y="438" font-size="10.5" font-weight="700" fill="#b45309">A plausible omission is scarier than a made-up answer · every table lists misses beside over-redactions</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The five places before the final answer and the value each one produced. The bottom band lists misses and over-redactions on the same sheet.</figcaption></figure>
+
+<p>Our own gates measure the same places. Did it read the intent correctly (routing 1.0, abstention 1.0)? Was the evidence usable (OCR severe 84.5247 sent to a review queue of 1)? Did it use a tool it was allowed to use (destructive calls without approval: 0)? Did it state anything without evidence (0)? Does the same question get the same answer (50 concurrent users, 500 queries, 0 errors)?</p>
+<p>The other half of the sheet is there too. On 300 synthetic transaction documents (1,961 cells), account-number recall was <span class="nw">100%</span>. At the same time 227 business registration numbers were over-redacted as personal data, and 73 account numbers without separators and 65 unseen names inside notes were missed. Report only the miss rate and you get a perfect <span class="nw">0.0%</span> table. Put the 227 over-redactions on the same sheet and the table becomes usable.</p>
+<p>A plausible omission frightens me more than a made-up answer. So every table carries misses next to over-redactions.</p>
+<h2 id="domain-knowledge-sets-the-number-of-rules"><span class="num">05</span>Domain knowledge sets the number of rules</h2>
+<p>The third thread in Lee&rsquo;s essay is domain knowledge. For me that means the National Archives, a lecture hall, and financial-supervision work. The domain also decides how many rules a system needs.</p>
+<p>In records management, retention periods do not end at “permanent, 30 years, 5 years.” Collecting statutory and agency spellings produced 116 variants, and 51 minimum retention standards were scattered across 28 laws. We parsed 6,338 laws and 10,084 catalogue rows into a disposition engine.</p>
+<p>Scanning 748 old documents for blank tiles (□) found 179 documents and 756 slots. We wrote 86 rules and attached a candidate to 373 slots (<span class="nw">49%</span>), leaving 383 unresolved. The □ in the original is never covered; candidates, confidence and unresolved-reason codes live in a separate hypothesis layer. Python and JavaScript compared all 808 cases with 0 mismatches.</p>
+<p>Financial supervision needs denser rules. The FIU (Financial Intelligence Unit) harness carries thirteen rules, R1 to R13: split withdrawals across banks and ATMs, shell accounts, virtual-account and open-banking workarounds, sudden flows in new or dormant accounts, split overseas remittances, and self-audits for late CTR reports and missing CDD/EDD. A KAMCO case with two 4.6 million won receipts added R1c. The basis is 63 articles across seven financial laws. 50,000 synthetic transactions run in 3.12 s and raise 6,149 alerts.</p>
+<p>On the document side there is the publishing gate <code>doc_publish_gate.py</code>: 101 rules (89 proofreading, 12 AI-tone), 13 protected spans, 44 automatic fixes. An 819-character AI draft produces 16 S1, 13 S2 and 5 S3 items. Run the 15 automatic fixes and it becomes 815 characters with 3 S1 left: a mismatched bracket, a double passive, a missing space after a full stop. A <code>.doc</code> sample failed on D01 BOM, two D05 markup items and the D07 approval line; a draft STR report rendered to a five-page PDF passed L01–L10 (210.2 × 297.3 mm, minimum margin 15.1 mm, one embedded font, page numbers 5/5, zero blank pages).</p>
+<p>Of the 101 rules, the 12 AI-tone rules sit in S2 (7) and S3 (5) and never in S1. AI tone tells the writer what to fix and does not stop the document. Where to halt and where to warn is also a domain decision.</p>
+<p>At the December 21 FIU all-staff lecture, screen sharing died at <span class="nw">14:44</span>. We switched on the spot to a 53-slide image-complete PPTX (<span class="nw">66.3 MB</span>) and a zero-byte portal and finished the hands-on session. 50 unique attendees, 11 quiz takers, a deep-survey score of 81/100. When someone who knows the domain is in the room, a broken screen does not stop the class.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Rules and material</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Records management</td>
+<td>116 retention spellings · 51 minimum standards across 28 laws</td>
+<td>6,338 laws · 10,084 catalogue rows</td>
+</tr>
+<tr>
+<td>Old documents</td>
+<td>86 blank-slot rules</td>
+<td>179 documents · 756 slots · 373 candidates · 383 unresolved · 808 Python↔JS cases, 0 mismatches</td>
+</tr>
+<tr>
+<td>Financial supervision</td>
+<td>13 rules R1–R13 · 63 articles across 7 laws</td>
+<td>50,000 synthetic cases in 3.12 s · 6,149 alerts</td>
+</tr>
+<tr>
+<td>Official documents</td>
+<td>101 gate rules (89 proofreading, 12 AI-tone) · 13 protected spans · 44 auto-fixes</td>
+<td>819-char draft S1 16 → after 15 fixes S1 3</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="from-faster-work-to-a-redefined-problem"><span class="num">06</span>From faster work to a redefined problem</h2>
+<p>Lee&rsquo;s last thread is the size of the goal. Instead of speeding up an old task, redesign the work with AI assumed from the start. After 51 days we are standing near that line.</p>
+<p>Work from December 23 and 24 is the example. Three records MCP servers (archive-tools with 17 tools, archive-bm-tools with 14, korea-archive-mcp with 20) had their tool descriptions and responses reshaped for how an agent reads. Measured with tiktoken <code>cl100k_base</code>, the three servers together went from 66,376 tokens to 9,254 (−<span class="nw">86.1%</span>). archive-bm-tools went 22,897 → 3,413, archive-tools 22,011 → 3,034, korea-archive-mcp 21,468 → 2,807.</p>
+<p>In the early hours of December 24 I published the three servers to the official MCP registry. A lookup after publishing shows all three active: io.github.changgi/korea-archive-mcp@1.0.0, archive-bm-tools@1.0.0, archive-tools@1.3.1. A tool I wrote now belongs to someone else&rsquo;s agent as well.</p>
+<p>Books and exhibitions sit on the same line: 13 titles, 20 volumes, 2,102 pages; 228 portfolio exhibits; 3,584 certificate records. Each looks like a separate piece of work. Together they form a ledger of what AI can carry.</p>
+<p>Growing the goal is not the same as adding features. Before, the goal was “write this document faster.” Now it is “make another agent able to read and use this tool,” “put 50 people at a lectern with it in their hands,” “ship the judgment rules as a product.”</p>
+<h2 id="the-list-is-still-open"><span class="num">07</span>The list is still open</h2>
+<p>Here is what we could not confirm. The 53-slide PPTX from the FIU lecture has no record of being played on a real Windows machine in PowerPoint. 383 blank slots remain unresolved. The 300 synthetic transaction documents are not real agency data. The Doc AI RAG Ops code is private, and stage 74 is still running.</p>
+<p>Drift in published numbers goes on the list too. On December 17 the web portal still showed “417/417” while the integrated test run counted 526. The next day we aligned the labels to 527 and <code>--edge</code> 698. We also wrote <code>claims_check.py</code> then, so a future mismatch can be compared rather than argued.</p>
+<p>What 51 days left behind is one rule, one gate, and a list of what did not work. That list went from 22,562 items on December 17 to 2,856 today. The count fell; the list did not disappear. The next release reads it again.</p>
+<p>Lee wrote that on redesigning a work process, he could not call it a success. After 51 days I am in the same place. A gate does not replace a person&rsquo;s judgment. A person decides where the pass line sits and where a hold begins. I write that decision down as a list.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Soojin Lee, a LinkedIn reflection on a year of building and operating an AI agent (in Korean, Dec 20, 2026) — https://lsjsj92.tistory.com/732</li>
+<li>Korean edition of this article: https://changgi.archives.ai.kr/blog/posts/agent-retro-failure-list.html</li>
+<li>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them? — https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html</li>
+<li>When an Agent Says &lsquo;Done&rsquo;, What Do You Check? — https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html</li>
+<li>Mask <span class="nw">100%</span> of Accounts and You Over-Redact 227 Business Numbers — https://changgi.archives.ai.kr/blog/en/posts/pii-eval-precision-recall.html</li>
+<li>Never Fill the Gap: An Evidence Layer for 756 Damaged Characters — https://changgi.archives.ai.kr/blog/en/posts/lacuna-hypothesis-layer.html</li>
+<li>Retention Periods Are Not Clean Numbers — https://changgi.archives.ai.kr/blog/en/posts/retention-disposition-engine.html</li>
+<li>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants — https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html</li>
+<li>What Does a Publishing Gate Catch in an AI-Written Official Draft? — https://changgi.archives.ai.kr/blog/en/posts/ai-draft-publish-gate.html</li>
+<li>After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s? — https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html</li>
+<li>Stanford CS329Z: Engineering AI Agents — https://cs329z.stanford.edu/</li>
+<li>Official MCP Registry — https://registry.modelcontextprotocol.io/</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-shape-of-51-days">The shape of 51 days</a></li><li><a href="#the-list-of-things-that-failed-becomes-a-growth-metric">The list of things that failed becomes a growth metric</a></li><li><a href="#one-failure-type-one-gate-per-stage">One failure type, one gate per stage</a></li><li><a href="#how-the-answer-was-built-matters-more-than-that-it-was-right">How the answer was built matters more than that it was right</a></li><li><a href="#domain-knowledge-sets-the-number-of-rules">Domain knowledge sets the number of rules</a></li><li><a href="#from-faster-work-to-a-redefined-problem">From faster work to a redefined problem</a></li><li><a href="#the-list-is-still-open">The list is still open</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html&text=After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/three-store-extension-manifest.html"><span>Previous</span><b>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

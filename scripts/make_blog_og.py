@@ -252,6 +252,14 @@ CARDS = [
          title="After 12 False Positives,\nHow Does a 5,000-File Scan\nGet 4.5x Faster?", size=54,
          sub="golden −51.5% · 49.43 s single · 14.15 s with 4 workers · digest identical",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="agent-retro-ko", lang="ko", kicker="회고 · 에이전트 운영 · 9분",
+         title="게이트 74단계를 지나며\n알게 된 것 — 에이전트를 믿는 일은\n실패 목록을 쓰는 일이다", size=44,
+         sub="51일 · 일기 1,375편 · NextSAST 22,562→2,856 · 73단계 1,660중 1,657 통과",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="agent-retro-en", lang="en", kicker="Retrospective · Agent operations · 9 min",
+         title="After 74 Release Gates,\nTrusting an Agent Came Down\nto a Failure List", size=54,
+         sub="51 days · 1,375 entries · NextSAST 22,562 → 2,856 · stage 73: 1,657 of 1,660 pass",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

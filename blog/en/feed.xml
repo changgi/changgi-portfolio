@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:18:51 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:29:48 +0900</lastBuildDate>
+    <item>
+      <title>After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>Fifty-one days of building gates around agents and re-measuring the list of what failed. Doc AI RAG Ops closed stage 73 at 06:17 on December 24 with 1,657 of 1,660 tests passing at 96.38% coverage, and NextSAST re-measured its org-wide scan from 22,562 findings down to 2,856 across six runs.</description>
+    </item>
     <item>
       <title>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html</link>

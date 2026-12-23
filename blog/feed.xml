@@ -6,7 +6,15 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:18:51 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:29:48 +0900</lastBuildDate>
+    <item>
+      <title>게이트 74단계를 지나며 알게 된 것 — 에이전트를 믿는 일은 실패 목록을 쓰는 일이다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/agent-retro-failure-list.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/agent-retro-failure-list.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>51일 동안 에이전트의 게이트를 세우고 실패 목록을 다시 쟀다. Meta Muse의 Doc AI RAG Ops는 12월 24일 06:17에 73단계를 끝냈고 시험 1,660개 중 1,657개가 통과했다(커버리지 96.38%). NextSAST 전 조직 스캔은 22,562건에서 여섯 번의 재측정 끝에 2,856건이 됐다.</description>
+    </item>
     <item>
       <title>Chrome 한도 2/2에 막혔을 때, 같은 확장을 Edge와 Firefox에 올리려면 무엇이 바뀌나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/three-store-extension-manifest.html</link>
