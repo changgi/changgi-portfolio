@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23T14:28:05+09:00",
+  "updated": "2026-12-24T07:37:32+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -298,6 +298,17 @@
       "posted_at": "2026-12-23T14:28:05+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541373484640194560/",
       "chars": 1468
+    },
+    {
+      "slug": "agent-retro-failure-list",
+      "title": "After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html",
+      "file": "blog/linkedin/agent-retro-failure-list.md",
+      "status": "posted",
+      "generated_at": "2026-12-24T07:33:32+09:00",
+      "posted_at": "2026-12-24T07:37:32+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541632526541582336/",
+      "chars": 1316
     }
   ]
 }
