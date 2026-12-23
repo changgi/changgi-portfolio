@@ -547,7 +547,7 @@ def build_html(data: dict) -> str:
     </div>
   </section>
 
-  <section class="rp-main" aria-label="활동 보고">
+  <section class="rp-main" aria-label="활동 보고" data-aria-ko="활동 보고" data-aria-en="Activity report">
     <div class="wrap">
       <div class="rp-stage">
         <button class="rp-arrow rp-arrow-prev" id="rpPrev" type="button" aria-label="이전 날짜" data-aria-ko="이전 날짜" data-aria-en="Previous date">{ICON_PREV}</button>
@@ -587,7 +587,7 @@ def build_html(data: dict) -> str:
   </div>
 </footer>
 
-<nav class="rp-rail" id="rpRail" aria-label="날짜 선택">
+<nav class="rp-rail" id="rpRail" aria-label="날짜 선택" data-aria-ko="날짜 선택" data-aria-en="Date selection">
   <div class="rp-rail-in">
     <button class="rp-rail-arrow" id="railPrev" type="button" aria-label="이전 날짜" data-aria-ko="이전 날짜" data-aria-en="Previous date">{ICON_PREV}</button>
     <ol class="rp-rail-list" id="railList">
