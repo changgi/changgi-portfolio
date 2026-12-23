@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:59:28 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:18:51 +0900</lastBuildDate>
     <item>
       <title>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html</link>
@@ -14,6 +14,14 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <category>Architecture &amp; Security</category>
       <description>After Chrome&#x27;s 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.</description>
+    </item>
+    <item>
+      <title>After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>After the NextSAST tournament patch (ecf5761) cut false positives from 12 to 0, a measured check showed no speed regression. cProfile then found per-line _is_comment calls and repeated regex compilation. Comment and regex caches plus --workers file sharding took a 5,000-file scan from 64.02 s to 49.43 s (single worker) and 14.15 s (4 workers, 3.49x), with the same SHA-256 finding digest and a green CI run.</description>
     </item>
     <item>
       <title>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?</title>

@@ -244,6 +244,14 @@ CARDS = [
          title="Chrome Stopped at 2/2.\nWhat Changes to Ship to\nEdge and Firefox?", size=54,
          sub="4–7 manifest keys · 416 audit checks · 250 E2E · 975 checks, 0 fail",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="nextsast-speedup-ko", lang="ko", kicker="정적 분석 · 성능 · 8분",
+         title="오탐 12건을 지운 스캐너,\n5,000파일을 14초에\n돌리려면 무엇부터 고쳤나", size=52,
+         sub="골든 −51.5% · 5,000파일 49.43초(단일) · 14.15초(4워커) · 지문 동일",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="nextsast-speedup-en", lang="en", kicker="Static analysis · Performance · 8 min",
+         title="After 12 False Positives,\nHow Does a 5,000-File Scan\nGet 4.5x Faster?", size=54,
+         sub="golden −51.5% · 49.43 s single · 14.15 s with 4 workers · digest identical",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

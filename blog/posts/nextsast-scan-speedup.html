@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나? — 기록과 추론</title>
+<meta name="description" content="NextSAST에서 오탐 12건을 0으로 줄인 토너먼트 패치(ecf5761) 뒤 성능 회귀가 없음을 확인하고 cProfile이 찾은 줄별 _is_comment와 정규식 컴파일 반복을 캐시로 바꿨다. --workers 4 파일 샤딩까지 넣어 5,000파일을 64.02초에서 49.43초(단일), 14.15초(4워커, 3.49×)로 줄였다. 탐지 지문 SHA-256은 100% 같고 CI도 통과했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나?">
+<meta property="og:description" content="NextSAST에서 오탐 12건을 0으로 줄인 토너먼트 패치(ecf5761) 뒤 성능 회귀가 없음을 확인하고 cProfile이 찾은 줄별 _is_comment와 정규식 컴파일 반복을 캐시로 바꿨다. --workers 4 파일 샤딩까지 넣어 5,000파일을 64.02초에서 49.43초(단일), 14.15초(4워커, 3.49×)로 줄였다. 탐지 지문 SHA-256은 100% 같고 CI도 통과했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-speedup-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나?">
+<meta name="twitter:description" content="NextSAST에서 오탐 12건을 0으로 줄인 토너먼트 패치(ecf5761) 뒤 성능 회귀가 없음을 확인하고 cProfile이 찾은 줄별 _is_comment와 정규식 컴파일 반복을 캐시로 바꿨다. --workers 4 파일 샤딩까지 넣어 5,000파일을 64.02초에서 49.43초(단일), 14.15초(4워커, 3.49×)로 줄였다. 탐지 지문 SHA-256은 100% 같고 CI도 통과했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-speedup-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나?", "description": "NextSAST에서 오탐 12건을 0으로 줄인 토너먼트 패치(ecf5761) 뒤 성능 회귀가 없음을 확인하고 cProfile이 찾은 줄별 _is_comment와 정규식 컴파일 반복을 캐시로 바꿨다. --workers 4 파일 샤딩까지 넣어 5,000파일을 64.02초에서 49.43초(단일), 14.15초(4워커, 3.49×)로 줄였다. 탐지 지문 SHA-256은 100% 같고 CI도 통과했다.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html", "image": "https://changgi.archives.ai.kr/blog/og/nextsast-speedup-ko.png", "keywords": "NextSAST, 정적분석, 성능, cProfile, 병렬처리", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/nextsast-scan-speedup.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나?</h1>
+      <p class="article__dek">정확도를 올리면 느려진다는 말은 흔하다. 그 비용이 정말 있는지 쟀고 없으면 다음 병목은 어디인지 cProfile로 다시 쟀다. 캐시 네 군데와 워커 옵션 하나로 5,000파일 스캔은 4.5배 빨라졌고 탐지 결과는 지문까지 같았다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 23일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>14분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">NextSAST</span><span class="tagline">정적분석</span><span class="tagline">성능</span><span class="tagline">cProfile</span><span class="tagline">병렬처리</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">오탐 <span class="nw">12건</span>을 0으로 줄인 스캐너는 성능이 그대로였을까, 5,000파일을 <span class="nw">14초</span>에 돌리려면 무엇부터 고쳤을까?</p>
+      <p class="brief__ans">오탐 필터 뒤 골든 코퍼스 비용은 +<span class="nw">0.96ms</span>(+<span class="nw">3.35%</span>)로 노이즈 범위였다. cProfile이 찾은 줄별 _is_comment·정규식 컴파일 반복을 캐시로 바꾸고 --workers 4 샤딩을 넣어 5,000파일을 <span class="nw">64.02초</span>에서 <span class="nw">49.43초</span>(단일), <span class="nw">14.15초</span>(4워커, 3.49×)로 줄였다. 탐지 지문 SHA-256은 <span class="nw">100%</span> 같았다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>정적 분석·보안 스캔 도구의 속도를 직접 재는 엔지니어</li><li>룰 기반 스캐너의 병목을 cProfile로 찾아 고치려는 개발자</li><li>병렬화 뒤에도 탐지 결과가 같은지 증명해야 하는 팀</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#오탐-12건을-지운-대가는-096ms였다"><span class="n">01</span><span>오탐 <span class="nw">12건</span>을 지운 대가는 0.96ms였다</span></a></li><li><a href="#cprofile이-가리킨-것은-룰이-아니라-함수-호출-횟수였다"><span class="n">02</span><span>cProfile이 가리킨 것은 룰이 아니라 함수 호출 횟수였다</span></a></li><li><a href="#캐시-네-군데와-워커-옵션-하나로-충분했다"><span class="n">03</span><span>캐시 네 군데와 워커 옵션 하나로 충분했다</span></a></li><li><a href="#워커-4개는-349배를-냈지만-4배는-아니었다"><span class="n">04</span><span>워커 <span class="nw">4개</span>는 <span class="nw">3.49배</span>를 냈지만 <span class="nw">4배</span>는 아니었다</span></a></li><li><a href="#탐지가-같다는-것은-지문으로-증명했다"><span class="n">05</span><span>탐지가 같다는 것은 지문으로 증명했다</span></a></li><li><a href="#이-수치가-말하지-않는-것"><span class="n">06</span><span>이 수치가 말하지 않는 것</span></a></li><li><a href="#다시-재는-방법"><span class="n">07</span><span>다시 재는 방법</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 오탐 패치의 성능 비용</li><li>2층 — cProfile이 찾은 병목</li><li>3층 — 캐시와 4워커 샤딩</li><li>4층 — 지문으로 확인한 동일성</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 23일</span> 오전, NextSAST에서 오탐 <span class="nw">12건</span>을 0으로 줄인 패치(<code>ecf5761</code>)를 올렸다. 토너먼트에서 이긴 CRYPTO-BS-005 문맥 필터를 붙인 결과다. 정확도가 바뀌었으니 다음 질문은 속도였다. 같은 스캔이 느려지지 않았는지부터 120표본과 <span class="nw">7회</span> 반복으로 쟀다.</p>
+<p>결과는 골든 코퍼스 중앙값 <span class="nw">29.45ms</span>, 자기 스캔 213파일 16.15초다. 패치 전과 견주면 +<span class="nw">0.96ms</span>와 −0.38초다. 회귀는 없었다. 대신 프로파일러가 다른 자리를 가리켰다. 줄마다 <code>_is_comment</code>를 다시 부르고 룰과 패턴마다 <code>re.compile</code>을 되풀이하는 자리였다.</p>
+<p>그 자리를 같은 날 오후에 고쳤다. 5,000파일 스캔은 <span class="nw">64.02초</span>에서 <span class="nw">49.43초</span>가 됐고 <code>--workers 4</code>에서는 <span class="nw">14.15초</span>가 됐다. 탐지 결과는 한 건도 달라지지 않았다. 지문 SHA-256이 패치 전과 같다.</p>
+<h2 id="오탐-12건을-지운-대가는-096ms였다"><span class="num">01</span>오탐 <span class="nw">12건</span>을 지운 대가는 0.96ms였다</h2>
+<p>먼저 정확도 패치 자체가 비용을 만들었는지 확인했다. 골든 코퍼스 26항목(TP 14 · FP 12)을 40라운드×<span class="nw">5회</span> 반복×<span class="nw">3회</span> 독립 실행으로 120표본 뽑았다. 자기 스캔은 213파일을 7회씩 돌렸다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">패치 전 <code>cfbf8cd</code></th>
+<th style="text-align: right;">패치 후 <code>ecf5761</code></th>
+<th style="text-align: right;">차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>골든 TP / FP</td>
+<td style="text-align: right;">14/14 · 12/12</td>
+<td style="text-align: right;">14/14 · <strong>0/12</strong></td>
+<td style="text-align: right;">FP −12</td>
+</tr>
+<tr>
+<td>골든 스캔 ms 중앙값 (n=120)</td>
+<td style="text-align: right;">28.492</td>
+<td style="text-align: right;">29.447</td>
+<td style="text-align: right;">+<span class="nw">0.955ms</span> (+<span class="nw">3.35%</span>)</td>
+</tr>
+<tr>
+<td>골든 스캔 ms p95</td>
+<td style="text-align: right;">30.642</td>
+<td style="text-align: right;">32.066</td>
+<td style="text-align: right;">+<span class="nw">1.424ms</span> (+<span class="nw">4.65%</span>)</td>
+</tr>
+<tr>
+<td>자기 스캔 213파일 s 중앙값 (n=7)</td>
+<td style="text-align: right;">16.536</td>
+<td style="text-align: right;">16.154</td>
+<td style="text-align: right;">−0.382s (−<span class="nw">2.31%</span>)</td>
+</tr>
+<tr>
+<td>자기 스캔 벽시계 s 중앙값</td>
+<td style="text-align: right;">16.606</td>
+<td style="text-align: right;">16.214</td>
+<td style="text-align: right;">−0.392s (−<span class="nw">2.36%</span>)</td>
+</tr>
+<tr>
+<td>자기 스캔 files/s 중앙값</td>
+<td style="text-align: right;">12.88</td>
+<td style="text-align: right;">13.19</td>
+<td style="text-align: right;">+<span class="nw">2.4%</span></td>
+</tr>
+<tr>
+<td>자기 스캔 피크 RSS 중앙값</td>
+<td style="text-align: right;"><span class="nw">38.5 MB</span></td>
+<td style="text-align: right;"><span class="nw">38.4 MB</span></td>
+<td style="text-align: right;">−<span class="nw">0.1 MB</span></td>
+</tr>
+<tr>
+<td>5,000파일 스캔 s (단일 회차 비교)</td>
+<td style="text-align: right;">69.96</td>
+<td style="text-align: right;">64.02</td>
+<td style="text-align: right;">−<span class="nw">5.6%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>골든 코퍼스에서는 +<span class="nw">3.35%</span>, 자기 스캔에서는 −<span class="nw">2.31%</span>로 부호가 갈린다. 폭은 ±<span class="nw">3.4%</span> 안이다. 이 크기는 동시 부하를 뺀 같은 컨테이너에서도 세션이 바뀌면 나오는 변동과 맞먹는다. 그래서 오탐 <span class="nw">12건</span>을 지운 값은 노이즈 범위로 적었다.</p>
+<p>5,000파일 쪽도 확인했다. 패치 전 <code>cfbf8cd</code>는 <span class="nw">69.96초</span>(71.47 files/s), 패치 후 첫 회차는 <span class="nw">66.04초</span>(75.71 files/s)였고 탐지 <span class="nw">1,777건</span>과 심각도 분포가 같았다. 대규모 스캔에서도 회귀는 관찰되지 않았다. 참고로 지금 기준선으로 쓰는 <code>ecf5761</code>의 5,000파일 값은 세 번 중앙값 64.018초다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/perf-ledger-ko-1223.png" alt="터미널 화면: 2026-12-23 NextSAST 속도 실측 원본 JSON 재집계. 1단계 오탐 패치(cfbf8cd에서 ecf5761)에서 골든 FP 12/12가 0/12로 줄고 TP 14/14가 유지됐으며, 골든 중앙값 28.492에서 29.447ms(+3.35%), 자기 스캔 213파일 16.536에서 16.154초(−2.31%)였다. 2단계 병목은 cProfile 500파일에서 _is_comment 자체 시간 2.0496초, analyze 1.8301초, scan_text 2.5269초였다. 3단계 가속 패치(ecf5761에서 8bbfb92)에서 골든 29.942에서 14.531ms(−51.47%), p95 31.840에서 15.653ms, 자기 스캔 15.649에서 13.760초(−12.07%), 처리량 13.61에서 15.48 files/s, 탐지 0건이었다." width="820" height="303" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 오늘 원본 JSON에서 다시 집계한 세 단계. 오탐 패치의 비용은 노이즈 안이었고 속도는 가속 패치 뒤에야 크게 움직였다.</figcaption></figure>
+
+<h2 id="cprofile이-가리킨-것은-룰이-아니라-함수-호출-횟수였다"><span class="num">02</span>cProfile이 가리킨 것은 룰이 아니라 함수 호출 횟수였다</h2>
+<p>비용이 없다면 다음 질문은 원래 어디가 느린가다. 합성 코퍼스 500파일(<span class="nw">0.856MB</span>)을 cProfile로 돌렸다. 프로파일러는 함수 호출이 많은 L1 경로를 약 <span class="nw">3.1배</span>(2.86→<span class="nw">8.98초</span>), Ultra를 약 <span class="nw">1.36배</span>(3.13→<span class="nw">4.25초</span>) 부풀린다. 그래서 순위와 핫스팟을 고르는 데만 썼고 실제 시간은 프로파일 없이 잰 분해(L1 <span class="nw">2.858초</span> · Ultra <span class="nw">3.132초</span> · 합 <span class="nw">6.023초</span>)를 쓴다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">순위</th>
+<th>함수 (자체 시간 tottime)</th>
+<th style="text-align: right;">s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>ultra_rules_engine.py:1382 scan_text</code></td>
+<td style="text-align: right;">2.5269</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>hybrid_runner.py:171 _is_comment</code></td>
+<td style="text-align: right;">2.0496</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>hybrid_runner.py:196 analyze</code></td>
+<td style="text-align: right;">1.8301</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>re.Pattern.search</code> (C)</td>
+<td style="text-align: right;">1.6670</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>str.startswith</code> (C)</td>
+<td style="text-align: right;">1.0979</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>누적 시간 상위는 <code>scan_files</code> <span class="nw">8.9748초</span>, <code>analyze</code> <span class="nw">8.5617초</span>, <code>scan_file</code> <span class="nw">4.2490초</span>, <code>scan_text</code> <span class="nw">3.8705초</span>, <code>_is_comment</code> <span class="nw">3.8025초</span> 순이다. 참고로 <code>suppression.non_code_lines</code> <span class="nw">0.8752초</span>, <code>_python_docstring_lines</code> <span class="nw">0.7788초</span>, <code>re._compile</code> <span class="nw">0.5939초</span>, <code>re.finditer</code> <span class="nw">0.5435초</span>가 뒤를 이었다.</p>
+<p>핫스팟의 정체는 룰×패턴×파일 곱 연산이다. 활성 L1 룰은 171개다. L1 Python은 룰 <span class="nw">99개</span>에 패턴 <span class="nw">214개</span>, JavaScript는 <span class="nw">99개</span>에 194개다. Ultra는 Python <span class="nw">109개</span>에 <span class="nw">475개</span>, JavaScript <span class="nw">94개</span>에 <span class="nw">425개</span>, JSON <span class="nw">5개</span>에 19개다.</p>
+<p>L1은 패턴마다 파일의 모든 줄을 <code>line.search</code>로 훑으면서, 줄마다 <code>_is_comment</code>(strip + startswith)를 다시 불렀다. Ultra는 룰 패턴마다 전문에 <code>re.finditer</code>를 걸었다. 전역 <code>re</code> 캐시가 512개인데 L1과 Ultra의 패턴을 합치면 그보다 많아, 컴파일 캐시가 미스로 새로 컴파일될 수 있었다. <code>non_code_lines</code>는 Python docstring 파싱을 포함해 L1과 Ultra가 파일마다 각각 한 번씩 계산했다.</p>
+<p>프로파일 없이 잰 실제 시간도 파일 수에 정확히 선형이다. 500파일 <span class="nw">6.023초</span>에서 파일당 12.8ms였고 L1이 <span class="nw">47.5%</span>(<span class="nw">2.858초</span>), Ultra가 <span class="nw">52.0%</span>(<span class="nw">3.132초</span>)로 비슷하게 나뉘었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="도해: 오탐 패치부터 가속 패치까지 세 단계. 1단계 cfbf8cd에서 ecf5761 오탐 필터로 골든 FP 12/12가 0/12가 됐고 골든 28.49에서 29.45ms, 자기 스캔 16.54에서 16.15초로 노이즈 범위였다. 2단계 cProfile로 500파일에서 _is_comment 2.05초, scan_text 2.53초, re.compile 반복, non_code 이중 계산을 찾았다. 3단계 ed7fb2f와 8bbfb92에서 캐시와 워커 샤딩을 넣어 골든 14.53ms(−51.5%), 자기 스캔 13.76초(−12.1%), 5,000파일 49.43초(단일)와 14.15초(4워커, 3.49배)가 됐다.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">오탐 12건을 지운 날, 같은 스캔은 얼마나 빨라졌나 (NextSAST, 2026-12-23)</text>
+
+  <rect x="26" y="58" width="196" height="132" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="82" font-size="11" font-weight="700" fill="#334155">1단계 · 오탐 패치 cfbf8cd → ecf5761</text>
+  <text x="40" y="112" font-size="19" font-weight="700" fill="#334155">FP 12/12 → 0/12</text>
+  <text x="40" y="138" font-size="10.5" fill="#475569">TP 14/14 유지</text>
+  <text x="40" y="158" font-size="10.5" fill="#475569">골든 28.49 → 29.45 ms (+3.35%)</text>
+  <text x="40" y="176" font-size="10.5" fill="#475569">자기 스캔 16.54 → 16.15 s (−2.31%)</text>
+
+  <text x="230" y="130" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="252" y="58" width="196" height="132" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="266" y="82" font-size="11" font-weight="700" fill="#9a3412">2단계 · cProfile 병목 (500파일)</text>
+  <text x="266" y="112" font-size="19" font-weight="700" fill="#9a3412">호출 횟수가 원인</text>
+  <text x="266" y="138" font-size="10.5" fill="#9a3412">_is_comment tottime 2.05 s</text>
+  <text x="266" y="158" font-size="10.5" fill="#9a3412">scan_text tottime 2.53 s</text>
+  <text x="266" y="176" font-size="10.5" fill="#9a3412">re.compile 반복 · non_code 이중 계산</text>
+
+  <text x="456" y="130" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="478" y="58" width="396" height="132" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="492" y="82" font-size="11" font-weight="700" fill="#065f46">3단계 · 가속 패치 ed7fb2f → 8bbfb92</text>
+  <text x="492" y="112" font-size="19" font-weight="700" fill="#065f46">캐시 4곳 + --workers 파일 샤딩</text>
+  <text x="492" y="138" font-size="10.5" fill="#065f46">골든 29.94 → 14.53 ms (−51.5%) · 자기 스캔 15.65 → 13.76 s (−12.1%)</text>
+  <text x="492" y="158" font-size="10.5" fill="#065f46">5,000파일 64.02 → 49.43 s (단일, −22.8%) · RSS 44.9 → 25.4 MB</text>
+  <text x="492" y="176" font-size="10.5" fill="#065f46">같은 5,000파일 --workers 4 → 14.15 s (3.49×) · 지문 SHA-256 동일</text>
+
+  <rect x="26" y="210" width="848" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="238" font-size="12.5" font-weight="700" fill="#0f172a">룰×패턴×파일 곱 연산 (활성 L1 룰 171)</text>
+  <text x="44" y="266" font-size="12" fill="#334155">· L1 Python 룰 99 · 패턴 214 — 패턴마다 모든 줄 line.search, 줄마다 _is_comment 재호출</text>
+  <text x="44" y="290" font-size="12" fill="#334155">· L1 JavaScript 룰 99 · 패턴 194 — 같은 방식</text>
+  <text x="44" y="314" font-size="12" fill="#334155">· Ultra Python 룰 109 · 패턴 475 — 룰 패턴마다 전문 re.finditer (JS 94/425 · JSON 5/19)</text>
+  <text x="44" y="340" font-size="10.5" fill="#64748b">출처: perf_benchmark.json · perf_benchmark_after_opt.json · deliverables/nextsast-tournament-20261223</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 오탐 패치의 비용은 노이즈 안에서 끝났고 실제 이득은 cProfile이 찾은 호출 횟수를 줄이면서 나왔다.</figcaption></figure>
+
+<h2 id="캐시-네-군데와-워커-옵션-하나로-충분했다"><span class="num">03</span>캐시 네 군데와 워커 옵션 하나로 충분했다</h2>
+<p>가속 패치는 두 덩어리다. L1과 Ultra가 파일마다 되풀이하던 계산을 캐시로 바꿨고 파일 단위 멀티프로세스 옵션 <code>--workers N</code>을 새로 넣었다. 손댄 파일은 여섯 개와 시험 하나다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>변경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scanner/hybrid_runner.py</code></td>
+<td><code>_PATTERN_CACHE</code>와 <code>_compiled_pattern()</code>로 L1 룰 패턴을 모듈 전역 캐시. 파일당 주석 줄 집합을 <span class="nw">1회</span>만 계산. <code>scan_core(filepaths, workers=…)</code>로 스캔 핵심 경로 통합</td>
+</tr>
+<tr>
+<td><code>rules/suppression.py</code></td>
+<td><code>comment_profile(language)</code> — 주석 스타일과 파이썬 docstring 여부를 프로파일로 반환</td>
+</tr>
+<tr>
+<td><code>rules/world_class/ultra_rules_engine.py</code></td>
+<td>엔진별 <code>self._pat_cache</code>로 패턴 캐시. <code>scan_text</code>·<code>scan_file</code>이 <code>non_code</code>를 인자로 받아 재계산 생략</td>
+</tr>
+<tr>
+<td><code>main.py</code></td>
+<td><code>scan</code>에 <code>--workers N</code> 추가 (기본 1). 핵심 경로를 <code>scan_core</code>로 호출하고 실패 시 기존처럼 L1 폴백</td>
+</tr>
+<tr>
+<td><code>tournament/selfscan.py</code></td>
+<td>자기탐지 게이트도 <code>scan_core(files, workers=1)</code> 경로 사용</td>
+</tr>
+<tr>
+<td><code>tests/test_perf_cache_workers.py</code></td>
+<td>신규 <span class="nw">16건</span> — 캐시 재사용, 비정규식 <code>None</code> 캐시, 주석 사전 계산 동치, 단일/4워커/L2 정합성, <code>non_code</code> 공유 조건, CLI <code>--workers</code> 파서</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>동치 조건을 코드에 못 박았다. L1이 건너뛰는 줄 집합은 기존의 <code>non_code | {_is_comment(line)}</code>와 같은 함수·같은 의미를 파일당 한 번만 계산한다. 정규식 캐시는 <code>(pattern, re.IGNORECASE | re.MULTILINE)</code> 고정이라 기존 <code>re.compile(pat, flags)</code>와 같은 결과를 낸다. 컴파일이 실패한 패턴도 <code>None</code>으로 캐시해서 기존처럼 건너뛴다.</p>
+<p>Ultra의 <code>non_code</code> 공유는 조건이 붙는다. Ultra가 읽은 내용(<code>errors="ignore"</code>)이 L1 내용(<code>errors="replace"</code>)과 같고, 두 엔진 언어의 <code>comment_profile</code>이 같을 때만 공유한다. <code>.yml</code>은 L1이 <code>iac</code>(주석 없음), Ultra가 <code>yaml</code>(# 주석)로 프로파일이 달라 각자 계산한다.</p>
+<p>결과는 이렇다. 직전 기준선은 <code>ecf5761</code>이고, 패치 후는 <code>8bbfb92</code>다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">직전 <code>ecf5761</code></th>
+<th style="text-align: right;">패치 후 <code>8bbfb92</code></th>
+<th style="text-align: right;">차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>골든 TP / FP</td>
+<td style="text-align: right;">14/14 · 0/12</td>
+<td style="text-align: right;">14/14 · 0/12</td>
+<td style="text-align: right;">유지</td>
+</tr>
+<tr>
+<td>골든 ms 중앙값 (n=120)</td>
+<td style="text-align: right;">29.942</td>
+<td style="text-align: right;"><strong>14.531</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">51.47%</span></strong></td>
+</tr>
+<tr>
+<td>골든 ms p95</td>
+<td style="text-align: right;">31.840</td>
+<td style="text-align: right;">15.653</td>
+<td style="text-align: right;">−<span class="nw">50.84%</span></td>
+</tr>
+<tr>
+<td>자기 스캔 213파일 s 중앙값 (n=7)</td>
+<td style="text-align: right;">15.649</td>
+<td style="text-align: right;"><strong>13.760</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">12.07%</span></strong></td>
+</tr>
+<tr>
+<td>자기 스캔 처리량 files/s</td>
+<td style="text-align: right;">13.61</td>
+<td style="text-align: right;">15.48</td>
+<td style="text-align: right;">+<span class="nw">13.74%</span></td>
+</tr>
+<tr>
+<td>자기 스캔 피크 RSS</td>
+<td style="text-align: right;"><span class="nw">37.8 MB</span></td>
+<td style="text-align: right;"><span class="nw">37.3 MB</span></td>
+<td style="text-align: right;">−<span class="nw">0.5 MB</span></td>
+</tr>
+<tr>
+<td>500파일 s 중앙값</td>
+<td style="text-align: right;">6.023 (기준 문서)</td>
+<td style="text-align: right;"><strong>4.453</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">26.07%</span></strong></td>
+</tr>
+<tr>
+<td>2,000파일 s 중앙값</td>
+<td style="text-align: right;">25.201 (기준 문서)</td>
+<td style="text-align: right;"><strong>17.800</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">29.37%</span></strong></td>
+</tr>
+<tr>
+<td>5,000파일 s 중앙값</td>
+<td style="text-align: right;">64.018 (기준 문서)</td>
+<td style="text-align: right;"><strong>49.430</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">22.79%</span></strong></td>
+</tr>
+<tr>
+<td>5,000파일 피크 RSS</td>
+<td style="text-align: right;"><span class="nw">44.9 MB</span></td>
+<td style="text-align: right;"><strong><span class="nw">25.4 MB</span></strong></td>
+<td style="text-align: right;">−<span class="nw">19.5 MB</span></td>
+</tr>
+<tr>
+<td>5,000파일 탐지 건수</td>
+<td style="text-align: right;">1,777</td>
+<td style="text-align: right;">1,777</td>
+<td style="text-align: right;">동일</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>골든 코퍼스의 −<span class="nw">51.5%</span>만 크게 보이는 이유가 있다. 골든 벤치마크는 Ultra <code>scan_text</code>를 26항목으로 200패스 반복하는 엔진 마이크로벤치마크다. 패턴 컴파일 캐시의 이득이 여기서 가장 크게 드러났고 파일 수로 도는 전체 스캔은 −12~−<span class="nw">29%</span> 구간이다.</p>
+<p>5,000파일 피크 RSS가 <span class="nw">44.9MB</span>에서 <span class="nw">25.4MB</span>로 줄어든 것도 같은 패치의 몫이다. 기존 <code>HybridRunner.scan_files</code>는 L2가 꺼져 있어도 5,000파일 분의 파일 내용 맵을 들고 있었다. 새 <code>scan_core</code>는 L2를 켜지 않으면 내용을 보관하지 않는다.</p>
+<h2 id="워커-4개는-349배를-냈지만-4배는-아니었다"><span class="num">04</span>워커 <span class="nw">4개</span>는 <span class="nw">3.49배</span>를 냈지만 <span class="nw">4배</span>는 아니었다</h2>
+<p><code>--workers</code>를 넣기 전에 외부 드라이버로 파일 샤딩이 얼마나 벌어 주는지 먼저 실험했다. 2,000파일 코퍼스, 4 vCPU에서 파일 목록을 fork 프로세스 P개에 나눠 같은 핵심 경로로 스캔했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>구성</th>
+<th style="text-align: right;">스캔 s</th>
+<th style="text-align: right;">files/s</th>
+<th style="text-align: right;">pool 1 대비</th>
+<th style="text-align: right;">병렬 효율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>순차 (같은 프로세스, 콜드)</td>
+<td style="text-align: right;">28.08</td>
+<td style="text-align: right;">71.22</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pool 1 worker (워밍 기준선)</td>
+<td style="text-align: right;">24.341</td>
+<td style="text-align: right;">82.17</td>
+<td style="text-align: right;">1.00×</td>
+<td style="text-align: right;"><span class="nw">100%</span></td>
+</tr>
+<tr>
+<td>pool 2 workers</td>
+<td style="text-align: right;">12.429</td>
+<td style="text-align: right;">160.91</td>
+<td style="text-align: right;"><strong>1.96×</strong></td>
+<td style="text-align: right;"><span class="nw">98%</span></td>
+</tr>
+<tr>
+<td>pool 4 workers</td>
+<td style="text-align: right;">8.827</td>
+<td style="text-align: right;">226.57</td>
+<td style="text-align: right;"><strong>2.76×</strong></td>
+<td style="text-align: right;"><span class="nw">69%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>2워커까지는 거의 선형(1.96×)이었고 4워커는 2.76×에 그쳤다. 4 vCPU를 공유하니 워커 CPU 시간 합이 <span class="nw">30.9초</span>로 1워커의 <span class="nw">24.3초</span>보다 커졌다. 탐지 결과는 단일 프로세스와 완전히 같았다(588 L1 + 407 Ultra → 중복 제거 <span class="nw">712건</span>). 그래서 파일 단위 멀티프로세스 옵션을 정식으로 넣기로 했다.</p>
+<p>구현은 <code>scan_core(filepaths, workers=…)</code>에 들어 있다. <code>workers&gt;1</code>이면 <code>files[i::w]</code>로 파일 목록을 w갈래 샤딩하고 fork 프로세스 풀에 보낸 뒤, 파일별 결과를 인덱스 <code>i = k + j*w</code>로 원래 순서대로 재조립한다. L1 마무리 정렬과 중복 제거는 단일 워커와 같은 <code>_l1_sort_dedupe</code>를 탄다. L2는 파일 간 추적이라 부모에서 파일 순서대로 실행한다.</p>
+<p>실제로 넣은 뒤의 값은 이렇다. 각 구성 독립 프로세스 <span class="nw">3회</span>, 중앙값이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">파일 수</th>
+<th style="text-align: right;">단일 s</th>
+<th style="text-align: right;"><code>--workers 4</code> s</th>
+<th style="text-align: right;">속도향</th>
+<th style="text-align: right;">4워커 files/s</th>
+<th style="text-align: right;">단일 피크 RSS</th>
+<th style="text-align: right;">4워커 합산 RSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">4.453</td>
+<td style="text-align: right;"><strong>1.318</strong></td>
+<td style="text-align: right;"><strong>3.38×</strong></td>
+<td style="text-align: right;">379.31</td>
+<td style="text-align: right;"><span class="nw">22.3 MB</span></td>
+<td style="text-align: right;"><span class="nw">97.9 MB</span> (부모 23.9 + 워커 18.9)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">17.800</td>
+<td style="text-align: right;"><strong>4.746</strong></td>
+<td style="text-align: right;"><strong>3.75×</strong></td>
+<td style="text-align: right;">421.38</td>
+<td style="text-align: right;"><span class="nw">23.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">102.6 MB</span> (부모 25.4 + 워커 19.6)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">49.430</td>
+<td style="text-align: right;"><strong>14.152</strong></td>
+<td style="text-align: right;"><strong>3.49×</strong></td>
+<td style="text-align: right;">353.31</td>
+<td style="text-align: right;"><span class="nw">25.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">110.5 MB</span> (부모 28.6 + 워커 21.0)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>4 vCPU 기준 병렬 효율은 85~94%다. 속도향이 4.0× 밖으로 나가지 않은 것은 코어 수가 4개라서다. 직전 실측의 단일 워커 files/s는 83.01 · 79.36 · 78.10이었으니, 단일만으로도 처리량이 오르고 여기에 워커 셋을 더 얹은 셈이다.</p>
+<p>RSS는 두 열의 자가 다르다. 단일 워커는 프로세스 <code>ru_maxrss</code>이고, 4워커는 부모와 자식을 <span class="nw">20ms</span> 주기로 샘플링한 합이다. 그래서 4워커 RSS가 더 큰 숫자로 보이는 것이며, 워커 수를 늘리면 메모리도 함께 늘어난다는 점은 그대로다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/perf-workers-ko-1223.png" alt="터미널 화면: 2026-12-23 NextSAST 합성 코퍼스 재실측. 500파일은 직전 6.023초에서 단일 4.453초(−26.07%), 4워커 1.318초(3.38배, 379.31 files/s). 2,000파일은 25.201초에서 17.800초(−29.37%), 4워커 4.746초(3.75배, 421.38 files/s). 5,000파일은 64.018초에서 49.430초(−22.79%), 4워커 14.152초(3.49배, 353.31 files/s). 탐지 지문 SHA-256은 corpus_500 a1c6de9b…653db0 181건, corpus_2000 3619d047…542b72 712건, corpus_5000 a348b95b…5d4549 1777건으로 모두 동일. 게이트는 pytest 1,579 passed, 2 skipped, 신규 16, 165.5초, gate_selftest 4/0, doc_sync 0, 자기탐지 0건, 골든 TP 14/14 FP 0/12, GitHub Actions CI success run 51252253535." width="820" height="429" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 원본 JSON의 회차 파일에서 중앙값을 다시 계산한 합성 코퍼스 표와 지문 확인, 게이트 결과.</figcaption></figure>
+
+<h2 id="탐지가-같다는-것은-지문으로-증명했다"><span class="num">05</span>탐지가 같다는 것은 지문으로 증명했다</h2>
+<p>속도만 올리고 탐지가 달라지면 스캐너를 쓸 수 없다. 그래서 세 크기 코퍼스에서 패치 전, 단일 워커, <code>--workers 4</code>의 탐지 목록을 <code>(상대경로, 줄, 룰 ID, 심각도)</code>로 정규화해 정렬한 뒤 SHA-256 지문을 만들었다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>코퍼스</th>
+<th>지문 SHA-256</th>
+<th style="text-align: right;">탐지 건수</th>
+<th>패치 전 = 단일 = 4워커</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>corpus_500</td>
+<td><code>a1c6de9b…653db0</code></td>
+<td style="text-align: right;">181</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>corpus_2000</td>
+<td><code>3619d047…542b72</code></td>
+<td style="text-align: right;">712</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>corpus_5000</td>
+<td><code>a348b95b…5d4549</code></td>
+<td style="text-align: right;">1,777</td>
+<td>동일</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>건수만 세지 않고 순서까지 비교했다. corpus_500에서 기존 순차 경로(<code>HybridRunner.scan_files</code> + Ultra <code>scan_file</code> 루프), <code>scan_core(workers=1)</code>, <code>scan_core(workers=4)</code>의 결과 dict 리스트가 순서까지 완전히 같았고 비교 결과는 <code>True</code>였다. 신규 단위 시험 <span class="nw">16건</span>이 혼합 코퍼스(py·js·ts·json·yml 20파일)에서 같은 동치와 <code>non_code</code> 공유 조건을 고정한다. L2를 켠 상태의 1워커와 3워커도 같은 결과를 낸다.</p>
+<p>전체 시험과 게이트도 모두 통과했다. <code>pytest</code>는 1,579 passed · 2 skipped로 패치 전 <span class="nw">1,563건</span>에서 신규 <span class="nw">16건</span>이 늘었고 소요 시간은 <span class="nw">187.6초</span>에서 <span class="nw">165.5초</span>로 줄었다. <code>gate_selftest</code>는 통과 4·실패 0, <code>verify_doc_sync --gate</code>는 어긋남 0이다. 골든 TP 14/14와 FP 0/12, 자기탐지 213파일 <span class="nw">0건</span>이 유지됐고 GitHub Actions <code>NextSAST CI</code>(run <code>51252253535</code>)가 success를 냈다.</p>
+<p>CI에서 한 번 걸린 일도 적어 둔다. <code>ed7fb2f</code>의 첫 CI는 단위 시험의 자기탐지가 실패했다. <code>scripts/doc_sync_facts.json</code>의 source 문구(<code>2 skipped … NextSAST</code>)가 <code>CI-AI-SAST-BYPASS</code> 패턴 <code>skip.*sast</code>에 걸린 것이다. <code>8bbfb92</code>에서 문구를 고쳐 자기탐지 0을 회복했고 CI를 다시 돌렸다. 코드 변경은 없었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 320" role="img" aria-label="도해: --workers 파일 샤딩 파이프라인. 파일 목록을 files[i::4]로 4갈래 샤딩하고 fork 프로세스 풀 4명이 L1과 Ultra를 각자 돌린 뒤, 인덱스 i = k + j*w로 원래 파일 순서대로 결과를 재조립하고 단일 워커와 같은 L1 정렬과 중복 제거를 거쳐, 탐지 지문 SHA-256이 패치 전과 같아진다. L2는 파일 간 추적이라 부모에서 파일 순서대로 실행한다.">
+  <rect x="0" y="0" width="900" height="320" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">--workers 4 파일 샤딩 — 순서까지 같은 결과를 만드는 경로</text>
+
+  <rect x="26" y="66" width="146" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="90" font-size="11" font-weight="700" fill="#334155">파일 목록</text>
+  <text x="40" y="116" font-size="12" fill="#0f172a">files[0 … N−1]</text>
+  <text x="40" y="138" font-size="10" fill="#475569">scan_core(files, workers=4)</text>
+
+  <text x="176" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="198" y="66" width="146" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="212" y="90" font-size="11" font-weight="700" fill="#334155">샤딩 files[i::4]</text>
+  <text x="212" y="114" font-size="10.5" fill="#334155">워커 0 · i % 4 = 0</text>
+  <text x="212" y="132" font-size="10.5" fill="#334155">워커 1 · i % 4 = 1</text>
+  <text x="212" y="150" font-size="10.5" fill="#334155">워커 2 · 3 · 같은 방식</text>
+
+  <text x="348" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="370" y="66" width="150" height="98" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="384" y="90" font-size="11" font-weight="700" fill="#1e3a8a">fork 프로세스 풀</text>
+  <text x="384" y="114" font-size="10.5" fill="#1e3a8a">워커마다 L1 → Ultra</text>
+  <text x="384" y="132" font-size="10.5" fill="#1e3a8a">파일별 결과 생성</text>
+  <text x="384" y="150" font-size="10.5" fill="#1e3a8a">탐지 동일</text>
+
+  <text x="524" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="546" y="66" width="152" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="560" y="90" font-size="11" font-weight="700" fill="#334155">순서 복원</text>
+  <text x="560" y="114" font-size="11" fill="#0f172a">i = k + j·w</text>
+  <text x="560" y="134" font-size="10.5" fill="#475569">원래 파일 순서로 재조립</text>
+  <text x="560" y="152" font-size="10.5" fill="#475569">L1 정렬·중복 제거는</text>
+  <text x="560" y="166" font-size="10.5" fill="#475569">단일 워커와 같은 코드</text>
+
+  <text x="702" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="724" y="66" width="150" height="98" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="738" y="90" font-size="11" font-weight="700" fill="#065f46">지문 SHA-256</text>
+  <text x="738" y="116" font-size="12" font-weight="700" fill="#065f46">패치 전과 동일</text>
+  <text x="738" y="140" font-size="10.5" fill="#065f46">181 / 712 / 1,777건</text>
+  <text x="738" y="158" font-size="10.5" fill="#065f46">순서 포함 비교 True</text>
+
+  <rect x="26" y="190" width="848" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="216" font-size="12.5" font-weight="700" fill="#0f172a">같음을 고정하는 장치</text>
+  <text x="44" y="242" font-size="11.5" fill="#334155">· 지문 = (상대경로, 줄, 룰 ID, 심각도) 정규화 → 정렬 → 전체 목록 SHA-256</text>
+  <text x="44" y="264" font-size="11.5" fill="#334155">· 단위 시험 16건: 컴파일 캐시 재사용 · None 캐시 · 주석 사전 계산 동치 · 1/4워커·L2 정합성 · non_code 공유 조건</text>
+  <text x="44" y="282" font-size="10.5" fill="#64748b">출처: perf_benchmark_after_opt.json · tests/test_perf_cache_workers.py · CI run 51252253535</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. 파일을 4갈래로 나눠 돌린 뒤에도 순서와 탐지가 같도록 인덱스로 재조립하고 지문 SHA-256으로 확인했다.</figcaption></figure>
+
+<h2 id="이-수치가-말하지-않는-것"><span class="num">06</span>이 수치가 말하지 않는 것</h2>
+<p>측정 범위 밖을 먼저 적는다. 합성 코퍼스는 결정적 생성기(<code>gen_corpus.py</code>, 시드 20261223)로 만든 Python <span class="nw">40%</span> · JavaScript <span class="nw">20%</span> · TypeScript <span class="nw">20%</span> · JSON 20%다. 파일당 평균 <span class="nw">1.7KB</span>이고 코드 파일 약 <span class="nw">8%</span>에 취약 코드 한 줄을 심었다. 파일당 처리 시간은 파일 크기보다 파일 수(룰×패턴×줄 곱)에 좌우되므로, 파일이 더 큰 실제 저장소에서는 MB/s가 더 낮게 나올 수 있다.</p>
+<p>표본 수도 좁다. 합성 코퍼스는 크기마다 독립 프로세스 <span class="nw">3회</span>, 자기 스캔은 7회다. 그래서 p95는 중앙값보다 조금 큰 준-최댓값에 가깝고 골든만 120표본이다.</p>
+<p>숫자를 읽을 때 갈래를 둘로 나누면 이렇다.</p>
+<ul>
+<li>4워커의 <span class="nw">3.38~3.75</span>×는 4 vCPU 컨테이너 실측이다. 코어·메모리·파일 수에 따라 달라지고 작은 작업은 풀 초기화 비용의 비중이 커진다.</li>
+<li>골든의 −<span class="nw">51.5%</span>는 <code>scan_text</code> 반복 마이크로벤치마크라 컴파일 캐시 이득이 전체 스캔(−12~−<span class="nw">29%</span>)보다 크게 나왔다.</li>
+<li><code>--workers 4</code>의 RSS는 부모와 자식을 <span class="nw">20ms</span> 주기로 샘플링한 합이고 단일 워커 RSS(<code>ru_maxrss</code>)와 측정 방법이 다르다.</li>
+<li>측정 범위는 <code>scan_core</code> 핵심 경로(L1 → [L2] → Ultra)다. L2(<code>enable_l2=True</code>), AI 에이전트 <span class="nw">21종</span>, 보고서 생성, CVE DB 조회, L3는 빠졌다. CLI <code>--workers 2</code>는 소규모 스모크로 동작만 확인했다.</li>
+<li><code>non_code</code> 공유는 내용과 <code>comment_profile</code>이 같을 때만 일어난다. UTF-8이 유효하지 않은 파일이나 <code>.yml</code>·<code>.tf</code>처럼 언어명 매핑이 다른 확장자는 기존처럼 Ultra가 따로 계산한다.</li>
+</ul>
+<p>자기 스캔의 변화율을 기준 문서와 견주면 <span class="nw">16.154초</span>에서 <span class="nw">13.760초</span>로 −14.8%다. 같은 세션에서 전후를 다시 잰 값(15.649→<span class="nw">13.760초</span>, −<span class="nw">12.07%</span>)보다 차이가 조금 크다. 세션 간 ±<span class="nw">3%</span> 노이즈를 줄이려고 같은 세션 값으로 차이를 계산했고 두 숫자 모두 위 표에 있다.</p>
+<h2 id="다시-재는-방법"><span class="num">07</span>다시 재는 방법</h2>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">복사</button></div><pre><code># 패치 전/후 트리 만들기 (임시 디렉터리에서)
+git archive ecf5761 | tar -x -C trees/pre
+git archive 8bbfb92 | tar -x -C trees/post
+
+# 골든 코퍼스 (전/후 각 3회, rounds=40 repeats=5)
+python3 scripts/golden_bench.py $PWD/trees/pre  $PWD/trees/pre/samples/tournament/golden_corpus.json  golden_pre.json  40 5
+python3 scripts/golden_bench.py $PWD/trees/post $PWD/trees/post/samples/tournament/golden_corpus.json golden_post.json 40 5
+
+# 자기 스캔 213파일 (전/후 7회)
+python3 scripts/selfscan_bench.py $PWD/trees/pre  selfscan_pre.json  7
+python3 scripts/selfscan_bench.py $PWD/trees/post selfscan_post.json 7
+
+# 합성 코퍼스 생성과 단일/4워커 실측 (크기별 3회)
+python3 scripts/gen_corpus.py corpus 500 2000 5000
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 500  3 1,4
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 2000 3 1,4
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 5000 3 1,4
+
+# 탐지 지문 비교와 오늘의 재집계
+python3 scripts/snapshot_findings.py $PWD/trees/pre  $PWD/corpus/corpus_500 pre_500.json
+python3 scripts/snapshot_findings.py $PWD/trees/post $PWD/corpus/corpus_500 post_500_w4.json --core --workers 4
+python3 work/blog-perf-1223/perf_ledger.py --lang ko
+</code></pre></div>
+<p>원천 자료는 로컬에 있다. 기준 실측은 <code>deliverables/nextsast-tournament-20261223/PERF_BENCHMARK_20261223.md</code>, 가속 패치 후 재실측은 같은 폴더의 <code>PERF_BENCHMARK_AFTER_OPT_20261223.md</code>, 원시 측정 JSON은 <code>perf_benchmark_after_opt_raw/raw/</code>에 있다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?: https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html</li>
+<li>NextSAST 저장소 — https://github.com/changgi/nextsast</li>
+<li>가속 패치 커밋 <code>ed7fb2f</code> · 문서 문구 수정 <code>8bbfb92</code> — https://github.com/changgi/nextsast/commit/ed7fb2f · https://github.com/changgi/nextsast/commit/8bbfb92</li>
+<li>GitHub Actions CI 실행 — https://github.com/changgi/nextsast/actions/runs/51252253535</li>
+<li>직전 글 — 스캔에서 테스트와 데이터를 빼면, 함께 사라진 취약점은 몇 건인가?: https://changgi.archives.ai.kr/blog/posts/excluded-findings-relabeled.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#오탐-12건을-지운-대가는-096ms였다">오탐 12건을 지운 대가는 0.96ms였다</a></li><li><a href="#cprofile이-가리킨-것은-룰이-아니라-함수-호출-횟수였다">cProfile이 가리킨 것은 룰이 아니라 함수 호출 횟수였다</a></li><li><a href="#캐시-네-군데와-워커-옵션-하나로-충분했다">캐시 네 군데와 워커 옵션 하나로 충분했다</a></li><li><a href="#워커-4개는-349배를-냈지만-4배는-아니었다">워커 4개는 3.49배를 냈지만 4배는 아니었다</a></li><li><a href="#탐지가-같다는-것은-지문으로-증명했다">탐지가 같다는 것은 지문으로 증명했다</a></li><li><a href="#이-수치가-말하지-않는-것">이 수치가 말하지 않는 것</a></li><li><a href="#다시-재는-방법">다시 재는 방법</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html&text=오탐 12건을 지운 스캐너, 5,000파일을 14초에 돌리려면 무엇부터 고쳐야 했나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/excluded-findings-relabeled.html"><span>이전 글</span><b>스캔에서 테스트와 데이터를 빼면, 함께 사라진 취약점은 몇 건인가?</b></a><a class="next" href="../posts/three-store-extension-manifest.html"><span>다음 글</span><b>Chrome 한도 2/2에 막혔을 때, 같은 확장을 Edge와 Firefox에 올리려면 무엇이 바뀌나?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

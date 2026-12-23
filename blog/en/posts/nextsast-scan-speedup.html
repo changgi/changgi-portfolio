@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s? — Records & Reasoning</title>
+<meta name="description" content="After the NextSAST tournament patch (ecf5761) cut false positives from 12 to 0, a measured check showed no speed regression. cProfile then found per-line _is_comment calls and repeated regex compilation. Comment and regex caches plus --workers file sharding took a 5,000-file scan from 64.02 s to 49.43 s (single worker) and 14.15 s (4 workers, 3.49x), with the same SHA-256 finding digest and a green CI run.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?">
+<meta property="og:description" content="After the NextSAST tournament patch (ecf5761) cut false positives from 12 to 0, a measured check showed no speed regression. cProfile then found per-line _is_comment calls and repeated regex compilation. Comment and regex caches plus --workers file sharding took a 5,000-file scan from 64.02 s to 49.43 s (single worker) and 14.15 s (4 workers, 3.49x), with the same SHA-256 finding digest and a green CI run.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-speedup-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?">
+<meta name="twitter:description" content="After the NextSAST tournament patch (ecf5761) cut false positives from 12 to 0, a measured check showed no speed regression. cProfile then found per-line _is_comment calls and repeated regex compilation. Comment and regex caches plus --workers file sharding took a 5,000-file scan from 64.02 s to 49.43 s (single worker) and 14.15 s (4 workers, 3.49x), with the same SHA-256 finding digest and a green CI run.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-speedup-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?", "description": "After the NextSAST tournament patch (ecf5761) cut false positives from 12 to 0, a measured check showed no speed regression. cProfile then found per-line _is_comment calls and repeated regex compilation. Comment and regex caches plus --workers file sharding took a 5,000-file scan from 64.02 s to 49.43 s (single worker) and 14.15 s (4 workers, 3.49x), with the same SHA-256 finding digest and a green CI run.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html", "image": "https://changgi.archives.ai.kr/blog/og/nextsast-speedup-en.png", "keywords": "NextSAST, Static Analysis, Performance, cProfile, Multiprocessing", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/nextsast-scan-speedup.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?</h1>
+      <p class="article__dek">Accuracy fixes are said to cost speed. I measured whether that cost existed, then used cProfile to find where the time actually went. Four caches and one worker flag made the 5,000-file scan 4.5 times faster, and the finding digest matched.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 23, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">NextSAST</span><span class="tagline">Static Analysis</span><span class="tagline">Performance</span><span class="tagline">cProfile</span><span class="tagline">Multiprocessing</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Did cutting false positives from 12 to 0 slow the scanner down, and what has to change to run 5,000 files in 14 seconds?</p>
+      <p class="brief__ans">The golden cost was +<span class="nw">0.96 ms</span> (+<span class="nw">3.35%</span>), inside noise. Caching _is_comment and regex compilation plus --workers 4 took 5,000 files from 64.02 s to 49.43 s single and 14.15 s with 4 workers (3.49x); digest identical.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers timing their own static analysis or security scanner</li><li>Developers profiling a rule-based scanner with cProfile</li><li>Teams proving parallel runs return identical findings</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#removing-12-false-positives-cost-096-ms"><span class="n">01</span><span>Removing 12 false positives cost <span class="nw">0.96 ms</span></span></a></li><li><a href="#cprofile-pointed-at-call-counts-not-at-the-rules"><span class="n">02</span><span>cProfile pointed at call counts, not at the rules</span></a></li><li><a href="#four-caches-and-one-worker-flag-were-enough"><span class="n">03</span><span>Four caches and one worker flag were enough</span></a></li><li><a href="#four-workers-gave-349x-not-4x"><span class="n">04</span><span>Four workers gave 3.49x, not 4x</span></a></li><li><a href="#identical-findings-proven-with-digests"><span class="n">05</span><span>Identical findings, proven with digests</span></a></li><li><a href="#what-these-numbers-do-not-cover"><span class="n">06</span><span>What these numbers do not cover</span></a></li><li><a href="#how-to-re-run-it"><span class="n">07</span><span>How to re-run it</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — false-positive patch cost</li><li>L2 — cProfile bottleneck</li><li>L3 — caches and 4-worker sharding</li><li>L4 — digest proves identity</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of December 23 I shipped a patch to NextSAST that cut false positives from 12 to 0 (<code>ecf5761</code>). It carried the CRYPTO-BS-005 context filter that won the tournament. With accuracy changed, the next question was speed. I measured whether the same scan had slowed down, using 120 golden samples and 7 self-scan repetitions.</p>
+<p>The golden corpus median came out at <span class="nw">29.45 ms</span> and the 213-file self-scan at 16.15 s. Against the pre-patch numbers that is +<span class="nw">0.96 ms</span> and −0.38 s. No regression. The profiler pointed somewhere else: code that called <code>_is_comment</code> again for every line and re-ran <code>re.compile</code> for every rule and pattern.</p>
+<p>That afternoon I fixed that path. A 5,000-file scan went from 64.02 s to 49.43 s, and 14.15 s with <code>--workers 4</code>. The findings did not change by a single item. The SHA-256 digest is the same as before the patch.</p>
+<h2 id="removing-12-false-positives-cost-096-ms"><span class="num">01</span>Removing 12 false positives cost <span class="nw">0.96 ms</span></h2>
+<p>First I checked whether the accuracy patch itself added a cost. The golden corpus has 26 items (TP 14, FP 12). I ran 40 rounds times 5 repeats, three independent runs, for 120 samples. The 213-file self-scan ran 7 times each.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Before <code>cfbf8cd</code></th>
+<th style="text-align: right;">After <code>ecf5761</code></th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden TP / FP</td>
+<td style="text-align: right;">14/14 · 12/12</td>
+<td style="text-align: right;">14/14 · <strong>0/12</strong></td>
+<td style="text-align: right;">FP −12</td>
+</tr>
+<tr>
+<td>Golden scan ms median (n=120)</td>
+<td style="text-align: right;">28.492</td>
+<td style="text-align: right;">29.447</td>
+<td style="text-align: right;">+<span class="nw">0.955 ms</span> (+<span class="nw">3.35%</span>)</td>
+</tr>
+<tr>
+<td>Golden scan ms p95</td>
+<td style="text-align: right;">30.642</td>
+<td style="text-align: right;">32.066</td>
+<td style="text-align: right;">+<span class="nw">1.424 ms</span> (+<span class="nw">4.65%</span>)</td>
+</tr>
+<tr>
+<td>Self-scan 213 files s median (n=7)</td>
+<td style="text-align: right;">16.536</td>
+<td style="text-align: right;">16.154</td>
+<td style="text-align: right;">−0.382 s (−<span class="nw">2.31%</span>)</td>
+</tr>
+<tr>
+<td>Self-scan wall s median</td>
+<td style="text-align: right;">16.606</td>
+<td style="text-align: right;">16.214</td>
+<td style="text-align: right;">−0.392 s (−<span class="nw">2.36%</span>)</td>
+</tr>
+<tr>
+<td>Self-scan files/s median</td>
+<td style="text-align: right;">12.88</td>
+<td style="text-align: right;">13.19</td>
+<td style="text-align: right;">+<span class="nw">2.4%</span></td>
+</tr>
+<tr>
+<td>Self-scan peak RSS median</td>
+<td style="text-align: right;"><span class="nw">38.5 MB</span></td>
+<td style="text-align: right;"><span class="nw">38.4 MB</span></td>
+<td style="text-align: right;">−<span class="nw">0.1 MB</span></td>
+</tr>
+<tr>
+<td>5,000-file scan s (single-run comparison)</td>
+<td style="text-align: right;">69.96</td>
+<td style="text-align: right;">64.02</td>
+<td style="text-align: right;">−<span class="nw">5.6%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The golden corpus moved +<span class="nw">3.35%</span> while the self-scan moved −<span class="nw">2.31%</span>. The signs disagree and the size stays inside ±<span class="nw">3.4%</span>. On the same container with no concurrent load, a new session alone moves numbers by about that much. I recorded the cost of removing 12 false positives as a noise-band figure.</p>
+<p>The 5,000-file side agrees. Before the patch <code>cfbf8cd</code> took 69.96 s (71.47 files/s); the first post-patch run took 66.04 s (75.71 files/s) with the same 1,777 findings and severity split. No regression showed up at that scale either. For reference, the baseline I use now (<code>ecf5761</code>) is 64.018 s at 5,000 files, the median of three runs.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/perf-ledger-en-1223.png" alt="Terminal output: NextSAST speed runs re-tallied from raw JSON on December 23. Stage 1, the false-positive patch from cfbf8cd to ecf5761: golden FP 12/12 to 0/12 with TP 14/14 kept, golden median 28.492 to 29.447 ms (+3.35%), self-scan 213 files 16.536 to 16.154 s (−2.31%). Stage 2, the cProfile bottleneck on 500 files: _is_comment tottime 2.0496 s, analyze 1.8301 s, scan_text 2.5269 s. Stage 3, the speed-up patch from ecf5761 to 8bbfb92: golden 29.942 to 14.531 ms (−51.47%), p95 31.840 to 15.653 ms, self-scan 15.649 to 13.760 s (−12.07%), throughput 13.61 to 15.48 files/s, findings 0." width="820" height="303" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The three stages re-tallied from the raw JSON today. The false-positive patch cost stayed inside noise; the speed moved only after the speed-up patch.</figcaption></figure>
+
+<h2 id="cprofile-pointed-at-call-counts-not-at-the-rules"><span class="num">02</span>cProfile pointed at call counts, not at the rules</h2>
+<p>With no cost to explain, the next question is what was already slow. I profiled the 500-file synthetic corpus (<span class="nw">0.856 MB</span>) with cProfile. The profiler inflates the call-heavy L1 path by about 3.1x (2.86 to 8.98 s) and Ultra by about 1.36x (3.13 to 4.25 s). I used it only to rank hotspots and took actual time from an unprofiled split: L1 2.858 s, Ultra 3.132 s, total 6.023 s.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Function (tottime)</th>
+<th style="text-align: right;">s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>ultra_rules_engine.py:1382 scan_text</code></td>
+<td style="text-align: right;">2.5269</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>hybrid_runner.py:171 _is_comment</code></td>
+<td style="text-align: right;">2.0496</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>hybrid_runner.py:196 analyze</code></td>
+<td style="text-align: right;">1.8301</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>re.Pattern.search</code> (C)</td>
+<td style="text-align: right;">1.6670</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>str.startswith</code> (C)</td>
+<td style="text-align: right;">1.0979</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Cumulative time ranks <code>scan_files</code> 8.9748 s, <code>analyze</code> 8.5617 s, <code>scan_file</code> 4.2490 s, <code>scan_text</code> 3.8705 s, and <code>_is_comment</code> 3.8025 s. Behind them came <code>suppression.non_code_lines</code> 0.8752 s, <code>_python_docstring_lines</code> 0.7788 s, <code>re._compile</code> 0.5939 s, and <code>re.finditer</code> 0.5435 s.</p>
+<p>The shape of the hotspot is a rule-times-pattern-times-file product. There are 171 active L1 rules. L1 Python has 99 rules with 214 patterns, JavaScript 99 with 194. Ultra has Python 109 rules with 475 patterns, JavaScript 94 with 425, JSON 5 with 19.</p>
+<p>L1 ran <code>line.search</code> over every line of every file for every pattern, and called <code>_is_comment</code> (strip plus startswith) again for each line. Ultra ran <code>re.finditer</code> over the full text for each rule pattern. The global <code>re</code> cache holds 512 entries, and the combined L1 and Ultra pattern count is larger than that, so a compile could miss the cache and run again. <code>non_code_lines</code>, which includes Python docstring parsing, was computed separately by L1 and Ultra for every file.</p>
+<p>The unprofiled wall time also scales exactly with file count. At 500 files it is 6.023 s, or <span class="nw">12.8 ms</span> per file, split <span class="nw">47.5%</span> L1 (2.858 s) and <span class="nw">52.0%</span> Ultra (3.132 s).</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="Diagram: three stages from the false-positive patch to the speed-up patch. Stage 1 moves cfbf8cd to ecf5761, golden FP 12/12 to 0/12, golden 28.49 to 29.45 ms and self-scan 16.54 to 16.15 s, inside noise. Stage 2 uses cProfile on 500 files to find _is_comment 2.05 s, scan_text 2.53 s, repeated re.compile and double non_code work. Stage 3 ships ed7fb2f and 8bbfb92 with caches and worker sharding: golden 14.53 ms (−51.5%), self-scan 13.76 s (−12.1%), 5,000 files 49.43 s single and 14.15 s with 4 workers (3.49x).">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">The day 12 false positives went away — how much faster did the same scan get? (NextSAST, 2026-12-23)</text>
+
+  <rect x="26" y="58" width="196" height="132" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="82" font-size="11" font-weight="700" fill="#334155">Stage 1 · FP patch cfbf8cd → ecf5761</text>
+  <text x="40" y="112" font-size="19" font-weight="700" fill="#334155">FP 12/12 → 0/12</text>
+  <text x="40" y="138" font-size="10.5" fill="#475569">TP 14/14 kept</text>
+  <text x="40" y="158" font-size="10.5" fill="#475569">golden 28.49 → 29.45 ms (+3.35%)</text>
+  <text x="40" y="176" font-size="10.5" fill="#475569">self-scan 16.54 → 16.15 s (−2.31%)</text>
+
+  <text x="230" y="130" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="252" y="58" width="196" height="132" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="266" y="82" font-size="11" font-weight="700" fill="#9a3412">Stage 2 · cProfile hotspot (500 files)</text>
+  <text x="266" y="112" font-size="19" font-weight="700" fill="#9a3412">call counts were the cost</text>
+  <text x="266" y="138" font-size="10.5" fill="#9a3412">_is_comment tottime 2.05 s</text>
+  <text x="266" y="158" font-size="10.5" fill="#9a3412">scan_text tottime 2.53 s</text>
+  <text x="266" y="176" font-size="10.5" fill="#9a3412">re.compile repeats · non_code twice</text>
+
+  <text x="456" y="130" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="478" y="58" width="396" height="132" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="492" y="82" font-size="11" font-weight="700" fill="#065f46">Stage 3 · speed-up ed7fb2f → 8bbfb92</text>
+  <text x="492" y="112" font-size="19" font-weight="700" fill="#065f46">4 caches + --workers file sharding</text>
+  <text x="492" y="138" font-size="10.5" fill="#065f46">golden 29.94 → 14.53 ms (−51.5%) · self-scan 15.65 → 13.76 s (−12.1%)</text>
+  <text x="492" y="158" font-size="10.5" fill="#065f46">5,000 files 64.02 → 49.43 s (single, −22.8%) · RSS 44.9 → 25.4 MB</text>
+  <text x="492" y="176" font-size="10.5" fill="#065f46">same 5,000 files --workers 4 → 14.15 s (3.49x) · SHA-256 digest identical</text>
+
+  <rect x="26" y="210" width="848" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="238" font-size="12.5" font-weight="700" fill="#0f172a">Rule × pattern × file product (171 active L1 rules)</text>
+  <text x="44" y="266" font-size="12" fill="#334155">· L1 Python: 99 rules, 214 patterns — line.search on every line per pattern, _is_comment called per line</text>
+  <text x="44" y="290" font-size="12" fill="#334155">· L1 JavaScript: 99 rules, 194 patterns — same shape</text>
+  <text x="44" y="314" font-size="12" fill="#334155">· Ultra Python: 109 rules, 475 patterns — re.finditer over full text per pattern (JS 94/425 · JSON 5/19)</text>
+  <text x="44" y="340" font-size="10.5" fill="#64748b">Source: perf_benchmark.json · perf_benchmark_after_opt.json · deliverables/nextsast-tournament-20261223</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The false-positive patch cost ended inside noise; the gain came from cutting the call counts cProfile found.</figcaption></figure>
+
+<h2 id="four-caches-and-one-worker-flag-were-enough"><span class="num">03</span>Four caches and one worker flag were enough</h2>
+<p>The speed-up patch has two halves. L1 and Ultra stopped repeating per-file work by caching it, and <code>main.py scan</code> gained a file-level multiprocessing option <code>--workers N</code>. Six files and one test file changed.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scanner/hybrid_runner.py</code></td>
+<td><code>_PATTERN_CACHE</code> and <code>_compiled_pattern()</code> compile L1 rule patterns once per module. Comment-line set computed once per file. <code>scan_core(filepaths, workers=…)</code> unifies the scan core path</td>
+</tr>
+<tr>
+<td><code>rules/suppression.py</code></td>
+<td><code>comment_profile(language)</code> returns the comment style and Python docstring flag as a profile</td>
+</tr>
+<tr>
+<td><code>rules/world_class/ultra_rules_engine.py</code></td>
+<td>per-engine <code>self._pat_cache</code>. <code>scan_text</code> and <code>scan_file</code> accept <code>non_code</code> as an argument</td>
+</tr>
+<tr>
+<td><code>main.py</code></td>
+<td><code>scan --workers N</code> (default 1). Calls <code>scan_core</code>, falls back to L1 on failure as before</td>
+</tr>
+<tr>
+<td><code>tournament/selfscan.py</code></td>
+<td>self-scan gate also uses <code>scan_core(files, workers=1)</code></td>
+</tr>
+<tr>
+<td><code>tests/test_perf_cache_workers.py</code></td>
+<td>16 new tests — cache reuse, <code>None</code> cache for non-regex, comment precompute equivalence, 1/4-worker and L2 consistency, <code>non_code</code> sharing conditions, CLI <code>--workers</code> parser</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The equivalence conditions are pinned in code. The set of lines L1 skips is the old <code>non_code | {_is_comment(line)}</code> computed once per file with the same function and the same meaning. The regex cache is fixed at <code>(pattern, re.IGNORECASE | re.MULTILINE)</code>, which matches the old <code>re.compile(pat, flags)</code>. Patterns that fail to compile are cached as <code>None</code> and skipped as before.</p>
+<p>Sharing Ultra&rsquo;s <code>non_code</code> has conditions. Ultra reuses L1&rsquo;s set only when the content Ultra read (<code>errors="ignore"</code>) equals L1&rsquo;s (<code>errors="replace"</code>) and the two languages&rsquo; <code>comment_profile</code> values match. For <code>.yml</code>, L1 maps to <code>iac</code> (no comments) and Ultra to <code>yaml</code> (# comments), so each engine computes its own set.</p>
+<p>Here are the results. The baseline is <code>ecf5761</code>; the patched tree is <code>8bbfb92</code>.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Previous <code>ecf5761</code></th>
+<th style="text-align: right;">Patched <code>8bbfb92</code></th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden TP / FP</td>
+<td style="text-align: right;">14/14 · 0/12</td>
+<td style="text-align: right;">14/14 · 0/12</td>
+<td style="text-align: right;">kept</td>
+</tr>
+<tr>
+<td>Golden ms median (n=120)</td>
+<td style="text-align: right;">29.942</td>
+<td style="text-align: right;"><strong>14.531</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">51.47%</span></strong></td>
+</tr>
+<tr>
+<td>Golden ms p95</td>
+<td style="text-align: right;">31.840</td>
+<td style="text-align: right;">15.653</td>
+<td style="text-align: right;">−<span class="nw">50.84%</span></td>
+</tr>
+<tr>
+<td>Self-scan 213 files s median (n=7)</td>
+<td style="text-align: right;">15.649</td>
+<td style="text-align: right;"><strong>13.760</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">12.07%</span></strong></td>
+</tr>
+<tr>
+<td>Self-scan throughput files/s</td>
+<td style="text-align: right;">13.61</td>
+<td style="text-align: right;">15.48</td>
+<td style="text-align: right;">+<span class="nw">13.74%</span></td>
+</tr>
+<tr>
+<td>Self-scan peak RSS</td>
+<td style="text-align: right;"><span class="nw">37.8 MB</span></td>
+<td style="text-align: right;"><span class="nw">37.3 MB</span></td>
+<td style="text-align: right;">−<span class="nw">0.5 MB</span></td>
+</tr>
+<tr>
+<td>500-file s median</td>
+<td style="text-align: right;">6.023 (baseline doc)</td>
+<td style="text-align: right;"><strong>4.453</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">26.07%</span></strong></td>
+</tr>
+<tr>
+<td>2,000-file s median</td>
+<td style="text-align: right;">25.201 (baseline doc)</td>
+<td style="text-align: right;"><strong>17.800</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">29.37%</span></strong></td>
+</tr>
+<tr>
+<td>5,000-file s median</td>
+<td style="text-align: right;">64.018 (baseline doc)</td>
+<td style="text-align: right;"><strong>49.430</strong></td>
+<td style="text-align: right;"><strong>−<span class="nw">22.79%</span></strong></td>
+</tr>
+<tr>
+<td>5,000-file peak RSS</td>
+<td style="text-align: right;"><span class="nw">44.9 MB</span></td>
+<td style="text-align: right;"><strong><span class="nw">25.4 MB</span></strong></td>
+<td style="text-align: right;">−<span class="nw">19.5 MB</span></td>
+</tr>
+<tr>
+<td>5,000-file findings</td>
+<td style="text-align: right;">1,777</td>
+<td style="text-align: right;">1,777</td>
+<td style="text-align: right;">same</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The −<span class="nw">51.5%</span> on the golden corpus looks much larger than the rest for a reason. That benchmark repeats Ultra <code>scan_text</code> over 26 items for 200 passes, so the pattern compile cache shows its full effect there. The file-count scan lands in the −12 to −<span class="nw">29%</span> range.</p>
+<p>The peak RSS at 5,000 files also fell from <span class="nw">44.9 MB</span> to <span class="nw">25.4 MB</span> in the same patch. The old <code>HybridRunner.scan_files</code> kept a map of file contents for all 5,000 files even with L2 off. The new <code>scan_core</code> does not hold contents when L2 is not enabled.</p>
+<h2 id="four-workers-gave-349x-not-4x"><span class="num">04</span>Four workers gave 3.49x, not 4x</h2>
+<p>Before adding <code>--workers</code>, I tested how much file sharding could buy with an external driver. The corpus had 2,000 files on 4 vCPUs; the driver split the file list across P forked processes that ran the same core path.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align: right;">Scan s</th>
+<th style="text-align: right;">files/s</th>
+<th style="text-align: right;">vs pool 1</th>
+<th style="text-align: right;">Parallel efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential (same process, cold)</td>
+<td style="text-align: right;">28.08</td>
+<td style="text-align: right;">71.22</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pool 1 worker (warm baseline)</td>
+<td style="text-align: right;">24.341</td>
+<td style="text-align: right;">82.17</td>
+<td style="text-align: right;">1.00x</td>
+<td style="text-align: right;"><span class="nw">100%</span></td>
+</tr>
+<tr>
+<td>pool 2 workers</td>
+<td style="text-align: right;">12.429</td>
+<td style="text-align: right;">160.91</td>
+<td style="text-align: right;"><strong>1.96x</strong></td>
+<td style="text-align: right;"><span class="nw">98%</span></td>
+</tr>
+<tr>
+<td>pool 4 workers</td>
+<td style="text-align: right;">8.827</td>
+<td style="text-align: right;">226.57</td>
+<td style="text-align: right;"><strong>2.76x</strong></td>
+<td style="text-align: right;"><span class="nw">69%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Two workers scaled almost linearly (1.96x); four workers reached 2.76x. Sharing 4 vCPUs pushed the summed worker CPU time to 30.9 s against 24.3 s for one worker. The findings matched the single process exactly (588 L1 + 407 Ultra, 712 after dedupe). That is why the file-level multiprocessing option went into the scanner itself.</p>
+<p>The implementation lives in <code>scan_core(filepaths, workers=…)</code>. With <code>workers&gt;1</code>, it shards the file list with <code>files[i::w]</code>, sends the chunks to a fork process pool, and reassembles per-file results in the original order through the index <code>i = k + j*w</code>. The final L1 sort and dedupe run through the same <code>_l1_sort_dedupe</code> as the single worker. L2 is cross-file tracing, so it runs in the parent in file order.</p>
+<p>The measured numbers after shipping it are below. Each setup ran 3 independent processes; the table shows medians.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Single s</th>
+<th style="text-align: right;"><code>--workers 4</code> s</th>
+<th style="text-align: right;">Speed-up</th>
+<th style="text-align: right;">4-worker files/s</th>
+<th style="text-align: right;">Single peak RSS</th>
+<th style="text-align: right;">4-worker sum RSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">4.453</td>
+<td style="text-align: right;"><strong>1.318</strong></td>
+<td style="text-align: right;"><strong>3.38x</strong></td>
+<td style="text-align: right;">379.31</td>
+<td style="text-align: right;"><span class="nw">22.3 MB</span></td>
+<td style="text-align: right;"><span class="nw">97.9 MB</span> (parent 23.9 + worker 18.9)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">17.800</td>
+<td style="text-align: right;"><strong>4.746</strong></td>
+<td style="text-align: right;"><strong>3.75x</strong></td>
+<td style="text-align: right;">421.38</td>
+<td style="text-align: right;"><span class="nw">23.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">102.6 MB</span> (parent 25.4 + worker 19.6)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">49.430</td>
+<td style="text-align: right;"><strong>14.152</strong></td>
+<td style="text-align: right;"><strong>3.49x</strong></td>
+<td style="text-align: right;">353.31</td>
+<td style="text-align: right;"><span class="nw">25.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">110.5 MB</span> (parent 28.6 + worker 21.0)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Parallel efficiency on 4 vCPUs is 85 to <span class="nw">94%</span>. The speed-up stays below 4.0x because the container has 4 cores. The previous single-worker files/s was 83.01, 79.36, and 78.10, so the single worker alone already improved and the three extra workers sit on top of that.</p>
+<p>The two RSS columns use different instruments. Single-worker RSS is the process <code>ru_maxrss</code>; 4-worker RSS sums the parent and children sampled every <span class="nw">20 ms</span>. The larger 4-worker number reflects that method, and memory still rises with worker count.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/perf-workers-en-1223.png" alt="Terminal output: NextSAST synthetic corpus rerun on December 23. 500 files: previous 6.023 s, single 4.453 s (−26.07%), 4 workers 1.318 s (3.38x, 379.31 files/s). 2,000 files: 25.201 s, single 17.800 s (−29.37%), 4 workers 4.746 s (3.75x, 421.38 files/s). 5,000 files: 64.018 s, single 49.430 s (−22.79%), 4 workers 14.152 s (3.49x, 353.31 files/s). Finding digest SHA-256: corpus_500 a1c6de9b…653db0 181 findings, corpus_2000 3619d047…542b72 712 findings, corpus_5000 a348b95b…5d4549 1777 findings, all identical. Gates: pytest 1,579 passed, 2 skipped, 16 new, 165.5 s; gate_selftest 4/0; doc_sync 0; self-scan 0 findings; golden TP 14/14 FP 0/12; GitHub Actions CI success on run 51252253535." width="820" height="429" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The synthetic corpus table and digest check, recomputed from the per-run raw JSON files, with the gate results.</figcaption></figure>
+
+<h2 id="identical-findings-proven-with-digests"><span class="num">05</span>Identical findings, proven with digests</h2>
+<p>A faster scanner that reports different findings is unusable. So for each of the three corpus sizes I normalized the findings from before the patch, the single worker, and <code>--workers 4</code> to <code>(relative path, line, rule ID, severity)</code>, sorted them, and hashed the full list with SHA-256.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Digest SHA-256</th>
+<th style="text-align: right;">Findings</th>
+<th>Before = single = 4 workers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>corpus_500</td>
+<td><code>a1c6de9b…653db0</code></td>
+<td style="text-align: right;">181</td>
+<td>same</td>
+</tr>
+<tr>
+<td>corpus_2000</td>
+<td><code>3619d047…542b72</code></td>
+<td style="text-align: right;">712</td>
+<td>same</td>
+</tr>
+<tr>
+<td>corpus_5000</td>
+<td><code>a348b95b…5d4549</code></td>
+<td style="text-align: right;">1,777</td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>I also compared the order, not only the count. On corpus_500 the dict list from the legacy sequential path (<code>HybridRunner.scan_files</code> plus the Ultra <code>scan_file</code> loop), <code>scan_core(workers=1)</code>, and <code>scan_core(workers=4)</code> matched in order and content, and the comparison returned <code>True</code>. The 16 new unit tests pin the same equivalence and the <code>non_code</code> sharing conditions on a mixed corpus (py, js, ts, json, yml; 20 files). With L2 enabled, 1 worker and 3 workers also return the same result.</p>
+<p>The full test suite and gates passed. <code>pytest</code> reported 1,579 passed and 2 skipped, 16 more than the previous 1,563, and the run took 165.5 s against 187.6 s before. <code>gate_selftest</code> passed 4 with 0 failures, <code>verify_doc_sync --gate</code> showed 0 mismatches. Golden TP 14/14 and FP 0/12 held, the 213-file self-scan stayed at 0 findings, and GitHub Actions <code>NextSAST CI</code> (run <code>51252253535</code>) returned success.</p>
+<p>One CI failure is worth recording. The first CI on <code>ed7fb2f</code> failed its self-scan unit test: a source string in <code>scripts/doc_sync_facts.json</code> (<code>2 skipped … NextSAST</code>) matched the <code>CI-AI-SAST-BYPASS</code> pattern <code>skip.*sast</code>. <code>8bbfb92</code> rewrote that wording, restored the 0-finding self-scan, and reran CI. No code changed.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 320" role="img" aria-label="Diagram: the --workers file sharding pipeline. A file list is sharded four ways with files[i::4]; a fork pool of four workers runs L1 and Ultra on each chunk; results are reassembled in original file order by index i = k + j*w; the same L1 sort and dedupe as the single worker runs; the finding digest SHA-256 matches the pre-patch digest. L2 is cross-file tracing and runs in the parent in file order.">
+  <rect x="0" y="0" width="900" height="320" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">--workers 4 file sharding — the path that keeps results identical, order included</text>
+
+  <rect x="26" y="66" width="146" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="40" y="90" font-size="11" font-weight="700" fill="#334155">File list</text>
+  <text x="40" y="116" font-size="12" fill="#0f172a">files[0 … N−1]</text>
+  <text x="40" y="138" font-size="10" fill="#475569">scan_core(files, workers=4)</text>
+
+  <text x="176" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="198" y="66" width="146" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="212" y="90" font-size="11" font-weight="700" fill="#334155">Shard files[i::4]</text>
+  <text x="212" y="114" font-size="10.5" fill="#334155">worker 0 · i % 4 = 0</text>
+  <text x="212" y="132" font-size="10.5" fill="#334155">worker 1 · i % 4 = 1</text>
+  <text x="212" y="150" font-size="10.5" fill="#334155">workers 2 and 3 likewise</text>
+
+  <text x="348" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="370" y="66" width="150" height="98" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="384" y="90" font-size="11" font-weight="700" fill="#1e3a8a">Fork pool</text>
+  <text x="384" y="114" font-size="10.5" fill="#1e3a8a">each worker L1 → Ultra</text>
+  <text x="384" y="132" font-size="10.5" fill="#1e3a8a">per-file results</text>
+  <text x="384" y="150" font-size="10.5" fill="#1e3a8a">same findings</text>
+
+  <text x="524" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="546" y="66" width="152" height="98" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="560" y="90" font-size="11" font-weight="700" fill="#334155">Order restore</text>
+  <text x="560" y="114" font-size="11" fill="#0f172a">i = k + j·w</text>
+  <text x="560" y="134" font-size="10.5" fill="#475569">reassemble by file order</text>
+  <text x="560" y="152" font-size="10.5" fill="#475569">L1 sort and dedupe use</text>
+  <text x="560" y="166" font-size="10.5" fill="#475569">the single-worker code</text>
+
+  <text x="702" y="118" font-size="16" fill="#94a3b8">›</text>
+
+  <rect x="724" y="66" width="150" height="98" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="738" y="90" font-size="11" font-weight="700" fill="#065f46">Digest SHA-256</text>
+  <text x="738" y="116" font-size="12" font-weight="700" fill="#065f46">same as pre-patch</text>
+  <text x="738" y="140" font-size="10.5" fill="#065f46">181 / 712 / 1,777 findings</text>
+  <text x="738" y="158" font-size="10.5" fill="#065f46">order-included compare True</text>
+
+  <rect x="26" y="190" width="848" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="216" font-size="12.5" font-weight="700" fill="#0f172a">What pins the identity</text>
+  <text x="44" y="242" font-size="11.5" fill="#334155">· digest = (relative path, line, rule ID, severity) normalized, sorted, SHA-256 over the whole list</text>
+  <text x="44" y="264" font-size="11.5" fill="#334155">· 16 unit tests: compile cache reuse · None cache · comment precompute equivalence · 1/4-worker and L2 consistency · non_code sharing</text>
+  <text x="44" y="282" font-size="10.5" fill="#64748b">Source: perf_benchmark_after_opt.json · tests/test_perf_cache_workers.py · CI run 51252253535</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. Four-way sharding restores order by index and confirms identity with a SHA-256 digest of the findings.</figcaption></figure>
+
+<h2 id="what-these-numbers-do-not-cover"><span class="num">06</span>What these numbers do not cover</h2>
+<p>The scope comes first. The synthetic corpus is built by a deterministic generator (<code>gen_corpus.py</code>, seed 20261223) with Python <span class="nw">40%</span>, JavaScript <span class="nw">20%</span>, TypeScript <span class="nw">20%</span>, and JSON <span class="nw">20%</span>. Mean file size is <span class="nw">1.7 KB</span>, and about <span class="nw">8%</span> of code files carry one seeded vulnerable line. Time per file depends more on file count (rule × pattern × line product) than on size, so a real repository with larger files will show a lower MB/s.</p>
+<p>The sample count is narrow too. Synthetic corpora ran 3 independent processes per size and the self-scan ran 7 times. The p95 is therefore close to a quasi-maximum above the median; only the golden corpus has 120 samples.</p>
+<p>Three readings need care.</p>
+<ul>
+<li>The 3.38 to 3.75x for 4 workers is a 4-vCPU container measurement. It changes with cores, memory, and file count, and small jobs carry a larger share of pool startup cost.</li>
+<li>The −<span class="nw">51.5%</span> golden figure comes from the <code>scan_text</code> repeat microbenchmark, where the compile-cache gain shows larger than in a whole scan (−12 to −<span class="nw">29%</span>).</li>
+<li>The 4-worker RSS sums parent and children sampled every <span class="nw">20 ms</span>; the single-worker RSS uses <code>ru_maxrss</code>, a different instrument.</li>
+</ul>
+<p>Scope ends at the <code>scan_core</code> path (L1 → [L2] → Ultra). L2 (<code>enable_l2=True</code>), the 21 AI agents, report generation, CVE DB lookup, and L3 are out of the measurement. The CLI <code>main.py scan --workers 2</code> was only smoke-tested for behavior. <code>non_code</code> sharing happens only when content and <code>comment_profile</code> match; files with invalid UTF-8 or extensions that map differently such as <code>.yml</code> and <code>.tf</code> still let Ultra compute its own set.</p>
+<p>The self-scan change against the baseline document is 16.154 s to 13.760 s, or −<span class="nw">14.8%</span>. The same-session before/after pair (15.649 to 13.760 s) gives −<span class="nw">12.07%</span>. I computed the difference from the same-session pair to cut the ±<span class="nw">3%</span> session noise, and both numbers are in the table above.</p>
+<h2 id="how-to-re-run-it"><span class="num">07</span>How to re-run it</h2>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">Copy</button></div><pre><code># Build pre-patch and post-patch trees (in a temporary directory)
+git archive ecf5761 | tar -x -C trees/pre
+git archive 8bbfb92 | tar -x -C trees/post
+
+# Golden corpus (3 runs each, rounds=40 repeats=5)
+python3 scripts/golden_bench.py $PWD/trees/pre  $PWD/trees/pre/samples/tournament/golden_corpus.json  golden_pre.json  40 5
+python3 scripts/golden_bench.py $PWD/trees/post $PWD/trees/post/samples/tournament/golden_corpus.json golden_post.json 40 5
+
+# Self-scan of 213 files (7 runs each)
+python3 scripts/selfscan_bench.py $PWD/trees/pre  selfscan_pre.json  7
+python3 scripts/selfscan_bench.py $PWD/trees/post selfscan_post.json 7
+
+# Generate synthetic corpora and sweep single worker vs 4 workers (3 runs per size)
+python3 scripts/gen_corpus.py corpus 500 2000 5000
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 500  3 1,4
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 2000 3 1,4
+python3 scripts/run_workers_sweep.py $PWD/trees/post post $PWD 5000 3 1,4
+
+# Compare finding digests and re-tally today
+python3 scripts/snapshot_findings.py $PWD/trees/pre  $PWD/corpus/corpus_500 pre_500.json
+python3 scripts/snapshot_findings.py $PWD/trees/post $PWD/corpus/corpus_500 post_500_w4.json --core --workers 4
+python3 work/blog-perf-1223/perf_ledger.py --lang en
+</code></pre></div>
+<p>The source material is local. The baseline benchmark is <code>deliverables/nextsast-tournament-20261223/PERF_BENCHMARK_20261223.md</code>. The post-patch rerun is <code>PERF_BENCHMARK_AFTER_OPT_20261223.md</code> in the same folder, and the raw measurement JSON sits under the <code>perf_benchmark_after_opt_raw/raw/</code> folder.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition of this article: https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html</li>
+<li>NextSAST repository — https://github.com/changgi/nextsast</li>
+<li>Speed-up commit <code>ed7fb2f</code> · doc wording fix <code>8bbfb92</code> — https://github.com/changgi/nextsast/commit/ed7fb2f · https://github.com/changgi/nextsast/commit/8bbfb92</li>
+<li>GitHub Actions CI run — https://github.com/changgi/nextsast/actions/runs/51252253535</li>
+<li>Previous post — When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?: https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#removing-12-false-positives-cost-096-ms">Removing 12 false positives cost 0.96 ms</a></li><li><a href="#cprofile-pointed-at-call-counts-not-at-the-rules">cProfile pointed at call counts, not at the rules</a></li><li><a href="#four-caches-and-one-worker-flag-were-enough">Four caches and one worker flag were enough</a></li><li><a href="#four-workers-gave-349x-not-4x">Four workers gave 3.49x, not 4x</a></li><li><a href="#identical-findings-proven-with-digests">Identical findings, proven with digests</a></li><li><a href="#what-these-numbers-do-not-cover">What these numbers do not cover</a></li><li><a href="#how-to-re-run-it">How to re-run it</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html&text=After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/excluded-findings-relabeled.html"><span>Previous</span><b>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?</b></a><a class="next" href="../posts/three-store-extension-manifest.html"><span>Next</span><b>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
