@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23T09:13:17+09:00",
+  "updated": "2026-12-23T14:28:05+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -287,6 +287,17 @@
       "posted_at": "2026-12-23T09:12:22+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541294279504220160/",
       "chars": 1713
+    },
+    {
+      "slug": "nextsast-scan-speedup",
+      "title": "After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html",
+      "file": "blog/linkedin/nextsast-scan-speedup.md",
+      "status": "posted",
+      "generated_at": "2026-12-23T14:24:49+09:00",
+      "posted_at": "2026-12-23T14:28:05+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541373484640194560/",
+      "chars": 1468
     }
   ]
 }
