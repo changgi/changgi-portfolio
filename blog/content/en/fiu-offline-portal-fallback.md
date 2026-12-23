@@ -146,7 +146,7 @@ Live demos look effortless when the network cooperates. When screen sharing died
 
 **References**
 
-- [FIU Generative AI Workshop Portal (`kofiu.archives.ai.kr`)](https://kofiu.archives.ai.kr/)
-- [kofiu-harness Repository (`changgi/kofiu-harness`)](https://github.com/changgi/kofiu-harness)
-- [Live Lecture Q&A Board (`qna.archives.ai.kr`)](https://qna.archives.ai.kr/)
+- [FIU Generative AI Workshop Portal · kofiu.archives.ai.kr](https://kofiu.archives.ai.kr/)
+- [kofiu-harness Repository · changgi/kofiu-harness](https://github.com/changgi/kofiu-harness)
+- [Live Lecture Q&A Board · qna.archives.ai.kr](https://qna.archives.ai.kr/)
 - [Chang-gi Song Portfolio & Archives](https://changgi.archives.ai.kr/)

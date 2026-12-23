@@ -48,6 +48,10 @@ PAGES = [
     ("ko-moat", "/blog/posts/data-moat-to-eval.html"),
     ("ko-detrule", "/blog/posts/agent-detection-rule-gate.html"),
     ("ko-aidraft", "/blog/posts/ai-draft-publish-gate.html"),
+    ("ko-fiufallback", "/blog/posts/fiu-offline-portal-fallback.html"),
+    ("ko-zeroleakdlp", "/blog/posts/browser-dlp-zero-leak-guard.html"),
+    ("ko-fnledger", "/blog/posts/excluded-findings-relabeled.html"),
+    ("ko-extstore", "/blog/posts/three-store-extension-manifest.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -72,6 +76,10 @@ PAGES = [
     ("en-moat", "/blog/en/posts/data-moat-to-eval.html"),
     ("en-detrule", "/blog/en/posts/agent-detection-rule-gate.html"),
     ("en-aidraft", "/blog/en/posts/ai-draft-publish-gate.html"),
+    ("en-fiufallback", "/blog/en/posts/fiu-offline-portal-fallback.html"),
+    ("en-zeroleakdlp", "/blog/en/posts/browser-dlp-zero-leak-guard.html"),
+    ("en-fnledger", "/blog/en/posts/excluded-findings-relabeled.html"),
+    ("en-extstore", "/blog/en/posts/three-store-extension-manifest.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

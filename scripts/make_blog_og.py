@@ -228,6 +228,22 @@ CARDS = [
          title="What Can a Browser Extension\nCatch Before Paste Hits AI?", size=56,
          sub="13 types + 4 presets · 0-byte egress · 95/95 audit · Polar Live",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="fn-ledger-ko", lang="ko", kicker="정적 분석 · 평가 · 8분",
+         title="스캔에서 테스트와 데이터를\n빼면 함께 사라진 취약점은\n몇 건인가", size=54,
+         sub="볼 만한 것 83건 → 130건 · 같은 614건, 두 판정표",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="fn-ledger-en", lang="en", kicker="Static analysis · Evals · 8 min",
+         title="Exclude Tests and Data Dumps.\nHow Many Real Findings\nVanish With Them?", size=50,
+         sub="worth a look 83 → 130 · same 614 findings, two label tables",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="ext-three-stores-ko", lang="ko", kicker="확장 배포 · Manifest V3 · 8분",
+         title="Chrome 한도 2/2에 막혔을 때\n같은 확장을 Edge와 Firefox에\n올리려면 무엇이 바뀌나", size=46,
+         sub="키 4~7개 변경 · 매니페스트 감사 416 · E2E 250 · 975검사 0실패",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="ext-three-stores-en", lang="en", kicker="Extensions · Manifest V3 · 8 min",
+         title="Chrome Stopped at 2/2.\nWhat Changes to Ship to\nEdge and Firefox?", size=54,
+         sub="4–7 manifest keys · 416 audit checks · 250 E2E · 975 checks, 0 fail",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

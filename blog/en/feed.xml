@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:45:52 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:59:28 +0900</lastBuildDate>
+    <item>
+      <title>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>After Chrome&#x27;s 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.</description>
+    </item>
+    <item>
+      <title>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>A re-tally of the 614 findings removed by the file policy in the December 17 NextSAST org scan. Under the 31-rule label table of that day, 83 looked worth a look; under today&#x27;s 69-rule table, 130 do. The cost of an FP cleanup drifts with the ruler you use to measure it.</description>
+    </item>
     <item>
       <title>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html</link>

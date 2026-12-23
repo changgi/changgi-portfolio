@@ -167,7 +167,7 @@
 </div><p class="fig__hint">Scroll sideways →</p></figure>
 
 <h2 id="least-privilege-and-95-automated-checks-back-the-zero-byte-claim"><span class="num">03</span>Least privilege and 95 automated checks back the zero-byte claim</h2>
-<p>For a security extension, <code>manifest.json</code> matters more than marketing copy. Zero-Leak AI Guard v1.1.0 requests only <code>["storage"]</code> under <code>permissions</code>. It never asks for <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code>, <code>activeTab</code>, <code>cookies</code>, or <code>history</code>.</p>
+<p>For a security extension, <code>manifest.json</code> matters more than marketing copy. Zero-Leak AI Guard v1.1.0 requests only <code>["storage"]</code> under <code>permissions</code>. It never asks for <code>&lt;all_urls&gt;</code>, <code>tabs</code>, <code>webRequest</code>, <code>clipboardRead</code>, <code>activeTab</code>, <code>cookies</code>, <code>history</code>, or <code>downloads</code> at all.</p>
 <p>Running <code>python3 tools/verify_manifest.py</code> today (December 22) returned <strong>95 passed / 0 failed</strong>. Beyond checking manifest keys, the script scans every JS, HTML, and CSS file under <code>src/</code> and <code>popup/</code> to verify zero occurrences of <code>XMLHttpRequest</code>, <code>WebSocket</code>, <code>EventSource</code>, <code>sendBeacon</code>, <code>eval</code>, or <code>new Function</code>, and confirms that <code>fetch</code> appears in exactly one internal helper inside <code>src/license.js</code>.</p>
 <p>Inside <code>src/background.js</code> (235 lines), the service worker aggregates daily protection counts for 60 days, manages the volatile <code>chrome.storage.session</code> pseudonym map (capped at 500 entries), records Pro audit logs (timestamps, mode, category, count, and site—zero raw text), and re-validates active Pro keys every 24 hours with <code>credentials: "omit"</code> and <code>referrerPolicy: "no-referrer"</code>. Meanwhile, <code>src/masker.js</code> (166 lines) handles deterministic replacement and round-trip restoration without writing sensitive values to disk.</p>
 <div class="code"><div class="code__bar"><span class="fname">json</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
@@ -192,7 +192,7 @@
 <hr />
 <p><strong>References</strong></p>
 <ul>
-<li><a href="https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb">Zero-Leak AI Guard on Chrome Web Store (<code>kiabeiceafhgbcpaaajammnglaedepfb</code>)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb">Zero-Leak AI Guard on Chrome Web Store · kiabeiceafhgbcpaaajammnglaedepfb</a></li>
 <li><a href="https://changgi.archives.ai.kr/zero-leak/privacy.html">Zero-Leak AI Guard Privacy Policy (v1.1.0)</a></li>
 <li><a href="https://changgi.archives.ai.kr/">Chang-gi Song Portfolio — Security &amp; Chrome Extensions</a></li>
 </ul>

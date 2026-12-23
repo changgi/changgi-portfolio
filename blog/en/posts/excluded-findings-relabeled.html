@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them? — Records & Reasoning</title>
+<meta name="description" content="A re-tally of the 614 findings removed by the file policy in the December 17 NextSAST org scan. Under the 31-rule label table of that day, 83 looked worth a look; under today&#x27;s 69-rule table, 130 do. The cost of an FP cleanup drifts with the ruler you use to measure it.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/excluded-findings-relabeled.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?">
+<meta property="og:description" content="A re-tally of the 614 findings removed by the file policy in the December 17 NextSAST org scan. Under the 31-rule label table of that day, 83 looked worth a look; under today&#x27;s 69-rule table, 130 do. The cost of an FP cleanup drifts with the ruler you use to measure it.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/fn-ledger-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?">
+<meta name="twitter:description" content="A re-tally of the 614 findings removed by the file policy in the December 17 NextSAST org scan. Under the 31-rule label table of that day, 83 looked worth a look; under today&#x27;s 69-rule table, 130 do. The cost of an FP cleanup drifts with the ruler you use to measure it.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/fn-ledger-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?", "description": "A re-tally of the 614 findings removed by the file policy in the December 17 NextSAST org scan. Under the 31-rule label table of that day, 83 looked worth a look; under today's 69-rule table, 130 do. The cost of an FP cleanup drifts with the ruler you use to measure it.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html", "image": "https://changgi.archives.ai.kr/blog/og/fn-ledger-en.png", "keywords": "Static Analysis, False Positives, Security Scanning, Evaluations, NextSAST", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/excluded-findings-relabeled.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?</h1>
+      <p class="article__dek">A finding count that only goes down makes a scanner look safe. Re-labelling the 614 excluded findings moved the worth-looking count from 83 to 130 on the same data. Without a versioned label table, an eval reads like a result.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 23, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>9 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Static Analysis</span><span class="tagline">False Positives</span><span class="tagline">Security Scanning</span><span class="tagline">Evaluations</span><span class="tagline">NextSAST</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">When a security scan skips tests and data dumps, how many real findings disappear with them?</p>
+      <p class="brief__ans">The file policy removed 614 findings: 83 looked worth a look under the 31-rule table of the day, and 130 do under today&#x27;s 69-rule table. An FP cleanup&#x27;s cost drifts unless its label table is versioned.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers running their own static analysis or security scans</li><li>Security and QA leads reporting false-positive and miss rates</li><li>AI engineers designing eval label sets and rubrics</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#re-tallying-six-rescans-from-the-raw-json"><span class="n">01</span><span>Re-tallying six rescans from the raw JSON</span></a></li><li><a href="#without-a-label-table-neither-precision-nor-recall-exists"><span class="n">02</span><span>Without a label table, neither precision nor recall exists</span></a></li><li><a href="#the-same-614-findings-83-under-one-table-130-under-another"><span class="n">03</span><span>The same 614 findings: 83 under one table, 130 under another</span></a></li><li><a href="#what-changes-when-the-label-table-grows"><span class="n">04</span><span>What changes when the label table grows</span></a></li><li><a href="#what-the-171-rule-switch-and-484-self-findings-changed"><span class="n">05</span><span>What the 171-rule switch and 484 self-findings changed</span></a></li><li><a href="#todays-checks-362-regression-tests-and-141-ultra-rules"><span class="n">06</span><span>Today’s checks: 362 regression tests and 141 Ultra rules</span></a></li><li><a href="#how-to-re-run-this-tally"><span class="n">07</span><span>How to re-run this tally</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 22,562 to 2,856 findings</li><li>L2 — 614 removed by policy</li><li>L3 — label table 31 to 69 rules</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 18 I published a post here about scanning all 239 of my GitHub repositories with my own static analyzer, NextSAST. One section of that post was titled &ldquo;The 83 findings that quietly left when the policy changed.&rdquo; On December 17, turning on a file policy that skips tests and data dumps removed 614 findings, and 83 of them looked worth a look. That was the record.</p>
+<p>This morning I re-labelled the same 614 findings. The scan result files stayed untouched; I only fed them through today&rsquo;s label table. The count went from 83 to 130.</p>
+<p>The scanner code did not change, the result JSON did not change, and the policy did not change. The only thing that moved was the ruler. The label table had 31 rules that day, 67 after the sixth pass, and 69 today. The cost of removing false positives is not a number you write once. It is a reading that depends on the instrument.</p>
+<h2 id="re-tallying-six-rescans-from-the-raw-json"><span class="num">01</span>Re-tallying six rescans from the raw JSON</h2>
+<p>Today&rsquo;s tally reads the 1,673 per-repository result files directly: 7 full runs times 239 repositories. It matches the table I wrote on December 17 in <code>BEFORE_AFTER.md</code> to the last finding.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">Findings</th>
+<th style="text-align: right;">CRITICAL</th>
+<th style="text-align: right;">HIGH</th>
+<th style="text-align: right;">MEDIUM</th>
+<th style="text-align: right;">LOW</th>
+<th style="text-align: right;">INFO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First pass</td>
+<td style="text-align: right;">22,562</td>
+<td style="text-align: right;">3,564</td>
+<td style="text-align: right;">12,369</td>
+<td style="text-align: right;">6,621</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>After 1</td>
+<td style="text-align: right;">13,753</td>
+<td style="text-align: right;">773</td>
+<td style="text-align: right;">6,304</td>
+<td style="text-align: right;">6,668</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>After 2</td>
+<td style="text-align: right;">3,620</td>
+<td style="text-align: right;">689</td>
+<td style="text-align: right;">2,516</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>After 3 (policy ON)</td>
+<td style="text-align: right;">2,937</td>
+<td style="text-align: right;">355</td>
+<td style="text-align: right;">1,949</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">214</td>
+</tr>
+<tr>
+<td>After 3 (policy OFF)</td>
+<td style="text-align: right;">3,551</td>
+<td style="text-align: right;">689</td>
+<td style="text-align: right;">2,186</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">269</td>
+<td style="text-align: right;">214</td>
+</tr>
+<tr>
+<td>171 rules</td>
+<td style="text-align: right;">3,683</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">2,039</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">214</td>
+</tr>
+<tr>
+<td>After 4</td>
+<td style="text-align: right;">2,856</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">1,736</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">394</td>
+<td style="text-align: right;">213</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The two rows to watch are the after-3 pair. Same day, same rules, same clone; the only difference was whether the file policy was on. The gap between 3,551 and 2,937 is the 614 findings the policy removed. Because both runs were kept side by side, today&rsquo;s re-labelling was possible at all.</p>
+<p>The path from 3,683 to 2,856 belongs to the previous post. The question left open there is the one this post answers: of the 614 findings the policy removed, how many were actually worth a look?</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/fpfn-ledger-en-1223.png" alt="Terminal output: the December 23 re-tally from raw JSON. Seven full runs: 22,562, 13,753, 3,620, 2,937 with policy ON, 3,551 with policy OFF, 3,683 under 171 rules, and 2,856 after 4. After-4 verdicts: FP confirmed 42, FP likely 1,753, review needed 650, true (low) 56, informational 325, unclassified 30. Re-labelling the 614 excluded findings gives 130 worth a look today and 83 under the 31-rule table of December 17." width="820" height="535" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The re-tally run on the morning of December 23 from 1,673 raw result files. The seven full runs and the 614 excluded findings sit on one screen.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="Diagram: findings across seven full NextSAST scans. First pass 22,562, after 1 13,753, after 2 3,620, after 3 with the file policy ON 2,937, with the policy OFF 3,551. The 171-rule switch rose to 3,683, then after 4 fell to 2,856. The 614 findings removed by policy looked worth a look 83 times under the label table of the day and 130 times under today's table.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Seven full scans — 22,562 down to 2,856 findings (239 repos, raw JSON re-tally)</text>
+
+  <rect x="26" y="62" width="132" height="122" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="38" y="86" font-size="11" font-weight="700" fill="#334155">First pass</text>
+  <text x="38" y="118" font-size="21" font-weight="700" fill="#7f1d1d">22,562</text>
+  <text x="38" y="142" font-size="10" fill="#475569">C 3,564</text>
+  <text x="38" y="158" font-size="10" fill="#475569">H 12,369</text>
+
+  <text x="163" y="130" font-size="14" fill="#94a3b8">›</text>
+  <rect x="179" y="62" width="132" height="122" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="191" y="86" font-size="11" font-weight="700" fill="#334155">After 1</text>
+  <text x="191" y="118" font-size="21" font-weight="700" fill="#334155">13,753</text>
+  <text x="191" y="142" font-size="10" fill="#475569">−39.0%</text>
+
+  <text x="316" y="130" font-size="14" fill="#94a3b8">›</text>
+  <rect x="332" y="62" width="132" height="122" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="344" y="86" font-size="11" font-weight="700" fill="#334155">After 2</text>
+  <text x="344" y="118" font-size="21" font-weight="700" fill="#334155">3,620</text>
+  <text x="344" y="142" font-size="10" fill="#475569">context filters</text>
+
+  <text x="469" y="130" font-size="14" fill="#94a3b8">›</text>
+  <rect x="485" y="62" width="132" height="122" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="497" y="86" font-size="11" font-weight="700" fill="#9a3412">After 3 · policy ON</text>
+  <text x="497" y="118" font-size="21" font-weight="700" fill="#9a3412">2,937</text>
+  <text x="497" y="142" font-size="10" fill="#9a3412">policy OFF 3,551</text>
+  <text x="497" y="158" font-size="10" fill="#9a3412">gap 614</text>
+
+  <text x="622" y="130" font-size="14" fill="#94a3b8">›</text>
+  <rect x="638" y="62" width="112" height="122" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="650" y="86" font-size="11" font-weight="700" fill="#334155">171 rules</text>
+  <text x="650" y="118" font-size="21" font-weight="700" fill="#334155">3,683</text>
+  <text x="650" y="142" font-size="10" fill="#475569">+746</text>
+
+  <text x="754" y="130" font-size="14" fill="#94a3b8">›</text>
+  <rect x="770" y="62" width="104" height="122" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="782" y="86" font-size="11" font-weight="700" fill="#065f46">After 4</text>
+  <text x="782" y="118" font-size="21" font-weight="700" fill="#065f46">2,856</text>
+  <text x="782" y="142" font-size="10" fill="#065f46">C 201</text>
+  <text x="782" y="158" font-size="10" fill="#065f46">H 1,736</text>
+
+  <rect x="26" y="210" width="848" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="238" font-size="12.5" font-weight="700" fill="#0f172a">The 614 findings removed by policy — same data, two label tables</text>
+  <text x="44" y="266" font-size="12" fill="#334155">· December 17, 31-rule table: review 52 · true (low) 31 →  worth a look 83 (13.5%)</text>
+  <text x="44" y="292" font-size="12" fill="#9a3412">· Today, 69-rule table: review 82 · true (low) 48 →  worth a look 130 (21.2%)</text>
+  <text x="44" y="322" font-size="11" fill="#64748b">unclassified 244 → 182 · 98 rules · 30 repositories</text>
+  <text x="44" y="340" font-size="10.5" fill="#64748b">source: deliverables/security-scans/2026-12-17*/repos/*.json · re-tally 2026-12-23 KST</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Findings fell from 22,562 to 2,856. The orange policy-ON box holds the 614 findings re-labelled today.</figcaption></figure>
+
+<h2 id="without-a-label-table-neither-precision-nor-recall-exists"><span class="num">02</span>Without a label table, neither precision nor recall exists</h2>
+<p>A total of 2,856 findings is neither good nor bad on its own. To say how many are real, each finding needs a verdict. That is why <code>run_org_scan.py</code> carries a six-value table called <code>TRIAGE</code>.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP (confirmed)</td>
+<td>The rule was shown to behave differently from its intent</td>
+</tr>
+<tr>
+<td>FP (likely)</td>
+<td>A sample was opened and most of it was normal code</td>
+</tr>
+<tr>
+<td>Review needed</td>
+<td>Risky depending on context; a person must read the file and line</td>
+</tr>
+<tr>
+<td>True (low)</td>
+<td>A real risky spot with low severity</td>
+</tr>
+<tr>
+<td>Informational</td>
+<td>Not a security risk</td>
+</tr>
+<tr>
+<td>Unclassified</td>
+<td>No verdict yet</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The after-4 run of 2,856 findings splits like this under today&rsquo;s 69-rule table.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th style="text-align: right;">After 4 (2,856)</th>
+<th style="text-align: right;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP (confirmed)</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;"><span class="nw">1.5%</span></td>
+</tr>
+<tr>
+<td>FP (likely)</td>
+<td style="text-align: right;">1,753</td>
+<td style="text-align: right;"><span class="nw">61.4%</span></td>
+</tr>
+<tr>
+<td>Review needed</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;"><span class="nw">22.8%</span></td>
+</tr>
+<tr>
+<td>True (low)</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;"><span class="nw">2.0%</span></td>
+</tr>
+<tr>
+<td>Informational</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;"><span class="nw">11.4%</span></td>
+</tr>
+<tr>
+<td>Unclassified</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;"><span class="nw">1.1%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>First, a caveat: recall cannot be computed from this table. The denominator of recall is every real weakness that exists in my 239 repositories, and nobody has that list. The 56 true (low) findings are real findings inside a labelled subset. Missed findings sit outside this table.</p>
+<p>False-positive rate is a fraction too. You can put FP (confirmed) 42 and FP (likely) 1,753 in the numerator, but the value shifts depending on where you place the 650 review-needed findings and the 30 unclassified ones. So I do not write a one-line conclusion like &ldquo;false-positive rate <span class="nw">63%</span>.&rdquo; I keep the verdict distribution and report the 30 unclassified findings (<span class="nw">1.1%</span>) as the honest remainder.</p>
+<p>Verdicts attach to a rule ID, not to a finding. The 69 entries in <code>TRIAGE</code> each carry <code>verdict</code>, <code>why</code>, <code>evidence</code>, and <code>fix</code>, and every hit from the same rule receives the same verdict. That is why 2,856 findings split across 69 rules. Labelling gets fast; the cost is that when one rule catches findings of different natures, a verdict from a representative sample is applied to the whole rule.</p>
+<p>FP (likely) 1,753 (<span class="nw">61.4%</span>) has the same character. It means &ldquo;most sampled hits were normal code,&rdquo; not a declaration that all 1,753 are false positives. The 30 unclassified findings sit across 23 rules, one or two each. Collapse that detail into &ldquo;<span class="nw">63%</span> false positives&rdquo; and the table looks tidy, while the next label table loses track of what to open again.</p>
+<h2 id="the-same-614-findings-83-under-one-table-130-under-another"><span class="num">03</span>The same 614 findings: 83 under one table, 130 under another</h2>
+<p>Here is the 614 findings removed by the policy under the 31-rule table of that day and under today&rsquo;s 69-rule table.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th style="text-align: right;">Dec 17 table (31 rules)</th>
+<th style="text-align: right;">Today&rsquo;s table (69 rules)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP (confirmed)</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>FP (likely)</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">245</td>
+</tr>
+<tr>
+<td>Review needed</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>True (low)</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Unclassified</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">182</td>
+</tr>
+<tr>
+<td><strong>Worth a look</strong> (review + true)</td>
+<td style="text-align: right;"><strong>83 (<span class="nw">13.5%</span>)</strong></td>
+<td style="text-align: right;"><strong>130 (<span class="nw">21.2%</span>)</strong></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The cause is simple. On the sixth pass the table grew from 31 rules to 67. Many of the newly labelled rules also matched findings inside the 614. Unclassified fell by 62, review needed rose by 30, and true (low) rose by 17. Same data, different ruler.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: the same 614 findings under two label tables. The December 17 31-rule table gave review 52 and true 31, so 83 worth a look. The 69-rule table gives review 82 and true 48, so 130 worth a look. Unclassified fell from 244 to 182.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Same 614 findings, two label tables — worth a look 83 → 130</text>
+
+  <rect x="26" y="58" width="390" height="250" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="86" font-size="13" font-weight="700" fill="#334155">Dec 17 table (31 rules)</text>
+  <text x="44" y="118" font-size="12" fill="#475569">FP confirmed 51 · FP likely 236</text>
+  <text x="44" y="144" font-size="12" fill="#475569">unclassified 244</text>
+  <text x="44" y="170" font-size="12" fill="#475569">review 52 · true (low) 31</text>
+  <rect x="44" y="196" width="354" height="20" rx="4" fill="#e2e8f0"/>
+  <rect x="44" y="196" width="48" height="20" rx="4" fill="#f59e0b"/>
+  <text x="44" y="244" font-size="19" font-weight="700" fill="#9a3412">worth a look 83 · 13.5%</text>
+  <text x="44" y="270" font-size="11" fill="#64748b">the amber bar is the share of 614</text>
+  <text x="44" y="292" font-size="11" fill="#64748b">the other 531 are FP, informational or unclassified</text>
+
+  <text x="428" y="190" font-size="16" fill="#64748b">→</text>
+  <text x="434" y="214" font-size="10" fill="#64748b">31 rules</text>
+  <text x="434" y="228" font-size="10" fill="#64748b">→ 69 rules</text>
+
+  <rect x="474" y="58" width="400" height="250" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="492" y="86" font-size="13" font-weight="700" fill="#9a3412">Today's table (69 rules)</text>
+  <text x="492" y="118" font-size="12" fill="#475569">FP confirmed 57 · FP likely 245</text>
+  <text x="492" y="144" font-size="12" fill="#475569">unclassified 182</text>
+  <text x="492" y="170" font-size="12" fill="#475569">review 82 · true (low) 48</text>
+  <rect x="492" y="196" width="364" height="20" rx="4" fill="#e2e8f0"/>
+  <rect x="492" y="196" width="77" height="20" rx="4" fill="#ea580c"/>
+  <text x="492" y="244" font-size="19" font-weight="700" fill="#9a3412">worth a look 130 · 21.2%</text>
+  <text x="492" y="270" font-size="11" fill="#64748b">the extra 47 came from 62 newly labelled findings</text>
+  <text x="492" y="292" font-size="11" fill="#64748b">96 sit in NextSAST fixtures, 34 in other repositories</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The same 614 findings under two label tables. Growing the table from 31 rules to 69 raised the worth-looking count from 83 to 130.</figcaption></figure>
+
+<p>By path, the 614 split into 356 test paths, 235 NextSAST self-fixtures (<code>rules/</code> 131, <code>samples/</code> 104), and 23 data dumps (<code>docs/data/**</code>). By repository, NextSAST holds 396 and 29 other repositories hold 218. The NextSAST share comes from the scanner keeping its own rule catalog and vulnerable sample strings inside the repo.</p>
+<p>The 130 worth-looking findings are also mostly NextSAST: 96 of them. The 34 in other repositories are spread across agentic-web (11), ai-dev-toolkit (7), records-ai-workspace (3), global-archive-research-monitor (3), lecpage-qr-sync (2), and a few more.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Hits</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KR-GOV-KISA-1-05-CMD-001</code></td>
+<td style="text-align: right;">19</td>
+<td>True (low)</td>
+<td><code>subprocess(shell=True)</code> in test and gate scripts</td>
+</tr>
+<tr>
+<td><code>ULTRA-SESS-001</code></td>
+<td style="text-align: right;">14</td>
+<td>Review needed</td>
+<td>Cookie write sink with Secure, HttpOnly, SameSite context</td>
+</tr>
+<tr>
+<td><code>ULTRA-FW-002</code></td>
+<td style="text-align: right;">12</td>
+<td>Review needed</td>
+<td><code>Access-Control-Allow-Origin: *</code> on a public read API</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-5-05-DESER-001</code></td>
+<td style="text-align: right;">12</td>
+<td>True (low)</td>
+<td><code>pickle.load</code> in a local diagnostic script</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-2-09-RAND-001</code></td>
+<td style="text-align: right;">10</td>
+<td>Review needed</td>
+<td><code>Math.random()</code> for identifiers and booking codes</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-2-04-CRYPTO-001</code></td>
+<td style="text-align: right;">9</td>
+<td>Review needed</td>
+<td>md5 or sha1 as checksum and cache key</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-1-01-SQL-001</code></td>
+<td style="text-align: right;">7</td>
+<td>Review needed</td>
+<td>f-string SQL that binds values but interpolates names</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Those seven rules account for 83 findings. The other 47 are scattered across 11 rules. My judgement about all 130 has not changed: they are strings inside test code or local tooling. So the policy stays. What changed is the cost figure the report should carry.</p>
+<h2 id="what-changes-when-the-label-table-grows"><span class="num">04</span>What changes when the label table grows</h2>
+<p>First, when the label table changes, re-label the findings the policy removed. A set as small as 614 takes minutes to re-tally from the raw JSON. The script I ran this morning is that exercise.</p>
+<p>Second, keep the policy-ON and policy-OFF runs side by side. The after-3 pair of 2,937 and 3,551 exists so the cost of the policy can be measured again at any time. Had the 3,551 run been overwritten, the 130 findings would never have appeared today.</p>
+<p>Third, version the label table itself. The 31-rule, 67-rule, and 69-rule tables are three different rulers. Recording even just the rule count lets you explain later why 83 and 130 came from the same data. Storing a file and line as <code>evidence</code> for each <code>TRIAGE</code> entry serves the same purpose.</p>
+<p>Fourth, report the unclassified remainder without rounding it away. Thirty findings (<span class="nw">1.1%</span>) look small, yet the label table has never reached zero. Drop them before computing percentages and the table looks tidy while the conclusion gets a little more confident than the data supports.</p>
+<h2 id="what-the-171-rule-switch-and-484-self-findings-changed"><span class="num">05</span>What the 171-rule switch and 484 self-findings changed</h2>
+<p>A short recap of the runs tangled up with these two numbers. The after-3 baseline of 66 rules counted 2,937 findings. Switching the L1 ruleset to 171 rules raised that to 3,683. The 105 new rules added 726 findings, including 50 CRITICAL and 94 HIGH. Lowering two rules from HIGH to MEDIUM removed 399 from HIGH and left a HIGH increase of 90.</p>
+<p>On the sixth pass, NextSAST&rsquo;s own 484 findings (108 CRITICAL) went to zero. Three causes split them: 175 pattern and example strings from the scanner&rsquo;s own knowledge base, 265 spots that should genuinely be fixed, and 44 defects in the rules themselves. That pass introduced <code>rules/suppression.py</code>, which makes both engines skip comments and docstrings on the same terms and read <code># nextsast:ignore</code> markers.</p>
+<p>Two NextSAST findings remained in the full after-4 scan, both in CI workflow files with no secret-scan step. I pushed the workflow fix through the browser on December 18. NextSAST self-findings are zero today.</p>
+<h2 id="todays-checks-362-regression-tests-and-141-ultra-rules"><span class="num">06</span>Today&rsquo;s checks: 362 regression tests and 141 Ultra rules</h2>
+<p>The regression tests that guard the false-positive fixes still pass this morning. <code>tests/test_rule_false_positives.py</code> ran 337 tests in 0.52s and <code>tests/test_suppression.py</code> ran 25 tests in 15.21s, for 362 in total.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/fpfn-tests-en-1223.png" alt="Terminal output: tests and measurements run on the morning of December 23 in the NextSAST repository. test_rule_false_positives.py 337 passed in 0.52s, test_suppression.py 25 passed in 15.21s. measure_facts reports rules_ultra 141 (engine 61, extended 28, part3 46, crypto_bs 6), rules_multilang 19, rules_total 160, rules_v5 20, api_http 213, api_ws 2, tests_collected 1529, L1 get_all_rules() 171, TRIAGE 69 rules." width="820" height="240" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. Today's test and measurement output. The 362 tests from December 21 are unchanged, and Ultra rules reached 141 with the six Boneh–Shoup crypto-misuse rules added on December 21.</figcaption></figure>
+
+<p><code>measure_facts.py</code> reported 141 Ultra rules (engine 61, extended 28, part3 46, crypto_bs 6), 19 multilingual rules, 160 in total, a 171-rule L1 set, and 1,529 collected tests. Counting rule IDs directly gives 0 overlaps across L1 171, Ultra 141, and multilingual 19, for 331 distinct rule definitions. That is six more than the 325 in the December 21 post.</p>
+<h2 id="how-to-re-run-this-tally"><span class="num">07</span>How to re-run this tally</h2>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">Copy</button></div><pre><code># Re-tally the seven full runs from raw JSON and re-label the 614 excluded findings
+python3 work/blog-1223/recompute_fpfn.py --lang en
+
+# The regression tests and rule counts run today
+cd work/nextsast
+python3 -m pytest tests/test_rule_false_positives.py tests/test_suppression.py -q
+python3 scripts/measure_facts.py --pretty
+</code></pre></div>
+<p>All sources stay on disk. Full-scan results live in <code>deliverables/security-scans/2026-12-17*/repos/*.json</code>, the before-and-after comparison in <code>deliverables/security-scans/2026-12-17/BEFORE_AFTER.md</code>, the label table in <code>TRIAGE</code> inside <code>deliverables/security-scans/run_org_scan.py</code>, and the 2,225-line history in <code>deliverables/security-scans/history/scan_history.jsonl</code>. All of them sit under the workspace root.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Previous post — My scanner flagged 22,562 findings in my own repos. I fixed the scanner first.: https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</li>
+<li>Korean edition of this article: https://changgi.archives.ai.kr/blog/posts/excluded-findings-relabeled.html</li>
+<li>NextSAST repository — https://github.com/changgi/nextsast</li>
+<li>Org scan summary — <code>deliverables/security-scans/2026-12-17/SUMMARY.md</code></li>
+<li>Before-and-after comparison — <code>deliverables/security-scans/2026-12-17/BEFORE_AFTER.md</code></li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#re-tallying-six-rescans-from-the-raw-json">Re-tallying six rescans from the raw JSON</a></li><li><a href="#without-a-label-table-neither-precision-nor-recall-exists">Without a label table, neither precision nor recall exists</a></li><li><a href="#the-same-614-findings-83-under-one-table-130-under-another">The same 614 findings: 83 under one table, 130 under another</a></li><li><a href="#what-changes-when-the-label-table-grows">What changes when the label table grows</a></li><li><a href="#what-the-171-rule-switch-and-484-self-findings-changed">What the 171-rule switch and 484 self-findings changed</a></li><li><a href="#todays-checks-362-regression-tests-and-141-ultra-rules">Today’s checks: 362 regression tests and 141 Ultra rules</a></li><li><a href="#how-to-re-run-this-tally">How to re-run this tally</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html&text=When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/fiu-offline-portal-fallback.html"><span>Previous</span><b>When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants</b></a><a class="next" href="../posts/three-store-extension-manifest.html"><span>Next</span><b>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

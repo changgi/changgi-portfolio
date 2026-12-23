@@ -109,7 +109,7 @@ The Pro tier unlocks custom regex rules (`/pattern/gi`, evaluated up to 200 rule
 
 ## Least privilege and 95 automated checks back the zero-byte claim
 
-For a security extension, `manifest.json` matters more than marketing copy. Zero-Leak AI Guard v1.1.0 requests only `["storage"]` under `permissions`. It never asks for `<all_urls>`, `tabs`, `webRequest`, `clipboardRead`, `activeTab`, `cookies`, or `history`.
+For a security extension, `manifest.json` matters more than marketing copy. Zero-Leak AI Guard v1.1.0 requests only `["storage"]` under `permissions`. It never asks for `<all_urls>`, `tabs`, `webRequest`, `clipboardRead`, `activeTab`, `cookies`, `history`, or `downloads` at all.
 
 Running `python3 tools/verify_manifest.py` today (December 22) returned **95 passed / 0 failed**. Beyond checking manifest keys, the script scans every JS, HTML, and CSS file under `src/` and `popup/` to verify zero occurrences of `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `eval`, or `new Function`, and confirms that `fetch` appears in exactly one internal helper inside `src/license.js`.
 
@@ -144,6 +144,6 @@ Sending an internal memo telling staff "do not paste secrets into AI" rarely sur
 
 **References**
 
-- [Zero-Leak AI Guard on Chrome Web Store (`kiabeiceafhgbcpaaajammnglaedepfb`)](https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb)
+- [Zero-Leak AI Guard on Chrome Web Store · kiabeiceafhgbcpaaajammnglaedepfb](https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb)
 - [Zero-Leak AI Guard Privacy Policy (v1.1.0)](https://changgi.archives.ai.kr/zero-leak/privacy.html)
 - [Chang-gi Song Portfolio — Security & Chrome Extensions](https://changgi.archives.ai.kr/)

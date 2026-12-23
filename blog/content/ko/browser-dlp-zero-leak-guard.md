@@ -58,7 +58,7 @@ brief:
 5. **카드번호**: Luhn 알고리즘(13~19자리)
 6. **휴대/일반전화**(`+82` 포함) · **이메일**
 7. **사업자등록번호**(가중치 `1,3,7,1,3,7,1,3,5` + 보정 체크섬) · **법인등록번호**(1,2 교차 체크섬)
-8. **API 키·토큰**: `sk-`, `sk-ant-`, `ghp_`, `github_pat_`, `AIza`, `AKIA`, `xox*-`, `glpat-`, `hf_`, `npm_`, JWT, PEM 개인키, `key=value` 문맥
+8. **API 키·토큰**: `sk-`, `sk-ant-`, `ghp_`, `github_pat_`, `AIza`, `AKIA`, `xox*-`, `glpat-`, `hf_`, `npm_`, JWT, PEM 개인키, `key=value` 문맥까지 잡는다
 9. **내부망 주소**: 사설 IPv4(`10/172.16-31/192.168/127`), 내부 URL, `*.internal|corp|lan|local`, UNC
 10. **사용자 지정 키워드**: Free 최대 3개, Pro 무제한
 
@@ -136,6 +136,6 @@ v1.1.0에서는 **Polar.sh**를 연동해 Pro 유료 플랜(월 US$4.99 / 평생
 
 **참고 자료**
 
-- [Zero-Leak AI Guard Chrome 웹 스토어 (`kiabeiceafhgbcpaaajammnglaedepfb`)](https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb)
+- [Zero-Leak AI Guard Chrome 웹 스토어 · kiabeiceafhgbcpaaajammnglaedepfb](https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb)
 - [Zero-Leak AI Guard 개인정보처리방침 (v1.1.0)](https://changgi.archives.ai.kr/zero-leak/privacy.html)
 - [송창기 포트폴리오 — 보안·크롬 확장 4종 아카이브](https://changgi.archives.ai.kr/)

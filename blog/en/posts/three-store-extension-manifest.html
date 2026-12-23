@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox? — Records & Reasoning</title>
+<meta name="description" content="After Chrome&#x27;s 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/three-store-extension-manifest.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?">
+<meta property="og:description" content="After Chrome&#x27;s 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/ext-three-stores-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?">
+<meta name="twitter:description" content="After Chrome&#x27;s 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/ext-three-stores-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?", "description": "After Chrome's 2/2 publishing limit blocked a third listing, the remaining two extensions went to Microsoft Edge and Firefox AMO. One source, 4 to 7 Firefox manifest keys changed, two sidePanel calls moved to sidebarAction, and 975 automated checks passed with 0 failures. The five-day console trail became a 74-page book.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html", "image": "https://changgi.archives.ai.kr/blog/og/ext-three-stores-en.png", "keywords": "Chrome Extension, Manifest V3, Edge Add-ons, Firefox AMO, Field-to-Product", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/three-store-extension-manifest.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?</h1>
+      <p class="article__dek">Shipping one extension to three stores is not the same code uploaded three times. Here is what had to change in the manifest, and how 416 checks pinned that promise down.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 23, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Chrome Extension</span><span class="tagline">Manifest V3</span><span class="tagline">Edge Add-ons</span><span class="tagline">Firefox AMO</span><span class="tagline">Field-to-Product</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">When Chrome&#x27;s 2/2 limit blocks you, what changes in the manifest to ship the same extension to Edge and Firefox?</p>
+      <p class="brief__ans">Change 4 to 7 manifest keys for the Firefox copy and move 2 sidePanel calls to sidebarAction. All 4 extensions sit on three stores; 416 manifest checks and 250 E2E checks passed with 0 failures.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers shipping one extension to Chrome, Edge, and Firefox</li><li>Engineers minimizing Manifest V3 permissions and CSP for review</li><li>Practitioners turning a review trail into docs or a book</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#when-chromes-22-limit-blocked-us-the-other-two-went-to-edge-and-firefox"><span class="n">01</span><span>When Chrome’s 2/2 limit blocked us, the other two went to Edge and Firefox</span></a></li><li><a href="#from-one-source-the-firefox-copy-changes-4-keys-or-7-with-a-side-panel"><span class="n">02</span><span>From one source, the Firefox copy changes 4 keys, or 7 with a side panel</span></a></li><li><a href="#edge-takes-the-chrome-zip-as-is-the-blockers-are-a-short-name-and-a-url-scheme"><span class="n">03</span><span>Edge takes the Chrome zip as is; the blockers are a short name and a URL scheme</span></a></li><li><a href="#the-416-manifest-checks-guard-the-permission-and-network-boundary"><span class="n">04</span><span>The 416 manifest checks guard the permission and network boundary</span></a></li><li><a href="#309-unit-tests-and-250-e2e-checks-make-975-checks-with-0-failures"><span class="n">05</span><span>309 unit tests and 250 E2E checks make 975 checks with 0 failures</span></a></li><li><a href="#five-days-of-console-screens-became-a-74-page-book-and-a-59-page-manual"><span class="n">06</span><span>Five days of console screens became a 74-page book and a 59-page manual</span></a></li><li><a href="#commands-to-check-it-yourself"><span class="n">07</span><span>Commands to check it yourself</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 2/2 limit, three stores</li><li>L2 — 9 Firefox differences</li><li>L3 — 416 checks, 74-page book</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 15 I paid $5 to register a Chrome developer account. A week later, on the morning of December 22, four extensions were on three stores: two published on Chrome, and two waiting for review on Edge and Firefox.</p>
+<p>On the evening of December 20 I tried to submit a third extension to Chrome. The dashboard showed a 2/2 limit. I asked for an increase and got a denial for failing the account age and activity requirements. The remaining two extensions had to leave Chrome.</p>
+<p>What changes in the manifest when the same source goes to Edge and Firefox? Here are the keys I actually changed, and the 416 checks that confirmed the permission promise still held.</p>
+<h2 id="when-chromes-22-limit-blocked-us-the-other-two-went-to-edge-and-firefox"><span class="num">01</span>When Chrome&rsquo;s 2/2 limit blocked us, the other two went to Edge and Firefox</h2>
+<p>The five-day sequence fits in one table. Pressing the buttons took a day; the rest was waiting for reviews.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Time (KST)</th>
+<th>What happened</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec 15</td>
+<td>Chrome developer registration (US$5); Zero-Leak v1.0.0 submitted</td>
+<td>Published</td>
+</tr>
+<tr>
+<td>Dec 19 <span class="nw">07:22</span></td>
+<td>Korea Archive 43 v1.1.0 rejected for keyword spam; resubmitted <span class="nw">17:10</span></td>
+<td>Published Dec 20 <span class="nw">11:13</span></td>
+</tr>
+<tr>
+<td>Dec 20 <span class="nw">16:39</span></td>
+<td>Microsoft Edge Partner Center registration</td>
+<td>Authorized</td>
+</tr>
+<tr>
+<td>Dec 20 <span class="nw">16:58</span> / <span class="nw">17:14</span></td>
+<td>Edge: NextSAST PR Guard and Public Style &amp; Humanizer submitted</td>
+<td>Both In review</td>
+</tr>
+<tr>
+<td>Dec 20 <span class="nw">17:15</span></td>
+<td>Chrome limit 2/2 confirmed; increase requested</td>
+<td>Denied (age and activity requirements)</td>
+</tr>
+<tr>
+<td>Dec 22 <span class="nw">09:27</span> / <span class="nw">09:39</span></td>
+<td>Firefox CAPTCHA cleared; Mozilla account created; TOTP 2FA</td>
+<td>8 backup codes</td>
+</tr>
+<tr>
+<td>Dec 22 <span class="nw">09:42</span> / <span class="nw">09:44</span></td>
+<td>Firefox AMO: NextSAST PR Guard and Public Style &amp; Humanizer submitted</td>
+<td>Both awaiting review</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The store split landed like this. Chrome shows Zero-Leak AI Guard v1.1.0 and Korea Archive 43 v1.1.0 as published. The other two extensions are in review on Edge and Firefox AMO. The same two packages passed both stores&rsquo; intake on the same day.</p>
+<p>Chrome&rsquo;s limit applies per publisher account to the number of published items. The denial message cited unmet account age and activity requirements, and the next request is set for January 5, 2027. With that door closed, the alternative was two other browser stores.</p>
+<p>Chrome also rejected one submission. On December 19 at <span class="nw">07:22</span>, Korea Archive 43 v1.1.0 was refused for <code>keyword spam</code>. The description listed search terms. I rewrote it as a category summary and resubmitted at <span class="nw">17:10</span>, and it was published the next day at <span class="nw">11:13</span>. Left as it was, it would still be pending.</p>
+<p>Three review results are still pending: Edge on December 30, Firefox AMO on December 23, and the Chrome limit increase on January 5, 2027. None of those results is confirmed yet.</p>
+<h2 id="from-one-source-the-firefox-copy-changes-4-keys-or-7-with-a-side-panel"><span class="num">02</span>From one source, the Firefox copy changes 4 keys, or 7 with a side panel</h2>
+<p>All three browsers accept Manifest V3. Keep one source tree and change a few keys in the Firefox copy to build a second zip. Chrome and Edge take the same zip.</p>
+<p>This is the actual comparison between the Chrome manifest and the Firefox manifest for the two extensions.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Chrome / Edge</th>
+<th>Firefox copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>background</code></td>
+<td><code>service_worker: src/background.js</code></td>
+<td><code>scripts: [src/background.js]</code></td>
+</tr>
+<tr>
+<td><code>browser_specific_settings</code></td>
+<td>absent</td>
+<td><code>gecko.id</code>, <code>strict_min_version 140.0</code>, <code>data_collection_permissions {required: [none]}</code></td>
+</tr>
+<tr>
+<td><code>minimum_chrome_version</code></td>
+<td><code>116</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>offline_enabled</code></td>
+<td><code>true</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>side_panel</code> → <code>sidebar_action</code></td>
+<td>panel path</td>
+<td>sidebar path (Humanizer only)</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td>includes <code>sidePanel</code></td>
+<td>drops <code>sidePanel</code> (Humanizer only)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>For NextSAST PR Guard, only the first four rows changed. Its source files match the Chrome copy byte for byte; the single difference is <code>manifest.json</code>. Public Style &amp; Humanizer uses a side panel, so three more manifest keys changed (7 in total), and two files, <code>background.js</code> and <code>popup.js</code>, moved their <code>chrome.sidePanel.open(...)</code> call to <code>browser.sidebarAction.open()</code>. No other source file differs.</p>
+<p><code>data_collection_permissions</code> has been mandatory for new AMO submissions since November 3, 2025. An extension that collects nothing declares <code>{"required": ["none"]}</code>. Without that key the upload stops at the validation step.</p>
+<p>Both Firefox zips were checked with <code>addons-linter</code> first. They returned 0 errors with 9 and 11 warnings. Most warnings are <code>UNSAFE_VAR_ASSIGNMENT</code> flagging <code>innerHTML</code> assignment, and one per package notes that the Android key is not declared yet. Warnings do not block submission, so both went forward.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/ext-crossbrowser-en-1223.png" alt="Terminal output: manifest differences between the Chrome and Firefox copies, plus addons-linter results. background service_worker becomes scripts, browser_specific_settings.gecko.id and strict_min_version 140.0 and data_collection_permissions required none are added, minimum_chrome_version and offline_enabled are removed. Humanizer also switches side_panel to sidebar_action, drops the sidePanel permission, and changes 2 JS files. addons-linter: NextSAST errors 0 warnings 9, Humanizer errors 0 warnings 11." width="820" height="429" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The actual manifest diff and the addons-linter summary for the Firefox submissions. NextSAST changes manifest.json only; Humanizer also changes two JS files.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="Diagram: one source tree reaching three stores. Chrome takes Manifest V3 as is; Edge takes the same zip; Firefox uses 4 to 7 changed manifest keys and two side-panel call changes. Chrome has 2 of 2 published, Edge has 2 in review, Firefox AMO has 2 awaiting review.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">One source, three stores — only the manifest and the side-panel call change</text>
+
+  <rect x="26" y="70" width="250" height="240" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="44" y="98" font-size="13" font-weight="700" fill="#0f172a">One extension source</text>
+  <text x="44" y="126" font-size="11.5" fill="#475569">manifest.json · _locales</text>
+  <text x="44" y="148" font-size="11.5" fill="#475569">src/ · popup/ · icons/</text>
+  <text x="44" y="170" font-size="11.5" fill="#475569">privacy.html</text>
+  <rect x="44" y="192" width="214" height="94" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="58" y="218" font-size="11" font-weight="700" fill="#334155">Three check layers</text>
+  <text x="58" y="240" font-size="11" fill="#475569">manifest audit 416</text>
+  <text x="58" y="260" font-size="11" fill="#475569">unit 309 · E2E 250</text>
+  <text x="58" y="280" font-size="10.5" fill="#64748b">975 checks, 0 failures</text>
+
+  <rect x="330" y="58" width="270" height="92" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="346" y="82" font-size="12.5" font-weight="700" fill="#1e40af">Chrome Web Store · 2/2</text>
+  <text x="346" y="104" font-size="11" fill="#334155">MV3 as is · 2 published</text>
+  <text x="346" y="124" font-size="11" fill="#334155">Zero-Leak 1.1.0 · KA43 1.1.0</text>
+  <text x="346" y="142" font-size="10.5" fill="#64748b">increase denied · reapply 2027-01-05</text>
+
+  <rect x="330" y="164" width="270" height="92" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="346" y="188" font-size="12.5" font-weight="700" fill="#065f46">Microsoft Edge Add-ons</text>
+  <text x="346" y="210" font-size="11" fill="#334155">Same Chrome zip · 2 In review</text>
+  <text x="346" y="230" font-size="11" fill="#334155">NextSAST PR Guard · Humanizer</text>
+  <text x="346" y="248" font-size="10.5" fill="#64748b">short_name 17-char warning · URL scheme fix</text>
+
+  <rect x="330" y="270" width="270" height="92" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="346" y="294" font-size="12.5" font-weight="700" fill="#9a3412">Firefox Add-ons (AMO)</text>
+  <text x="346" y="316" font-size="11" fill="#334155">4 to 7 keys changed · 2 awaiting review</text>
+  <text x="346" y="336" font-size="11" fill="#334155">addons-linter errors 0 (warnings 9, 11)</text>
+  <text x="346" y="354" font-size="10.5" fill="#64748b">sidePanel removed · sidebar_action added</text>
+
+  <text x="290" y="110" font-size="16" fill="#94a3b8">→</text>
+  <text x="290" y="216" font-size="16" fill="#94a3b8">→</text>
+  <text x="290" y="322" font-size="16" fill="#94a3b8">→</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. One source to three stores. Chrome and Edge share the same zip; Firefox swaps the manifest keys and the side-panel call.</figcaption></figure>
+
+<h2 id="edge-takes-the-chrome-zip-as-is-the-blockers-are-a-short-name-and-a-url-scheme"><span class="num">03</span>Edge takes the Chrome zip as is; the blockers are a short name and a URL scheme</h2>
+<p>The packages uploaded to Edge Partner Center were identical to the Chrome zips. Both passed package validation as Verified 1.0.0, with no file changed. Two things still tripped on the registration form.</p>
+<p>First, the <code>short_name</code> &ldquo;NextSAST PR Guard&rdquo; is 17 characters against Edge&rsquo;s 12-character limit. It did not block submission; a warning appeared and the package was accepted. If review objects, trimming <code>short_name</code> and re-uploading is enough.</p>
+<p>Second, the description contained <code>https://github.com/*</code>, which Edge&rsquo;s URL check rejected as broken or invalid. Removing only the scheme to <code>github.com/*</code> in both language descriptions cleared it. The same sentence passed Chrome and failed Edge.</p>
+<p>Partner Center asks for seven steps: Packages, Availability, Properties, Privacy, Store listings, Certification test notes, and Publish. The slow one was the certification notes. The &ldquo;does the tester need credentials or accounts&rdquo; choice must be answered Yes before the notes field becomes editable. One checkbox on the form decides whether the field accepts input at all.</p>
+<h2 id="the-416-manifest-checks-guard-the-permission-and-network-boundary"><span class="num">04</span>The 416 manifest checks guard the permission and network boundary</h2>
+<p>An extension&rsquo;s promise lives in its manifest, not in its code. Which permissions it requests, which domains it can touch, and whether it loads remote code all sit in that one file. That is why each extension ships a <code>tools/verify_manifest.py</code> and reruns it before every upload.</p>
+<p>Run today on all four extensions, the output fits in four lines: Zero-Leak AI Guard 95 checks, Korea Archive 43 130, NextSAST GitHub PR Guard 67, and Public Style &amp; Humanizer 124. Each finished with 0 failures, for 416 in total.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/ext-audit-en-1223.png" alt="Terminal output: the December 23 run of verify_manifest.py across four extensions. Zero-Leak AI Guard v1.1.0 95 pass 0 fail permissions storage host 5 hosts, Korea Archive 43 v1.1.0 130 pass 0 fail permissions contextMenus sidePanel storage host api.polar.sh, NextSAST GitHub PR Guard v1.0.0 67 pass 0 fail permissions storage host github.com, Public Style Humanizer v1.0.0 124 pass 0 fail permissions contextMenus sidePanel storage host none. TOTAL 416 checks, 0 failures." width="820" height="240" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The manifest audit rerun across the four extensions. Each line gives the permission list, the host scope, and the pass count.</figcaption></figure>
+
+<p>The audit covers nine groups: Manifest V3 and required keys, version format, the minimal <code>permissions</code> list, exact <code>host_permissions</code>, content-script matches staying inside the host permissions, signs of remote code (<code>eval</code>, <code>new Function</code>, CDN imports, external scripts), CSP <code>script-src 'self'</code>, real pixel sizes of four icons, <code>_locales</code> message keys, and network calls inside the package.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code># Permission line for each extension (from today's verify_manifest.py output)
+Zero-Leak AI Guard v1.1.0      permissions=[storage] · host=5 hosts
+Korea Archive 43 v1.1.0        permissions=[contextMenus, sidePanel, storage] · host=api.polar.sh
+NextSAST GitHub PR Guard v1.0  permissions=[storage] · host=github.com
+Public Style &amp; Humanizer v1.0  permissions=[contextMenus, sidePanel, storage] · host=none
+</code></pre></div>
+<p>Outbound network calls in Zero-Leak AI Guard and Korea Archive 43 are confined to one file, <code>src/license.js</code>, and allowed only for three prefixes: the Polar.sh license API and two checkout hosts. Public Style &amp; Humanizer has no host permissions at all. &ldquo;Fewer host permissions shorten review&rdquo; is a nice claim, and it holds only while a checker keeps confirming &ldquo;0 host permissions&rdquo; on every package.</p>
+<p>The audit ran before each store submission and returns the same 416 checks today.</p>
+<h2 id="309-unit-tests-and-250-e2e-checks-make-975-checks-with-0-failures"><span class="num">05</span>309 unit tests and 250 E2E checks make 975 checks with 0 failures</h2>
+<p>A manifest audit alone does not show that an extension works. Each extension also has unit tests and an E2E run that loads the real extension in Chromium.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th style="text-align: right;">Manifest audit</th>
+<th style="text-align: right;">Unit</th>
+<th style="text-align: right;">E2E</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero-Leak AI Guard 1.1.0</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr>
+<td>Korea Archive 43 1.1.0</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">305</td>
+</tr>
+<tr>
+<td>NextSAST PR Guard 1.0.0</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">221</td>
+</tr>
+<tr>
+<td>Public Style &amp; Humanizer 1.0.0</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">203</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>416</strong></td>
+<td style="text-align: right;"><strong>309</strong></td>
+<td style="text-align: right;"><strong>250</strong></td>
+<td style="text-align: right;"><strong>975</strong></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Unit counts combine three Node suites and one QuickJS runner for the NextSAST extension. Today I re-ran the NextSAST unit suite directly and confirmed 102 of 102, and the 416 manifest checks are also today&rsquo;s output. The 250 E2E checks come from each extension&rsquo;s <code>tests/e2e/e2e-report.json</code> from December 19 and 20. E2E loads the extension into real Chromium and exercises service-worker startup, banner rendering, replacement, and restore.</p>
+<p>The rule that no package is uploaded if any of the 975 checks fails is not stored in one file. Each extension runs its own suite, and the only shared convention is a narrow reading of what &ldquo;0 failures&rdquo; means.</p>
+<p>The blind spots deserve a line too. The manifest audit reads static facts such as permissions and network scope. E2E loads real Chromium, but the ChatGPT and Claude pages behind a login are replaced with same-structure mock pages. For Zero-Leak, the logged-out Gemini page (<code>gemini.google.com</code>) accepted a national ID and showed the banner and pseudonym swap directly. I could not run the Firefox extensions in a real Firefox browser because this environment has no Firefox binary.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: the 975 checks across four extensions. Zero-Leak 95 manifest, 116 unit, 35 E2E; Korea Archive 43 130, 70, 105; NextSAST GitHub PR Guard 67, 102, 52; Public Style Humanizer 124, 21, 58. Totals: manifest 416, unit 309, E2E 250, 975 checks, 0 failures.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="34" font-size="15" font-weight="700" fill="#0f172a">Four extensions, 975 checks — manifest 416 · unit 309 · E2E 250</text>
+
+  <text x="26" y="70" font-size="11" font-weight="700" fill="#64748b">Extension</text>
+  <text x="330" y="70" font-size="11" font-weight="700" fill="#64748b">Manifest audit</text>
+  <text x="500" y="70" font-size="11" font-weight="700" fill="#64748b">Unit</text>
+  <text x="640" y="70" font-size="11" font-weight="700" fill="#64748b">E2E</text>
+  <text x="740" y="70" font-size="11" font-weight="700" fill="#64748b">Total</text>
+
+  <rect x="26" y="82" width="848" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="38" y="109" font-size="12" font-weight="700" fill="#0f172a">Zero-Leak AI Guard 1.1.0</text>
+  <rect x="330" y="94" width="57" height="20" rx="4" fill="#93c5fd"/><text x="392" y="109" font-size="11" fill="#334155">95</text>
+  <rect x="500" y="94" width="70" height="20" rx="4" fill="#6ee7b7"/><text x="575" y="109" font-size="11" fill="#334155">116</text>
+  <rect x="640" y="94" width="21" height="20" rx="4" fill="#fdba74"/><text x="666" y="109" font-size="11" fill="#334155">35 · 246</text>
+
+  <rect x="26" y="132" width="848" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="38" y="159" font-size="12" font-weight="700" fill="#0f172a">Korea Archive 43 1.1.0</text>
+  <rect x="330" y="144" width="78" height="20" rx="4" fill="#93c5fd"/><text x="413" y="159" font-size="11" fill="#334155">130</text>
+  <rect x="500" y="144" width="42" height="20" rx="4" fill="#6ee7b7"/><text x="547" y="159" font-size="11" fill="#334155">70</text>
+  <rect x="640" y="144" width="63" height="20" rx="4" fill="#fdba74"/><text x="708" y="159" font-size="11" fill="#334155">105 · 305</text>
+
+  <rect x="26" y="182" width="848" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="38" y="209" font-size="12" font-weight="700" fill="#0f172a">NextSAST GitHub PR Guard 1.0.0</text>
+  <rect x="330" y="194" width="40" height="20" rx="4" fill="#93c5fd"/><text x="375" y="209" font-size="11" fill="#334155">67</text>
+  <rect x="500" y="194" width="61" height="20" rx="4" fill="#6ee7b7"/><text x="566" y="209" font-size="11" fill="#334155">102</text>
+  <rect x="640" y="194" width="31" height="20" rx="4" fill="#fdba74"/><text x="676" y="209" font-size="11" fill="#334155">52 · 221</text>
+
+  <rect x="26" y="232" width="848" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="38" y="259" font-size="12" font-weight="700" fill="#0f172a">Public Style &amp; Humanizer 1.0.0</text>
+  <rect x="330" y="244" width="74" height="20" rx="4" fill="#93c5fd"/><text x="409" y="259" font-size="11" fill="#334155">124</text>
+  <rect x="500" y="244" width="13" height="20" rx="4" fill="#6ee7b7"/><text x="518" y="259" font-size="11" fill="#334155">21</text>
+  <rect x="640" y="244" width="35" height="20" rx="4" fill="#fdba74"/><text x="680" y="259" font-size="11" fill="#334155">58 · 203</text>
+
+  <rect x="26" y="292" width="848" height="48" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="38" y="321" font-size="12.5" font-weight="700" fill="#065f46">Total: manifest 416 · unit 309 · E2E 250 = 975 checks · 0 failures</text>
+  <text x="570" y="321" font-size="11" fill="#065f46">Firefox addons-linter: 0 errors (9 · 11 warnings)</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. The 975 checks across four extensions. All 416 manifest checks were rerun today.</figcaption></figure>
+
+<h2 id="five-days-of-console-screens-became-a-74-page-book-and-a-59-page-manual"><span class="num">06</span>Five days of console screens became a 74-page book and a 59-page manual</h2>
+<p>The work was captured along the way: 51 console screenshots, 20 from Chrome, 12 from Edge, and 19 from Firefox. Eleven of them showed personal contact details and were masked with grey boxes for the published copy. For the English edition, 20 screens were recaptured in English UI.</p>
+<p>Those 51 screens and the procedures became one book and one free manual.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Format</th>
+<th>Pages</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Korean interior</td>
+<td>A5 148×210 mm</td>
+<td>74</td>
+<td>TOC 55/55 · overlap 0 · overflow 0</td>
+</tr>
+<tr>
+<td>English interior</td>
+<td>6×9 in 152.4×228.6 mm</td>
+<td>71</td>
+<td>TOC 55/55 · Hangul 0</td>
+</tr>
+<tr>
+<td>Korean manual</td>
+<td>A5</td>
+<td>59</td>
+<td>TOC 52/52</td>
+</tr>
+<tr>
+<td>English manual</td>
+<td>6×9 in</td>
+<td>58</td>
+<td>TOC 53/53 · Hangul 0</td>
+</tr>
+<tr>
+<td>Korean and English EPUB</td>
+<td>EPUB 3.0 · 20 XHTML docs</td>
+<td>—</td>
+<td>epubcheck 5.4.0: 0 errors, 0 warnings</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-23/ext-book-en-1223.png" alt="Terminal output: verification of the book and manual. book_ko 74p A5 148x210mm TOC 55/55 overlap 0 overflow 0, book_en 71p 6x9 152.4x228.6mm TOC 55/55 Hangul 0, manual_ko 59p TOC 52/52, manual_en 58p Hangul 0, epubcheck 5.4.0 0 errors 0 warnings, screenshots 51 masked 11, English UI recaptures 20." width="820" height="177" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 5. Book and manual verification: TOC page numbers 55/55, zero text-box overlap, zero Hangul in the English edition.</figcaption></figure>
+
+<p>The book is published in Korean and English editions; the English title is <em>Ship Your Extension to Chrome, Edge &amp; Firefox</em>. Bukkke and Amazon KDP uploads have not started; the files and their verification are finished. One check remains undone: this environment has no Firefox binary, so the Firefox extensions were never loaded in a real Firefox browser. The book says so on its limitations page.</p>
+<h2 id="commands-to-check-it-yourself"><span class="num">07</span>Commands to check it yourself</h2>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">Copy</button></div><pre><code># Manifest, permission and CSP audit across four extensions (the 416 checks rerun today)
+for d in zero-leak korea-archive-43 nextsast-pr-guard public-style-humanizer; do
+  (cd deliverables/chrome-extension-$d &amp;&amp; python3 tools/verify_manifest.py | tail -1)
+done
+
+# The Firefox manifest difference
+diff chrome-extension-nextsast-pr-guard/manifest.json \
+     firefox-addons-20261220/nextsast-pr-guard-firefox/manifest.json
+
+# Book and manual verification
+python3 deliverables/extension-store-manual-book-20261222/scripts/verify.py
+</code></pre></div>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Chrome Web Store — Zero-Leak AI Guard: https://chromewebstore.google.com/detail/kiabeiceafhgbcpaaajammnglaedepfb</li>
+<li>Chrome Web Store — Korea Archive 43: https://chromewebstore.google.com/detail/nddokpjpcjcahbnoolmkbefdkfploldk</li>
+<li>Book and manual verification record — <code>deliverables/extension-store-manual-book-20261222/reports/verify.json</code></li>
+<li>Edge and Firefox submission notes — <code>deliverables/edge-firefox-store-submission-20261220/STATUS.md</code></li>
+<li>Firefox copies — <code>deliverables/firefox-addons-20261220/</code></li>
+<li>Korean edition of this article: https://changgi.archives.ai.kr/blog/posts/three-store-extension-manifest.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#when-chromes-22-limit-blocked-us-the-other-two-went-to-edge-and-firefox">When Chrome’s 2/2 limit blocked us, the other two went to Edge and Firefox</a></li><li><a href="#from-one-source-the-firefox-copy-changes-4-keys-or-7-with-a-side-panel">From one source, the Firefox copy changes 4 keys, or 7 with a side panel</a></li><li><a href="#edge-takes-the-chrome-zip-as-is-the-blockers-are-a-short-name-and-a-url-scheme">Edge takes the Chrome zip as is; the blockers are a short name and a URL scheme</a></li><li><a href="#the-416-manifest-checks-guard-the-permission-and-network-boundary">The 416 manifest checks guard the permission and network boundary</a></li><li><a href="#309-unit-tests-and-250-e2e-checks-make-975-checks-with-0-failures">309 unit tests and 250 E2E checks make 975 checks with 0 failures</a></li><li><a href="#five-days-of-console-screens-became-a-74-page-book-and-a-59-page-manual">Five days of console screens became a 74-page book and a 59-page manual</a></li><li><a href="#commands-to-check-it-yourself">Commands to check it yourself</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/three-store-extension-manifest.html&text=Chrome Stopped at Its 2/2 Limit. What Changes in the Manifest to Ship to Edge and Firefox?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/excluded-findings-relabeled.html"><span>Previous</span><b>When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

@@ -138,7 +138,7 @@ brief:
 
 **참고 자료**
 
-- [FIU 생성형 AI 특강 강의 포털 (`kofiu.archives.ai.kr`)](https://kofiu.archives.ai.kr/)
-- [kofiu-harness 오픈소스 저장소 (`changgi/kofiu-harness`)](https://github.com/changgi/kofiu-harness)
-- [강의 Q&A 실시간 웹 보드 (`qna.archives.ai.kr`)](https://qna.archives.ai.kr/)
+- [FIU 생성형 AI 특강 강의 포털 · kofiu.archives.ai.kr](https://kofiu.archives.ai.kr/)
+- [kofiu-harness 오픈소스 저장소 · changgi/kofiu-harness](https://github.com/changgi/kofiu-harness)
+- [강의 Q&A 실시간 웹 보드 · qna.archives.ai.kr](https://qna.archives.ai.kr/)
 - [송창기 포트폴리오 — FIU 특강 및 기록관리 아카이브](https://changgi.archives.ai.kr/)
