@@ -8,7 +8,7 @@
   var STAMP = '20261215';
   var SITE = 'https://changgi.archives.ai.kr/';
   var MAIL = 'warpies@gmail.com';
-  var PDF_SRC = 'assets/송창기_이력서_20261215.pdf';
+  var PDF_SRC = 'assets/송창기_이력서_20261225.pdf';
 
   function isEn() {
     return document.documentElement.getAttribute('data-lang') === 'en';
@@ -354,8 +354,8 @@
           files.push({
             name: names[4],
             data: u8((en
-              ? 'The one-page A4 résumé is at ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261215.pdf') + '\r\n'
-              : 'A4 1쪽 이력서: ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261215.pdf') + '\r\n'))
+              ? 'The one-page A4 résumé is at ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261225.pdf') + '\r\n'
+              : 'A4 1쪽 이력서: ' + SITE + 'assets/' + encodeURIComponent('송창기_이력서_20261225.pdf') + '\r\n'))
           });
         }
         files.push({ name: names[5], data: u8('\ufeff' + briefsText(lang)) });

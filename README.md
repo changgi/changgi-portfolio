@@ -78,6 +78,13 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-25 — 사이트 이력서 12.25판 재빌드 — 쉽패스트 P1~P6·MCP 레지스트리 3종·음저협 270곡 키트·전화 회화 코치·harness.archives.ai.kr 반영 (2026-12-25)
+
+- **이력서·경력기술서 12.25판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·7쪽, 영문 1쪽·7쪽, `.doc` 2종을 다시 만들었습니다(빌더 자기검사 네 벌 문제 0). 두 문서 날짜를 2026.12.25로 바꾸고, 일치하는 수치는 전시장 228점 · AI 자격·수료 3,584건 · 저서 13종 20권 2,102쪽 그대로입니다.
+- **새로 반영한 12.24~25 성과** — 쉽패스트 AI SaaS 스타터 P1~P6(공개 저장소 `shipfast-ai` · Vercel 라이브 · RLS 8테이블·정책 21 · Polar 3상품 서명 웹훅 · Vitest 203/203 · NextSAST 6→0) · 기록관리 MCP 3종 공식 MCP 레지스트리 게시(`korea-archive-mcp@1.0.0`·`archive-bm-tools@1.0.0`·`archive-tools@1.3.1` active) · 음저협 270곡 제출 키트(봉인 270/270 · 2027-01-04 시행) · 「전화 회화 코치」 미니앱 스토어 첫 게시(Education) · `harness.archives.ai.kr` · `korea-archive-mcp` #544/#554 종결.
+- **바뀐 자리** — 1쪽 이력서 「공개 작업」·경력기술서 5항의 공개 작업 문단, 경력기술서 13항 「지금 만드는 것 — 공개 작업 228점 전수 검증 · 12.24~25 추가분」에 `shipfast-ai`·`12.24~25` 두 줄 추가. `index.html` 이력서·경력기술서 카드 6장의 링크와 설명, `architecture.html`·`assets/portfolio-package.js`의 이력서 PDF 주소도 20261225판으로 맞췄습니다. 옛 주소(20261223 등)는 같은 최신판의 바이트 동일 사본으로 남습니다.
+- **검증** — `python3 scripts/verify_doc_sync.py --gate` **어긋남 0** · `python3 scripts/gate_selftest.py` **4/4** · `python3 scripts/copy_gate.py --check` **14장 실패 0**(PDF 4종 포함 — 보고서 `tools/copy-gate/copy-gate.json`) · 배포 후 `https://changgi.archives.ai.kr/assets/송창기_이력서_20261225.pdf` HTTP 200.
+
 ## 12-24 — 활동 보고 타임라인 페이지 개설 · 날짜별 업무보고 PDF 59건 · 보도자료 공개 링크 (2026-12-24)
 
 - **새 페이지 `/report.html`** — korea.kr 「정부 업무보고」 형식을 본떠, 날짜 카드(12.23 수요일) + 활동 영역별 목록 + 하단 날짜 레일로 넘겨 보는 **활동 보고 타임라인**. 2026-12-01~12-23 가운데 **16날짜·59항목**. 항목마다 「업무보고」 PDF 내려받기·바로보기와 「보도자료」 공개 링크(기술블로그·LinkedIn·YouTube·GitHub·Amazon·AiM 차트 등 39개 주소)를 둡니다. ← → 키·하단 레일·옆으로 쓸기, 주소 해시 `#d-2026-12-23` 공유, KO/EN 전환, 다크/라이트.
