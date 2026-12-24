@@ -23,14 +23,14 @@
       "max": 17.5,
       "findings": 8,
       "s1": [],
-      "chars": 611573
+      "chars": 616637
     },
     {
       "path": "gallery.html",
       "slop": 2.2,
       "grade": "A+",
       "p90": 0.7,
-      "max": 9.8,
+      "max": 10.2,
       "findings": 2,
       "s1": [],
       "chars": 7291
@@ -90,7 +90,7 @@
       "slop": 1.4,
       "grade": "A+",
       "p90": 1.2,
-      "max": 4.1,
+      "max": 4.3,
       "findings": 2,
       "s1": [],
       "chars": 13497
