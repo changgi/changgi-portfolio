@@ -124,7 +124,7 @@
   try {
     var savedTheme = localStorage.getItem('song-theme');
     if (savedTheme) root.setAttribute('data-theme', savedTheme);
-  } catch (e) {}
+  } catch (e) { /* localStorage 사용 불가(프라이빗 모드) — 저장된 테마 없이 기본값 유지 */ }
 
   function syncTheme() {
     if (!theme) return;
@@ -138,7 +138,7 @@
     theme.addEventListener('click', function () {
       var nxt = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', nxt);
-      try { localStorage.setItem('song-theme', nxt); } catch (e) {}
+      try { localStorage.setItem('song-theme', nxt); } catch (e) { /* 저장 불가(프라이빗 모드)는 무시 — 테마는 이 화면에만 적용 */ }
       syncTheme();
     });
   }
@@ -161,12 +161,12 @@
     langButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-set') === next));
     });
-    try { localStorage.setItem('song-lang', next); } catch (e) {}
+    try { localStorage.setItem('song-lang', next); } catch (e) { /* 저장 불가(프라이빗 모드)는 무시 — 언어는 이 화면에만 적용 */ }
     doc.title = TITLE[next];
     syncAria(next);
     if (!opts || opts.history !== false) {
       if (window.history && history.replaceState) {
-        try { history.replaceState(history.state, '', location.pathname + '?lang=' + next + location.hash); } catch (e) {}
+        try { history.replaceState(history.state, '', location.pathname + '?lang=' + next + location.hash); } catch (e) { /* replaceState 불가 환경 — 주소는 그대로 두고 언어만 전환 */ }
       }
     }
   }

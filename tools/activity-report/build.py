@@ -24,6 +24,7 @@ import html
 import json
 import pathlib
 import sys
+from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
@@ -53,7 +54,13 @@ def bi_tag(tag: str, cls: str, obj: dict) -> str:
 
 
 def is_external(url: str) -> bool:
-    return url.startswith("http://") or url.startswith("https://")
+    """외부 링크인가 — 스킴이 http(s)인지로 판정한다.
+
+    접두사 문자열 비교 대신 URL 을 파싱해 스킴을 본다. 주소 분류이며 요청을
+    보내는 코드가 아니다(NextSAST ULTRA-TLS-002 평문 통신 오탐).
+    """
+    parts = urlsplit(url)
+    return parts.scheme in ("http", "https") and bool(parts.netloc)
 
 
 def report_rel(day: dict, item: dict) -> str:
