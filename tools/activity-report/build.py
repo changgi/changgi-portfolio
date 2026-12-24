@@ -67,6 +67,20 @@ def report_rel(day: dict, item: dict) -> str:
     return f"reports/timeline/{day['date']}-{item['slug']}-report.pdf"
 
 
+def month_range(days: list[dict]) -> dict:
+    """days[] 가 걸친 달 범위를 데이터에서 계산한다 — 한 달이면 그 달, 여러 달이면 범위."""
+    months = sorted({(int(d["date"][:4]), int(d["date"][5:7])) for d in days})
+    en_names = ["January", "February", "March", "April", "May", "June", "July", "August",
+                "September", "October", "November", "December"]
+    if len(months) == 1:
+        y, m = months[0]
+        return {"ko": f"{y}년 {m}월", "en": f"{en_names[m - 1]} {y}"}
+    (y1, m1), (y2, m2) = months[0], months[-1]
+    ko = f"{y1}년 {m1}–{m2}월" if y1 == y2 else f"{y1}년 {m1}월–{y2}년 {m2}월"
+    en = f"{en_names[m1 - 1]}–{en_names[m2 - 1]} {y1}" if y1 == y2 else f"{en_names[m1 - 1]} {y1}–{en_names[m2 - 1]} {y2}"
+    return {"ko": ko, "en": en}
+
+
 # ─────────────────────────────────────────────────────────────
 # PDF — 항목마다 업무보고서 A4 (reportlab · 한국어 TTF 내장)
 # ─────────────────────────────────────────────────────────────
@@ -414,12 +428,13 @@ def build_html(data: dict) -> str:
     updated = data["updated"]
     upd_dot = updated.replace("-", ".")
     first = days[0]
+    span = month_range(days)
 
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "활동 보고 타임라인 — 송창기",
-        "description": "2026년 12월의 활동을 날짜별로 정리한 활동 보고 타임라인. 날짜마다 성과 지표, 업무보고 PDF, 기술블로그·LinkedIn·YouTube·GitHub 공개 링크를 둡니다.",
+        "description": f"{span['ko']}의 활동을 날짜별로 정리한 활동 보고 타임라인. 날짜마다 성과 지표, 업무보고 PDF, 기술블로그·LinkedIn·YouTube·GitHub 공개 링크를 둡니다.",
         "url": PAGE_URL,
         "inLanguage": ["ko", "en"],
         "author": {"@type": "Person", "name": "송창기", "alternateName": "Song Chang-gi", "url": SITE + "/"},
@@ -443,7 +458,7 @@ def build_html(data: dict) -> str:
     ld_json = json.dumps(ld, ensure_ascii=False, indent=2)
 
     description = (
-        f"2026년 12월 {n_days}일의 활동을 날짜별로 정리한 활동 보고 타임라인. "
+        f"{span['ko']} {n_days}일의 활동을 날짜별로 정리한 활동 보고 타임라인. "
         f"활동 {n_items}건의 성과 지표와 업무보고 PDF, 기술블로그·LinkedIn·YouTube·GitHub 공개 링크를 함께 둡니다."
     )
 

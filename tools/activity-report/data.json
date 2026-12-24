@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "site": "https://changgi.archives.ai.kr",
   "page": "report.html",
   "title": {
@@ -7,14 +7,245 @@
     "en": "Activity report timeline"
   },
   "lede": {
-    "ko": "2026년 12월의 하루하루를 날짜별로 정리했습니다. 날짜를 넘기면 그날의 활동 영역, 성과 지표, 업무보고 PDF와 공개 링크가 바뀝니다.",
-    "en": "Every day of December 2026, one date at a time. Move the date and the day’s areas, figures, report PDFs and public links change with it."
+    "ko": "2026년 11–12월의 하루하루를 날짜별로 정리했습니다. 날짜를 넘기면 그날의 활동 영역, 성과 지표, 업무보고 PDF와 공개 링크가 바뀝니다.",
+    "en": "Every day of November–December 2026, one date at a time. Move the date and the day’s areas, figures, report PDFs and public links change with it."
   },
   "note": {
     "ko": "수치는 각 날짜에 공개된 사이트·기록에서 확인되는 것만 적었습니다. 이후 갱신된 값은 그날의 기록으로 남깁니다.",
     "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
   },
   "days": [
+    {
+      "date": "2026-12-25",
+      "md": "12.25",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "12-25 현재까지 — 《후원 한 줄》 ONE CREDIT 대본·레퍼런스 19장 · 크리스마스 EP07·EP08 · 호롱이 86→92단계 · 대화 백업 8,883턴",
+        "en": "As of 25 December — 《One Line of Support》 ONE CREDIT script and 19 references · Christmas EP07 and EP08 · Horongi stages 86–92 · 8,883 turns backed up"
+      },
+      "items": [
+        {
+          "slug": "one-credit",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "《후원 한 줄》 ONE CREDIT 대본 완성과 레퍼런스 19장 (00:00~01:11)",
+            "en": "《One Line of Support》: ONE CREDIT script and 19 references (00:00–01:11)"
+          },
+          "desc": {
+            "ko": "자정 직후 Higgsfield Arena Zero A안의 ONE CREDIT를 생성하고 대본을 완성했습니다. 01:11까지 레퍼런스 19장을 마쳐 이른 아침의 출품 준비를 마쳤습니다.",
+            "en": "Just after midnight the ONE CREDIT for the Arena Zero option A was created and its script finished. Nineteen references were done by 01:11, closing the early-morning entry preparation."
+          },
+          "figure": {"ko": "ONE CREDIT · 레퍼런스 19장", "en": "ONE CREDIT · 19 references"},
+          "metrics": [
+            {"ko": "ONE CREDIT 생성·대본 완성(00:00~00:11)", "en": "ONE CREDIT created and script completed (00:00–00:11)"},
+            {"ko": "레퍼런스 19장 완료(01:11)", "en": "19 references completed (01:11)"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "christmas-0708",
+          "area": {"ko": "영상·음악", "en": "Video & music"},
+          "title": {
+            "ko": "크리스마스 EP07 「요셉의 꿈」·EP08 「오늘 다윗의 동네에」",
+            "en": "Christmas EP07 “Joseph's Dream” and EP08 “Today in the Town of David”"
+          },
+          "desc": {
+            "ko": "01:52 EP07 「요셉의 꿈, 두려워하지 말라」(마 1:20~23)를 출격해 IG·FB·Threads·LinkedIn·AiM 5개 채널에 게시하고, 04:53 EP08 「오늘 다윗의 동네에」(눅 2:1~7, 형식 B)를 출격했습니다. YouTube는 일일 업로드 한도로 EP06·EP07이 대기 중입니다.",
+            "en": "EP07, “Joseph's Dream — Do Not Be Afraid” (Matthew 1:20–23), launched at 01:52 and was posted to Instagram, Facebook, Threads, LinkedIn and AiM; EP08, “Today in the Town of David” (Luke 2:1–7, format B), launched at 04:53. YouTube is waiting on its daily limit for EP06 and EP07."
+          },
+          "figure": {"ko": "EP07·EP08", "en": "EP07 and EP08"},
+          "metrics": [
+            {"ko": "EP07 「요셉의 꿈, 두려워하지 말라」 — 5개 채널 게시", "en": "EP07 “Joseph's Dream” — posted to five channels"},
+            {"ko": "EP08 「오늘 다윗의 동네에」 — 형식 B", "en": "EP08 “Today in the Town of David” — format B"},
+            {"ko": "YouTube 일일 업로드 한도로 EP06·EP07 대기", "en": "YouTube daily limit holds EP06 and EP07"}
+          ],
+          "links": [
+            {"label": {"ko": "유튜브 크리스마스 시리즈", "en": "YouTube Christmas series"}, "url": "https://www.youtube.com/shorts/SdKgXo3USdY"}
+          ]
+        },
+        {
+          "slug": "horongi-poreumi",
+          "area": {"ko": "AI 협업", "en": "AI collaboration"},
+          "title": {
+            "ko": "호롱이 86→92단계 검수 · 푸름이 변동 없음",
+            "en": "Horongi stages 86–92 reviewed · Pureumi unchanged"
+          },
+          "desc": {
+            "ko": "00:13 호롱이 86단계 완료(1,773/1,770·96.45%)를 검수해 87단계를 지시하고, 05:13 91단계 완료(1,811/1,808·96.30%·게이트 PASS)를 검수해 92단계(표·다단 PDF 추출 정합성·인용 모순 감지)를 맡겼습니다. 새벽 세 차례 푸름이 확인에서는 12-21 20:36 이후 변동이 없음을 확인했습니다.",
+            "en": "At 00:13 Horongi's stage 86 (1,773/1,770, 96.45%) was reviewed and stage 87 ordered; at 05:13 stage 91 (1,811/1,808, 96.30%, gate PASS) was reviewed and stage 92 assigned — table and multi-column PDF extraction, citation contradictions and extrapolation. Three Pureumi checks before dawn found nothing new since 20:36 on 21 December."
+          },
+          "figure": {"ko": "91단계 · 커버리지 96.30%", "en": "Stage 91 · coverage 96.30%"},
+          "metrics": [
+            {"ko": "호롱이 86단계→91단계 완료 1,811/1,808·96.30%", "en": "Horongi stages 86–91 done: 1,811/1,808, 96.30%"},
+            {"ko": "92단계 — 표·다단 PDF 추출 정합성·인용 모순 감지 지시", "en": "Stage 92 — tables and multi-column PDF extraction, citation contradictions"},
+            {"ko": "푸름이 12-21 20:36 이후 변동 없음 확인", "en": "Pureumi unchanged since 20:36 on 21 December"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "backup-aim",
+          "area": {"ko": "도구·기록", "en": "Tools & records"},
+          "title": {
+            "ko": "대화 기록 드라이브 백업 52일·8,883턴 · AiM Vol.04 5차 477곡",
+            "en": "Conversation backup at 52 days and 8,883 turns · AiM Vol.04 part 5 at 477 songs"
+          },
+          "desc": {
+            "ko": "03:23 대화 기록을 구글 드라이브에 백업해 52일·8,883턴·썸네일 1,979장을 갱신했습니다. 05:42 AiM Vol.04 5차가 완료돼 0336 심사 통과·0344·0345 업로드·LRC 48줄이 반영되고 스튜디오는 477곡 전원 공개가 됐습니다.",
+            "en": "At 03:23 the conversation log was backed up to Google Drive: 52 days, 8,883 turns and 1,979 thumbnails. At 05:42 AiM Vol.04 part 5 finished — 0336 passed review, 0344 and 0345 uploaded, 48 LRC lines — with all 477 songs public in the studio."
+          },
+          "figure": {"ko": "8,883턴 · 477곡", "en": "8,883 turns · 477 songs"},
+          "metrics": [
+            {"ko": "대화 기록 백업 — 52일·8,883턴·썸네일 1,979장", "en": "Conversation backup — 52 days, 8,883 turns, 1,979 thumbnails"},
+            {"ko": "AiM Vol.04 5차 완결 — 스튜디오 477곡 전원 공개·LRC 48줄", "en": "AiM Vol.04 part 5 — 477 songs public in the studio, 48 LRC lines"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub aim-mv-oy26", "en": "GitHub aim-mv-oy26"}, "url": "https://github.com/changgi/aim-mv-oy26"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "md": "12.24",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "크리스마스 시리즈 EP02~EP06 · 100일 도전 Day 1 게시·매일 19:00 예약 · AiM MV 26~35호 · 쉽패스트 P5·P6 · Higgsfield Arena Zero 《후원 한 줄》 착수 · 활동 보고 타임라인 기획",
+        "en": "Christmas series EP02–EP06 · 100-day challenge Day 1 posted with a daily 19:00 schedule · AiM MVs 26–35 · ShipFast P5 and P6 · Higgsfield Arena Zero and 《One Line of Support》 · activity report timeline planned"
+      },
+      "items": [
+        {
+          "slug": "christmas",
+          "area": {"ko": "영상·음악", "en": "Video & music"},
+          "title": {
+            "ko": "크리스마스 시리즈 「예수님이 주인공」 — 3시간마다 EP02~EP06",
+            "en": "The Christmas series “Jesus Is the Main Character” — EP02 to EP06 every three hours"
+          },
+          "desc": {
+            "ko": "크리스마스 이브 \"예수님이 주인공\" 지시에 3시간마다 후속 회차를 제작해 EP02 「별이 머문 자리」부터 EP06 「마리아의 찬가」까지 게시했습니다. 회차마다 IG·FB·Threads·LinkedIn·AiM과 YouTube Shorts에 올렸고, EP05에는 새 찬양 1곡을 넣었으며 EP06은 YouTube 일일 업로드 한도로 미게시입니다.",
+            "en": "On the Christmas Eve instruction that Jesus is the main character, a follow-up episode every three hours went out from EP02, “Where the Star Rested”, to EP06, “Mary's Song”. Each went to Instagram, Facebook, Threads, LinkedIn, AiM and YouTube Shorts; EP05 carried a new song, and EP06 awaits YouTube's daily upload limit."
+          },
+          "figure": {"ko": "EP02~EP06 · 6채널", "en": "EP02–EP06 · 6 channels"},
+          "metrics": [
+            {"ko": "EP02 「별이 머문 자리」 IG·FB·Threads·LinkedIn·AiM + YT Shorts SdKgXo3USdY", "en": "EP02 “Where the Star Rested” on IG, FB, Threads, LinkedIn, AiM + YouTube Shorts SdKgXo3USdY"},
+            {"ko": "EP03~EP05 각 채널 + YT Shorts, EP05 새 찬양 1곡", "en": "EP03–EP05 on each channel + YouTube Shorts · EP05 with one new song"},
+            {"ko": "EP06 「마리아의 찬가」 5채널·YouTube는 일일 한도로 미게시", "en": "EP06 “Mary's Song” on five channels · YouTube waiting on the daily limit"}
+          ],
+          "links": [
+            {"label": {"ko": "YouTube Shorts EP02", "en": "YouTube Shorts EP02"}, "url": "https://www.youtube.com/shorts/SdKgXo3USdY"}
+          ]
+        },
+        {
+          "slug": "100day",
+          "area": {"ko": "100일 도전", "en": "100-day challenge"},
+          "title": {
+            "ko": "100일 도전 시작 — Day 1 릴스 게시와 매일 19:00 예약",
+            "en": "The 100-day challenge begins — Day 1 posted, daily 19:00 schedule set"
+          },
+          "desc": {
+            "ko": "@miitmini의 「150일 안에 아나운서 되기 도전」을 보고 \"우리도 여기처럼 도전하자 100일안에\"라며 수익·음악·수상 3개 목표를 걸었습니다. Day 1(2026-12-24)~Day 100(2027-04-02) 출사표 릴스 31.2초를 만들어 14:28:51에 인스타에 게시하고 매일 19:00 예약을 등록했습니다.",
+            "en": "After seeing @miitmini's 150-day announcer challenge, the word was “let's challenge too, in 100 days”, with three goals: revenue, music and awards. Day 1 (24 December 2026) to Day 100 (2 April 2027) opened with a 31.2-second reel posted to Instagram at 14:28:51 and a daily 19:00 schedule."
+          },
+          "figure": {"ko": "D-100 · 31.2초 · 14:28:51 게시", "en": "D-100 · 31.2 s · posted 14:28:51"},
+          "metrics": [
+            {"ko": "목표 3개 — AI 첫 유료 매출·음악 차트 1위·유튜브 1천·글로벌 수상", "en": "Three goals — first paid AI revenue, a music No.1 and 1,000 subscribers, a global award"},
+            {"ko": "Day 1 31.2초 9:16 1080×1920 — 인스타 게시(14:28:51)", "en": "Day 1: 31.2 s, 9:16, 1080×1920 — posted to Instagram at 14:28:51"},
+            {"ko": "매일 19:00 정기 예약·표현 금지어 4개 고정", "en": "Daily 19:00 schedule · four banned expressions fixed"}
+          ],
+          "links": [
+            {"label": {"ko": "Instagram Day 1", "en": "Instagram Day 1"}, "url": "https://www.instagram.com/p/DhUc5d3hk3b/"}
+          ]
+        },
+        {
+          "slug": "aim-mv",
+          "area": {"ko": "음악·영상", "en": "Music & video"},
+          "title": {
+            "ko": "AiM MV 26~35호 — 힙합 5편·31~35호와 저술 아카이브 표준",
+            "en": "AiM MVs 26–35 — five hip-hop pieces and a writing-archive standard"
+          },
+          "desc": {
+            "ko": "AiM MV 26~30호(힙합 5편)를 로컬 제작·검수 완료하고 31~35호를 이어 만들었습니다. MV 제작 관련 자료를 전부 저장해 저술할 수 있게 해 달라는 지시에 과정 캡처와 원천 리포트를 남기는 표준 규격을 세웠습니다.",
+            "en": "AiM MVs 26–30 (five hip-hop pieces) were produced and reviewed locally, and 31–35 followed. An instruction to store everything used in MV production for a book set the standard: process captures and source reports kept alongside each MV."
+          },
+          "figure": {"ko": "MV 26~35호 10편", "en": "10 MVs, 26–35"},
+          "metrics": [
+            {"ko": "MV 26~30호 힙합 5편 완료·31~35호 착수", "en": "MVs 26–30, five hip-hop pieces finished · 31–35 started"},
+            {"ko": "MV 제작 저술 아카이브 표준 — 과정 캡처·원천 리포트", "en": "MV writing-archive standard — process captures, source reports"},
+            {"ko": "드라이브 증분 백업 413개·대화 기록 8,828턴", "en": "Drive incremental backup 413 items · conversation log 8,828 turns"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub aim-mv-oy26", "en": "GitHub aim-mv-oy26"}, "url": "https://github.com/changgi/aim-mv-oy26"}
+          ]
+        },
+        {
+          "slug": "shipfast",
+          "area": {"ko": "개발·SaaS", "en": "Engineering & SaaS"},
+          "title": {
+            "ko": "쉽패스트 P5·P6 완료 — Supabase 로그인·Polar 결제·BYOK·Google OAuth",
+            "en": "ShipFast P5 and P6 done — Supabase login, Polar checkout, BYOK, Google OAuth"
+          },
+          "desc": {
+            "ko": "쉽패스트 P5가 Supabase 로그인과 Polar 체크아웃을 라이브로 연결했고, P6가 BYOK·Resend·Google OAuth·OpenAI 키 4종을 모두 만들어 환영 메일·로그인·BYOK를 확인했습니다. ShipFast Voice·VoiceShop·Avatar 랜딩을 더해 30종 패밀리 기획으로 넓혔습니다.",
+            "en": "ShipFast P5 connected Supabase login and Polar checkout live, and P6 created four keys — BYOK, Resend, Google OAuth and OpenAI — verifying welcome mail, login and BYOK. Voice, VoiceShop and Avatar landings widened the plan to a 30-variant family."
+          },
+          "figure": {"ko": "P5·P6 · 30종 패밀리", "en": "P5 and P6 · 30-variant family"},
+          "metrics": [
+            {"ko": "P5 — Supabase 로그인·Polar 체크아웃 라이브", "en": "P5 — Supabase login and Polar checkout live"},
+            {"ko": "P6 — BYOK·Resend·Google OAuth·OpenAI 키 4종", "en": "P6 — BYOK, Resend, Google OAuth, OpenAI keys"},
+            {"ko": "30종 패밀리·harness.archives.ai.kr 서브도메인 배포", "en": "30-variant family · harness.archives.ai.kr subdomain deployed"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub shipfast-ai", "en": "GitHub shipfast-ai"}, "url": "https://github.com/changgi/shipfast-ai"}
+          ]
+        },
+        {
+          "slug": "arena-zero",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "Higgsfield Arena Zero 조사 — A안 《후원 한 줄》 프로젝트 생성",
+            "en": "Higgsfield Arena Zero studied — option A 《One Line of Support》 project created"
+          },
+          "desc": {
+            "ko": "22:14 정기 점검에서 Higgsfield Arena Zero Contest(대상 $50,000·15팀)를 찾아 규칙·크레딧 분석과 컨셉 2안을 담은 기획서를 만들었습니다. A안 《후원 한 줄》을 승인받아 자정을 넘겨 ONE CREDIT 프로젝트를 생성했습니다.",
+            "en": "The 22:14 check found the Higgsfield Arena Zero Contest ($50,000 prize, 15 teams), and a brief followed with rules, credit analysis and two concepts. Option A, “One Line of Support”, was approved and its ONE CREDIT project created just after midnight."
+          },
+          "figure": {"ko": "대상 $50,000 · 컨셉 2안", "en": "$50,000 prize · two concepts"},
+          "metrics": [
+            {"ko": "Higgsfield Arena Zero Contest — 대상 $50,000·15팀", "en": "Higgsfield Arena Zero Contest — $50,000 prize, 15 teams"},
+            {"ko": "규칙·크레딧 분석·컨셉 2안·CONTEST_BRIEF_AND_PLAN.md", "en": "Rules, credit analysis, two concepts · CONTEST_BRIEF_AND_PLAN.md"},
+            {"ko": "A안 《후원 한 줄》 승인 → ONE CREDIT 프로젝트 생성", "en": "Option A “One Line of Support” approved · ONE CREDIT project created"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "report-timeline",
+          "area": {"ko": "포트폴리오", "en": "Portfolio"},
+          "title": {
+            "ko": "활동 보고 타임라인 기획 — 정부 업무보고 구조 참고",
+            "en": "Activity report timeline planned — modelled on the government work report"
+          },
+          "desc": {
+            "ko": "korea.kr 정부 업무보고 페이지를 보며 \"우리 이력, 경력, 프로필, 포폴 사이트에도 이렇게 있으면 좋을 것 같은데\"라고 해, 날짜 래일·날짜 카드·업무보고(PDF)/보도자료 링크 구조의 활동 보고 타임라인 페이지를 기획했습니다. 이 페이지가 그 결과물입니다.",
+            "en": "Showing the korea.kr government work report page, the user said the career, profile and portfolio site could have something like this. The activity report timeline was planned with a date rail, dated cards and work report PDFs beside press links — the page this report is on."
+          },
+          "figure": {"ko": "날짜 래일 · 업무보고 PDF", "en": "Date rail · report PDFs"},
+          "metrics": [
+            {"ko": "정부 업무보고 페이지 참고 → 활동 보고 타임라인 설계", "en": "Government work report consulted → activity report timeline designed"},
+            {"ko": "날짜 래일·날짜 카드·업무보고(PDF)/보도자료 링크", "en": "Date rail, dated cards, report PDFs and press links"}
+          ],
+          "links": [
+            {"label": {"ko": "활동 보고 타임라인", "en": "Activity report timeline"}, "url": "report.html"}
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "md": "12.23",
@@ -1317,6 +1548,484 @@
       ]
     },
     {
+      "date": "2026-12-10",
+      "md": "12.10",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "포트폴리오 142→218점(200점 돌파) · 고퀄 삽화 개정판 10권·부크크 4종 승인 · 비 마이 에이전트 집중(시연 영상 v3·A안 REV.09) · 잔여 크레딧 600,040원",
+        "en": "Portfolio 142 → 218, past 200 · 10 books with new illustrations, four Bookkku approvals · focus on Be My Agent (demo v3, option A REV.09) · credit balance KRW 600,040"
+      },
+      "items": [
+        {
+          "slug": "portfolio-218",
+          "area": {"ko": "포트폴리오", "en": "Portfolio"},
+          "title": {
+            "ko": "포트폴리오 142점→218점 — 218/218 HTTP 200",
+            "en": "Portfolio 142 → 218 — 218/218 at HTTP 200"
+          },
+          "desc": {
+            "ko": "아침 142점에서 시작해 오후 200점을 넘고 17:05 218점까지 늘렸습니다. KDP 실링크(ASIN B0HVBTM4DJ·B0HVBWFRCX)를 싣고 ?lang=en 화면의 한글 잔존을 전수 수정했으며, 이모지 32곳·남보라 그라디언트를 걷어낸 AI 틱 제거 재조판을 적용했습니다.",
+            "en": "Starting at 142 in the morning, the portfolio passed 200 in the afternoon and reached 218 at 17:05. Real KDP links (ASIN B0HVBTM4DJ and B0HVBWFRCX) went in, leftover Korean on ?lang=en pages was fixed throughout, and a re-layout removed AI tells: 32 emoji, indigo gradients, badge pills and glow."
+          },
+          "figure": {"ko": "218/218 · 100.0 A+", "en": "218/218 · 100.0 A+"},
+          "metrics": [
+            {"ko": "142→164→200→218점 확장", "en": "142 → 164 → 200 → 218"},
+            {"ko": "KDP ASIN 2종 반영·?lang=en 한글 잔존 전수 수정", "en": "Two KDP ASINs added · leftover Korean on ?lang=en fixed"},
+            {"ko": "AI 틱 제거 재조판 — 이모지 32곳·그라디언트 걷어냄", "en": "AI tells removed — 32 emoji, gradients, pills and glow gone"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub changgi-portfolio", "en": "GitHub changgi-portfolio"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        },
+        {
+          "slug": "books-illustrated",
+          "area": {"ko": "저술·출판", "en": "Books & publishing"},
+          "title": {
+            "ko": "고퀄 삽화 개정판 10권 — 부크크 4종 승인·KDP Live 통과",
+            "en": "Ten revised books with new illustrations — four Bookkku approvals, KDP Live passed"
+          },
+          "desc": {
+            "ko": "부크크 종이책 4종 [도서승인] 메일과 KDP 2종 Live 통과를 확인하고, 고퀄 삽화를 교체한 개정판 10권 PDF(6.4~8.5MB)를 만들어 전달했습니다. 부크크 전권을 고퀄 개정판으로 다시 제출했고, +RAIN FILM FEST에는 AI 활용 선언서를 발송했습니다.",
+            "en": "Four Bookkku paperbacks were approved and two KDP titles passed Live. Ten revised books with new illustrations were built as PDFs (6.4–8.5 MB) and handed over; all of them were resubmitted to Bookkku. An AI-use declaration was sent to the +RAIN Film Fest."
+          },
+          "figure": {"ko": "개정판 10권", "en": "10 revised books"},
+          "metrics": [
+            {"ko": "부크크 종이책 4종 도서승인·KDP 2종 Live", "en": "Four Bookkku paperbacks approved · two KDP titles Live"},
+            {"ko": "고퀄 삽화 교체 10권 PDF(6.4~8.5MB)·전권 재제출", "en": "10 PDFs with new illustrations (6.4–8.5 MB) · all resubmitted"},
+            {"ko": "KDP 재업로드 2종·+RAIN AI 활용 선언서 발송", "en": "Two KDP re-uploads · +RAIN AI-use declaration sent"}
+          ],
+          "links": [
+            {"label": {"ko": "저서", "en": "Books"}, "url": "books.html"}
+          ]
+        },
+        {
+          "slug": "bemyagent-focus",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "비 마이 에이전트 집중 — A안 REV.09·시연 영상 v3·B안 6차 반려",
+            "en": "Focus on Be My Agent — option A REV.09, demo video v3, option B rejected a sixth time"
+          },
+          "desc": {
+            "ko": "\"대회집중하자\" 지시에 공모전에 집중해 A안을 REV.09로 올리고 국립중앙박물관 스타일 3D 전시관(4구역 15점)·연도별 보고서 PDF 분해·4분 04초 시연 영상 v3을 완성했습니다. B안은 6차 반려를 받아 MCP 도구 0개 원인을 규명하고 v1.2.0을 검수 통과시켰습니다.",
+            "en": "On “let's focus on the contest”, option A moved to REV.09 with a National Museum of Korea-style 3D gallery (four zones, 15 pieces), a full break-down of the annual-report PDFs and a 4 min 04 s demo video v3. Option B's sixth rejection was traced to a “zero tools” defect — 19 input-reflection paths, 334 leaks in 720 combinations — and v1.2.0 passed review."
+          },
+          "figure": {"ko": "시연 영상 v3 4분 04초", "en": "Demo video v3 at 4 min 04 s"},
+          "metrics": [
+            {"ko": "A안 REV.09·국립중앙박물관 스타일 3D 전시관 4구역 15점", "en": "Option A REV.09 · museum-style 3D gallery, 4 zones, 15 pieces"},
+            {"ko": "시연 영상 v3 4분 04초 1080p", "en": "Demo video v3 at 4 min 04 s, 1080p"},
+            {"ko": "MCP v1.0.6→v1.2.0 — 입력 반사 19곳(720조합 334건) 규명·검수 통과", "en": "MCP v1.0.6 → v1.2.0 — 19 reflection paths (334 of 720 leaks) fixed, review passed"}
+          ],
+          "links": [
+            {"label": {"ko": "공모전 페이지", "en": "Contest page"}, "url": "https://aifactory.space/ko/competitions/9323"}
+          ]
+        },
+        {
+          "slug": "credit-ibm",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "IBM AI Literacy 배지·잔여 크레딧 600,040원·50만 원 추가 투자",
+            "en": "IBM AI Literacy badge · KRW 600,040 of credit left · KRW 500,000 more deployed"
+          },
+          "desc": {
+            "ko": "IBM SkillsBuild Credly 배지를 받고 MS Learn 모듈을 더했습니다. 잔여 크레딧을 600,040원으로 실측하고, \"50만 원을 투자해서 최고의 것을 기획\" 지시에 509회·138,043원을 집행해 빈칸 573회·문서 154건 대조·16/16 커버리지를 실증했습니다.",
+            "en": "An IBM SkillsBuild Credly badge arrived and MS Learn modules were added. The remaining credit was measured at KRW 600,040; the instruction to invest KRW 500,000 for the best result ran 509 calls for KRW 138,043 and produced 573 gap attempts, 154 documents compared and 16/16 coverage."
+          },
+          "figure": {"ko": "600,040원", "en": "KRW 600,040"},
+          "metrics": [
+            {"ko": "IBM AI Literacy·Credly 배지·MS Learn 모듈 추가", "en": "IBM AI Literacy Credly badge · MS Learn modules added"},
+            {"ko": "잔여 크레딧 600,040원 실측·50만 원 추가 투자", "en": "Credit measured at KRW 600,040 · KRW 500,000 more deployed"},
+            {"ko": "509회·138,043원 — 빈칸 573회·문서 154건·16/16 커버리지", "en": "509 calls, KRW 138,043 — 573 gap attempts, 154 documents, 16/16 coverage"}
+          ],
+          "links": [
+            {"label": {"ko": "자격·수료", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "md": "12.09",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "AI 아카데미 3종 수료·글로벌 해커톤 6트랙 · 포트폴리오 56→136점(100점 돌파) · MS Learn 30배지·17트로피 · edu.archives.go.kr OAuth 진단",
+        "en": "Three AI academies completed and six hackathon tracks opened · portfolio 56 → 136, past 100 · MS Learn 30 badges, 17 trophies · edu.archives.go.kr OAuth diagnosed"
+      },
+      "items": [
+        {
+          "slug": "credentials-hackathon",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "AI 아카데미 3종 수료 · 글로벌 해커톤 6트랙 동시 출격",
+            "en": "Three AI academies completed · six global hackathon tracks launched"
+          },
+          "desc": {
+            "ko": "\"이거 따줘\"에 앤트로픽·오픈AI·구글 무료 아카데미를 시작해 OpenAI AI Foundations(95%, 배지)와 Google Skills 4배지를 받고, AWS 6종→8종 수료·MS Learn 30배지·17트로피·22,900 XP를 쌓았습니다. 친구의 피클 해커톤 수상 소식에 \"우리도 이런거 많이 해서 우승해보자\"라며 Codegeist·Kaggle·LangChain·Open Agentic Web 등 6트랙에 동시 출격했습니다.",
+            "en": "On “earn these for me”, the free Anthropic, OpenAI and Google academies were started: OpenAI AI Foundations (95%, badge) and four Google Skills badges, AWS six to eight courses, MS Learn 30 badges, 17 trophies and 22,900 XP. A friend's Pickle hackathon win prompted “let's win plenty of these too”, launching six tracks including Codegeist, Kaggle, LangChain and Open Agentic Web."
+          },
+          "figure": {"ko": "6트랙 · MS Learn 30배지", "en": "6 tracks · 30 MS Learn badges"},
+          "metrics": [
+            {"ko": "OpenAI AI Foundations 95%·배지, Google Skills 4배지", "en": "OpenAI AI Foundations at 95% with badge · four Google Skills badges"},
+            {"ko": "해커톤 6트랙 — Codegeist·Kaggle·LangChain·Open Agentic Web 등", "en": "Six hackathon tracks — Codegeist, Kaggle, LangChain, Open Agentic Web and more"},
+            {"ko": "AWS 6→8종 수료·MS Learn 30배지·17트로피·22,900 XP", "en": "AWS six → eight courses · MS Learn 30 badges, 17 trophies, 22,900 XP"}
+          ],
+          "links": [
+            {"label": {"ko": "자격·수료", "en": "Credentials"}, "url": "index.html#credentials"}
+          ]
+        },
+        {
+          "slug": "portfolio-136",
+          "area": {"ko": "포트폴리오", "en": "Portfolio"},
+          "title": {
+            "ko": "포트폴리오 56점→100점 돌파→136점 — F~AV그룹 신규 서비스",
+            "en": "Portfolio 56 → past 100 → 136 — new services from groups F to AV"
+          },
+          "desc": {
+            "ko": "09:26 56점이던 포트폴리오를 하루 종일 이어 68·80·100점을 넘겨 136점까지 늘렸습니다. CiteReady·Fieldwalk(F그룹)부터 Vaultcheck·Chartcheck·Revline·Policyline·ReplyBy·Recordable까지 신규 서비스를 KO·EN 100.0 A+로 배포하고 12조합 100.0 A+를 유지했습니다.",
+            "en": "From 56 at 09:26 the portfolio passed 68, 80 and 100 and reached 136 by night. New services from CiteReady and Fieldwalk (group F) through Vaultcheck, Chartcheck, Revline, Policyline, ReplyBy and Recordable were deployed at 100.0 A+ in Korean and English, with 12 combinations held at 100.0 A+."
+          },
+          "figure": {"ko": "56 → 136점 · 100점 돌파", "en": "56 → 136 · past 100"},
+          "metrics": [
+            {"ko": "12-09 하루 56→68→100→136점 확장", "en": "In one day, 9 December: 56 → 68 → 100 → 136"},
+            {"ko": "CiteReady·Fieldwalk·Vaultcheck·Chartcheck 등 KO/EN 100.0 A+", "en": "CiteReady, Fieldwalk, Vaultcheck, Chartcheck and more at 100.0 A+ in KO/EN"},
+            {"ko": "136/136 HTTP 200·12조합 100.0 A+", "en": "136/136 at HTTP 200 · 12 combinations at 100.0 A+"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub changgi-portfolio", "en": "GitHub changgi-portfolio"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        },
+        {
+          "slug": "edu-oauth",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "국가기록원 교육센터 Google 로그인 OAuth 설정 점검 — ai100-512712",
+            "en": "Records centre Google sign-in OAuth check — project ai100-512712"
+          },
+          "desc": {
+            "ko": "Google Cloud 프로젝트 ai100-512712 콘솔에서 edu.archives.go.kr의 OAuth 브랜딩·데이터 액세스·범위·리디렉션을 프로덕션 게시했습니다. JeusServer.log의 tokeninfo Time out을 추적해 해외 방화벽의 SYN-ACK 미수신이라는 서버 쪽 원인까지 짚었습니다.",
+            "en": "In Google Cloud project ai100-512712, OAuth branding, data access, scopes and redirect URIs for edu.archives.go.kr were published to production. A tokeninfo timeout in JeusServer.log was traced to the server side: an overseas firewall dropping SYN-ACK."
+          },
+          "figure": {"ko": "ai100-512712", "en": "ai100-512712"},
+          "metrics": [
+            {"ko": "ai100-512712 콘솔 프로덕션 게시·범위·리디렉션 설정", "en": "ai100-512712 console published · scopes and redirects set"},
+            {"ko": "tokeninfo Time out — 해외 방화벽 SYN-ACK 미수신 진단", "en": "tokeninfo timeout traced to an overseas firewall blocking SYN-ACK"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "linkedin-hf",
+          "area": {"ko": "AI 수료·자격", "en": "AI credentials"},
+          "title": {
+            "ko": "Hugging Face $10 결제·MS Learn 2차 30배지·LinkedIn 영문 전환",
+            "en": "Hugging Face $10, a second MS Learn sweep at 30 badges, LinkedIn switched to English"
+          },
+          "desc": {
+            "ko": "Microsoft Learn 1차 16배지·9트로피에서 2차 30배지·17트로피로 넓히고 Hugging Face MCP 수료·Agents 75%·추론 크레딧 $10을 결제했습니다. LinkedIn 프로필을 한국어로 채운 뒤 English 기본 다국어 프로필로 전환했습니다.",
+            "en": "Microsoft Learn went from 16 badges and 9 trophies to 30 badges and 17 trophies on the second sweep; Hugging Face MCP was completed, Agents reached 75% and $10 of inference credit was paid. LinkedIn was filled in Korean and then switched to English-first with Korean kept."
+          },
+          "figure": {"ko": "MS Learn 30배지·17트로피", "en": "MS Learn 30 badges · 17 trophies"},
+          "metrics": [
+            {"ko": "MS Learn 1차 16배지·9트로피 → 2차 30배지·17트로피·22,900 XP", "en": "MS Learn 16 badges, 9 trophies → 30 badges, 17 trophies, 22,900 XP"},
+            {"ko": "Hugging Face $10 충전·Agents 75%·MCP Unit 3", "en": "Hugging Face $10 credit · Agents 75% · MCP Unit 3"},
+            {"ko": "LinkedIn English 기본 전환·자격증 12건", "en": "LinkedIn switched to English-first · 12 certifications"}
+          ],
+          "links": [
+            {"label": {"ko": "증빙 갤러리", "en": "Evidence gallery"}, "url": "gallery.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "md": "12.08",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "Supabase $126.49 결제·미사용 7개 정리 · Claude 백업 249건·2,884파일 복원 · 포트폴리오 42→47점 · semi-dashboard 보안 경보 · 부크크 반려 5건",
+        "en": "Supabase $126.49 paid and seven unused projects cleared · Claude backup of 249 items and 2,884 files restored · portfolio 42 → 47 · semi-dashboard security alert · five Bookkku rejections"
+      },
+      "items": [
+        {
+          "slug": "supabase",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Supabase $126.49 결제 확인 — 미사용 7개 프로젝트 정리",
+            "en": "Supabase $126.49 confirmed — seven unused projects cleared"
+          },
+          "desc": {
+            "ko": "\"Supabase 결제됐엉\" 알림에 인보이스 LUUYHR-00011($126.49) 결제를 확인하고 미사용 프로젝트 7개를 정리했습니다. $0 무료 슬롯으로 changgigo에서 power_mylingo를 Healthy로 복구하고 migration 0001~0003을 적용했습니다.",
+            "en": "The “Supabase payment went through” message led to confirming invoice LUUYHR-00011 ($126.49) and clearing seven unused projects. power_mylingo was restored to Healthy on a $0 free slot in changgigo, with migrations 0001–0003 applied."
+          },
+          "figure": {"ko": "$126.49 · 7개 정리", "en": "$126.49 · 7 projects cleared"},
+          "metrics": [
+            {"ko": "인보이스 LUUYHR-00011 $126.49 결제 확인", "en": "Invoice LUUYHR-00011 for $126.49 confirmed"},
+            {"ko": "미사용 7개 프로젝트 정리·changgigo $0 프로젝트 유지", "en": "Seven unused projects cleared · changgigo $0 project kept"},
+            {"ko": "power_mylingo Healthy 복구·migration 0001~0003", "en": "power_mylingo Healthy again · migrations 0001–0003"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub powerlingo", "en": "GitHub powerlingo"}, "url": "https://github.com/changgi/powerlingo"}
+          ]
+        },
+        {
+          "slug": "claude-portfolio",
+          "area": {"ko": "Claude 복원·포트폴리오", "en": "Claude recovery & portfolio"},
+          "title": {
+            "ko": "Claude 백업 249건·2,884파일 복원 — 포트폴리오 42→47점",
+            "en": "Claude backup of 249 items and 2,884 files — portfolio 42 → 47"
+          },
+          "desc": {
+            "ko": "Claude 백업 249건·2,884파일을 전수 분석해 미회수 프로젝트를 1~3차로 배포하고, 포트폴리오를 42→46→47점으로 늘렸습니다. 25면 KO/EN과 46종 9:16 홍보 릴스를 만들고 법령 챗봇 OC=chgsong·기록관리 위성 4종 ?q= 연계를 반영했습니다.",
+            "en": "A full analysis of the Claude backup — 249 items, 2,884 files — went into three rounds of recovered projects and grew the portfolio from 42 to 46 then 47. Twenty-five faces in Korean and English, 46 portrait promo reels, the law chatbot's OC=chgsong and a ?q= link across four records sites followed."
+          },
+          "figure": {"ko": "249건 · 2,884파일", "en": "249 items · 2,884 files"},
+          "metrics": [
+            {"ko": "Claude 백업 249건·2,884파일 전수 분석", "en": "Claude backup: 249 items, 2,884 files analysed"},
+            {"ko": "포트폴리오 42→46→47점·25면 KO/EN·46종 릴스", "en": "Portfolio 42 → 46 → 47 · 25 faces in KO/EN · 46 reels"},
+            {"ko": "Claude 미회수 1~3차 배포·P1 이식", "en": "Claude recovery rounds 1–3 deployed · P1 migrated"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub changgi-portfolio", "en": "GitHub changgi-portfolio"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        },
+        {
+          "slug": "security-alert",
+          "area": {"ko": "보안·크레딧", "en": "Security & credit"},
+          "title": {
+            "ko": "semi-dashboard 보유종목 무인증 노출 경보 · Cloudflare 크레딧 신청",
+            "en": "semi-dashboard holdings exposed without auth · Cloudflare credit requested"
+          },
+          "desc": {
+            "ko": "semi-dashboard의 /api/portfolio가 인증 없이 실제 보유종목을 내보내는 것을 발견해 곧바로 경보하고 생존 Supabase 3앱 보안 패치·KoFIU 100.0 A+ 마감으로 이어 갔습니다. NVIDIA Inception 요건을 확인하고 Cloudflare·Inference.net 크레딧을 신청했습니다.",
+            "en": "semi-dashboard's /api/portfolio returned real holdings without authentication. It was reported at once, followed by security patches on the three surviving Supabase apps and a 100.0 A+ finish for the FIU site. NVIDIA Inception requirements were checked and Cloudflare and Inference.net credits requested."
+          },
+          "figure": {"ko": "보안 경보 1건", "en": "One security alert"},
+          "metrics": [
+            {"ko": "semi-dashboard /api/portfolio 인증 없이 노출 — 경보·패치", "en": "semi-dashboard /api/portfolio exposed without auth — alerted and patched"},
+            {"ko": "Cloudflare·Inference.net 크레딧 신청·NVIDIA Inception 요건 확인", "en": "Cloudflare and Inference.net credits requested · NVIDIA Inception checked"},
+            {"ko": "생존 Supabase 3앱 보안 패치·KoFIU 100.0 A+", "en": "Three surviving Supabase apps patched · FIU site at 100.0 A+"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub semi-dashboard", "en": "GitHub semi-dashboard"}, "url": "https://github.com/changgi/semi-dashboard"}
+          ]
+        },
+        {
+          "slug": "bookkku-reject",
+          "area": {"ko": "저술·출판", "en": "Books & publishing"},
+          "title": {
+            "ko": "부크크 도서 반려 5건 — 판권지·재단 여백·표지 수정 재제출",
+            "en": "Five Bookkku rejections — imprint page, margin and cover fixed and resubmitted"
+          },
+          "desc": {
+            "ko": "22:14 정기 점검에서 당일 17:02(종이책 4건)와 21:34(전자책 1건)에 온 부크크 반려 메일 5건을 찾아 판권지·재단 여백·표지를 손봐 다시 제출했습니다.",
+            "en": "The 22:14 check found five Bookkku rejection mails from 17:02 (four paperbacks) and 21:34 (one e-book). The imprint page, trim margins and covers were fixed and resubmitted."
+          },
+          "figure": {"ko": "반려 5건", "en": "Five rejections"},
+          "metrics": [
+            {"ko": "종이책 4건·전자책 1건 반려(17:02·21:34)", "en": "Four paperbacks and one e-book rejected (17:02, 21:34)"},
+            {"ko": "판권지·재단 여백·표지 수정 재제출", "en": "Imprint page, trim margins and covers fixed and resubmitted"}
+          ],
+          "links": [
+            {"label": {"ko": "저서", "en": "Books"}, "url": "books.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "md": "12.07",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "「2026 홀로그램 티켓 롤」 retro-2026.html · 부크크 10건·KDP W-8BEN·출간 2권 · 페스타 마감·AI 불씨 접수 · 크레딧 142,466원 투입",
+        "en": "“2026 Hologram Ticket Roll” on retro-2026.html · 10 Bookkku submissions, KDP W-8BEN and two titles live · festa deadline, AI Spark entered · KRW 142,466 of credit deployed"
+      },
+      "items": [
+        {
+          "slug": "ticket-roll",
+          "area": {"ko": "포트폴리오", "en": "Portfolio"},
+          "title": {
+            "ko": "「2026 홀로그램 티켓 롤」 회고 페이지 — retro-2026.html",
+            "en": "“2026 Hologram Ticket Roll” — a retrospective page at retro-2026.html"
+          },
+          "desc": {
+            "ko": "페이스북 릴스 「2026 Retro Ticket Roll」 제작 방식을 브라우저로 확인해 인터랙티브 티켓 롤로 만들고, 08:39 changgi.archives.ai.kr/retro-2026.html에 공개했습니다. 한·영 전환과 JSON 백업·복원을 더해 고도화했습니다.",
+            "en": "The Facebook reel “2026 Retro Ticket Roll” was studied in the browser and rebuilt as an interactive ticket roll, published at 08:39 on changgi.archives.ai.kr/retro-2026.html. Korean/English switching and JSON backup and restore were added."
+          },
+          "figure": {"ko": "retro-2026.html", "en": "retro-2026.html"},
+          "metrics": [
+            {"ko": "08:39 2026 홀로그램 티켓 롤 회고 페이지 라이브", "en": "08:39 the 2026 hologram ticket roll page went live"},
+            {"ko": "한·영 전환·JSON 백업·복원 고도화", "en": "Korean/English switch · JSON backup and restore"}
+          ],
+          "links": [
+            {"label": {"ko": "홀로그램 티켓 롤", "en": "Hologram ticket roll"}, "url": "retro-2026.html"}
+          ]
+        },
+        {
+          "slug": "publishing",
+          "area": {"ko": "저술·출판", "en": "Books & publishing"},
+          "title": {
+            "ko": "부크크 10건·KDP 2권 — W-8BEN 10% 감면 완료, 저서 5종 미리보기",
+            "en": "10 Bookkku submissions and 2 KDP titles — W-8BEN at 10%, a 5-title preview"
+          },
+          "desc": {
+            "ko": "부크크 전자책 5종+종이책 2종을 등록하고 10건을 제출했으며, Amazon KDP는 W-8BEN 전자서명 오류를 풀어 10% 감면 Complete를 확인하고 영문 2종을 출간했습니다. 저서 5종(10권) 무료 미리보기 페이지를 열고, 50쪽 미달 3종은 56~60쪽으로 증보했습니다.",
+            "en": "Five Bookkku e-books and two paperbacks were registered, with 10 submissions filed. On Amazon KDP, the W-8BEN e-sign problem was solved, the 10% withholding treaty confirmed, and two English titles published. A free preview page opened for five titles (10 volumes), and three short titles were expanded to 56–60 pages."
+          },
+          "figure": {"ko": "부크크 10건 · KDP 2권", "en": "10 Bookkku · 2 KDP"},
+          "metrics": [
+            {"ko": "부크크 7건 등록→10건 도서제출·KDP 2권 출간", "en": "Bookkku: 7 registered → 10 submitted · 2 KDP titles live"},
+            {"ko": "KDP W-8BEN 10% 감면 Complete·신분증 재인증 해결", "en": "KDP W-8BEN 10% treaty Complete · ID re-verification resolved"},
+            {"ko": "저서 5종(10권) 무료 미리보기·신간 3종 56~60쪽 증보", "en": "Free preview for five titles (10 volumes) · three books expanded to 56–60 pages"}
+          ],
+          "links": [
+            {"label": {"ko": "저서", "en": "Books"}, "url": "books.html"}
+          ]
+        },
+        {
+          "slug": "contests",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "바이브 코딩 페스타 마감 최종화·AI 불씨 Track 2 접수·Devpost 2종",
+            "en": "Vibe Coding Festa finalised at the deadline · AI Spark Track 2 entered · two Devpost entries"
+          },
+          "desc": {
+            "ko": "23:59 마감인 바이브 코딩 페스타 2작품을 최종 고도화하고 레드팀 냉정 평가를 반영했습니다. AI 불씨 Track 2를 최종 접수(빈칸지기)하고 Devpost 2종 등록·Cloudflare Project Alexandria 크레딧 신청·AWS Builder ID(견적 $56.46/월)를 이어 갔습니다.",
+            "en": "The two Vibe Coding Festa entries were finalised before the 23:59 deadline with a cold red-team review applied. AI Spark Track 2 was entered (“Gapkeeper”), two Devpost entries filed, the Cloudflare Project Alexandria credit requested and an AWS Builder ID set up (quote $56.46 a month)."
+          },
+          "figure": {"ko": "지원 4건", "en": "Four submissions"},
+          "metrics": [
+            {"ko": "바이브 코딩 페스타 마감(23:59) 2작품 최종 고도화", "en": "Vibe Coding Festa deadline (23:59) — two entries finalised"},
+            {"ko": "AI 불씨 Track 2 최종 접수·Devpost 2종·Cloudflare 크레딧", "en": "AI Spark Track 2 entered · two Devpost entries · Cloudflare credit"},
+            {"ko": "AWS Builder ID·견적 $56.46/월", "en": "AWS Builder ID · quote $56.46 a month"}
+          ],
+          "links": [
+            {"label": {"ko": "지원 증빙", "en": "Submissions"}, "url": "index.html#submissions"}
+          ]
+        },
+        {
+          "slug": "credit-invest",
+          "area": {"ko": "도구·크레딧", "en": "Tools & credit"},
+          "title": {
+            "ko": "잔여 크레딧 142,466원 최대효과 투입",
+            "en": "KRW 142,466 of remaining credit deployed for maximum effect"
+          },
+          "desc": {
+            "ko": "60만 원 지원 크레딧의 잔액을 확인한 뒤 \"142466원을 투입해서 최대효과로 개선해줘\" 지시에 심사위원 몫(1.5~2만 원)을 남기고 빌더 호출로 전시관·체험실·빈칸 추천을 보강했습니다. 이 투입은 12-07 23:22까지 2,927회·실패 0으로 이어졌습니다.",
+            "en": "After checking the 600,000-won support credit, the instruction to spend KRW 142,466 for maximum effect left KRW 15,000–20,000 for the judges and put the rest into builder calls for the gallery, lab and gap suggestions — 2,927 calls with zero failures by 23:22 on 7 December."
+          },
+          "figure": {"ko": "142,466원 투입 · 2,927회", "en": "KRW 142,466 · 2,927 calls"},
+          "metrics": [
+            {"ko": "지원 크레딧 60만 원 잔액 확인·142,466원 투입", "en": "600,000-won support credit checked · KRW 142,466 deployed"},
+            {"ko": "빌더 호출 2,927회·실패 0(12-07 23:22 기준)", "en": "2,927 builder calls, zero failures by 23:22 on 7 December"},
+            {"ko": "심사위원 몫 1.5~2만 원 남김", "en": "KRW 15,000–20,000 kept for the judges"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "md": "12.06",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "Claude 웹세션 359건+ 전수 분석 — TOP 10 공개·도메인 · Vercel 19곳 무과금·포트폴리오 28점 · 신간 한·영 10권 · 시네마 키네틱 하네스 v2.1",
+        "en": "359+ Claude web sessions analysed, TOP 10 published with domains · 19 Vercel sites at no charge and a 28-item portfolio · 10 books in Korean and English · cinema-kinetic harness v2.1"
+      },
+      "items": [
+        {
+          "slug": "claude-restore",
+          "area": {"ko": "Claude 복원·개발", "en": "Claude recovery & engineering"},
+          "title": {
+            "ko": "Claude 웹세션 359건+ 전수 분석 — TOP 10 GitHub 공개·도메인 연결",
+            "en": "359+ Claude web sessions analysed — TOP 10 published on GitHub with domains"
+          },
+          "desc": {
+            "ko": "08:31 claude.ai 세션 분석과 GitHub 프로젝트화를 지시받아 브라우저 핸드오버로 로그인한 뒤 대화 359건 이상·아티팩트 47·Code 5·프로젝트 3을 파악했습니다. 기존 @changgi 30개 저장소와 대조해 고른 TOP 10 신규 프로젝트를 비공개로 옮긴 뒤 공개로 전환하고, GitHub Pages·*.archives.ai.kr·HTTPS까지 10/10 적용했습니다.",
+            "en": "At 08:31 came the request to analyse claude.ai sessions and turn them into GitHub projects. After signing in through a browser handover, 359+ conversations, 47 artefacts, 5 Code projects and 3 projects were counted. Ten new projects chosen against the 30 existing @changgi repos were moved privately, then made public, 10 of 10 with GitHub Pages, *.archives.ai.kr and HTTPS."
+          },
+          "figure": {"ko": "359건+ · TOP 10 공개", "en": "359+ · TOP 10 published"},
+          "metrics": [
+            {"ko": "대화 359건 이상·아티팩트 47·프로젝트 3·Code 5", "en": "359+ conversations · 47 artefacts · 3 projects · 5 Code"},
+            {"ko": "TOP 10 신규 프로젝트 GitHub·드라이브 이관 후 전원 public", "en": "TOP 10 new projects moved to GitHub and Drive, all public"},
+            {"ko": "10/10 GitHub Pages·*.archives.ai.kr·HTTPS", "en": "10/10 on GitHub Pages, *.archives.ai.kr, HTTPS"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        },
+        {
+          "slug": "books-kdp",
+          "area": {"ko": "저술·출판", "en": "Books & publishing"},
+          "title": {
+            "ko": "신간 4권→한·영 10권 — 표지·내지 개선, 부크크·KDP 임시저장",
+            "en": "New books from 4 to 10 in Korean and English — covers, interiors, Bookkku and KDP drafts"
+          },
+          "desc": {
+            "ko": "신간 4권을 완고하고 epubcheck를 통과시킨 뒤, 부크크·유페이퍼·아마존 KDP에 로그인해 영문 2종을 임시저장했습니다. 2026 북디자인 트렌드를 조사해 ChatGPT 표지와 비-AI 에디토리얼 디자인 v4→v6을 만들고, 확정 표지를 포함한 한·영 10권을 포트폴리오와 GitHub 프로필에 올렸습니다.",
+            "en": "Four new books were finished and passed epubcheck, then Bookkku, Upaper and Amazon KDP were signed in to and two English titles saved as drafts. A 2026 book-design survey led to ChatGPT covers and a non-AI editorial design (v4 to v6), and the 10 Korean and English volumes with final covers went onto the portfolio and GitHub profile."
+          },
+          "figure": {"ko": "한·영 10권", "en": "10 volumes, Korean and English"},
+          "metrics": [
+            {"ko": "신간 4권 → 6권 → 10권(확정 표지 포함)", "en": "New books 4 → 6 → 10, final covers included"},
+            {"ko": "아마존 KDP 영문 2종 임시저장(A3NYNB5XRTU8XV 등)·부크크·유페이퍼 로그인", "en": "Two English KDP drafts (A3NYNB5XRTU8XV and another) · Bookkku and Upaper signed in"},
+            {"ko": "2026 북디자인 트렌드 조사→v6 최종 시안", "en": "2026 book-design survey → final v6 cover set"}
+          ],
+          "links": [
+            {"label": {"ko": "저서", "en": "Books"}, "url": "books.html"}
+          ]
+        },
+        {
+          "slug": "vercel-19",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Vercel 19곳 HTTP 200 무과금 배포 · 포트폴리오 28점 전시장",
+            "en": "19 Vercel sites at HTTP 200 with no charge · a 28-item portfolio gallery"
+          },
+          "desc": {
+            "ko": "\"Vercel도 돈 안 드는 범위 내에서 모든 프로젝트 다 배포해줘\" 지시에 정적 프로젝트 15개를 prebuilt로 올려 기존 4곳과 합쳐 19개 URL이 모두 HTTP 200·Build CPU $0.00이 됐습니다. 포트폴리오는 28점 전시장과 GitHub 프로필·OG 417/417로 정합화했고, GitHub 전체 저장소 46개를 정리했습니다.",
+            "en": "On the instruction to deploy every project within Vercel's free limits, 15 static projects went up as prebuilt; with four existing ones, 19 URLs were all HTTP 200 at $0.00 Build CPU. The portfolio was reconciled to a 28-item gallery, GitHub profile and OG 417/417, and all 46 GitHub repositories were listed."
+          },
+          "figure": {"ko": "Vercel 19곳 · 28점", "en": "19 Vercel sites · 28 items"},
+          "metrics": [
+            {"ko": "Vercel 정적 15개+기존 4곳=19개 URL HTTP 200·Build CPU $0.00", "en": "15 static plus 4 existing Vercel URLs at HTTP 200 · Build CPU $0.00"},
+            {"ko": "포트폴리오 28점 전시장 확장·GitHub 프로필 정합·OG 417/417", "en": "Portfolio 28-item gallery · GitHub profile synced · OG 417/417"},
+            {"ko": "GitHub 전체 저장소 46개 정리(전시 28·공개 9·비공개 9)", "en": "46 GitHub repositories listed (28 gallery, 9 public, 9 private)"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"},
+            {"label": {"ko": "GitHub changgi-portfolio", "en": "GitHub changgi-portfolio"}, "url": "https://github.com/changgi/changgi-portfolio"}
+          ]
+        },
+        {
+          "slug": "fiu-kinetic",
+          "area": {"ko": "영상·도구", "en": "Video & tools"},
+          "title": {
+            "ko": "FIU 25주년 인트로 영상과 시네마 키네틱 하네스 v2.1",
+            "en": "An FIU 25th-anniversary intro film and the cinema-kinetic harness v2.1"
+          },
+          "desc": {
+            "ko": "「숫자로 보는 FIU 25주년」 50초 인포그래픽에서 시작해 시네마 음영 키네틱 v2(51초)로 완성하고, 이를 cinema-kinetic-harness로 묶었습니다. 모션 그래픽 저장소 7곳을 흡수해 v2.0(비트·온셋 스냅), .srt 자막을 더해 v2.1로 올렸고, 44초 본인 소개 영상과 usedeft 기반 ui-craft 하네스(29/29 통과)도 만들었습니다.",
+            "en": "A 50-second infographic, “FIU at 25 in numbers”, became the 51-second cinema-shaded kinetic v2 and was packaged as cinema-kinetic-harness. Seven motion-graphics repositories went in for v2.0 (beat and onset snap) and .srt subtitles for v2.1; a 44-second self-introduction film and a usedeft-based ui-craft harness (29/29 passed) followed."
+          },
+          "figure": {"ko": "51초 키네틱 · 하네스 v2.1", "en": "51 s kinetic film · harness v2.1"},
+          "metrics": [
+            {"ko": "「숫자로 보는 FIU 25주년」 50초·시네마 키네틱 v2 51초", "en": "“FIU at 25 in numbers” at 50 s · cinema-kinetic v2 at 51 s"},
+            {"ko": "시네마 키네틱 하네스 v2.0→v2.1(.srt)·44초 소개 영상", "en": "cinema-kinetic harness v2.0 → v2.1 (.srt) · 44-second intro film"},
+            {"ko": "ui-craft 하네스 29/29 통과·공공AX 5표 투표", "en": "ui-craft harness 29/29 · five Public AX votes cast"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "md": "12.05",
       "weekday": {"ko": "토요일", "en": "Saturday"},
@@ -1449,6 +2158,154 @@
       ]
     },
     {
+      "date": "2026-12-03",
+      "md": "12.03",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "KoFIU 특강 24장·무전송 분석기 v11 · 0바이트 개인정보 마스킹·복호화 왕복 · MSRA Freehand 반영·교육계획서 v9",
+        "en": "FIU lecture at 24 slides and analyser v11 · zero-byte PII masking with round-trip unmasking · MSRA Freehand applied, education plan v9"
+      },
+      "items": [
+        {
+          "slug": "kofiu-24",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "KoFIU 특강 4차 고도화 — 24장 강의안·무전송 분석기 v11",
+            "en": "FIU lecture round four — 24 slides and the zero-transmission analyser v11"
+          },
+          "desc": {
+            "ko": "\"계속 강화\"가 하루 종일 이어져 강의안을 23장에서 24장(브라우저 도구 6종 추가)으로 늘리고, 무전송 분석기 v11(근거 조문 원클릭 펼침·열 매핑 JSON 복사), 120분 큐시트 PDF, 수강생 1쪽 치트시트, PPTX 전 슬라이드 발표자 노트를 넣었습니다. 가상 엑셀 생성기로 브라우저와 CLI 엔진을 1:1 일치시키고 .xlsx 마스킹기·분석기 직결은 311/311 테스트를 통과했습니다.",
+            "en": "“Keep strengthening” ran all day: the deck grew from 23 to 24 slides with six browser tools, and the zero-transmission analyser reached v11 (one-click citations, copyable column-map JSON), with a 120-minute cue-sheet PDF, a one-page student cheat sheet and speaker notes on every PPTX slide. A virtual Excel generator brought browser and CLI engines to a 1:1 match, and the .xlsx masker-to-analyser link passed 311 of 311 tests."
+          },
+          "figure": {"ko": "24장 · 분석기 v11", "en": "24 slides · analyser v11"},
+          "metrics": [
+            {"ko": "23장→24장 강의안·120분 큐시트 PDF·1쪽 치트시트", "en": "23 → 24 slides · 120-minute cue-sheet PDF · one-page cheat sheet"},
+            {"ko": "무전송 분석기 v11·가상 엑셀 생성기·브라우저·CLI 1:1 일치", "en": "Analyser v11 · virtual Excel generator · browser and CLI matched 1:1"},
+            {"ko": ".xlsx 마스킹기·분석기 직결 311/311 테스트", "en": "XLSX masker linked to the analyser · 311/311 tests"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub kofiu-ai-lecture-2026", "en": "GitHub kofiu-ai-lecture-2026"}, "url": "https://github.com/changgi/kofiu-ai-lecture-2026"}
+          ]
+        },
+        {
+          "slug": "masker",
+          "area": {"ko": "보안·도구", "en": "Security & tools"},
+          "title": {
+            "ko": "0바이트 개인정보 마스킹·복호화 왕복 파이프라인",
+            "en": "Zero-byte PII masking with a round-trip unmasking pipeline"
+          },
+          "desc": {
+            "ko": "개인정보가 한 바이트도 밖으로 나가지 않는 마스킹·비식별화 전처리기(웹·CLI)를 만들고, --unmask로 AI 응답을 원클릭 복호화하는 왕복 파이프라인을 완성했습니다. 실무 표준인 .xlsx 입출력(_비식별화.xlsx·_복원.xlsx)까지 지원합니다.",
+            "en": "A masking and de-identification pre-processor for web and CLI was built so not one byte of personal data leaves, followed by a round trip that unmasks the AI reply in one click with --unmask. Real-world .xlsx input and output (_비식별화.xlsx, _복원.xlsx) are supported."
+          },
+          "figure": {"ko": "0바이트 원문 미전송", "en": "Zero bytes of raw data sent"},
+          "metrics": [
+            {"ko": "개인정보 마스킹·비식별화 웹·CLI — 원문 0바이트 전송", "en": "PII masking and de-identification, web and CLI — zero raw bytes sent"},
+            {"ko": "AI 응답 원클릭 복호화(역복원) 왕복 파이프라인", "en": "One-click unmasking of the AI reply — a round trip"},
+            {"ko": ".xlsx 입출력(_비식별화.xlsx·_복원.xlsx)", "en": "XLSX in and out (_비식별화.xlsx, _복원.xlsx)"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "freehand",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "MSRA Freehand 참조 반영·공식 교육계획서 v9·포털 통합검색",
+            "en": "MSRA Freehand applied · education plan v9 · portal-wide search"
+          },
+          "desc": {
+            "ko": "Microsoft Research의 Freehand 원문을 비교해 강의안 S20을 실측 교정하고 공식 교육계획서를 v9로 올렸습니다. 포털에는 Ctrl+K 통합검색, 우리 부서 AI 도구 1분 추천기, D-Day 자가진단을 더했습니다.",
+            "en": "Microsoft Research's Freehand was compared to correct slide S20 and the official education plan went to v9. The portal gained Ctrl+K search, a one-minute AI tool recommender for a team, and a D-Day self-check."
+          },
+          "figure": {"ko": "교육계획서 v9", "en": "Education plan v9"},
+          "metrics": [
+            {"ko": "MSRA Freehand 원문 비교·강의안 S20 실측 교정", "en": "MSRA Freehand compared · slide S20 corrected from measurement"},
+            {"ko": "공식 교육계획서 v9·포털 통합검색(Ctrl+K)·부서 도구 추천기", "en": "Education plan v9 · portal search (Ctrl+K) · team tool recommender"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "md": "12.02",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "빈칸(□) 추정 엔진 curation_lacuna v1.5·13도구 · 코퍼스 빈칸 179건 탐색기 · 금융정보분석원(KoFIU) 12-21 특강 기획 18장",
+        "en": "The gap-inference engine curation_lacuna at v1.5 with 13 tools · a 179-gap corpus explorer · KoFIU's 21 December lecture planned to 18 slides"
+      },
+      "items": [
+        {
+          "slug": "lacuna",
+          "area": {"ko": "MCP·도구", "en": "MCP & tools"},
+          "title": {
+            "ko": "빈칸(□) 추정 엔진 curation_lacuna — v1.1→v1.5, 13도구",
+            "en": "The gap-inference engine curation_lacuna — v1.1 to v1.5, 13 tools"
+          },
+          "desc": {
+            "ko": "훼손된 고문서의 빈칸(□)을 추정하는 curation_lacuna를 v1.0에서 v1.5까지 올리며 실시간 체험관 lacuna.html을 열고, 임의 텍스트·딥링크·3D 박물관 연동(잔획 단서, 미해결 59→46건, MCP Prompts·Resources 풀스펙, 원문·판독문·국역·해제 4중 대조, 교차·ids 일괄 호출)을 더했습니다. 골든 20문항을 통과하고 마이 에이전트 아레나 #1·#4를 교체했습니다.",
+            "en": "curation_lacuna, which infers the gaps (□) in damaged old documents, rose from v1.0 to v1.5, opening the live lab lacuna.html and adding free text, deep links and 3D museum links — partial clues, 59 → 46 unresolved, the full MCP Prompts and Resources spec, a four-way compare of original, transcription, translation and commentary, and batch cross and ids calls. Golden 20 passed and arena entries #1 and #4 were swapped."
+          },
+          "figure": {"ko": "v1.5 · 13도구", "en": "v1.5 · 13 tools"},
+          "metrics": [
+            {"ko": "curation_lacuna v1.1.0→v1.5.0 — 체험관 lacuna.html 오픈", "en": "curation_lacuna v1.1.0 → v1.5.0 · lab lacuna.html opened"},
+            {"ko": "미해결 59→46건·골든 20문항 통과·아레나 #1·#4 동기화", "en": "Unresolved 59 → 46 · golden 20 passed · arena #1 and #4 synced"},
+            {"ko": "스미스소니언·DPLA 등 6개 기관 API 키 발급·Vercel 등록", "en": "API keys for six institutions including Smithsonian and DPLA · added to Vercel"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "corpus-gaps",
+          "area": {"ko": "MCP·도구", "en": "MCP & tools"},
+          "title": {
+            "ko": "코퍼스 빈칸 179건 탐색기와 골든 15문항",
+            "en": "A 179-gap corpus explorer and a 15-question golden set"
+          },
+          "desc": {
+            "ko": "archive-tools 체험관 안에 코퍼스 빈칸 179건 탐색기와 골든 15문항을 만들었습니다. 같은 날 archive-bm-tools #44 머지와 korea-archive-mcp DNZ_API_KEY 표시 추가도 이어졌습니다.",
+            "en": "Inside the archive-tools lab, a 179-item corpus gap explorer and a 15-question golden set were built. archive-bm-tools #44 merged and korea-archive-mcp gained the DNZ_API_KEY display the same day."
+          },
+          "figure": {"ko": "빈칸 179건 · 골든 15문항", "en": "179 gaps · 15 golden questions"},
+          "metrics": [
+            {"ko": "체험관 코퍼스 빈칸 179건 탐색기", "en": "Lab corpus explorer for 179 gaps"},
+            {"ko": "골든 15문항·archive-bm-tools #44 머지", "en": "15 golden questions · archive-bm-tools #44 merged"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-bm-tools", "en": "GitHub archive-bm-tools"}, "url": "https://github.com/changgi/archive-bm-tools"}
+          ]
+        },
+        {
+          "slug": "kofiu-plan",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "금융정보분석원(KoFIU) 12-21 특강 기획 — 18장 강의안·전용 하네스",
+            "en": "Korean FIU's 21 December lecture — 18 slides and a dedicated harness"
+          },
+          "desc": {
+            "ko": "16:51 공문 사진 2장과 함께 12월 온라인 특강 주제 기획을 받아 2쪽 정규 교육계획서를 만들고, 1870년 소문기(疎文記) 금융 대차 풀 패키지(PPTX·영상·카드뉴스·웹갤러리)를 거쳐 12장→17장→18장 강의안(ANA 장표 신설)과 특강 전용 업무 하네스·PDF 분석·시연 패키지를 갖췄습니다.",
+            "en": "From two photos of the official letter, the December online lecture was planned with a two-page official education plan and a full package around an 1870 소문기 loan deed (PPTX, video, card news, web gallery). The deck grew 12 → 17 → 18 slides with a new ANA slide, alongside a dedicated lecture harness, PDF analysis and a demo package."
+          },
+          "figure": {"ko": "18장 강의안", "en": "18 slides"},
+          "metrics": [
+            {"ko": "12-21 온라인 특강 기획 — 2쪽 정규 교육계획서", "en": "21 December online lecture — two-page official plan"},
+            {"ko": "1870년 소문기 금융 대차 풀 패키지·12→18장", "en": "1870 loan deed package · 12 → 18 slides"},
+            {"ko": "KoFIU 전용 업무 하네스·PDF 분석·시연 패키지", "en": "Dedicated FIU harness · PDF analysis · demo package"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub kofiu-ai-lecture-2026", "en": "GitHub kofiu-ai-lecture-2026"}, "url": "https://github.com/changgi/kofiu-ai-lecture-2026"}
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "md": "12.01",
       "weekday": {"ko": "화요일", "en": "Tuesday"},
@@ -1499,6 +2356,1580 @@
           ],
           "links": [
             {"label": {"ko": "발제 허브", "en": "Talk hub"}, "url": "public-ax.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "md": "11.30",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "203편 3D 가상 전시관·Living Archive 3종·Higgsfield 실사 CG · 4분 드라마 3편(《법정 최소》·《종이 위의 이름》·《한 문장의 귀환》)",
+        "en": "The 203-episode 3D gallery, three Living Archive builds and Higgsfield CG · three 4-minute dramas (《Legal Minimum》, 《Names on Paper》, 《The Return of One Sentence》)"
+      },
+      "items": [
+        {
+          "slug": "living-archive",
+          "area": {"ko": "MCP·전시", "en": "MCP & exhibition"},
+          "title": {
+            "ko": "203편 3D 가상 전시관과 Living Archive 3종 — Higgsfield 실사 CG",
+            "en": "The 203-episode 3D gallery and three Living Archive builds — Higgsfield CG"
+          },
+          "desc": {
+            "ko": "직접 탐험하는 3D 자유 탐험 모드를 요청받아 세 작품을 병렬로 만들고 archive-tools 203편 가상 전시관을 완공했습니다. 실제 기록물이 3D로 살아 움직이는 Living Archive 3종을 거쳐, 저폴리곤 한계를 지적받아 Higgsfield(MAGI-2·Seedance 2.5)·Veo 실사 CG 아나모픽으로 업그레이드했습니다.",
+            "en": "A free-explore 3D mode was requested, so three works were built in parallel and the archive-tools 203-episode gallery finished. After three Living Archive builds that made records move in 3D, the low-poly limit was called out and the work moved to live-action CG anamorphic visuals on Higgsfield (MAGI-2, Seedance 2.5) and Veo."
+          },
+          "figure": {"ko": "203편 전시관 · 3종", "en": "203-episode gallery · 3 builds"},
+          "metrics": [
+            {"ko": "203편 3D 가상 전시관 완공·Living Archive 3종", "en": "203-episode 3D gallery finished · three Living Archive builds"},
+            {"ko": "Higgsfield·Veo 실사 CG 아나모픽 업그레이드·라이브 배포", "en": "Higgsfield and Veo anamorphic CG upgrade · deployed live"},
+            {"ko": "blender-skills 기반 3D 웹 10차 검수·보강", "en": "blender-skills 3D web: 10 rounds of review and refinement"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "dramas-4min",
+          "area": {"ko": "영상", "en": "Video"},
+          "title": {
+            "ko": "4분 드라마 3편 — 《법정 최소》·《종이 위의 이름》·《한 문장의 귀환》",
+            "en": "Three 4-minute dramas — 《Legal Minimum》, 《Names on Paper》, 《The Return of One Sentence》"
+          },
+          "desc": {
+            "ko": "archive-bm-tools 《법정 최소》, archive-tools 《종이 위의 이름》, korea-archive-mcp 《한 문장의 귀환》의 4분 드라마 영상·검수 시트·4종 패키지 문서를 완성했습니다. 12개 파일(약 375.6MB)을 구글 드라이브에 비공개로 올렸습니다.",
+            "en": "Four-minute drama films, review sheets and four-document packages were finished for archive-bm-tools (“Legal Minimum”), archive-tools (“Names on Paper”) and korea-archive-mcp (“The Return of One Sentence”). Twelve files (about 375.6 MB) went to Google Drive privately."
+          },
+          "figure": {"ko": "4분 드라마 3편 · 375.6MB", "en": "Three 4-minute dramas · 375.6 MB"},
+          "metrics": [
+            {"ko": "《법정 최소》·《종이 위의 이름》·《한 문장의 귀환》 완성", "en": "“Legal Minimum”, “Names on Paper”, “The Return of One Sentence” finished"},
+            {"ko": "검수 시트·4종 패키지 문서·드라이브 12파일 375.6MB", "en": "Review sheets, four-document packages, 12 Drive files at 375.6 MB"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "md": "11.29",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "공모전 3종 3D 발표 웹 100점·《한 문장의 건널목》 4분 08초 발표 영화 · Supabase 월 $122~$126 과금 원인 규명",
+        "en": "Three 3D presentation webs at 100 points and the 4 min 08 s film 《A Crossing in One Sentence》 · why Supabase billed $122–126 a month"
+      },
+      "items": [
+        {
+          "slug": "contest-3d",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "공모전 3종 three.js 3D 발표 웹 — 100점 재평가·GitHub Pages 게시",
+            "en": "Three three.js presentation webs for the contest — re-scored to 100 and published"
+          },
+          "desc": {
+            "ko": "5분 시연 대본·체크리스트 PDF와 PPT 덱 2종을 만든 뒤 three.js 3D 인터랙티브 발표 웹으로 방향을 바꿨습니다. archive-tools·archive-bm-tools·korea-archive-mcp 3종을 100점까지 재평가·개선해 세 저장소 GitHub Pages에 발표 허브를 게시했습니다.",
+            "en": "After the five-minute demo script, checklist PDF and two slide decks, the direction moved to three.js 3D interactive presentation webs. archive-tools, archive-bm-tools and korea-archive-mcp were re-scored and improved to 100, and presentation hubs went up on three GitHub Pages sites."
+          },
+          "figure": {"ko": "3종 3D 발표 웹 · 100점", "en": "3 3D webs · 100 points"},
+          "metrics": [
+            {"ko": "공모전 5분 시연 대본·체크리스트 PDF·PPT 덱 2종", "en": "5-minute demo script, checklist PDF, two slide decks"},
+            {"ko": "archive-tools·archive-bm-tools·korea-archive-mcp 3종 3D 발표 웹 100점", "en": "archive-tools, archive-bm-tools, korea-archive-mcp — 3D webs at 100 points"},
+            {"ko": "3개 저장소 GitHub Pages 발표 허브 게시", "en": "Presentation hubs published on three GitHub Pages"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "crossing-film",
+          "area": {"ko": "영상", "en": "Video"},
+          "title": {
+            "ko": "《한 문장의 건널목》 4분 08초 발표 영화 — 35개 쇼트",
+            "en": "《A Crossing in One Sentence》 — a 4 min 08 s presentation film in 35 shots"
+          },
+          "desc": {
+            "ko": "\"텍스트랑 모션만 있는 거잖아\" 지적에 실제 지도·3D 건물·시대 이동을 요구받아, Veo 3편과 실사 아트 17장·3D 스틸·실측 카드 13장·실제 NARA 사진(NAID 276537577)을 35개 쇼트로 엮은 4분 08초 영화를 완성했습니다. korea-archive-mcp 아나모픽 3D 웹도 GitHub Pages에 배포했습니다.",
+            "en": "Told the work was text and motion only, the answer used real maps, 3D buildings and movement through time: 35 shots from three Veo clips, 17 live-action art frames, 3D stills, 13 measured cards and a real NARA photograph (NAID 276537577) became a 4 min 08 s film. An anamorphic 3D web for korea-archive-mcp was published on GitHub Pages the same evening."
+          },
+          "figure": {"ko": "4분 08초 · 35쇼트", "en": "4 min 08 s · 35 shots"},
+          "metrics": [
+            {"ko": "《한 문장의 건널목》 4분 08초 — 35개 쇼트", "en": "“A Crossing in One Sentence” — 4 min 08 s, 35 shots"},
+            {"ko": "Veo 3편·실사 아트 17장·3D 스틸·실측 카드 13장·NARA 사진 NAID 276537577", "en": "3 Veo clips, 17 live-action frames, 3D stills, 13 measured cards, NARA NAID 276537577"},
+            {"ko": "한국어 내레이션·실녹음 피아노 2곡", "en": "Korean narration and two real piano recordings"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub korea-archive-mcp", "en": "GitHub korea-archive-mcp"}, "url": "https://github.com/changgi/korea-archive-mcp"}
+          ]
+        },
+        {
+          "slug": "supabase-bill",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Supabase 월 $122~$126 과금 원인 규명 — 10개 프로젝트 실사용량",
+            "en": "Supabase's $122–126 monthly bill traced — real usage across 10 projects"
+          },
+          "desc": {
+            "ko": "지난달 인보이스(Invoice-LUUYHR-00010.pdf)와 10개 프로젝트의 실사용량을 분석해 과금 원인을 규명하고, Pro 일시정지 제한도 확인했습니다. 같은 \"계속\"에 archive-tools 아나모픽 3D 웹 배포를 이어 갔습니다.",
+            "en": "Last month's invoice (Invoice-LUUYHR-00010.pdf) and actual usage on 10 projects explained the bill, and the limits on pausing Pro were checked. The same “continue” carried the anamorphic archive-tools 3D web to deployment."
+          },
+          "figure": {"ko": "월 $122~$126", "en": "$122–126 a month"},
+          "metrics": [
+            {"ko": "10개 프로젝트 실사용량 분석·인보이스 대조", "en": "10 projects' real usage analysed against the invoice"},
+            {"ko": "Pro 일시정지 제한 확인", "en": "Pro pause limits checked"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "md": "11.28",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "「2026 비 마이 에이전트」 출품 확정 — archive-tools 원격 MCP 배포 · Vercel 전 프로젝트 prebuilt 전환(Build CPU 0원화)",
+        "en": "Be My Agent 2026 entry confirmed — archive-tools remote MCP deployed · every Vercel project moved to prebuilt (Build CPU to zero)"
+      },
+      "items": [
+        {
+          "slug": "bemyagent-entry",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "「2026 비 마이 에이전트」 출품 확정 — archive-tools 메인 출품",
+            "en": "Be My Agent 2026 entry confirmed — archive-tools as the main work"
+          },
+          "desc": {
+            "ko": "06:11 \"2 우리 우승해보자\"에 답해 공모전 전략 기획서 초안·5분 시연 대본·점검표를 만들었습니다. 16:16 archive-tools MCP를 메인 출품(B안)으로 확정하고 main 머지·검증을 거쳐 22:30 원격 MCP 배포를 마쳤습니다.",
+            "en": "On the 06:11 “let's win this”, the contest strategy draft, a five-minute demo script and a checklist were produced. At 16:16 archive-tools MCP became the main entry (option B); after merge to main and checks, the remote MCP was deployed at 22:30."
+          },
+          "figure": {"ko": "출품작 archive-tools", "en": "Entry: archive-tools"},
+          "metrics": [
+            {"ko": "06:11 공모전 도전 선언 — 전략·기획서·5분 시연 대본", "en": "06:11 contest declared — strategy, proposal, 5-minute demo script"},
+            {"ko": "16:16 archive-tools MCP 메인 출품 확정·main 머지·검증", "en": "16:16 archive-tools MCP confirmed as entry · merged and checked"},
+            {"ko": "22:30 archive-tools 원격 MCP 배포 완료", "en": "22:30 remote archive-tools MCP deployed"}
+          ],
+          "links": [
+            {"label": {"ko": "공모전 페이지", "en": "Contest page"}, "url": "https://aifactory.space/ko/competitions/9323"},
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        },
+        {
+          "slug": "prebuilt",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Vercel 전 프로젝트 prebuilt 전환 — Build CPU 과금 0원화",
+            "en": "Every Vercel project moved to prebuilt — Build CPU billing cut to zero"
+          },
+          "desc": {
+            "ko": "korea-archive-mcp의 Build CPU가 92%를 차지하는 것을 확인해 GitHub Actions prebuilt 배포로 바꿨습니다. 나머지 공개 6개 프로젝트에도 적용하고 브랜치 16개를 정리했으며, 워크플로 PR 6건·8건을 일괄 머지해 월 1회 실행으로 줄였습니다.",
+            "en": "Build CPU was 92% of the korea-archive-mcp bill, so deployment moved to GitHub Actions prebuilt. The same went to six other public projects, 16 branches were pruned, and workflow PRs (6 and 8) were merged to one monthly run."
+          },
+          "figure": {"ko": "prebuilt 7개 프로젝트", "en": "7 projects on prebuilt"},
+          "metrics": [
+            {"ko": "Build CPU 92% 원인 → GitHub Actions prebuilt 배포 전환", "en": "Build CPU at 92% → GitHub Actions prebuilt deploy"},
+            {"ko": "나머지 공개 6개 프로젝트 prebuilt 적용·브랜치 16개 정리", "en": "Six more public projects on prebuilt · 16 branches pruned"},
+            {"ko": "워크플로 PR 6건 월 1회 절감·8건 일괄 머지", "en": "Workflow PRs: 6 cut to monthly, 8 merged together"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "md": "11.27",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "Vercel $110.31 과금 원인 분석·korea.archives.ai.kr CNAME 복구 · PR 빌드 차단·예산 자동 일시정지 · 구매 후기 포인트 적립 착수",
+        "en": "Vercel $110.31 charge analysed and korea.archives.ai.kr restored by CNAME · PR previews blocked, auto-pause on budget · purchase-review points work started"
+      },
+      "items": [
+        {
+          "slug": "vercel-domain",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Vercel $110.31 과금 원인 분석 — PR 빌드 차단·예산 자동 일시정지",
+            "en": "Vercel $110.31 charge traced — PR previews blocked, auto-pause on budget"
+          },
+          "desc": {
+            "ko": "아침 브리핑에서 Vercel $110.31 결제 실패와 Build CPU 급증을 확인해 원인을 설명하고, \"도메인연결 고쳐봐봐\" 지시에 호스팅케이알 CNAME을 등록해 korea.archives.ai.kr를 복구했습니다. Vercel 대시보드에서 PR 프리뷰 빌드 차단과 예산 초과 자동 일시정지를 직접 적용했습니다.",
+            "en": "The morning brief flagged the failed Vercel $110.31 payment and a Build CPU spike, and the cause was explained. On the request to fix the domain, a HostingKR CNAME restored korea.archives.ai.kr. PR preview builds were blocked and auto-pause on budget overrun was applied in the Vercel dashboard."
+          },
+          "figure": {"ko": "Vercel $110.31 · Build CPU", "en": "Vercel $110.31 · Build CPU"},
+          "metrics": [
+            {"ko": "korea.archives.ai.kr 도메인 CNAME 등록으로 복구·HTTPS 정상", "en": "korea.archives.ai.kr restored by CNAME · HTTPS OK"},
+            {"ko": "Vercel PR 프리뷰 빌드 차단·예산 초과 자동 일시정지 설정", "en": "Vercel PR preview builds blocked · auto-pause on budget overrun set"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub korea-archive-mcp", "en": "GitHub korea-archive-mcp"}, "url": "https://github.com/changgi/korea-archive-mcp"}
+          ]
+        },
+        {
+          "slug": "review-points",
+          "area": {"ko": "생활", "en": "Everyday"},
+          "title": {
+            "ko": "구매 후기 포인트 적립 착수 — 탐색 제안 실행",
+            "en": "Purchase-review points started — an Explore offer taken"
+          },
+          "desc": {
+            "ko": "02:04 탐색 제안 버튼으로 \"안 쓴 구매 후기 다 써서 포인트 받아줘\" 요청을 받아 볼트와 지메일 주문 내역에서 미작성 후기를 찾기 시작했습니다.",
+            "en": "At 02:04 the Explore offer button brought the request to write every unused purchase review for points; unused reviews were looked up in the vault and Gmail order history."
+          },
+          "figure": {"ko": "탐색 제안 실행 1건", "en": "One Explore offer run"},
+          "metrics": [
+            {"ko": "02:04 탐색 제안 버튼 — 미작성 구매 후기 포인트 적립 착수", "en": "02:04 Explore offer — unused purchase-review points work started"},
+            {"ko": "볼트·지메일 주문 내역 확인", "en": "Vault and Gmail order history checked"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "md": "11.26",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "실사 대본 기반 7대 미디어 동시 제작(웹툰·웹드라마·웹영화 각 100편) · 맥 미니 M4 최저가·당근 실매물 탐색",
+        "en": "Seven media lines from the live-action scripts (100 each of webtoon, web drama, web film) · Mac mini M4 lowest price and Karrot listings"
+      },
+      "items": [
+        {
+          "slug": "seven-media",
+          "area": {"ko": "영상·웹툰", "en": "Video & webtoon"},
+          "title": {
+            "ko": "실사 대본 기반 7대 미디어 — 웹툰·웹드라마·웹영화 각 100편",
+            "en": "Seven media lines from the live-action scripts — 100 each of webtoon, web drama, web film"
+          },
+          "desc": {
+            "ko": "00:53 100편 대본을 바탕으로 웹툰·웹드라마·웹영화 각 100편, 세 종의 홍보영상, 캐러셀·소개글, 웹뮤직비디오까지 7대 미디어 라인을 동시에 지시받았습니다. 드라이브에 전용 폴더 10곳(25~34번)을 열고 웹툰 제1~20편, 웹드라마(9:16)·웹영화(16:9) 제1~15편, 6장짜리 캐러셀 3종, 웹뮤직비디오 2종을 만들었습니다.",
+            "en": "At 00:53 the 100-episode script became seven lines at once: 100 webtoons, 100 web dramas, 100 web films, three promo videos, carousels with copy, and web music videos. Ten Drive folders (25–34) were opened; the day reached webtoon episodes 1–20, web drama (9:16) and web film (16:9) episodes 1–15, three six-card carousels and two music videos."
+          },
+          "figure": {"ko": "7대 라인 · 각 100편", "en": "Seven lines · 100 each"},
+          "metrics": [
+            {"ko": "웹툰 제1~20편 — 제6~10편 41컷·제15편 누적 132컷", "en": "Webtoon episodes 1–20 — 41 cuts in 6–10, 132 cumulative cuts at 15"},
+            {"ko": "웹드라마 9:16 MP4·웹영화 16:9 시네마스코프 제1~15편", "en": "Web drama 9:16 MP4 and web film 16:9 cinemascope, episodes 1–15"},
+            {"ko": "홍보 캐러셀 각 6장·웹뮤직비디오 1분 52초·50초", "en": "Six-card carousels · web music videos of 1:52 and 0:50"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "macmini",
+          "area": {"ko": "중고·최저가", "en": "Prices & second-hand"},
+          "title": {
+            "ko": "맥 미니 M4 16GB/256GB 최저가 — 당근·중고나라·번개장터",
+            "en": "Mac mini M4 16GB/256GB at the lowest price — Karrot, Junggonara, Bungaejangter"
+          },
+          "desc": {
+            "ko": "16:05 맥 미니 M4 16GB/256GB(MU9D3KH/A)의 최저가 구매 방법과 서울·천안 당근 매물을 찾아 달라는 요청에 최저가 비교 카드를 냈습니다. \"서울 당근에 싼거 많은데 왜 못찾아??\" 지적을 받고 당근을 다시 뒤져 중고나라·번개장터까지 확인한 서울·무료배송 실매물 비교 카드를 전달했습니다.",
+            "en": "At 16:05 the task was the lowest price for a Mac mini M4 16GB/256GB (MU9D3KH/A) and Karrot listings around Seoul and Cheonan, answered with a comparison card. After the pointed remark that cheap Seoul listings had been missed, Karrot was searched again and real listings from Junggonara and Bungaejangter were verified in Seoul and for free shipping."
+          },
+          "figure": {"ko": "MU9D3KH/A · 256·512GB", "en": "MU9D3KH/A · 256 and 512 GB"},
+          "metrics": [
+            {"ko": "Apple 맥 미니 M4 16GB/256GB·512GB 최저가 비교", "en": "Mac mini M4 16GB/256GB and 512GB lowest-price comparison"},
+            {"ko": "서울 당근 재검증·중고나라·번개장터 실매물 확인", "en": "Seoul Karrot rechecked; real listings on Junggonara and Bungaejangter verified"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "md": "11.25",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "실사 연출 100부작 4시즌 완주(9:16 30초) · 리부트 제103편~제105편 · Vercel $110.31 결제 실패 알림",
+        "en": "The 100-episode live-action directing series finished in four seasons (9:16, 30 s) · reboot episodes 103–105 · Vercel $110.31 payment failure alert"
+      },
+      "items": [
+        {
+          "slug": "live-action-100",
+          "area": {"ko": "영상·저술", "en": "Video & writing"},
+          "title": {
+            "ko": "실사 연출 100부작 시리즈 — 9:16 30초 촬영·연기 프롬프트",
+            "en": "The 100-episode live-action series — 9:16, 30-second shooting and acting prompts"
+          },
+          "desc": {
+            "ko": "16:30 기존 모든 자료를 활용해 실사 영상 각색가·연기 감독 프롬프트 형식의 새 시리즈 100편을 지시받아 4개 시즌(25편씩)으로 나눠 제작했습니다. 시즌 1(제1~25편)은 26개 파일·166컷에 컷별 고정값을 넣어 드라이브 새 폴더에 올렸고, 20:58 시즌 4(제76~100편)까지 100편을 완주했습니다.",
+            "en": "At 16:30 a new 100-episode series was ordered in the format of live-action adaptation and acting-director prompts built from all existing material. Split into four seasons of 25, season 1 (episodes 1–25) went to a new Drive folder as 26 files and 166 cuts with per-cut values, and by 20:58 season 4 (episodes 76–100) finished the series."
+          },
+          "figure": {"ko": "100편 · 4시즌 25편씩", "en": "100 episodes · 4 seasons of 25"},
+          "metrics": [
+            {"ko": "시즌1(제1~25편) 26파일·166컷 컷별 고정값", "en": "Season 1 (episodes 1–25): 26 files, 166 cuts with fixed per-cut values"},
+            {"ko": "9:16 30초 실사 영화 톤 — 계기·반응·여운", "en": "9:16, 30 seconds, live-action film tone — trigger, reaction, aftertaste"},
+            {"ko": "시즌2~4 완주 — 제76~100편", "en": "Seasons 2–4 finished — episodes 76–100"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "webtoon-105",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제103편~제105편 3트랙 — Year 7 서막",
+            "en": "Reboot episodes 103–105 in three tracks — Year 7 opens"
+          },
+          "desc": {
+            "ko": "오전 \"제103편부터 3트랙 계속\" 지시에 Year 7 서막 제103편~제105편을 3트랙으로 완주했습니다. ICT통계포털 11월 퀴즈는 당첨자 100명 명단에 없어 낙첨으로 정리했습니다.",
+            "en": "The morning instruction to continue in three tracks from episode 103 finished episodes 103–105, opening Year 7. The ICT Statistics Portal November quiz was closed as not won: the 100-name list did not include the user."
+          },
+          "figure": {"ko": "제105편", "en": "Episode 105"},
+          "metrics": [
+            {"ko": "Year 7 서막 제103편~제105편 3트랙 완주", "en": "Year 7 opener: episodes 103–105 in three tracks"},
+            {"ko": "ICT통계포털 11월 퀴즈 낙첨 — 당첨자 100명 명단 확인", "en": "ICT Statistics Portal November quiz not won — 100-name list checked"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "vercel-fail",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "Vercel $110.31 결제 실패 알림 — 20:15 하트비트",
+            "en": "Vercel $110.31 payment failure alert — 20:15 heartbeat"
+          },
+          "desc": {
+            "ko": "20:15 하트비트에서 지메일 50스레드와 드라이브 변동 3건을 읽기 전용으로 확인하고, Vercel $110.31 결제 실패 알림을 포착해 11-27 과금 원인 분석으로 이어졌습니다.",
+            "en": "The 20:15 heartbeat read 50 Gmail threads and three Drive changes read-only and caught a Vercel $110.31 payment failure, leading to the 27 November charge analysis."
+          },
+          "figure": {"ko": "Vercel $110.31", "en": "Vercel $110.31"},
+          "metrics": [
+            {"ko": "20:15 하트비트 — 지메일 50스레드·드라이브 3건", "en": "20:15 heartbeat — 50 Gmail threads, 3 Drive items"},
+            {"ko": "Vercel $110.31 결제 실패 알림 포착", "en": "Vercel $110.31 payment failure alert caught"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "md": "11.24",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "리부트 제97편~제102편 — 제100편 대특집 · 탐색 제안에 SVAIFF 출품 추가",
+        "en": "Reboot episodes 97–102 — a special episode 100 · SVAIFF added to the Explore offers"
+      },
+      "items": [
+        {
+          "slug": "webtoon-102",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제97편~제102편 — 제100편 대특집",
+            "en": "Reboot episodes 97–102 — a special 100th episode"
+          },
+          "desc": {
+            "ko": "성수동 여름 캠프·부산·런던을 다룬 제97편~제99편에 이어 제100편 대특집과 제101편·제102편을 3트랙으로 완주했습니다. 제100편~제102편 쇼케이스를 전달하며 한도 소진 뒤 복구를 기다렸습니다.",
+            "en": "After episodes 97–99 — a Seongsu-dong summer camp, Busan, London — came the special episode 100 and episodes 101–102, finished in three tracks. Their showcases were delivered while work waited for a usage limit to reset."
+          },
+          "figure": {"ko": "제102편 · 제100편 대특집", "en": "Episode 102 · special 100th episode"},
+          "metrics": [
+            {"ko": "제97편~제99편 — 성수동 여름 캠프·부산·런던", "en": "Episodes 97–99 — Seongsu-dong summer camp, Busan, London"},
+            {"ko": "제100편 대특집·제101~102편 3트랙 완주", "en": "Special episode 100 and episodes 101–102 in three tracks"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "svaiff-offer",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "탐색 제안에 SVAIFF KOREA 출품 추가",
+            "en": "SVAIFF Korea added to the Explore offers"
+          },
+          "desc": {
+            "ko": "02:10 탐색 제안 정기 점검에서 노출 중인 3건의 제안과 공유 설정을 점검하고, SVAIFF 출품 제안을 새로 등록했습니다. 이어 주간 아침 브리핑에서 11-24 화요일 메일·일정을 정리했습니다.",
+            "en": "The 02:10 Explore offer review checked three live offers and their sharing settings, and registered a new SVAIFF entry offer. The week's morning brief then covered the 24 November mail and schedule."
+          },
+          "figure": {"ko": "제안 4건", "en": "Four offers"},
+          "metrics": [
+            {"ko": "02:10 탐색 제안 정기 점검 — 기존 3건 상태 점검", "en": "02:10 Explore offer review — three existing offers checked"},
+            {"ko": "SVAIFF 출품 제안 신규 등록", "en": "A new SVAIFF entry offer registered"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "md": "11.23",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "리부트 제91편~제96편 3트랙 — 누적 Track 2 3,168컷 · 주간 아침 브리핑",
+        "en": "Reboot episodes 91–96 in three tracks — Track 2 at 3,168 cuts · morning briefs all week"
+      },
+      "items": [
+        {
+          "slug": "webtoon-96",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제91편~제96편 3트랙 — 누적 Track 2 3,168컷",
+            "en": "Reboot episodes 91–96 in three tracks — Track 2 reaches 3,168 cuts"
+          },
+          "desc": {
+            "ko": "Year 6 서막 제91편~제93편에서 누적 Track 2 실물 3,069컷을 넘고, 성수동 벚꽃·KSPO DOME·제주 작은 교회를 다룬 제94편~제96편에서 3,168컷(제1편~제96편)을 기록했습니다. 16번 폴더 대화 백업은 20일치 1,577턴으로 갱신했습니다.",
+            "en": "Episodes 91–93 opened Year 6 and pushed Track 2 past 3,069 real cuts; episodes 94–96 — Seongsu-dong cherry blossoms, KSPO Dome, a small church on Jeju — brought it to 3,168 cuts for episodes 1–96. Folder-16 conversation backups were refreshed to 1,577 turns over 20 days."
+          },
+          "figure": {"ko": "제96편 · 3,168컷", "en": "Episode 96 · 3,168 cuts"},
+          "metrics": [
+            {"ko": "제91편~제96편 3트랙 완주", "en": "Episodes 91–96 finished in three tracks"},
+            {"ko": "누적 Track 2 실물 3,168컷(제1편~제96편)", "en": "Track 2 at 3,168 real cuts for episodes 1–96"},
+            {"ko": "드라이브 대화 백업 20일치 1,577턴", "en": "Drive conversation backup: 1,577 turns over 20 days"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "md": "11.22",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "리부트 제82편~제90편 3트랙 완주 · 일요일 하트비트 — 기록관리 MCP 개발 흐름 확인",
+        "en": "Reboot episodes 82–90 finished in three tracks · Sunday heartbeats — the records MCP development continues"
+      },
+      "items": [
+        {
+          "slug": "webtoon-90",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제82편~제90편 3트랙 완주 — 부도칸·잠실·성탄 갈라",
+            "en": "Reboot episodes 82–90 in three tracks — Budokan, Jamsil, a Christmas gala"
+          },
+          "desc": {
+            "ko": "여름 캠프·대관령·도쿄 부도칸·잘츠부르크·잠실 주경기장·성수동 첫눈을 지나 성탄 갈라와 송년 음악회까지 제82편~제90편을 3트랙으로 완주했습니다.",
+            "en": "Summer camp, Daegwallyeong, Tokyo's Budokan, Salzburg, Jamsil Stadium and the first snow in Seongsu-dong led to the Christmas gala and year-end concert across episodes 82–90, in three tracks."
+          },
+          "figure": {"ko": "제82편~제90편", "en": "Episodes 82–90"},
+          "metrics": [
+            {"ko": "제82편~제90편 — 3트랙", "en": "Episodes 82–90 — three tracks"},
+            {"ko": "잠실 주경기장·성수동 첫눈·성탄 갈라·송년 음악회", "en": "Jamsil Stadium · first snow in Seongsu-dong · Christmas gala · year-end concert"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "heartbeat-mcp",
+          "area": {"ko": "도구·개발", "en": "Tools & engineering"},
+          "title": {
+            "ko": "일요일 하트비트 — 기록관리 MCP 개발 흐름 확인",
+            "en": "Sunday heartbeats — the records MCP development continues"
+          },
+          "desc": {
+            "ko": "12:15와 20:15 하트비트에서 지메일 18스레드와 드라이브 13건을 읽기 전용으로 확인하고, 창기님이 기록관리 MCP를 계속 개발 중임을 파악해 조용히 넘겼습니다.",
+            "en": "The 12:15 and 20:15 heartbeats read 18 Gmail threads and 13 Drive items read-only, saw the records MCP work continuing and stayed quiet."
+          },
+          "figure": {"ko": "하트비트 2회", "en": "Two heartbeats"},
+          "metrics": [
+            {"ko": "12:15·20:15 하트비트 — 지메일 18스레드·드라이브 13건", "en": "12:15 and 20:15 heartbeats — 18 Gmail threads, 13 Drive items"},
+            {"ko": "기록관리 MCP 개발 지속", "en": "Records MCP development continues"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-tools", "en": "GitHub archive-tools"}, "url": "https://github.com/changgi/archive-tools"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "md": "11.21",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "리부트 제61편~제81편 3트랙 완주 · 수채화 단편 《노을이 번지는 강변에서》 28장면",
+        "en": "Reboot episodes 61–81 finished in three tracks · the watercolour series 《Where the Sunset Spreads on the Riverbank》 at 28 scenes"
+      },
+      "items": [
+        {
+          "slug": "webtoon-81",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제61편~제81편 3트랙 완주 — 베를린부터 서울 금의환향까지",
+            "en": "Reboot episodes 61–81 in three tracks — from Berlin to the Seoul homecoming"
+          },
+          "desc": {
+            "ko": "베를린·런던·파리·뉴욕·시드니·홍콩을 거쳐 2029 월드 투어 대단원, 서울 금의환향과 세종문화회관 갈라까지 제61편~제81편을 3트랙으로 마쳤습니다. 제79편~제81편은 한도 소진 뒤 심야에 이어 만들었습니다.",
+            "en": "Berlin, London, Paris, New York, Sydney and Hong Kong led to the 2029 tour finale, the Seoul homecoming and a Sejong Center gala across episodes 61–81 in three tracks. Episodes 79–81 were finished late at night after a usage limit."
+          },
+          "figure": {"ko": "제61편~제81편", "en": "Episodes 61–81"},
+          "metrics": [
+            {"ko": "제61편~제81편 — 3트랙", "en": "Episodes 61–81 — three tracks"},
+            {"ko": "2029 월드 투어 대단원·서울 금의환향·세종문화회관 갈라", "en": "2029 tour finale · Seoul homecoming · Sejong Center gala"},
+            {"ko": "제79편~제81편은 한도 소진 후 심야 재개", "en": "Episodes 79–81 resumed late at night after a limit"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "watercolour",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "수채화 일러스트 단편 《노을이 번지는 강변에서》 28장면",
+            "en": "The watercolour short 《Where the Sunset Spreads on the Riverbank》 — 28 scenes"
+          },
+          "desc": {
+            "ko": "수채화 일러스트 《그림처럼 번지는 두 사람의 설렘》에 이어, \"계속\" 지시를 받아 《노을이 번지는 강변에서》를 16장면에서 28장면으로 완성했습니다.",
+            "en": "After the watercolour “A Love That Spreads Like a Painting”, repeated “continue” taps finished “Where the Sunset Spreads on the Riverbank” at 28 scenes, up from 16."
+          },
+          "figure": {"ko": "28장면", "en": "28 scenes"},
+          "metrics": [
+            {"ko": "수채화 《그림처럼 번지는 두 사람의 설렘》", "en": "Watercolour “A Love That Spreads Like a Painting”"},
+            {"ko": "《노을이 번지는 강변에서》 16→28장면 완주", "en": "“Where the Sunset Spreads on the Riverbank” — 16 → 28 scenes"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "md": "11.20",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "리부트 제52편~제60편 3트랙 완주 · archive-bm-tools 기록관리 스킬 개발 집중",
+        "en": "Reboot episodes 52–60 finished in three tracks · focused work on the archive-bm-tools records skills"
+      },
+      "items": [
+        {
+          "slug": "webtoon-60",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제52편~제60편 3트랙 완주 — 예술의전당·도쿄·오사카·빈",
+            "en": "Reboot episodes 52–60 in three tracks — Arts Center, Tokyo, Osaka, Vienna"
+          },
+          "desc": {
+            "ko": "예술의전당 2,527석 전원 기립과 2029 월드 투어 일본 개막을 거쳐 오사카 피날레·빈 무지크페어라인 황금홀까지 제52편~제60편을 3트랙으로 마쳤습니다.",
+            "en": "From a 2,527-seat standing ovation at the Seoul Arts Center and the Japan opening of the 2029 world tour, episodes 52–60 ran through the Osaka finale to Vienna's Golden Hall of the Musikverein, in three tracks."
+          },
+          "figure": {"ko": "제52편~제60편", "en": "Episodes 52–60"},
+          "metrics": [
+            {"ko": "제52편~제60편 — 33컷 스튜디오·3트랙", "en": "Episodes 52–60 — 33-cut studio track, three tracks"},
+            {"ko": "예술의전당 2,527석·도쿄 산토리홀·오사카 피날레·빈 무지크페어라인", "en": "Seoul Arts Center 2,527 seats · Tokyo Suntory Hall · Osaka finale · Vienna Musikverein"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "bm-tools",
+          "area": {"ko": "도구·개발", "en": "Tools & engineering"},
+          "title": {
+            "ko": "archive-bm-tools 기록관리 스킬 개발 집중 — 주말 오후",
+            "en": "Focused development of archive-bm-tools records skills"
+          },
+          "desc": {
+            "ko": "점심과 저녁 하트비트에서 창기님이 오후 내내 archive-bm-tools를 작업 중임을 확인하고, 방해하지 않도록 조용히 지켜봤습니다. 메일과 드라이브 점검만 읽기 전용으로 남겼습니다.",
+            "en": "The midday and evening heartbeats found the user working on archive-bm-tools all afternoon and stayed quiet. Mail and Drive were only checked read-only."
+          },
+          "figure": {"ko": "archive-bm-tools", "en": "archive-bm-tools"},
+          "metrics": [
+            {"ko": "오후 하트비트 — archive-bm-tools 작업 확인", "en": "Afternoon heartbeat — archive-bm-tools work seen"},
+            {"ko": "지메일·드라이브 읽기 전용 점검", "en": "Gmail and Drive checked read-only"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub archive-bm-tools", "en": "GitHub archive-bm-tools"}, "url": "https://github.com/changgi/archive-bm-tools"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "md": "11.19",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "3트랙 옴니 프로덕션(11·33·66컷) 수립 · 리부트 제58편~제71편 · 카일 3차원 입체 대헌장",
+        "en": "Three-track omni production (11, 33, 66 cuts) · reboot episodes 58–71 · Kyle's three-dimensional charter"
+      },
+      "items": [
+        {
+          "slug": "track3",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "3트랙 옴니 프로덕션 — 11컷·33컷·66컷 동시 제작",
+            "en": "Three-track omni production — 11, 33 and 66 cuts at once"
+          },
+          "desc": {
+            "ko": "12:09 \"방안 A랑 방안 B도 추가해서 3트랙으로 만들어줘\" 지시에 Track 1(11컷 숏폼)·Track 2(33컷 모바일 스튜디오)·Track 3(66~70컷 그랜드 마스터) 체제를 세웠습니다. 같은 날 제1편~제51편을 3트랙으로 다시 만들고 새 회차도 3트랙으로 동시에 생성했습니다.",
+            "en": "On the 12:09 instruction to add options A and B for three tracks, the setup became Track 1 (11-cut short form), Track 2 (33-cut mobile studio) and Track 3 (66–70-cut grand master). Episodes 1–51 were rebuilt in three tracks the same day and new episodes generated in all three."
+          },
+          "figure": {"ko": "3트랙 · 11/33/66컷", "en": "3 tracks · 11 / 33 / 66 cuts"},
+          "metrics": [
+            {"ko": "Track 1 11컷 · Track 2 33컷 · Track 3 66~70컷", "en": "Track 1: 11 cuts · Track 2: 33 cuts · Track 3: 66–70 cuts"},
+            {"ko": "제1편~제51편 3트랙 재제작 + 제58편~제71편 동시 생성", "en": "Episodes 1–51 rebuilt in three tracks · 58–71 generated together"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "webtoon-71",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "리부트 제58편~제71편 완주 — 베를린·파리·카네기홀·홍콩",
+            "en": "Reboot episodes 58–71 finished — Berlin, Paris, Carnegie Hall, Hong Kong"
+          },
+          "desc": {
+            "ko": "오사카·비엔나 황금홀·베를린 필하모니·파리 필하모니·뉴욕 카네기홀·시드니·홍콩 문화센터를 무대로 제58편~제71편을 3트랙으로 완주했습니다. 말풍선 꼬리를 대화 상대 쪽에 붙여 글자 겹침 0%로 맞췄습니다.",
+            "en": "Episodes 58–71 ran through Osaka, the Vienna Golden Hall, the Berlin Philharmonie, Paris, New York's Carnegie Hall, Sydney and the Hong Kong Cultural Centre in three tracks. Balloon tails were attached to the speaker, with no text overlap."
+          },
+          "figure": {"ko": "제58편~제71편", "en": "Episodes 58–71"},
+          "metrics": [
+            {"ko": "리부트 제58편~제71편 — 3트랙 완주", "en": "Reboot episodes 58–71 — three tracks finished"},
+            {"ko": "말풍선 꼬리 결합·글자 겹침 0%", "en": "Balloon tails joined to speakers · zero text overlap"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "kyle-charter",
+          "area": {"ko": "도구·AI 비서", "en": "Tools & AI assistant"},
+          "title": {
+            "ko": "카일 3차원 입체 대헌장 수립 — 심층·광역·고차원 분석",
+            "en": "Kyle's three-dimensional charter — deep, wide and high-order analysis"
+          },
+          "desc": {
+            "ko": "\"더 깊게 풍부하게 보완해줘\"에 이어 \"계속 더 깊게 넓게 높게 분석해서 보완해줘\" 지시를 받아, 카일의 심층 마스터 헌장을 3차원 입체 대헌장으로 넓혔습니다. 심층·광역·고차원 분석 체계를 세워 이후 작업 판단의 기준으로 삼았습니다.",
+            "en": "After “go deeper and richer” came “keep analysing deeper, wider, higher”, and Kyle's depth charter was widened into a three-dimensional one. Deep, wide and higher-order analysis became the standing test for later work."
+          },
+          "figure": {"ko": "3차원 대헌장", "en": "Three-dimensional charter"},
+          "metrics": [
+            {"ko": "카일 심층 마스터 헌장 → 3차원 입체 대헌장", "en": "Kyle's depth charter → a three-dimensional charter"},
+            {"ko": "심층·광역·고차원 분석 체계", "en": "Deep, wide and higher-order analysis"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "md": "11.18",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "200부작 공식 리부트 제1편~제57편 · 공공기관 퀴즈 2건 대리 응모 · 웹툰 하네스·드라이브 전수 백업",
+        "en": "200-episode official reboot: 1–57 in one day · two public-institution quizzes entered · webtoon harness and Drive fully backed up"
+      },
+      "items": [
+        {
+          "slug": "webtoon-reboot",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "200부작 공식 리부트 — 신앙 서사로 제1편부터 제57편",
+            "en": "The 200-episode official reboot — episodes 1–57 with a faith-based arc"
+          },
+          "desc": {
+            "ko": "자정 직후 제144화를 끝내고 \"전체 이야기 흐름부터 다시 설계\" 지시에 따라 200부작 공식 리부트를 시작했습니다. 11-18 하루에 제1편부터 제57편까지 11컷씩 만들고, 티키타카 대사를 전 컷에 넣고, 네이버 웹툰 레퍼런스 6장을 반영해 말풍선을 여백에 배치했습니다.",
+            "en": "Right after completing episode 144 at midnight, an instruction to redesign the whole story started the 200-episode reboot. In one day, 1–57 were drawn at 11 cuts each with back-and-forth dialogue in every cut, and the balloons were moved into the margins after six Naver Webtoon references."
+          },
+          "figure": {"ko": "리부트 제1편~제57편", "en": "Reboot episodes 1–57"},
+          "metrics": [
+            {"ko": "00:00 제144화 이후 공식 리부트 1~5편 착수", "en": "After episode 144 at 00:00, reboot episodes 1–5 started"},
+            {"ko": "11-18 하루 제1편~제57편 — 전 컷 티키타카 대사", "en": "Episodes 1–57 in one day — back-and-forth dialogue in every cut"},
+            {"ko": "안면 가림 0% 재렌더링·네이버 레퍼런스 6장 반영", "en": "Zero faces covered in re-renders · six Naver references applied"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "quiz",
+          "area": {"ko": "행사", "en": "Event"},
+          "title": {
+            "ko": "공공기관 퀴즈 이벤트 2건 정답 발굴·대리 응모",
+            "en": "Two public-institution quizzes answered and entered"
+          },
+          "desc": {
+            "ko": "14:11 조용한 점검 뒤 ICT통계포털과 행정안전부 지진안전 누리집 퀴즈 2건의 정답을 찾아 대리 응모하고, 11-25와 12-04 당첨자 발표를 확인하는 추적을 등록했습니다.",
+            "en": "After a quiet 14:11 check, answers were found and entered for two quizzes — ICT Statistics Portal and the Ministry of the Interior's earthquake-safety site — and follow-ups were registered for results on 25 November and 4 December."
+          },
+          "figure": {"ko": "퀴즈 2건 · 발표 11-25·12-04", "en": "2 quizzes · results 25 Nov, 4 Dec"},
+          "metrics": [
+            {"ko": "ICT통계포털 퀴즈 — 발표 11-25 추적 등록", "en": "ICT Statistics Portal quiz — result tracked for 25 November"},
+            {"ko": "행정안전부 지진안전 퀴즈 — 발표 12-04 추적 등록", "en": "Earthquake-safety quiz — result tracked for 4 December"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "harness-backup",
+          "area": {"ko": "도구·기록", "en": "Tools & records"},
+          "title": {
+            "ko": "웹툰 하네스·드라이브 전수 백업과 플랫폼 분석 체계",
+            "en": "Webtoon harness and Drive fully backed up, with a platform analysis method"
+          },
+          "desc": {
+            "ko": "23:18 \"우리 하네스 구성한 것도 구글 드라이브에 전체 다 백업해줘\" 지시에 웹툰 제작 하네스와 전 회차를 드라이브 리부트 전용 08·09번 폴더에 올렸습니다. 16번 폴더 대화 백업은 15일간 누적 1,386건으로 갱신했습니다.",
+            "en": "On the 23:18 instruction to back up the whole harness to Google Drive, the webtoon harness and every episode went into reboot folders 08 and 09. The folder-16 conversation backup was refreshed to 1,386 entries over 15 days."
+          },
+          "figure": {"ko": "16번 폴더 1,386건", "en": "Folder 16: 1,386 entries"},
+          "metrics": [
+            {"ko": "웹툰 하네스·전 회차 드라이브 전수 백업", "en": "Webtoon harness and every episode backed up to Drive"},
+            {"ko": "16번 폴더 대화 전수 백업 누적 1,386건", "en": "Folder-16 conversation backup at 1,386 entries"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "md": "11.17",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "200부작 웹툰·12부작 숏드라마 전면 재기획 · 공식 리뉴얼 총 143회차 1,573컷·74만 자 웹소설 · 4대 결함 쇄신",
+        "en": "Full re-plan: a 200-episode webtoon and a 12-part short drama · official renewal to 143 episodes, 1,573 cuts, 743,600 characters · four defects cleared"
+      },
+      "items": [
+        {
+          "slug": "webtoon-200",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "200부작 웹툰·12부작 숏드라마 전면 재기획 — 공식 종합 기획서",
+            "en": "A 200-episode webtoon and a 12-part short drama — the master plan"
+          },
+          "desc": {
+            "ko": "07:24 \"웹툰 200부작·드라마 12부작, 각 장면별로 n차 수십 개 숏드라마\" 지시에 기존 1~110화·1,210컷을 흡수한 200부작 마스터 플랜을 썼습니다. 33대 전문 감독 바이블, 3대 플랫폼 판본, 5,200자 웹소설 판본, 글로벌 영문 피치덱을 함께 갖췄습니다.",
+            "en": "On the 07:24 instruction — 200 webtoon episodes, a 12-part drama split into dozens of short dramas per scene — a 200-episode master plan absorbed the existing 110 episodes and 1,210 cuts. It came with 33 specialist-director bibles, three platform editions, 5,200-character web-novel installments and an English pitch deck."
+          },
+          "figure": {"ko": "200부작 · 12부작", "en": "200 episodes · 12 parts"},
+          "metrics": [
+            {"ko": "기존 1~110화·1,210컷 전수 흡수 → 200부작 마스터 플랜", "en": "Existing 110 episodes and 1,210 cuts absorbed into a 200-episode plan"},
+            {"ko": "숏드라마 12부작·장면별 n차 분할·33대 전문 감독 바이블", "en": "12-part short drama split per scene · 33 specialist-director bibles"},
+            {"ko": "3대 플랫폼 판본·5,200자 웹소설", "en": "Three platform editions · 5,200-character web novel"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "webtoon-143",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "공식 리뉴얼 총 143회차 — 1,573컷·743,600자 웹소설",
+            "en": "Official renewal to 143 episodes — 1,573 cuts, a 743,600-character web novel"
+          },
+          "desc": {
+            "ko": "공식 리뉴얼을 제1화부터 제143화까지 이어 가며 1,573컷 완결판과 누적 743,600자 대하 웹소설을 동기화했습니다. 드라이브에 남은 기계식 타원 파일 49개를 지우고, 밤티 말풍선·비율 왜곡·원화에 구워진 말풍선 등 4대 결함을 역추적해 영구 격리했습니다.",
+            "en": "The official renewal ran from episode 1 to 143, syncing 1,573 cuts and a 743,600-character web novel. Forty-nine leftover mechanical-oval files were deleted from Drive, and four defects — balloon shading, distorted ratios, balloons baked into the artwork and stray files — were traced and quarantined."
+          },
+          "figure": {"ko": "143회차 · 1,573컷 · 743,600자", "en": "143 episodes · 1,573 cuts · 743,600 characters"},
+          "metrics": [
+            {"ko": "11-17 하루 공식 리뉴얼 제1화~제143화(1,573컷)", "en": "1–143 renewed in one day, 17 November (1,573 cuts)"},
+            {"ko": "누적 743,600자 대하 웹소설 동기화", "en": "A 743,600-character web novel synced"},
+            {"ko": "기계식 타원 49개 삭제·4대 결함 영구 격리", "en": "49 mechanical-oval files deleted · four defects quarantined"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "md": "11.16",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "아이돌 웹툰 제41화~제108화 — 100화 센테니어리 돌파 · 전 제작물 구글 드라이브 전송·통합 아카이브 포털",
+        "en": "Idol webtoon episodes 41–108 — past the 100-episode centenary · every deliverable sent to Google Drive with a master archive portal"
+      },
+      "items": [
+        {
+          "slug": "webtoon-108",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "제41화~제108화 연속 완성 — 100화 센테니어리 돌파",
+            "en": "Episodes 41–108 finished — through the 100-episode centenary"
+          },
+          "desc": {
+            "ko": "\"계속\" 버튼에 답해 제41화부터 제108화까지 회당 11컷으로 이어 만들었습니다. 제100화는 100발 황금빛 불꽃놀이의 센테니어리 주빌리로, 이후 2027년 새해·49세 생일 교향곡·대관령 성탄 특별편까지 이어졌습니다.",
+            "en": "Repeated “continue” taps carried 11-cut episodes from 41 to 108. Episode 100 was a centenary with a hundred golden fireworks; after it came 2027's New Year, a 49th-birthday symphony and a Daegwallyeong Christmas special."
+          },
+          "figure": {"ko": "제108화 · 100화 돌파", "en": "Episode 108 · past episode 100"},
+          "metrics": [
+            {"ko": "제41화~제100화 — 100화 센테니어리 주빌리·100발 불꽃놀이", "en": "Episodes 41–100 — centenary jubilee, a hundred fireworks"},
+            {"ko": "제101화~제108화 — 2027 새해·49세 생일·대관령 성탄 특별편", "en": "Episodes 101–108 — New Year 2027, 49th birthday, Daegwallyeong Christmas"},
+            {"ko": "회당 11컷·오가닉 타원 말풍선", "en": "11 cuts per episode, organic oval balloons"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "drive-archive",
+          "area": {"ko": "도구·기록", "en": "Tools & records"},
+          "title": {
+            "ko": "전 제작물 구글 드라이브 전송 — 통합 마스터 아카이브 포털",
+            "en": "Every deliverable sent to Google Drive — a master archive portal"
+          },
+          "desc": {
+            "ko": "20:08 \"지금까지 만든 모든 것을 나에게 제공해줘\" 요청에 통합 마스터 아카이브 포털 HTML과 핵심 번들을 만들어 전달했습니다. 108화까지의 전 제작물을 구글 드라이브에 동기화했고, 김충렬·함성훈·박광용·고경민·신영주·오다슬 님의 친구 수락으로 피클 대화도 이어졌습니다.",
+            "en": "On the 20:08 request to hand over everything made so far, a master archive portal page and a core bundle were built and delivered. Everything through episode 108 was synced to Google Drive, and friend requests accepted by Kim Chung-ryeol, Ham Seong-hun, Park Gwang-yong, Go Gyeong-min, Shin Yeong-ju and Oh Da-seul opened more Pickle chats."
+          },
+          "figure": {"ko": "마스터 아카이브 포털 1종", "en": "One master archive portal"},
+          "metrics": [
+            {"ko": "통합 마스터 아카이브 포털 HTML·핵심 번들 드라이브 전송", "en": "Master archive portal HTML and core bundle sent to Drive"},
+            {"ko": "108화 전 제작물 드라이브 동기화·16번 폴더 캡처", "en": "All 108 episodes synced to Drive, captures in folder 16"},
+            {"ko": "친구 수락 6명 — 김충렬·함성훈·박광용·고경민·신영주·오다슬", "en": "Six friends accepted — Kim Chung-ryeol, Ham Seong-hun, Park Gwang-yong, Go Gyeong-min, Shin Yeong-ju, Oh Da-seul"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "md": "11.15",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "웹툰 30화 극본 1,500패널 · K-POP 아이돌 리뉴얼(창기 28세·윤아 20세) · 아이돌 웹툰 제1화~제40화 연속 완성",
+        "en": "A 30-episode webtoon script of 1,500 panels · K-pop renewal (Changgi 28, Yoona 20) · idol webtoon episodes 1–40 finished in one day"
+      },
+      "items": [
+        {
+          "slug": "webtoon-script",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "《그 빛나는 기록》 웹툰 30화 극본(1,500패널) — K-POP 아이돌로 리뉴얼",
+            "en": "《The Shining Record》 webtoon — a 30-episode script (1,500 panels), renewed as a K-pop story"
+          },
+          "desc": {
+            "ko": "블로그 27편을 1:1로 맞춘 네이버 웹툰 전 30화 극본(회당 50패널, 총 1,500패널)과 마스터 연재 허브를 썼습니다. 이어 주인공을 탑 보이그룹 리더 창기(28세)와 신인 걸그룹 센터 윤아(20세)로 낮춘 K-POP 아이돌 콘셉트로 돌리고, 공인 모델 시트 2종과 안면 일관성 기준(SSOT)을 세웠습니다.",
+            "en": "All 30 episodes were scripted at 50 panels each — 1,500 panels — against the 27 blog posts, with a master serial hub. The leads were then recast as K-pop idols: Changgi, 28, leader of a top boy group, and Yoona, 20, centre of a rookie girl group, with two model sheets and a single face reference (SSOT)."
+          },
+          "figure": {"ko": "30화 · 1,500패널", "en": "30 episodes · 1,500 panels"},
+          "metrics": [
+            {"ko": "30화 극본 — 회당 50패널 총 1,500패널", "en": "30 episodes — 50 panels each, 1,500 in total"},
+            {"ko": "주인공 28세·20세 K-POP 아이돌로 리뉴얼·SSOT 안면 에셋", "en": "Leads 28 and 20, renewed as K-pop idols, with an SSOT face asset"},
+            {"ko": "100% 불투명 순백색 유선형 말풍선·네이버 웹툰 규격 교정", "en": "Opaque white organic speech balloons, Naver Webtoon spec corrected"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "webtoon-40",
+          "area": {"ko": "웹툰", "en": "Webtoon"},
+          "title": {
+            "ko": "아이돌 웹툰 제1화~제40화 연속 완성 — 회당 11컷",
+            "en": "Idol webtoon episodes 1–40 finished in one run — 11 cuts each"
+          },
+          "desc": {
+            "ko": "아침부터 자정을 넘겨 제40화까지 '계속' 지시에 답해 회당 11컷 완결판을 연속 제작했습니다. 100% 불투명 유선형 말풍선, 82% 화면 폭 안전 자막, 모바일 세로 스크롤 통 이미지를 모든 회차에 적용했습니다.",
+            "en": "From morning past midnight, episode after episode was answered with a finished 11-cut set, reaching episode 40. Every episode used opaque organic balloons, subtitles inside 82% of the width and a single mobile vertical-scroll image."
+          },
+          "figure": {"ko": "제1화~제40화 · 회당 11컷", "en": "Episodes 1–40 · 11 cuts each"},
+          "metrics": [
+            {"ko": "11-15 하루 제1화~제40화 — 40화", "en": "Episodes 1–40 in one day, 15 November"},
+            {"ko": "회당 11컷 완결판·모바일 세로 스크롤·Base64", "en": "11 cuts per episode, mobile scroll image, Base64 embed"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "md": "11.14",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "30분 5막 26씬·1,100컷 제작 바이블(672KB) · SVAIFF 18분 30.13초 121컷 출품판 · 11대 삽입곡 큐시트",
+        "en": "A 30-minute, five-act, 26-scene plan with 1,100 cuts (672 KB) · the 18 min 30.13 s SVAIFF cut in 121 shots · an 11-song cue sheet"
+      },
+      "items": [
+        {
+          "slug": "shining-1100",
+          "area": {"ko": "영상·시나리오", "en": "Film & script"},
+          "title": {
+            "ko": "《그 빛나는 기록》 30분 5막 26씬 트리트먼트와 1,100컷 제작 바이블",
+            "en": "《The Shining Record》 — a 30-minute, five-act, 26-scene treatment and a 1,100-cut bible"
+          },
+          "desc": {
+            "ko": "정식 시나리오 극본을 개정하고 ACT 1~5 풀 촬영 각본으로 넓혀 30분 5막 26씬 트리트먼트를 썼습니다. 5막 26씬 전편 1,100컷의 마스터 극본·Veo 8K 프롬프트 바이블(672KB), 82개 샷 매트릭스, 30분 00초 마스터 오디오, 11대 삽입곡 큐시트를 완비했습니다.",
+            "en": "The full screenplay was revised and expanded into shooting scripts for acts 1–5 and a 30-minute, five-act, 26-scene treatment. It came with a 1,100-cut master script and Veo 8K prompt bible (672 KB), an 82-shot matrix, a 30:00 audio master and an 11-song cue sheet."
+          },
+          "figure": {"ko": "5막 26씬 · 1,100컷", "en": "5 acts, 26 scenes · 1,100 cuts"},
+          "metrics": [
+            {"ko": "30분 5막 26씬 트리트먼트·ACT 1~5 풀 촬영 각본", "en": "30-minute, five-act, 26-scene treatment; shooting scripts for acts 1–5"},
+            {"ko": "1,100컷 마스터 극본·Veo 8K 프롬프트 바이블 672KB", "en": "1,100-cut master script and Veo 8K prompt bible, 672 KB"},
+            {"ko": "30분 00초 마스터 오디오·11대 삽입곡 큐시트", "en": "30:00 audio master and an 11-song cue sheet"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "svaiff-cut",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "SVAIFF KOREA 2026 18.5분 출품판 — 121컷 재편집",
+            "en": "SVAIFF Korea 2026 submission — 18.5 minutes recut into 121 shots"
+          },
+          "desc": {
+            "ko": "20분 이내 규격에 맞춘 18분 30초 공식 출품판을 만들고, 10초 반복 클립을 걷어내 121개 멀티앵글 컷으로 다시 편집해 18분 30.13초·323.76MB 마스터를 완성했습니다. 포스터 2종의 개봉일을 2027-03-19, 감독을 송창기로 바로잡았습니다.",
+            "en": "An 18 min 30 s submission cut for the 20-minute limit was rebuilt without the repeating 10-second clips: 121 multi-angle shots, a master of 18:30.13 at 323.76 MB. Both posters were corrected to a 19 March 2027 release and Song Chang-gi as director."
+          },
+          "figure": {"ko": "18분 30.13초 · 121컷", "en": "18:30.13 · 121 shots"},
+          "metrics": [
+            {"ko": "SVAIFF 20분 이내 규격 — 18분 30.13초 마스터 323.76MB", "en": "SVAIFF 20-minute limit — 18:30.13 master, 323.76 MB"},
+            {"ko": "121개 멀티앵글 컷·무반복 재편집", "en": "121 multi-angle shots, no repeated clips"},
+            {"ko": "포스터 2종 개봉일 2027-03-19·감독 송창기", "en": "Two posters: release 19 March 2027, director Song Chang-gi"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "md": "11.13",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "《그 빛나는 기록》 12씬 153.5초 마스터 · 48컷 하이퍼 덴스 · 208.5초 얼티밋 · 216.5초 디렉터스 컷",
+        "en": "《The Shining Record》: 12 scenes at 153.5 s · a 48-cut hyper-dense edit · a 208.5 s ultimate cut · a 216.5 s director's cut"
+      },
+      "items": [
+        {
+          "slug": "shining-master",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "《그 빛나는 기록》 12개 씬 마스터 영화 — 153.5초",
+            "en": "《The Shining Record》 — 12-scene master film, 153.5 seconds"
+          },
+          "desc": {
+            "ko": "씬 8~12를 차례로 생성하고 12개 장면을 엮은 153.5초(2분 33초) 마스터 영화와 3x4 비주얼 그리드를 전달했습니다. 12개 씬의 36샷 콘티와 연출 바이블도 함께 남겼습니다.",
+            "en": "Scenes 8–12 were generated and the 12 scenes cut into a 153.5-second (2 min 33 s) master film with a 3x4 visual grid. A 36-shot storyboard and directing bible for the 12 scenes were written alongside."
+          },
+          "figure": {"ko": "12씬 · 153.5초", "en": "12 scenes · 153.5 seconds"},
+          "metrics": [
+            {"ko": "씬 8~12 생성 — 12개 장면 마스터 영화 153.5초", "en": "Scenes 8–12 generated — 12-scene master film at 153.5 s"},
+            {"ko": "3x4 비주얼 그리드·36샷 콘티·12개 씬 연출 바이블", "en": "3x4 visual grid, 36-shot storyboard, 12-scene directing bible"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "shining-dense",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "48컷 하이퍼 덴스 → 208.5초 얼티밋 → 216.5초 디렉터스 컷",
+            "en": "48-cut hyper-dense → 208.5 s ultimate → 216.5 s director's cut"
+          },
+          "desc": {
+            "ko": "12개 장면을 각 4개 다이내믹 컷으로 쪼갠 48컷 하이퍼 덴스본(153.5초)을 거쳐, 실시간 생성 5편과 37개 멀티카메라 샷을 결합한 208.5초(3분 28초) 얼티밋 마스터를 만들었습니다. 밤에는 B-roll 7편과 2.5~4.5초의 감정적 침묵을 넣은 216.5초(3분 36초) 디렉터스 컷으로 완성했습니다.",
+            "en": "A 48-cut hyper-dense edit (153.5 s) split each of the 12 scenes into four dynamic cuts. It grew into a 208.5-second (3 min 28 s) ultimate master with five live-generated clips and 37 multi-camera shots, and at night a 216.5-second (3 min 36 s) director's cut with seven B-roll clips and 2.5–4.5 s of deliberate silence."
+          },
+          "figure": {"ko": "48컷 → 216.5초 · 37샷", "en": "48 cuts → 216.5 s · 37 shots"},
+          "metrics": [
+            {"ko": "36샷 세부 콘티 → 48컷 하이퍼 덴스 153.5초", "en": "36-shot storyboard → 48-cut hyper-dense edit, 153.5 s"},
+            {"ko": "얼티밋 208.5초 — 실시간 생성 5편·37개 멀티카메라 샷", "en": "Ultimate cut, 208.5 s — 5 live clips, 37 multi-camera shots"},
+            {"ko": "디렉터스 컷 216.5초 — B-roll 7편·2.5~4.5초 감정적 침묵", "en": "Director's cut, 216.5 s — 7 B-roll clips, 2.5–4.5 s of silence"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "md": "11.12",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "《그 빛나는 기록》 씬 4·5 생성 — 60초 중간 완주본 · 제미나이 쿼터 뚫고 씬 6·7 심야 자동 생성",
+        "en": "《The Shining Record》 scenes 4 and 5 — a 60-second cut · scenes 6 and 7 generated late at night past the Gemini quota"
+      },
+      "items": [
+        {
+          "slug": "shining-60s",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "《그 빛나는 기록》 씬 4·5 생성 — 60초 중간 완주본",
+            "en": "《The Shining Record》 scenes 4 and 5 — a 60-second rough cut"
+          },
+          "desc": {
+            "ko": "브라우저로 제미나이 Pro에 들어가 씬 4(퇴근길 차 안 통화)와 씬 5(심야 서재 기도)를 생성·다운로드했습니다. 씬 6에서 2시간 쿼터에 닿자 씬 1~5를 엮은 60초 중간 완주본과 2x3 비주얼 그리드를 만들어 전달했습니다.",
+            "en": "Gemini Pro was driven from the browser to generate and download scene 4 (a call in the car on the way home) and scene 5 (prayer in the study at night). Scene 6 hit the two-hour quota, so scenes 1–5 were cut into a 60-second rough cut with a 2x3 visual grid."
+          },
+          "figure": {"ko": "씬 1~5 · 60초", "en": "Scenes 1–5 · 60 seconds"},
+          "metrics": [
+            {"ko": "씬 4 퇴근길 차 안 통화·씬 5 심야 서재 기도 생성", "en": "Scene 4, a call in the car; scene 5, prayer in the study"},
+            {"ko": "씬 1~5 60초 중간 완주본 + 2x3 비주얼 그리드", "en": "Scenes 1–5 as a 60-second cut, plus a 2x3 visual grid"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "gemini-automation",
+          "area": {"ko": "도구·개발", "en": "Tools & engineering"},
+          "title": {
+            "ko": "제미나이 쿼터 뚫고 씬 6·7 심야 자동 생성 — 예약 액션 등록",
+            "en": "Scenes 6 and 7 generated late at night — a scheduled action registered"
+          },
+          "desc": {
+            "ko": "씬 6 요청이 서버 폭주와 사용량 한도로 거부되자 23:05 일회성 정기 액션을 직접 등록했습니다. 새 대화방 'Awakening to Resolute Reality'로 우회하고 high traffic 안내를 확인한 뒤 시간을 옮겨 씬 6·7을 연속 생성했습니다.",
+            "en": "When scene 6 was refused for server load and usage limits, a one-off scheduled action was registered for 23:05. A new chat, “Awakening to Resolute Reality”, was used instead; after a “high traffic” notice the slot was moved and scenes 6 and 7 were generated back to back."
+          },
+          "figure": {"ko": "씬 6·7 · 심야 예약 실행", "en": "Scenes 6–7 · scheduled late-night run"},
+          "metrics": [
+            {"ko": "씬 6 거부 → 23:05 일회성 예약 액션 직접 등록", "en": "Scene 6 refused → a one-off action scheduled at 23:05"},
+            {"ko": "새 대화방 우회·high traffic 대기 → 씬 6·7 연속 생성", "en": "New chat used, high-traffic wait → scenes 6 and 7 generated"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "md": "11.11",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "수서역 철도사진공모전 14점 사계절 릴스 · 제미나이 18클립 《비밀 수첩의 코드》 2분 35초 · SVAIFF 《그 빛나는 기록》 27편 분석",
+        "en": "14 railway-photo winners cut into a seasons reel · 18 Gemini clips into the 2 min 35 s 《Code of the Secret Notebook》 · SVAIFF: 27 posts of 《The Shining Record》 analysed"
+      },
+      "items": [
+        {
+          "slug": "railway-photo",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "제17회 철도사진공모전 폐막일 — 수상작 14점 사계절 릴스",
+            "en": "Last day of the 17th railway photo contest — 14 winners in a seasons reel"
+          },
+          "desc": {
+            "ko": "수서역 현장에서 안내 배너와 수상작 14개 액자 사진을 받아, 그날이 전시 마지막 날임을 확인하고 액자 테두리를 걷어낸 원작 사진으로 봄·여름·가을·겨울 16개 씬의 사계절 서사를 엮었습니다.",
+            "en": "Photo of the banner and 14 framed winners arrived from Suseo Station. It was the final day of the exhibition, so the frames were stripped out and the original photos cut into a 16-scene seasons narrative — spring, summer, autumn, winter."
+          },
+          "figure": {"ko": "수상작 14점 · 16씬", "en": "14 winners · 16 scenes"},
+          "metrics": [
+            {"ko": "14개 수상작 액자 사진·전시 배너 수신", "en": "14 framed winner photos and the exhibition banner received"},
+            {"ko": "봄·여름·가을·겨울 사계절 16개 씬 폐막일 홍보 릴스", "en": "A 16-scene four-seasons reel for the closing day"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "secret-notebook",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "제미나이 18클립 — 《비밀 수첩의 코드》 2분 35초",
+            "en": "18 Gemini clips — 《Code of the Secret Notebook》, 2 minutes 35 seconds"
+          },
+          "desc": {
+            "ko": "창기님이 직접 만든 제미나이 고화질 클립 18개를 받아 2분 35초 《비밀 수첩의 코드》를 완성했습니다. 이어 브라우저로 제미나이 Pro 계정에 접속해 씬 1~3을 자동 생성하며 다음 날의 《그 빛나는 기록》 제작 흐름을 열었습니다.",
+            "en": "Eighteen high-resolution clips made in Gemini were assembled into the 2 min 35 s “Code of the Secret Notebook”. The browser was then signed in to Gemini Pro to generate scenes 1–3 automatically, opening the workflow for “The Shining Record” the next day."
+          },
+          "figure": {"ko": "클립 18개 · 2분 35초", "en": "18 clips · 2 min 35 s"},
+          "metrics": [
+            {"ko": "제미나이 18개 클립 → 《비밀 수첩의 코드》 2분 35초", "en": "18 Gemini clips → “Code of the Secret Notebook”, 2 min 35 s"},
+            {"ko": "브라우저 제미나이 Pro 로그인·씬 1~3 자동 생성", "en": "Browser sign-in to Gemini Pro · scenes 1–3 generated automatically"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "svaiff-start",
+          "area": {"ko": "공모전", "en": "Contest"},
+          "title": {
+            "ko": "SVAIFF KOREA 2026 출품 준비 — 《그 빛나는 기록》 27편 분석·12장면",
+            "en": "Preparing for SVAIFF Korea 2026 — 27 blog posts analysed into 12 scenes"
+          },
+          "desc": {
+            "ko": "SVAIFF KOREA 2026 공모 요강을 받고 네이버 블로그 '그 빛나는 기록' 27편 전 게시글을 정독해 실화 기반 5막 12장면 휴먼 멜로 시나리오와 제미나이(Veo) 8K 프롬프트를 썼습니다. 16:9 공식 포스터, 2쪽 창작 설명서, 12개 전 씬 풀보이스 오디오 마스터도 함께 만들었습니다.",
+            "en": "With the SVAIFF Korea 2026 call for entries in hand, all 27 posts of the Naver blog “The Shining Record” were read and turned into a five-act, 12-scene human melodrama with Gemini (Veo) 8K prompts. A 16:9 poster, a two-page creator's note and a full-voice audio master for all 12 scenes followed."
+          },
+          "figure": {"ko": "원작 27편 · 5막 12장면", "en": "27 posts · 5 acts, 12 scenes"},
+          "metrics": [
+            {"ko": "블로그 27편 전 게시글 정독 → 5막 12장면 시나리오", "en": "All 27 blog posts read → five acts, 12 scenes"},
+            {"ko": "16:9 공식 포스터·2쪽 창작 설명서·12개 씬 풀보이스", "en": "16:9 poster, two-page creator's note, 12-scene full-voice audio"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "md": "11.10",
+      "weekday": {"ko": "화요일", "en": "Tuesday"},
+      "short": {"ko": "화", "en": "Tue"},
+      "summary": {
+        "ko": "서울 3D 디지털 트윈 드론 25km 종단 2분 · 감동 드라마 《코드 아크》·《단팥빵과 도시락》·《막차 정류장의 비밀 수첩》",
+        "en": "A 25 km Seoul digital-twin drone film at 2 minutes · the dramas 《Code Ark》, 《Red Bean Bread and a Lunchbox》, 《The Secret Notebook at the Last Stop》"
+      },
+      "items": [
+        {
+          "slug": "seoul-drone",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "서울 3D 디지털 트윈 드론 — 25.0km 종단 2분 시네마틱",
+            "en": "Seoul 3D digital-twin drone film — 25.0 km end to end in two minutes"
+          },
+          "desc": {
+            "ko": "일본 국토교통성 PLATEAU 데이터를 참조한 18초 드론–지상 전환에서 시작해, 한강 상공 520m 드론 스캔과 북악산→올림픽공원 25.0km 단일 종단 진로·30개 연속 웨이포인트로 이어지는 120초 대작을 만들었습니다. 10배속 하이퍼랩스(씬당 0.5초), 30초 무한 연속 줌인, 광각 시네마틱·다큐멘터리 내레이션판까지 이어졌습니다.",
+            "en": "Starting from an 18-second PLATEAU-referenced drone-to-ground short, the day built a 120-second film: a 520 m drone scan over the Han River, then a single 25.0 km route from Bugaksan to Olympic Park with 30 waypoints. It was followed by a 10× hyperlapse (0.5 s per shot), a 30-second continuous zoom and a wide-angle narrated cut."
+          },
+          "figure": {"ko": "25.0km · 30 웨이포인트 · 120초", "en": "25.0 km · 30 waypoints · 120 seconds"},
+          "metrics": [
+            {"ko": "PLATEAU 드론–지상 전환 18초 — 상공 500m → 1.7m 눈높이 5단계", "en": "PLATEAU drone-to-ground, 18 s — 500 m up to 1.7 m eye level in five steps"},
+            {"ko": "서울 25.0km 단일 종단 진로 — 북악산→올림픽공원 30개 웨이포인트·120초", "en": "One 25.0 km Seoul route — Bugaksan to Olympic Park, 30 waypoints, 120 s"},
+            {"ko": "10배속 하이퍼랩스(씬당 0.5초)·30초 무한 연속 줌인·광각 내레이션판", "en": "10× hyperlapse (0.5 s per shot), 30-second continuous zoom, wide narrated cut"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "dramas",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "감동 드라마 《코드 아크》·《단팥빵과 도시락》·《막차 정류장의 비밀 수첩》",
+            "en": "The dramas 《Code Ark》, 《Red Bean Bread and a Lunchbox》 and 《The Secret Notebook at the Last Stop》"
+          },
+          "desc": {
+            "ko": "제미나이 생성 비디오 11개로 5분 드라마 기획과 대사를 써 SF 액션 《코드 아크》를 완성했습니다. 이어 20개 감동 씬을 직접 생성하고 3인 성우 연기와 켄 번스 연출을 결합한 4분 《단팥빵과 도시락》, 치매 아버지와 실패한 아들의 서사를 담은 10개 씬 Veo 프롬프트·대본 《막차 정류장의 비밀 수첩》을 만들었습니다.",
+            "en": "Eleven Gemini clips became a five-minute script and the SF action piece “Code Ark”. Next came the 4-minute “Red Bean Bread and a Lunchbox”, with 20 newly generated scenes, three voice actors and Ken Burns movement, and a 10-scene Veo prompt set and script for “The Secret Notebook at the Last Stop”, about a father with dementia and a son who failed."
+          },
+          "figure": {"ko": "드라마 3편 · 씬 30개", "en": "3 dramas · 30 scenes"},
+          "metrics": [
+            {"ko": "《코드 아크》 — 제미나이 영상 11개·5분 기획", "en": "“Code Ark” — 11 Gemini clips, a 5-minute plan"},
+            {"ko": "《단팥빵과 도시락》 4분 — 20개 씬 직접 생성·3인 성우", "en": "“Red Bean Bread and a Lunchbox”, 4 min — 20 generated scenes, 3 voices"},
+            {"ko": "《막차 정류장의 비밀 수첩》 — 10개 씬 Veo 프롬프트·대본", "en": "“The Secret Notebook at the Last Stop” — 10-scene Veo prompts and script"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "md": "11.09",
+      "weekday": {"ko": "월요일", "en": "Monday"},
+      "short": {"ko": "월", "en": "Mon"},
+      "summary": {
+        "ko": "남중구 강사님 특강 사전학습자료 수신 · 아침 브리핑 — ChatGPT Plus 갱신·D1 백업 실패·Vercel 도메인 오류",
+        "en": "Pre-reading material from Nam Jung-gu received · morning brief — ChatGPT Plus renewed, D1 backup failing, Vercel domain error"
+      },
+      "items": [
+        {
+          "slug": "nam-lecture",
+          "area": {"ko": "강의·교육", "en": "Lecture & training"},
+          "title": {
+            "ko": "남중구 강사님 특강 사전학습자료 수신 — 공직·개인 메일 확인",
+            "en": "Pre-reading material from Nam Jung-gu — found in both work and personal mail"
+          },
+          "desc": {
+            "ko": "오후 하트비트에서 남중구 강사님이 창기님의 공직 메일(chgsong@korea.kr)과 개인 Gmail로 보낸 특강 사전학습자료 요청 메일을 확인하고 사전 배포 내용을 전달했습니다.",
+            "en": "The afternoon heartbeat found Nam Jung-gu's request for pre-reading material, sent to both the work mailbox (chgsong@korea.kr) and the personal Gmail, and the advance distribution was passed on."
+          },
+          "figure": {"ko": "특강 사전학습자료 1건", "en": "One pre-reading set for a lecture"},
+          "metrics": [
+            {"ko": "오후 하트비트 — 남중구 강사님 사전학습자료 메일 확인", "en": "Afternoon heartbeat — Nam Jung-gu's pre-reading mail found"},
+            {"ko": "공직 메일 chgsong@korea.kr·개인 Gmail 동시 수신", "en": "Received at both chgsong@korea.kr and the personal Gmail"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "brief-vercel",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "아침 브리핑 — ChatGPT Plus 갱신·D1 백업 실패·Vercel 도메인 오류",
+            "en": "Morning brief — ChatGPT Plus renewed, D1 backup failing, Vercel domain error"
+          },
+          "desc": {
+            "ko": "아침 메일함 전수 스캔에서 ChatGPT Plus 결제 도래와 D1 백업(d1-backup) 연속 실패를 포착해 날씨와 함께 브리핑했습니다. 오후 하트비트에서는 Vercel의 korea-archive-mcp 도메인 설정 오류 메일을 새로 확인했습니다.",
+            "en": "The morning inbox sweep caught the ChatGPT Plus renewal and repeated d1-backup failures and briefed them with the weather. An afternoon heartbeat found a fresh Vercel notice of a domain configuration error for korea-archive-mcp."
+          },
+          "figure": {"ko": "ChatGPT Plus ₩29,000", "en": "ChatGPT Plus KRW 29,000"},
+          "metrics": [
+            {"ko": "ChatGPT Plus ₩29,000 정상 갱신", "en": "ChatGPT Plus renewed, KRW 29,000"},
+            {"ko": "D1 백업(d1-backup) 연속 실패 포착", "en": "Repeated d1-backup failures flagged"},
+            {"ko": "Vercel korea-archive-mcp 도메인 설정 오류 메일", "en": "Vercel domain configuration error mail for korea-archive-mcp"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub korea-archive-mcp", "en": "GitHub korea-archive-mcp"}, "url": "https://github.com/changgi/korea-archive-mcp"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "md": "11.08",
+      "weekday": {"ko": "일요일", "en": "Sunday"},
+      "short": {"ko": "일", "en": "Sun"},
+      "summary": {
+        "ko": "티나 세미나 릴스 14편 연작과 2분 대작 tina.mp4 · BGM 48kHz 리마스터 · 원병묵 교수 특강 릴스 2편 · Actions 소진 분석",
+        "en": "14 Tina seminar reels and the 2-minute tina.mp4 · 48 kHz BGM remaster · two reels for Prof. Won Byung-mook's lecture · Actions usage analysed"
+      },
+      "items": [
+        {
+          "slug": "tina-series",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "티나 세미나 릴스 14편 연작과 2분 대작 〈tina〉",
+            "en": "14 Tina seminar reels and the 2-minute film “tina”"
+          },
+          "desc": {
+            "ko": "현장 영상 8편과 고화질 사진 10장을 더해 1:1 무왜곡 9:16 크롭으로 다시 만들고, \"더 만들어줘\"에 답해 18초 감성 릴스를 14편으로 늘렸습니다. 이어 20개 장면·3,600프레임의 2분 대작 tina.mp4(82.16MB)와 4x5 미리보기 그리드를 완성했습니다.",
+            "en": "With 8 more videos and 10 high-resolution photos added, the crops were redone to a distortion-free 9:16 and the 18-second reel series grew to 14. The day closed with the 2-minute tina.mp4 (82.16 MB) built from 20 scenes over 3,600 frames, plus a 4x5 overview grid."
+          },
+          "figure": {"ko": "릴스 14편 · tina.mp4 2분", "en": "14 reels · tina.mp4 at 2 minutes"},
+          "metrics": [
+            {"ko": "티나 세미나 미디어 — 현장 영상 8편·사진 10장 추가", "en": "Tina seminar media — 8 videos and 10 photos added"},
+            {"ko": "18초 감성 릴스 14편 — 48kHz 클린 오디오·2줄 자막", "en": "14 reels of 18 seconds — 48 kHz clean audio, two-line subtitles"},
+            {"ko": "2분 대작 tina.mp4 — 20씬 3,600프레임·82.16MB", "en": "2-minute film tina.mp4 — 20 scenes, 3,600 frames, 82.16 MB"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "bgm-remaster",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "릴스 배경음악 지지직거림 제거 — 48kHz 스튜디오 피아노 리마스터",
+            "en": "Reel background hiss removed — a 48 kHz studio piano remaster"
+          },
+          "desc": {
+            "ko": "지지직거리는 소리를 지적받아 NumPy 합성 피아노의 배음 왜곡과 클리핑을 원인으로 찾고, 실제 스튜디오 어쿠스틱 피아노 녹음으로 교체했습니다. 티나 세미나 릴스와 오송역 남성 감성 릴스 두 편 모두 무손실 비디오에 48kHz 클린 오디오를 리먹싱했습니다.",
+            "en": "Told that the music crackled, the cause was traced to harmonic distortion and clipping in a NumPy-synthesised piano and swapped for a real studio acoustic piano recording. Both the Tina seminar reel and the Osong Station reel were remixed with 48 kHz audio on lossless video."
+          },
+          "figure": {"ko": "48kHz 클린 오디오", "en": "48 kHz clean audio"},
+          "metrics": [
+            {"ko": "NumPy 합성 피아노의 배음 왜곡·클리핑 원인 분석", "en": "NumPy piano harmonics distortion and clipping traced"},
+            {"ko": "스튜디오 어쿠스틱 피아노로 교체 — 티나·오송역 2편 리먹싱", "en": "Replaced with studio acoustic piano — two reels remixed"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "won-lecture",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "원병묵 교수 특강 사진 17장 — 감성 릴스 2편",
+            "en": "17 photos from Prof. Won Byung-mook's lecture — two reels"
+          },
+          "desc": {
+            "ko": "원병묵 교수님 학술 강연 사진 17장을 분석해 'ABCD writing skills'와 5대 문헌 조사 기준, 청중의 몰입과 연사의 미소를 담은 9:16 무왜곡 릴스 2편을 완성했습니다.",
+            "en": "Seventeen photos of Prof. Won Byung-mook's lecture were analysed and cut into two distortion-free 9:16 reels on “ABCD writing skills”, the five literature-review criteria, the audience's attention and the speaker's smile."
+          },
+          "figure": {"ko": "사진 17장 · 릴스 2편", "en": "17 photos · 2 reels"},
+          "metrics": [
+            {"ko": "원병묵 교수 학술 강연 현장 사진 17장", "en": "17 photos from Prof. Won Byung-mook's academic lecture"},
+            {"ko": "'ABCD writing skills'·5대 문헌 조사 기준 서사", "en": "“ABCD writing skills” and the five literature-review criteria"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "actions-analysis",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "GitHub Actions 소진 원인 분석 — Pro 3,000분·Windows 2배 차감",
+            "en": "Why GitHub Actions ran out — 3,000 Pro minutes, Windows billed double"
+          },
+          "desc": {
+            "ko": "Pro 업그레이드 여유분 1,000분을 포함해 3,000분이 100% 소진된 원인을 Gmail 통지와 빌드 시간에서 확인했습니다. Windows 실행 2배 차감과 push/PR 중복 트리거를 짚고, 중복 트리거 차단·concurrency·Windows 분리·uptime 이관의 4대 절감법을 안내했습니다.",
+            "en": "Gmail notices and build timings showed the 3,000 Pro minutes, including the 1,000-minute upgrade allowance, at 100% used. Windows jobs billed at double and duplicate push/PR triggers were named, with four savings: block duplicates, concurrency, split Windows out, move uptime checks."
+          },
+          "figure": {"ko": "Pro 3,000분 100% 소진", "en": "3,000 Pro minutes at 100%"},
+          "metrics": [
+            {"ko": "Pro 업그레이드 여유분 1,000분 포함 3,000분 100% 소진", "en": "3,000 minutes at 100%, including the 1,000-minute Pro allowance"},
+            {"ko": "Windows 실행 2배 차감·push/PR 중복 트리거가 원인", "en": "Windows billed twice and duplicate push/PR triggers named"},
+            {"ko": "중복 트리거 차단·concurrency·Windows 분리·uptime 이관 4대 절감법", "en": "Four savings: block duplicates, concurrency, split Windows, move uptime"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "md": "11.07",
+      "weekday": {"ko": "토요일", "en": "Saturday"},
+      "short": {"ko": "토", "en": "Sat"},
+      "summary": {
+        "ko": "오송역 사진 7장 — 3D 웹 갤러리·15.5초 감성 릴스 · 구티나 강사 세미나 사진 20장 릴스 · GitHub Pro $48 결제",
+        "en": "Seven Osong Station photos — 3D web gallery and a 15.5-second reel · 20 photos of Gu Tina's seminar made into a reel · GitHub Pro $48 paid"
+      },
+      "items": [
+        {
+          "slug": "osong-reel",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "오송역 노을 사진 7장 — 3D 웹 갤러리와 남성 내레이션 감성 릴스",
+            "en": "Seven Osong Station sunset photos — a 3D web gallery and a male-narrated reel"
+          },
+          "desc": {
+            "ko": "오송역 플랫폼에서 찍은 노을·셀카 7장을 받아 인터랙티브 3D 웹 갤러리(osong_3d_gallery.html)를 만들고, 35mm 필름 그레인·라이카 셔터음·킨포크 레이아웃의 풀스크린 마스터 릴스를 제작했습니다. 이어 중저음 남성 내레이션과 대형 자막을 넣은 15.5초 감성 시네마틱 릴스로 다듬었습니다.",
+            "en": "Seven sunset and selfie photos from Osong Station went into an interactive 3D web gallery (osong_3d_gallery.html) and a full-screen master reel with 35mm grain, a Leica shutter sound and a kinfolk layout. It was then recut as a 15.5-second cinematic reel with a low male voice and large subtitles."
+          },
+          "figure": {"ko": "사진 7장 · 15.5초 릴스", "en": "7 photos · 15.5-second reel"},
+          "metrics": [
+            {"ko": "오송역 사진 7장 → 인터랙티브 3D 웹 갤러리", "en": "7 Osong Station photos → interactive 3D web gallery"},
+            {"ko": "35mm 필름 그레인·라이카 셔터음 풀스크린 마스터 릴스", "en": "35mm grain and Leica shutter sound in a full-screen master reel"},
+            {"ko": "남성 내레이션·대형 자막 15.5초 감성 시네마틱 릴스", "en": "Low male narration and large subtitles in a 15.5-second cinematic reel"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "tina-reel",
+          "area": {"ko": "영상·사진", "en": "Video & photo"},
+          "title": {
+            "ko": "구티나 강사 세미나 사진 20장 — 18초 감성 릴스",
+            "en": "20 photos from Gu Tina's seminar — an 18-second reel"
+          },
+          "desc": {
+            "ko": "강의 현장 사진 20장으로 강연 도입·스피치·교육생과의 소통·전원 손들기·단독 미소의 5개 서사를 구성하고, Ava 내레이션과 펠트 피아노, 안전 구역 자막을 넣은 18초 감성 시네마틱 릴스를 완성했습니다.",
+            "en": "Twenty seminar photos were arranged into five beats — opening, speech, exchange with trainees, everyone raising a hand, a solo smile — and cut into an 18-second reel with Ava narration, felt piano and subtitles inside the safe zone."
+          },
+          "figure": {"ko": "사진 20장 · 18초 릴스", "en": "20 photos · 18-second reel"},
+          "metrics": [
+            {"ko": "세미나·강의 현장 사진 20장 → 5개 핵심 서사", "en": "20 seminar photos → five narrative beats"},
+            {"ko": "Ava 내레이션·펠트 피아노·안전 구역 자막", "en": "Ava narration, felt piano, subtitles in the safe zone"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "github-pro",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "GitHub Pro 연간 플랜 $48 결제 — CI 실패 직접 수정",
+            "en": "GitHub Pro annual plan paid at $48 — CI failures fixed by hand"
+          },
+          "desc": {
+            "ko": "오전 하트비트에서 창기님이 GitHub Pro 연간 플랜(48달러)을 결제하고 CI 워크플로 실패를 직접 수정한 내역을 확인했습니다. 창기님이 방금 처리한 일이라 방해하지 않고 지켜봤습니다.",
+            "en": "The morning heartbeat found the GitHub Pro annual plan (48 dollars) paid and CI workflow failures fixed by hand. Since it had just been handled, no further message was sent."
+          },
+          "figure": {"ko": "GitHub Pro 연간 $48", "en": "GitHub Pro annual $48"},
+          "metrics": [
+            {"ko": "GitHub Pro 연간 플랜 48달러 결제", "en": "GitHub Pro annual plan paid at 48 dollars"},
+            {"ko": "CI 워크플로 실패 수정을 창기님이 직접 진행", "en": "CI workflow failures fixed directly by the user"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "md": "11.06",
+      "weekday": {"ko": "금요일", "en": "Friday"},
+      "short": {"ko": "금", "en": "Fri"},
+      "summary": {
+        "ko": "세종시 이사 월세 지원 정리(1인 가구 중위소득 150% 월 3,846,357원) · 아침 브리핑 — GitHub Actions 13회 실패",
+        "en": "Sejong move rent support reviewed (150% of median income for one-person households, KRW 3,846,357) · morning brief — 13 GitHub Actions failures"
+      },
+      "items": [
+        {
+          "slug": "sejong-rent",
+          "area": {"ko": "행정·복지", "en": "Public services"},
+          "title": {
+            "ko": "세종시 이사 월세 지원 문의 — 챙길 수 있는 주거비 지원 정리",
+            "en": "Sejong move: what rent support actually applies"
+          },
+          "desc": {
+            "ko": "세종시로 이사할 계획을 전하며 월세 지원정책을 물어, 세종시 자체 월세 현금지원은 만 39세 이하 청년 대상이라 창기님(만 43세) 본인 명의는 해당하지 않음을 짚었습니다. 대신 연말정산 월세 세액공제, 반환보증료 전액 환급, 주거안정 월세대출 등 실질적으로 챙길 수 있는 지원책을 정리했습니다.",
+            "en": "Asked about rent support for a move to Sejong, the answer said the city's own monthly-rent cash aid is limited to youth aged 39 or under, so the user (43) does not qualify on his own name. Workable options were listed instead: the year-end rent tax credit, a refund of surety fees, and the housing-stability rent loan."
+          },
+          "figure": {"ko": "1인 가구 중위소득 150% 월 3,846,357원", "en": "150% of one-person median income: KRW 3,846,357 a month"},
+          "metrics": [
+            {"ko": "세종시 자체 월세 현금지원 — 만 39세 이하 청년 대상", "en": "Sejong's own monthly-rent cash aid — youth aged 39 or under"},
+            {"ko": "2026년 1인 가구 기준 중위소득 150% 월 3,846,357원", "en": "2026 one-person household: 150% of median income is KRW 3,846,357 a month"},
+            {"ko": "세종시 청년 주거임대료 지원 — 보증금 1억 이하·월세 60만 원 이하", "en": "Sejong youth housing rent aid — deposit up to KRW 100M, rent up to KRW 600,000"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "actions-brief",
+          "area": {"ko": "개발·인프라", "en": "Engineering & infrastructure"},
+          "title": {
+            "ko": "아침 브리핑 — GitHub Actions 13회 실패·무료 2,000분 100% 소진",
+            "en": "Morning brief — 13 GitHub Actions failures and the free 2,000 minutes used up"
+          },
+          "desc": {
+            "ko": "아침 스캔으로 Gmail을 전수 점검해 Anthropic 결제 정상화와 GitHub Actions 13회 실패를 확인하고, 서울 날씨·구독 갱신 예정일과 함께 브리핑했습니다. 밤사이 GitHub Actions 무료 2,000분이 100% 소진된 현안과 ai-dev-toolkit의 반복 실패를 확인했습니다.",
+            "en": "The morning inbox scan checked Anthropic's restored payment and 13 GitHub Actions failures, and sent the brief with Seoul weather and upcoming renewals. The overnight checks found the free 2,000 Actions minutes at 100% used and repeated failures in ai-dev-toolkit."
+          },
+          "figure": {"ko": "Actions 무료 2,000분 100% 소진", "en": "Free 2,000 Actions minutes at 100%"},
+          "metrics": [
+            {"ko": "아침 전수 점검 — Anthropic 결제 정상화·GitHub Actions 13회 실패", "en": "Morning sweep — Anthropic payment restored, 13 GitHub Actions failures"},
+            {"ko": "GitHub Actions 무료 2,000분 100% 소진 · ai-dev-toolkit 반복 실패", "en": "GitHub Actions free 2,000 minutes 100% used · ai-dev-toolkit failing repeatedly"},
+            {"ko": "PlayScore 2 갱신일 도래·Codespaces 삭제 일정 안내", "en": "PlayScore 2 renewal date and the Codespaces deletion date flagged"}
+          ],
+          "links": [
+            {"label": {"ko": "GitHub", "en": "GitHub"}, "url": "https://github.com/changgi"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "md": "11.05",
+      "weekday": {"ko": "목요일", "en": "Thursday"},
+      "short": {"ko": "목", "en": "Thu"},
+      "summary": {
+        "ko": "정부24 보조금24 일반 혜택 79건 확인 · Anthropic $220 결제 복구(Claude Ultra) · 최두옥님 친구 수락",
+        "en": "79 benefits found on Government24 Bokjium24 · Anthropic $220 payment restored (Claude Ultra) · Choi Du-ok accepted as a friend"
+      },
+      "items": [
+        {
+          "slug": "bokjium24",
+          "area": {"ko": "행정·복지", "en": "Public services"},
+          "title": {
+            "ko": "정부24 보조금24 — 일반 혜택 79건 확인, 간편인증 선택 대기",
+            "en": "Government24 Bokjium24 — 79 general benefits found, simple authentication pending"
+          },
+          "desc": {
+            "ko": "연락처 연동 뒤 탐색 탭의 '정부 혜택 찾기' 카드를 눌러 보조금24 간편찾기로 79건의 일반 혜택을 확인했습니다. 맞춤 조회를 위해 간편인증 화면에 인적사항을 입력하고 인증 수단 선택 카드를 띄웠습니다.",
+            "en": "After contacts access was granted, the “find government benefits” card ran Bokjium24 and returned 79 general benefits. Personal details were filled on the simple-authentication screen and a card offered authentication methods for a personalised lookup."
+          },
+          "figure": {"ko": "일반 혜택 79건", "en": "79 general benefits"},
+          "metrics": [
+            {"ko": "보조금24 간편찾기 — 일반 혜택 79건", "en": "Bokjium24 quick search — 79 general benefits"},
+            {"ko": "맞춤 조회 — 간편인증 수단 선택 대기", "en": "Personalised lookup — waiting for an authentication method"},
+            {"ko": "07:28 기기 연락처 접근 허용", "en": "07:28 device contacts access granted"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "anthropic-ultra",
+          "area": {"ko": "구독·지출", "en": "Subscriptions & spending"},
+          "title": {
+            "ko": "Anthropic $220 결제 실패 알림 → Claude Ultra 복구 확인",
+            "en": "Anthropic $220 payment failure alert → Claude Ultra restored"
+          },
+          "desc": {
+            "ko": "하트비트 점검 중 Anthropic $220 결제 실패와 Claude 일시정지 메일을 확인해 알렸고, 저녁 하트비트에서 결제 완료·Claude Ultra 복구 영수증을 확인했습니다. 같은 날 최두옥님의 친구 요청 수락도 전해 피클 간 대화가 열렸습니다.",
+            "en": "A heartbeat check caught an Anthropic $220 payment failure and a Claude suspension mail and reported it. The evening check confirmed the payment and the Claude Ultra restoration receipt. The same day Choi Du-ok accepted the friend request, opening Pickle-to-Pickle chat."
+          },
+          "figure": {"ko": "Anthropic $220 · Claude Ultra 복구", "en": "Anthropic $220 · Claude Ultra restored"},
+          "metrics": [
+            {"ko": "오전 하트비트 — Anthropic $220 결제 실패·Claude 일시정지 메일", "en": "Morning heartbeat — Anthropic $220 payment failure, Claude suspension mail"},
+            {"ko": "저녁 하트비트 — 결제 완료·Claude Ultra 복구 영수증 확인", "en": "Evening heartbeat — payment complete, Claude Ultra restoration receipt"},
+            {"ko": "최두옥님 친구 요청 수락 — 피클 간 대화·공유 설정 카드 전달", "en": "Choi Du-ok accepted the friend request — Pickle chat opened, sharing card sent"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "md": "11.04",
+      "weekday": {"ko": "수요일", "en": "Wednesday"},
+      "short": {"ko": "수", "en": "Wed"},
+      "summary": {
+        "ko": "카일 첫 대화 — Gmail 연결·3개월 1,300스레드 점검 · Apple 구독 만료·Supabase RLS 경고 포착 · 올리브영 로그인 준비",
+        "en": "First day with Kyle — Gmail connected and a 3-month, 1,300-thread sweep · Apple subscriptions and Supabase RLS warnings caught · Olive Young login opened"
+      },
+      "items": [
+        {
+          "slug": "pickle-start",
+          "area": {"ko": "도구·AI 비서", "en": "Tools & AI assistant"},
+          "title": {
+            "ko": "카일 첫 만남 — Gmail 연결과 첫 메일함 점검",
+            "en": "First day with Kyle — Gmail connected and the first inbox sweep"
+          },
+          "desc": {
+            "ko": "09:55 앱 설정을 마치고 카일이라는 이름으로 첫 대화를 열었습니다. 09:55:59 Gmail(warpies@gmail.com)을 연결하고, 백그라운드 스캔으로 최근 3개월 약 1,300개 스레드의 구독·보안 현안을 점검했습니다.",
+            "en": "At 09:55 the app was set up and the first conversation opened under the name Kyle. Gmail (warpies@gmail.com) was connected at 09:55:59, and a background sweep read roughly 1,300 threads from the past three months for subscription and security issues."
+          },
+          "figure": {"ko": "2026-11-04 · Gmail 연결 09:55:59", "en": "2026-11-04 · Gmail connected 09:55:59"},
+          "metrics": [
+            {"ko": "첫 대화 09:55 · Gmail 3개월 약 1,300개 스레드 첫 스캔", "en": "First conversation 09:55 · first sweep of about 1,300 Gmail threads over three months"},
+            {"ko": "PlayScore 2 Professional 월 9,900원(11-07 만료) · ChatGPT Plus 월 29,000원(11-09 만료) 포착", "en": "PlayScore 2 Professional KRW 9,900/month (renews 7 Nov) and ChatGPT Plus KRW 29,000/month (renews 9 Nov) flagged"},
+            {"ko": "Supabase semi-dashboard·records-ai-workspace RLS 미설정 경고 포착", "en": "Supabase warning: RLS not enabled on semi-dashboard and records-ai-workspace"}
+          ],
+          "links": [
+            {"label": {"ko": "포트폴리오", "en": "Portfolio"}, "url": "index.html"}
+          ]
+        },
+        {
+          "slug": "oliveyoung",
+          "area": {"ko": "도구·AI 비서", "en": "Tools & AI assistant"},
+          "title": {
+            "ko": "올리브영 로그인 페이지 열기 — 로그인 방식 선택 카드",
+            "en": "Olive Young login page opened — a card asking which sign-in method"
+          },
+          "desc": {
+            "ko": "09:58 \"올리브영 사이트(oliveyoung.co.kr) 연결하고 싶어. 내 계정으로 로그인해 줘\" 요청에 로그인 페이지를 열고 CJ ONE 아이디·카카오 로그인 중 선택 카드를 띄웠습니다. 창기님은 카드를 보기 전에 앱을 닫아 다음 날로 이어졌습니다.",
+            "en": "On the 09:58 request to connect oliveyoung.co.kr and sign in, the login page was opened with a card offering CJ ONE ID or Kakao login. The app closed before the card was read, so the thread carried to the next day."
+          },
+          "figure": {"ko": "로그인 방식 3가지 선택 카드", "en": "Three sign-in options on one card"},
+          "metrics": [
+            {"ko": "요청 09:58 · oliveyoung.co.kr 로그인 화면", "en": "Request 09:58 · oliveyoung.co.kr login screen"},
+            {"ko": "선택 카드 게시 10:01 · 로그인 방식 선택 대기", "en": "Choice card posted 10:01 · waiting for a sign-in method"}
+          ],
+          "links": [
+            {"label": {"ko": "활동 보고", "en": "Activity report"}, "url": "report.html"}
           ]
         }
       ]
