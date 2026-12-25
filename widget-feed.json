@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "title": "Kyle Morning",
+  "subtitle": "매일 아침, 오늘 할 것만",
+  "generatedAt": "2026-12-25T15:49:03+09:00",
+  "date": "2026-12-25",
+  "updatedAt": "2026-12-25T16:00:00+09:00",
+  "links": {
+    "portfolio": "https://changgi.archives.ai.kr/",
+    "secretariat": "pickle://mini-app?id=8171f479-d410-4874-be61-1a1a48472cc2"
+  },
+  "challenge": {
+    "title": "100일 도전",
+    "startDate": "2026-12-24",
+    "endDate": "2027-04-02",
+    "day": 2,
+    "total": 100,
+    "remaining": 98,
+    "goals": [
+      "AI 첫 유료 매출",
+      "AI 음악 차트 1위 · 유튜브 1,000명",
+      "글로벌 AI 영화제 · 해커톤 수상"
+    ]
+  },
+  "deadlines": [
+    {
+      "id": "scene-ep1",
+      "title": "SCENE 1화 업로드",
+      "due": "2026-12-25",
+      "note": "5화 시리즈 1화 기한",
+      "dday": 0
+    },
+    {
+      "id": "dobogo",
+      "title": "Dobogó 결과 확인",
+      "due": "2026-12-26",
+      "time": "10:00",
+      "note": "파운딩 디렉터 · 본선 12-30",
+      "dday": 1
+    },
+    {
+      "id": "toss-bank",
+      "title": "토스뱅크 AI Manager",
+      "due": "2026-12-27",
+      "note": "지원 패키지 완성 · 접수만 남음",
+      "url": "https://careers.toss.im/",
+      "priority": 2,
+      "dday": 2
+    },
+    {
+      "id": "kdp-reset",
+      "title": "KDP 주간 한도 리셋",
+      "due": "2026-12-27",
+      "time": "09:00",
+      "note": "Kindle 2권 등록",
+      "priority": 1,
+      "dday": 2
+    },
+    {
+      "id": "ai-bulssi",
+      "title": "AI 불씨 본선작 발표",
+      "due": "2026-12-29",
+      "time": "15:00",
+      "note": "트랙당 13편",
+      "dday": 4
+    },
+    {
+      "id": "arena-zero-open",
+      "title": "Arena Zero 제출 시작",
+      "due": "2026-12-31",
+      "time": "07:00",
+      "note": "ONE CREDIT 40샷",
+      "priority": 2,
+      "dday": 6
+    },
+    {
+      "id": "kdp-measuring",
+      "title": "KDP Measuring Kindle",
+      "due": "2027-01-03",
+      "time": "09:10",
+      "note": "성능 최적화 영문판",
+      "dday": 9
+    },
+    {
+      "id": "komca",
+      "title": "음저협 AI 음악 신탁",
+      "due": "2027-01-04",
+      "time": "10:00",
+      "note": "270곡 키트 · 가입 서류",
+      "priority": 2,
+      "dday": 10
+    },
+    {
+      "id": "open-agentic-web",
+      "title": "Open Agentic Web",
+      "due": "2027-01-12",
+      "note": "Reading Desk 5/5 제출",
+      "dday": 18
+    },
+    {
+      "id": "sk-ax",
+      "title": "SK AX AI Security",
+      "due": "2027-01-28",
+      "note": "패키지 5종 완성",
+      "priority": 1,
+      "dday": 34
+    }
+  ],
+  "studio": {
+    "label": "AiM 스튜디오",
+    "count": 507,
+    "goal": 1000,
+    "unit": "곡",
+    "note": "Vol.04 0375까지 · 전곡 공개",
+    "asOf": "12-25 15:00"
+  },
+  "series": {
+    "label": "성탄 시리즈",
+    "name": "예수님이 주인공",
+    "done": 11,
+    "next": "EP12",
+    "unit": "EP",
+    "asOf": "12-25 15:00"
+  },
+  "line": {
+    "date": "2026-12-25",
+    "text": "성탄 아침. Day 2 릴스는 19:00. 토스뱅크 마감이 이틀 앞이다.",
+    "default": "오늘 하나만 끝내면 내일이 가볍다."
+  },
+  "lines": {
+    "2026-12-25": "성탄 아침. Day 2 릴스는 19:00. 토스뱅크 마감이 이틀 앞이다.",
+    "2026-12-26": "Dobogó 결과 10:00. KDP 한도 리셋은 내일 아침 09:00.",
+    "2026-12-27": "토스뱅크 마감일. 09:00 KDP 한도가 열리면 Kindle 두 권을 올린다.",
+    "2026-12-28": "마감 셋이 지나갔다. 오늘은 Arena Zero 제작에 시간을 쓴다.",
+    "2026-12-29": "AI 불씨 본선작 발표 15:00. Arena Zero 제출이 모레다.",
+    "2026-12-30": "Arena Zero 제출 전 최종 점검. 내일 07:00에 열린다.",
+    "2026-12-31": "Arena Zero 제출 07:00에 열린다. 한 해의 마지막 날.",
+    "2027-01-01": "새해 첫날. Day 9, 릴스는 19:00.",
+    "2027-01-03": "KDP Measuring Kindle 등록 09:10. 내일은 음저협 시행일.",
+    "2027-01-04": "음저협 신탁 시행일 10:00. 가입 서류와 본인인증이 남았다.",
+    "2027-01-07": "Arena Zero 제출 마감 07:00."
+  },
+  "defaultLine": "오늘 하나만 끝내면 내일이 가볍다."
+}
