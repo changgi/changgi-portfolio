@@ -2,7 +2,7 @@
 """송창기 — 공식 이력서(A4 1쪽) · 경력기술서(A4 3쪽) PDF 빌더 (2026-12-10).
 
 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과
-2026-12-07 밤에 세운 저서 특별전(지금 13종 20권 2,102쪽)과 2026-12-16의 전시장 228점·AI 자격 3,584건·크롬 확장 2종 Chrome 웹 스토어 공개(Zero-Leak AI Guard v1.1.0·Korea Archive 43 v1.1.0)·NextSAST GitHub PR Guard v1.0.0 Edge 심사 제출·영상 공모전 4개 대회 6건 접수·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 6종 판매(12.18 영문 신간 2종 포함)와 AI 캐럴 12곡을 반영한 판(2026-12-20).
+2026-12-07 밤에 세운 저서 특별전(지금 14종 22권 2,253쪽)과 2026-12-16의 전시장 228점·AI 자격 3,584건·크롬 확장 2종 Chrome 웹 스토어 공개(Zero-Leak AI Guard v1.1.0·Korea Archive 43 v1.1.0)·NextSAST GitHub PR Guard v1.0.0 Edge 심사 제출·영상 공모전 4개 대회 6건 접수·NEXMUSE 2027 접수(NEX-2027-000264)·Dobogó 파운딩 디렉터 신청·경남관광·한국벤처투자·부산 AI 영상 출품, SIADAFF 출품권 결제, 아마존 KDP 영문 6종 판매(12.18 영문 신간 2종 포함)와 AI 캐럴 12곡을 반영한 판(2026-12-20).
 2026-12-25 최신화 — 12.24~25의 쉽패스트 AI SaaS 스타터 P1~P6(공개 저장소 shipfast-ai·Vercel 라이브)·기록관리 MCP 3종 공식 MCP 레지스트리 게시·음저협 270곡 제출 키트·「전화 회화 코치」 미니앱 스토어 첫 게시·harness.archives.ai.kr·korea-archive-mcp #544/#554 종결을 반영.
 사이트의 흑백 프로필(assets/img/profile-bw.webp)을 두 문서 머리에 넣는다.
 내부 공문서 번호·민원인 실명·시스템 접속정보는 넣지 않는다 — 기관·건수·기간·정량 지표만.
@@ -514,7 +514,7 @@ KPIS = [
     ("2,785,544", "2,785,544", "해외수집기록물 분석", "records analysed"),
     ("270만", "2.7 M", "전자기록물 이관 지원", "records transferred"),
     ("325명", "325", "2026 AI 교육 수료", "trained in AI, 2026"),
-    ("2,102쪽", "2,102 pp.", "저서 13종·20권", "thirteen titles, 20 vols"),
+    ("2,253쪽", "2,253 pp.", "저서 14종·22권", "fourteen titles, 22 vols"),
     ("228점", "228", "공개 작품 · 전수 검증", "public works"),
 ]
 
@@ -532,7 +532,7 @@ PRINCIPLES_KO = "원문 불변(□를 덮지 않음) · 근거·신뢰도·출�
 PRINCIPLES_EN = "The original stays intact · no guess without evidence · only measured figures are published"
 
 WORKS_KO = ("공개 작품 228점 — 2026-12-25 기준. 문서 AI Doc AI RAG Ops(pytest 999·996, KORIE 704/1785, 기권 20/20, 개인정보 마스킹) · 크롬 확장 Zero-Leak v1.1.0(116·35) · Korea Archive 43 v1.1.0 · NextSAST PR Guard v1.0.0(Edge 심사 중) · 교재→참여형 강의 + QR 20ms 동기화 · 기록관리 MCP 3종(도구 45개 · 공식 MCP 레지스트리 active 3건) · 망분리 0바이트 AI 업무 하네스 · 판정 도구 98종 · 카드뉴스·2.5D 릴스 스킬 4종 · 강연 실시간 Q&A · 카톡 챗봇 @archive100(문서 748장) · ai-dev-toolkit v3.76.0(스킬 70종) · Agent Skills 마켓(Agensi) 공개 배포 · 저서 20권 · 12.24~25: 쉽패스트 AI SaaS 스타터 P1~P6(공개 저장소 shipfast-ai · Vercel 라이브 · RLS 8테이블·정책 21 · Polar 3상품 서명 웹훅 · Vitest 203/203 · NextSAST 6→0) · 음저협 270곡 제출 키트(봉인 270/270·2027-01-04 시행) · 「전화 회화 코치」 미니앱 스토어 첫 게시 · harness.archives.ai.kr · korea-archive-mcp #544/#554 종결")
-WORKS_EN = ("228 public works, 25 Dec 2026 — Doc AI RAG Ops (996/999 tests), two Chrome extensions (Zero-Leak, Korea Archive 43), NextSAST PR Guard, three records MCPs (3 active in the official MCP registry), a zero-byte AI harness, 43 channels, a SAST (171 rules, 1,579 tests), ai-dev-toolkit (70 skills), thirteen books. New 24–25 Dec: ShipFast AI SaaS starter P1–P6 (live on Vercel, 8 RLS tables, Polar webhook, BYOK, Vitest 203/203), KOMCA kit for 270 songs (270/270 sealed), “Phone Conversation Coach” mini-app store listing, harness.archives.ai.kr, #544/#554 closed")
+WORKS_EN = ("228 public works, 25 Dec 2026 — Doc AI RAG Ops (996/999 tests), two Chrome extensions (Zero-Leak, Korea Archive 43), NextSAST PR Guard, three records MCPs (3 active in the official MCP registry), a zero-byte AI harness, 43 channels, a SAST (171 rules, 1,579 tests), ai-dev-toolkit (70 skills), fourteen books. New 24–25 Dec: ShipFast AI SaaS starter P1–P6 (live on Vercel, 8 RLS tables, Polar webhook, BYOK, Vitest 203/203), KOMCA kit for 270 songs (270/270 sealed), “Phone Conversation Coach” mini-app store listing, harness.archives.ai.kr, #544/#554 closed")
 
 CRED_KO = ("AI 자격·수료 3,584건 (2026.12.09–22) — Microsoft Learn 배지 3,541(성취 4,396 · 2026.12.17 실측) · Coursera Google AI 수료증 4 · AWS Skill Builder 10 · Google Skills 8 · "
            "Kaggle Learn 3 · Hugging Face 4(Agents Course Certificate of Excellence 75.0%) · OpenAI Academy 11(AI Foundations 1 + 학습 경로 배지 8종 + Pathway 수료증 2종 · 2026.12.21–22) · Claude Academy 1 · IBM SkillsBuild 2. "
@@ -758,7 +758,7 @@ REP_SHORT = [
 def build_onepage(path, en):
     d = Doc(path,
             "Song Chang-gi — Résumé" if en else "송창기 — 이력서",
-            "2026-12-25 · 국가기록원 공식 경력·상훈 + 저서 특별전(13종 20권 2,102쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,579 · 툴킷 3.76.0) · 12.23 오후 NextSAST v7.3.0 토너먼트·가속(5,000파일 14.15초) · MCP 3종 토큰 −86.1% · Track B 작곡 키트 27편 270곡 · 새 책 3권 · 12.24~25 쉽패스트 AI 스타터 P1~P6 · MCP 레지스트리 3종 게시 · 음저협 270곡 제출 키트 · 전화 회화 코치 스토어 첫 게시 · harness.archives.ai.kr · korea-archive-mcp #544/#554 종결",
+            "2026-12-25 · 국가기록원 공식 경력·상훈 + 저서 특별전(14종 22권 2,253쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 매경 AladdinX 대기 접수 반영 · 12.17 밤 수치(MS Learn 256차 3,541·855·4,396 / 5,474,225 XP · kofiu 통합 690 · nextsast 171룰·1,579 · 툴킷 3.76.0) · 12.23 오후 NextSAST v7.3.0 토너먼트·가속(5,000파일 14.15초) · MCP 3종 토큰 −86.1% · Track B 작곡 키트 27편 270곡 · 새 책 3권 · 12.24~25 쉽패스트 AI 스타터 P1~P6 · MCP 레지스트리 3종 게시 · 음저협 270곡 제출 키트 · 전화 회화 코치 스토어 첫 게시 · harness.archives.ai.kr · korea-archive-mcp #544/#554 종결",
             "1")
     c, L = d.c, (lambda ko, e: e if en else ko)
     x0, xr = ML, ML + CW
@@ -910,8 +910,8 @@ def build_onepage(path, en):
     y2 -= 7
     d.line(rx, y2, rx + rw, INK, 0.9)
     y2 -= 11
-    for ln in wrap(L("저서 13종 20권 2,102쪽(수록 9종 15권 1,368쪽 + 12.18 영문 신간 2종 113·385쪽) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크 국문 5권 판매 중 · Amazon 영문 6권 판매 중 · AI 캐럴 12곡 · 온라인 특별전 books-exhibition.html",
-                     "Thirteen titles, twenty volumes, 2,102 pages (9 titles in 15 volumes, 1,368 pages, plus two English titles of 18 December, 113 and 385 pages). Five Korean paperbacks at Bookk; six English titles on Amazon; 12 AI carols · books-exhibition.html"), "KR", 6.5, rw):
+    for ln in wrap(L("저서 14종 22권 2,253쪽(수록 10종 17권 1,519쪽 + 12.18 영문 신간 2종 113·385쪽) — 『AI, 300년 전의 일기를 펼치다』 외. 부크크 국문 5권 판매 중 · Amazon 영문 6권 판매 중 · AI 캐럴 12곡 · 온라인 특별전 books-exhibition.html",
+                     "Fourteen titles, twenty-two volumes, 2,253 pages (10 titles in 17 volumes, 1,519 pages, plus two English titles of 18 December, 113 and 385 pages). Five Korean paperbacks at Bookk; six English titles on Amazon; 12 AI carols · books-exhibition.html"), "KR", 6.5, rw):
         d.text(ln, rx, y2, "KR", 6.5, SOFT)
         y2 -= 7.6
     right_end = y2
@@ -962,8 +962,8 @@ def build_onepage(path, en):
 
     # 검증 방식 띠 (자리가 남을 때만 — 영문판은 본문이 길어 띠 없이 꼬리로 끝난다)
     d.y -= 10
-    vlines = wrap(L("라이브 주소 228곳 전수 PASS · 통합 검사 690 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 13종 20권 2,102쪽",
-                    "228 live addresses PASS · 690 checks (edge suites included) · 0 bytes out · outage 2 days · 301→96 enquiries · 2,102 pages"),
+    vlines = wrap(L("라이브 주소 228곳 전수 PASS · 통합 검사 690 · 외부 전송 0B · 장애 복구 2일 · 문의 301→96 · 저서 14종 22권 2,253쪽",
+                    "228 live addresses PASS · 690 checks (edge suites included) · 0 bytes out · outage 2 days · 301→96 enquiries · 2,253 pages"),
                   "KR", 7.4, CW - 100)
     bh = 20 + len(vlines) * 11
     if d.y - bh - 10 > BOTTOM + 14:
@@ -1004,7 +1004,7 @@ CTX = {
 def build_career(path, en):
     d = Doc(path,
             "Song Chang-gi — Career Record" if en else "송창기 — 경력기술서",
-            "2026-12-25 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(13종 20권 2,102쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영 · 12.23 오후 NextSAST v7.3.0 토너먼트·가속(5,000파일 14.15초) · MCP 3종 토큰 −86.1% · Track B 작곡 키트 27편 270곡 · 새 책 3권 · 12.24~25 쉽패스트 AI 스타터 P1~P6 · MCP 레지스트리 3종 게시 · 음저협 270곡 제출 키트 · 전화 회화 코치 스토어 첫 게시 · harness.archives.ai.kr · korea-archive-mcp #544/#554 종결",
+            "2026-12-25 · 국가기록원 공식 경력·상훈·성과 + 저서 특별전(14종 22권 2,253쪽 · 부크크 국문 5권·Amazon 영문 6권 판매 중) + AI 캐럴 12곡(AiM 차트 공개 출품) + 전시장 228점·AI 자격 3,584건 + 크롬 확장 2종 웹 스토어 공개(Zero-Leak v1.1.0 12.19·Korea Archive 43 v1.1.0 12.20) + NextSAST PR Guard v1.0.0 Edge 심사 중(12.20) + 논문 1호·에세이·기고문 원고 완성 + 대전국제AI영화제 《한 그릇 더》 출품(DIAIF2983)·OMNI: ERRATA ERRATA6155·에임무비 AA27-0006·AI 불씨 Track 2 v3·기록지기 3회차 + NEXMUSE 2027 접수·Dobogó 파운딩 신청·경남관광·한국벤처투자·부산 AI 영상 출품·SIADAFF 출품권 결제 + 학술·강연·보도·공모 기록 반영 · 12.23 오후 NextSAST v7.3.0 토너먼트·가속(5,000파일 14.15초) · MCP 3종 토큰 −86.1% · Track B 작곡 키트 27편 270곡 · 새 책 3권 · 12.24~25 쉽패스트 AI 스타터 P1~P6 · MCP 레지스트리 3종 게시 · 음저협 270곡 제출 키트 · 전화 회화 코치 스토어 첫 게시 · harness.archives.ai.kr · korea-archive-mcp #544/#554 종결",
             "career")
     L = lambda ko, e: e if en else ko
     x0, xr = ML, ML + CW
@@ -1320,7 +1320,7 @@ def build_career(path, en):
     # 9. 저서 · 특별전
     d.y -= 8
     d.ensure(150)
-    d.text(L("9. 저서 · 특별전 — 열세 종, 스무 권 2,102쪽", "9. Books and exhibition — thirteen titles, twenty volumes, 2,102 pages"),
+    d.text(L("9. 저서 · 특별전 — 열네 종, 스물두 권 2,253쪽", "9. Books and exhibition — fourteen titles, twenty-two volumes, 2,253 pages"),
            x0, d.y, "SR", 12, INK)
     d.rtext(L("2026.12 집필·조판", "written Dec 2026"), xr, d.y, "MONO", 6.0, MUTED)
     d.y -= 6
@@ -1344,8 +1344,8 @@ def build_career(path, en):
         d.rtext(pp, xr, d.y - 5, "MONO", 6.4, ACC)
         d.y = min(yy, d.y - h) - 2.2
     d.y -= 2
-    for ln in wrap(L("판매 중 — 부크크 국문 5권, Amazon KDP 영문 6권(앞의 네 권 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM). 12.20 KDP 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 13종 20권 2,102쪽(12.23 오후 세 권: 『숫자로 증명하는 성능 최적화』 부크크 전자책 742553 심사요청 10,900원 · Measuring & Scaling AI Agents and MCP Servers 8R10B5DTJYJ $12.99 In review · Ship Your Extension to Chrome, Edge & Firefox ISBN 979-8-1559-4021-0 $8.99 출간). AI 캐럴 12곡(AiM 차트 공개 출품). 특별전 changgi.archives.ai.kr/books-exhibition.html",
-                     "On sale — five Korean paperbacks through Bookk and six English titles on Amazon KDP (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM); two more English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Thirteen titles, twenty volumes, 2,102 pages; twelve AI carols. Exhibition: changgi.archives.ai.kr/books-exhibition.html"),
+    for ln in wrap(L("판매 중 — 부크크 국문 5권, Amazon KDP 영문 6권(앞의 네 권 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM). 12.20 KDP 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 14종 22권 2,253쪽(12.23 오후 세 권: 『숫자로 증명하는 성능 최적화』 부크크 전자책 742553 심사요청 10,900원 · Measuring & Scaling AI Agents and MCP Servers 8R10B5DTJYJ $12.99 In review · Ship Your Extension to Chrome, Edge & Firefox ISBN 979-8-1559-4021-0 $8.99 출간 · 12.25 신간 2종: 『같은 탐지, 25배 빠른 코어』 A5 77쪽 · Same Findings, 25× Faster 6×9 in 74쪽, epubcheck 0/0/0/0, 부크크·KDP 등록 대기). AI 캐럴 12곡(AiM 차트 공개 출품). 특별전 changgi.archives.ai.kr/books-exhibition.html",
+                     "On sale — five Korean paperbacks through Bookk and six English titles on Amazon KDP (ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM); two more English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Fourteen titles, twenty-two volumes, 2,253 pages; twelve AI carols. Exhibition: changgi.archives.ai.kr/books-exhibition.html"),
                    "KR", 6.9, CW - 24):
         d.ensure(10)
         d.text(ln, x0 + 24, d.y, "KR", 6.9, MUTED)
@@ -1475,7 +1475,7 @@ def build_career(path, en):
     d.y -= 4
     for ln in wrap(L("모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. "
                      "학술·강연·보도 항목은 DBpia·dCollection·행정안전부·서울기록원·언론사 원문 링크로 확인했습니다. "
-                     "저서 쪽수는 2026-12-25 기준 13종 20권 2,102쪽(수록 9종 15권 1,368쪽 + 12.18 영문 신간 2종 498쪽 + 12.23 세 권 236쪽)이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
+                     "저서 쪽수는 2026-12-25 기준 14종 22권 2,253쪽(수록 10종 17권 1,519쪽 + 12.18 영문 신간 2종 498쪽 + 12.23 세 권 236쪽)이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
                      "All figures from National Archives HR and performance records, the Education Centre’s 2026 training records and live measurements on 25 Dec 2026. Internal document numbers, names and access details are left out. Works: changgi.archives.ai.kr"),
                    "KR", 6.6, CW):
         d.ensure(9)
@@ -1749,15 +1749,15 @@ def build_doc_html(path, en):
         g.append('<tr><td class="d">' + date + '</td><td>' + (ko_t if not en else en_t) + '</td><td>' + (ko_d if not en else en_d) + ('<br>' + lk if lk else '') + '</td></tr>')
     g.append('</table>')
 
-    g.append('<h2>9. ' + L("저서 · 특별전 — 열세 종, 스무 권 2,102쪽", "Books and exhibition — thirteen titles, twenty volumes, 2,102 pages") + '</h2>')
+    g.append('<h2>9. ' + L("저서 · 특별전 — 열네 종, 스물두 권 2,253쪽", "Books and exhibition — fourteen titles, twenty-two volumes, 2,253 pages") + '</h2>')
     g.append('<table><tr><th style="width:6%">#</th><th style="width:44%">' + L("책", "Title") + '</th><th style="width:38%">' + L("구성", "Contents") + '</th><th>' + L("쪽수", "Pages") + '</th></tr>')
     for i, (ko_t, en_t, ko_d, en_d, pp) in enumerate(BOOKS, 1):
         g.append('<tr><td class="d">%02d</td><td>%s</td><td>%s</td><td class="d">%s</td></tr>' % (
             i, (ko_t if not en else en_t), (ko_d if not en else en_d), pp))
     g.append('</table>')
     g.append('<p class="note">' + L(
-        "부크크 국문 5권 판매 중, Amazon KDP 영문 6권 판매 중(12.14 최종본 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM), 12.20 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 13종 20권 2,102쪽(12.23 오후 세 권: 『숫자로 증명하는 성능 최적화』 부크크 전자책 742553 심사요청 10,900원 · Measuring & Scaling AI Agents and MCP Servers 8R10B5DTJYJ $12.99 In review · Ship Your Extension to Chrome, Edge & Firefox ISBN 979-8-1559-4021-0 $8.99 출간). AI 캐럴 12곡(AiM 차트 공개 출품). 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
-        "Five Korean paperbacks on sale at Bookk, six English titles on Amazon KDP (12.14 final manuscripts ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM), plus two English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Thirteen titles with the poetry collection and three new editions, twenty volumes, 2,102 pages; twelve AI carols (AiM Chart). Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
+        "부크크 국문 5권 판매 중, Amazon KDP 영문 6권 판매 중(12.14 최종본 ASIN B0HVBTM4DJ·B0HVBWFRCX·B0HW1LPJ6B·B0HW1FMMY9 · 12.18 신간 B0HWQGT12T·B0HWR9HJRM), 12.20 영어판 2종 In review(MCP in the Real World $5.99 A33MQ96N27ZQOW · What the Season Left Behind $2.99 A28MSV5QP1YNRC). 시집 1종과 신간 3종 포함 14종 22권 2,253쪽(12.23 오후 세 권: 『숫자로 증명하는 성능 최적화』 부크크 전자책 742553 심사요청 10,900원 · Measuring & Scaling AI Agents and MCP Servers 8R10B5DTJYJ $12.99 In review · Ship Your Extension to Chrome, Edge & Firefox ISBN 979-8-1559-4021-0 $8.99 출간 · 12.25 신간 2종: 『같은 탐지, 25배 빠른 코어』 A5 77쪽 · Same Findings, 25× Faster 6×9 in 74쪽, epubcheck 0/0/0/0, 부크크·KDP 등록 대기). AI 캐럴 12곡(AiM 차트 공개 출품). 온라인 특별전 <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — 게이트 표지·서가 월·3D 북타워·PART 1~4·저자 선언·독자 질문 보드. 책마다 1장을 그대로 펼쳐 읽을 수 있습니다.",
+        "Five Korean paperbacks on sale at Bookk, six English titles on Amazon KDP (12.14 final manuscripts ASIN B0HVBTM4DJ, B0HVBWFRCX, B0HW1LPJ6B, B0HW1FMMY9; 18 December titles B0HWQGT12T, B0HWR9HJRM), plus two English editions in review since 20 December (MCP in the Real World $5.99 A33MQ96N27ZQOW; What the Season Left Behind $2.99 A28MSV5QP1YNRC). Fourteen titles with the poetry collection and three new editions, twenty-two volumes, 2,253 pages (25 December: 같은 탐지, 25배 빠른 코어, A5, 77 pp.; Same Findings, 25× Faster, 6×9 in, 74 pp.; epubcheck clean; listing pending); twelve AI carols (AiM Chart). Online exhibition <a href='https://changgi.archives.ai.kr/books-exhibition.html'>changgi.archives.ai.kr/books-exhibition.html</a> — gate, shelf wall, 3D book tower, four parts, author statement, reader board. One full chapter from each book is open to read.") + '</p>')
 
     g.append('<h2>10. ' + L("연구 · 집필 — 논문 1호 · 에세이 · 기고문 · 차기 저서", "Research and writing — paper, essay, op-ed, next book") + '</h2>')
     g.append('<table><tr><th style="width:12%">' + L("구분", "Kind") + '</th><th style="width:44%">' + L("제목", "Title") + '</th><th>' + L("상태 · 분량", "Status and length") + '</th></tr>')
@@ -1799,8 +1799,8 @@ def build_doc_html(path, en):
     g.append('</table>')
 
     g.append('<p class="note">' + L(
-        "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-25 기준 13종 20권 2,102쪽(수록 9종 15권 1,368쪽 + 12.18 영문 신간 2종 498쪽 + 12.23 세 권 236쪽)이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
-        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 25 Dec 2026. Book pages are the final 14 December 2026 editions, the three titles of 15 December, the two English titles of 18 December — thirteen titles, twenty volumes, 2,102 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
+        "모든 수치는 국가기록원 인사·성과 기록(직무경력·상훈·근무성적평가 2020–2025)과 기록관리교육센터 2026년 교육 운영실적·인재개발 우수사례 문서, " + DATE_WORD + " 라이브 실측값에서 확인한 것입니다. 저서 쪽수는 2026-12-25 기준 14종 22권 2,253쪽(수록 10종 17권 1,519쪽 + 12.18 영문 신간 2종 498쪽 + 12.23 세 권 236쪽)이고, 논문·에세이·기고문은 원고 완성 상태로 아직 발행·투고하지 않았습니다. 내부 공문서 번호·민원인 실명·시스템 접속정보는 싣지 않았습니다. 전체 작품과 증빙: changgi.archives.ai.kr",
+        "All figures come from National Archives HR and performance records (service history, awards, annual appraisals 2020–2025), the Education Centre’s 2026 training records and AI good-practice report, and live measurements taken on 25 Dec 2026. Book pages are the final 14 December 2026 editions, the three titles of 15 December, the two English titles of 18 December and the two titles of 25 December — fourteen titles, twenty-two volumes, 2,253 in all; the paper, essay and op-ed are complete drafts, not yet published or submitted. Internal document numbers, personal names and system access details are deliberately left out. Works and evidence: changgi.archives.ai.kr") + '</p>')
     g.append('</div></body></html>')
     data = "\ufeff" + "".join(g)
     path.write_text(data, encoding="utf-8")

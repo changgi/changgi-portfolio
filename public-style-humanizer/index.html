@@ -30,6 +30,8 @@
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+  html{touch-action:manipulation}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn{transition:none}}
   body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.78 var(--sans);letter-spacing:-.003em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip;
     background-image:radial-gradient(120% 55% at 50% -8%, rgba(34,58,94,.07), transparent 62%)}
   a{color:inherit;text-decoration:none}
@@ -117,7 +119,7 @@
   <div class="wrap site__in">
     <a class="brand" href="index.html" aria-label="공공문체·Humanizer 교정기 — 제품 소개">
       <span class="brand__mark" aria-hidden="true">Aa</span>
-      <span class="brand__name">공공문체·Humanizer 교정기<em>Chrome Extension · v1.0.0 · Manifest V3</em></span>
+      <span class="brand__name">공공문체·Humanizer 교정기<em>Chrome · Firefox Extension · v1.0.0 · Manifest V3</em></span>
     </a>
     <nav class="site__nav" aria-label="주요">
       <a href="index.html" aria-current="page">제품 소개</a>
@@ -130,12 +132,13 @@
 <main id="main">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow"><i aria-hidden="true"></i>Chrome Extension · Manifest V3 <span>·</span> v1.0.0</p>
+      <p class="eyebrow"><i aria-hidden="true"></i>Chrome · Firefox Extension · Manifest V3 <span>·</span> v1.0.0</p>
       <h1>붙여넣기 전에,<br><em>AI가 쓴 티부터</em> 지웁니다</h1>
       <p class="lede">이메일·보고서·지원서·블로그에 쓴 글을 브라우저 안에서만 분석해 <strong>AI 말투(Humanizer)</strong>, <strong>공공문체·보고서 규칙</strong>, <strong>줄바꿈·조판</strong>을 점검하고 추천 표현으로 한 번에 고칩니다. 서버·외부 AI 호출·텔레메트리는 없습니다 — <strong>외부 전송 0바이트</strong>.</p>
       <p class="meta">Chrome <b>116+</b> · 권한 <b>contextMenus · sidePanel · storage</b> · 호스트 권한 <b>없음</b> · 외부 전송 <b>0 B</b></p>
       <div class="hero-cta">
-        <a class="btn btn--primary" href="#engines">3대 로컬 엔진 보기</a>
+        <a class="btn btn--primary" href="https://addons.mozilla.org/ko/firefox/addon/public-style-humanizer-guard/" target="_blank" rel="noopener">Firefox 부가기능에서 설치 ↗</a>
+        <a class="btn" href="#engines">3대 로컬 엔진 보기</a>
         <a class="btn" href="privacy.html">개인정보처리방침 전문</a>
       </div>
       <ul class="kpi">
@@ -217,7 +220,7 @@
           <li>실제 Chromium E2E <strong>58건 58/58</strong> — 우클릭 전달, 분석, 하이라이트, 1클릭 치환, 비교, 이력, 외부 요청 0건.</li>
           <li>매니페스트·권한·CSP 감사 <strong>124/124</strong> · ZIP 실제 로드 검증 <strong>24/24</strong> · 제출 ZIP <code>public-style-humanizer-v1.0.0.zip</code>(21개 파일).</li>
         </ul>
-        <p class="note">Chrome Web Store 출시 준비 완료 · 심사 제출 전입니다. 출시되면 이 페이지의 안내를 갱신합니다.</p>
+        <p class="note">2026.12.25 09:45 KST <a class="inline" href="https://addons.mozilla.org/ko/firefox/addon/public-style-humanizer-guard/" target="_blank" rel="noopener">Firefox Add-ons(AMO) 부가기능</a>으로 최종 승인·공개됐습니다. Chrome Web Store는 출시 준비 완료 상태입니다.</p>
       </section>
 
       <section class="sec" id="en" lang="en">
@@ -239,6 +242,7 @@
       <p class="foot-h">문서</p>
       <ul>
         <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="https://addons.mozilla.org/ko/firefox/addon/public-style-humanizer-guard/" target="_blank" rel="noopener">Firefox 부가기능</a></li>
         <li><a href="index.html">제품 소개</a></li>
         <li><a href="../index.html">송창기 포트폴리오</a></li>
         <li><a href="mailto:warpies@gmail.com">warpies@gmail.com</a></li>

@@ -78,6 +78,14 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-25 — NextSAST 3종 비교 신간 2권(같은 탐지, 25배 빠른 코어 · Same Findings, 25× Faster) · 저서 14종 22권 2,253쪽 (2026-12-25)
+
+- **신간 2권 — 저서 13종 20권 2,102쪽 → 14종 22권 2,253쪽** — NextSAST 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 갈래로 비교한 실측서입니다. 국문 『같은 탐지, 25배 빠른 코어』(A5 148×210 mm · 77쪽), 영문 *Same Findings, 25× Faster*(6×9 in · 74쪽), 도판 18종(실측 캡처 15 · 도표 3), EPUB 3 · epubcheck 5.2.1 **0 fatals / 0 errors / 0 warnings / 0 infos**, 2026.12.25 완성, 부크크·KDP 등록 대기(한도·슬롯). 드라이브 폴더 `peacle > 2026_NextSAST_3종비교_책_20261225` (`1TPhhDi0G8oSU2FsTX1EQUzcFugv2jQ5u`).
+- **books.html** — 신간 2권을 열 번째 도서 항목(`#b10`)으로 넣었습니다. 국문·영문 표지 `assets/img/books/b12-ko-nextsast-25x.webp`·`b13-en-nextsast-25x.webp`(480×768 WebP, 1600×2560 원본에서), 머리말 미리보기(`#b10-read`, 국·영), 전체 차례(`#rail-b10`, 65항목 × 국·영 — 조판 PDF 차례면에서 쪽수 추출), 드라이브 링크. 제목·meta·og·JSON-LD(`numberOfItems` 14)·h1·lead·통계 타일·점프 내비·footer·수록 9종 15권 1,368쪽 → 10종 17권 1,519쪽.
+- **수치 일관 갱신** — `index.html`(저서 제목·리드·바로가기·요약 카드 3종·신간 2권 카드 밴드 `#books`), `gallery.html`, `books-exhibition.html`(서가 12·bay 12·북타워 2장 추가), `assets/docs/build-resume.py` + 2026-12-25판 이력서·경력기술서 국·영 PDF·`.doc` 재빌드(빌더 자기검사 문제 0). 지난 날짜 스냅샷(2026-12-09~23)과 `report.html`·`tools/activity-report/data.json`·발행 블로그 글 등 이력 파일은 그대로 두었습니다.
+- **Firefox Add-ons(AMO) 확장 2종 공개 반영** — 12.25 09:45 KST 최종 승인·공개된 **NextSAST GitHub PR Guard v1.0.0** (`https://addons.mozilla.org/ko/firefox/addon/nextsast-github-pr-guard/`)와 **공공문체·Humanizer 교정기 v1.0.0** (`https://addons.mozilla.org/ko/firefox/addon/public-style-humanizer-guard/`)을 `index.html` #today 카드(T6) · `services/index.html` 「그 밖의 도구」 · `public-style-humanizer/index.html` 제품 페이지(설치 버튼·안내·바닥 링크)에 추가했습니다. 두 URL 모두 HTTP 200 확인.
+- **검증** — `verify_doc_sync.py --gate` 어긋남 0 · `gate_selftest.py` 4/4 · `test_gates_negative.py` 통과 · `ui-craft verify_ui_craft.py --strict` books.html·index.html·gallery.html·books-exhibition.html **CORE 6/6 · EXT 9/9 · 100.0 A+** · HTML 파서 검사(중복 id 0 · 이미지 누락 0 · JSON-LD 유효) · 배포 후 `https://changgi.archives.ai.kr/books.html` HTTP 200과 신간 노출 확인.
+
 ## 12-25 — 사이트 이력서 12.25판 재빌드 — 쉽패스트 P1~P6·MCP 레지스트리 3종·음저협 270곡 키트·전화 회화 코치·harness.archives.ai.kr 반영 (2026-12-25)
 
 - **이력서·경력기술서 12.25판 재빌드** — `assets/docs/build-resume.py`로 국문 1쪽·7쪽, 영문 1쪽·7쪽, `.doc` 2종을 다시 만들었습니다(빌더 자기검사 네 벌 문제 0). 두 문서 날짜를 2026.12.25로 바꾸고, 일치하는 수치는 전시장 228점 · AI 자격·수료 3,584건 · 저서 13종 20권 2,102쪽 그대로입니다.
