@@ -1,7 +1,7 @@
 # changgi-portfolio — 디자인 규칙 (DESIGN.md)
 
 > 화면의 색 · 글꼴 · 간격 · 컴포넌트를 이 문서의 토큰만으로 정한다. 값은 `assets/exhibit.css` 의 `:root` 와 `html[data-theme="light"]` 에서 그대로 옮겼다.
-> 최종 갱신: 2026-12-25
+> 최종 갱신: 2026-12-26
 
 ## 색 (Color)
 
@@ -39,7 +39,7 @@
 ## 컴포넌트 (Component)
 
 - **버튼** `.btn` — 각진 모서리 `border-radius: 2px`, 1px 테두리, 600굵기 14.5px. `.btn-gold`(금 채움 · 글자 `#171208`) · `.btn-line`(테두리만). 마우스 올림: 금 `--gold2` 또는 테두리 `--gold`, `translateY(-2px)`. 전환은 0.28s `cubic-bezier(.22,.61,.36,1)`(0.3초 초과 트랜지션 금지).
-- **카드** `.ex-card`(전시 카드 · 224개) · `.sg-card` · `.tcard`(타임라인) — `background: var(--card)`, 1px `--line2`, 모서리 2px. 올림: 테두리 `--line` · `translateY(-4px)` · 그림자. 썸네일은 hover 에서 `scale(1.035)`.
+- **카드** `.ex-card`(전시 카드 · 238개) · `.sg-card` · `.tcard`(타임라인) — `background: var(--card)`, 1px `--line2`, 모서리 2px. 올림: 테두리 `--line` · `translateY(-4px)` · 그림자. 썸네일은 hover 에서 `scale(1.035)`.
 - **칩 · 배지** — 알약(둥근 pill) 대신 각진 칩. 제품군 G1~G5 는 올리브 계열, 분야 · 키워드 칩은 테두리 + `--ink2`. 필터 칩은 최소 44px 높이.
 - **토글** — `.lang-toggle`(KO/EN) · `.theme-toggle`(다크/라이트)는 44×44px, 1px `--line2`, 모서리 2px. `html[data-theme]` · `html[data-lang]` 속성만 바꾸고 문구는 `.i-ko` / `.i-en` 으로 전환한다.
 - **먼저 읽기 링크** `.skip` — 평소엔 `top: -60px`, `:focus` 때 `top: 12px` 로 드러난다. 모달은 `ESC` · 배경 클릭 · 포커스 트랩 · 스크롤 잠금을 갖춘다.

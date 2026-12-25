@@ -33,7 +33,7 @@ description: "changgi-portfolio 변경이 실제로 동작하는지 E2E로 확�
 | check | `index-200` | 첫 화면 HTTP 200 |
 | check | `pages-200` | 주요 페이지 15면 HTTP 200 (index · gallery · books · books-exhibition · public-ax · architecture · report · retro-2026 · nature-archive · hub · toolkit · services · zero-leak · blog · blog/en) |
 | check | `ui-craft-strict-4` | index · gallery · books · books-exhibition `--strict` VERDICT PASS 4/4 |
-| check | `catalog-228` | `hub/catalog.json` 항목 228점 |
+| check | `catalog-238` | `hub/catalog.json` 항목 238점 |
 | check | `no-external-cdn` | 주요 페이지에 외부 CDN(Google Fonts · jsDelivr · unpkg · cdnjs) 참조 0파일 |
 
 ## 이 환경에서 못 재는 것 (정직 표기)

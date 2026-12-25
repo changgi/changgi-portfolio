@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 228점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 238점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -8378,6 +8378,326 @@
     "runtime_sec": 1811,
     "gugak_rank": 99,
     "gugak_pool": 134
+   }
+  },
+  {
+   "id": "revision-guard-agent",
+   "title": {
+    "ko": "수정 검수관 — Revision Guard",
+    "en": "Revision Guard — the fix that went missing, the change nobody asked for"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/revision-guard-agent/",
+   "repo": "changgi/revision-guard-agent",
+   "summary": {
+    "ko": "수정 지시 세트와 원본·수정본을 대조해 빠진 수정과 요청하지 않은 변경을 찾는 검수 에이전트. 시나리오 30개·7회 반복에서 기준선 F1 0.310 → 학습 규칙 뒤 0.980(미탐 0), 단위 시험 42/42, lint 100.0, GitHub Pages 라이브.",
+    "en": "A review agent that compares instructions with original and revised text to find a dropped fix and an unrequested change. 30 scenarios × 7 runs: baseline F1 0.310 → 0.980 after learned rules, 42/42 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.98,
+    "baseline_f1": 0.31,
+    "scenarios": 30,
+    "tests": 42
+   }
+  },
+  {
+   "id": "night-oncall-agent",
+   "title": {
+    "ko": "야간 당직관 — Night Oncall",
+    "en": "Night Oncall — woken only for the night event that deserves it"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/night-oncall-agent/",
+   "repo": "changgi/night-oncall-agent",
+   "summary": {
+    "ko": "야간 CI·보안·서버 이벤트 중 정말 깨워야 할 사건만 알리는 야간 당직 에이전트. 32개 밤·이벤트 92건·7회 반복에서 기준선 F1 0.415·오알람률 70.2% → 0.980·3.8%. 단위 시험 58/58, lint 100.0.",
+    "en": "A night-duty agent that alerts only for the event worth waking for. 32 nights, 92 events, 7 runs: baseline F1 0.415 with 70.2% false alarms → 0.980 and 3.8%. 58/58 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.98,
+    "baseline_f1": 0.415,
+    "scenarios": 32,
+    "tests": 58
+   }
+  },
+  {
+   "id": "quiet-proposal-agent",
+   "title": {
+    "ko": "미회신 추적관 — Quiet Proposal",
+    "en": "Quiet Proposal — the unanswered message that really needs a reply"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/quiet-proposal-agent/",
+   "repo": "changgi/quiet-proposal-agent",
+   "summary": {
+    "ko": "메일·메시지 스레드에서 진짜 답장이 필요한 미회신 문의·제안·후속 약속만 선별하는 에이전트. 32개 메일함·스레드 128건·7회 반복에서 기준선 F1 0.298 → 0.981. 단위 시험 55/55, lint 100.0.",
+    "en": "An agent that keeps only unanswered inquiries, proposals and follow-ups that truly need a reply. 32 mailboxes, 128 threads, 7 runs: baseline F1 0.298 → 0.981. 55/55 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.298,
+    "scenarios": 32,
+    "tests": 55
+   }
+  },
+  {
+   "id": "contract-bill-guard",
+   "title": {
+    "ko": "청구 대조관 — Contract Bill Guard",
+    "en": "Contract Bill Guard — where the bill departs from the contract"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/contract-bill-guard/",
+   "repo": "changgi/contract-bill-guard",
+   "summary": {
+    "ko": "계약에서 약속한 조건과 실제 청구서·명세서가 다른 자리를 짚는 에이전트. 32개 청구서·라인 128건·7회 반복에서 기준선 F1 0.316 → 0.981. 단위 시험 55/55, lint 100.0.",
+    "en": "An agent that marks where a bill departs from the terms agreed in the contract. 32 bills, 128 lines, 7 runs: baseline F1 0.316 → 0.981. 55/55 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.316,
+    "scenarios": 32,
+    "tests": 55
+   }
+  },
+  {
+   "id": "upgrade-impact-agent",
+   "title": {
+    "ko": "업그레이드 지킴이 — Upgrade Impact Agent",
+    "en": "Upgrade Impact Agent — the calls a dependency change breaks"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/upgrade-impact-agent/",
+   "repo": "changgi/upgrade-impact-agent",
+   "summary": {
+    "ko": "의존성·API가 바뀔 때 깨지는 호출만 찾아 패치·검증하는 에이전트. 32개 업그레이드·호출부 128건·7회 반복에서 기준선 F1 0.333 → 0.981. 단위 시험 64/64, lint 100.0.",
+    "en": "An agent that finds the calls broken by a dependency or API change, patches them and verifies. 32 upgrades, 128 call sites, 7 runs: baseline F1 0.333 → 0.981. 64/64 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.333,
+    "scenarios": 32,
+    "tests": 64
+   }
+  },
+  {
+   "id": "citation-sync-agent",
+   "title": {
+    "ko": "리버전 — Citation Sync Agent",
+    "en": "Citation Sync Agent — citations re-checked when a statute is amended"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/citation-sync-agent/",
+   "repo": "changgi/citation-sync-agent",
+   "summary": {
+    "ko": "법령·논문이 개정되면 원고·매뉴얼의 인용을 대조해 고치는 에이전트. 32개 개정 시나리오·인용 128건·7회 반복에서 기준선 F1 0.330 → 0.981. 단위 시험 76/76, lint 100.0.",
+    "en": "An agent that re-checks citations in a manuscript when a statute or paper is amended. 32 scenarios, 128 citations, 7 runs: baseline F1 0.330 → 0.981. 76/76 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.33,
+    "scenarios": 32,
+    "tests": 76
+   }
+  },
+  {
+   "id": "grant-radar-agent",
+   "title": {
+    "ko": "지원사업 레이더 — Grant Radar Agent",
+    "en": "Grant Radar Agent — grants that fit your eligibility"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/grant-radar-agent/",
+   "repo": "changgi/grant-radar-agent",
+   "summary": {
+    "ko": "1인 기업·창작자에게 맞는 지원사업·공모전 자격을 대조하는 에이전트. 32개 시나리오·공고 128건·7회 반복에서 기준선 F1 0.252 → 0.981. 단위 시험 82/82, lint 100.0, 한·영 화면.",
+    "en": "An agent that matches grants and contests to a one-person firm's eligibility. 32 scenarios, 128 notices, 7 runs: baseline F1 0.252 → 0.981. 82/82 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.252,
+    "scenarios": 32,
+    "tests": 82
+   }
+  },
+  {
+   "id": "solo-ops-agent",
+   "title": {
+    "ko": "가게지기 — Solo Ops Agent",
+    "en": "Solo Ops Agent — stock, limits and sell-outs watched for a one-person store"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/solo-ops-agent/",
+   "repo": "changgi/solo-ops-agent",
+   "summary": {
+    "ko": "1인 스토어·채널의 재고·한도·품절을 보고 승인을 요청하는 에이전트. 32개 운영 시나리오·이벤트 128건·7회 반복에서 기준선 F1 0.330 → 0.981. 단위 시험 87/87, lint 100.0.",
+    "en": "An agent that watches stock, limits and sell-outs for a one-person store and asks for approval. 32 scenarios, 128 events, 7 runs: baseline F1 0.330 → 0.981. 87/87 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.33,
+    "scenarios": 32,
+    "tests": 87
+   }
+  },
+  {
+   "id": "filing-check-agent",
+   "title": {
+    "ko": "서류 검수대 — Filing Check Agent",
+    "en": "Filing Check Agent — administrative documents checked before filing"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/filing-check-agent/",
+   "repo": "changgi/filing-check-agent",
+   "summary": {
+    "ko": "행정·인허가·신고 서류의 누락·불일치를 접수 전에 검수하는 에이전트. 32개 시나리오·서류 128건·7회 반복에서 기준선 F1 0.229 → 0.981. 단위 시험 79/79, lint 100.0.",
+    "en": "An agent that checks administrative documents for gaps and mismatches before filing. 32 scenarios, 128 documents, 7 runs: baseline F1 0.229 → 0.981. 79/79 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.229,
+    "scenarios": 32,
+    "tests": 79
+   }
+  },
+  {
+   "id": "care-schedule-agent",
+   "title": {
+    "ko": "다정이 — Care Schedule Agent",
+    "en": "Care Schedule Agent — a day of care appointments re-timed"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/care-schedule-agent/",
+   "repo": "changgi/care-schedule-agent",
+   "summary": {
+    "ko": "진료·약·동행이 물린 하루 돌봄 일정의 충돌을 재조율하는 에이전트. 32개 시나리오·일정 128건·7회 반복에서 기준선 F1 0.347 → 0.981. 단위 시험 90/90, lint 100.0.",
+    "en": "An agent that re-times a day of care appointments that collide. 32 scenarios, 128 appointments, 7 runs: baseline F1 0.347 → 0.981. 90/90 tests, lint 100.0."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-25",
+   "stats": {
+    "f1": 0.981,
+    "baseline_f1": 0.347,
+    "scenarios": 32,
+    "tests": 90
    }
   }
  ]

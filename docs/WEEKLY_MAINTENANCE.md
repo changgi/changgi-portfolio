@@ -2,7 +2,7 @@
 
 > 매주 한 번, 사람이 아니라 **에이전트가 돌려도 되는** 점검 목록. 결과는 숫자로 적는다(예: "159 → 158 MB").
 > 규칙: 읽고 재는 것만 자동으로 한다. **커밋 · 푸시 · 배포 · 삭제는 사람의 승인 뒤에** 한다.
-> 최종 갱신: 2026-12-25 (첫 기준선: 추적 파일 1,211개 · 작업 트리 159MB · `.git` 194MB · 최대 파일 `calendar-2027/assets/zip/2027-calendar-theme2-png.zip` 44.9MB)
+> 최종 갱신: 2026-12-26 (첫 기준선: 추적 파일 1,211개 · 작업 트리 159MB · `.git` 194MB · 최대 파일 `calendar-2027/assets/zip/2027-calendar-theme2-png.zip` 44.9MB)
 
 ## 체크리스트
 
@@ -14,7 +14,7 @@
 - [ ] **문서 최신화** — `python3 scripts/verify_doc_sync.py --gate` 어긋남 0 인지, README · `docs/PRODUCT.md` · `DESIGN.md` · `docs/SECURITY.md` · `docs/WEEKLY_MAINTENANCE.md` 의 숫자와 명령이 코드와 맞나
 - [ ] **의존성 · 보안** — Actions 태그(`actions/checkout@v7` · `actions/setup-python@v7` · `gitleaks/gitleaks-action@v2`)의 최신 판, gitleaks 최근 실행 결과, 새 파일에 비밀 키 · 주민등록번호 · 휴대전화 번호가 섞였나(`repo_standard.py lint` RS-10)
 - [ ] **남겨 둔 표시** — `TODO` · `FIXME` · 임시 주석 · 주석 처리한 코드의 개수와 지난주 대비 증감(새 파일 `docs/` · `.claude/` · `AGENTS.md` 는 0)
-- [ ] **깨진 링크 · 라이브 상태** — `hub/catalog.json` 228점의 주소와 `sitemap.xml` 의 URL 중 HTTP 200 이 아닌 것(외부 사이트 사정으로 바뀌면 카탈로그 `status` 를 갱신)
+- [ ] **깨진 링크 · 라이브 상태** — `hub/catalog.json` 238점의 주소와 `sitemap.xml` 의 URL 중 HTTP 200 이 아닌 것(외부 사이트 사정으로 바뀌면 카탈로그 `status` 를 갱신)
 - [ ] **게이트 재측정** — `repo_standard.py lint` 100.0 / 100 인지, `python3 <툴킷>/skills/agentic-repo-standard/scripts/repo_standard.py run --project . --out .verify` 가 PASS 인지(건너뜀 · 못 잰 예산은 통과로 세지 않음)
 - [ ] **문체 · UI 재측정** — `scripts/copy_gate.py --check` 14장 실패 0(humanizer 있는 환경) · `tools/ui-craft-harness/tests/verify_ui_craft.py --file index.html --strict` CORE 6/6 · EXT 9/9 · 100.0 A+
 

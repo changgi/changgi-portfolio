@@ -34,9 +34,9 @@
       "expect": {"exit_code": 0, "contains": "ui-craft strict PASS 4/4"}
     },
     {
-      "name": "catalog-228",
-      "command": "python3 -c \"import json; c=json.load(open('hub/catalog.json', encoding='utf-8')); assert len(c['items'])==228, len(c['items']); print('catalog items', len(c['items']))\"",
-      "expect": {"exit_code": 0, "contains": "catalog items 228"}
+      "name": "catalog-238",
+      "command": "python3 -c \"import json; c=json.load(open('hub/catalog.json', encoding='utf-8')); assert len(c['items'])==238, len(c['items']); print('catalog items', len(c['items']))\"",
+      "expect": {"exit_code": 0, "contains": "catalog items 238"}
     },
     {
       "name": "no-external-cdn",

@@ -253,6 +253,16 @@
       ['wheelline', 'https://changgi.github.io/wheelline/', '자동차 등록·검사 대장 점검', 'vehicle register'],
       ['appealbook', 'https://changgi.github.io/appealbook/', '행정심판 대장 점검', 'appeal register'],
       ['furrow', 'https://changgi.github.io/furrow/', '농지전용 대장 점검', 'farmland register'],
+      ['revision-guard-agent', 'https://changgi.github.io/revision-guard-agent/', '수정 검수 에이전트', 'revision review agent'],
+      ['night-oncall-agent', 'https://changgi.github.io/night-oncall-agent/', '야간 당직 에이전트', 'night duty agent'],
+      ['quiet-proposal-agent', 'https://changgi.github.io/quiet-proposal-agent/', '미회신 추적 에이전트', 'unanswered tracking agent'],
+      ['contract-bill-guard', 'https://changgi.github.io/contract-bill-guard/', '청구 대조 에이전트', 'contract bill guard'],
+      ['upgrade-impact-agent', 'https://changgi.github.io/upgrade-impact-agent/', '의존성 변경 지킴이', 'dependency impact agent'],
+      ['citation-sync-agent', 'https://changgi.github.io/citation-sync-agent/', '인용 개정 대조', 'citation sync agent'],
+      ['grant-radar-agent', 'https://changgi.github.io/grant-radar-agent/', '지원사업 자격 대조', 'grant radar agent'],
+      ['solo-ops-agent', 'https://changgi.github.io/solo-ops-agent/', '1인 가게 운영', 'solo store ops agent'],
+      ['filing-check-agent', 'https://changgi.github.io/filing-check-agent/', '서류 사전 검수', 'filing check agent'],
+      ['care-schedule-agent', 'https://changgi.github.io/care-schedule-agent/', '돌봄 일정 재조율', 'care schedule agent'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
@@ -260,7 +270,7 @@
     ] }
   ];
 
-  /* 전환 — 228개 앱 패널 맨 위에 붙는 4개 목적지 (2026-12-19)
+  /* 전환 — 238개 앱 패널 맨 위에 붙는 4개 목적지 (2026-12-19)
      [한국어 이름, 주소, 한국어 힌트, English name, English hint] */
   var CONVERT = [
     ['서비스 안내 — 기관·기업 AI 특강·하네스·보안 진단', 'https://changgi.archives.ai.kr/services/', '특강·견적', 'Services & pricing', 'training · quote'],
