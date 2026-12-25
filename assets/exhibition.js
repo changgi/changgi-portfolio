@@ -8,12 +8,12 @@
 
   var META = {
     ko: {
-      title: '송창기의 저서 특별전 · 갤러리 아카이브 — 다섯 종, 열 권 그리고 시집 한 권',
-      desc: '다섯 종 열 권의 저서와, 같은 압화에서 나온 문학 단행본 한 종을 서가와 전시장으로 세웠습니다. 표지와 판독면, 원문·번역·해설의 출처, 그리고 독자가 남긴 질문까지 한자리에서 봅니다.'
+      title: '송창기의 저서 특별전 · 갤러리 아카이브 — 저서 15종 24권 2,446쪽',
+      desc: '저서 15종 24권 2,446쪽을 서가와 진열장, 네 개의 PART로 세운 온라인 특별전. 조선 고문서 원문에서 망분리 AI까지 — 책이 시작된 자리와 지금 펼쳐 읽을 수 있는 1장, 문학 단행본 『계절이 남긴 흔적』, 12.18 영문 신간 2종, 12.25 신간 4종, 독자 질문 보드.'
     },
     en: {
-      title: 'Song Chang-gi’s book exhibition · gallery archive — five titles, ten volumes and a book of poems',
-      desc: 'Five titles and ten volumes, with one literary standalone made from the same pressed leaves, set out as an exhibition rather than a shelf: covers, reading spreads, the sources behind each transcription and translation, and the questions readers leave behind.'
+      title: 'Song Chang-gi’s book exhibition · gallery archive — 15 titles, 24 volumes, 2,446 pages',
+      desc: 'Fifteen titles in twenty-four volumes, 2,446 pages, set out as an online exhibition with a shelf wall, display cases and four PARTS: from Joseon documents to air-gapped AI, one full chapter from every book, the literary standalone What the Season Left Behind, four new titles of 25 December, and a reader question board.'
     }
   };
   var rerender = null;

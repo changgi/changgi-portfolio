@@ -7,12 +7,12 @@
 
   var META = {
     ko: {
-      title: '저서 5종·10권 + 시집 1종·2권 — 한 장씩 미리 읽기 · 송창기',
-      desc: '한국어판과 영문판 다섯 종, 열 권 886쪽(12.11 압화 장식 개정판)과 문학 단행본 『계절이 남긴 흔적』(한 83·영 84쪽). 책마다 한 장을 그대로 펼쳐 읽고, 차례와 원문·번역·해설의 출처까지 확인할 수 있습니다.'
+      title: '저서 15종·24권 2,446쪽 — 한 장씩 미리 읽기 · 송창기',
+      desc: '송창기의 저서 15종 24권 2,446쪽 가운데 수록 11종 19권 1,712쪽의 전체 차례와 책 소개, 책마다 그대로 옮긴 무료 미리보기, 그리고 판매 중인 11종(부크크 국문 5권·Amazon 영문 6권)의 서점 링크. 고문서 교양서부터 망분리 AI 실무서·금융 컴플라이언스·MCP 아카이브, 압화 표본과 시 23편, 12.18 영문 신간 2종, 12.25 신간 4종(같은 탐지, 25배 빠른 코어·Same Findings, 25× Faster · 같은 응답, 81배 빠른 기동·Same Answers, 81× Faster to Start)까지.'
     },
     en: {
-      title: 'Five titles, ten volumes and a book of poems — read a page at a time · Song Chang-gi',
-      desc: 'Five titles in Korean and English, ten volumes and 886 pages (11 December 2026 editions, with pressed-leaf ornaments), plus the literary standalone What the Season Left Behind (83 and 84 pages). Read a spread from each book, with its table of contents and the sources behind every transcription and translation.'
+      title: 'Fifteen titles in 24 volumes, 2,446 pages — read a page at a time · Song Chang-gi',
+      desc: 'Of Changgi Song’s fifteen titles in twenty-four volumes (2,446 pages), 11 titles in 19 volumes (1,712 pages) are included here with full contents, an introduction and a free preview copied from the typeset manuscripts, plus store links for the 11 titles on sale (five Korean paperbacks at Bookkku, six English titles on Amazon). From an old-document history to an air-gapped AI handbook, finance compliance, an archive MCP, pressed leaves and 23 poems, two English titles of 18 December and four titles completed on 25 December.'
     }
   };
 
