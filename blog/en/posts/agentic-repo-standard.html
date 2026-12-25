@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates — Records & Reasoning</title>
+<meta name="description" content="Four of Boris Cherny&#x27;s twelve practices fit a repository: a verify skill, weekly maintenance, three principle documents and numeric budgets. We built them into ai-dev-toolkit 3.76.0 as agentic-repo-standard: gates RS-1 to RS-10 worth 100 points, 46 unit tests, 14 broken copies, and a recipe run that brought a loopback server up in 208 ms.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/agentic-repo-standard.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates">
+<meta property="og:description" content="Four of Boris Cherny&#x27;s twelve practices fit a repository: a verify skill, weekly maintenance, three principle documents and numeric budgets. We built them into ai-dev-toolkit 3.76.0 as agentic-repo-standard: gates RS-1 to RS-10 worth 100 points, 46 unit tests, 14 broken copies, and a recipe run that brought a loopback server up in 208 ms.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/repostd-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates">
+<meta name="twitter:description" content="Four of Boris Cherny&#x27;s twelve practices fit a repository: a verify skill, weekly maintenance, three principle documents and numeric budgets. We built them into ai-dev-toolkit 3.76.0 as agentic-repo-standard: gates RS-1 to RS-10 worth 100 points, 46 unit tests, 14 broken copies, and a recipe run that brought a loopback server up in 208 ms.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/repostd-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates", "description": "Four of Boris Cherny's twelve practices fit a repository: a verify skill, weekly maintenance, three principle documents and numeric budgets. We built them into ai-dev-toolkit 3.76.0 as agentic-repo-standard: gates RS-1 to RS-10 worth 100 points, 46 unit tests, 14 broken copies, and a recipe run that brought a loopback server up in 208 ms.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html", "image": "https://changgi.archives.ai.kr/blog/og/repostd-en.png", "keywords": "AI Agents, Agent Skills, MCP, Repository Standard, Verification Gates", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/agentic-repo-standard.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates</h1>
+      <p class="article__dek">Without principle documents an agent fixes the same repository to a different bar each session, and without verify you have to trust the word &#x27;done&#x27;. Here is what the ten gates demand, what passed today, and what is still unmeasured.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 25, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>9 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">AI Agents</span><span class="tagline">Agent Skills</span><span class="tagline">MCP</span><span class="tagline">Repository Standard</span><span class="tagline">Verification Gates</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">What has to be pinned in documents and scripts before an agent owns a repository?</p>
+      <p class="brief__ans">Plant three principle documents plus a verify skill and recipe under gates RS-1 to RS-10. Today 46 unit tests and 14 of 14 self-tests passed, and the recipe run brought a loopback server up in <span class="nw">208 ms</span> with 2 of 2 checks.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers handing long-lived repositories to agents</li><li>Leaders making Claude Code and MCP skills a team standard</li><li>Anyone designing gates for a repo that takes automated pull requests</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#good-practices-vanish-unless-they-live-in-the-repository"><span class="n">01</span><span>Good practices vanish unless they live in the repository</span></a></li><li><a href="#for-three-principle-documents-to-be-gates-they-need-sections"><span class="n">02</span><span>For three principle documents to be gates, they need sections</span></a></li><li><a href="#a-verify-skill-is-a-recipe-not-a-description"><span class="n">03</span><span>A verify skill is a recipe, not a description</span></a></li><li><a href="#fourteen-broken-copies-test-the-gates"><span class="n">04</span><span>Fourteen broken copies test the gates</span></a></li><li><a href="#putting-the-same-ruler-on-three-repositories"><span class="n">05</span><span>Putting the same ruler on three repositories</span></a></li><li><a href="#where-approval-gated-side-effects-are-stopped"><span class="n">06</span><span>Where approval-gated side effects are stopped</span></a></li><li><a href="#what-we-measured-today-and-what-we-could-not"><span class="n">07</span><span>What we measured today and what we could not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — three principle documents</li><li>L2 — the verify skill and recipe</li><li>L3 — gates that test the gates</li><li>L4 — approvals and weekly upkeep</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">I read the twelve Claude Code practices Boris Cherny published and picked the ones that can live in a repository as files. On the morning of December 25 I built those four into <code>ai-dev-toolkit</code> 3.76.0 as a new skill called <code>agentic-repo-standard</code>, then ran the whole set again today. The answer to the question in the title sits in one line: a practice is enforced when a missing file returns FAIL.</p>
+<p>The results first. Ten gates worth 100 points, 46 unit tests passing, all 14 broken copies caught, and a recipe run that passed with a loopback server ready in <span class="nw">208 ms</span>, 2 of 2 checks and one unmeasured budget. Every number here was measured between <span class="nw">08:47</span> and <span class="nw">08:50</span> KST today.</p>
+<h2 id="good-practices-vanish-unless-they-live-in-the-repository"><span class="num">01</span>Good practices vanish unless they live in the repository</h2>
+<p>Four of Boris Cherny&rsquo;s twelve items moved into repository files: 4, a verify skill that checks its own work; 5, weekly automated maintenance through Routines; 8, <code>docs/PRODUCT.md</code>, <code>DESIGN.md</code> and <code>SECURITY.md</code> with a threat model; 10, every performance target written as a number such as p90 5 minutes or a <span class="nw">500 ms</span> load.</p>
+<p>The other eight read like operating habits. Put large tasks in Projects at <span class="nw">95%</span> and keep tags at <span class="nw">5%</span>. Run every task unattended in the cloud. Keep Auto Mode on. Give one large goal instead of step-by-step instructions. Automate code review and pull requests. Keep core MCP servers connected. Record explainer videos and interactive artifacts. Hand over work that looks too hard. Those eight are hard to force from a file in the repository.</p>
+<p><code>shanraisshan/claude-code-best-practice</code>, read the same day (MIT, 75,669 stars, 7,322 forks, updated December 24), pointed the same way. Its list of 31 official bundled skills includes <code>verify</code>, <code>run</code> and <code>run-skill-generator</code>. It documents 20 skill front matter fields, 16 subagent fields and 5 default agents. It quotes the official <code>verify</code> skill as &ldquo;check with a build and a run what the change actually does; do not substitute tests and type checks&rdquo;.</p>
+<p>That repository also records how CLAUDE.md loads. At startup an agent reads the CLAUDE.md in ancestor folders, and documents in child folders load lazily when a file in that folder is opened. Principle documents belong at the root, where the agent looks on its first turn.</p>
+<p>So the new skill has four parts. <code>scaffold</code> plants the three principle documents, the verify skill and recipe, and the weekly maintenance list, then attaches one section to <code>AGENTS.md</code> once. <code>lint</code> scores RS-1 to RS-10 and returns exit code 1 on any FAIL. <code>run</code> actually executes the recipe. <code>demo</code> and <code>doctor</code> back both up. The toolkit now holds 68 skills, 49 runnable and 19 guides.</p>
+<h2 id="for-three-principle-documents-to-be-gates-they-need-sections"><span class="num">02</span>For three principle documents to be gates, they need sections</h2>
+<p>A gate that checks whether a file exists would pass an empty file. These gates count sections and lines. <code>PRODUCT.md</code> needs at least 8 lines and all four sections: problem, users, non-goals and success metrics. <code>DESIGN.md</code> needs at least 5 lines and covers 4 of these 5: color, typography, spacing, components and accessibility. <code>SECURITY.md</code> needs at least 8 lines and all six sections: assets, actors, trust boundary, STRIDE threats, secret handling and vulnerability reporting.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 480" role="img" aria-label="Diagram: the ten agentic-repo-standard gates and their weights out of 100. Principle documents 34 points (RS-1 12, RS-2 10, RS-3 12), verify and recipe 30 points (RS-4 10, RS-5 12, RS-6 8), hygiene 36 points (RS-7 10, RS-8 10, RS-9 8, RS-10 8). Any FAIL returns exit code 1.">
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">agentic-repo-standard: 10 gates, 100 points</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">any FAIL returns exit code 1 · demo PASS 100.0 on Dec 25 · broken copy FAIL 58.0 (RS-3, RS-5, RS-6, RS-7)</text>
+  <rect x="40" y="76" width="98.4" height="54" rx="4" fill="#0f766e"/>
+  <text x="89" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-1 · 12</text>
+  <rect x="138.4" y="76" width="82" height="54" rx="4" fill="#0f766e"/>
+  <text x="179" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-2 · 10</text>
+  <rect x="220.4" y="76" width="98.4" height="54" rx="4" fill="#0f766e"/>
+  <text x="270" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-3 · 12</text>
+  <rect x="318.8" y="76" width="82" height="54" rx="4" fill="#b45309"/>
+  <text x="360" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-4 · 10</text>
+  <rect x="400.8" y="76" width="98.4" height="54" rx="4" fill="#b45309"/>
+  <text x="450" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-5 · 12</text>
+  <rect x="499.2" y="76" width="65.6" height="54" rx="4" fill="#b45309"/>
+  <text x="532" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">RS-6 · 8</text>
+  <rect x="564.8" y="76" width="82" height="54" rx="4" fill="#475569"/>
+  <text x="606" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-7 · 10</text>
+  <rect x="646.8" y="76" width="82" height="54" rx="4" fill="#475569"/>
+  <text x="688" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RS-8 · 10</text>
+  <rect x="728.8" y="76" width="65.6" height="54" rx="4" fill="#475569"/>
+  <text x="762" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">RS-9 · 8</text>
+  <rect x="794.4" y="76" width="65.6" height="54" rx="4" fill="#475569"/>
+  <text x="827" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">RS-10 · 8</text>
+  <text x="179" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Principle docs 34 · RS-1 to 3</text>
+  <text x="432" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">verify and recipe 30 · RS-4 to 6</text>
+  <text x="712" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Hygiene 36 · RS-7 to 10</text>
+  <text x="40" y="192" font-size="11.5" fill="#0f172a">RS-1  docs/PRODUCT.md · 12 pts: problem, users, non-goals, success metrics, 4 of 4 sections, 8+ lines</text>
+  <text x="40" y="216" font-size="11.5" fill="#0f172a">RS-2  DESIGN.md · 10 pts: color, type, spacing, components, accessibility, 4 of 5, 5+ lines</text>
+  <text x="40" y="240" font-size="11.5" fill="#0f172a">RS-3  docs/SECURITY.md · 12 pts: assets, actors, trust boundary, STRIDE, secrets, reporting, 6 of 6</text>
+  <text x="40" y="264" font-size="11.5" fill="#0f172a">RS-4  verify skill · 10 pts: name verify, recipe reference, "skip is not a pass", real-run wording</text>
+  <text x="40" y="288" font-size="11.5" fill="#0f172a">RS-5  verify.recipe.v1 · 12 pts: build 1+, launch (port, health_url), checks 1+, skip_policy fail</text>
+  <text x="40" y="312" font-size="11.5" fill="#0f172a">RS-6  numeric budgets · 8 pts: numbers above zero, one time budget, no vague words</text>
+  <text x="40" y="336" font-size="11.5" fill="#0f172a">RS-7  placeholders 0 · 10 pts: no TODO, {{...}}, TBD, PLACEHOLDER</text>
+  <text x="40" y="360" font-size="11.5" fill="#0f172a">RS-8  docs/WEEKLY_MAINTENANCE.md · 10 pts: 8+ checkboxes, all 6 categories</text>
+  <text x="40" y="384" font-size="11.5" fill="#0f172a">RS-9  AGENTS.md or CLAUDE.md · 8 pts: points to PRODUCT, DESIGN, SECURITY, verify</text>
+  <text x="40" y="408" font-size="11.5" fill="#0f172a">RS-10 secrets and PII 0 · 8 pts: no AWS, GitHub, Slack key, private key, ID number, phone</text>
+  <line x1="40" y1="428" x2="860" y2="428" stroke="#cbd5e1"/>
+  <text x="40" y="452" font-size="11.5" fill="#334155">Weights total 100 · templates leave &lt;!-- TODO: ... --&gt; where text is needed; an unfilled project fails RS-7</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The ten gates and their weights. The three groups add up to 100, and one FAIL makes lint return exit code 1.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 300" role="img" aria-label="Diagram: the verify.recipe.v1 run. Build exit code 0 in 0.018 s, launch python http.server on 127.0.0.1:47291, ready in 209 ms against a 5000 ms limit, checks 2 of 2 (index-200, title-present), budgets ready_ms OK and ci_p90_minutes unmeasured and not counted as a pass. Verdict PASS in 0.32 s.">
+  <rect x="0" y="0" width="900" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">verify.recipe.v1, actually run — build → launch → ready → checks → budgets</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Dec 25, demo project · verdict PASS · 0.32 s · server on 127.0.0.1 loopback only, no outbound network</text>
+  <rect x="14" y="70" width="150" height="120" rx="8" fill="#e0f2f1" stroke="#0f766e"/>
+  <text x="89" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1 build</text>
+  <text x="89" y="116" text-anchor="middle" font-size="11" fill="#334155">python3 -c</text>
+  <text x="89" y="132" text-anchor="middle" font-size="11" fill="#334155">print('build ok')</text>
+  <text x="89" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">exit 0 · 0.018 s</text>
+  <polygon points="165,126 174,126 174,120 180,130 174,140 174,134 165,134" fill="#64748b"/>
+  <rect x="180" y="70" width="150" height="120" rx="8" fill="#e0f2f1" stroke="#0f766e"/>
+  <text x="255" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2 launch</text>
+  <text x="255" y="116" text-anchor="middle" font-size="11" fill="#334155">python3 -m http.server</text>
+  <text x="255" y="132" text-anchor="middle" font-size="11" fill="#334155">127.0.0.1:47291</text>
+  <text x="255" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">waits on health_url</text>
+  <polygon points="331,126 340,126 340,120 346,130 340,140 340,134 331,134" fill="#64748b"/>
+  <rect x="346" y="70" width="150" height="120" rx="8" fill="#e0f2f1" stroke="#0f766e"/>
+  <text x="421" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3 ready</text>
+  <text x="421" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">209 ms</text>
+  <text x="421" y="138" text-anchor="middle" font-size="11" fill="#334155">limit ready_ms 5000</text>
+  <text x="421" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">OK</text>
+  <polygon points="497,126 506,126 506,120 512,130 506,140 506,134 497,134" fill="#64748b"/>
+  <rect x="512" y="70" width="150" height="120" rx="8" fill="#e0f2f1" stroke="#0f766e"/>
+  <text x="587" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4 checks</text>
+  <text x="587" y="116" text-anchor="middle" font-size="11" fill="#334155">index-200 OK</text>
+  <text x="587" y="132" text-anchor="middle" font-size="11" fill="#334155">title-present OK</text>
+  <text x="587" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">2/2 · exit code + contains</text>
+  <polygon points="663,126 672,126 672,120 678,130 672,140 672,134 663,134" fill="#64748b"/>
+  <rect x="678" y="70" width="208" height="120" rx="8" fill="#fff7ed" stroke="#b45309"/>
+  <text x="782" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5 budgets</text>
+  <text x="782" y="116" text-anchor="middle" font-size="11" fill="#334155">ready_ms 209 ≤ 5000 OK</text>
+  <text x="782" y="134" text-anchor="middle" font-size="11" fill="#b45309">ci_p90_minutes unmeasured</text>
+  <text x="782" y="152" text-anchor="middle" font-size="11" fill="#b45309">not counted as a pass</text>
+  <rect x="14" y="212" width="872" height="60" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="30" y="238" font-size="12.5" font-weight="700" fill="#0f172a">Verdict PASS · 0.32 s</text>
+  <text x="30" y="258" font-size="11.5" fill="#334155">The 1 unmeasured budget (ci_p90_minutes) is reported as unmeasured_budgets and left out of the pass count. The server is cleaned up with POSIX killpg.</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The recipe run on the demo project. The <span class="nw">209 ms</span> is the time from launching the server to the first response on health_url.</figcaption></figure>
+
+<p>Filled in, the gate table adds up to 100 points. RS-7 drives placeholders to zero. The templates leave <code>&lt;!-- TODO: ... --&gt;</code> where text has to be written, and a project that leaves one there fails that gate. One FAIL makes <code>lint</code> return exit code 1.</p>
+<h2 id="a-verify-skill-is-a-recipe-not-a-description"><span class="num">03</span>A verify skill is a recipe, not a description</h2>
+<p>A <code>SKILL.md</code> alone does not pass the gate. The skill name has to be <code>verify</code>, the description at least 20 characters, the body has to reference a recipe file, and it has to contain the lines &ldquo;skipped (skip) is not a pass&rdquo; and a statement about a real end-to-end run. Then comes <code>verify.recipe.json</code>, which follows the <code>verify-recipe.v1</code> schema.</p>
+<div class="code"><div class="code__bar"><span class="fname">verify-recipe.v1 example (trimmed)</span><span class="lang">json</span><button type="button" class="code__copy">Copy</button></div><pre><code>{
+  &quot;schema&quot;: &quot;verify-recipe.v1&quot;,
+  &quot;project&quot;: &quot;my-app&quot;,
+  &quot;stack&quot;: &quot;nextjs&quot;,
+  &quot;build&quot;: [&quot;npm ci&quot;, &quot;npm run build&quot;],
+  &quot;launch&quot;: {&quot;command&quot;: &quot;npm run start&quot;, &quot;port&quot;: 3000,
+             &quot;health_url&quot;: &quot;http://127.0.0.1:3000/api/health&quot;, &quot;ready_timeout_s&quot;: 60},
+  &quot;checks&quot;: [
+    {&quot;name&quot;: &quot;home-200&quot;, &quot;command&quot;: &quot;curl -s -o /dev/null -w \&quot;%{http_code}\&quot; http://127.0.0.1:3000/&quot;,
+     &quot;expect&quot;: {&quot;exit_code&quot;: 0, &quot;contains&quot;: &quot;200&quot;}}
+  ],
+  &quot;budgets&quot;: {&quot;ready_ms&quot;: 500, &quot;ci_p90_minutes&quot;: 5},
+  &quot;timeout_s&quot;: 900,
+  &quot;skip_policy&quot;: &quot;fail&quot;
+}
+</code></pre></div>
+<p><code>run</code> stops at a failed build and skips launch and checks. It starts the server, measures milliseconds until <code>health_url</code> answers and compares that with the <code>ready_ms</code> budget. Each check is judged by exit code and <code>contains</code>, and the server is cleaned up with POSIX <code>killpg</code>. A budget this run cannot measure, such as <code>ci_p90_minutes</code>, is reported under <code>unmeasured_budgets</code> and stays out of the pass count.</p>
+<p>Today the recipe ran on the demo project. The verdict was PASS in 0.32 seconds. The build took 0.018 seconds with exit code 0. The server came up on 127.0.0.<span class="nw">1:47</span>291 and index.html answered after <span class="nw">209 ms</span> against a 5000 limit. Checks passed 2 of 2 (index-200, title-present), and one budget, <code>ci_p90_minutes</code>, was listed as unmeasured. Inside <code>verify.sh</code> the same recipe run reported <span class="nw">208 ms</span>, 2 of 2 checks and one unmeasured budget.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-25/repostd-run-en-1225.png" alt="Terminal output: a verify.recipe.v1 run on the agentic-repo-standard demo project. Verdict PASS in 0.32 s, build exit code 0 in 0.018 s, python http.server on 127.0.0.1:47291, ready time 209 ms, checks index-200 OK and title-present OK at 2/2, budget ready_ms limit 5000 and measured 209 OK, unmeasured budget ci_p90_minutes." width="820" height="240" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The recipe run. The <span class="nw">209 ms</span> is the time from launching the server to the first response on health_url.</figcaption></figure>
+
+<h2 id="fourteen-broken-copies-test-the-gates"><span class="num">04</span>Fourteen broken copies test the gates</h2>
+<p>The gates are tested as well. Fourteen copies with one flaw each are built, and RS-1 to RS-10 must catch every one. Today all 14 were caught. The reference project in the demo scored 100.0 PASS; the broken copy scored 58.0 FAIL with RS-3, RS-5, RS-6 and RS-7 down.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-25/repostd-verify-en-1225.png" alt="Terminal output: agentic-repo-standard verify.sh. 46 unit tests OK in 2.088 s, demo reference project 100.0 PASS and broken copy FAIL on RS-3, RS-5, RS-6 and RS-7, recipe run PASS with ready 208 ms, checks 2/2 and unmeasured budgets 1, gate self-test 14/14, gate table 10 gates and 100 points across 7 stacks, doctor problems empty, UTF-8 and JSON pass." width="820" height="450" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. One verify.sh runs the unit tests, the demo, the recipe, the self-test, the gate table, doctor and the static checks in order.</figcaption></figure>
+
+<p>The 46 unit tests passed in 2.088 seconds. The gate table lists 10 gates worth 100 points, and the default recipes for 7 stacks (nextjs, react, html, python-api, mcp, static, other) pass schema validation. <code>doctor</code> reported an empty problems list. The static checks found 0 network modules and passed UTF-8 and JSON validation.</p>
+<p>The demo audit reads like this. The reference project passed 10 of 10 gates at 100.0. RS-1 saw 4 of 4 sections and 10 lines, RS-2 5 of 5 and 12 lines, RS-3 6 of 6 and 14 lines, RS-5 two checks, one build, port 47291 and skip_policy fail, and RS-8 eight checkboxes across 6 of 6 categories. Those evidence lines appear in the report beside each gate.</p>
+<h2 id="putting-the-same-ruler-on-three-repositories"><span class="num">05</span>Putting the same ruler on three repositories</h2>
+<p>We prepared recipes for three repositories. <code>shipfast-ai</code> (nextjs) runs <code>npm ci</code>, lint, typecheck, test and build, then <code>npm run start</code>; it checks that <code>/api/health</code> contains <code>"status":"ok"</code>, that <code>/</code>, <code>/pricing</code> and <code>/docs</code> return 200, and runs <code>check-doc-links.mjs</code>, with budgets <code>ready_ms</code> 500 and <code>ci_p90_minutes</code> 5, timeout 1200 and <code>skip_policy</code> fail. <code>nextsast</code> (python-api) uses uvicorn on 8080 with <code>/api/v1/health</code> and six checks (measure_facts, pytest, gate_selftest, verify_doc_sync &ndash;gate, e2e_gate, health-200), budgets <span class="nw">5000 ms</span> and 10 minutes, timeout 3600. <code>korea-archive-mcp</code> follows the same shape with a <span class="nw">2000 ms</span> ready budget and 5 minutes.</p>
+<p>All three recipes pass the schema check. None has actually been run. That needs a clone plus <code>npm ci</code> or a pip install, and the disk had about <span class="nw">3.9 GB</span> free that day. A recipe that passed only a schema check cannot be written up as verified, so the run result stays blank.</p>
+<p>Each repository already has pieces of this. <code>korea-archive-mcp</code> has 11 skills under <code>.claude/skills</code> and a <code>scripts.test:gates</code> chain (gate_selftest, verify_doc_sync &ndash;gate, e2e_gate). <code>shipfast-ai</code> has an <code>/api/health</code> route and a CI pipeline (npm ci, lint, typecheck, test, build). The new standard puts the principle documents and the recipe on top. On the NextSAST working copy today, <code>measure_facts.py</code> counted 160 rules (141 Ultra, 19 multi-language), 171 L1 rules and 1,581 collected tests, and <code>gate_selftest.py</code> passed 4 with 0 failures.</p>
+<h2 id="where-approval-gated-side-effects-are-stopped"><span class="num">06</span>Where approval-gated side effects are stopped</h2>
+<p>Handing over a repository raises more fear about writing than about reading. <code>scaffold</code> refuses to overwrite an existing file; only <code>--force</code> replaces one. That keeps planting documents and a recipe from turning into an accident that deletes files.</p>
+<p><code>run</code> starts a loopback server on 127.0.0.1 only. The header of <code>verify.sh</code> states 0 outbound network, 0 API keys and that the demo is SYNTHETIC. The weekly maintenance list reads and measures; it commits, pushes and deletes nothing. The Monday <span class="nw">09:00</span> schedule exists as a draft file and has not been registered. Registration and pushing are the person&rsquo;s call.</p>
+<p>The skill enforces approval-gated side effects at the file level. <code>.claude/skills/verify/SKILL.md</code> uses the Agent Skills format. Where an MCP server exposes tools, this skill standardizes the procedure and recipe an agent reads inside a repository. Both kinds of file stop an agent from doing the same task a different way each time.</p>
+<p>The six categories of the weekly maintenance list are dead code, flaky tests, CI time, bundle size, stale documentation, and dependencies and security. Each category carries checkboxes, and the result is left as a proposal. Only a regression is reported; on a quiet week the run stays silent.</p>
+<h2 id="what-we-measured-today-and-what-we-could-not"><span class="num">07</span>What we measured today and what we could not</h2>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result (Dec 25, 2026, <span class="nw">08:47</span> to <span class="nw">08:50</span> KST)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash verify.sh</code></td>
+<td>PASS: 46 unit tests (2.088 s) · demo 100.0 and broken copy 58.0 · recipe ready <span class="nw">208 ms</span> · checks 2/2 · self-test 14/14 · 10 gates, 100 points, 7 stacks · doctor problems [] · static pass</td>
+</tr>
+<tr>
+<td><code>demo</code> and <code>run</code></td>
+<td>PASS in 0.32 s · build 0.018 s · ready <span class="nw">209 ms</span> (limit 5000) · checks 2/2 · one unmeasured budget (<code>ci_p90_minutes</code>)</td>
+</tr>
+<tr>
+<td><code>lint</code> (demo)</td>
+<td>10 of 10 PASS · 100.0 · no failures</td>
+</tr>
+<tr>
+<td>Toolkit</td>
+<td>3.76.0 · 68 skills (49 runnable, 19 guides) · <code>agentic-repo-standard</code> 1.0.0</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td><code>f7a4056</code> (local, not pushed)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The things we could not measure go in the same list. The three repository recipes were not run because they need installs. The PowerShell test did not run because this environment has no <code>pwsh</code>. The weekly maintenance action is a draft that was never registered, and toolkit commit <code>f7a4056</code> has not been pushed.</p>
+<p>Once the principle documents and verify are gates, the evidence behind the word &ldquo;done&rdquo; lives in files. <code>lint</code> scores 100 points, and <code>run</code> returns <span class="nw">208 ms</span> and 2 of 2 instead of a sentence. A budget it could not measure drops out of the pass count.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition of this article: https://changgi.archives.ai.kr/blog/posts/agentic-repo-standard.html</li>
+<li>shanraisshan/claude-code-best-practice — https://github.com/shanraisshan/claude-code-best-practice</li>
+<li>Boris Cherny&rsquo;s Claude Code practices (Threads) — https://www.threads.net/@boris_cherny/post/DhTZKwek_om</li>
+<li>Earlier post — When an Agent Says &lsquo;Done&rsquo;, What Do You Check?: https://changgi.archives.ai.kr/blog/en/posts/agent-gates-88-tests.html</li>
+<li>Earlier post — After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List: https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#good-practices-vanish-unless-they-live-in-the-repository">Good practices vanish unless they live in the repository</a></li><li><a href="#for-three-principle-documents-to-be-gates-they-need-sections">For three principle documents to be gates, they need sections</a></li><li><a href="#a-verify-skill-is-a-recipe-not-a-description">A verify skill is a recipe, not a description</a></li><li><a href="#fourteen-broken-copies-test-the-gates">Fourteen broken copies test the gates</a></li><li><a href="#putting-the-same-ruler-on-three-repositories">Putting the same ruler on three repositories</a></li><li><a href="#where-approval-gated-side-effects-are-stopped">Where approval-gated side effects are stopped</a></li><li><a href="#what-we-measured-today-and-what-we-could-not">What we measured today and what we could not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html&text=Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/agent-retro-failure-list.html"><span>Previous</span><b>After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List</b></a><a class="next" href="../posts/rattle-formal-verification.html"><span>Next</span><b>If a Machine Proves the AI&#x27;s Code, What Is Still Left to Trust?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

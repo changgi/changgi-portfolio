@@ -54,6 +54,8 @@ PAGES = [
     ("ko-extstore", "/blog/posts/three-store-extension-manifest.html"),
     ("ko-speedup", "/blog/posts/nextsast-scan-speedup.html"),
     ("ko-agentretro", "/blog/posts/agent-retro-failure-list.html"),
+    ("ko-rattle", "/blog/posts/rattle-formal-verification.html"),
+    ("ko-repostd", "/blog/posts/agentic-repo-standard.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -84,6 +86,8 @@ PAGES = [
     ("en-extstore", "/blog/en/posts/three-store-extension-manifest.html"),
     ("en-speedup", "/blog/en/posts/nextsast-scan-speedup.html"),
     ("en-agentretro", "/blog/en/posts/agent-retro-failure-list.html"),
+    ("en-rattle", "/blog/en/posts/rattle-formal-verification.html"),
+    ("en-repostd", "/blog/en/posts/agentic-repo-standard.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

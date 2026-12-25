@@ -260,6 +260,22 @@ CARDS = [
          title="After 74 Release Gates,\nTrusting an Agent Came Down\nto a Failure List", size=54,
          sub="51 days · 1,375 entries · NextSAST 22,562 → 2,856 · stage 73: 1,657 of 1,660 pass",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="rattle-ko", lang="ko", kicker="에이전트 & 정형 검증 · 9분",
+         title="AI가 쓴 코드를 수학으로\n증명하면 끝일까? — Rattle이\n계약을 바이트까지 내려보낸 이유", size=44,
+         sub="Z3 규칙 17개·개정 5개 0.43초 · 93단계 게이트 1,827 시험 · 외부 전송 0 bytes",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="rattle-en", lang="en", kicker="Agents & Formal verification · 9 min",
+         title="If a Machine Proves the AI's Code,\nWhat Is Still Left to Trust?", size=56,
+         sub="Z3: 17 rules, 5 amendments, 0.43 s · 93-stage gate, 1,827 tests · 0 bytes sent out",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="repostd-ko", lang="ko", kicker="에이전트 & 저장소 표준 · 9분",
+         title="에이전트에게 저장소를 맡기기 전에,\nPRODUCT.md와 verify는 왜\n강제 게이트여야 하나", size=52,
+         sub="RS-1~RS-10 · 100점 · 단위 46 · 자체 시험 14/14 · 루프백 준비 208ms",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="repostd-en", lang="en", kicker="Agents & Repository standard · 9 min",
+         title="Handing a Repository to an Agent?\nWhy PRODUCT.md and verify\nHave to Be Gates", size=56,
+         sub="RS-1 to RS-10 · 100 points · 46 unit tests · 14/14 self-test · ready 208 ms",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 24 Dec 2026 07:29:48 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:10:05 +0900</lastBuildDate>
+    <item>
+      <title>If a Machine Proves the AI&#x27;s Code, What Is Still Left to Trust?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>Anthropic published Rattle on December 17 as a research preview: a Rust-like language whose functions carry requires and ensures contracts, proved down to x86-64 bytes. Before that we had split 17 rules across 5 amendments with Z3 in 0.43 to 0.71 seconds and run 1,827 tests through a 93-stage release gate.</description>
+    </item>
+    <item>
+      <title>Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>Four of Boris Cherny&#x27;s twelve practices fit a repository: a verify skill, weekly maintenance, three principle documents and numeric budgets. We built them into ai-dev-toolkit 3.76.0 as agentic-repo-standard: gates RS-1 to RS-10 worth 100 points, 46 unit tests, 14 broken copies, and a recipe run that brought a loopback server up in 208 ms.</description>
+    </item>
     <item>
       <title>After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html</link>
