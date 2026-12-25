@@ -23,7 +23,7 @@
       "max": 17.5,
       "findings": 8,
       "s1": [],
-      "chars": 618671
+      "chars": 619966
     },
     {
       "path": "gallery.html",
@@ -37,13 +37,13 @@
     },
     {
       "path": "books.html",
-      "slop": 0.4,
+      "slop": 0.3,
       "grade": "A+",
       "p90": 0.0,
       "max": 12.8,
       "findings": 3,
       "s1": [],
-      "chars": 69548
+      "chars": 73985
     },
     {
       "path": "books-exhibition.html",
@@ -53,7 +53,7 @@
       "max": 6.1,
       "findings": 1,
       "s1": [],
-      "chars": 17201
+      "chars": 18734
     },
     {
       "path": "public-ax.html",
@@ -133,7 +133,7 @@
       "max": 8.1,
       "findings": 2,
       "s1": [],
-      "chars": 5763
+      "chars": 5761
     },
     {
       "path": "assets/docs/송창기_경력기술서_20261225.pdf (텍스트)",
@@ -143,7 +143,7 @@
       "max": 0.0,
       "findings": 0,
       "s1": [],
-      "chars": 16792
+      "chars": 16848
     },
     {
       "path": "assets/docs/song-changgi-career-record-20261225-en.pdf (텍스트)",
@@ -153,7 +153,7 @@
       "max": 7.5,
       "findings": 3,
       "s1": [],
-      "chars": 27892
+      "chars": 27890
     }
   ],
   "failures": []

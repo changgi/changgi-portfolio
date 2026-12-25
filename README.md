@@ -78,6 +78,13 @@ CNAME                      changgi.archives.ai.kr
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
 
+## 12-25 — ShipFast 3종 비교 신간 2권(같은 응답, 81배 빠른 기동 · Same Answers, 81× Faster to Start) · 저서 15종 24권 2,446쪽 (2026-12-25)
+
+- **신간 2권 — 저서 14종 22권 2,253쪽 → 15종 24권 2,446쪽** — 쉽패스트(ShipFast AI) 백엔드 코어 7개 라우트를 Python(FastAPI)·Rust(std 전용)·Rattle 계약 초안 세 갈래로 만들고, 같은 42개 요청에서 상태코드와 응답 본문 바이트가 42/42 같은 것을 확인한 실측서입니다. 국문 『같은 응답, 81배 빠른 기동』(A5 148×210 mm · 96쪽), 영문 *Same Answers, 81× Faster to Start*(6×9 in · 97쪽), 도판 20종(실측 캡처 17 · 도표 3), EPUB 3 · epubcheck 5.2.1 **0 fatals / 0 errors / 0 warnings / 0 infos**, 2026.12.25 완성, 부크크·KDP 등록 대기(한도·슬롯). 드라이브 폴더 `peacle > 2026_ShipFast_3종비교_책_20261225` (`18MVFFVkERPXSbUgQ_2Dl67haAPBJEWbM`).
+- **books.html** — 신간 2권을 열한 번째 도서 항목(`#b11`)으로 넣었습니다. 국문·영문 표지 `assets/img/books/b14-ko-shipfast-81x.webp`·`b15-en-shipfast-81x.webp`(480×768 WebP, 1600×2560 원본에서), 머리말 미리보기(`#b11-read`, 국·영), 전체 차례(`#rail-b11`, 88항목 × 국·영 — 조판 PDF 차례면에서 쪽수 추출), 드라이브 링크. 제목·meta·og·JSON-LD(`numberOfItems` 16)·h1·lead·통계 타일·점프 내비 11번·footer·수록 10종 17권 1,519쪽 → 11종 19권 1,712쪽.
+- **수치 일관 갱신** — `index.html`(저서 제목·리드·바로가기·요약 카드 3종·신간 2권 카드 밴드 `#books`), `gallery.html`, `books-exhibition.html`(서가 13·bay 13·북타워 2장 추가), `assets/docs/build-resume.py` + 2026-12-25판 이력서·경력기술서 국·영 PDF·`.doc` 재빌드(빌더 자기검사 문제 0). 지난 날짜 스냅샷(2026-12-09~23)과 `report.html`·`tools/activity-report/data.json`·발행 블로그 글 등 이력 파일은 그대로 두었습니다.
+- **검증** — `verify_doc_sync.py --gate` 어긋남 0 · `gate_selftest.py` 4/4 · `test_gates_negative.py` 통과 · `ui-craft verify_ui_craft.py --strict` books.html·index.html·gallery.html·books-exhibition.html **CORE 6/6 · EXT 9/9 · 100.0 A+** · HTML 파서 검사(중복 id 0 · 이미지 누락 0 · JSON-LD 유효) · 배포 후 `https://changgi.archives.ai.kr/books.html` HTTP 200과 신간 노출 확인.
+
 ## 12-25 — NextSAST 3종 비교 신간 2권(같은 탐지, 25배 빠른 코어 · Same Findings, 25× Faster) · 저서 14종 22권 2,253쪽 (2026-12-25)
 
 - **신간 2권 — 저서 13종 20권 2,102쪽 → 14종 22권 2,253쪽** — NextSAST 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 갈래로 비교한 실측서입니다. 국문 『같은 탐지, 25배 빠른 코어』(A5 148×210 mm · 77쪽), 영문 *Same Findings, 25× Faster*(6×9 in · 74쪽), 도판 18종(실측 캡처 15 · 도표 3), EPUB 3 · epubcheck 5.2.1 **0 fatals / 0 errors / 0 warnings / 0 infos**, 2026.12.25 완성, 부크크·KDP 등록 대기(한도·슬롯). 드라이브 폴더 `peacle > 2026_NextSAST_3종비교_책_20261225` (`1TPhhDi0G8oSU2FsTX1EQUzcFugv2jQ5u`).
