@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T07:37:32+09:00",
+  "updated": "2026-12-25T09:36:58+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -309,6 +309,28 @@
       "posted_at": "2026-12-24T07:37:32+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541632526541582336/",
       "chars": 1316
+    },
+    {
+      "slug": "agentic-repo-standard",
+      "title": "Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html",
+      "file": "blog/linkedin/agentic-repo-standard.md",
+      "status": "posted",
+      "generated_at": "2026-12-25T09:15:40+09:00",
+      "posted_at": "2026-12-25T09:36:58+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542025096232644608/",
+      "chars": 1714
+    },
+    {
+      "slug": "rattle-formal-verification",
+      "title": "If a Machine Proves the AI's Code, What Is Still Left to Trust?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html",
+      "file": "blog/linkedin/rattle-formal-verification.md",
+      "status": "posted",
+      "generated_at": "2026-12-25T09:15:40+09:00",
+      "posted_at": "2026-12-25T09:26:30+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542022511237156864/",
+      "chars": 1491
     }
   ]
 }
