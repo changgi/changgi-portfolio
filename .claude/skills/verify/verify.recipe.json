@@ -1,0 +1,50 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "changgi-portfolio",
+  "stack": "static",
+  "build": [
+    "python3 scripts/verify_doc_sync.py --gate",
+    "python3 scripts/gate_selftest.py",
+    "python3 scripts/test_gates_negative.py",
+    "python3 tools/activity-report/build.py --check",
+    "python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file index.html --strict",
+    "python3 scripts/blog_style.py --strict --quiet $(find blog/content -name '*.md')",
+    "python3 scripts/blog_brief.py --quiet"
+  ],
+  "launch": {
+    "command": "python3 -m http.server 8097 --bind 127.0.0.1 --directory .",
+    "port": 8097,
+    "health_url": "http://127.0.0.1:8097/index.html",
+    "ready_timeout_s": 30
+  },
+  "checks": [
+    {
+      "name": "index-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8097/index.html",
+      "expect": {"exit_code": 0, "contains": "200"}
+    },
+    {
+      "name": "pages-200",
+      "command": "ok=0; for p in index.html gallery.html books.html books-exhibition.html public-ax.html architecture.html report.html retro-2026.html nature-archive.html hub/index.html toolkit/index.html services/index.html zero-leak/index.html blog/index.html blog/en/index.html; do c=$(curl -s -o /dev/null -w \"%{http_code}\" \"http://127.0.0.1:8097/$p\"); if [ \"$c\" != 200 ]; then echo \"FAIL $p $c\"; exit 1; fi; ok=$((ok+1)); done; echo \"pages $ok/15 200\"",
+      "expect": {"exit_code": 0, "contains": "pages 15/15 200"}
+    },
+    {
+      "name": "ui-craft-strict-4",
+      "command": "n=$(for p in index.html gallery.html books.html books-exhibition.html; do python3 tools/ui-craft-harness/tests/verify_ui_craft.py --file \"$p\" --strict | tail -1; done | grep -c \"VERDICT PASS\"); echo \"ui-craft strict PASS $n/4\"; [ \"$n\" = 4 ]",
+      "expect": {"exit_code": 0, "contains": "ui-craft strict PASS 4/4"}
+    },
+    {
+      "name": "catalog-228",
+      "command": "python3 -c \"import json; c=json.load(open('hub/catalog.json', encoding='utf-8')); assert len(c['items'])==228, len(c['items']); print('catalog items', len(c['items']))\"",
+      "expect": {"exit_code": 0, "contains": "catalog items 228"}
+    },
+    {
+      "name": "no-external-cdn",
+      "command": "n=$(grep -rlE \"fonts\\.googleapis|cdn\\.jsdelivr|unpkg\\.com|cdnjs\\.cloudflare\" index.html gallery.html books.html books-exhibition.html hub/index.html 2>/dev/null | wc -l); echo \"external cdn files $n\"; [ \"$n\" = 0 ]",
+      "expect": {"exit_code": 0, "contains": "external cdn files 0"}
+    }
+  ],
+  "budgets": {"ready_ms": 3000, "ci_p90_minutes": 3},
+  "timeout_s": 600,
+  "skip_policy": "fail"
+}
