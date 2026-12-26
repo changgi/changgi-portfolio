@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25T09:36:58+09:00",
+  "updated": "2026-12-26T09:12:17+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -331,6 +331,28 @@
       "posted_at": "2026-12-25T09:26:30+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542022511237156864/",
       "chars": 1491
+    },
+    {
+      "slug": "nextsast-three-way-core",
+      "title": "Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html",
+      "file": "blog/linkedin/nextsast-three-way-core.md",
+      "status": "posted",
+      "generated_at": "2026-12-26T09:04:29+09:00",
+      "posted_at": "2026-12-26T09:12:17+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542380618102464512/",
+      "chars": 1388
+    },
+    {
+      "slug": "short-drama-pilot-qc",
+      "title": "How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html",
+      "file": "blog/linkedin/short-drama-pilot-qc.md",
+      "status": "posted",
+      "generated_at": "2026-12-26T09:04:29+09:00",
+      "posted_at": "2026-12-26T09:12:17+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542381434423037952/",
+      "chars": 1368
     }
   ]
 }
