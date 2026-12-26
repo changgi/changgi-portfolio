@@ -276,6 +276,22 @@ CARDS = [
          title="Handing a Repository to an Agent?\nWhy PRODUCT.md and verify\nHave to Be Gates", size=56,
          sub="RS-1 to RS-10 · 100 points · 46 unit tests · 14/14 self-test · ready 208 ms",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="threeway-core-ko", lang="ko", kicker="보안 스캐너 & 벤치마크 · 9분",
+         title="스캐너를 Rust와 Rattle로\n다시 쓰면 정말 25배\n빨라지나", size=56,
+         sub="같은 5,000파일 · 같은 1,015건 · 스캔 7.973 → 0.328초 (24.3×) · RSS 22.4 → 10.3 MB",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="threeway-core-en", lang="en", kicker="Security scanner & benchmark · 9 min",
+         title="Is a Rust and Rattle Rewrite\nReally 25× Faster?", size=56,
+         sub="Same 5,000 files · 1,015 findings · scan 7.973 → 0.328 s (24.3×) · RSS 10.3 MB",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="drama-qc-ko", lang="ko", kicker="숏드라마 & 검수 · 8분",
+         title="AI로 만든 1분 세로 드라마,\n자막 44개가 소리와\n맞다는 걸 어떻게 확인했나", size=48,
+         sub="57컷 · 자막 44/44 대조 · −15.6 LUFS · black 0 · freeze 0 · Vidu 437크레딧",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="drama-qc-en", lang="en", kicker="Short drama & QC · 8 min",
+         title="How Do You Check That 44\nSubtitles Line Up\nWith the Sound?", size=56,
+         sub="57 cuts · subtitles 44/44 · −15.6 LUFS · black 0 · freeze 0 · 437 Vidu credits",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

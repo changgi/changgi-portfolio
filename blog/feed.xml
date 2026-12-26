@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:10:05 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:30 +0900</lastBuildDate>
+    <item>
+      <title>AI로 만든 1분 세로 드라마, 자막 44개가 소리와 맞다는 걸 어떻게 확인했나</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>에이전트 &amp; 하네스</category>
+      <description>12월 26일 오전 세로 숏드라마 《해고당한 날, 백수 남편의 속마음이 들렸다》 파일럿 1~3화(53.17·57.99·56.47초, 57컷)를 만들었다. Vidu S3 아바타 립싱크 38컷과 Q2 i2v 10컷, Fish Audio 대사 44줄을 FFmpeg로 합치고 Whisper 단어 타임스탬프로 자막 44개를 44/44 대조했으며 ebur128로 마스터 −15.6 LUFS와 black·freeze 0을 확인했다.</description>
+    </item>
+    <item>
+      <title>스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>12월 25일 보안 스캐너 NextSAST의 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 언어로 구현하고 12월 26일 오전 같은 5,000파일 코퍼스로 다시 쟀다. 세 구현이 낸 1,015건의 지문이 모두 같았고 스캔 시간은 7.973초에서 0.328초로 24.3배 줄었다. Rattle은 dev 빌드로 컴파일·실행됐지만 증명 단계는 2 GiB 메모리 한도에서 막혔다.</description>
+    </item>
     <item>
       <title>AI가 쓴 코드를 수학으로 증명하면 끝일까? — Rattle이 계약을 바이트까지 내려보낸 이유</title>
       <link>https://changgi.archives.ai.kr/blog/posts/rattle-formal-verification.html</link>

@@ -56,6 +56,8 @@ PAGES = [
     ("ko-agentretro", "/blog/posts/agent-retro-failure-list.html"),
     ("ko-rattle", "/blog/posts/rattle-formal-verification.html"),
     ("ko-repostd", "/blog/posts/agentic-repo-standard.html"),
+    ("ko-threeway", "/blog/posts/nextsast-three-way-core.html"),
+    ("ko-dramaqc", "/blog/posts/short-drama-pilot-qc.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -88,6 +90,8 @@ PAGES = [
     ("en-agentretro", "/blog/en/posts/agent-retro-failure-list.html"),
     ("en-rattle", "/blog/en/posts/rattle-formal-verification.html"),
     ("en-repostd", "/blog/en/posts/agentic-repo-standard.html"),
+    ("en-threeway", "/blog/en/posts/nextsast-three-way-core.html"),
+    ("en-dramaqc", "/blog/en/posts/short-drama-pilot-qc.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

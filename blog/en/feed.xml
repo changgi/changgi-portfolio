@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:10:05 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:30 +0900</lastBuildDate>
+    <item>
+      <title>How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Agents &amp; Harnesses</category>
+      <description>On the morning of December 26 we finished a vertical short-drama pilot: three episodes of 53.17, 57.99 and 56.47 seconds, 57 cuts. Thirty-eight lip-sync avatar clips from Vidu S3 and ten i2v clips, 44 lines of Fish Audio Korean speech, assembled in FFmpeg. Whisper word timestamps matched 44 of 44 subtitles; ebur128 confirmed −15.6 LUFS on the masters and zero black or frozen frames.</description>
+    </item>
+    <item>
+      <title>Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>On December 25 we implemented the shared core of the NextSAST scanner (21 rules, 119 patterns) three times: in Python, in Rust, and in Rattle. On the morning of December 26 we re-ran all three on the same 5,000-file corpus. All three returned the same 1,015 findings, and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran as a dev build; its proof step stopped at a 2 GiB memory cap.</description>
+    </item>
     <item>
       <title>If a Machine Proves the AI&#x27;s Code, What Is Still Left to Trust?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html</link>

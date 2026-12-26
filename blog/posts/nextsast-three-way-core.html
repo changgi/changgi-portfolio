@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다 — 기록과 추론</title>
+<meta name="description" content="12월 25일 보안 스캐너 NextSAST의 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 언어로 구현하고 12월 26일 오전 같은 5,000파일 코퍼스로 다시 쟀다. 세 구현이 낸 1,015건의 지문이 모두 같았고 스캔 시간은 7.973초에서 0.328초로 24.3배 줄었다. Rattle은 dev 빌드로 컴파일·실행됐지만 증명 단계는 2 GiB 메모리 한도에서 막혔다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다">
+<meta property="og:description" content="12월 25일 보안 스캐너 NextSAST의 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 언어로 구현하고 12월 26일 오전 같은 5,000파일 코퍼스로 다시 쟀다. 세 구현이 낸 1,015건의 지문이 모두 같았고 스캔 시간은 7.973초에서 0.328초로 24.3배 줄었다. Rattle은 dev 빌드로 컴파일·실행됐지만 증명 단계는 2 GiB 메모리 한도에서 막혔다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/threeway-core-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다">
+<meta name="twitter:description" content="12월 25일 보안 스캐너 NextSAST의 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 언어로 구현하고 12월 26일 오전 같은 5,000파일 코퍼스로 다시 쟀다. 세 구현이 낸 1,015건의 지문이 모두 같았고 스캔 시간은 7.973초에서 0.328초로 24.3배 줄었다. Rattle은 dev 빌드로 컴파일·실행됐지만 증명 단계는 2 GiB 메모리 한도에서 막혔다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/threeway-core-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다", "description": "12월 25일 보안 스캐너 NextSAST의 공통 코어(21룰·119패턴)를 Python·Rust·Rattle 세 언어로 구현하고 12월 26일 오전 같은 5,000파일 코퍼스로 다시 쟀다. 세 구현이 낸 1,015건의 지문이 모두 같았고 스캔 시간은 7.973초에서 0.328초로 24.3배 줄었다. Rattle은 dev 빌드로 컴파일·실행됐지만 증명 단계는 2 GiB 메모리 한도에서 막혔다.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html", "image": "https://changgi.archives.ai.kr/blog/og/threeway-core-ko.png", "keywords": "NextSAST, Rust, Rattle, 정적 분석, 벤치마크", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/nextsast-three-way-core.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다</h1>
+      <p class="article__dek">같은 입력에서 같은 결과가 나온다는 것까지가 비교의 전제다. 속도·메모리·바이너리 크기를 나란히 놓고, Rattle의 정형 검증이 어디서 멈추는지 실패 로그와 함께 적었다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 26일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">NextSAST</span><span class="tagline">Rust</span><span class="tagline">Rattle</span><span class="tagline">정적 분석</span><span class="tagline">벤치마크</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">보안 스캐너를 Rust와 Rattle로 다시 쓰면 정말 <span class="nw">25배</span> 빨라지나?</p>
+      <p class="brief__ans">같은 5,000파일에서 세 구현이 같은 <span class="nw">1,015건</span>을 냈고 스캔 시간이 <span class="nw">7.973초</span>에서 <span class="nw">0.328초</span>로 <span class="nw">24.3배</span> 줄었다. Rattle은 컴파일·실행까지 갔지만 계약 증명은 2 GiB 메모리 한도에서 막혔다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>보안 스캐너 성능을 재는 개발자</li><li>언어 포팅과 동일성 검증을 설계하는 엔지니어</li><li>Rattle 같은 정형 검증 도구의 실효를 읽으려는 리더</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#비교의-전제는-같은-결과를-낸다는-조건이었다"><span class="n">01</span><span>비교의 전제는 같은 결과를 낸다는 조건이었다</span></a></li><li><a href="#같은-입력에서-세-구현이-같은-1015건을-냈다"><span class="n">02</span><span>같은 입력에서 세 구현이 같은 <span class="nw">1,015건</span>을 냈다</span></a></li><li><a href="#8185초가-0403초가-되기까지"><span class="n">03</span><span><span class="nw">8.185초</span>가 <span class="nw">0.403초</span>가 되기까지</span></a></li><li><a href="#4워커는-python을-31배-빠르게-했고-rust를-느리게-했다"><span class="n">04</span><span>4워커는 Python을 <span class="nw">3.1배</span> 빠르게 했고 Rust를 느리게 했다</span></a></li><li><a href="#rattle은-컴파일되고-실행됐지만-증명되지-않았다"><span class="n">05</span><span>Rattle은 컴파일되고 실행됐지만 증명되지 않았다</span></a></li><li><a href="#범위가-다른-숫자를-나란히-놓지-않았다"><span class="n">06</span><span>범위가 다른 숫자를 나란히 놓지 않았다</span></a></li><li><a href="#속도-숫자-옆에-조건-다섯-개를-붙였다"><span class="n">07</span><span>속도 숫자 옆에 조건 다섯 개를 붙였다</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 같은 결과라는 전제</li><li>2층 — 속도와 메모리</li><li>3층 — Rattle의 정직한 실패</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 25일</span> 보안 스캐너 NextSAST(v7.3.0)의 공통 코어를 세 언어로 세 번 구현했다. Python 기준선(21룰·119패턴), 같은 규칙을 옮긴 Rust, 계약으로 다시 쓴 Rattle이다. 하루 지난 <span class="nw">12월 26일</span> 오전, 같은 5,000파일 코퍼스로 세 구현을 다시 돌려 속도·메모리·탐지 결과를 맞대었다.</p>
+<p>먼저 확인한 숫자는 속도가 아니라 탐지 결과였다. 세 구현이 낸 <span class="nw">1,015건</span>의 지문(SHA-256)이 하나도 다르지 않을 때만 그 뒤의 시간과 메모리를 비교할 수 있다. 결과가 같다는 조건을 세우고 나서 스캔 시간 <span class="nw">24.3배</span>와 피크 RSS <span class="nw">2.2배</span>를 쟀고, Rattle의 정형 검증이 어디서 멈추는지도 실패 로그에 남겼다.</p>
+<h2 id="비교의-전제는-같은-결과를-낸다는-조건이었다"><span class="num">01</span>비교의 전제는 같은 결과를 낸다는 조건이었다</h2>
+<p>공통 조건부터 고정했다. 코퍼스는 <span class="nw">12월 23일</span> 가속 측정과 같은 생성기(<code>common/gen_corpus.py</code>, 시드 20261223)로 만든 합성 코드다. 5,000파일 <span class="nw">8.579 MB</span>, 구성은 Python <span class="nw">40%</span>·JavaScript <span class="nw">20%</span>·TypeScript <span class="nw">20%</span>·JSON <span class="nw">20%</span>이고 평균 크기는 1.7 KB다. 약 <span class="nw">8%</span>의 파일에 취약 코드가 한 줄씩 심겨 있다.</p>
+<p>룰셋은 Python 기준선(커밋 <code>8bbfb92</code>)의 <code>ALL_ULTRA_RULES</code>에서 21룰·119패턴을 원문 그대로 떼어 냈다. 코퍼스에서 실제로 발화하는 6룰에 대표 취약 유형 15룰을 더한 것이다. 21룰 각각의 양성·음성 한 쌍인 <span class="nw">42개</span> 픽스처로 룰이 헛발질하지 않는지도 함께 봤다.</p>
+<p>의미론도 Python의 <code>scan_text</code>를 그대로 따라갔다. <code>re.IGNORECASE|re.MULTILINE</code> 전역 <code>finditer</code>, 주석·docstring 줄 제외, <code>nextsast:ignore</code>·<code>ignore-file</code> 마커, 문맥 필터 <span class="nw">3종</span>, 룰당 파일 최초 <span class="nw">1건</span>, 같은 줄 중복 제거(<code>overlap_dedupe</code>)까지다. 지문은 세 구현이 같은 공식으로 만든다.</p>
+<div class="code"><div class="code__bar"><span class="fname">common/fingerprint.py-- (Python hashlib · Rust · Rattle 동일)</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>FID = &quot;FID-&quot; + SHA-256(&quot;{relpath}:{line}:{rule_id}&quot;)[:12].upper()
+# backend/pkg00/service_0000.py : 86 : ULTRA-LOG-002  -&gt;  FID-AB9A2EDE18CE
+</code></pre></div>
+<h2 id="같은-입력에서-세-구현이-같은-1015건을-냈다"><span class="num">02</span>같은 입력에서 세 구현이 같은 <span class="nw">1,015건</span>을 냈다</h2>
+<p><span class="nw">12월 26일</span> 재실행에서 세 구현은 5,000파일에서 각각 <span class="nw">1,015건</span>을 냈다. 지문 집합까지 같았고 한쪽에만 있는 건은 <span class="nw">0건</span>이었다. 500파일 <span class="nw">103건</span>, 2,000파일 <span class="nw">407건</span>, 픽스처 42파일 <span class="nw">23건</span>도 Python과 Rust가 모두 같다.</p>
+<p>Rattle은 발화 룰 <span class="nw">6개</span> 패밀리만 리터럴 매처로 구현했기 때문에 픽스처에서는 <span class="nw">23건</span> 중 <span class="nw">8건</span>만 냈다. 나머지 <span class="nw">15건</span>은 구현하지 않은 <span class="nw">14개</span> 룰이다. 이 코퍼스에서는 Ultra 141룰 중 실제로 발화하는 룰이 6개뿐이라, 500·2,000·5,000파일에서는 Rattle도 103·407·<span class="nw">1,015건</span>으로 전부 맞았다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>코퍼스</th>
+<th style="text-align: right;">Python</th>
+<th style="text-align: right;">Rust</th>
+<th style="text-align: right;">Rattle</th>
+<th style="text-align: right;">공통</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>픽스처 42파일</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">8(6패밀리)</td>
+<td style="text-align: right;">8</td>
+<td>6패밀리 일치 · 14룰 미구현</td>
+</tr>
+<tr>
+<td>500파일</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td>IDENTICAL</td>
+</tr>
+<tr>
+<td>2,000파일</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td>IDENTICAL</td>
+</tr>
+<tr>
+<td>5,000파일</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td>IDENTICAL</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>5,000파일의 <span class="nw">1,015건</span>은 룰 <span class="nw">6종</span>에 나뉜다. <code>CRYPTO-BS-005</code>가 <span class="nw">245건</span>이고 <code>ULTRA-LOG-002</code>·<code>ULTRA-DESER-001</code>·<code>CRYPTO-BS-004</code>·<code>ULTRA-ATTCK-003</code>·<code>ULTRA-CMD-001</code>이 각각 <span class="nw">154건</span>이다. 심각도는 HIGH <span class="nw">553건</span>, CRITICAL <span class="nw">462건</span>이다.</p>
+<p>비교 키는 (filepath, line, rule_id, severity, fingerprint) 다섯 필드다. Rust 출력에는 <code>rule_name</code>이 하나 더 붙지만 비교 집합에는 넣지 않았다. 같은 룰을 같은 줄에서 잡았다는 사실은 다섯 필드로 확인된다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-parity-ko-1226.png" alt="표 캡처: NextSAST 세 언어 동일성 대조. 코퍼스 500파일은 Python·Rust·Rattle 모두 103건, 2,000파일은 407건, 5,000파일은 1,015건으로 공통 1,015건에 판정 IDENTICAL. 픽스처 42파일은 Python 23·Rust 23·Rattle 8(6개 룰 패밀리). 5,000파일 1,015건 분포는 ULTRA-LOG-002 154, ULTRA-DESER-001 154, CRYPTO-BS-004 154, ULTRA-ATTCK-003 154, ULTRA-CMD-001 154, CRYPTO-BS-005 245, HIGH 553, CRITICAL 462." width="820" height="352" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. <span class="nw">12월 26일</span> 재실행에서 세 구현이 낸 결과. Rattle이 픽스처에서 8건인 것은 미구현 룰이 있어서이고, 코퍼스 세 크기에서는 <span class="nw">1,015건</span>까지 전부 맞는다.</figcaption></figure>
+
+<h2 id="8185초가-0403초가-되기까지"><span class="num">03</span><span class="nw">8.185초</span>가 <span class="nw">0.403초</span>가 되기까지</h2>
+<p><span class="nw">12월 26일</span> <span class="nw">08:45</span> KST에 세 구현을 같은 조건에서 다시 돌렸다. 프로세스를 <code>fork/exec</code>하고 <code>wait4</code>로 바깥에서 잰 벽시계(wall)와 피크 RSS, 엔진 내부 타이머(scan)를 함께 기록했다. 페이지 캐시는 미리 데운 상태이고 표는 중앙값이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>구현 (5,000파일 · 1워커)</th>
+<th style="text-align: right;">벽시계</th>
+<th style="text-align: right;">스캔</th>
+<th style="text-align: right;">피크 RSS</th>
+<th style="text-align: right;">탐지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.12 · 21룰</td>
+<td style="text-align: right;">8.185 s</td>
+<td style="text-align: right;">7.973 s</td>
+<td style="text-align: right;"><span class="nw">22.4 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rust · regex 크레이트</td>
+<td style="text-align: right;">0.403 s</td>
+<td style="text-align: right;">0.328 s</td>
+<td style="text-align: right;"><span class="nw">10.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rattle · dev · unproved</td>
+<td style="text-align: right;">0.138 s</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="nw">10.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Python · 4워커</td>
+<td style="text-align: right;">2.674 s</td>
+<td style="text-align: right;">2.405 s</td>
+<td style="text-align: right;"><span class="nw">25.9 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rust · 4워커</td>
+<td style="text-align: right;">0.914 s</td>
+<td style="text-align: right;">0.834 s</td>
+<td style="text-align: right;"><span class="nw">15.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>같은 5,000파일에서 Python의 스캔은 <span class="nw">7.973초</span>, Rust는 0.328초였다. 24.3배다. 벽시계로는 <span class="nw">8.185초</span>에서 <span class="nw">0.403초</span>로 <span class="nw">20.3배</span> 줄었다. 피크 RSS는 <span class="nw">22.4 MB</span>에서 <span class="nw">10.3 MB</span>로 <span class="nw">2.2배</span> 낮아졌다.</p>
+<p>하루 전 <span class="nw">12월 25일</span> 첫 측정은 스캔 <span class="nw">8.412초</span>에서 <span class="nw">0.337초</span>(<span class="nw">24.96배</span>), 벽시계 <span class="nw">8.657초</span>에서 <span class="nw">0.411초</span>, 피크 RSS <span class="nw">22.1 MB</span>에서 10.7 MB였다. 오늘 숫자가 조금 다르지만 배율은 같은 자리에 있다. 공유 컨테이너라 실행마다 편차가 있고 첫 실행은 디스크 I/O로 더 느리다. 오늘 Python 세 번의 벽시계는 12.424·8.185·7.687초였다. 첫 값이 페이지 캐시가 식은 직후의 값이다. 그래서 표에는 중앙값만 적었다.</p>
+<p>Rattle은 <span class="nw">0.138초</span>, 피크 RSS 10.3 MB였다. Python보다 <span class="nw">59배</span> 빠른 벽시계지만 룰 6패밀리만 리터럴로 매칭하는 dev 빌드이므로 같은 조건의 비교가 아니다. Rust와 Rattle의 <span class="nw">3배</span> 차이도 룰 수와 빌드 종류가 달라서 생긴 차이고 속도 결론에 쓰지 않는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 2026-12-26 재측정 스캔 시간과 피크 RSS 막대 비교. 5,000파일 1워커에서 Python 21룰은 스캔 7.973초·RSS 22.4MB, Rust는 0.328초·10.3MB, Rattle dev는 0.138초·10.3MB. Python 대비 Rust 스캔 24.3배, 벽시계 20.3배, RSS 2.2배. 4워커에서 Python 2.674초, Rust 0.914초로 Rust가 1워커보다 느리다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">같은 5,000파일, 오늘 다시 잰 세 구현 — 스캔 시간과 피크 RSS</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-26 08:45 KST · 4 vCPU · warm page cache · 중앙값 (Python 3회 · Rust·Rattle 5회)</text>
+  <text x="24" y="188" font-size="12" font-weight="700" fill="#0f766e">스캔 시간 (초) — 1워커</text>
+  <text x="150" y="122" font-size="12" fill="#0f172a">Python 21룰</text>
+  <rect x="150" y="108" width="379" height="22" rx="4" fill="#94a3b8"/>
+  <text x="537" y="124" font-size="12" font-weight="700" fill="#0f172a">7.973 s</text>
+  <text x="150" y="154" font-size="12" fill="#0f172a">Rust</text>
+  <rect x="150" y="140" width="16" height="22" rx="3" fill="#0f766e"/>
+  <text x="174" y="156" font-size="12" font-weight="700" fill="#0f766e">0.328 s · 24.3×</text>
+  <text x="150" y="186" font-size="12" fill="#0f172a">Rattle dev</text>
+  <rect x="150" y="172" width="7" height="22" rx="2" fill="#b45309"/>
+  <text x="165" y="188" font-size="12" font-weight="700" fill="#b45309">0.138 s</text>
+  <text x="560" y="110" font-size="11.5" font-weight="700" fill="#0f766e">피크 RSS (MB)</text>
+  <text x="560" y="132" font-size="11.5" fill="#0f172a">Python</text>
+  <rect x="650" y="120" width="168" height="18" rx="3" fill="#94a3b8"/>
+  <text x="824" y="134" font-size="11.5" font-weight="700" fill="#0f172a">22.4</text>
+  <text x="560" y="160" font-size="11.5" fill="#0f172a">Rust</text>
+  <rect x="650" y="148" width="77" height="18" rx="3" fill="#0f766e"/>
+  <text x="733" y="162" font-size="11.5" font-weight="700" fill="#0f766e">10.3</text>
+  <text x="560" y="188" font-size="11.5" fill="#0f172a">Rattle</text>
+  <rect x="650" y="176" width="77" height="18" rx="3" fill="#b45309"/>
+  <text x="733" y="190" font-size="11.5" font-weight="700" fill="#b45309">10.3</text>
+  <rect x="24" y="212" width="852" height="1" fill="#cbd5e1"/>
+  <text x="24" y="240" font-size="12" font-weight="700" fill="#0f172a">오늘 수치와 어제 수치</text>
+  <text x="24" y="262" font-size="11.5" fill="#334155">12-26 · 스캔 7.973 → 0.328 s (24.3×) · 벽시계 8.185 → 0.403 s (20.3×) · RSS 22.4 → 10.3 MB (2.2×)</text>
+  <text x="24" y="282" font-size="11.5" fill="#334155">12-25 · 스캔 8.412 → 0.337 s (24.96×) · 벽시계 8.657 → 0.411 s · RSS 22.1 → 10.7 MB · Rattle 0.208 s · 7.9 MB</text>
+  <text x="24" y="306" font-size="12" font-weight="700" fill="#0f172a">4워커는 Python을 빠르게, Rust를 느리게 했다</text>
+  <text x="24" y="328" font-size="11.5" fill="#334155">12-26 · Python 1워커 8.185 s → 4워커 2.674 s (3.06×) · Rust 1워커 0.403 s → 4워커 0.914 s (2.27× 느림)</text>
+  <text x="24" y="350" font-size="11.5" fill="#b45309">8.58 MB 코퍼스에서는 스레드 생성과 동시 읽기 비용이 계산 시간보다 크다 · 수십 MB 코퍼스는 미측정</text>
+  <text x="24" y="376" font-size="11" fill="#64748b">Rattle 수치는 dev·unproved 빌드, 룰 6패밀리 리터럴 매처 기준 — 속도 결론에 쓰지 않는다</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. <span class="nw">12월 26일</span> 재측정. Python 대비 Rust의 스캔 <span class="nw">24.3배</span>, 벽시계 <span class="nw">20.3배</span>, 피크 RSS 2.2배다.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-bench-ko-1226.png" alt="표 캡처: nextsast 3종 재측정 2026-12-26 08:45 KST. 5,000파일 8.579 MB, AMD EPYC 9R45 4 vCPU, RAM 3.9 GiB, warm page cache. Python 21룰 1워커 벽시계 8.185초·스캔 7.973초·피크 RSS 22.4 MB, Rust 1워커 0.403초·0.328초·10.3 MB, Rattle dev 1워커 0.138초·10.3 MB, Python 4워커 2.674초·2.405초·25.9 MB, Rust 4워커 0.914초·0.834초·15.3 MB. 전부 탐지 1,015건, 지문 SHA-256 집합 일치." width="820" height="362" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 오늘 다시 잰 원시 표. 다섯 줄이 모두 같은 <span class="nw">1,015건</span>을 냈다.</figcaption></figure>
+
+<h2 id="4워커는-python을-31배-빠르게-했고-rust를-느리게-했다"><span class="num">04</span>4워커는 Python을 <span class="nw">3.1배</span> 빠르게 했고 Rust를 느리게 했다</h2>
+<p>같은 코퍼스에서 워커 수를 1에서 4로 올렸다. Python은 벽시계가 <span class="nw">8.185초</span>에서 <span class="nw">2.674초</span>로 줄어 <span class="nw">3.06배</span> 빨라졌다. 스캔 시간은 <span class="nw">7.973초</span>에서 2.405초였고 피크 RSS는 <span class="nw">25.9 MB</span>, CPU 시간은 중앙값 8.377초였다.</p>
+<p>Rust는 반대로 갔다. 1워커 <span class="nw">0.403초</span>에서 4워커 <span class="nw">0.914초</span>로 <span class="nw">2.27배</span> 느려졌다. 스캔 시간도 <span class="nw">0.834초</span>, CPU 시간은 2.624초였다. <span class="nw">12월 25일</span> 첫 측정에서도 Rust 4워커는 <span class="nw">0.411초</span>에서 <span class="nw">0.528초</span>로 느려졌고 CPU 시간은 <span class="nw">0.410초</span>에서 <span class="nw">1.489초</span>로 늘었다.</p>
+<p>원인은 코퍼스 크기에 있다. <span class="nw">8.58 MB</span>는 스레드를 만들고 동시에 파일을 읽는 비용이 계산 시간보다 큰 입력이다. 더 큰 코퍼스(수십 MB 이상)에서 순위가 뒤집힐 여지는 있지만 그 크기는 재지 않았다.</p>
+<h2 id="rattle은-컴파일되고-실행됐지만-증명되지-않았다"><span class="num">05</span>Rattle은 컴파일되고 실행됐지만 증명되지 않았다</h2>
+<p>Rattle은 Anthropic이 <span class="nw">12월 17일</span> 연구 프리뷰로 공개한 의존 타입 언어다. 공식 릴리스·태그·액션 아티팩트는 없었다. 그래서 같은 커밋 <code>3237c14</code>를 <code>./bootstrap.sh</code>로 빌드한 커뮤니티 프리빌드(sha256 <code>f33002fb…</code>, 독립 빌더 <span class="nw">3곳</span> 해시 일치)를 썼다. 컨테이너에 gcc가 없어 Bazel 경로는 <span class="nw">52.7초</span> 만에 <code>Cannot find gcc or CC</code>로 멈췄고, 대신 <code>rattle/bazel/*.bzl</code>이 실행하는 <code>interface</code>·<code>bodies</code>·<code>object</code>·<code>link</code> 스텝을 CLI로 그대로 재현했다. 컴파일러에 박힌 logic 해시 <span class="nw">37개</span>는 소스에서 다시 계산해 37/37이 맞았다.</p>
+<p><code>nextsast_rattle</code> 크레이트는 <span class="nw">380줄</span>의 Rust 다이얼렉트다. 정규식 크레이트가 없어 <span class="nw">6개</span> 룰 패밀리를 리터럴 매처로 구현했고 SHA-256도 직접 넣었다. 컴파일 네 스텝 합계는 약 <span class="nw">0.04초</span>, 바이너리는 217,176 B다. <code>object -O3</code>는 9 GiB 주소공간을 요구해 불가라서 dev 생성기로 빌드했다. dev 빌드는 unproved 링크이고 안전성 보장이 없다.</p>
+<p>정형 검증은 통과하지 못했다. <code>rattle contracts</code>는 준비한 std 계약·checked_logic 3,118모듈·logic <span class="nw">41개</span>까지 다 읽고 AnTT 세션을 여는 자리에서 죽었다. term 아레나 기본값이 536,870,912 노드(27.0 GiB 주소공간)인데, 컨테이너는 프로세스당 RLIMIT_DATA 2 GiB·RLIMIT_FSIZE 512 MiB·RAM 3.9 GiB·스왑 0이다. <code>cannot commit 35 MiB for an interner index: Out of memory (os error 12)</code>, <span class="nw">16초</span>·RSS <span class="nw">265 MB</span>로 끝났다. RLIMIT_AS를 4 GiB로 줄여 아레나를 27,366,493 노드로 낮춰도 같은 OOM이었다.</p>
+<p><code>verdict</code>도 막혔다. 표준 라이브러리 정리 파일 <code>core.theorem</code> 881,076,865 B와 <code>std.theorem</code> 863,632,267 B를 읽어야 하는데 512 MiB 파일 한도보다 크다. 업스트림 문서가 밝힌 컴파일러 요구는 16 GiB RAM, 부트스트랩은 32 GiB·12코어·<span class="nw">4~6시간</span>이다. 정형 검증 통과는 아직 아니다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-rattle-ko-1226.png" alt="터미널 캡처: nextsast-rattle feasibility/06_proof_attempt.log. rattle contracts 실행은 cannot open a session's term arena(536,870,912 term nodes, 27.0 GiB of address space), cannot commit 35 MiB for an interner index: Out of memory (os error 12), exit=1, 16 s, RSS 265 MB로 실패. RLIMIT_DATA 2 GiB, RLIMIT_FSIZE 512 MiB, RAM 3.9 GiB. verdict는 core.theorem 881,076,865 B와 std.theorem 863,632,267 B가 512 MiB 한도를 넘는다. 통과한 것은 실제 rattle 컴파일러(커밋 3237c14, 프리빌드 sha256 f33002fb, dev·unproved)로 interface·bodies·object·link 각 0.01초, 바이너리 217,176 B, 5,000파일 0.138초·RSS 10.3 MB·발견 1,015/1,015 일치." width="820" height="467" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. Rattle 증명 단계의 실패 로그(12-25)와 오늘 다시 잰 실행 수치. 컴파일과 실행은 통과했고 계약 증명은 컨테이너 한도에서 막혔다.</figcaption></figure>
+
+<h2 id="범위가-다른-숫자를-나란히-놓지-않았다"><span class="num">06</span>범위가 다른 숫자를 나란히 놓지 않았다</h2>
+<p>Python 기준선에는 공통 코어 말고 범위가 다른 실행도 있다. <span class="nw">12월 25일</span> 측정에서 Python 전체 코어(L1 171룰 + Ultra 141룰)는 5,000파일을 <span class="nw">50.667초</span>에 <span class="nw">1,777건</span>으로 훑었다. L1 <span class="nw">20.14초</span>, Ultra 30.35초였다. Ultra 141룰만 돌린 <span class="nw">30.35초</span>의 결과가 <span class="nw">1,015건</span>으로 공통 21룰 결과와 같았고, 그래서 이 코퍼스에서 발화하는 Ultra 룰이 6개뿐이라는 사실을 따로 확인했다.</p>
+<p>전체 CLI(<code>main.py scan --report json</code>)는 1워커 <span class="nw">132.99초</span>, 4워커 114.66초였다. 워커를 늘려도 줄지 않는 시간이 스캔 뒤 리포트·컴플라이언스·DB·에이전트 단계에 깔려 있다. 피크 RSS도 <span class="nw">93.7 MB</span>(1워커)·<span class="nw">91.2 MB</span>(4워커)로 공통 코어와 무게가 다르다.</p>
+<p>그래서 공정한 비교는 같은 범위의 줄끼리만 한다. <span class="nw">8.185초</span> 대 <span class="nw">0.403초</span>의 <span class="nw">20.3배</span>, 스캔 <span class="nw">7.973초</span> 대 <span class="nw">0.328초</span>의 <span class="nw">24.3배</span>는 21룰 공통 코어 안의 숫자다. 전체 코어 <span class="nw">50.667초</span>나 전체 CLI <span class="nw">132.99초</span>를 Rust <span class="nw">0.403초</span>와 붙여 <span class="nw">123배</span>·<span class="nw">324배</span>로 읽는 비교는 작업 범위가 달라 이 글의 결론으로 쓰지 않았다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 340" role="img" aria-label="도해: 세 가지 비교 범위. 왼쪽 공통 코어 21룰은 Python 8.185초·Rust 0.403초·Rattle 0.138초로 공정 비교가 성립한다. 가운데 Python 전체 코어(L1 171룰+Ultra 141룰)는 50.667초·44.7MB·1,777건, 오른쪽 전체 CLI scan --report json은 132.99초·93.7MB로 범위가 달라 결론에 쓰지 않는다.">
+  <rect x="0" y="0" width="900" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">비교 범위 세 가지 — 결론에 쓸 수 있는 줄은 왼쪽뿐이다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">5,000파일 · 12월 25일 전체 경로 측정, 12월 26일 공통 코어 재측정</text>
+  <rect x="24" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#0f766e"/>
+  <text x="38" y="96" font-size="13" font-weight="700" fill="#0f766e">공통 코어 · 21룰</text>
+  <text x="38" y="118" font-size="11.5" fill="#0f172a">Python 8.185 s · 22.4 MB</text>
+  <text x="38" y="138" font-size="11.5" fill="#0f766e">Rust 0.403 s · 10.3 MB</text>
+  <text x="38" y="158" font-size="11.5" fill="#b45309">Rattle 0.138 s · 10.3 MB</text>
+  <text x="38" y="186" font-size="11" fill="#334155">탐지 1,015건 · 지문 동일</text>
+  <text x="38" y="206" font-size="11" fill="#334155">스캔 24.3× · 벽시계 20.3×</text>
+  <text x="38" y="232" font-size="11.5" font-weight="700" fill="#0f766e">공정 비교 · 이 글의 결론</text>
+  <text x="38" y="252" font-size="10.5" fill="#64748b">Rattle은 dev·unproved 6패밀리</text>
+  <rect x="314" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="328" y="96" font-size="13" font-weight="700" fill="#334155">Python 전체 코어</text>
+  <text x="328" y="116" font-size="11" fill="#475569">L1 171룰 + Ultra 141룰</text>
+  <text x="328" y="140" font-size="11.5" fill="#0f172a">50.667 s (L1 20.14 + Ultra 30.35)</text>
+  <text x="328" y="160" font-size="11.5" fill="#0f172a">피크 RSS 44.7 MB · 1,777건</text>
+  <text x="328" y="186" font-size="11" fill="#334155">Ultra만 30.35 s → 1,015건</text>
+  <text x="328" y="206" font-size="11" fill="#334155">발화 Ultra 룰 6개 확인</text>
+  <text x="328" y="232" font-size="11.5" font-weight="700" fill="#b45309">범위가 다름 · 결론 아님</text>
+  <text x="328" y="252" font-size="10.5" fill="#64748b">L1·리포트 포함</text>
+  <rect x="604" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="618" y="96" font-size="13" font-weight="700" fill="#334155">Python 전체 CLI</text>
+  <text x="618" y="116" font-size="11" fill="#475569">main.py scan --report json</text>
+  <text x="618" y="140" font-size="11.5" fill="#0f172a">132.99 s (1워커) · 114.66 s (4워커)</text>
+  <text x="618" y="160" font-size="11.5" fill="#0f172a">피크 RSS 93.7 / 91.2 MB</text>
+  <text x="618" y="186" font-size="11" fill="#334155">워커를 늘려도 안 줄어드는</text>
+  <text x="618" y="206" font-size="11" fill="#334155">리포트·DB·에이전트 단계</text>
+  <text x="618" y="232" font-size="11.5" font-weight="700" fill="#b45309">범위가 다름 · 결론 아님</text>
+  <text x="618" y="252" font-size="10.5" fill="#64748b">컴플라이언스·DB 포함</text>
+  <text x="24" y="298" font-size="11.5" fill="#0f172a">전체 경로 50.667초·132.99초를 Rust 0.403초와 붙여 123배·324배로 읽지 않는다 — 같은 21룰 코어끼리만 비교한다.</text>
+  <text x="24" y="320" font-size="11" fill="#64748b">출처: deliverables/nextsast-3way-benchmark/COMPARISON_REPORT.md · raw/bench_results.json · 2026-12-26 재측정 verify_1226.json</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 5. 세 범위의 숫자는 서로 다른 질문에 답한다. <span class="nw">25배</span>는 왼쪽 공통 코어 안의 결론이다.</figcaption></figure>
+
+<h2 id="속도-숫자-옆에-조건-다섯-개를-붙였다"><span class="num">07</span>속도 숫자 옆에 조건 다섯 개를 붙였다</h2>
+<p>오늘 재측정 환경은 4 vCPU(AMD EPYC 9R45, AVX2), RAM 3.9 GiB, Python 3.12.16, rustc/cargo 1.101.0이다. 표의 모든 값은 페이지 캐시를 데운 뒤의 중앙값이고, 측정 명령과 원시 JSON을 산출물 폴더에 함께 남겼다.</p>
+<p>이 숫자를 읽을 때 함께 볼 조건은 다섯이다. 하나, 21룰은 Ultra 141룰의 15%다. 둘, <span class="nw">50.667초</span>·<span class="nw">132.99초</span> 같은 전체 경로 수치는 범위가 다르다. 셋, Rattle 수치는 unproved dev 빌드이고 룰 6패밀리만 구현했다. 넷, 공유 컨테이너라 실행마다 편차가 있다. 다섯, 측정일이 <span class="nw">12월 25일</span>과 26일로 나뉜다.</p>
+<p>다음에 같은 질문을 다시 받으면 수십 MB 코퍼스에서 병렬화의 순위가 바뀌는지와, 16 GiB 이상인 기계에서 <code>rattle contracts</code>·<code>theorem</code>·<code>typing</code>·<code>verdict</code>를 끝까지 돌려 계약 증명이 실제로 통과하는지를 재면 된다. <span class="nw">25배</span>는 아직 공통 코어 하나의 숫자이고, 증명은 아직 문 앞에 서 있다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — Is a Rust and Rattle Rewrite Really 25× Faster?: https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html</li>
+<li>anthropics/rattle — https://github.com/anthropics/rattle</li>
+<li>지난 글 — AI가 쓴 코드를 수학으로 증명하면 끝일까? — Rattle이 계약을 바이트까지 내려보낸 이유: https://changgi.archives.ai.kr/blog/posts/rattle-formal-verification.html</li>
+<li>지난 글 — 오탐 <span class="nw">12건</span>을 지운 스캐너, 5,000파일을 <span class="nw">14초</span>에 돌리려면 무엇부터 고쳐야 했나?: https://changgi.archives.ai.kr/blog/posts/nextsast-scan-speedup.html</li>
+<li>지난 글 — 스캔에서 테스트와 데이터를 빼면, 함께 사라진 취약점은 몇 건인가?: https://changgi.archives.ai.kr/blog/posts/excluded-findings-relabeled.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#비교의-전제는-같은-결과를-낸다는-조건이었다">비교의 전제는 같은 결과를 낸다는 조건이었다</a></li><li><a href="#같은-입력에서-세-구현이-같은-1015건을-냈다">같은 입력에서 세 구현이 같은 1,015건을 냈다</a></li><li><a href="#8185초가-0403초가-되기까지">8.185초가 0.403초가 되기까지</a></li><li><a href="#4워커는-python을-31배-빠르게-했고-rust를-느리게-했다">4워커는 Python을 3.1배 빠르게 했고 Rust를 느리게 했다</a></li><li><a href="#rattle은-컴파일되고-실행됐지만-증명되지-않았다">Rattle은 컴파일되고 실행됐지만 증명되지 않았다</a></li><li><a href="#범위가-다른-숫자를-나란히-놓지-않았다">범위가 다른 숫자를 나란히 놓지 않았다</a></li><li><a href="#속도-숫자-옆에-조건-다섯-개를-붙였다">속도 숫자 옆에 조건 다섯 개를 붙였다</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html&text=스캐너를 Rust와 Rattle로 다시 쓰면 정말 25배 빨라지나 — 같은 탐지 1,015건을 세 언어로 대조했다" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/rattle-formal-verification.html"><span>이전 글</span><b>AI가 쓴 코드를 수학으로 증명하면 끝일까? — Rattle이 계약을 바이트까지 내려보낸 이유</b></a><a class="next" href="../posts/short-drama-pilot-qc.html"><span>다음 글</span><b>AI로 만든 1분 세로 드라마, 자막 44개가 소리와 맞다는 걸 어떻게 확인했나</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages — Records & Reasoning</title>
+<meta name="description" content="On December 25 we implemented the shared core of the NextSAST scanner (21 rules, 119 patterns) three times: in Python, in Rust, and in Rattle. On the morning of December 26 we re-ran all three on the same 5,000-file corpus. All three returned the same 1,015 findings, and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran as a dev build; its proof step stopped at a 2 GiB memory cap.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages">
+<meta property="og:description" content="On December 25 we implemented the shared core of the NextSAST scanner (21 rules, 119 patterns) three times: in Python, in Rust, and in Rattle. On the morning of December 26 we re-ran all three on the same 5,000-file corpus. All three returned the same 1,015 findings, and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran as a dev build; its proof step stopped at a 2 GiB memory cap.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/threeway-core-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages">
+<meta name="twitter:description" content="On December 25 we implemented the shared core of the NextSAST scanner (21 rules, 119 patterns) three times: in Python, in Rust, and in Rattle. On the morning of December 26 we re-ran all three on the same 5,000-file corpus. All three returned the same 1,015 findings, and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran as a dev build; its proof step stopped at a 2 GiB memory cap.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/threeway-core-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages", "description": "On December 25 we implemented the shared core of the NextSAST scanner (21 rules, 119 patterns) three times: in Python, in Rust, and in Rattle. On the morning of December 26 we re-ran all three on the same 5,000-file corpus. All three returned the same 1,015 findings, and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran as a dev build; its proof step stopped at a 2 GiB memory cap.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html", "image": "https://changgi.archives.ai.kr/blog/og/threeway-core-en.png", "keywords": "NextSAST, Rust, Rattle, Static Analysis, Benchmarks", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/nextsast-three-way-core.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages</h1>
+      <p class="article__dek">The comparison only starts once the three implementations return the same findings on the same input. Here are the speed, memory and binary-size numbers, next to the failure log that shows where Rattle&#x27;s formal verification stops.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 26, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">NextSAST</span><span class="tagline">Rust</span><span class="tagline">Rattle</span><span class="tagline">Static Analysis</span><span class="tagline">Benchmarks</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">If you rewrite a security scanner in Rust and Rattle, is it really 25× faster?</p>
+      <p class="brief__ans">On the same 5,000 files all three returned the same 1,015 findings and scan time fell from 7.973 s to 0.328 s, 24.3× faster. Rattle compiled and ran, but its proof step stopped at a 2 GiB memory cap.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Engineers benchmarking a security scanner</li><li>Developers planning a language port with a parity check</li><li>Leaders judging what Rattle-style formal verification delivers today</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-precondition-was-an-identical-result"><span class="n">01</span><span>The precondition was an identical result</span></a></li><li><a href="#on-the-same-input-three-implementations-returned-the-same-1015-findings"><span class="n">02</span><span>On the same input, three implementations returned the same 1,015 findings</span></a></li><li><a href="#how-8185-seconds-became-0403-seconds"><span class="n">03</span><span>How 8.185 seconds became 0.403 seconds</span></a></li><li><a href="#four-workers-sped-python-up-31-and-slowed-rust-down"><span class="n">04</span><span>Four workers sped Python up 3.1× and slowed Rust down</span></a></li><li><a href="#rattle-compiled-and-ran-its-proof-did-not-pass"><span class="n">05</span><span>Rattle compiled and ran. Its proof did not pass.</span></a></li><li><a href="#numbers-with-different-scopes-stay-apart"><span class="n">06</span><span>Numbers with different scopes stay apart</span></a></li><li><a href="#five-conditions-travel-with-every-speed-number"><span class="n">07</span><span>Five conditions travel with every speed number</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — the same-result precondition</li><li>L2 — speed and memory</li><li>L3 — Rattle&#x27;s honest failure</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 25 we implemented the shared core of the NextSAST security scanner (v7.3.0) three times: a Python baseline with 21 rules and 119 patterns, a Rust port of the same rules, and a rewrite in Rattle that carries contracts. A day later, on the morning of December 26, we ran all three again on the same 5,000-file corpus and compared speed, memory and findings.</p>
+<p>The first number we checked was not speed. It was the finding set. Only when all 1,015 findings carry the same SHA-256 fingerprint can the times and memory that follow be compared at all. With that condition fixed, we measured a 24.3× faster scan and a 2.2× lower peak RSS, and logged where Rattle&rsquo;s formal verification stops.</p>
+<h2 id="the-precondition-was-an-identical-result"><span class="num">01</span>The precondition was an identical result</h2>
+<p>The shared conditions came first. The corpus is synthetic code from the same generator used for the December 23 speed work (<code>common/gen_corpus.py</code>, seed 20261223). It holds 5,000 files and <span class="nw">8.579 MB</span>: <span class="nw">40%</span> Python, <span class="nw">20%</span> JavaScript, <span class="nw">20%</span> TypeScript, <span class="nw">20%</span> JSON, <span class="nw">1.7 KB</span> on average. About <span class="nw">8%</span> of the files carry one vulnerable line.</p>
+<p>The rule set is 21 rules and 119 patterns pulled verbatim from <code>ALL_ULTRA_RULES</code> in the Python baseline (commit <code>8bbfb92</code>). That is the 6 rules that fire on the corpus plus 15 representative vulnerable patterns. Each of the 21 rules also has a positive and a negative sample, 42 fixtures in total, so we could see that no rule fires on clean code.</p>
+<p>The semantics follow Python&rsquo;s <code>scan_text</code>: a global <code>finditer</code> with <code>re.IGNORECASE|re.MULTILINE</code>, comment and docstring lines removed, the <code>nextsast:ignore</code> and <code>ignore-file</code> markers, three context filters, the first finding per rule per file, and <code>overlap_dedupe</code> for the same line. All three implementations build the fingerprint the same way.</p>
+<div class="code"><div class="code__bar"><span class="fname">common/fingerprint.py-- (same in Python hashlib, Rust and Rattle)</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>FID = &quot;FID-&quot; + SHA-256(&quot;{relpath}:{line}:{rule_id}&quot;)[:12].upper()
+# backend/pkg00/service_0000.py : 86 : ULTRA-LOG-002  -&gt;  FID-AB9A2EDE18CE
+</code></pre></div>
+<h2 id="on-the-same-input-three-implementations-returned-the-same-1015-findings"><span class="num">02</span>On the same input, three implementations returned the same 1,015 findings</h2>
+<p>In the December 26 re-run all three implementations returned 1,015 findings on the 5,000 files. The fingerprint sets match and no finding exists on one side only. Python and Rust also match on 103 findings for 500 files, 407 for 2,000 files, and 23 on the 42 fixtures.</p>
+<p>Rattle implements only the 6 rule families that fire on the corpus, as literal matchers, so on the fixtures it returns 8 of 23. The other 15 belong to 14 rules it does not implement. On this corpus only 6 of the 141 Ultra rules fire, so for 500, 2,000 and 5,000 files Rattle matched all 103, 407 and 1,015 findings.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th style="text-align: right;">Python</th>
+<th style="text-align: right;">Rust</th>
+<th style="text-align: right;">Rattle</th>
+<th style="text-align: right;">Common</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fixtures, 42 files</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">8 (6 families)</td>
+<td style="text-align: right;">8</td>
+<td>6 families match, 14 rules missing</td>
+</tr>
+<tr>
+<td>500 files</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">103</td>
+<td>IDENTICAL</td>
+</tr>
+<tr>
+<td>2,000 files</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">407</td>
+<td>IDENTICAL</td>
+</tr>
+<tr>
+<td>5,000 files</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td style="text-align: right;">1,015</td>
+<td>IDENTICAL</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The 1,015 findings split across six rules: <code>CRYPTO-BS-005</code> 245, and <code>ULTRA-LOG-002</code>, <code>ULTRA-DESER-001</code>, <code>CRYPTO-BS-004</code>, <code>ULTRA-ATTCK-003</code> and <code>ULTRA-CMD-001</code> at 154 each. By severity that is HIGH 553 and CRITICAL 462.</p>
+<p>The comparison key is five fields: filepath, line, rule_id, severity and fingerprint. Rust output carries one extra field, <code>rule_name</code>, which stays out of the key. Five fields are enough to say that the same rule matched the same line.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-parity-en-1226.png" alt="Table capture: NextSAST three-language parity. 500 files covers 103 findings, 2,000 files 407 and 5,000 files 1,015 across Python, Rust and Rattle, all IDENTICAL. Fixtures: Python 23, Rust 23, Rattle 8 across 6 rule families. The 5,000-file distribution is ULTRA-LOG-002 154, ULTRA-DESER-001 154, CRYPTO-BS-004 154, ULTRA-ATTCK-003 154, ULTRA-CMD-001 154, CRYPTO-BS-005 245, HIGH 553, CRITICAL 462." width="820" height="352" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. What the three implementations returned in the December 26 re-run. Rattle scores 8 on the fixtures because 14 rules are not implemented; on the three corpus sizes it matches to the last finding.</figcaption></figure>
+
+<h2 id="how-8185-seconds-became-0403-seconds"><span class="num">03</span>How 8.185 seconds became 0.403 seconds</h2>
+<p>At <span class="nw">08:45</span> KST on December 26 we ran all three under the same conditions. Each process was forked and waited on with <code>wait4</code>, so the wall clock and peak RSS are measured from outside, next to the engine&rsquo;s own timer. The page cache was warm and the table shows medians.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Implementation (5,000 files, 1 worker)</th>
+<th style="text-align: right;">Wall</th>
+<th style="text-align: right;">Scan</th>
+<th style="text-align: right;">Peak RSS</th>
+<th style="text-align: right;">Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.12, 21 rules</td>
+<td style="text-align: right;">8.185 s</td>
+<td style="text-align: right;">7.973 s</td>
+<td style="text-align: right;"><span class="nw">22.4 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rust, regex crate</td>
+<td style="text-align: right;">0.403 s</td>
+<td style="text-align: right;">0.328 s</td>
+<td style="text-align: right;"><span class="nw">10.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rattle, dev, unproved</td>
+<td style="text-align: right;">0.138 s</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="nw">10.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Python, 4 workers</td>
+<td style="text-align: right;">2.674 s</td>
+<td style="text-align: right;">2.405 s</td>
+<td style="text-align: right;"><span class="nw">25.9 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+<tr>
+<td>Rust, 4 workers</td>
+<td style="text-align: right;">0.914 s</td>
+<td style="text-align: right;">0.834 s</td>
+<td style="text-align: right;"><span class="nw">15.3 MB</span></td>
+<td style="text-align: right;">1,015</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>On the same 5,000 files the Python scan took 7.973 s and the Rust scan 0.328 s, 24.3× faster. Wall clock fell from 8.185 s to 0.403 s, 20.3×. Peak RSS dropped from <span class="nw">22.4 MB</span> to <span class="nw">10.3 MB</span>, 2.2× lower.</p>
+<p>The first measurement on December 25 gave a scan of 8.412 s against 0.337 s (24.96×), wall 8.657 s against 0.411 s, and peak RSS <span class="nw">22.1 MB</span> against <span class="nw">10.7 MB</span>. Today&rsquo;s numbers differ slightly and the ratio lands in the same place. This is a shared container with variance between runs, and the first run is slower because of disk I/O. Python&rsquo;s three wall-clock runs today were 12.424, 8.185 and 7.687 s; the first came right after the page cache had gone cold. That is why the table keeps only the median.</p>
+<p>Rattle took 0.138 s and <span class="nw">10.3 MB</span> of RSS. Its wall clock is 59× faster than Python, but this is a dev build with six rule families matched as literals, so it is not a comparison at equal terms. The 3× gap between Rust and Rattle comes from rule count and build kind, and it plays no part in the speed conclusion.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: December 26 re-measurement of scan time and peak RSS as bars. On 5,000 files and 1 worker, Python with 21 rules scans in 7.973 s at 22.4 MB RSS, Rust in 0.328 s at 10.3 MB, Rattle dev in 0.138 s at 10.3 MB. Rust is 24.3× faster on scan, 20.3× on wall clock, 2.2× lower on RSS. With 4 workers Python takes 2.674 s and Rust 0.914 s, slower for Rust than 1 worker.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">One 5,000-file corpus, three implementations — scan time and peak RSS</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-26 08:45 KST · 4 vCPU · warm page cache · median (3 runs Python, 5 runs Rust/Rattle)</text>
+  <text x="24" y="188" font-size="12" font-weight="700" fill="#0f766e">Scan time (s), 1 worker</text>
+  <text x="150" y="122" font-size="12" fill="#0f172a">Python 21 rules</text>
+  <rect x="150" y="108" width="379" height="22" rx="4" fill="#94a3b8"/>
+  <text x="537" y="124" font-size="12" font-weight="700" fill="#0f172a">7.973 s</text>
+  <text x="150" y="154" font-size="12" fill="#0f172a">Rust</text>
+  <rect x="150" y="140" width="16" height="22" rx="3" fill="#0f766e"/>
+  <text x="174" y="156" font-size="12" font-weight="700" fill="#0f766e">0.328 s · 24.3×</text>
+  <text x="150" y="186" font-size="12" fill="#0f172a">Rattle dev</text>
+  <rect x="150" y="172" width="7" height="22" rx="2" fill="#b45309"/>
+  <text x="165" y="188" font-size="12" font-weight="700" fill="#b45309">0.138 s</text>
+  <text x="560" y="110" font-size="11.5" font-weight="700" fill="#0f766e">Peak RSS (MB)</text>
+  <text x="560" y="132" font-size="11.5" fill="#0f172a">Python</text>
+  <rect x="650" y="120" width="168" height="18" rx="3" fill="#94a3b8"/>
+  <text x="824" y="134" font-size="11.5" font-weight="700" fill="#0f172a">22.4</text>
+  <text x="560" y="160" font-size="11.5" fill="#0f172a">Rust</text>
+  <rect x="650" y="148" width="77" height="18" rx="3" fill="#0f766e"/>
+  <text x="733" y="162" font-size="11.5" font-weight="700" fill="#0f766e">10.3</text>
+  <text x="560" y="188" font-size="11.5" fill="#0f172a">Rattle</text>
+  <rect x="650" y="176" width="77" height="18" rx="3" fill="#b45309"/>
+  <text x="733" y="190" font-size="11.5" font-weight="700" fill="#b45309">10.3</text>
+  <rect x="24" y="212" width="852" height="1" fill="#cbd5e1"/>
+  <text x="24" y="240" font-size="12" font-weight="700" fill="#0f172a">Today and yesterday</text>
+  <text x="24" y="262" font-size="11.5" fill="#334155">12-26 · scan 7.973 → 0.328 s (24.3×) · wall 8.185 → 0.403 s (20.3×) · RSS 22.4 → 10.3 MB (2.2×)</text>
+  <text x="24" y="282" font-size="11.5" fill="#334155">12-25 · scan 8.412 → 0.337 s (24.96×) · wall 8.657 → 0.411 s · RSS 22.1 → 10.7 MB · Rattle 0.208 s · 7.9 MB</text>
+  <text x="24" y="306" font-size="12" font-weight="700" fill="#0f172a">Four workers sped Python up and slowed Rust down</text>
+  <text x="24" y="328" font-size="11.5" fill="#334155">12-26 · Python 1 worker 8.185 s → 4 workers 2.674 s (3.06×) · Rust 1 worker 0.403 s → 4 workers 0.914 s (2.27× slower)</text>
+  <text x="24" y="350" font-size="11.5" fill="#b45309">On an 8.58 MB corpus, thread spawn and concurrent reads cost more than the compute · larger corpora not measured</text>
+  <text x="24" y="376" font-size="11" fill="#64748b">Rattle figures come from a dev, unproved build with six literal rule families and are not used in the speed conclusion</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. December 26 re-measurement. Rust scans 24.3× faster than Python, 20.3× on wall clock, at 2.2× lower peak RSS.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-bench-en-1226.png" alt="Table capture: nextsast 3-way re-run 2026-12-26 08:45 KST. 5,000 files, 8.579 MB, AMD EPYC 9R45 4 vCPU, 3.9 GiB RAM, warm page cache. Python 21 rules 1 worker: wall 8.185 s, scan 7.973 s, peak RSS 22.4 MB. Rust 1 worker: 0.403 s, 0.328 s, 10.3 MB. Rattle dev 1 worker: 0.138 s, 10.3 MB. Python 4 workers: 2.674 s, 2.405 s, 25.9 MB. Rust 4 workers: 0.914 s, 0.834 s, 15.3 MB. All rows 1,015 findings, SHA-256 fingerprint sets identical." width="820" height="362" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The raw table from today's re-run. All five rows returned the same 1,015 findings.</figcaption></figure>
+
+<h2 id="four-workers-sped-python-up-31-and-slowed-rust-down"><span class="num">04</span>Four workers sped Python up 3.1× and slowed Rust down</h2>
+<p>We raised the worker count from 1 to 4 on the same corpus. Python&rsquo;s wall clock fell from 8.185 s to 2.674 s, 3.06× faster. Its scan time went from 7.973 s to 2.405 s, peak RSS was <span class="nw">25.9 MB</span>, and CPU time had a median of 8.377 s.</p>
+<p>Rust went the other way: 0.403 s with one worker to 0.914 s with four, 2.27× slower. Scan time was 0.834 s and CPU time 2.624 s. In the December 25 run Rust also slowed with four workers, from 0.411 s to 0.528 s, with CPU time rising from 0.410 s to 1.489 s.</p>
+<p>The corpus size explains it. At <span class="nw">8.58 MB</span>, the cost of spawning threads and reading files at once is larger than the compute itself. A corpus of tens of megabytes might reverse the order, and that size has not been measured.</p>
+<h2 id="rattle-compiled-and-ran-its-proof-did-not-pass"><span class="num">05</span>Rattle compiled and ran. Its proof did not pass.</h2>
+<p>Rattle is a dependently typed language Anthropic published as a research preview on December 17. It ships no official release, tag or workflow artifact. We used a community prebuilt of the same commit <code>3237c14</code>, built with <code>./bootstrap.sh</code>, sha256 <code>f33002fb…</code>, matching across three independent builders. The container has no gcc, so the Bazel path stopped after 52.7 s with <code>Cannot find gcc or CC</code>; instead we reproduced the <code>interface</code>, <code>bodies</code>, <code>object</code> and <code>link</code> steps from <code>rattle/bazel/*.bzl</code> through the CLI. The 37 logic hashes embedded in the compiler were recomputed from source and all 37 matched.</p>
+<p>The <code>nextsast_rattle</code> crate is 380 lines of the Rust dialect. With no regex crate it implements the six rule families as literal matchers, plus its own SHA-256. The four compile steps total about 0.04 s and the binary is 217,176 bytes. <code>object -O3</code> asks for 9 GiB of address space and was not available, so this is the dev generator build. A dev build is an unproved link with no safety guarantee.</p>
+<p>Formal verification did not pass. <code>rattle contracts</code> read the prepared standard-library contracts, 3,118 checked_logic modules and 41 logic libraries, then died when it tried to open the AnTT session. The term arena defaults to 536,870,912 nodes, 27.0 GiB of address space, against a container that caps each process at RLIMIT_DATA 2 GiB, RLIMIT_FSIZE 512 MiB, with 3.9 GiB of RAM and no swap. It ended with <code>cannot commit 35 MiB for an interner index: Out of memory (os error 12)</code> after 16 s at <span class="nw">265 MB</span> RSS. Lowering RLIMIT_AS to 4 GiB shrank the arena to 27,366,493 nodes and hit the same out-of-memory error.</p>
+<p><code>verdict</code> is blocked as well. It has to read the standard-library theorem files, <code>core.theorem</code> at 881,076,865 bytes and <code>std.theorem</code> at 863,632,267 bytes, both above the 512 MiB file limit. The upstream documentation asks for 16 GiB of RAM for the compiler and 32 GiB with 12 cores and 4 to 6 hours for the bootstrap. Formal verification has not passed yet.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/threeway-rattle-en-1226.png" alt="Terminal capture: nextsast-rattle feasibility/06_proof_attempt.log. rattle contracts failed: cannot open a session's term arena (536,870,912 term nodes, 27.0 GiB of address space), cannot commit 35 MiB for an interner index: Out of memory (os error 12), exit=1, 16 s, 265 MB RSS. RLIMIT_DATA 2 GiB, RLIMIT_FSIZE 512 MiB, 3.9 GiB RAM. verdict needs core.theorem 881,076,865 B and std.theorem 863,632,267 B, over the 512 MiB limit. What passed: real rattle compiler (commit 3237c14, prebuilt sha256 f33002fb, dev unproved), interface, bodies, object and link at 0.01 s each, 217,176 B binary, 5,000 files in 0.138 s at 10.3 MB RSS with 1,015 of 1,015 findings matching." width="820" height="486" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. The failure log of Rattle's proof step (Dec 25) next to today's run numbers. Compile and run passed; contract proof stopped at the container limit.</figcaption></figure>
+
+<h2 id="numbers-with-different-scopes-stay-apart"><span class="num">06</span>Numbers with different scopes stay apart</h2>
+<p>The Python baseline also runs at other scopes. On December 25 the full Python core (L1&rsquo;s 171 rules plus 141 Ultra rules) walked the 5,000 files in 50.667 s and returned 1,777 findings: L1 took 20.14 s and Ultra 30.35 s. Ultra alone at 30.35 s returned 1,015 findings, the same as the 21-rule core, which is how we confirmed that only six Ultra rules fire on this corpus.</p>
+<p>The full CLI (<code>main.py scan --report json</code>) took 132.99 s with one worker and 114.66 s with four. The time that does not shrink sits after the scan, in the report, compliance, database and agent stages. Peak RSS was <span class="nw">93.7 MB</span> with one worker and <span class="nw">91.2 MB</span> with four, a different weight from the shared core.</p>
+<p>Fair comparison therefore stays within rows of the same scope. The 20.3× from 8.185 s to 0.403 s and the 24.3× from 7.973 s to 0.328 s live inside the 21-rule core. Putting the 50.667 s full core or the 132.99 s full CLI next to Rust&rsquo;s 0.403 s to claim 123× or 324× compares different scopes, and we did not use it as a conclusion.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 340" role="img" aria-label="Diagram: three comparison scopes. Left, the shared 21-rule core: Python 8.185 s, Rust 0.403 s, Rattle 0.138 s, the only fair comparison. Middle, the full Python core of L1 171 rules plus Ultra 141 rules: 50.667 s, 44.7 MB, 1,777 findings. Right, the full CLI scan with JSON report: 132.99 s at 93.7 MB. The last two have different scopes and are not used for conclusions.">
+  <rect x="0" y="0" width="900" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Three comparison scopes — only the left column supports a conclusion</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">5,000 files · full-path runs on Dec 25, shared-core re-run on Dec 26</text>
+  <rect x="24" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#0f766e"/>
+  <text x="38" y="96" font-size="13" font-weight="700" fill="#0f766e">Shared core · 21 rules</text>
+  <text x="38" y="118" font-size="11.5" fill="#0f172a">Python 8.185 s · 22.4 MB</text>
+  <text x="38" y="138" font-size="11.5" fill="#0f766e">Rust 0.403 s · 10.3 MB</text>
+  <text x="38" y="158" font-size="11.5" fill="#b45309">Rattle 0.138 s · 10.3 MB</text>
+  <text x="38" y="186" font-size="11" fill="#334155">1,015 findings · identical fingerprints</text>
+  <text x="38" y="206" font-size="11" fill="#334155">scan 24.3× · wall 20.3×</text>
+  <text x="38" y="232" font-size="11.5" font-weight="700" fill="#0f766e">Fair comparison · the conclusion</text>
+  <text x="38" y="252" font-size="10.5" fill="#64748b">Rattle: dev, unproved, 6 families</text>
+  <rect x="314" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="328" y="96" font-size="13" font-weight="700" fill="#334155">Full Python core</text>
+  <text x="328" y="116" font-size="11" fill="#475569">L1 171 rules + Ultra 141 rules</text>
+  <text x="328" y="140" font-size="11" fill="#0f172a">50.667 s (L1 20.14 + Ultra 30.35)</text>
+  <text x="328" y="160" font-size="11" fill="#0f172a">peak RSS 44.7 MB · 1,777 findings</text>
+  <text x="328" y="186" font-size="11" fill="#334155">Ultra alone 30.35 s gives 1,015</text>
+  <text x="328" y="206" font-size="11" fill="#334155">confirms 6 firing Ultra rules</text>
+  <text x="328" y="232" font-size="11" font-weight="700" fill="#b45309">Different scope · not a conclusion</text>
+  <text x="328" y="252" font-size="10.5" fill="#64748b">includes L1 and report</text>
+  <rect x="604" y="70" width="272" height="196" rx="10" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="618" y="96" font-size="13" font-weight="700" fill="#334155">Full Python CLI</text>
+  <text x="618" y="116" font-size="11" fill="#475569">main.py scan --report json</text>
+  <text x="618" y="140" font-size="11" fill="#0f172a">132.99 s (1 worker) · 114.66 s (4)</text>
+  <text x="618" y="160" font-size="11" fill="#0f172a">peak RSS 93.7 / 91.2 MB</text>
+  <text x="618" y="186" font-size="11" fill="#334155">stages that do not shrink with</text>
+  <text x="618" y="206" font-size="11" fill="#334155">workers: report, DB, agents</text>
+  <text x="618" y="232" font-size="11" font-weight="700" fill="#b45309">Different scope · not a conclusion</text>
+  <text x="618" y="252" font-size="10.5" fill="#64748b">includes compliance and DB</text>
+  <text x="24" y="298" font-size="11.5" fill="#0f172a">Reading 50.667 s or 132.99 s against Rust's 0.403 s as 123× or 324× mixes scopes — only the 21-rule core is compared.</text>
+  <text x="24" y="320" font-size="11" fill="#64748b">Source: deliverables/nextsast-3way-benchmark/COMPARISON_REPORT.md · raw/bench_results.json · re-run verify_1226.json (Dec 26)</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 5. The three scopes answer different questions. The 25× result belongs to the shared core on the left.</figcaption></figure>
+
+<h2 id="five-conditions-travel-with-every-speed-number"><span class="num">07</span>Five conditions travel with every speed number</h2>
+<p>Today&rsquo;s environment is 4 vCPU (AMD EPYC 9R45, AVX2), 3.9 GiB of RAM, Python 3.12.16 and rustc/cargo 1.101.0. Every value in the tables is a median taken with a warm page cache, and the commands and raw JSON sit next to the deliverables.</p>
+<p>Five conditions belong beside these numbers. One, 21 rules is <span class="nw">15%</span> of the 141 Ultra rules. Two, the 50.667 s and 132.99 s full-path figures cover a different scope. Three, the Rattle figures come from an unproved dev build with six rule families. Four, the shared container adds variance between runs. Five, the measurement dates are December 25 and 26.</p>
+<p>The next run of this question has two parts left: whether the worker order reverses on a corpus of tens of megabytes, and whether <code>rattle contracts</code>, <code>theorem</code>, <code>typing</code> and <code>verdict</code> complete on a machine with 16 GiB or more so the contract proof passes at all. The 25× belongs to one shared core for now, and the proof is still standing at the door.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition: https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html</li>
+<li>anthropics/rattle — https://github.com/anthropics/rattle</li>
+<li>Earlier post — If a Machine Proves the AI&rsquo;s Code, What Is Still Left to Trust?: https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html</li>
+<li>Earlier post — After removing 12 false positives, how do we cut a 5,000-file scan from 64s to 14s?: https://changgi.archives.ai.kr/blog/en/posts/nextsast-scan-speedup.html</li>
+<li>Earlier post — When a Scan Excludes Tests and Data Dumps, How Many Real Findings Vanish With Them?: https://changgi.archives.ai.kr/blog/en/posts/excluded-findings-relabeled.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-precondition-was-an-identical-result">The precondition was an identical result</a></li><li><a href="#on-the-same-input-three-implementations-returned-the-same-1015-findings">On the same input, three implementations returned the same 1,015 findings</a></li><li><a href="#how-8185-seconds-became-0403-seconds">How 8.185 seconds became 0.403 seconds</a></li><li><a href="#four-workers-sped-python-up-31-and-slowed-rust-down">Four workers sped Python up 3.1× and slowed Rust down</a></li><li><a href="#rattle-compiled-and-ran-its-proof-did-not-pass">Rattle compiled and ran. Its proof did not pass.</a></li><li><a href="#numbers-with-different-scopes-stay-apart">Numbers with different scopes stay apart</a></li><li><a href="#five-conditions-travel-with-every-speed-number">Five conditions travel with every speed number</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html&text=Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/rattle-formal-verification.html"><span>Previous</span><b>If a Machine Proves the AI&#x27;s Code, What Is Still Left to Trust?</b></a><a class="next" href="../posts/short-drama-pilot-qc.html"><span>Next</span><b>How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

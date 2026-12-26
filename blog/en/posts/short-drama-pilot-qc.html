@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound? — Records & Reasoning</title>
+<meta name="description" content="On the morning of December 26 we finished a vertical short-drama pilot: three episodes of 53.17, 57.99 and 56.47 seconds, 57 cuts. Thirty-eight lip-sync avatar clips from Vidu S3 and ten i2v clips, 44 lines of Fish Audio Korean speech, assembled in FFmpeg. Whisper word timestamps matched 44 of 44 subtitles; ebur128 confirmed −15.6 LUFS on the masters and zero black or frozen frames.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?">
+<meta property="og:description" content="On the morning of December 26 we finished a vertical short-drama pilot: three episodes of 53.17, 57.99 and 56.47 seconds, 57 cuts. Thirty-eight lip-sync avatar clips from Vidu S3 and ten i2v clips, 44 lines of Fish Audio Korean speech, assembled in FFmpeg. Whisper word timestamps matched 44 of 44 subtitles; ebur128 confirmed −15.6 LUFS on the masters and zero black or frozen frames.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/drama-qc-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="Agents &amp; Harnesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?">
+<meta name="twitter:description" content="On the morning of December 26 we finished a vertical short-drama pilot: three episodes of 53.17, 57.99 and 56.47 seconds, 57 cuts. Thirty-eight lip-sync avatar clips from Vidu S3 and ten i2v clips, 44 lines of Fish Audio Korean speech, assembled in FFmpeg. Whisper word timestamps matched 44 of 44 subtitles; ebur128 confirmed −15.6 LUFS on the masters and zero black or frozen frames.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/drama-qc-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?", "description": "On the morning of December 26 we finished a vertical short-drama pilot: three episodes of 53.17, 57.99 and 56.47 seconds, 57 cuts. Thirty-eight lip-sync avatar clips from Vidu S3 and ten i2v clips, 44 lines of Fish Audio Korean speech, assembled in FFmpeg. Whisper word timestamps matched 44 of 44 subtitles; ebur128 confirmed −15.6 LUFS on the masters and zero black or frozen frames.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html", "image": "https://changgi.archives.ai.kr/blog/og/drama-qc-en.png", "keywords": "Short Drama, Vidu, Whisper, FFmpeg, Loudness", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/short-drama-pilot-qc.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Agents &amp; Harnesses</span>
+      </nav>
+      <h1>How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?</h1>
+      <p class="article__dek">Picture, sound and subtitles were each measured with a different tool, then measured again the same morning. Loudness, subtitle sync, zero black and frozen frames, and the Vidu credit ledger that closes at 437.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 26, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Agents &amp; Harnesses</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Short Drama</span><span class="tagline">Vidu</span><span class="tagline">Whisper</span><span class="tagline">FFmpeg</span><span class="tagline">Loudness</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">An AI-made vertical drama is one minute long. How do you check that its 44 subtitles line up with the sound?</p>
+      <p class="brief__ans">We re-transcribed the finished masters with Whisper and matched 44 of 44 subtitles (mean similarity 0.936 to 0.961), then confirmed −15.6 LUFS and zero black or frozen frames with ebur128 and ffmpeg detectors.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Creators making and reviewing AI short-form video</li><li>Engineers wiring TTS and lip-sync pipelines</li><li>Video teams that need a checklist before delivery</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#we-counted-all-57-cuts-by-who-speaks-and-who-is-background"><span class="n">01</span><span>We counted all 57 cuts by who speaks and who is background</span></a></li><li><a href="#only-38-cuts-move-a-mouth-and-five-lines-keep-it-shut-on-purpose"><span class="n">02</span><span>Only 38 cuts move a mouth, and five lines keep it shut on purpose</span></a></li><li><a href="#a-subtitle-arriving-01-seconds-before-the-voice-is-normal"><span class="n">03</span><span>A subtitle arriving 0.1 seconds before the voice is normal</span></a></li><li><a href="#the-sound-was-matched-to-156-lufs-twice"><span class="n">04</span><span>The sound was matched to −15.6 LUFS twice</span></a></li><li><a href="#even-stills-move-every-frame"><span class="n">05</span><span>Even stills move every frame</span></a></li><li><a href="#eleven-things-broke-each-written-down-as-a-number"><span class="n">06</span><span>Eleven things broke, each written down as a number</span></a></li><li><a href="#we-measured-picture-sound-and-subtitles-with-different-tools-then-measured-again"><span class="n">07</span><span>We measured picture, sound and subtitles with different tools, then measured again</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — a four-beat script, 57 cuts</li><li>L2 — subtitle and sound sync</li><li>L3 — failures and credits</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of December 26 we made a vertical short-drama pilot of three episodes. The working title translates to &ldquo;The day she was fired, she heard her unemployed husband&rsquo;s thoughts&rdquo;. The episodes run 53.17, 57.99 and 56.47 seconds and hold 57 cuts in total. Script, Korean speech (Fish Audio), actor lip sync and background shots (Vidu), subtitles, the sound mix and the vertical assembly (FFmpeg) sit in one pipeline.</p>
+<p>A finished master still needs a check of its own. ffprobe reads the format, ebur128 reads loudness, blackdetect and freezedetect look for empty or frozen frames, and faster-whisper checks subtitle sync. The first QC run at <span class="nw">08:28</span> and a re-run at <span class="nw">08:46</span> returned the same values, and all 44 subtitles cleared the threshold.</p>
+<h2 id="we-counted-all-57-cuts-by-who-speaks-and-who-is-background"><span class="num">01</span>We counted all 57 cuts by who speaks and who is background</h2>
+<p>The script follows the four beats of the reference short dramas we studied: a hook in the first 0 to 3 seconds, pressure from the antagonist, a hidden identity or ability, and a cut at the last 3 seconds. Episode 1 moves from a termination notice to a divorce stamp and the first heard thought. Episode 2 reveals the chairman. Episode 3 uses the heard thoughts as a counterattack and ends on the preview for Episode 4.</p>
+<p>The three episodes hold 57 cuts. Thirty-eight are actor cuts with moving lips, 9 are b-roll, 5 carry an inner voice over a still with closed lips, 1 is a reaction insert, 1 is the Episode 4 preview, and 3 are end cards.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Episode</th>
+<th style="text-align: right;">Length</th>
+<th style="text-align: right;">Cuts</th>
+<th style="text-align: right;">Lip sync</th>
+<th style="text-align: right;">b-roll</th>
+<th style="text-align: right;">Inner voice</th>
+<th style="text-align: right;">Insert / preview</th>
+<th style="text-align: right;">End card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP.01</td>
+<td style="text-align: right;">53.17 s</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>EP.02</td>
+<td style="text-align: right;">57.99 s</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>EP.03</td>
+<td style="text-align: right;">56.47 s</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">167.63 s</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 250" role="img" aria-label="Diagram: the 57 cuts of episodes 1 to 3 laid out over time. Green marks 38 lip-sync actor cuts, violet 5 inner-voice stills with a push-in, grey 9 b-roll shots, orange 1 reaction insert, pink 1 preview, pale grey 3 end cards. The axis runs 0 to 60 seconds.">
+  <rect x="0" y="0" width="900" height="250" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">The skeleton of one episode — 57 cuts coloured by kind on three timeline rows</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Axis 0 to 60 s · green lip sync 38 · violet inner voice 5 · grey b-roll 9 · orange insert 1 · pink preview 1 · pale end card 3</text>
+  <text x="24" y="118" font-size="12" font-weight="700" fill="#0f172a">EP.01</text>
+  <text x="24" y="133" font-size="10.5" fill="#64748b">53.17 s</text>
+  <rect x="70.0" y="100" width="16.1" height="28" rx="3" fill="#64748b"/>
+  <rect x="87.3" y="100" width="35.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="123.6" y="100" width="46.9" height="28" rx="3" fill="#0f766e"/>
+  <rect x="171.7" y="100" width="33.9" height="28" rx="3" fill="#0f766e"/>
+  <rect x="206.8" y="100" width="59.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="267.5" y="100" width="28.1" height="28" rx="3" fill="#64748b"/>
+  <rect x="296.8" y="100" width="52.0" height="28" rx="3" fill="#0f766e"/>
+  <rect x="350.0" y="100" width="23.9" height="28" rx="3" fill="#0f766e"/>
+  <rect x="375.1" y="100" width="19.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="395.7" y="100" width="30.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="427.1" y="100" width="29.5" height="28" rx="3" fill="#64748b"/>
+  <rect x="457.7" y="100" width="35.2" height="28" rx="3" fill="#0f766e"/>
+  <rect x="494.1" y="100" width="80.7" height="28" rx="3" fill="#7c3aed"/>
+  <rect x="576.0" y="100" width="22.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="599.3" y="100" width="18.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="618.7" y="100" width="38.0" height="28" rx="3" fill="#0f766e"/>
+  <rect x="657.9" y="100" width="59.3" height="28" rx="3" fill="#7c3aed"/>
+  <rect x="718.4" y="100" width="38.0" height="28" rx="3" fill="#0f766e"/>
+  <rect x="757.6" y="100" width="20.1" height="28" rx="3" fill="#cbd5e1"/>
+  <text x="24" y="164" font-size="12" font-weight="700" fill="#0f172a">EP.02</text>
+  <text x="24" y="179" font-size="10.5" fill="#64748b">57.99 s</text>
+  <rect x="70.0" y="146" width="17.5" height="28" rx="3" fill="#64748b"/>
+  <rect x="88.7" y="146" width="31.2" height="28" rx="3" fill="#0f766e"/>
+  <rect x="121.1" y="146" width="19.3" height="28" rx="3" fill="#0f766e"/>
+  <rect x="141.6" y="146" width="52.3" height="28" rx="3" fill="#0f766e"/>
+  <rect x="195.1" y="146" width="54.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="250.8" y="146" width="79.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="331.5" y="146" width="33.5" height="28" rx="3" fill="#64748b"/>
+  <rect x="366.1" y="146" width="20.3" height="28" rx="3" fill="#0f766e"/>
+  <rect x="387.6" y="146" width="34.3" height="28" rx="3" fill="#0f766e"/>
+  <rect x="423.1" y="146" width="55.7" height="28" rx="3" fill="#7c3aed"/>
+  <rect x="480.0" y="146" width="25.9" height="28" rx="3" fill="#0f766e"/>
+  <rect x="507.1" y="146" width="27.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="535.3" y="146" width="17.5" height="28" rx="3" fill="#64748b"/>
+  <rect x="554.0" y="146" width="38.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="593.7" y="146" width="62.4" height="28" rx="3" fill="#0f766e"/>
+  <rect x="657.3" y="146" width="52.4" height="28" rx="3" fill="#7c3aed"/>
+  <rect x="710.9" y="146" width="46.8" height="28" rx="3" fill="#0f766e"/>
+  <rect x="758.9" y="146" width="10.8" height="28" rx="3" fill="#0f766e"/>
+  <rect x="770.9" y="146" width="49.7" height="28" rx="3" fill="#0f766e"/>
+  <rect x="821.9" y="146" width="20.1" height="28" rx="3" fill="#cbd5e1"/>
+  <text x="24" y="210" font-size="12" font-weight="700" fill="#0f172a">EP.03</text>
+  <text x="24" y="225" font-size="10.5" fill="#64748b">56.47 s</text>
+  <rect x="70.0" y="192" width="16.1" height="28" rx="3" fill="#64748b"/>
+  <rect x="87.3" y="192" width="55.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="143.6" y="192" width="46.7" height="28" rx="3" fill="#0f766e"/>
+  <rect x="191.5" y="192" width="39.7" height="28" rx="3" fill="#0f766e"/>
+  <rect x="232.4" y="192" width="60.7" height="28" rx="3" fill="#7c3aed"/>
+  <rect x="294.3" y="192" width="70.4" height="28" rx="3" fill="#0f766e"/>
+  <rect x="365.9" y="192" width="17.5" height="28" rx="3" fill="#64748b"/>
+  <rect x="384.5" y="192" width="46.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="432.3" y="192" width="56.5" height="28" rx="3" fill="#0f766e"/>
+  <rect x="490.0" y="192" width="12.1" height="28" rx="3" fill="#b45309"/>
+  <rect x="503.3" y="192" width="34.0" height="28" rx="3" fill="#0f766e"/>
+  <rect x="538.5" y="192" width="29.7" height="28" rx="3" fill="#0f766e"/>
+  <rect x="569.5" y="192" width="56.0" height="28" rx="3" fill="#0f766e"/>
+  <rect x="626.7" y="192" width="23.1" height="28" rx="3" fill="#0f766e"/>
+  <rect x="650.9" y="192" width="22.8" height="28" rx="3" fill="#64748b"/>
+  <rect x="674.9" y="192" width="43.9" height="28" rx="3" fill="#0f766e"/>
+  <rect x="720.0" y="192" width="69.7" height="28" rx="3" fill="#be185d"/>
+  <rect x="790.9" y="192" width="30.8" height="28" rx="3" fill="#cbd5e1"/>
+  <text x="70" y="242" font-size="10.5" fill="#64748b">0 s</text>
+  <text x="842" y="242" font-size="10.5" fill="#64748b">60 s</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. How the 57 cuts sit on the timeline. Each episode has 19 or 20 cuts averaging 2.8 to 3.1 seconds. The violet inner-voice cuts carry a voice over a still of an actor with closed lips.</figcaption></figure>
+
+<h2 id="only-38-cuts-move-a-mouth-and-five-lines-keep-it-shut-on-purpose"><span class="num">02</span>Only 38 cuts move a mouth, and five lines keep it shut on purpose</h2>
+<p>The Korean dialogue is 44 lines from Fish Audio&rsquo;s <code>s3-pro-free</code> model. Each speaker has one fixed voice: Hayoon for the lead, a Korean male voice for the husband, ryoshu for the team leader, an older woman voice for the chairwoman, and Mikyeong for the woman in the preview. The free model rejects <code>prosody.speed</code>, so pace and breath come from punctuation and ellipses.</p>
+<p>Lip sync runs through Vidu S3 Offline Avatar in audio mode. Send one character reference image and the line&rsquo;s mp3 together and it returns a clip with the mouth matched to the audio. Thirty-eight clips, 141 seconds, 141 credits at one credit per second. The output is 1080×1918 at <span class="nw">24 fps</span>, two pixels short of <span class="nw">9:16</span>, so the assembly normalises it to 1080×1920 at <span class="nw">30 fps</span>.</p>
+<p>The 5 inner-voice lines get no avatar clip. A still of the actor with closed lips takes a <code>zoompan</code> push-in and a voice with reverb. The rule of the series is that the husband&rsquo;s thoughts are heard while his mouth stays shut, and the still carries that rule directly.</p>
+<p>The b-roll comes from Vidu Q2-pro-fast image-to-video, 10 clips. Three seconds cost 24 credits, four seconds 28, five seconds 32, so 1 clip at 3 s, 7 at 4 s and 2 at 5 s total 284 credits. Vidu credits fell from 4,232 to 3,795, 437 spent against a cap of 600. Higgsfield calls: zero.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Spend</th>
+<th>Detail</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening balance (<span class="nw">07:20</span> KST)</td>
+<td><code>/ent/v2/credits</code></td>
+<td style="text-align: right;">4,232</td>
+</tr>
+<tr>
+<td>Pipeline test</td>
+<td>1 S3 avatar clip at 1080p, 5 s</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>S3 Offline Avatar</td>
+<td>38 clips, 141 s</td>
+<td style="text-align: right;">141</td>
+</tr>
+<tr>
+<td>Q2-pro-fast i2v</td>
+<td>10 clips (1×3 s, 7×4 s, 2×5 s)</td>
+<td style="text-align: right;">284</td>
+</tr>
+<tr>
+<td>Lost to a batch timeout</td>
+<td>about 2 clips never retrieved</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>4,232 to 3,795</td>
+<td style="text-align: right;">437 / 600</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: the seven-step vertical short-drama pipeline. Step 1, a four-beat script of 3 episodes and 57 cuts. Step 2, Fish Audio Korean TTS with 44 lines. Step 3, Vidu S3 avatar 38 clips for 141 credits and Q2 i2v 10 clips for 284 credits. Step 4, FFmpeg assembly at 1080 by 1920 and 30 fps. Step 5, loudness with two-pass loudnorm and a limiter. Step 6, QC with ffprobe, ebur128, blackdetect, freezedetect and Whisper. Step 7, the dramafast platform, episodes 1 to 3 free and episode 4 locked.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">How one episode gets made — seven pipeline steps with their numbers</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-26 · 07:20 to 08:38 KST · Vidu credits 437 of 600 · Higgsfield 0 calls</text>
+  <rect x="24" y="68" width="198" height="116" rx="9" fill="#ffffff" stroke="#0f766e"/>
+  <text x="36" y="90" font-size="12" font-weight="700" fill="#0f766e">1 · Four-beat script</text>
+  <text x="36" y="110" font-size="11" fill="#0f172a">3 episodes · 57 cuts · 44 lines</text>
+  <text x="36" y="128" font-size="11" fill="#334155">hook, pressure, twist, cut</text>
+  <text x="36" y="146" font-size="11" fill="#334155">EP.04 preview and end card</text>
+  <text x="36" y="168" font-size="10.5" fill="#64748b">SCRIPT_EP01_03.md</text>
+  <rect x="242" y="68" width="198" height="116" rx="9" fill="#ffffff" stroke="#0f766e"/>
+  <text x="254" y="90" font-size="12" font-weight="700" fill="#0f766e">2 · Fish TTS</text>
+  <text x="254" y="110" font-size="11" fill="#0f172a">s3-pro-free · 44 lines</text>
+  <text x="254" y="128" font-size="11" fill="#334155">5 voices held fixed</text>
+  <text x="254" y="146" font-size="11" fill="#334155">breath by punctuation</text>
+  <text x="254" y="168" font-size="10.5" fill="#64748b">mp3 192k · free tier</text>
+  <rect x="460" y="68" width="198" height="116" rx="9" fill="#ffffff" stroke="#0f766e"/>
+  <text x="472" y="90" font-size="12" font-weight="700" fill="#0f766e">3 · Vidu</text>
+  <text x="472" y="110" font-size="11" fill="#0f172a">S3 avatar 38 clips · 141 s</text>
+  <text x="472" y="128" font-size="11" fill="#0f172a">Q2-fast i2v 10 clips</text>
+  <text x="472" y="146" font-size="11" fill="#334155">141 + 284 credits</text>
+  <text x="472" y="168" font-size="10.5" fill="#64748b">1080×1918 to 1080×1920</text>
+  <rect x="678" y="68" width="198" height="116" rx="9" fill="#ffffff" stroke="#0f766e"/>
+  <text x="690" y="90" font-size="12" font-weight="700" fill="#0f766e">4 · FFmpeg assembly</text>
+  <text x="690" y="110" font-size="11" fill="#0f172a">1080×1920 · 30 fps</text>
+  <text x="690" y="128" font-size="11" fill="#334155">ASS subtitles at 70% height</text>
+  <text x="690" y="146" font-size="11" fill="#334155">BGM ducking −14 dB</text>
+  <text x="690" y="168" font-size="10.5" fill="#64748b">H.264 High · AAC 48k</text>
+  <rect x="24" y="204" width="272" height="108" rx="9" fill="#ffffff" stroke="#b45309"/>
+  <text x="36" y="226" font-size="12" font-weight="700" fill="#b45309">5 · Loudness</text>
+  <text x="36" y="246" font-size="11" fill="#0f172a">×0.70 headroom → loudnorm 2-pass</text>
+  <text x="36" y="264" font-size="11" fill="#0f172a">→ alimiter 0.75 → AAC 256k</text>
+  <text x="36" y="282" font-size="11" fill="#334155">master −15.6 LUFS · TP ≤ −1.0</text>
+  <text x="36" y="300" font-size="10.5" fill="#64748b">web 128k · alimiter 0.68</text>
+  <rect x="314" y="204" width="272" height="108" rx="9" fill="#ffffff" stroke="#b45309"/>
+  <text x="326" y="226" font-size="12" font-weight="700" fill="#b45309">6 · QC re-measured</text>
+  <text x="326" y="246" font-size="11" fill="#0f172a">ffprobe · ebur128 · black/freeze</text>
+  <text x="326" y="264" font-size="11" fill="#0f172a">faster-whisper small check</text>
+  <text x="326" y="282" font-size="11" fill="#334155">subtitles 44/44 · black 0 · freeze 0</text>
+  <text x="326" y="300" font-size="10.5" fill="#64748b">08:28 first · 08:46 identical</text>
+  <rect x="604" y="204" width="272" height="108" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="616" y="226" font-size="12" font-weight="700" fill="#334155">7 · dramafast platform</text>
+  <text x="616" y="246" font-size="11" fill="#0f172a">Next.js 16 · Supabase · Polar</text>
+  <text x="616" y="264" font-size="11" fill="#0f172a">EP 1 to 3 free · EP 4 locked</text>
+  <text x="616" y="282" font-size="11" fill="#334155">Vitest 42/42 · 0 real payments</text>
+  <text x="616" y="300" font-size="10.5" fill="#64748b">live at dramafast.vercel.app</text>
+  <text x="24" y="340" font-size="11" fill="#64748b">Source: deliverables/short-drama-pilot/PLAN.md · QC_REPORT.md · work/qc_report.json · dramafast/BOOK_ARCHIVE_PLATFORM.md</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The seven pipeline steps. Step 3 (Vidu) and steps 5 to 6 carry the numbers this post re-measured.</figcaption></figure>
+
+<h2 id="a-subtitle-arriving-01-seconds-before-the-voice-is-normal"><span class="num">03</span>A subtitle arriving 0.1 seconds before the voice is normal</h2>
+<p>Subtitles are ASS events. The typeface is Noto Sans KR 700 at <span class="nw">64 px</span>, white with a <span class="nw">5 px</span> black outline and a <span class="nw">2 px</span> shadow, bottom-aligned with <code>MarginV 545</code>, which puts the centre of the caption at y≈1343, <span class="nw">70.0%</span> of the 1920-pixel frame height. Inner-voice lines sit in double angle quotes as violet italic at <span class="nw">62 px</span>. Lines longer than <span class="nw">975 px</span> shrink to 46 to <span class="nw">64 px</span>, break into two balanced lines at a comma, and lock the break with the <code>WrapStyle 2</code> setting.</p>
+<p>Caption timing comes from the dialogue audio. A voice activity threshold at −35 dB finds the spoken span in the Fish Audio file, and each caption starts 0.05 s before the speech onset and ends 0.20 s after the speech end. The caption needs to lead the voice slightly so the eye can follow, and the 44 caption events map one to one onto the spoken lines.</p>
+<p>To check the timing we let the audio speak again. The finished master is decoded to 16 kHz mono and fed to faster-whisper 1.2.1 <code>small</code> with word timestamps. Words whose midpoint falls inside the caption window ±0.12 s are collected and compared with the caption text after stripping punctuation and spaces, keeping only letters and digits, with SequenceMatcher as the similarity score.</p>
+<div class="code"><div class="code__bar"><span class="fname">work/qc_episodes.py-- (comparison core)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>inw = [w for w in words if (w[0] + w[1]) / 2 &gt;= t0 - 0.12 and (w[0] + w[1]) / 2 &lt;= t1 + 0.12]
+sim = SequenceMatcher(None, norm(caption), norm(&quot;&quot;.join(w[2] for w in inw))).ratio()
+# pass when sim &gt;= 0.70 · 44 of 44 captions passed
+</code></pre></div>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Episode</th>
+<th style="text-align: right;">Subtitles</th>
+<th style="text-align: right;">Match (≥0.70)</th>
+<th style="text-align: right;">Similarity mean</th>
+<th style="text-align: right;">Similarity min</th>
+<th style="text-align: right;">First-word offset mean</th>
+<th style="text-align: right;">Max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP.01</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15/15</td>
+<td style="text-align: right;">0.949</td>
+<td style="text-align: right;">0.750</td>
+<td style="text-align: right;">0.099 s</td>
+<td style="text-align: right;">0.39 s</td>
+</tr>
+<tr>
+<td>EP.02</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">0.936</td>
+<td style="text-align: right;">0.750</td>
+<td style="text-align: right;">0.252 s</td>
+<td style="text-align: right;">0.55 s</td>
+</tr>
+<tr>
+<td>EP.03</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13/13</td>
+<td style="text-align: right;">0.961</td>
+<td style="text-align: right;">0.857</td>
+<td style="text-align: right;">0.333 s</td>
+<td style="text-align: right;">0.63 s</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">44/44</td>
+<td style="text-align: right;">0.949</td>
+<td style="text-align: right;">0.750</td>
+<td style="text-align: right;">0.228 s</td>
+<td style="text-align: right;">0.63 s</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>All 44 clear 0.70 and the mean similarity runs from 0.936 to 0.961. A positive first-word offset means Whisper caught the first word after the caption had already started, so the caption leads the voice by 0.10 to 0.33 seconds on average. The three lowest scores at 0.75 are two inner-voice lines, where reverb makes the speech recogniser hear the wrong syllable, and one lobby line in Episode 2 where the recogniser dropped its first word.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/drama-subsync-en-1226.png" alt="Terminal capture: Whisper subtitle sync re-run on 2026-12-26. faster-whisper 1.2.1 small, word timestamps, window ±0.12 s. EP01: 15 subtitles, 15/15 matched, similarity mean 0.949 min 0.750, first-word offset mean 0.099 s max 0.39 s. EP02: 16 subtitles, 16/16, 0.936 and 0.750, 0.252 s mean and 0.55 s max. EP03: 13 subtitles, 13/13, 0.961 and 0.857, 0.333 s mean and 0.63 s max. Total 44 subtitles, 44/44, mean similarity 0.936 to 0.961. Caption start is speech onset minus 0.05 s, caption end is speech end plus 0.20 s." width="820" height="320" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The subtitle sync check re-run at <span class="nw">08:46</span>. All 44 captions clear the threshold, and the first word lands after the caption starts.</figcaption></figure>
+
+<h2 id="the-sound-was-matched-to-156-lufs-twice"><span class="num">04</span>The sound was matched to −15.6 LUFS twice</h2>
+<p>The mix joins three tracks: dialogue, effects and music. Dialogue takes a per-speaker gain: 0 dB for the lead, +3 for the husband, −2.5 for the team leader, −0.5 for the chairwoman and 0 for the preview, after which the whole voice track is normalised to −18 dBFS RMS. Inner-voice lines pass through <code>lowpass 6.2k</code> and <code>aecho</code> for reverb, with a ringing effect at the start. The effects are numpy-synthesised: an opening boom, a whoosh, a tick and the ringing. Three music tracks are faded in and out per segment and ducked by −14 dB against the voice envelope, with a <span class="nw">60 ms</span> attack and a <span class="nw">420 ms</span> release.</p>
+<p>The master chain runs as follows. The mix gets ×0.70 headroom, then loudnorm 2-pass at I=−15.6, TP=−1.5, LRA=11, then <code>alimiter(0.75)</code>, then AAC 256k. The lightweight web copy uses AAC 128k and a tighter <code>alimiter(0.68)</code> limiter.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Episode</th>
+<th style="text-align: right;">Master LUFS</th>
+<th style="text-align: right;">TP dBFS</th>
+<th style="text-align: right;">LRA</th>
+<th style="text-align: right;">Web LUFS</th>
+<th style="text-align: right;">Web TP</th>
+<th style="text-align: right;">Web size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP.01</td>
+<td style="text-align: right;">−15.7</td>
+<td style="text-align: right;">−2.1</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">−15.8</td>
+<td style="text-align: right;">−1.9</td>
+<td style="text-align: right;"><span class="nw">13.17 MB</span></td>
+</tr>
+<tr>
+<td>EP.02</td>
+<td style="text-align: right;">−15.6</td>
+<td style="text-align: right;">−1.7</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">−15.7</td>
+<td style="text-align: right;">−1.7</td>
+<td style="text-align: right;"><span class="nw">14.27 MB</span></td>
+</tr>
+<tr>
+<td>EP.03</td>
+<td style="text-align: right;">−15.6</td>
+<td style="text-align: right;">−1.4</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">−15.7</td>
+<td style="text-align: right;">−1.7</td>
+<td style="text-align: right;"><span class="nw">13.90 MB</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>On the first pass the true peak after loudnorm rose to −0.3 dBFS and clipped. The summed peak of dialogue, effects and music at the same instant went past 0 dBFS. The ×0.70 headroom and the limiter brought the master true peak down to −2.1, −1.7 and −1.4 dBFS. The web copy gained about 1 dB again in the AAC 128k re-encode, so its limiter sits tighter at 0.68.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-26/drama-qc-en-1226.png" alt="Table capture: QC re-run of the vertical short drama, episodes 1 to 3, 2026-12-26 08:46 KST. Master 1080×1920 at 30 fps, lengths 53.20, 57.99 and 56.47 s, sizes 71.94, 49.35 and 55.88 MB. Master loudness −15.7, −15.6, −15.6 LUFS; true peak −2.1, −1.7, −1.4; LRA 5.6, 5.8, 5.5. Web copies 13.17, 14.27, 13.90 MB at −15.8, −15.7, −15.7 LUFS. black 0, freeze 0. Subtitle ASR match 15/15, 16/16, 13/13; similarity 0.949, 0.936, 0.961; first-word offset 0.099, 0.252, 0.333 s." width="820" height="560" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. The QC table re-measured at <span class="nw">08:46</span>. Every cell matched the <span class="nw">08:28</span> original.</figcaption></figure>
+
+<h2 id="even-stills-move-every-frame"><span class="num">05</span>Even stills move every frame</h2>
+<p>Empty and frozen frames are hard to catch by eye, so <code>blackdetect</code> and <code>freezedetect</code> measure them. blackdetect reports black lasting more than 0.3 s; freezedetect reports a span longer than 1.2 s where the pixels barely change. All three episodes return zero on both.</p>
+<p>The still cuts stay at zero because of <code>zoompan</code>. Inner-voice stills, the reaction insert and the end cards each get a slow push from 1.00 to 1.06 or 1.10, so the pixels change every frame. The end card moves from 1.00 to 1.035. Every cut carries dialogue, effects or music together with that motion.</p>
+<h2 id="eleven-things-broke-each-written-down-as-a-number"><span class="num">06</span>Eleven things broke, each written down as a number</h2>
+<p>The pipeline did not pass on the first try. Writing down each failure with its cause saves the next round from fixing the same spot twice. These are the 11 failures that actually occurred in this pilot.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TTS &ldquo;I&rsquo;m divorcing you&rdquo; heard as a mangled first syllable</td>
+<td>the same voice smears certain consonants</td>
+<td>regenerate with different punctuation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&ldquo;unemployed&rdquo; and &ldquo;can never come&rdquo; heard wrong</td>
+<td>liaison smears the syllables</td>
+<td>split with an ellipsis and regenerate (4.73 to 6.09 s)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fish returns 400 on <code>prosody.speed</code></td>
+<td>the free model does not support speed</td>
+<td>drop speed, shape breath with punctuation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vidu S3 <code>InternalServiceFailure</code> on one clip</td>
+<td>the audio was 0.68 s, too short</td>
+<td>pad with silence to 2.28 s and retry, success for 3 credits (no refund for the failed call)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Avatar output is 1080×1918</td>
+<td><span class="nw">9:16</span> output loses 2 pixels</td>
+<td>normalise to 1080×1920 in the assembly</td>
+</tr>
+<tr>
+<td>6</td>
+<td>BGM at −91 dB in the Episode 1 b-roll</td>
+<td>wrong filter_complex input index</td>
+<td>fix the index and replace sidechain with numpy envelope ducking</td>
+</tr>
+<tr>
+<td>7</td>
+<td>True peak −0.3 dBFS after loudnorm, clipping</td>
+<td>summed peak above 0 dBFS</td>
+<td>×0.70 headroom plus <code>alimiter 0.75</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Web true peak −0.5 dBFS</td>
+<td>AAC 128k overshoot</td>
+<td><code>alimiter 0.68</code> on the web encode</td>
+</tr>
+<tr>
+<td>9</td>
+<td>faster-whisper PyAV TypeError</td>
+<td>PyAV version mismatch</td>
+<td>decode to 16 kHz WAV with ffmpeg and feed a numpy array</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Avatar clips lost to a shell timeout</td>
+<td>results never retrieved after submit</td>
+<td>resumable batch resubmitted; about 7 credits recorded as lost</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Two subtitle lines overlap</td>
+<td>29 to 36 character lines do not fit at <span class="nw">1080 px</span></td>
+<td>auto-shrink to 46 to <span class="nw">64 px</span> and break at a comma</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="we-measured-picture-sound-and-subtitles-with-different-tools-then-measured-again"><span class="num">07</span>We measured picture, sound and subtitles with different tools, then measured again</h2>
+<p>Today&rsquo;s QC uses five tools. ffprobe reads resolution, frame rate, codecs, length and size; <code>ebur128=peak=true</code> reads LUFS, LRA and true peak; blackdetect and freezedetect find empty and frozen spans; faster-whisper checks subtitle sync. The first run at <span class="nw">08:28</span> left <code>work/qc_report.json</code>, and a re-run at <span class="nw">08:46</span> with the same script matched every cell of the original.</p>
+<p>What these checks do not prove belongs in the same paragraph. The 44 of 44 is a comparison against an automatic speech recogniser, not a human transcript. The thresholds, similarity 0.70, the ±0.12 s window and the 1.2 s freeze length, are values we chose. The naturalness of the lip sync, the quality of the acting and the emotion in the voices are not measured by any of these numbers. No human listening test has been run yet.</p>
+<p>Episodes 1 to 3 are the free pilot and Episode 4 onward is locked. The last 6 seconds of Episode 3 carry the Episode 4 preview, and the end card reads &ldquo;Episode 4 onward: coins or VIP&rdquo;. The place that will serve those screens is <code>dramafast</code>, built on the ShipFast stack (Next.js 16, Supabase, Polar). Eight tables with a <code>drama_</code> prefix sit inside the shared Supabase project with row-level security on, and the app passes Vitest 42 of 42, <code>tsc</code>, <code>eslint</code> and <code>next build</code>. Real payments: 0. The three episodes are not uploaded to the platform yet and wait for a review.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition: https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html</li>
+<li>dramafast (live) — https://dramafast.vercel.app</li>
+<li>Faster-Whisper word timestamps — https://github.com/SYSTRAN/faster-whisper</li>
+<li>FFmpeg filters — ebur128, blackdetect, freezedetect — https://ffmpeg.org/ffmpeg-filters.html</li>
+<li>Earlier post — After 74 Release Gates, Trusting an Agent Came Down to Writing a Failure List: https://changgi.archives.ai.kr/blog/en/posts/agent-retro-failure-list.html</li>
+<li>Earlier post — When Screen Sharing Failed 44 Minutes Into a Live Class of 50 Civil Servants: https://changgi.archives.ai.kr/blog/en/posts/fiu-offline-portal-fallback.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#we-counted-all-57-cuts-by-who-speaks-and-who-is-background">We counted all 57 cuts by who speaks and who is background</a></li><li><a href="#only-38-cuts-move-a-mouth-and-five-lines-keep-it-shut-on-purpose">Only 38 cuts move a mouth, and five lines keep it shut on purpose</a></li><li><a href="#a-subtitle-arriving-01-seconds-before-the-voice-is-normal">A subtitle arriving 0.1 seconds before the voice is normal</a></li><li><a href="#the-sound-was-matched-to-156-lufs-twice">The sound was matched to −15.6 LUFS twice</a></li><li><a href="#even-stills-move-every-frame">Even stills move every frame</a></li><li><a href="#eleven-things-broke-each-written-down-as-a-number">Eleven things broke, each written down as a number</a></li><li><a href="#we-measured-picture-sound-and-subtitles-with-different-tools-then-measured-again">We measured picture, sound and subtitles with different tools, then measured again</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html&text=How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Industrial Research Officer, National Archives of Korea · Archives × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/nextsast-three-way-core.html"><span>Previous</span><b>Is a Rust and Rattle Rewrite Really 25× Faster? — 1,015 Identical Findings Across Three Languages</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
