@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "site": "https://changgi.archives.ai.kr",
   "page": "report.html",
   "title": {
@@ -15,6 +15,430 @@
     "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
   },
   "days": [
+    {
+      "date": "2026-12-26",
+      "md": "12.26",
+      "short": {
+        "ko": "토",
+        "en": "Sat"
+      },
+      "weekday": {
+        "ko": "토요일",
+        "en": "Saturday"
+      },
+      "summary": {
+        "ko": "쉽패스트 제품군 개통·라이브 4종(도메인 shipfast.archives.ai.kr) · 성탄 EP15~EP24 · AiM 602곡·MV 56~70호·Tunee · 100일 도전 Day 3 · KDP 페이퍼백 B0HXDZR63C · 포트폴리오 238점·경기도 평가위원·톤28 · 기술글 4면·호롱이 101→113단계",
+        "en": "ShipFast family and 4 live products (shipfast.archives.ai.kr live) · Christmas EP15–EP24 · AiM 602 tracks, MVs 56–70, Tunee · 100-day Day 3 · KDP paperback B0HXDZR63C · portfolio 238 entries, Gyeonggi panel, Tone28 · 4 blog pages, Horongi 101→113"
+      },
+      "items": [
+        {
+          "slug": "shipfast-family",
+          "area": {
+            "ko": "개발·SaaS",
+            "en": "Engineering & SaaS"
+          },
+          "title": {
+            "ko": "쉽패스트 제품군 — shipfast.archives.ai.kr 개통 · DramaFast·ClubFast·MusicFast 라이브 · BookFast 로컬 완결",
+            "en": "ShipFast family — shipfast.archives.ai.kr live, DramaFast, ClubFast and MusicFast launched, BookFast built locally"
+          },
+          "desc": {
+            "ko": "쉽패스트 도메인 shipfast.archives.ai.kr을 Cloudflare CNAME과 Let's Encrypt SSL로 연결해 매직링크·Google OAuth 로그인을 실측했습니다. 같은 ShipFast 스택으로 숏드라마 DramaFast, 동행클럽형 ClubFast, 음원 스트리밍 MusicFast를 잇달아 라이브 배포했고, DramaFast는 2탄 본편과 신작 3탄 1~3화로 확장했습니다. 저서 12종 20판을 묶은 전자책 스토어 BookFast는 로컬 완결까지 마쳤습니다(라이브 배포는 브라우저 터널 장애로 보류).",
+            "en": "The ShipFast domain shipfast.archives.ai.kr was connected with a Cloudflare CNAME and Let's Encrypt SSL, and magic-link and Google OAuth sign-in were verified to /dashboard. On the same ShipFast stack, the short-drama site DramaFast, the club site ClubFast and the music-streaming site MusicFast went live one after another, and DramaFast was expanded with a season-2 main story and season-3 episodes 1–3. BookFast, an e-book store of 12 titles in 20 editions, reached local completion (live deploy held pending browser tunnel recovery)."
+          },
+          "figure": {
+            "ko": "라이브 4종 · 도메인 개통",
+            "en": "4 live products · domain live"
+          },
+          "metrics": [
+            {
+              "ko": "shipfast.archives.ai.kr 개통 — Cloudflare CNAME·Let's Encrypt SSL·매직링크·Google OAuth /dashboard 실측 (커밋 636da52)",
+              "en": "shipfast.archives.ai.kr live — Cloudflare CNAME, Let's Encrypt SSL, magic-link and Google OAuth to /dashboard (commit 636da52)"
+            },
+            {
+              "ko": "DramaFast·ClubFast·MusicFast 라이브 200 — Vitest 43/43·E2E 22/22·33/33, Polar 결제 연결(실결제 0원)",
+              "en": "DramaFast, ClubFast and MusicFast live with 200 — Vitest 43/43, E2E 22/22, 33/33; Polar checkout wired (no real charge)"
+            },
+            {
+              "ko": "DramaFast 2탄·3탄 확장 — 2탄 EP.04~06 본편·3탄 《간호조무사라던 며느리…》 1~3화 (커밋 ced3df1, Vidu 622크레딧)",
+              "en": "DramaFast season 2 and 3 expanded — season 2 EPs 04–06 and season 3 EPs 01–03 (commit ced3df1, 622 Vidu credits)"
+            },
+            {
+              "ko": "BookFast 로컬 완결 — 저서 12종 20판 2,038쪽 EPUB/PDF·epubcheck 20/20·Vitest 40/40 (라이브 배포는 터널 복구 후)",
+              "en": "BookFast completed locally — 12 titles, 20 editions, 2,038 pp. EPUB/PDF, epubcheck 20/20, Vitest 40/40 (live deploy awaits tunnel recovery)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "ShipFast",
+                "en": "ShipFast"
+              },
+              "url": "https://shipfast.archives.ai.kr"
+            },
+            {
+              "label": {
+                "ko": "DramaFast",
+                "en": "DramaFast"
+              },
+              "url": "https://dramafast.vercel.app"
+            },
+            {
+              "label": {
+                "ko": "ClubFast",
+                "en": "ClubFast"
+              },
+              "url": "https://clubfast.vercel.app"
+            },
+            {
+              "label": {
+                "ko": "MusicFast",
+                "en": "MusicFast"
+              },
+              "url": "https://musicfast.archives.ai.kr"
+            }
+          ]
+        },
+        {
+          "slug": "christmas-ep15-24",
+          "area": {
+            "ko": "영상·음악",
+            "en": "Video & music"
+          },
+          "title": {
+            "ko": "크리스마스 시리즈 EP15~EP24 — 3시간마다 10회차 제작·게시, YouTube Shorts EP14~17 공개",
+            "en": "Christmas series EP15–EP24 — ten episodes every three hours, YouTube Shorts EP14–17 released"
+          },
+          "desc": {
+            "ko": "3시간 간격으로 EP15 「평강의 왕, 영존하시는 아버지」(사 9:6)부터 EP24 「세상의 참 빛, 영접하는 자의 권세」(요 1:9,12)까지 10회차를 제작해 IG·FB·Threads·LinkedIn·AiM 채널에 게시했습니다. YouTube 일일 한도가 풀려 미게시였던 EP14~EP17 Shorts 4편이 모두 공개됐고, 사용자 지시에 따라 AiM 자유게시판 홍보는 중단했습니다.",
+            "en": "Ten episodes went out every three hours, from EP15 “Prince of Peace, Everlasting Father” (Isa 9:6) to EP24 “The True Light” (John 1:9,12), posted to Instagram, Facebook, Threads, LinkedIn and AiM. YouTube's daily upload limit lifted and all four pending Shorts, EP14–EP17, went public; following the user's direction, AiM freeboard promotion stopped."
+          },
+          "figure": {
+            "ko": "EP15~EP24 · 10회차 · Shorts EP14~17",
+            "en": "EP15–24 · 10 episodes · Shorts EP14–17"
+          },
+          "metrics": [
+            {
+              "ko": "EP15 「평강의 왕, 영존하시는 아버지」(사 9:6) ~ EP24 「세상의 참 빛, 영접하는 자의 권세」(요 1:9,12) 10회차 — 3시간마다 제작·게시",
+              "en": "EP15 “Prince of Peace, Everlasting Father” (Isa 9:6) to EP24 “The True Light” (John 1:9,12) — ten episodes produced and posted every three hours"
+            },
+            {
+              "ko": "YouTube Shorts EP14~17 공개 — exaNPjDVy5M·IGY5WA2eqrw·MSotUciRGDg·2I-M17zDzJg",
+              "en": "YouTube Shorts EP14–17 released — exaNPjDVy5M, IGY5WA2eqrw, MSotUciRGDg, 2I-M17zDzJg"
+            },
+            {
+              "ko": "AiM 자유게시판 홍보 중단 — 12-27 예약 2건 삭제, 혼합 예약 4건은 YouTube Shorts 전용으로 변경",
+              "en": "AiM freeboard promotion stopped — 2 scheduled 27 Dec posts removed, 4 mixed posts trimmed to YouTube Shorts only"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "YouTube Shorts EP15",
+                "en": "YouTube Shorts EP15"
+              },
+              "url": "https://www.youtube.com/shorts/IGY5WA2eqrw"
+            },
+            {
+              "label": {
+                "ko": "YouTube Shorts EP17",
+                "en": "YouTube Shorts EP17"
+              },
+              "url": "https://www.youtube.com/shorts/2I-M17zDzJg"
+            }
+          ]
+        },
+        {
+          "slug": "aim-vol05-mv",
+          "area": {
+            "ko": "음악·영상",
+            "en": "Music & video"
+          },
+          "title": {
+            "ko": "AiM Vol.05 602곡 돌파 · MV 56~70호 15편 · Tunee MCP 250크레딧 테스트",
+            "en": "AiM Vol.05 passes 602 tracks · MVs 56–70 (15 videos) · Tunee MCP 250-credit test"
+          },
+          "desc": {
+            "ko": "AiM Vol.05 업로드를 1차(0401~0405)부터 14차(0466~0470)까지 이어 스튜디오 공개곡 602곡을 달성했습니다(532→602곡, 가사 안 맞춤 0). MV는 56~60호·61~65호·66~70호 15편을 연속 제작해 전 채널에 홍보했고, tunee.ai 무료 250크레딧 중 20크레딧으로 Tunee MCP(14도구)를 실측해 《남겨 둔 불빛》 A/B 2곡과 비주얼라이저 릴스를 뽑았습니다.",
+            "en": "AiM Vol.05 uploads ran from batch 1 (0401–0405) to batch 14 (0466–0470), taking the studio to 602 public tracks (532→602, zero lyric-sync misses). MVs 56–60, 61–65 and 66–70 (15 videos) were produced in sequence and promoted across channels, and 20 of tunee.ai's free 250 credits went to testing Tunee MCP (14 tools), producing two A/B versions of “남겨 둔 불빛” and a visualizer reel."
+          },
+          "figure": {
+            "ko": "602곡 · MV 15편 · Tunee 20크레딧",
+            "en": "602 tracks · 15 MVs · 20 Tunee credits"
+          },
+          "metrics": [
+            {
+              "ko": "AiM Vol.05 1~14차 70곡 — 스튜디오 532 → 602곡 (가사 안 맞춤 0)",
+              "en": "AiM Vol.05 batches 1–14, 70 tracks — studio 532 → 602 (0 lyric-sync misses)"
+            },
+            {
+              "ko": "MV 56~70호 15편 제작·홍보 — 66~70호 Higgsfield 558.9→108.9크레딧",
+              "en": "MVs 56–70, 15 videos produced and promoted — 66–70 used 558.9→108.9 Higgsfield credits"
+            },
+            {
+              "ko": "Tunee MCP 14도구 실측 — 250크레딧 중 20 사용(잔여 230), 《남겨 둔 불빛》 A/B 2곡·비주얼라이저 15초 릴스",
+              "en": "Tunee MCP measured (14 tools) — 20 of 250 credits used (230 left), two A/B versions of “남겨 둔 불빛” and a 15 s visualizer reel"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "AiM 차트",
+                "en": "AiM Chart"
+              },
+              "url": "https://aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"
+            },
+            {
+              "label": {
+                "ko": "GitHub aim-mv-oy26",
+                "en": "GitHub aim-mv-oy26"
+              },
+              "url": "https://github.com/changgi/aim-mv-oy26"
+            }
+          ]
+        },
+        {
+          "slug": "100day-day3",
+          "area": {
+            "ko": "100일 도전",
+            "en": "100-day challenge"
+          },
+          "title": {
+            "ko": "100일 도전 Day 3 — 34.3초 릴스 제작·인스타 게시",
+            "en": "100-day challenge Day 3 — 34.3 s reel produced and posted to Instagram"
+          },
+          "desc": {
+            "ko": "Day 3 릴스를 34.3초(1080×1920·720×1280, −15.5 LUFS, black/freeze 0, 자막 16큐)로 만들어 19:21 KST 인스타그램 @changgi2021에 게시했습니다. 그날의 진척 — KDP 페이퍼백 B0HXDZR63C 판매 개시, 『한 곡당 90크레딧』 표지·내지 업그레이드, DramaFast·ClubFast 라이브, AiM 577곡·MV 56~70호, Tunee MCP 14도구, 성탄 EP14~23 — 을 담았습니다.",
+            "en": "The Day 3 reel (34.3 s, 1080×1920 and 720×1280, −15.5 LUFS, no black or frozen frames, 16 subtitle cues) went to Instagram @changgi2021 at 19:21 KST. It covered the day's progress: KDP paperback B0HXDZR63C on sale, the 《90 Credits a Song》 cover and interior upgrade, DramaFast and ClubFast live, 577 AiM tracks and MVs 56–70, Tunee MCP's 14 tools, and Christmas EP14–23."
+          },
+          "figure": {
+            "ko": "Day 3 · 34.3초 · 19:21 게시",
+            "en": "Day 3 · 34.3 s · posted 19:21"
+          },
+          "metrics": [
+            {
+              "ko": "Day 3 릴스 34.3초 — 1080×1920, −15.5 LUFS, 자막 16큐, 금지어 0건",
+              "en": "Day 3 reel, 34.3 s — 1080×1920, −15.5 LUFS, 16 subtitle cues, 0 banned expressions"
+            },
+            {
+              "ko": "인스타그램 @changgi2021 게시 19:21 KST — DhaIByHBsGN (AI 콘텐츠 배지)",
+              "en": "Posted to Instagram @changgi2021 at 19:21 KST — DhaIByHBsGN (AI content badge on)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "Instagram Day 3",
+                "en": "Instagram Day 3"
+              },
+              "url": "https://www.instagram.com/p/DhaIByHBsGN/"
+            }
+          ]
+        },
+        {
+          "slug": "books-kdp",
+          "area": {
+            "ko": "저술·출판",
+            "en": "Books & publishing"
+          },
+          "title": {
+            "ko": "KDP 《Measuring & Scaling AI Agents and MCP Servers》 페이퍼백 판매 개시 — 『한 곡당 90크레딧』 표지·내지 v2",
+            "en": "KDP paperback 《Measuring & Scaling AI Agents and MCP Servers》 live — 《90 Credits a Song》 cover and interior v2"
+          },
+          "desc": {
+            "ko": "《Measuring & Scaling AI Agents and MCP Servers》 페이퍼백이 KDP에 Live($12.99, ASIN B0HXDZR63C)로 아마존에서 판매를 시작했습니다. 부크크 전자책 742553은 심사요청이 계속돼 확인을 12-28로 이월했습니다. 『한 곡당 90크레딧, 뮤직비디오 25편』은 챗GPT 이미지로 표지를 새로 만들고 내지를 국문 A5 94쪽·영문 6×9 99쪽으로 올려 v2를 완성했습니다(KDP 등록 12-27 09:30 예약).",
+            "en": "The paperback of 《Measuring & Scaling AI Agents and MCP Servers》 went live on KDP at $12.99 (ASIN B0HXDZR63C) and is on sale on Amazon. The Bookkku e-book 742553 is still under review, so its check moved to 28 Dec. 《90 Credits a Song: 25 Signature Music Videos》 received a new cover and interior v2 — Korean A5 94 pp. and English 6×9 99 pp. — with KDP registration scheduled for 27 Dec 09:30."
+          },
+          "figure": {
+            "ko": "B0HXDZR63C · $12.99 Live · 내지 v2 94/99쪽",
+            "en": "B0HXDZR63C · $12.99 live · interior v2 94/99 pp."
+          },
+          "metrics": [
+            {
+              "ko": "KDP 페이퍼백 Live — ASIN B0HXDZR63C · $12.99 · 아마존 In Stock",
+              "en": "KDP paperback live — ASIN B0HXDZR63C · $12.99 · In Stock on Amazon"
+            },
+            {
+              "ko": "『한 곡당 90크레딧』 표지·내지 v2 — 국 A5 94쪽·영 6×9 99쪽, epubcheck 0/0/0/0, 도판 35종",
+              "en": "《90 Credits a Song》 cover and interior v2 — Korean A5 94 pp., English 6×9 99 pp., epubcheck 0/0/0/0, 35 plates"
+            },
+            {
+              "ko": "부크크 전자책 742553 심사요청 지속 → 확인 12-28 10:00 이월 · KDP 등록 12-27 09:30 예약",
+              "en": "Bookkku e-book 742553 still in review → check moved to 28 Dec 10:00 · KDP registration booked for 27 Dec 09:30"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "Amazon Paperback",
+                "en": "Amazon Paperback"
+              },
+              "url": "https://www.amazon.com/dp/B0HXDZR63C"
+            },
+            {
+              "label": {
+                "ko": "저서 미리보기",
+                "en": "Books preview"
+              },
+              "url": "books.html"
+            }
+          ]
+        },
+        {
+          "slug": "portfolio-1226",
+          "area": {
+            "ko": "포트폴리오",
+            "en": "Portfolio"
+          },
+          "title": {
+            "ko": "포트폴리오·이력서 2026.12.26판 — 전시장 238점 · #today 7장 · 이력서 6종 재빌드",
+            "en": "Portfolio and resumes, 2026.12.26 edition — 238 gallery entries · 7 #today cards · 6 resumes rebuilt"
+          },
+          "desc": {
+            "ko": "전시장 작품을 228점에서 238점으로 늘려 타산지석 10대 에이전트(1~10호)를 등재하고, #today를 T7~T13 7장으로 갱신했습니다. 공개 저장소 248개, G4/AI·에이전트 175/15→185/25로 동기화하고 국·영문 이력서·경력기술서 6종을 2026.12.26판으로 재빌드해 커밋 c128255·8689051을 푸시했습니다(CI·Pages success, 라이브 200).",
+            "en": "Gallery entries rose from 228 to 238 with the ten benchmark agent projects added, and #today was refreshed to seven cards (T7–T13). Public repositories (248) and the G4 AI/agent section (175/15→185/25) were synced, six Korean and English resumes and career statements were rebuilt as the 2026.12.26 edition, and commits c128255 and 8689051 were pushed (CI and Pages green, live HTTP 200)."
+          },
+          "figure": {
+            "ko": "238점 · #today 7장 · 커밋 c128255",
+            "en": "238 entries · 7 cards · commit c128255"
+          },
+          "metrics": [
+            {
+              "ko": "전시장 228→238점 — 타산지석 10대 에이전트 1~10호 등재, G4 185/25",
+              "en": "Gallery 228→238 — ten benchmark agent projects added, G4 185/25"
+            },
+            {
+              "ko": "#today T7~T13 7장 · 공개 저장소 248개 · #submissions ONE CREDIT 「제출 대기」",
+              "en": "#today cards T7–T13 (7) · 248 public repositories · #submissions ONE CREDIT marked awaiting submission"
+            },
+            {
+              "ko": "국·영문 이력서·경력기술서 2026.12.26판 6종 재빌드 — CI·Pages success, 라이브 200",
+              "en": "Six Korean and English resumes and career statements rebuilt for 2026.12.26 — CI and Pages green, live 200"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "포트폴리오",
+                "en": "Portfolio"
+              },
+              "url": "index.html"
+            },
+            {
+              "label": {
+                "ko": "이력",
+                "en": "Career"
+              },
+              "url": "index.html#career"
+            }
+          ]
+        },
+        {
+          "slug": "career-applications",
+          "area": {
+            "ko": "커리어·지원",
+            "en": "Career & applications"
+          },
+          "title": {
+            "ko": "경기도 AI융합 평가위원 후보단 패키지 · 톤28 AI Builder 맞춤 이력서 · Vidu 재지원 예약",
+            "en": "Gyeonggi AI evaluation-panel package · Tone28 AI Builder resume · Vidu re-application scheduled"
+          },
+          "desc": {
+            "ko": "경기도 기술개발사업 평가위원 후보단(AI융합, ~2027-01-22) 지원 패키지 PACKAGE.md를 실측 수치로 작성하고, 톤28 AI Builder 공고에 맞춘 A4 2쪽 맞춤 이력서(PDF·DOCX·예상 질문 14개·갭 6건)를 완성했습니다. Vidu Artist Program은 프로필 기준 미달로 반려돼 3주 뒤인 2027-01-19 10:00 재지원 점검을 예약했습니다.",
+            "en": "A Gyeonggi provincial technology development evaluation-panel (AI convergence, to 22 Jan 2027) application package was written from verified figures, and a two-page A4 résumé for the Tone28 AI Builder opening was completed (PDF, DOCX, 14 anticipated questions, 6 gaps). The Vidu Artist Program application was declined as the profile did not yet meet its criteria, so a re-application check is booked for 19 Jan 2027 10:00."
+          },
+          "figure": {
+            "ko": "평가위원 후보단 · 톤28 2쪽 · Vidu 재지원",
+            "en": "evaluation panel · Tone28 2 pp. · Vidu re-apply"
+          },
+          "metrics": [
+            {
+              "ko": "경기도 AI융합 평가위원 후보단(~2027-01-22) — PACKAGE.md, AI 전문성 기술서·증빙 5종 체크리스트",
+              "en": "Gyeonggi AI evaluation-panel candidate pool (to 22 Jan 2027) — PACKAGE.md, AI expertise statement and five-item evidence checklist"
+            },
+            {
+              "ko": "톤28 AI Builder 맞춤 이력서 — A4 2쪽 PDF·DOCX, 예상 질문 14개·갭 6건, Drive 7파일",
+              "en": "Tone28 AI Builder resume — two-page A4 PDF and DOCX, 14 questions, 6 gaps, 7 Drive files"
+            },
+            {
+              "ko": "Vidu Artist Program 반려 → 재지원 점검 2027-01-19 10:00 예약",
+              "en": "Vidu Artist Program declined → re-application check booked for 19 Jan 2027 10:00"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "경기도 평가위원 공고",
+                "en": "Gyeonggi panel notice"
+              },
+              "url": "https://pms.gbsa.or.kr/info/notice/noticeDetail.do?bbsId=001&bbsNo=2026400"
+            },
+            {
+              "label": {
+                "ko": "톤28 AI Builder 공고",
+                "en": "Tone28 AI Builder"
+              },
+              "url": "https://toun28.career.greetinghr.com/ko/o/225169"
+            }
+          ]
+        },
+        {
+          "slug": "techblog-horongi",
+          "area": {
+            "ko": "기술블로그·하네스",
+            "en": "Tech blog & harnesses"
+          },
+          "title": {
+            "ko": "기술블로그 2편(국·영문 4면)·LinkedIn 2건, 호롱이 101→113단계, 전체 프로젝트 262개 저장소 10회차",
+            "en": "Two tech blog posts (4 pages, KO & EN) and 2 LinkedIn posts, Horongi stages 101→113, 262-repository project check round 10"
+          },
+          "desc": {
+            "ko": "기술블로그 「Rust·Rattle로 다시 쓰면 정말 25배 빠른가」와 「1분 세로 드라마 자막 44개가 소리와 맞다는 걸 어떻게 확인했나」를 국·영문 4면으로 발행하고 LinkedIn에 2건 게시했습니다. 호롱이 Doc AI RAG Ops는 101단계부터 113단계까지 13단계를 검수하고 114단계를 지시했습니다. 전체 프로젝트 점검 10회차에서는 저장소 262개·라이브 247면·CI 42곳을 확인한 뒤 우선순위 3건(NextSAST 118→0건 등)을 개선했습니다.",
+            "en": "Two tech blog posts were published in Korean and English (four pages) — “Is Rust and Rattle really 25× faster?” and “How we checked 44 vertical-drama subtitle cues against the audio” — and shared twice on LinkedIn. Horongi's Doc AI RAG Ops advanced through stages 101–113 (13 stages reviewed) with stage 114 directed. The 10th whole-project check found 262 repositories, 247 live pages and 42 CI pipelines, and three priority fixes were completed (NextSAST findings 118→0 among them)."
+          },
+          "figure": {
+            "ko": "블로그 4면 · LinkedIn 2건 · 호롱이 101→113단계",
+            "en": "4 blog pages · 2 LinkedIn posts · Horongi 101→113"
+          },
+          "metrics": [
+            {
+              "ko": "기술블로그 2편 국·영문 4면 — nextsast-three-way-core · short-drama-pilot-qc, 조판 지적 0·verify_ui_craft 100.0",
+              "en": "Two posts, four pages — nextsast-three-way-core, short-drama-pilot-qc; 0 typesetting issues, verify_ui_craft 100.0"
+            },
+            {
+              "ko": "호롱이 Doc AI RAG Ops 101→113단계 검수 — 2020/2017 · 커버리지 97.21% · 게이트 113 PASS, 114단계 지시",
+              "en": "Horongi Doc AI RAG Ops stages 101→113 reviewed — 2020/2017, 97.21% coverage, stage 113 gate PASS; stage 114 directed"
+            },
+            {
+              "ko": "전체 프로젝트 10회차 — 저장소 262개·라이브 247면·CI 42곳, 우선순위 3건(NextSAST 118→0·미분류 0·PR #48 병합)",
+              "en": "Whole-project check round 10 — 262 repositories, 247 live pages, 42 CI; three priority fixes (NextSAST 118→0, 0 uncategorised, PR #48 merged)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "기술블로그 nextsast-three-way-core",
+                "en": "Tech blog nextsast-three-way-core"
+              },
+              "url": "blog/posts/nextsast-three-way-core.html"
+            },
+            {
+              "label": {
+                "ko": "기술블로그 short-drama-pilot-qc",
+                "en": "Tech blog short-drama-pilot-qc"
+              },
+              "url": "blog/posts/short-drama-pilot-qc.html"
+            },
+            {
+              "label": {
+                "ko": "LinkedIn",
+                "en": "LinkedIn"
+              },
+              "url": "https://www.linkedin.com/feed/update/urn:li:share:7542380618102464512/"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "md": "12.25",
