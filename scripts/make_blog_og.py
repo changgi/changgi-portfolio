@@ -387,7 +387,7 @@ h1{{margin-top:18px;max-width:960px;white-space:pre-line;font-family:"Noto Serif
     <p class="sub">{card['sub']}</p>
     <div class="rule"></div>
   </div>
-  <div class="foot"><span class="who">{'송창기 · 국가기록원' if ko else 'CHANG-GI SONG · NATIONAL ARCHIVES OF KOREA'}</span><span>{card['foot']}</span></div>
+  <div class="foot"><span class="who">{'송창기 · 기록과 추론' if ko else 'CHANG-GI SONG · RECORDS &amp; REASONING'}</span><span>{card['foot']}</span></div>
 </div></body></html>"""
 
 
