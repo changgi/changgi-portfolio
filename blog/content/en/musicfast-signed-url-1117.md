@@ -4,8 +4,8 @@ slug: musicfast-signed-url-1117
 lang: en
 date: 2026-12-27
 category: architecture
-summary: "1,117 tracks (4,919.5 MB) could not fit inside a 250 MB Vercel function bundle, so MusicFast moved them into three Supabase Storage buckets and made every request check entitlement before answering with a 302 to a 900-second signed URL. Upload and verification passed 1,117/1,117 and a local smoke run returned Range 206. Production deploy is still pending."
-dek: "The function returns a 302 header and Supabase Storage sends the bytes. Here are the sizes of the three buckets, the two signed-URL lifetimes, the upload measurements, and the token that kept the live site on 0.1.0."
+summary: "1,117 tracks (4,919.5 MB) could not fit inside a 250 MB Vercel function bundle, so MusicFast moved them into three Supabase Storage buckets and made every request check entitlement before answering with a 302 to a 900-second signed URL. Upload and verification passed 1,117/1,117, the build went live as version 0.2.0, and the first live check caught an edge-cache bug in the preview redirect."
+dek: "The function returns a 302 header and Supabase Storage sends the bytes. Here are the sizes of the three buckets, the two signed-URL lifetimes, the upload measurements, and the cache header the first live check exposed."
 tags: ["MusicFast", "Supabase Storage", "Signed URL", "Vercel", "Serverless"]
 og: /blog/og/musicfast-signed-url-en.png
 pair: /blog/posts/musicfast-signed-url-1117.html
@@ -25,7 +25,7 @@ linkedin_problem: "A 250 MB function bundle and a 4.5 MB response body cap leave
 linkedin_points:
   - "Three buckets, 1,117 objects each: musicfast-audio (private, 4,919.5 MB), musicfast-previews (public, 375.7 MB, 42 s at 64 kbps), musicfast-covers (public, 80.7 MB, 640x640). Audio inside the function bundle: 0 B."
   - "Every request re-checks the session cookie. Entitled listeners get a 302 to a 900-second signed URL (120 seconds for downloads with an attachment filename); everyone else gets a 302 to the public 42-second preview. Supabase Storage answers Range requests with 206."
-  - "Upload took 176.7 s for 1,064 tracks, 5,134 MB at 29 MB/s, 0 failures; storage verification passed 1,117/1,117 and local smoke passed. Production deploy is still pending because no Vercel token was available."
+  - "Upload took 176.7 s for 1,064 tracks, 5,134 MB at 29 MB/s, 0 failures; storage verification passed 1,117/1,117. The build is live on musicfast.archives.ai.kr (health 0.2.0, 1,117 tracks, 15 free). The first live check caught the preview 302 cached at the edge and served to a signed-in listener; setting it to private, no-store fixed it."
 linkedin_lesson: "When a serverless function cannot hold the bytes, keep the function small and let it hand out short-lived permission instead."
 hashtags: ["#Supabase", "#Serverless", "#Vercel", "#SignedURL", "#Architecture"]
 ---
@@ -213,7 +213,7 @@ The original 24 track IDs (`0001-saebyeok-du-siui-piano` and the rest) and chart
 
 <figure>
 <img src="/blog/assets/2026-12-27/musicfast-smoke-en-1227.png" alt="Terminal capture: verify_storage.py and local smoke output. musicfast-audio/audio 1117 objects 4919.5 MB, musicfast-covers/covers 1117 objects 80.7 MB, musicfast-previews/previews 1117 objects 375.7 MB, public cover+preview HEAD 200 1117/1117, signed audio HEAD 200 and size==source 1117/1117, preview ffprobe duration 42.031000 bit_rate 64020, audio ffprobe duration 198.710000 bit_rate 256073. Anonymous locked track 0002 gets 302 x-musicfast-stream preview then Range 206 bytes 0-99/336350; anonymous free track 0001 gets 302 full then Range 206 bytes 0-1023/4326656; signed-in unlocked track 0002 gets 302 full then Range 206 bytes 0-2047/3961472; /api/download/0002 gives 302 full then 200 text 3,961,472 B Content-Disposition attachment; /api/download/0003 gives 402 locked. Guards: download 401, unlock 401, checkout 401, wallet 401, playlists 401, webhook nosig 401, bad track 404. /api/health version 0.2.0, tracks 1117, freeTracks 15, series 15, audio supabase-storage-signed-url." width="820" height="697" loading="lazy" decoding="async">
-<figcaption>Figure 4. Storage verification and the local smoke run, measured against a production build served by <code>next start</code> before any live deploy.</figcaption>
+<figcaption>Figure 4. Storage verification and the local smoke run, measured against a production build served by <code>next start</code>.</figcaption>
 </figure>
 
 ## The 1,117-track list runs 24 per page over 47 pages, and the server searches
@@ -222,25 +222,25 @@ The original 24 track IDs (`0001-saebyeok-du-siui-piano` and the rest) and chart
 
 The home page carries volume rails Vol.01–10 (100 tracks each), five collections outside the volumes, and the 15 free tracks. `/playlists` lists 8 curated playlists and 15 series playlists generated from the catalog. Track pages drop `generateStaticParams` and load 12 tracks from the same series per request. To keep the catalog out of the client bundle, each page passes a queue of 24 tracks, and a string search for catalog entries in `.next/static` returned 0 hits. `sitemap.xml` lists 1,117 track URLs.
 
-## Not live yet: where the deploy stopped
+## The deploy, and the cache header it caught
 
-The code is pushed to `changgi/musicfast` `main` at commit `e284e17`, and vitest 36/36, `tsc --noEmit`, `eslint` and `next build` all pass. The live site at musicfast.archives.ai.kr still runs the previous build, 0.1.0. A Vercel production deploy did not happen.
+The deploy went out at 13:30 KST. Live `/api/health` on musicfast.archives.ai.kr now reports `version: 0.2.0`, `tracks: 1117`, `freeTracks: 15`, `series: 15`, `audio: "supabase-storage-signed-url"`. It needed a token first: the earlier test token had been revoked, and the dashboard in the remote browser had ended in `net::ERR_TUNNEL_CONNECTION_FAILED` that morning. With the tunnel back, a 30-day team token named `musicfast-deploy-20261227` was created (email code to the account mailbox) and deleted right after the deploy with `DELETE /v3/user/tokens/{tokenId}`.
 
-The obstacle was a token. The temporary Vercel token from an earlier test had been revoked; the CLI auth file (`~/.local/share/com.vercel.cli/auth.json`) is empty, and neither environment variables nor the vault hold one. Two attempts to open the Vercel dashboard in a remote browser ended with `net::ERR_TUNNEL_CONNECTION_FAILED`. Sixty seconds after the GitHub push, live `/api/health` still reported `version: 0.1.0`. This project deploys through the API and CLI, not through Git auto-deploy.
+The first live check then turned up a bug the local smoke could not see. The preview redirect carried `Cache-Control: public, max-age=3600`. After one anonymous request to `/api/stream/0002`, Vercel's edge cache answered a signed-in request for the same URL with `x-vercel-cache: HIT` and the preview, even though the account had unlocked 0002 and `/api/wallet` listed it. Adding a query string to the URL returned `full`. The preview branch now sends `Cache-Control: private, no-store` (commit `3b9f2f0`, deployed at 13:33 KST). On that build an anonymous request stays `MISS`, and the signed-in request gets the 302 to the signed URL.
 
-Locally we ran the smoke test against a production build on `next start -p 3100`. An anonymous visitor on locked track 0002 got 302 preview and Range 206 for bytes 0-99/336350; on free track 0001 the answer was 302 full and Range 206 over the whole 4,326,656 B file. A signed-in account got 302 full and Range 206 for unlocked track 0002 (0-2047/3961472), while locked track 0003 fell back to preview. The download route returned 200 with 3,961,472 B for 0002 and 402 for 0003. Anonymous calls to download, unlock, checkout, wallet and playlists returned 401; a webhook without a signature returned 401; a missing track returned 404 (Figure 4).
+On the live build, all 12 routes answered 200 (`/tracks/nope` 404), `/charts` counted 1,117 tracks over 47 pages with 24 rows, and `sitemap.xml` listed 1,117 track URLs. Anonymous requests: locked 0002 got 302 preview and Range 206 for bytes 0-99/336350; free 0001 got 302 full and Range 206 for bytes 0-1023/4326656, and the whole 4,326,656 B file came through; six free tracks from the new collections returned 200; download, unlock and wallet returned 401; a missing track returned 404. Signed in with a magic link for the demo account (90 coins, 0002 unlocked): 0002 got 302 full and Range 206 for bytes 0-2047/3961472, 0003 fell to preview, download 0002 returned 200 with 3,961,472 B, download 0003 returned 402, and checkout for `coins_100` and `pass_30d` returned Polar checkout URLs (no payment was made).
 
 <aside class="callout callout--pitfall" markdown="1">
-<span class="callout__label">Pre-launch numbers</span>
+<span class="callout__label">Edge cache pitfall</span>
 
-The 302 and 206 values in Figure 4 and this section were measured on a local `next start`. The live musicfast.archives.ai.kr still serves the 24-track 0.1.0 build. Do not cite this streaming path as a live measurement until the new build is deployed.
+The entitlement answer depends on the session cookie, so the preview 302 cannot sit in a shared cache. With `Cache-Control: public`, one anonymous request stored the preview at the edge and the next hour of signed-in listeners got it too. The full-track branch already sent `private, no-store`; the preview branch sends the same header now.
 </aside>
 
 ## What was verified, and what was not
 
-The local smoke ran against a production build, but we did not measure latency between the Vercel edge and Supabase Storage, nor concurrent listening load. Live runs should also show how a 900-second signed URL behaves across repeated loops of a three-minute track, and whether the player fetches a fresh URL after expiry. The 29 MB/s upload rate is one run in this container. The site UI is still Korean only.
+The live smoke ran at 13:30–13:35 KST against the production deployment, but we did not measure latency between the Vercel edge and Supabase Storage, nor concurrent listening load. Live runs should also show how a 900-second signed URL behaves across repeated loops of a three-minute track, and whether the player fetches a fresh URL after expiry. The 29 MB/s upload rate is one run in this container. The site UI is still Korean only.
 
-When a token is available, `deploy_vercel.sh` runs `vercel deploy --prod --yes`, and `e2e_live.sh` then checks live health (1,117 tracks), streaming 302 and 206, the guards, and six free tracks. The token is revoked after the deploy.
+`deploy_vercel.sh` runs `vercel deploy --prod --yes`, and `e2e_live.sh` then checks live health (1,117 tracks), streaming 302 and 206, the guards, and six free tracks. The temporary token is deleted after the deploy.
 
 ---
 

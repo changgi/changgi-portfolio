@@ -4,8 +4,8 @@ slug: musicfast-signed-url-1117
 lang: ko
 date: 2026-12-27
 category: architecture
-summary: "음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다."
-dek: "함수는 302 헤더만 돌려주고 바이트는 Storage가 직접 보낸다. 세 버킷의 크기, 서명 URL TTL 두 가지, 1,117곡 업로드 실측, 라이브가 아직 0.1.0에 머문 이유를 한 번에 적었다."
+summary: "음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다."
+dek: "함수는 302 헤더만 돌려주고 바이트는 Storage가 직접 보낸다. 세 버킷의 크기, 서명 URL TTL 두 가지, 1,117곡 업로드 실측, 첫 라이브 점검이 드러낸 캐시 헤더를 한 번에 적었다."
 tags: ["MusicFast", "Supabase Storage", "Signed URL", "Vercel", "Serverless"]
 og: /blog/og/musicfast-signed-url-ko.png
 pair: /blog/en/posts/musicfast-signed-url-1117.html
@@ -19,7 +19,7 @@ brief:
   layers:
     - "1층 — 250MB 번들과 4.5MB 응답 한도"
     - "2층 — 세 버킷과 서명 URL 302"
-    - "3층 — 1,117곡 업로드 실측과 배포 대기"
+    - "3층 — 1,117곡 업로드 실측과 라이브 배포"
 ---
 
 12월 27일 새벽 MusicFast에 1,117곡을 올렸다. MP3만 4,919.5MB이고 10개 볼륨과 다섯 컬렉션에 흩어져 있던 AiM 곡을 한 카탈로그로 합친 숫자다. 하루 전까지 사이트에는 24곡이 들어 있었다. 그 24곡은 서버 코드 옆 `private-audio/` 폴더에서 읽었고 곡이 1,100개를 넘자 같은 방식이 Vercel 함수 번들 한도 250MB 앞에서 멈췄다.
@@ -206,7 +206,7 @@ DB에는 `music_tracks` 테이블을 만들고 1,117행을 넣었다(`0002_music
 
 <figure>
 <img src="/blog/assets/2026-12-27/musicfast-smoke-ko-1227.png" alt="터미널 캡처: verify_storage.py와 로컬 스모크 결과. musicfast-audio/audio 1117 objects 4919.5 MB, musicfast-covers/covers 1117 objects 80.7 MB, musicfast-previews/previews 1117 objects 375.7 MB, public cover+preview HEAD 200 1117/1117, signed audio HEAD 200 and size==source 1117/1117, preview ffprobe duration 42.031000 bit_rate 64020, audio ffprobe duration 198.710000 bit_rate 256073. 익명 0002 잠금 곡은 302 x-musicfast-stream preview 후 Range 206 bytes 0-99/336350, 익명 0001 무료 곡은 302 full 후 Range 206 bytes 0-1023/4326656, 로그인 0002 잠금 해제 곡은 302 full 후 Range 206 bytes 0-2047/3961472, /api/download/0002는 302 full 후 200 text 3,961,472 B Content-Disposition attachment, /api/download/0003은 402 locked. 가드 download 401 unlock 401 checkout 401 wallet 401 playlists 401 webhook nosig 401 bad track 404. /api/health version 0.2.0 tracks 1117 freeTracks 15 series 15 audio supabase-storage-signed-url." width="820" height="678" loading="lazy" decoding="async">
-<figcaption>그림 4. 업로드 검증과 로컬 스모크. 프로덕션 빌드를 <code>next start</code>로 띄워 잰 값이고 라이브 배포 전의 숫자다.</figcaption>
+<figcaption>그림 4. 업로드 검증과 로컬 스모크. 프로덕션 빌드를 <code>next start</code>로 띄워 잰 값이다.</figcaption>
 </figure>
 
 ## 1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다
@@ -215,25 +215,25 @@ DB에는 `music_tracks` 테이블을 만들고 1,117행을 넣었다(`0002_music
 
 홈에는 볼륨 레일 Vol.01~10(각 100곡)과 볼륨 밖 컬렉션 5종, 무료 공개 15곡을 걸었다. `/playlists`에는 큐레이션 8종과 시리즈 자동 플레이리스트 15종이 붙었다. 곡 상세에서는 `generateStaticParams`를 빼고 요청마다 같은 시리즈 12곡을 불러온다. 클라이언트 번들에 1,117곡 카탈로그가 새지 않도록 페이지마다 24곡 큐만 넘기고 `.next/static`에서 카탈로그 문자열이 0건인 것을 확인했다. `sitemap.xml`에는 곡 URL 1,117개가 들어간다.
 
-## 아직 라이브가 아니다 — 배포에서 멈춘 자리
+## 배포, 그리고 첫 라이브 점검이 잡은 캐시 헤더
 
-코드는 `changgi/musicfast` `main` 커밋 `e284e17`로 푸시했고 vitest 36/36, `tsc --noEmit`, `eslint`, `next build`가 통과했다. 그런데 musicfast.archives.ai.kr 라이브는 아직 이전 버전(0.1.0)이다. Vercel 프로덕션 배포를 하지 못했다.
+13시 30분에 배포가 나갔다. musicfast.archives.ai.kr의 라이브 `/api/health`는 이제 `version: 0.2.0`, `tracks: 1117`, `freeTracks: 15`, `series: 15`, `audio: "supabase-storage-signed-url"`를 보고한다. 그 전에 토큰이 필요했다. 이전 시험 토큰은 폐기됐고 그날 오전 원격 브라우저 대시보드는 `net::ERR_TUNNEL_CONNECTION_FAILED`로 끝났다. 터널이 돌아온 뒤 계정 메일로 인증 코드를 받아 30일 팀 토큰 `musicfast-deploy-20261227`을 만들었고, 배포 직후 `DELETE /v3/user/tokens/{tokenId}`로 지웠다.
 
-막힌 자리는 토큰이다. 이전 시험에 쓰던 Vercel 토큰은 폐기됐고 CLI 인증 파일(`~/.local/share/com.vercel.cli/auth.json`)은 비어 있고 환경변수와 볼트에도 없다. 새 토큰을 만들려고 원격 브라우저로 대시보드를 두 번 열었는데 둘 다 `net::ERR_TUNNEL_CONNECTION_FAILED`로 끝났다. GitHub에 푸시한 뒤 60초를 지켜봤지만 라이브 `/api/health`는 여전히 `version: 0.1.0`이었다. 이 프로젝트는 Git 연동 자동 배포가 아니라 API·CLI로 배포하는 구조다.
+첫 라이브 점검은 로컬 스모크가 볼 수 없었던 버그를 드러냈다. 미리듣기 302에 `Cache-Control: public, max-age=3600`이 붙어 있었다. 익명 요청 한 번이 `/api/stream/0002`를 거친 뒤, 같은 URL에 대한 로그인 요청을 Vercel 엣지 캐시가 `x-vercel-cache: HIT`로 받아 미리듣기를 돌려줬다. 계정은 0002를 잠금 해제했고 `/api/wallet`에도 그 곡이 있었다. URL에 쿼리 문자열을 붙이면 `full`이 나왔다. 미리듣기 분기는 이제 `Cache-Control: private, no-store`를 보낸다(커밋 `3b9f2f0`, 13시 33분 배포). 그 빌드에서 익명 요청은 `MISS`로 남고, 로그인 요청은 서명 URL로 가는 302를 받는다.
 
-로컬에서는 프로덕션 빌드를 `next start -p 3100`으로 띄워 스모크를 돌렸다. 익명 방문자의 잠긴 곡은 302 preview와 Range 206(0-99/336350), 무료 곡은 302 full과 Range 206(전체 4,326,656B)을 받았다. 로그인 계정의 잠금 해제 곡 0002번은 302 full과 Range 206(0-2047/3961472), 미해제 곡 0003번은 preview로 떨어졌다. 다운로드는 0002번이 200과 3,961,472B, 0003번이 402였다. 로그인하지 않은 요청의 download·unlock·checkout·wallet·playlists는 401, 서명 없는 웹훅은 401, 없는 곡은 404를 돌려줬다(그림 4).
+라이브 빌드에서 라우트 12개는 모두 200(`/tracks/nope`은 404)이었고, `/charts`는 1,117곡·47페이지·24행을 셌고, `sitemap.xml`에는 곡 URL 1,117개가 들어 있었다. 익명 요청은 잠긴 0002가 302 preview와 Range 206(0-99/336350), 무료 0001이 302 full과 Range 206(0-1023/4326656)에 이어 전체 4,326,656B를 받았다. 새 컬렉션의 무료곡 6곡은 200, download·unlock·wallet은 401, 없는 곡은 404였다. 데모 계정(코인 90개, 0002 해제)으로 매직링크 로그인을 하면 0002가 302 full과 Range 206(0-2047/3961472), 0003은 preview, 다운로드 0002는 200과 3,961,472B, 다운로드 0003은 402였고 `coins_100`·`pass_30d` 체크아웃은 Polar 체크아웃 URL을 돌려줬다(결제는 하지 않았다).
 
 <aside class="callout callout--pitfall" markdown="1">
-<span class="callout__label">라이브 전 수치</span>
+<span class="callout__label">엣지 캐시 함정</span>
 
-그림 4와 이 절의 302·206 숫자는 로컬 `next start`에서 잰 값이다. 라이브 musicfast.archives.ai.kr는 아직 24곡 시절의 0.1.0을 서빙한다. 새 버전이 배포되기 전까지 이 글의 스트리밍 경로를 라이브 실측으로 인용하면 안 된다.
+권한 판정이 세션 쿠키에 달려 있으므로 미리듣기 302를 공유 캐시에 둘 수 없다. `Cache-Control: public`에서는 익명 요청 한 번이 미리듣기를 엣지에 저장했고, 그 뒤 한 시간 동안 로그인한 청취자도 같은 응답을 받았다. 전체곡 분기는 이미 `private, no-store`를 보내고 있었고, 이제 미리듣기 분기도 같은 헤더를 보낸다.
 </aside>
 
 ## 확인한 것과 확인하지 못한 것
 
-로컬 스모크는 프로덕션 빌드로 돌렸지만 Vercel 엣지와 Supabase Storage 사이의 실제 지연과 동시 청취 부하는 재지 않았다. 서명 URL 900초가 3분 곡을 몇 번 반복 청취하면 만료되는지, 만료 뒤 플레이어가 새 URL을 받아 다시 붙는지도 라이브에서 확인해야 한다. 업로드 속도 29MB/s는 이 컨테이너에서 한 번 잰 값이고 사이트 UI는 아직 한국어뿐이다.
+라이브 스모크는 13시 30분–13시 35분에 프로덕션 배포를 상대로 돌렸다. Vercel 엣지와 Supabase Storage 사이의 실제 지연과 동시 청취 부하는 재지 않았다. 서명 URL 900초가 3분 곡을 몇 번 반복 청취하면 만료되는지, 만료 뒤 플레이어가 새 URL을 받아 다시 붙는지도 라이브에서 확인해야 한다. 업로드 속도 29MB/s는 이 컨테이너에서 한 번 잰 값이고 사이트 UI는 아직 한국어뿐이다.
 
-토큰이 생기면 `deploy_vercel.sh`로 `vercel deploy --prod --yes`를 실행하고 이어서 `e2e_live.sh`로 라이브 health(1,117곡), 스트리밍 302와 206, 가드, 무료곡 6종을 확인하는 순서를 준비해 뒀다. 토큰은 배포 뒤 폐기한다.
+`deploy_vercel.sh`가 `vercel deploy --prod --yes`를 실행하고 이어서 `e2e_live.sh`가 라이브 health(1,117곡), 스트리밍 302와 206, 가드, 무료곡 6종을 확인한다. 임시 토큰은 배포 뒤 지운다.
 
 ---
 

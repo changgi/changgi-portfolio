@@ -6,14 +6,14 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:51:22 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:36:03 +0900</lastBuildDate>
     <item>
       <title>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</guid>
       <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
       <category>아키텍처 &amp; 보안</category>
-      <description>음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.</description>
+      <description>음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다.</description>
     </item>
     <item>
       <title>11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?</title>

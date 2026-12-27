@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나? — 기록과 추론</title>
-<meta name="description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.">
+<meta name="description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다.">
 <meta name="author" content="송창기">
 <link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html">
 <link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="기록과 추론">
 <meta property="og:title" content="1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?">
-<meta property="og:description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.">
+<meta property="og:description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다.">
 <meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html">
 <meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/musicfast-signed-url-ko.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@
 <meta property="article:section" content="아키텍처 &amp; 보안">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?">
-<meta name="twitter:description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.">
+<meta name="twitter:description" content="음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다.">
 <meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/musicfast-signed-url-ko.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?", "description": "음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html", "image": "https://changgi.archives.ai.kr/blog/og/musicfast-signed-url-ko.png", "keywords": "MusicFast, Supabase Storage, Signed URL, Vercel, Serverless", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?", "description": "음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 버전 0.2.0으로 라이브에 올랐으며, 첫 라이브 점검에서 미리듣기 302의 엣지 캐시 문제를 찾아 고쳤다.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html", "image": "https://changgi.archives.ai.kr/blog/og/musicfast-signed-url-ko.png", "keywords": "MusicFast, Supabase Storage, Signed URL, Vercel, Serverless", "publisher": {"@type": "Person", "name": "송창기"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -60,11 +60,11 @@
         <span>아키텍처 &amp; 보안</span>
       </nav>
       <h1>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</h1>
-      <p class="article__dek">함수는 302 헤더만 돌려주고 바이트는 Storage가 직접 보낸다. 세 버킷의 크기, 서명 URL TTL 두 가지, 1,117곡 업로드 실측, 라이브가 아직 0.1.0에 머문 이유를 한 번에 적었다.</p>
+      <p class="article__dek">함수는 302 헤더만 돌려주고 바이트는 Storage가 직접 보낸다. 세 버킷의 크기, 서명 URL TTL 두 가지, 1,117곡 업로드 실측, 첫 라이브 점검이 드러낸 캐시 헤더를 한 번에 적었다.</p>
       <div class="article__meta">
         <span>송창기</span><span class="sep" aria-hidden="true"></span>
         <span><b>2026년 12월 27일</b></span><span class="sep" aria-hidden="true"></span>
-        <span>11분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>12분 소요</span><span class="sep" aria-hidden="true"></span>
         <span>아키텍처 &amp; 보안</span>
       </div>
       <div class="article__tags"><span class="tagline">MusicFast</span><span class="tagline">Supabase Storage</span><span class="tagline">Signed URL</span><span class="tagline">Vercel</span><span class="tagline">Serverless</span></div>
@@ -84,11 +84,11 @@
     </div>
     <div class="brief__cell">
       <p class="brief__k">이 글의 흐름</p>
-      <ol class="brief__map"><li><a href="#함수-번들-250mb-벽-앞에서-49gb를-만나면"><span class="n">01</span><span>함수 번들 <span class="nw">250MB</span> 벽 앞에서 <span class="nw">4.9GB</span>를 만나면</span></a></li><li><a href="#원본은-잠그고-미리듣기와-커버는-열었다"><span class="n">02</span><span>원본은 잠그고 미리듣기와 커버는 열었다</span></a></li><li><a href="#요청마다-권한을-다시-묻고-302로-바이트를-넘긴다"><span class="n">03</span><span>요청마다 권한을 다시 묻고 302로 바이트를 넘긴다</span></a></li><li><a href="#서명-url은-15분-다운로드-url은-120초"><span class="n">04</span><span>서명 URL은 <span class="nw">15분</span>, 다운로드 URL은 <span class="nw">120초</span></span></a></li><li><a href="#1117곡을-1767초에-올렸다"><span class="n">05</span><span>1,117곡을 <span class="nw">176.7초</span>에 올렸다</span></a></li><li><a href="#1117곡-목록은-24곡씩-47페이지-검색은-서버가-한다"><span class="n">06</span><span>1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다</span></a></li><li><a href="#아직-라이브가-아니다-배포에서-멈춘-자리"><span class="n">07</span><span>아직 라이브가 아니다 — 배포에서 멈춘 자리</span></a></li><li><a href="#확인한-것과-확인하지-못한-것"><span class="n">08</span><span>확인한 것과 확인하지 못한 것</span></a></li></ol>
+      <ol class="brief__map"><li><a href="#함수-번들-250mb-벽-앞에서-49gb를-만나면"><span class="n">01</span><span>함수 번들 <span class="nw">250MB</span> 벽 앞에서 <span class="nw">4.9GB</span>를 만나면</span></a></li><li><a href="#원본은-잠그고-미리듣기와-커버는-열었다"><span class="n">02</span><span>원본은 잠그고 미리듣기와 커버는 열었다</span></a></li><li><a href="#요청마다-권한을-다시-묻고-302로-바이트를-넘긴다"><span class="n">03</span><span>요청마다 권한을 다시 묻고 302로 바이트를 넘긴다</span></a></li><li><a href="#서명-url은-15분-다운로드-url은-120초"><span class="n">04</span><span>서명 URL은 <span class="nw">15분</span>, 다운로드 URL은 <span class="nw">120초</span></span></a></li><li><a href="#1117곡을-1767초에-올렸다"><span class="n">05</span><span>1,117곡을 <span class="nw">176.7초</span>에 올렸다</span></a></li><li><a href="#1117곡-목록은-24곡씩-47페이지-검색은-서버가-한다"><span class="n">06</span><span>1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다</span></a></li><li><a href="#배포-그리고-첫-라이브-점검이-잡은-캐시-헤더"><span class="n">07</span><span>배포, 그리고 첫 라이브 점검이 잡은 캐시 헤더</span></a></li><li><a href="#확인한-것과-확인하지-못한-것"><span class="n">08</span><span>확인한 것과 확인하지 못한 것</span></a></li></ol>
     </div>
     <div class="brief__layers">
       <p class="brief__k">층위</p>
-      <ol><li>1층 — <span class="nw">250MB</span> 번들과 <span class="nw">4.5MB</span> 응답 한도</li><li>2층 — 세 버킷과 서명 URL 302</li><li>3층 — 1,117곡 업로드 실측과 배포 대기</li></ol>
+      <ol><li>1층 — <span class="nw">250MB</span> 번들과 <span class="nw">4.5MB</span> 응답 한도</li><li>2층 — 세 버킷과 서명 URL 302</li><li>3층 — 1,117곡 업로드 실측과 라이브 배포</li></ol>
     </div>
   </aside>
   </div>
@@ -320,22 +320,22 @@ res.headers.set(&quot;X-MusicFast-Stream&quot;, &quot;full&quot;);
 <figure class="fig"><div class="fig__scroll">
 <img src="/blog/assets/2026-12-27/musicfast-smoke-ko-1227.png" alt="터미널 캡처: verify_storage.py와 로컬 스모크 결과. musicfast-audio/audio 1117 objects 4919.5 MB, musicfast-covers/covers 1117 objects 80.7 MB, musicfast-previews/previews 1117 objects 375.7 MB, public cover+preview HEAD 200 1117/1117, signed audio HEAD 200 and size==source 1117/1117, preview ffprobe duration 42.031000 bit_rate 64020, audio ffprobe duration 198.710000 bit_rate 256073. 익명 0002 잠금 곡은 302 x-musicfast-stream preview 후 Range 206 bytes 0-99/336350, 익명 0001 무료 곡은 302 full 후 Range 206 bytes 0-1023/4326656, 로그인 0002 잠금 해제 곡은 302 full 후 Range 206 bytes 0-2047/3961472, /api/download/0002는 302 full 후 200 text 3,961,472 B Content-Disposition attachment, /api/download/0003은 402 locked. 가드 download 401 unlock 401 checkout 401 wallet 401 playlists 401 webhook nosig 401 bad track 404. /api/health version 0.2.0 tracks 1117 freeTracks 15 series 15 audio supabase-storage-signed-url." width="820" height="678" loading="lazy" decoding="async">
 
-</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. 업로드 검증과 로컬 스모크. 프로덕션 빌드를 <code>next start</code>로 띄워 잰 값이고 라이브 배포 전의 숫자다.</figcaption></figure>
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. 업로드 검증과 로컬 스모크. 프로덕션 빌드를 <code>next start</code>로 띄워 잰 값이다.</figcaption></figure>
 
 <h2 id="1117곡-목록은-24곡씩-47페이지-검색은-서버가-한다"><span class="num">06</span>1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다</h2>
 <p><code>/charts</code>를 다시 짰다. 24곡씩 서버 사이드 페이지네이션으로 47페이지이고 검색창에 「시티팝」을 넣으면 57곡이 나온다. 시리즈 칩 <span class="nw">15종</span>, 장르 셀렉트 <span class="nw">63종</span>, 무료/잠금 필터, 아카이브순·최신순·제목순 정렬이 GET 폼으로 동작한다. JavaScript 없이도 목록이 넘어간다.</p>
 <p>홈에는 볼륨 레일 Vol.<span class="nw">01~10</span>(각 100곡)과 볼륨 밖 컬렉션 <span class="nw">5종</span>, 무료 공개 15곡을 걸었다. <code>/playlists</code>에는 큐레이션 <span class="nw">8종</span>과 시리즈 자동 플레이리스트 <span class="nw">15종</span>이 붙었다. 곡 상세에서는 <code>generateStaticParams</code>를 빼고 요청마다 같은 시리즈 12곡을 불러온다. 클라이언트 번들에 1,117곡 카탈로그가 새지 않도록 페이지마다 24곡 큐만 넘기고 <code>.next/static</code>에서 카탈로그 문자열이 0건인 것을 확인했다. <code>sitemap.xml</code>에는 곡 URL <span class="nw">1,117개</span>가 들어간다.</p>
-<h2 id="아직-라이브가-아니다-배포에서-멈춘-자리"><span class="num">07</span>아직 라이브가 아니다 — 배포에서 멈춘 자리</h2>
-<p>코드는 <code>changgi/musicfast</code> <code>main</code> 커밋 <code>e284e17</code>로 푸시했고 vitest 36/36, <code>tsc --noEmit</code>, <code>eslint</code>, <code>next build</code>가 통과했다. 그런데 musicfast.archives.ai.kr 라이브는 아직 이전 버전(0.1.0)이다. Vercel 프로덕션 배포를 하지 못했다.</p>
-<p>막힌 자리는 토큰이다. 이전 시험에 쓰던 Vercel 토큰은 폐기됐고 CLI 인증 파일(<code>~/.local/share/com.vercel.cli/auth.json</code>)은 비어 있고 환경변수와 볼트에도 없다. 새 토큰을 만들려고 원격 브라우저로 대시보드를 두 번 열었는데 둘 다 <code>net::ERR_TUNNEL_CONNECTION_FAILED</code>로 끝났다. GitHub에 푸시한 뒤 <span class="nw">60초</span>를 지켜봤지만 라이브 <code>/api/health</code>는 여전히 <code>version: 0.1.0</code>이었다. 이 프로젝트는 Git 연동 자동 배포가 아니라 API·CLI로 배포하는 구조다.</p>
-<p>로컬에서는 프로덕션 빌드를 <code>next start -p 3100</code>으로 띄워 스모크를 돌렸다. 익명 방문자의 잠긴 곡은 302 preview와 Range 206(0-99/336350), 무료 곡은 302 full과 Range 206(전체 4,326,656B)을 받았다. 로그인 계정의 잠금 해제 곡 0002번은 302 full과 Range 206(0-2047/3961472), 미해제 곡 0003번은 preview로 떨어졌다. 다운로드는 0002번이 200과 3,961,472B, 0003번이 402였다. 로그인하지 않은 요청의 download·unlock·checkout·wallet·playlists는 401, 서명 없는 웹훅은 401, 없는 곡은 404를 돌려줬다(그림 4).</p>
+<h2 id="배포-그리고-첫-라이브-점검이-잡은-캐시-헤더"><span class="num">07</span>배포, 그리고 첫 라이브 점검이 잡은 캐시 헤더</h2>
+<p>13시 <span class="nw">30분</span>에 배포가 나갔다. musicfast.archives.ai.kr의 라이브 <code>/api/health</code>는 이제 <code>version: 0.2.0</code>, <code>tracks: 1117</code>, <code>freeTracks: 15</code>, <code>series: 15</code>, <code>audio: "supabase-storage-signed-url"</code>를 보고한다. 그 전에 토큰이 필요했다. 이전 시험 토큰은 폐기됐고 그날 오전 원격 브라우저 대시보드는 <code>net::ERR_TUNNEL_CONNECTION_FAILED</code>로 끝났다. 터널이 돌아온 뒤 계정 메일로 인증 코드를 받아 30일 팀 토큰 <code>musicfast-deploy-20261227</code>을 만들었고, 배포 직후 <code>DELETE /v3/user/tokens/{tokenId}</code>로 지웠다.</p>
+<p>첫 라이브 점검은 로컬 스모크가 볼 수 없었던 버그를 드러냈다. 미리듣기 302에 <code>Cache-Control: public, max-age=3600</code>이 붙어 있었다. 익명 요청 한 번이 <code>/api/stream/0002</code>를 거친 뒤, 같은 URL에 대한 로그인 요청을 Vercel 엣지 캐시가 <code>x-vercel-cache: HIT</code>로 받아 미리듣기를 돌려줬다. 계정은 0002를 잠금 해제했고 <code>/api/wallet</code>에도 그 곡이 있었다. URL에 쿼리 문자열을 붙이면 <code>full</code>이 나왔다. 미리듣기 분기는 이제 <code>Cache-Control: private, no-store</code>를 보낸다(커밋 <code>3b9f2f0</code>, 13시 <span class="nw">33분</span> 배포). 그 빌드에서 익명 요청은 <code>MISS</code>로 남고, 로그인 요청은 서명 URL로 가는 302를 받는다.</p>
+<p>라이브 빌드에서 라우트 <span class="nw">12개</span>는 모두 200(<code>/tracks/nope</code>은 404)이었고, <code>/charts</code>는 1,117곡·47페이지·24행을 셌고, <code>sitemap.xml</code>에는 곡 URL <span class="nw">1,117개</span>가 들어 있었다. 익명 요청은 잠긴 0002가 302 preview와 Range 206(0-99/336350), 무료 0001이 302 full과 Range 206(0-1023/4326656)에 이어 전체 4,326,656B를 받았다. 새 컬렉션의 무료곡 6곡은 200, download·unlock·wallet은 401, 없는 곡은 404였다. 데모 계정(코인 <span class="nw">90개</span>, 0002 해제)으로 매직링크 로그인을 하면 0002가 302 full과 Range 206(0-2047/3961472), 0003은 preview, 다운로드 0002는 200과 3,961,472B, 다운로드 0003은 402였고 <code>coins_100</code>·<code>pass_30d</code> 체크아웃은 Polar 체크아웃 URL을 돌려줬다(결제는 하지 않았다).</p>
 <aside class="callout callout--pitfall">
-<div class="callout__label">라이브 전 수치</div>
-<p>그림 4와 이 절의 302·206 숫자는 로컬 <code>next start</code>에서 잰 값이다. 라이브 musicfast.archives.ai.kr는 아직 24곡 시절의 0.1.0을 서빙한다. 새 버전이 배포되기 전까지 이 글의 스트리밍 경로를 라이브 실측으로 인용하면 안 된다.</p>
+<div class="callout__label">엣지 캐시 함정</div>
+<p>권한 판정이 세션 쿠키에 달려 있으므로 미리듣기 302를 공유 캐시에 둘 수 없다. <code>Cache-Control: public</code>에서는 익명 요청 한 번이 미리듣기를 엣지에 저장했고, 그 뒤 한 시간 동안 로그인한 청취자도 같은 응답을 받았다. 전체곡 분기는 이미 <code>private, no-store</code>를 보내고 있었고, 이제 미리듣기 분기도 같은 헤더를 보낸다.</p>
 </aside>
 <h2 id="확인한-것과-확인하지-못한-것"><span class="num">08</span>확인한 것과 확인하지 못한 것</h2>
-<p>로컬 스모크는 프로덕션 빌드로 돌렸지만 Vercel 엣지와 Supabase Storage 사이의 실제 지연과 동시 청취 부하는 재지 않았다. 서명 URL <span class="nw">900초</span>가 <span class="nw">3분</span> 곡을 몇 번 반복 청취하면 만료되는지, 만료 뒤 플레이어가 새 URL을 받아 다시 붙는지도 라이브에서 확인해야 한다. 업로드 속도 <span class="nw">29MB</span>/s는 이 컨테이너에서 한 번 잰 값이고 사이트 UI는 아직 한국어뿐이다.</p>
-<p>토큰이 생기면 <code>deploy_vercel.sh</code>로 <code>vercel deploy --prod --yes</code>를 실행하고 이어서 <code>e2e_live.sh</code>로 라이브 health(1,117곡), 스트리밍 302와 206, 가드, 무료곡 <span class="nw">6종</span>을 확인하는 순서를 준비해 뒀다. 토큰은 배포 뒤 폐기한다.</p>
+<p>라이브 스모크는 13시 <span class="nw">30분</span>–13시 <span class="nw">35분</span>에 프로덕션 배포를 상대로 돌렸다. Vercel 엣지와 Supabase Storage 사이의 실제 지연과 동시 청취 부하는 재지 않았다. 서명 URL <span class="nw">900초</span>가 <span class="nw">3분</span> 곡을 몇 번 반복 청취하면 만료되는지, 만료 뒤 플레이어가 새 URL을 받아 다시 붙는지도 라이브에서 확인해야 한다. 업로드 속도 <span class="nw">29MB</span>/s는 이 컨테이너에서 한 번 잰 값이고 사이트 UI는 아직 한국어뿐이다.</p>
+<p><code>deploy_vercel.sh</code>가 <code>vercel deploy --prod --yes</code>를 실행하고 이어서 <code>e2e_live.sh</code>가 라이브 health(1,117곡), 스트리밍 302와 206, 가드, 무료곡 <span class="nw">6종</span>을 확인한다. 임시 토큰은 배포 뒤 지운다.</p>
 <hr />
 <p><strong>참고 자료</strong></p>
 <ul>
@@ -348,7 +348,7 @@ res.headers.set(&quot;X-MusicFast-Stream&quot;, &quot;full&quot;);
       </article>
       <aside class="toc" aria-label="지금 읽는 곳">
   <div class="toc__title">지금 읽는 곳</div>
-  <ol><li><a href="#함수-번들-250mb-벽-앞에서-49gb를-만나면">함수 번들 250MB 벽 앞에서 4.9GB를 만나면</a></li><li><a href="#원본은-잠그고-미리듣기와-커버는-열었다">원본은 잠그고 미리듣기와 커버는 열었다</a></li><li><a href="#요청마다-권한을-다시-묻고-302로-바이트를-넘긴다">요청마다 권한을 다시 묻고 302로 바이트를 넘긴다</a></li><li><a href="#서명-url은-15분-다운로드-url은-120초">서명 URL은 15분, 다운로드 URL은 120초</a></li><li><a href="#1117곡을-1767초에-올렸다">1,117곡을 176.7초에 올렸다</a></li><li><a href="#1117곡-목록은-24곡씩-47페이지-검색은-서버가-한다">1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다</a></li><li><a href="#아직-라이브가-아니다-배포에서-멈춘-자리">아직 라이브가 아니다 — 배포에서 멈춘 자리</a></li><li><a href="#확인한-것과-확인하지-못한-것">확인한 것과 확인하지 못한 것</a></li></ol>
+  <ol><li><a href="#함수-번들-250mb-벽-앞에서-49gb를-만나면">함수 번들 250MB 벽 앞에서 4.9GB를 만나면</a></li><li><a href="#원본은-잠그고-미리듣기와-커버는-열었다">원본은 잠그고 미리듣기와 커버는 열었다</a></li><li><a href="#요청마다-권한을-다시-묻고-302로-바이트를-넘긴다">요청마다 권한을 다시 묻고 302로 바이트를 넘긴다</a></li><li><a href="#서명-url은-15분-다운로드-url은-120초">서명 URL은 15분, 다운로드 URL은 120초</a></li><li><a href="#1117곡을-1767초에-올렸다">1,117곡을 176.7초에 올렸다</a></li><li><a href="#1117곡-목록은-24곡씩-47페이지-검색은-서버가-한다">1,117곡 목록은 24곡씩 47페이지, 검색은 서버가 한다</a></li><li><a href="#배포-그리고-첫-라이브-점검이-잡은-캐시-헤더">배포, 그리고 첫 라이브 점검이 잡은 캐시 헤더</a></li><li><a href="#확인한-것과-확인하지-못한-것">확인한 것과 확인하지 못한 것</a></li></ol>
 </aside>
     </div>
   </div>

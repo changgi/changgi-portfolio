@@ -6,14 +6,14 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:51:22 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:36:03 +0900</lastBuildDate>
     <item>
       <title>Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</link>
       <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</guid>
       <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
       <category>Architecture &amp; Security</category>
-      <description>1,117 tracks (4,919.5 MB) could not fit inside a 250 MB Vercel function bundle, so MusicFast moved them into three Supabase Storage buckets and made every request check entitlement before answering with a 302 to a 900-second signed URL. Upload and verification passed 1,117/1,117 and a local smoke run returned Range 206. Production deploy is still pending.</description>
+      <description>1,117 tracks (4,919.5 MB) could not fit inside a 250 MB Vercel function bundle, so MusicFast moved them into three Supabase Storage buckets and made every request check entitlement before answering with a 302 to a 900-second signed URL. Upload and verification passed 1,117/1,117, the build went live as version 0.2.0, and the first live check caught an edge-cache bug in the preview redirect.</description>
     </item>
     <item>
       <title>Can 92 KB of Rust Grow the PBR Maps That 11 MB of Photo Scans Deliver?</title>
