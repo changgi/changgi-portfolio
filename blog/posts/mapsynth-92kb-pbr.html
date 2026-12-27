@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까? — 기록과 추론</title>
+<meta name="description" content="사진 스캔 대신 껍질 갈라짐·암석 절리·낙엽 썩음을 시뮬레이션해 PBR 4맵을 굽는 Rust 도구 MapSynth를 4 vCPU 컨테이너에서 빌드하고 실행했다. 1024px 네 소재를 5.76초에 16 PNG 26.2MB로 만들었고 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 0.826~1.422로 기준 2.5 아래였다. C 컴파일러가 없어 막힌 빌드는 zig cc 래퍼로 83초에 통과했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/mapsynth-92kb-pbr.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?">
+<meta property="og:description" content="사진 스캔 대신 껍질 갈라짐·암석 절리·낙엽 썩음을 시뮬레이션해 PBR 4맵을 굽는 Rust 도구 MapSynth를 4 vCPU 컨테이너에서 빌드하고 실행했다. 1024px 네 소재를 5.76초에 16 PNG 26.2MB로 만들었고 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 0.826~1.422로 기준 2.5 아래였다. C 컴파일러가 없어 막힌 빌드는 zig cc 래퍼로 83초에 통과했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/mapsynth-92kb-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?">
+<meta name="twitter:description" content="사진 스캔 대신 껍질 갈라짐·암석 절리·낙엽 썩음을 시뮬레이션해 PBR 4맵을 굽는 Rust 도구 MapSynth를 4 vCPU 컨테이너에서 빌드하고 실행했다. 1024px 네 소재를 5.76초에 16 PNG 26.2MB로 만들었고 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 0.826~1.422로 기준 2.5 아래였다. C 컴파일러가 없어 막힌 빌드는 zig cc 래퍼로 83초에 통과했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/mapsynth-92kb-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?", "description": "사진 스캔 대신 껍질 갈라짐·암석 절리·낙엽 썩음을 시뮬레이션해 PBR 4맵을 굽는 Rust 도구 MapSynth를 4 vCPU 컨테이너에서 빌드하고 실행했다. 1024px 네 소재를 5.76초에 16 PNG 26.2MB로 만들었고 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 0.826~1.422로 기준 2.5 아래였다. C 컴파일러가 없어 막힌 빌드는 zig cc 래퍼로 83초에 통과했다.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html", "image": "https://changgi.archives.ai.kr/blog/og/mapsynth-92kb-ko.png", "keywords": "MapSynth, Rust, PBR, 절차적 텍스처, Three.js", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/mapsynth-92kb-pbr.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?</h1>
+      <p class="article__dek">표면이 만들어지는 과정을 시뮬레이션한다는 말을 숫자로 확인했다. 빌드 83초, 생성 5.76초, 재현 16/16, 이음새 비 0.826~1.422, 그리고 산출 PNG가 스캔 JPEG보다 크다는 사실까지.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 27일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MapSynth</span><span class="tagline">Rust</span><span class="tagline">PBR</span><span class="tagline">절차적 텍스처</span><span class="tagline">Three.js</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">사진 스캔 <span class="nw">11MB</span> 대신 <span class="nw">92KB</span> Rust 코드로 PBR 텍스처를 만들 수 있을까?</p>
+      <p class="brief__ans">네 소재를 시뮬레이션하는 MapSynth를 4 vCPU에서 빌드해 <span class="nw">1024px</span> 4맵 16장을 <span class="nw">5.76초</span>·<span class="nw">26.2MB</span>로 구웠다. 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 <span class="nw">0.826~1.422</span>로 기준 2.5 아래였다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>게임·3D 전시관용 텍스처 파이프라인을 만드는 개발자</li><li>절차적 생성과 재현 가능한 자산 빌드에 관심 있는 엔지니어</li><li>Rust CLI를 실제로 빌드·검증해 보려는 리더</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#92kb는-어디서-나온-숫자인가"><span class="n">01</span><span><span class="nw">92KB</span>는 어디서 나온 숫자인가</span></a></li><li><a href="#c-컴파일러가-없어-막힌-빌드를-zig-cc로-83초에-통과했다"><span class="n">02</span><span>C 컴파일러가 없어 막힌 빌드를 zig cc로 <span class="nw">83초</span>에 통과했다</span></a></li><li><a href="#4-vcpu에서-1024-네-소재를-576초에-구웠다"><span class="n">03</span><span>4 vCPU에서 1024 네 소재를 <span class="nw">5.76초</span>에 구웠다</span></a></li><li><a href="#같은-씨앗이면-바이트까지-같다-변주는-seed-하나로"><span class="n">04</span><span>같은 씨앗이면 바이트까지 같다 — 변주는 seed 하나로</span></a></li><li><a href="#이음새가-보이는지-감상이-아니라-숫자로-판정한다"><span class="n">05</span><span>이음새가 보이는지 감상이 아니라 숫자로 판정한다</span></a></li><li><a href="#3d-전시관-바닥에-끼우는-방법"><span class="n">06</span><span>3D 전시관 바닥에 끼우는 방법</span></a></li><li><a href="#한계-산출-png는-스캔-jpeg보다-크다"><span class="n">07</span><span>한계 — 산출 PNG는 스캔 JPEG보다 크다</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — <span class="nw">92KB</span> 소스와 <span class="nw">11MB</span> 스캔</li><li>2층 — <span class="nw">5.76초</span> 생성과 16/16 재현</li><li>3층 — 이음새 비와 빌드 실패</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 27일</span>, xirtus/Mapsynth(구 Matsynth, MPL-2.0, Rust)를 이 컨테이너에서 클론해 빌드하고 실제로 돌렸다. 업스트림 README는 이 도구를 사진 한 장 없이 수학으로 기른 PBR 소재라고 소개한다. 신디사이저가 녹음을 재생하는 대신 줄과 울림판을 시뮬레이션하듯, 나무껍질이 굵어지며 갈라지는 과정, 바위가 절리로 쪼개지고 풍화되는 과정, 낙엽이 쌓여 썩는 과정을 계산해 PBR 4맵(albedo·OpenGL normal·roughness·16-bit height)으로 굽는다.</p>
+<p>README가 내세운 비교는 숫자 두 개다. 사진 스캔(1k JPEG) 네 소재가 <span class="nw">11.0MB</span>이고 MapSynth는 <span class="nw">92KB</span>의 Rust 코드와 피팅 곡선으로 같은 네 소재를 만든다. 이 숫자를 그대로 믿지 않고 클론에서 직접 빌드·생성·검수까지 돌렸다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-27/mapsynth-4x4-ko-1227.jpg" alt="콘택트시트: MapSynth 내장 4소재 1024×1024 seed 7의 4맵. forest_floor→forrest_ground_01, bark→bark_willow, rock_face→rock_face_04, mud_leaves→brown_mud_leaves_01 순으로 albedo(diff, sRGB), normal(OpenGL +Y), roughness(8-bit), height(16-bit)를 나란히 놓았다. xirtus/Mapsynth f214b8ba, 2026-12-27 실측, 생성 5.8초, 16 PNG, 26.2 MB, 같은 씨앗 두 번에 16/16 해시 동일." width="1244" height="1466" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 내장 4소재 <span class="nw">1024px</span>·seed 7의 16장. 맨 위 열이 albedo, 두 번째가 OpenGL 노멀, 세 번째가 거칠기, 맨 오른쪽이 16-bit 높이다.</figcaption></figure>
+
+<h2 id="92kb는-어디서-나온-숫자인가"><span class="num">01</span><span class="nw">92KB</span>는 어디서 나온 숫자인가</h2>
+<p>업스트림 README의 표는 네 소재의 크기를 <span class="nw">11.0 MB</span>(1k JPEG)와 <span class="nw">92 KB</span> of Rust and fitted curves로 적는다. 정확한 집계 범위는 README에 없다. 클론에서 직접 세 보면 네 소재를 기르는 엔진 파일이 <code>bark.rs</code> 32,298 B, <code>ground.rs</code> 25,583 B(forest_floor와 mud_leaves가 함께 쓴다), <code>rock.rs</code> 14,325 B이고 피팅 곡선 <code>fits/*.calib</code> 네 개가 2,614 B다. 두 지면 소재가 함께 쓰는 <code>noise.rs</code>·<code>field.rs</code>·<code>material.rs</code> 13,522 B를 더하면 88,342 B, <code>lib.rs</code>까지 넣으면 93,200 B다. 어느 쪽이든 <span class="nw">92KB</span> 안팎이다.</p>
+<p>저장소 전체 <code>src/</code>는 그 숫자와 다르다. <code>.rs</code> 파일 <span class="nw">22,780줄</span>, <span class="nw">1.0MB</span>이고 solid·masonry·object·events·people처럼 다른 엔진이 함께 들어 있다. <span class="nw">92KB</span>는 내장 네 소재를 기르는 코드의 크기이지 저장소 전체의 크기가 아니다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 사진 스캔과 MapSynth 비교. 왼쪽 사진 스캔은 1k JPEG 4종 11.0MB, 해상도 고정, 스캔 하나에 변주 하나. 오른쪽 MapSynth는 bark.rs 32,298 B, ground.rs 25,583 B, rock.rs 14,325 B, fits 2,614 B에 공용 13,522 B를 더해 88,342 B, lib.rs 포함 93,200 B, 업스트림 표기는 92 KB. seed로 4맵 diff·nor_gl·rough·disp(16-bit)을 굽고 해상도 512~4096, 변주는 seed 하나, 프리셋 120개. 아래에 4 vCPU 빌드 83초, 바이너리 2.5 MB, 1024 4소재 5.76초, 16 PNG 26.2 MB를 적었다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">사진을 자르는가, 표면이 자라는 과정을 굽는가</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">MapSynth 2026-12-27 실측 · xirtus/Mapsynth 커밋 f214b8ba · MPL-2.0 · Rust</text>
+
+  <rect x="16" y="68" width="418" height="204" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="94" font-size="13" font-weight="700" fill="#334155">사진 스캔 (Poly Haven 등)</text>
+  <text x="30" y="120" font-size="11.5" fill="#0f172a">1k JPEG 4종 = 11.0 MB 다운로드</text>
+  <text x="30" y="142" font-size="11.5" fill="#0f172a">해상도 고정 · 스캔 하나에 변주 하나</text>
+  <text x="30" y="164" font-size="11.5" fill="#0f172a">표면을 사진으로 찍어 diff·nor·rough·disp 로 분해</text>
+  <text x="30" y="196" font-size="11.5" fill="#64748b">파일 이름: &lt;scan&gt;_diff_1k.jpg · _nor_gl_1k.jpg · _rough_1k.jpg</text>
+  <text x="30" y="226" font-size="11.5" fill="#64748b">용량은 산출물 기준 — JPEG 이라 작다</text>
+  <text x="30" y="252" font-size="11.5" fill="#64748b">변주를 늘리면 스캔을 더 받아야 한다</text>
+
+  <rect x="466" y="68" width="418" height="204" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="480" y="94" font-size="13" font-weight="700" fill="#0f766e">MapSynth — 표면이 만들어진 과정을 시뮬레이션</text>
+  <text x="480" y="120" font-size="11.5" fill="#0f172a">bark.rs 32,298 · ground.rs 25,583 · rock.rs 14,325 · fits 2,614 B</text>
+  <text x="480" y="140" font-size="11.5" fill="#0f172a">+ 공용 noise·field·material 13,522 B = 88,342 B (lib.rs 포함 93,200 B)</text>
+  <text x="480" y="162" font-size="11.5" fill="#0f766e">seed → 4맵: diff · nor_gl · rough · disp(16-bit)</text>
+  <text x="480" y="184" font-size="11.5" fill="#0f172a">해상도 512~4096 · 변주는 seed 하나 · 프리셋 120개</text>
+  <text x="480" y="214" font-size="11.5" fill="#64748b">파일 이름은 Poly Haven 스캔 규칙 그대로 → 경로만 바꿔 끼운다</text>
+  <text x="480" y="238" font-size="11.5" fill="#64748b">용량은 코드 기준 — 산출 PNG 는 1024 4소재 26.2 MB</text>
+  <text x="480" y="262" font-size="11.5" fill="#64748b">업스트림 README 표기: 92 KB of Rust and fitted curves</text>
+
+  <rect x="16" y="286" width="868" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="308" font-size="11.5" fill="#0f172a">우리 빌드: 4 vCPU · cargo build 83초 · 바이너리 2,523,720 B · 1024 4소재 5.76초 → 16 PNG 26.2 MB · 프리셋 120 (bark 22 · ground 35 · masonry 28 · rock 35)</text>
+  <text x="30" y="330" font-size="10.5" fill="#64748b">출처: deliverables/mapsynth-test-20261227/README.md · benchmark.json · _src/Mapsynth 소스 크기 wc -c 실측</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 스캔은 완성된 표면의 사진이고 MapSynth는 표면이 자라는 규칙을 코드로 들고 있다. 그래서 해상도와 변주가 씨앗과 크기 인자로 정해진다.</figcaption></figure>
+
+<h2 id="c-컴파일러가-없어-막힌-빌드를-zig-cc로-83초에-통과했다"><span class="num">02</span>C 컴파일러가 없어 막힌 빌드를 zig cc로 <span class="nw">83초</span>에 통과했다</h2>
+<p>빌드 명령은 <code>cargo build --release --bin mapsynth</code> 하나다. 요구 Rust 1.95, edition 2024이고 이 컨테이너의 rustc·cargo 1.101.0으로 통과했다. 의존성은 <code>image 0.25.10</code>(png 0.18.1·zune-jpeg 0.5.17·flate2 1.1.11·moxcms 0.8.2)뿐이고 <code>bytemuck</code>은 선택 피처 <code>gpu</code>에만 붙는다. 기본 빌드에는 GPU가 필요 없다.</p>
+<p>첫 시도는 다른 컨테이너에서 흔한 벽에 걸렸다. 이 환경에는 C 컴파일러(<code>cc</code>)가 없다. 그래서 musl 타깃에 <code>rust-lld</code>를 링커로 지정했는데 크레이트 자신은 musl로 링크되지만 호스트용 빌드 스크립트(<code>crc32fast</code> 등)는 gnu 타깃으로 링크되고 그 자리에서 <code>error: linker cc not found</code>로 멈췄다. 시스템에 <code>crt1.o</code>와 <code>libc.so</code> 링커 스크립트도 없었다.</p>
+<p>해결은 <code>pip install --target &lt;폴더&gt; ziglang</code>(0.17.1, wheel <span class="nw">101.1MB</span>, 푼 크기 <span class="nw">413MB</span>)으로 <code>zig cc</code>를 받아 <code>cc</code>로 감싼 래퍼를 PATH 앞에 두는 것이었다. 이때 <code>/tmp</code>가 <span class="nw">128MB</span> tmpfs라 pip이 먼저 <code>No space left on device</code>로 터졌고 TMPDIR을 작업 폴더로 바꿔 통과했다. 첫 빌드는 의존성 다운로드와 컴파일을 포함해 83초였고 <code>target/</code>은 <span class="nw">64MB</span>, 바이너리는 2,523,720 B(<span class="nw">2.5MB</span>, ELF PIE stripped, libm·libc만 동적 링크)다. 빌드 뒤 <code>target/</code>·ziglang·zig 캐시는 지웠다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-27/mapsynth-build-ko-1227.png" alt="터미널 캡처: rustc 1.101.0, cargo 1.101.0. cargo build --release --bin mapsynth 는 Finished release profile [optimized] target(s) in 1m 22s, 83초, target 64 MB 삭제, 바이너리 2,523,720 B ELF 64-bit PIE stripped libm+libc. musl 타깃에 rust-lld 링커를 주면 error: linker cc not found, 호스트 빌드 스크립트가 gnu 호스트로 링크하고 crt1.o와 libc.so가 없다. pip install --target &lt;dir&gt; ziglang 0.17.1 wheel 101.1 MB, unpacked 413 MB 후 zig cc 래퍼를 cc로 두고 PATH 앞에 두면 1m 22s에 빌드 OK. TMPDIR=/tmp tmpfs 128 MB에서 No space left on device가 났고 작업 폴더로 옮겨 해결. 의존성 image 0.25.10, png 0.18.1, zune-jpeg 0.5.17, flate2 1.1.11, moxcms 0.8.2, bytemuck gpu feature only." width="820" height="488" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 빌드 로그 요약. C 컴파일러가 없는 리눅스 컨테이너에서 zig cc 래퍼로 통과한 과정이다.</figcaption></figure>
+
+<h2 id="4-vcpu에서-1024-네-소재를-576초에-구웠다"><span class="num">03</span>4 vCPU에서 1024 네 소재를 <span class="nw">5.76초</span>에 구웠다</h2>
+<p>빌드한 release 바이너리로 내장 소재 네 개(forest_floor·bark·rock_face·mud_leaves)를 <span class="nw">1024px</span>·seed 7로 구웠다. 소재별로 forest_floor <span class="nw">0.96초</span>, bark <span class="nw">2.36초</span>, rock_face <span class="nw">1.72초</span>, mud_leaves <span class="nw">0.72초</span>, 합계 5.76초였다. 같은 명령을 다시 돌리면 <span class="nw">6.23초</span>가 걸렸고 이 컨테이너는 공유 환경이라 실행마다 조금씩 흔들린다. 산출은 16 PNG, 26.2MB다.</p>
+<p><span class="nw">2048px</span>로 올리면 네 소재 합계가 <span class="nw">23.02초</span>, <span class="nw">87MB</span>가 된다. 프리셋 <code>pine_bark</code>는 <span class="nw">2048px</span>에서 <span class="nw">9.06초</span>(재차 <span class="nw">8.62초</span>)·<span class="nw">17.9MB</span>, <span class="nw">4096px</span>에서 <span class="nw">60.59초</span>·56.6MB였다. 조각돌 프리셋 <code>cobblestone_01</code>에 <code>--stack</code>을 주면 <span class="nw">1024px</span>에서 기본 4맵에 곡률·공동·틈·조각돌 id·부호 거리(sdf)를 더해 9 PNG를 <span class="nw">2.17초</span>에 <span class="nw">11.7MB</span>로 낸다. <code>cards rock_face</code>는 마름·젖음·웅덩이·마모·이끼·오래된 젖음을 여섯 표정으로 렌더해 1548×1030 시트 한 장을 <span class="nw">10초</span>에 만든다.</p>
+<p>업스트림 README는 같은 네 소재를 4코어에서 약 <span class="nw">2.8초</span>로 적는다. 이 컨테이너의 4 vCPU 측정은 <span class="nw">5.76초</span>로 그보다 두 배쯤 길었다. CPU 모델과 캐시 상태가 다르므로 배율을 일반화하지 않는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-27/mapsynth-bench-ko-1227.png" alt="표 캡처: MapSynth 생성 실측. gen 1024 seed 7 내장 4소재 5.76초 재차 6.23초 16 PNG 26.2 MB, gen 2048 seed 7 23.02초 16 PNG 87 MB, preset pine_bark 2048 9.06초 재차 8.62초 4 PNG 17.9 MB, preset pine_bark 4096 60.59초 4 PNG 56.6 MB, preset cobblestone_01 1024 --stack masonry 조각돌 9개 2.17초 9 PNG 11.7 MB, cards rock_face 1024 6가지 표정 10.00초 시트 1장 3.8 MB. AMD EPYC 9R45 4 vCPU, RAM 3.9 GiB, 첫 빌드 83초, 바이너리 2,523,720 B." width="820" height="398" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. 생성 시간과 산출. 같은 seed 두 번에 16/16·4/4·9/9 해시가 같았고 seed 7과 8은 다른 해시였다.</figcaption></figure>
+
+<h2 id="같은-씨앗이면-바이트까지-같다-변주는-seed-하나로"><span class="num">04</span>같은 씨앗이면 바이트까지 같다 — 변주는 seed 하나로</h2>
+<p>가장 눈에 띈 성질은 재현성이다. <code>gen --size 1024 --seed 7</code>을 임시 폴더에 한 번 더 돌려 <span class="nw">16개</span> PNG의 sha256을 비교했더니 16/16이 같았다. <code>preset pine_bark --size 2048</code>은 4/4, <code>cobblestone_01 --stack</code>은 9/9가 같았다. 반대로 seed 7과 seed 8은 bark diff 해시가 달랐다. 씨앗이 곧 소재의 정체성이고 같은 씨앗은 빌드 캐시처럼 다룰 수 있다는 뜻이다.</p>
+<p><code>mapsynth_manifest.json</code>에는 파일마다 역할·크기·해시와 검수 지표가 남는다. 예를 들어 <code>bark_willow_diff_1k.png</code>의 sha256은 <code>e761df59d065…</code>로 시작한다. 프리셋은 씨앗이 프리셋 파일 안에 <code>seed 7</code>로 박혀 있어서 <code>--seed</code>를 줘도 바뀌지 않고 <code>--seed</code>는 내장 네 소재에만 통한다.</p>
+<div class="code"><div class="code__bar"><span class="fname">src/lib.rs (grow -- same name, size and seed give the same pixels)</span><span class="lang">rust</span><button type="button" class="code__copy">복사</button></div><pre><code>// Grow a 1024² rock face with its fitted tone curve; deterministic per seed, tileable.
+let rock = mapsynth::grow(&quot;rock_face&quot;, 1024, 7).unwrap();
+rock.write(std::path::Path::new(&quot;out&quot;), &quot;rock_face_04&quot;)?;
+</code></pre></div>
+<p>CLI에서는 프리셋을 이름으로 부르고 여러 장을 한 번에 구울 때는 <code>gen --mats bark,rock_face</code>처럼 소재를 고른다. 해상도는 512부터 4096까지 인자 하나로 정하고 네 소재를 4K로 다 구우면 bark 한 소재에만 <span class="nw">60.59초</span>가 걸렸다.</p>
+<h2 id="이음새가-보이는지-감상이-아니라-숫자로-판정한다"><span class="num">05</span>이음새가 보이는지 감상이 아니라 숫자로 판정한다</h2>
+<p>타일링 텍스처의 품질은 취향 문제로 남기 쉽다. 이 도구는 검수를 숫자로 고정한다. 래퍼 <code>mapsynth_gen.py verify</code>는 소재마다 4맵 세트(diff·nor_gl·rough·disp)가 있는지, 정사각형인지, albedo 밝기 표준편차가 3 이상인지, roughness 표준편차가 0.8 이상인지, OpenGL 노멀의 B 평균이 150 이상이고 R·G 평균이 110~146인지, 16-bit 높이의 고유 레벨이 256 이상인지를 본다. 여기에 타일 이음새 비(seam ratio)가 2.5 이하여야 한다.</p>
+<p>이음새 비는 가장자리 차의 평균을 안쪽 이웃 차의 평균으로 나눈 값이다. 세로로 이어 붙일 때 마주 닿는 첫 열과 마지막 열의 차이(가장자리 차)가, 이미지 안쪽에서 이웃한 두 열이 보통 차이 나는 정도(안쪽 이웃 차)보다 크지 않으면 이음새가 보이지 않는다. 1.0이면 완전히 이어지고 2.5를 넘으면 그 이미지는 탈락한다.</p>
+<p>실측에서 <span class="nw">1024px</span>·seed 7의 16장 가운데 판정 대상 12장(albedo·normal_gl·height16 각 4장)의 이음새 비는 최소 0.826(bark_willow normal의 y방향), 최대 1.422(rock_face height의 y방향)였다. 16장 모두 <code>ok: true</code>, <code>problems: []</code>였다. albedo 밝기 표준편차는 12.3~23.7, 노멀 B 평균은 <span class="nw">231.01~248.46, </span>roughness 표준편차는 <span class="nw">2.47~12.68, </span>16-bit 높이의 고유 레벨은 <span class="nw">40,219~58,590</span>이었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-27/mapsynth-verify-ko-1227.png" alt="표 캡처: mapsynth_gen.py verify 1024 seed 7 결과. bark_willow albedo std 12.3 normal B 235.94 rough std 2.47 height levels 58,590 max seam 1.226. brown_mud_leaves_01 18.4, 231.01, 12.68, 40,219, 1.075. forrest_ground_01 17.16, 234.11, 7.56, 46,841, 1.094. rock_face_04 23.7, 248.46, 10.21, 40,873, 1.422. 기준 albedo std 3 이상, normal B 150 이상, R/G 110~146, rough std 0.8 이상, height levels 256 이상, seam 2.5 이하, 16 files ok true problems 비어 있음." width="820" height="345" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 5. 소재별 검수 지표. 네 소재 모두 모든 기준을 통과했다.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 타일 이음새 비 공식과 판정 12장의 막대그래프. seam_x는 첫 열과 마지막 열 차의 평균을 이웃 열 차 평균으로 나눈 값이고 seam_y는 행 방향이다. 1.0이면 완전히 이어지고 기준은 2.5 이하다. albedo 4장 0.925·1.055·1.094·1.120, normal_gl 4장 1.091·1.075·1.016·1.012, height16 4장 1.226·1.046·0.925·1.422로 전부 2.5 아래다. 최소 0.826 bark normal y, 최대 1.422 rock height y.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">이음새 비 = 가장자리 차 ÷ 안쪽 이웃 차 — 12장 전부 기준 2.5 아래</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">1024 · seed 7 · 판정 대상 albedo · normal_gl · height16 각 4장 · 최소 0.826 (bark normal y) · 최대 1.422 (rock height y)</text>
+
+  <rect x="16" y="68" width="330" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="30" y="94" font-size="12.5" font-weight="700" fill="#0f766e">공식</text>
+  <text x="30" y="120" font-size="11" fill="#0f172a">seam_x = mean |a[:, 0] − a[:, −1]|</text>
+  <text x="30" y="140" font-size="11" fill="#0f172a">            ÷ mean |a[:, i+1] − a[:, i]|</text>
+  <text x="30" y="164" font-size="11" fill="#0f172a">seam_y = 행 방향으로 같은 식</text>
+  <text x="30" y="192" font-size="11.5" font-weight="700" fill="#0f766e">1.0 = 완전히 이어짐 · 2.5 초과 = 탈락</text>
+  <text x="30" y="220" font-size="11" fill="#334155">판정: albedo · normal_gl · height16</text>
+  <text x="30" y="240" font-size="11" fill="#334155">roughness 4장은 이음새 기준 밖 (std 만 봄)</text>
+  <text x="30" y="268" font-size="11" fill="#334155">조각돌 --stack 의 stone_id 2.552 는</text>
+  <text x="30" y="286" font-size="11" fill="#334155">부가맵이라 판정 대상이 아니다</text>
+  <text x="30" y="316" font-size="11.5" font-weight="700" fill="#0f766e">16 files · ok true · problems []</text>
+  <text x="30" y="344" font-size="10.5" fill="#64748b">limits: diff_std ≥ 3 · rough_std ≥ 0.8</text>
+  <text x="30" y="362" font-size="10.5" fill="#64748b">normal_blue ≥ 150 · height_levels ≥ 256 · seam ≤ 2.5</text>
+
+  <rect x="360" y="68" width="524" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="374" y="92" font-size="12.5" font-weight="700" fill="#0f172a">판정 12장의 이음새 비 (막대 높이 = 비)</text>
+  <text x="374" y="110" font-size="10.5" fill="#64748b">막대 순서: bark_willow · brown_mud_leaves_01 · forrest_ground_01 · rock_face_04</text>
+  <line x1="390" y1="140" x2="874" y2="140" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="872" y="134" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="end">기준 2.5</text>
+  <line x1="390" y1="320" x2="874" y2="320" stroke="#94a3b8"/>
+  <text x="384" y="323" font-size="9.5" fill="#64748b" text-anchor="end">0</text>
+  <line x1="390" y1="248" x2="394" y2="248" stroke="#94a3b8"/>
+  <text x="384" y="251" font-size="9.5" fill="#64748b" text-anchor="end">1.0</text>
+  <line x1="390" y1="176" x2="394" y2="176" stroke="#94a3b8"/>
+  <text x="384" y="179" font-size="9.5" fill="#64748b" text-anchor="end">2.0</text>
+
+  <rect x="400" y="253" width="24" height="67" rx="2" fill="#0f766e"/>
+  <text x="412" y="248" font-size="9" fill="#334155" text-anchor="middle">.925</text>
+  <rect x="430" y="244" width="24" height="76" rx="2" fill="#0f766e"/>
+  <text x="442" y="239" font-size="9" fill="#334155" text-anchor="middle">1.055</text>
+  <rect x="460" y="241" width="24" height="79" rx="2" fill="#0f766e"/>
+  <text x="472" y="236" font-size="9" fill="#334155" text-anchor="middle">1.094</text>
+  <rect x="490" y="239" width="24" height="81" rx="2" fill="#0f766e"/>
+  <text x="502" y="234" font-size="9" fill="#334155" text-anchor="middle">1.12</text>
+  <text x="457" y="338" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">albedo</text>
+
+  <rect x="560" y="241" width="24" height="79" rx="2" fill="#475569"/>
+  <text x="572" y="236" font-size="9" fill="#334155" text-anchor="middle">1.091</text>
+  <rect x="590" y="243" width="24" height="77" rx="2" fill="#475569"/>
+  <text x="602" y="238" font-size="9" fill="#334155" text-anchor="middle">1.075</text>
+  <rect x="620" y="247" width="24" height="73" rx="2" fill="#475569"/>
+  <text x="632" y="242" font-size="9" fill="#334155" text-anchor="middle">1.016</text>
+  <rect x="650" y="247" width="24" height="73" rx="2" fill="#475569"/>
+  <text x="662" y="242" font-size="9" fill="#334155" text-anchor="middle">1.012</text>
+  <text x="617" y="338" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">normal_gl</text>
+
+  <rect x="720" y="232" width="24" height="88" rx="2" fill="#b45309"/>
+  <text x="732" y="227" font-size="9" fill="#334155" text-anchor="middle">1.226</text>
+  <rect x="750" y="245" width="24" height="75" rx="2" fill="#b45309"/>
+  <text x="762" y="240" font-size="9" fill="#334155" text-anchor="middle">1.046</text>
+  <rect x="780" y="253" width="24" height="67" rx="2" fill="#b45309"/>
+  <text x="792" y="248" font-size="9" fill="#334155" text-anchor="middle">.925</text>
+  <rect x="810" y="218" width="24" height="102" rx="2" fill="#b45309"/>
+  <text x="822" y="213" font-size="9" fill="#334155" text-anchor="middle">1.422</text>
+  <text x="777" y="338" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">height16</text>
+
+  <text x="374" y="370" font-size="10.5" fill="#64748b">출처: deliverables/mapsynth-test-20261227/verify_gen_1024_seed7.json · limits 재기재</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 6. 가장자리 차와 안쪽 이웃 차의 비가 1에 가까우면 타일이 이어진다. 판정 12장은 최소 0.826, 최대 1.422로 기준 2.5 아래에 머물렀다.</figcaption></figure>
+
+<h2 id="3d-전시관-바닥에-끼우는-방법"><span class="num">06</span>3D 전시관 바닥에 끼우는 방법</h2>
+<p>이 도구의 실용적인 장점은 파일 이름이다. 산출 PNG는 <code>bark_willow_diff_1k.png</code>, <code>bark_willow_nor_gl_1k.png</code>처럼 Poly Haven 스캔과 같은 규칙을 쓴다. 그래서 엔진에서 텍스처 경로만 바꾸면 스캔을 합성으로 갈아 끼울 수 있다.</p>
+<p>래퍼의 <code>snippet</code> 명령은 Three.js 연동 코드를 만들어 준다. <code>MeshStandardMaterial</code>에 <code>map</code>(diff, sRGB), <code>normalMap</code>(nor_gl, 선형), <code>roughnessMap</code>(rough)을 물리고 <code>roughness: 1.0</code>, <code>metalness: 0.0</code>을 준다. 16-bit <code>disp</code>는 <code>displacementMap</code>으로 쓰지 않는다(평면이 쪼개진다). 실제 변위는 <code>relief3d</code> 명령으로 따로 뽑고 일반 재질에는 노멀 맵만으로 충분하다. Three.js r149 번들은 <code>map.encoding = THREE.sRGBEncoding</code>, r152 이후는 <code>map.colorSpace = THREE.SRGBColorSpace</code>를 쓴다.</p>
+<div class="code"><div class="code__bar"><span class="fname">assets/tex/mapsynth_three.js (excerpt)</span><span class="lang">js</span><button type="button" class="code__copy">복사</button></div><pre><code>const t = (suffix) =&gt; {
+  const tex = new THREE.TextureLoader().load(`assets/tex/cobblestone_01_${suffix}_2k.png`);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(10, 14);              // floor: [10, 14] · wall: [4, 2]
+  tex.anisotropy = 8;
+  return tex;
+};
+const floorMat = new THREE.MeshStandardMaterial({
+  map: t(&quot;diff&quot;),
+  normalMap: t(&quot;nor_gl&quot;),
+  roughnessMap: t(&quot;rough&quot;),
+  roughness: 1.0,
+  metalness: 0.0,
+  normalScale: new THREE.Vector2(1.0, 1.0),
+});
+</code></pre></div>
+<p><code>archive-tools/presentation/gallery-3d.html</code>의 3D 전시관은 지금 캔버스로 그린 <code>stoneCanvas()</code> 바닥과 <code>wallCanvas()</code> 벽을 쓴다. 그 자리를 <code>cobblestone_large_01</code>(바닥, <span class="nw">2048px</span>)과 <code>plastered_stone_wall</code>(벽, <span class="nw">2048px</span>)로 바꾸면 같은 반복 횟수 <code>[10, 14]</code>, <code>[4, 2]</code>에서 바로 붙는다. <span class="nw">120개</span> 프리셋은 엔진별로 bark 22·ground 35·masonry 28·rock 35로 나뉜다.</p>
+<h2 id="한계-산출-png는-스캔-jpeg보다-크다"><span class="num">07</span>한계 — 산출 PNG는 스캔 JPEG보다 크다</h2>
+<p>숫자를 정직하게 비교하면 산출물의 용량은 스캔보다 크다. Poly Haven의 1k JPEG 네 소재가 11.0MB인데, 우리가 구운 <span class="nw">1024px</span> 16장은 무손실 PNG에 16-bit 높이를 포함해 26.2MB다. 바이트를 줄이려면 JPEG나 WebP로 변환해 배포해야 하고 16-bit 높이는 변위에 쓰지 않는다면 8-bit로 줄여도 된다. <span class="nw">92KB</span>의 이점은 원본 규칙의 크기와 해상도·변주를 고르는 자유도에서 나온다. 전송하는 파일의 크기는 오히려 스캔보다 크다.</p>
+<p>다른 한계도 남는다. 4K bark는 4 vCPU에서 <span class="nw">60.6초</span>가 걸렸고 한 번에 한 소재만 구운다. 기본 빌드에는 GPU 피처(<code>wgpu</code>)가 없다. 프리셋의 씨앗은 파일에 고정돼 있어 <code>--seed</code>가 통하지 않는다. <code>--stack</code> 부가맵은 masonry 프리셋만 낼 수 있다. 스캔과의 A/B 비교(<code>ab</code>)와 새 프리셋 피팅(<code>fit</code>)은 참조 스캔이 필요해 래퍼에서 빼 두었다. 파이썬 폴백은 같은 파일 이름과 타일링만 맞춘 자리표시 값노이즈이고 질감은 빌드한 바이너리만의 것이다.</p>
+<p>업스트림도 README에서 숲을 거리로 볼 때는 견디지만 팔 길이에서는 껍질 스케일과 풀잎, 암석 절리가 합성물로 읽힌다고 적는다. 우리가 확인한 것은 물리적인 정확성이 아니라, 생성 시간·재현성·이음새·노멀 인코딩·16-bit 높이라는 검수 지표가 기준을 통과한다는 것이다. 검수에는 <code>cobblestone_01 --stack</code>의 <code>stone_id</code> 부가맵 이음새 2.552처럼 판정 대상 밖에서 2.5를 넘는 값도 있다. 이 부가맵은 albedo·normal·height의 이음새 기준에 넣지 않았다.</p>
+<p>래퍼 스킬의 자체 시험은 23/23, 툴킷 게이트 자체 시험은 5/5가 통과했다. 생성 시간 <span class="nw">5.76초</span>와 <span class="nw">6.23초</span>의 차이처럼 이 컨테이너의 수치는 실행마다 흔들리므로, 다른 기기에서 다시 잴 때는 CPU 코어 수와 캐시 상태를 함께 적어야 한다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — Can <span class="nw">92 KB</span> of Rust Grow the PBR Maps That <span class="nw">11 MB</span> of Photo Scans Deliver?: https://changgi.archives.ai.kr/blog/en/posts/mapsynth-92kb-pbr.html</li>
+<li>xirtus/Mapsynth (구 Matsynth · MPL-2.0 · 커밋 f214b8ba): https://github.com/xirtus/Mapsynth</li>
+<li>Three.js — MeshStandardMaterial: https://threejs.org/docs/#api/en/materials/MeshStandardMaterial</li>
+<li>지난 글 — 스캐너를 Rust와 Rattle로 다시 쓰면 정말 <span class="nw">25배</span> 빨라지나: https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html</li>
+<li>지난 글 — 빈칸은 지우지 않고 가설로만 남긴다: https://changgi.archives.ai.kr/blog/posts/lacuna-hypothesis-layer.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#92kb는-어디서-나온-숫자인가">92KB는 어디서 나온 숫자인가</a></li><li><a href="#c-컴파일러가-없어-막힌-빌드를-zig-cc로-83초에-통과했다">C 컴파일러가 없어 막힌 빌드를 zig cc로 83초에 통과했다</a></li><li><a href="#4-vcpu에서-1024-네-소재를-576초에-구웠다">4 vCPU에서 1024 네 소재를 5.76초에 구웠다</a></li><li><a href="#같은-씨앗이면-바이트까지-같다-변주는-seed-하나로">같은 씨앗이면 바이트까지 같다 — 변주는 seed 하나로</a></li><li><a href="#이음새가-보이는지-감상이-아니라-숫자로-판정한다">이음새가 보이는지 감상이 아니라 숫자로 판정한다</a></li><li><a href="#3d-전시관-바닥에-끼우는-방법">3D 전시관 바닥에 끼우는 방법</a></li><li><a href="#한계-산출-png는-스캔-jpeg보다-크다">한계 — 산출 PNG는 스캔 JPEG보다 크다</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html&text=11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>국가기록원 공업연구사 · 기록관리 × AI. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/short-drama-pilot-qc.html"><span>이전 글</span><b>AI로 만든 1분 세로 드라마, 자막 44개가 소리와 맞다는 걸 어떻게 확인했나</b></a><a class="next" href="../posts/musicfast-signed-url-1117.html"><span>다음 글</span><b>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

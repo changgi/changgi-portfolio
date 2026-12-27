@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:00:30 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:07:28 +0900</lastBuildDate>
+    <item>
+      <title>Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>1,117 tracks (4,919.5 MB) could not fit inside a 250 MB Vercel function bundle, so MusicFast moved them into three Supabase Storage buckets and made every request check entitlement before answering with a 302 to a 900-second signed URL. Upload and verification passed 1,117/1,117 and a local smoke run returned Range 206. Production deploy is still pending.</description>
+    </item>
+    <item>
+      <title>Can 92 KB of Rust Grow the PBR Maps That 11 MB of Photo Scans Deliver?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/mapsynth-92kb-pbr.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/mapsynth-92kb-pbr.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>MapSynth is a Rust tool that skips photo scans and simulates how a surface formed — bark splitting, rock jointing, leaves rotting — then bakes the result into four PBR maps. Built and run on a 4 vCPU container, it produced 16 PNG files at 1024 px for four materials in 5.76 s (26.2 MB). The same seed twice gave 16/16 identical hashes, and the seam ratio stayed between 0.826 and 1.422 against a 2.5 limit. With no C compiler in the container, zig cc got the build through in 83 s.</description>
+    </item>
     <item>
       <title>How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html</link>

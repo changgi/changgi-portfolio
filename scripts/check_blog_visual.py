@@ -58,6 +58,8 @@ PAGES = [
     ("ko-repostd", "/blog/posts/agentic-repo-standard.html"),
     ("ko-threeway", "/blog/posts/nextsast-three-way-core.html"),
     ("ko-dramaqc", "/blog/posts/short-drama-pilot-qc.html"),
+    ("ko-musicfast", "/blog/posts/musicfast-signed-url-1117.html"),
+    ("ko-mapsynth", "/blog/posts/mapsynth-92kb-pbr.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -92,6 +94,8 @@ PAGES = [
     ("en-repostd", "/blog/en/posts/agentic-repo-standard.html"),
     ("en-threeway", "/blog/en/posts/nextsast-three-way-core.html"),
     ("en-dramaqc", "/blog/en/posts/short-drama-pilot-qc.html"),
+    ("en-musicfast", "/blog/en/posts/musicfast-signed-url-1117.html"),
+    ("en-mapsynth", "/blog/en/posts/mapsynth-92kb-pbr.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

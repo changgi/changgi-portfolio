@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:00:30 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:07:28 +0900</lastBuildDate>
+    <item>
+      <title>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>음원 1,117곡 4,919.5MB를 Vercel 함수 번들(250MB 한도)에 넣을 수 없어 Supabase Storage 세 버킷으로 옮기고 요청마다 권한을 확인한 뒤 900초 서명 URL로 302를 돌려보내도록 바꿨다. 업로드와 검증은 1,117/1,117을 통과했고 로컬 스모크에서 Range 206을 확인했다. 프로덕션 배포는 아직 대기 중이다.</description>
+    </item>
+    <item>
+      <title>11MB 사진 스캔 대신 92KB Rust로 표면을 기를 수 있을까?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/mapsynth-92kb-pbr.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>사진 스캔 대신 껍질 갈라짐·암석 절리·낙엽 썩음을 시뮬레이션해 PBR 4맵을 굽는 Rust 도구 MapSynth를 4 vCPU 컨테이너에서 빌드하고 실행했다. 1024px 네 소재를 5.76초에 16 PNG 26.2MB로 만들었고 같은 씨앗 두 번에 16/16 해시가 같았고 이음새 비는 0.826~1.422로 기준 2.5 아래였다. C 컴파일러가 없어 막힌 빌드는 zig cc 래퍼로 83초에 통과했다.</description>
+    </item>
     <item>
       <title>AI로 만든 1분 세로 드라마, 자막 44개가 소리와 맞다는 걸 어떻게 확인했나</title>
       <link>https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html</link>

@@ -292,6 +292,22 @@ CARDS = [
          title="How Do You Check That 44\nSubtitles Line Up\nWith the Sound?", size=56,
          sub="57 cuts · subtitles 44/44 · −15.6 LUFS · black 0 · freeze 0 · 437 Vidu credits",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="musicfast-signed-url-ko", lang="ko", kicker="아키텍처 & 스토리지 · 9분",
+         title="4.9GB 음원 1,117곡,\n서버리스에 넣을 수\n없다면 어디에 두나", size=56,
+         sub="250MB 번들 → Supabase Storage 3버킷 · 서명 URL 900초 · 업로드 1,117/1,117",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="musicfast-signed-url-en", lang="en", kicker="Architecture & storage · 9 min",
+         title="1,117 Songs, 4.9 GB,\nNo Room in the\nServerless Bundle", size=58,
+         sub="250 MB cap → three Supabase buckets · 900 s signed URL · 1,117/1,117 uploaded",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="mapsynth-92kb-ko", lang="ko", kicker="절차적 텍스처 & Rust · 8분",
+         title="11MB 사진 스캔 대신\n92KB Rust로 표면을\n기를 수 있을까", size=58,
+         sub="1024 4소재 5.76초 · 16 PNG 26.2 MB · 16/16 해시 동일 · 이음새 0.826~1.422 (≤2.5)",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="mapsynth-92kb-en", lang="en", kicker="Procedural textures & Rust · 8 min",
+         title="Can 92 KB of Rust\nGrow What 11 MB of\nScans Deliver?", size=66,
+         sub="5.76 s for 4 materials · 16 PNG 26.2 MB · 16/16 identical · seam ≤ 1.422",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """
