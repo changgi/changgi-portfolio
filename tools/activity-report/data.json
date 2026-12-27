@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "site": "https://changgi.archives.ai.kr",
   "page": "report.html",
   "title": {
@@ -15,6 +15,555 @@
     "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
   },
   "days": [
+    {
+      "date": "2026-12-27",
+      "md": "12.27",
+      "short": {
+        "ko": "일",
+        "en": "Sun"
+      },
+      "weekday": {
+        "ko": "일요일",
+        "en": "Sunday"
+      },
+      "summary": {
+        "ko": "쉽패스트 4대 플랫폼 라이브 완성(MusicFast 1,117곡·BookFast 개통) · AiM 632곡·Vol.05 완결·MV 71~75호 0원 · 성탄 EP25~EP31 · 프로젝트 4트랙 8권·KDP 3권 · 《유리 파도》 3차 완성·Dreamina 《첫 잠수》 · 100일 도전 Day 4 · 기술블로그 4면·OG 72장·프로필 정리 · 전체 프로젝트 11회차·보안 0건·드라이브 35.57 GiB · 호롱이 114→121단계·푸름이 프레스킷·캘린더",
+        "en": "All four ShipFast platforms live (MusicFast 1,117 tracks, BookFast launched) · AiM 632 tracks and Vol.05 complete, MVs 71–75 at no cost · Christmas EP25–EP31 · 4 project books (8 volumes) and 3 KDP releases · 《Glass Tide》 completed, Dreamina The First Dive · 100-day Day 4 · 4 blog pages, 72 OG cards, profile cleanup · project check round 11, 0 security findings, 35.57 GiB to Drive · Horongi 114→121, Poreumi press kits and calendar"
+      },
+      "items": [
+        {
+          "slug": "shipfast-live",
+          "area": {
+            "ko": "개발·SaaS",
+            "en": "Engineering & SaaS"
+          },
+          "title": {
+            "ko": "쉽패스트 4대 수익화 플랫폼 라이브 완성 — MusicFast 1,117곡·BookFast 개통, DramaFast 2·3탄 배포, ClubFast CI",
+            "en": "All four ShipFast platforms live — MusicFast 1,117 tracks, BookFast launched, DramaFast seasons 2–3 deployed, ClubFast CI"
+          },
+          "desc": {
+            "ko": "쉽패스트 스택으로 만든 네 플랫폼이 모두 라이브로 닫혔습니다. MusicFast는 1,117곡을 Supabase Storage(서명 URL 302)로 옮겨 0.2.0으로 배포하고, 라이브 점검에서 찾은 미리듣기 엣지 캐시 버그를 커밋 3b9f2f0으로 고쳤습니다. BookFast는 bookfast.archives.ai.kr을 Cloudflare DNS·Supabase·GCP OAuth·Polar 5종으로 개통해 라이브 E2E를 통과했습니다. DramaFast 2·3탄은 Vercel 프로덕션 배포와 라이브 E2E를 마치고 5개 채널에 게시했고, DramaFast·ClubFast에 gitleaks 포함 CI를 신설해 4종 모두 NextSAST 0건이 됐습니다. MusicFast에는 상업 라이선스 /license·/pricing(커밋 a953342)과 루베르 벤치마킹 음원 수익화 3축을 붙였습니다(라이브 배포 대기).",
+            "en": "All four platforms on the ShipFast stack closed out live. MusicFast moved 1,117 tracks to Supabase Storage (signed-URL 302) and shipped 0.2.0, fixing a preview edge-cache bug found in the first live check (commit 3b9f2f0). BookFast went live at bookfast.archives.ai.kr with Cloudflare DNS, Supabase, Google OAuth and five Polar products, passing live E2E. DramaFast seasons 2–3 deployed to Vercel, passed live E2E and posted to five channels; new CI with gitleaks for DramaFast and ClubFast left all four at zero NextSAST findings. MusicFast also gained commercial /license and /pricing pages (commit a953342) and a three-track music-monetization plan benchmarked from Luber (live deploy pending)."
+          },
+          "figure": {
+            "ko": "4대 플랫폼 라이브 · 1,117곡 · NextSAST 0",
+            "en": "4 platforms live · 1,117 tracks · 0 NextSAST"
+          },
+          "metrics": [
+            {
+              "ko": "MusicFast 1,117곡 라이브(0.2.0) — Storage 3버킷 1,117객체 4,919.5MB, /api/stream 서명 URL 302, 엣지 캐시 수정 3b9f2f0, Vitest 54/54",
+              "en": "MusicFast 1,117 tracks live (0.2.0) — 1,117 objects in three Storage buckets (4,919.5 MB), signed-URL 302 on /api/stream, edge-cache fix 3b9f2f0, Vitest 54/54"
+            },
+            {
+              "ko": "BookFast 라이브 — bookfast.archives.ai.kr HTTP 200, Vercel·Cloudflare DNS·Supabase·GCP OAuth·Polar 5종·라이브 E2E(실결제 0원)",
+              "en": "BookFast live — bookfast.archives.ai.kr HTTP 200, Vercel, Cloudflare DNS, Supabase, Google OAuth, five Polar products, live E2E (no real charge)"
+            },
+            {
+              "ko": "DramaFast 2·3탄 Vercel 배포·라이브 E2E PASS·SNS 5채널 게시 — Threads 4연속·LinkedIn urn:li:activity:7542792678611222528·YouTube 6MMrHPGOkAo",
+              "en": "DramaFast seasons 2–3 deployed to Vercel, live E2E PASS and five-channel posts — four Threads posts, LinkedIn urn:li:activity:7542792678611222528, YouTube 6MMrHPGOkAo"
+            },
+            {
+              "ko": "MusicFast /license·/pricing(a953342, Vitest 54/54)·DramaFast·ClubFast CI 신설(gitleaks) — 쉽패스트 4종 모두 NextSAST 0건·CI 초록, 루베르 벤치마킹 3축 설계",
+              "en": "MusicFast /license and /pricing (a953342, Vitest 54/54), new CI for DramaFast and ClubFast (gitleaks) — all four at 0 NextSAST findings with green CI; Luber benchmark plan in three tracks"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "MusicFast",
+                "en": "MusicFast"
+              },
+              "url": "https://musicfast.archives.ai.kr"
+            },
+            {
+              "label": {
+                "ko": "BookFast",
+                "en": "BookFast"
+              },
+              "url": "https://bookfast.archives.ai.kr"
+            },
+            {
+              "label": {
+                "ko": "DramaFast",
+                "en": "DramaFast"
+              },
+              "url": "https://dramafast.vercel.app"
+            },
+            {
+              "label": {
+                "ko": "ClubFast",
+                "en": "ClubFast"
+              },
+              "url": "https://clubfast.vercel.app"
+            }
+          ]
+        },
+        {
+          "slug": "aim-vol05-final",
+          "area": {
+            "ko": "음악·영상",
+            "en": "Music & video"
+          },
+          "title": {
+            "ko": "AiM Vol.05 100곡 완결·스튜디오 632곡 — MV 71~75호 무료 로컬 파이프라인, Tunee 150크레딧 전액 소진",
+            "en": "AiM Vol.05 completes 100 tracks and studio reaches 632 — MVs 71–75 via a free local pipeline, Tunee's 150 credits fully spent"
+          },
+          "desc": {
+            "ko": "터널 복구 뒤 AiM Vol.05 15차(0471~0475)부터 20차(0496~0500)까지 30곡을 올려 스튜디오 632곡·Vol.05 100곡(0401~0500)을 완결했습니다(가사 안 맞춤 0). MV는 Higgsfield 잔여 108.9크레딧을 남겨두고 창기님이 고른 무료 로컬 파이프라인(0원)으로 71~75호 네오 소울 5편을 만들어 크로플 이중 자막 프리셋을 입혔습니다. tunee.ai는 남은 150크레딧을 무료 모델 12종 조합으로 전액 소진해 12곡(34분 49초)과 9:16 릴스 3편을 만들었고, SNS 게시는 터널 장애로 캡션만 준비했습니다.",
+            "en": "After the tunnel recovered, AiM Vol.05 batches 15 (0471–0475) through 20 (0496–0500) added 30 tracks, finishing Vol.05 at 100 tracks (0401–0500) and the studio at 632 (zero lyric-sync misses). Rather than spend the last 108.9 Higgsfield credits, MVs 71–75 used the free local pipeline the user chose (zero cost) with Croffle dual-subtitle presets. tunee.ai's remaining 150 credits went entirely to free-model combinations, producing 12 tracks (34 min 49 s) and three 9:16 reels; social captions are ready but posting waited on the tunnel."
+          },
+          "figure": {
+            "ko": "632곡 · Vol.05 100곡 완결 · MV 5편 0원 · Tunee 12곡",
+            "en": "632 tracks · Vol.05 complete · 5 MVs at no cost · 12 Tunee tracks"
+          },
+          "metrics": [
+            {
+              "ko": "AiM Vol.05 15~20차 30곡 — 602→632곡, 0401~0500 100곡 완결·가사 안 맞춤 0 (20차 Drive 1VqpPSJd8OwJMPtmkQEm1AyIJrNf4OLqj 7파일)",
+              "en": "AiM Vol.05 batches 15–20, 30 tracks — 602→632, 0401–0500 complete, 0 lyric-sync misses (batch 20 Drive 1VqpPSJd8OwJMPtmkQEm1AyIJrNf4OLqj, 7 files)"
+            },
+            {
+              "ko": "무료 로컬 MV 71~75호 — 네오 소울 0671~0675 5편, 유료 크레딧 0원, −15.6 LUFS, 크로플 dual bubble-box 5/5, Drive 227파일 679MB",
+              "en": "Free local MVs 71–75 — five neo-soul tracks 0671–0675, zero paid credits, −15.6 LUFS, Croffle dual bubble-box 5/5, Drive 227 files 679 MB"
+            },
+            {
+              "ko": "Tunee 150크레딧 전액 소진 — 12곡(Vol.1 「밤」 94cr·Vol.2 「새벽」 56cr, 34분 49초)+9:16 릴스 3편, Drive 129파일 (SNS 게시 대기)",
+              "en": "Tunee 150 credits fully spent — 12 tracks (Vol.1 “Night” 94 cr., Vol.2 “Dawn” 56 cr., 34 min 49 s) and three 9:16 reels, Drive 129 files (posting pending)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "AiM 차트",
+                "en": "AiM Chart"
+              },
+              "url": "https://www.aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"
+            },
+            {
+              "label": {
+                "ko": "GitHub aim-mv-oy26",
+                "en": "GitHub aim-mv-oy26"
+              },
+              "url": "https://github.com/changgi/aim-mv-oy26"
+            }
+          ]
+        },
+        {
+          "slug": "christmas-ep25-31",
+          "area": {
+            "ko": "영상·음악",
+            "en": "Video & music"
+          },
+          "title": {
+            "ko": "크리스마스 시리즈 EP25~EP31 일곱 회차 게시 — EP32 「사가랴의 입이 열리니」 출격, YouTube 일일 한도로 Shorts 순연",
+            "en": "Christmas series EP25–EP31, seven episodes posted — EP32 “Zechariah's mouth is opened” launched, Shorts deferred by YouTube's daily limit"
+          },
+          "desc": {
+            "ko": "EP25 「보배합을 열어 드린 경배」(마 2:11)부터 EP31 「엘리사벳의 문안, 태중의 기쁨」(눅 1:41~45)까지 3시간 간격 일곱 회차를 제작해 IG·FB·Threads·LinkedIn에 게시하고 Drive에 백업했습니다. EP25는 YouTube Shorts(MgXzHPEKKD0)까지 올라갔지만 14:47 MV 61호(tdRmBSEGLos) 뒤 일일 업로드 한도에 막혀 EP26~EP31 Shorts와 백로그 EP14·15·20~24는 12-28로 순연했습니다. 23:42에는 EP32를 출격했습니다.",
+            "en": "Seven three-hourly episodes from EP25 “Treasures of Adoration” (Matt 2:11) to EP31 “Elizabeth's Greeting” (Luke 1:41–45) were produced, posted to Instagram, Facebook, Threads and LinkedIn, and backed up to Drive. EP25 also went up as a YouTube Short (MgXzHPEKKD0), but after MV 61 (tdRmBSEGLos) at 14:47 YouTube's daily upload limit blocked EP26–EP31 Shorts and the EP14, 15, 20–24 backlog, moved to 28 Dec. EP32 launched at 23:42."
+          },
+          "figure": {
+            "ko": "EP25~EP31 7회차 · EP32 출격 · Shorts EP25",
+            "en": "EP25–31, seven episodes · EP32 launched · Shorts EP25"
+          },
+          "metrics": [
+            {
+              "ko": "EP25~EP31 3시간 간격 7회차 — 형식 A~D(해설·새 찬양·시·내레이션 릴스), 4채널 게시+Drive 백업(EP31 98파일·48MB)",
+              "en": "Seven episodes at three-hour intervals — formats A–D (narration, new song, poem, reel), four-channel posts and Drive backups (EP31 98 files, 48 MB)"
+            },
+            {
+              "ko": "YouTube Shorts EP25 공개(MgXzHPEKKD0)·MV 61호(tdRmBSEGLos) 후 일일 한도 — EP26~EP31·백로그 EP14·15·20~24·MV 62~70호 12-28 순연",
+              "en": "YouTube Shorts EP25 public (MgXzHPEKKD0) and MV 61 (tdRmBSEGLos), then the daily limit — EP26–31, backlog EP14, 15, 20–24 and MVs 62–70 moved to 28 Dec"
+            },
+            {
+              "ko": "EP32 「사가랴의 입이 열리니」(눅 1:57~64, 67~79, 형식 A) 23:42 출격 — NEXT EP33 「보라 세상 죄를 지고 가는 하나님의 어린 양」(요 1:29, 형식 C)",
+              "en": "EP32 “Zechariah's mouth is opened” (Luke 1:57–64, 67–79, format A) launched at 23:42 — next EP33 (John 1:29, format C)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "YouTube Shorts EP25",
+                "en": "YouTube Shorts EP25"
+              },
+              "url": "https://www.youtube.com/shorts/MgXzHPEKKD0"
+            },
+            {
+              "label": {
+                "ko": "Instagram EP30",
+                "en": "Instagram EP30"
+              },
+              "url": "https://www.instagram.com/reel/DhcjYUjhzGw/"
+            },
+            {
+              "label": {
+                "ko": "LinkedIn EP30",
+                "en": "LinkedIn EP30"
+              },
+              "url": "https://www.linkedin.com/feed/update/urn:li:share:7542880293788061696/"
+            }
+          ]
+        },
+        {
+          "slug": "books-kdp",
+          "area": {
+            "ko": "저술·출판",
+            "en": "Books & publishing"
+          },
+          "title": {
+            "ko": "프로젝트 4트랙 단행본 4종 8권 완결 — KDP 3권 출간·제출(《Practical AI》·《Ship Your Extension》 Kindle, 《90 Credits a Song》 페이퍼백)",
+            "en": "Four-track project series completed: 4 titles in 8 volumes — three KDP releases/submissions (Practical AI and Ship Your Extension on Kindle, 90 Credits a Song paperback)"
+          },
+          "desc": {
+            "ko": "프로젝트별 저술 4트랙을 한날에 마쳤습니다 — 『심사 기준 5개, 에이전트 10개』(85/86쪽), 『하루 만에 유료 AI 플랫폼 4개를 런칭하는 법』(92/84쪽), 『혼자서 602곡, 26편의 릴스를 만든 AI 스튜디오』(110/102쪽), 『혼자서 262개 저장소, 247개 서비스를 돌리는 법』(76/78쪽)으로 국·영문 8권 모두 epubcheck 0/0/0/0·humanizer A+를 통과하고 Drive에 백업했습니다. KDP에서는 《Practical AI Starts with a Harness》 Kindle $4.99(ASIN B0HXY4QYPW)와 《Ship Your Extension》 Kindle $5.99(페이퍼백 B0HXD1MZVK)가 제출·출간되고, 《90 Credits a Song》 페이퍼백 $24.99(Title ID E9MDPRN5RN8·ISBN 9798157240998·99쪽)도 제출됐습니다. 《90 Credits a Song》 Kindle은 주간 한도로 2027-01-03 09:20에 다시 잡았습니다.",
+            "en": "All four project-book tracks finished in one day — 《Five Criteria, Ten Agents》 (85/86 pp.), 《Ship 4 Paid AI Platforms in One Day》 (92/84 pp.), 《One Creator, 602 Tracks, 26 Reels》 (110/102 pp.) and 《Operating 262 Repositories and 247 Live Services Solo》 (76/78 pp.). All eight Korean and English volumes passed epubcheck 0/0/0/0 and humanizer A+ and were backed up to Drive. On KDP, Practical AI Starts with a Harness (Kindle, $4.99, ASIN B0HXY4QYPW) and Ship Your Extension (Kindle $5.99, paperback B0HXD1MZVK) were submitted/published, and 90 Credits a Song paperback was submitted ($24.99, title ID E9MDPRN5RN8, ISBN 9798157240998, 99 pp.). Its Kindle edition was rescheduled to 3 Jan 2027 09:20 by the weekly limit."
+          },
+          "figure": {
+            "ko": "4종 8권 · KDP 3권 · epubcheck 0",
+            "en": "4 titles, 8 volumes · 3 KDP books · epubcheck clean"
+          },
+          "metrics": [
+            {
+              "ko": "4트랙 8권 완결 — 『심사 기준 5개, 에이전트 10개』 85/86쪽·『하루 만에 유료 AI 플랫폼 4개』 92/84쪽, epubcheck 0/0/0/0·humanizer A+",
+              "en": "Four tracks, eight volumes — Five Criteria, Ten Agents 85/86 pp.; Ship 4 Paid AI Platforms in One Day 92/84 pp.; epubcheck 0/0/0/0, humanizer A+"
+            },
+            {
+              "ko": "『혼자서 602곡, 26편의 릴스를 만든 AI 스튜디오』 110/102쪽 · 『혼자서 262개 저장소, 247개 서비스를 돌리는 법』 76/78쪽 — Drive 백업(108파일 등)",
+              "en": "One Creator, 602 Tracks, 26 Reels 110/102 pp.; Operating 262 Repositories and 247 Live Services Solo 76/78 pp. — Drive backups (108 files etc.)"
+            },
+            {
+              "ko": "KDP 제출·출간 — 《Practical AI》 Kindle $4.99 B0HXY4QYPW · 《Ship Your Extension》 Kindle $5.99/B0HXD1MZVK · 《90 Credits a Song》 페이퍼백 $24.99 E9MDPRN5RN8(99쪽)",
+              "en": "KDP submissions — Practical AI Kindle $4.99 B0HXY4QYPW; Ship Your Extension Kindle $5.99 / B0HXD1MZVK; 90 Credits a Song paperback $24.99 E9MDPRN5RN8 (99 pp.)"
+            },
+            {
+              "ko": "《90 Credits a Song》 Kindle은 주간 한도(`Title creation limit reached`)로 2027-01-03 09:20 재예약, 출간 완료 메일 3건 수신",
+              "en": "90 Credits a Song Kindle hit the weekly creation limit and was rebooked for 3 Jan 2027 09:20; three KDP publishing-confirmation emails arrived"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "Amazon B0HXY4QYPW",
+                "en": "Amazon B0HXY4QYPW"
+              },
+              "url": "https://www.amazon.com/dp/B0HXY4QYPW"
+            },
+            {
+              "label": {
+                "ko": "Amazon B0HXD1MZVK",
+                "en": "Amazon B0HXD1MZVK"
+              },
+              "url": "https://www.amazon.com/dp/B0HXD1MZVK"
+            },
+            {
+              "label": {
+                "ko": "저서 미리보기",
+                "en": "Books preview"
+              },
+              "url": "books.html"
+            }
+          ]
+        },
+        {
+          "slug": "nexmuse-glass-tide",
+          "area": {
+            "ko": "음악·영상",
+            "en": "Music & video"
+          },
+          "title": {
+            "ko": "NEXMUSE 2번째 출품작 《유리 파도》 3차 1080p 완성 — Dreamina 《첫 잠수》 확정·한 달 제작 계획(단편 6편+숏 8편)",
+            "en": "NEXMUSE second entry 《Glass Tide》 completed at 1080p — Dreamina 《The First Dive》 chosen, one-month plan (six shorts plus eight verticals)"
+          },
+          "desc": {
+            "ko": "NEXMUSE 2027 두 번째 출품작으로 고른 《유리 파도(GLASS TIDE)》(SORA No.02·시티팝 108 BPM·A major·3:12)를 가사·데모 v1·키비주얼·40컷 스토리보드(1차) → 키프레임 34컷·i2v 9편(2차) → 1080p 본편 조립·타이포·파도 SFX·QC(3차)까지 하루에 완성했습니다. 본편은 192.048초·1920×1080·24fps·−14.1 LUFS·클리핑 0·39/39 컷·자막 39큐를 통과했고, YouTube는 일일 한도로 12-28 15:00에 올리도록 순연했습니다. Dreamina New Chapter는 3안 중 《첫 잠수》(112초·14컷)로 확정하고 단편 6편+숏 8편·17,600크레딧의 한 달 계획을 세웠으나, 로그인 후 결제 금액이 ₩225,303(프로모 67,590원 불가)으로 확인돼 결제 없이 멈췄습니다.",
+            "en": "The second NEXMUSE 2027 entry 《Glass Tide》 (SORA No.02, city pop at 108 BPM, A major, 3:12) went from lyrics, demo v1, key visual and a 40-cut storyboard (stage 1) to 34 keyframes and nine i2v shots (stage 2) to the assembled 1080p master with typography, wave SFX and QC (stage 3) in a single day. The master passed at 192.048 s, 1920×1080, 24 fps, −14.1 LUFS, zero clipping, 39/39 cuts and 39 subtitle cues; the YouTube upload moved to 28 Dec 15:00 because of the daily limit. For Dreamina's New Chapter, 《The First Dive》 (112 s, 14 cuts) was chosen among three pitches and a one-month plan of six short films, eight verticals and 17,600 credits was drawn up, but checkout after sign-in showed ₩225,303 (the ₩67,590 promotion was unavailable), so payment stopped."
+          },
+          "figure": {
+            "ko": "3:12 1080p 완성 · 39/39 컷 · Dreamina 《첫 잠수》",
+            "en": "3:12 1080p master · 39/39 cuts · Dreamina The First Dive"
+          },
+          "metrics": [
+            {
+              "ko": "《유리 파도》 3차 완성 — 192.048초·1920×1080·24fps·245.9MB·−14.1 LUFS·TP −1.8·클리핑 0·AV 오차 6.3ms·39/39 컷, Drive 284/284파일",
+              "en": "Glass Tide completed — 192.048 s, 1920×1080, 24 fps, 245.9 MB, −14.1 LUFS, −1.8 dBTP, 0 clipping, 6.3 ms AV offset, 39/39 cuts; Drive 284/284 files"
+            },
+            {
+              "ko": "1·2차 — SORA·시티팝 108 BPM·A major·3:12 데모 v1(−14.0 LUFS), 키비주얼·커버 3종·40컷 스토리보드, 키프레임 34컷 1080p 80장·i2v 9편",
+              "en": "Stages 1–2 — SORA city pop 108 BPM, A major, 3:12 demo v1 (−14.0 LUFS), key visual, 3 covers, 40-cut storyboard; 34 new keyframes (80 at 1080p) and nine i2v shots"
+            },
+            {
+              "ko": "Dreamina 《첫 잠수》 확정(3안 중 A안, 112초·14컷) — 한 달 계획 단편 6편 476초·68컷+숏 8편, 17,600크레딧, 자동화 금지 조항 준수",
+              "en": "Dreamina The First Dive chosen (plan A of three, 112 s, 14 cuts) — one-month slate: six shorts (476 s, 68 cuts) plus eight verticals, 17,600 credits, no automation per contest rules"
+            },
+            {
+              "ko": "Dreamina 결제 미결 — 로그인 후 Advanced 17.6K 월간 ₩225,303만 노출(₩67,590 프로모 경로 없음), 승인 한도 초과로 미결제·계정 무료 유지",
+              "en": "Dreamina payment unresolved — after sign-in only Advanced 17.6K monthly at ₩225,303 showed (no ₩67,590 promo path); left unpaid within the approved limit, account remains free"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "NEXMUSE 공지",
+                "en": "NEXMUSE notice"
+              },
+              "url": "https://nexmuse.kr/community/notice/8"
+            },
+            {
+              "label": {
+                "ko": "Dreamina 공모전",
+                "en": "Dreamina contest"
+              },
+              "url": "https://bytedance.larkoffice.com/wiki/S6YcwEWvriKH1dkfDJjctCCNnCc"
+            }
+          ]
+        },
+        {
+          "slug": "100day-day4",
+          "area": {
+            "ko": "100일 도전",
+            "en": "100-day challenge"
+          },
+          "title": {
+            "ko": "100일 도전 Day 4 — 34.3초 릴스 제작·19:32 인스타 게시(D-97)",
+            "en": "100-day challenge Day 4 — 34.3 s reel produced and posted to Instagram at 19:32 (D-97)"
+          },
+          "desc": {
+            "ko": "Day 4 릴스(\"스토어 두 개를 열고, 아마존에 책 세 권을 올린 날입니다.\")를 34.3초·1080×1920·−15.5 LUFS·자막 16큐·금지어 0건으로 마쳐 19:32 KST 인스타그램 @changgi2021에 게시했습니다(프로필 게시물 292→293, AI 콘텐츠 배지). MusicFast 1,117곡·BookFast 라이브, KDP 3권 제출, AiM 632곡·Vol.05 완결, 《유리 파도》 마스터를 담았습니다.",
+            "en": "The Day 4 reel (“the day we opened two stores and put three books on Amazon”) passed at 34.3 s, 1080×1920, −15.5 LUFS, 16 subtitle cues and 0 banned expressions, and went to Instagram @changgi2021 at 19:32 KST (profile posts 292→293, AI content label). It covered MusicFast's 1,117 tracks, BookFast going live, three KDP submissions, AiM at 632 and the 《Glass Tide》 master."
+          },
+          "figure": {
+            "ko": "Day 4 · 34.3초 · 19:32 게시",
+            "en": "Day 4 · 34.3 s · posted 19:32"
+          },
+          "metrics": [
+            {
+              "ko": "Day 4 릴스 34.3초 — 1080×1920 마스터 89.1MB·720×1280 업로드본 15.9MB, −15.5 LUFS, 자막 16큐, black/freeze 0",
+              "en": "Day 4 reel 34.3 s — 1080×1920 master 89.1 MB, 720×1280 upload 15.9 MB, −15.5 LUFS, 16 cues, no black or frozen frames"
+            },
+            {
+              "ko": "인스타그램 @changgi2021 게시 19:32 KST — DhcuEZ2hgsH (AI 콘텐츠 배지), 프로필 게시물 292→293, Drive 33파일",
+              "en": "Posted to Instagram @changgi2021 at 19:32 KST — DhcuEZ2hgsH (AI content label), profile posts 292→293, Drive 33 files"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "Instagram Day 4",
+                "en": "Instagram Day 4"
+              },
+              "url": "https://www.instagram.com/p/DhcuEZ2hgsH/"
+            }
+          ]
+        },
+        {
+          "slug": "techblog-og",
+          "area": {
+            "ko": "기술블로그·하네스",
+            "en": "Tech blog & harnesses"
+          },
+          "title": {
+            "ko": "기술블로그 2편 4면 발행·LinkedIn 영문 2건 게시 — OG 카드 72장 푸터·작성자 프로필 직함 제거",
+            "en": "Two tech blog posts (4 pages) and two LinkedIn shares — 72 OG card footers and author profile titles cleaned up"
+          },
+          "desc": {
+            "ko": "「MusicFast 1,117곡을 서명 URL로 옮긴 이야기」와 「92KB Rust로 PBR 텍스처를 뽑는 MapSynth 실측」을 국·영문 4면으로 발행하고(커밋 606fdcf), LinkedIn 영문 2건을 게시했습니다(7542811932865708032·7542812307987517440, a117883). 사용자 지시로 OG 카드 공통 푸터를 '송창기 · 기록과 추론'으로 바꿔 72장을 재생성하고(2057c0f), 작성자 프로필의 국가기록원·공업연구사 직함을 '기록과 AI로 만드는 개발자 · 크리에이터'로 고쳐 블로그 73개 파일을 재빌드했습니다(a38ecb3). MusicFast 1,117곡 라이브 반영 문구도 실측에 맞춰 고쳤습니다(d51357d).",
+            "en": "Two posts — moving MusicFast's 1,117 tracks to signed URLs, and measuring MapSynth's 92 KB Rust PBR generator — were published in Korean and English (four pages, commit 606fdcf) and shared twice on LinkedIn in English (7542811932865708032, 7542812307987517440; a117883). Following the user's direction, the shared OG footer became “송창기 · 기록과 추론” with 72 cards regenerated (2057c0f), and author-profile titles were changed from National Archives roles to “Developer & Creator · Records × AI” across 73 blog files (a38ecb3). Wording about the MusicFast launch was updated to match the live check (d51357d)."
+          },
+          "figure": {
+            "ko": "4면 발행 · LinkedIn 2건 · OG 72장 · 프로필 73파일",
+            "en": "4 pages · 2 LinkedIn shares · 72 OG cards · 73 profile files"
+          },
+          "metrics": [
+            {
+              "ko": "기술블로그 2편 국·영문 4면 — musicfast-signed-url-1117 · mapsynth-92kb-pbr (606fdcf), 5대 검증 관문·UI 100.0, 라이브 200",
+              "en": "Two posts, four pages — musicfast-signed-url-1117, mapsynth-92kb-pbr (606fdcf), five verification gates, UI 100.0, live 200"
+            },
+            {
+              "ko": "LinkedIn 영문 2건 게시 — urn:li:share:7542811932865708032 · 7542812307987517440 (a117883)",
+              "en": "Two English LinkedIn shares — urn:li:share:7542811932865708032, 7542812307987517440 (a117883)"
+            },
+            {
+              "ko": "OG 카드 72장 재생성(2057c0f) · 작성자 프로필 직함 제거 73파일·76줄 재빌드(a38ecb3) · 라이브 문구 수정(d51357d)",
+              "en": "72 OG cards regenerated (2057c0f); author titles removed across 73 files and 76 lines (a38ecb3); live wording fixed (d51357d)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "기술블로그 musicfast-signed-url-1117",
+                "en": "Tech blog musicfast-signed-url-1117"
+              },
+              "url": "blog/posts/musicfast-signed-url-1117.html"
+            },
+            {
+              "label": {
+                "ko": "기술블로그 mapsynth-92kb-pbr",
+                "en": "Tech blog mapsynth-92kb-pbr"
+              },
+              "url": "blog/posts/mapsynth-92kb-pbr.html"
+            },
+            {
+              "label": {
+                "ko": "LinkedIn",
+                "en": "LinkedIn"
+              },
+              "url": "https://www.linkedin.com/feed/update/urn:li:share:7542811932865708032/"
+            }
+          ]
+        },
+        {
+          "slug": "portfolio-projects",
+          "area": {
+            "ko": "포트폴리오",
+            "en": "Portfolio"
+          },
+          "title": {
+            "ko": "활동 타임라인 12-26 8항목 추가(53날짜·167항목) — 전체 프로젝트 11회차 점검, 우선순위 보안 3건 0건, 드라이브 35.57 GiB 업로드·디스크 27 GiB 정리",
+            "en": "Activity timeline adds 8 items for 26 Dec (53 dates, 167 items) — whole-project check round 11, three security priorities at 0 findings, 35.57 GiB uploaded to Drive, 27 GiB disk cleanup"
+          },
+          "desc": {
+            "ko": "활동 보고 타임라인에 2026-12-26 8항목을 더해 누적 53날짜·167항목·PDF 167건이 됐습니다(커밋 a1bf67a). 오후 전체 프로젝트 11회차 점검은 저장소 264(공개 252)·라이브 247면(전부 200)·CI 43곳 실패 0·제품 81·미분류 0을 실측하고 musicfast·bookfast를 G4에 편입했습니다. 창기님이 선택한 우선순위 3건 — 타산지석 1~4호 63건, MusicFast·BookFast 6건, ai-dev-toolkit·tna-korea-project·dual-pc-video-wall — 을 모두 NextSAST 0건·CI 초록으로 닫았습니다. 74,976건(34.21 GiB)을 360MiB tar 묶음으로 올려 106묶음·98,251파일·35.57 GiB 업로드를 마쳤고(md5 불일치 0), A등급 27.0 GiB를 정리해 디스크 여유를 5.41→31.04 GiB(88%)로 늘렸습니다.",
+            "en": "8 items for 26 Dec joined the activity timeline, taking it to 53 dates, 167 items and 167 PDFs (commit a1bf67a). The evening whole-project check, round 11, measured 264 repositories (252 public), 247 live pages (all HTTP 200), 43 CI pipelines with 0 failures, 81 products and 0 uncategorised, adding musicfast and bookfast to G4. The three priorities the user selected — 63 findings in four benchmark repos, 6 in MusicFast/BookFast, and ai-dev-toolkit, tna-korea-project and dual-pc-video-wall — all closed at 0 NextSAST findings with green CI. A tar-bundle uploader moved 74,976 pending files (34.21 GiB) as 106 bundles, 98,251 files and 35.57 GiB with 0 md5 mismatches, and an A-grade cleanup of 27.0 GiB raised free disk from 5.41 GiB to 31.04 GiB (88%)."
+          },
+          "figure": {
+            "ko": "53날짜·167항목 · 저장소 264·라이브 247 · 보안 0건 · Drive 35.57 GiB",
+            "en": "53 dates, 167 items · 264 repos, 247 live · 0 findings · 35.57 GiB to Drive"
+          },
+          "metrics": [
+            {
+              "ko": "활동 보고 타임라인 2026-12-26 8항목 추가 — 53날짜·167항목·PDF 167건, build.py --check exit 0, 라이브 report.html#d-2026-12-26 (a1bf67a)",
+              "en": "Activity timeline gained 8 items for 26 Dec — 53 dates, 167 items, 167 PDFs, build.py --check exit 0, live report.html#d-2026-12-26 (a1bf67a)"
+            },
+            {
+              "ko": "전체 프로젝트 11회차 — 저장소 264(공개 252)·라이브 247면 200·CI 43곳 실패 0·제품 81·미분류 0, NextSAST 표적 14곳 593건",
+              "en": "Whole-project check round 11 — 264 repositories (252 public), 247 live pages at 200, 43 CI with 0 failures, 81 products, 0 uncategorised; targeted NextSAST on 14 repos, 593 findings"
+            },
+            {
+              "ko": "우선순위 3건 0건 — 타산지석 1~4호 63→0·CI 4/4, MusicFast·BookFast 6→0(위험점수 100), ai-dev-toolkit 217→0·tna 12→0·dual-pc 3→0 (PR #11·#1·#1)",
+              "en": "Three priorities at 0 — four benchmark repos 63→0 (CI 4/4), MusicFast/BookFast 6→0 (risk score 100), ai-dev-toolkit 217→0, tna 12→0, dual-pc 3→0 (PR #11, #1, #1)"
+            },
+            {
+              "ko": "드라이브 35.57 GiB 업로드 — tar 106묶음·98,251파일·md5 불일치 0, 디스크 정리 27.0 GiB로 여유 5.41→31.04 GiB(88%)",
+              "en": "35.57 GiB uploaded to Drive — 106 tar bundles, 98,251 files, 0 md5 mismatches; 27.0 GiB cleanup raised free disk 5.41→31.04 GiB (88%)"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "활동 보고",
+                "en": "Activity report"
+              },
+              "url": "report.html"
+            },
+            {
+              "label": {
+                "ko": "포트폴리오",
+                "en": "Portfolio"
+              },
+              "url": "index.html"
+            }
+          ]
+        },
+        {
+          "slug": "harness-toolkit",
+          "area": {
+            "ko": "도구·개발",
+            "en": "Tools & engineering"
+          },
+          "title": {
+            "ko": "ai-dev-toolkit 3.80.0 — 크로플 영상 편집·MapSynth PBR·한복 프롬프트·심보 감각 톤·감독 룩 5종 스킬 통합(스킬 75·실행형 56)",
+            "en": "ai-dev-toolkit 3.80.0 — five new skills integrated: Croffle editing, MapSynth PBR, hanbok prompts, Simboe tone sheet, director looks (75 skills, 56 executable)"
+          },
+          "desc": {
+            "ko": "창기님이 보낸 레퍼런스 다섯 갈래를 모두 스킬·하네스로 흡수했습니다. 크로플 편집기에서 따온 croffle-video-edit(텍스트 컷·무음 삭제·긴 문장 분할·이중 자막 3프리셋), Rust 92KB PBR 생성기 xirtus/Mapsynth를 실측한 mapsynth-pbr, 한복 복식 63종·궁궐 25곳·갓 7종의 hanbok-prompt(MIT), 심보의 빛·소리·공간 감각 톤 시트 sensory_tone, 감독 10인의 룩 프리셋 director_look을 video-reels-studio 1.4.0·ai-dev-toolkit 3.80.0에 넣고 툴킷 색인·CI까지 푸시했습니다(8388d22, pytest 92 passed). 하드웨어 해부학 릴스를 보고 '우리 이런거 프로젝트로 만들자' 하신 제안으로 설명형 숏폼 「화면 밖(OFFSCREEN)」(offscreen.archives.ai.kr)의 EP01 기획안도 나왔습니다.",
+            "en": "Five references the user sent were absorbed as skills and harnesses: croffle-video-edit (text cut and silence removal, long-sentence splitting, three dual-subtitle presets) from the Croffle editor; mapsynth-pbr from measured runs of the 92 KB Rust PBR generator xirtus/Mapsynth; hanbok-prompt (MIT; 63 costume types, 25 palace spaces, seven hat types); sensory_tone from Simboe's light-sound-space tone sheet; and director_look with ten director looks. All went into video-reels-studio 1.4.0 and ai-dev-toolkit 3.80.0, indexed and pushed with CI (8388d22, pytest 92 passed). Seeing a “Hardware Anatomy” reel, the user said “let's make something like this a project”, and a plan emerged for the explainer shorts series 「화면 밖 (OFFSCREEN)」 (offscreen.archives.ai.kr) with an EP01 outline."
+          },
+          "figure": {
+            "ko": "툴킷 3.80.0 · 새 스킬 5종 · 스킬 75·실행형 56",
+            "en": "Toolkit 3.80.0 · 5 new skills · 75 skills, 56 executable"
+          },
+          "metrics": [
+            {
+              "ko": "ai-dev-toolkit 3.80.0 — 커밋 8388d22(2752270→8388d22), 스킬 75개·실행형 56개, pytest 92 passed, CI toolkit-gates·toolkit-selftest success",
+              "en": "ai-dev-toolkit 3.80.0 — commit 8388d22 (2752270→8388d22), 75 skills and 56 executable, pytest 92 passed, CI toolkit-gates and toolkit-selftest green"
+            },
+            {
+              "ko": "croffle-video-edit(1,951줄·25/25·pytest 15/15) · mapsynth-pbr(1024px 4소재 5.8초·16/16 sha256 동일, b8056c1) · hanbok-prompt(32/32)",
+              "en": "croffle-video-edit (1,951 lines, 25/25, pytest 15/15); mapsynth-pbr (four 1024px materials in 5.8 s, 16/16 identical sha256, b8056c1); hanbok-prompt (32/32)"
+            },
+            {
+              "ko": "sensory_tone.py(752줄·6프리셋·20/20) · director_look.py(감독 10인·19/19) · video_reels_harness 1.3.0 · 내레이션 비용 0원",
+              "en": "sensory_tone.py (752 lines, six presets, 20/20); director_look.py (ten directors, 19/19); video_reels_harness 1.3.0; zero paid generation"
+            },
+            {
+              "ko": "「화면 밖(OFFSCREEN)」 설명형 숏폼 기획 — EP01 「유튜브 영상은 왜 미국에서 오지 않을까?」(50초·클립 6개·출처 9건), PROJECT_PLAN.md·BENCHMARK.md, 시안 2장",
+              "en": "「화면 밖 (OFFSCREEN)」 explainer shorts plan — EP01 “Why don't YouTube videos come from the US?” (50 s, six clips, nine sources), PROJECT_PLAN.md, BENCHMARK.md, two style frames"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "GitHub xirtus/Mapsynth",
+                "en": "GitHub xirtus/Mapsynth"
+              },
+              "url": "https://github.com/xirtus/Mapsynth"
+            },
+            {
+              "label": {
+                "ko": "GitHub hanbok-prompt-kit",
+                "en": "GitHub hanbok-prompt-kit"
+              },
+              "url": "https://github.com/yeonseo-studio/hanbok-prompt-kit"
+            }
+          ]
+        },
+        {
+          "slug": "horongi-poreumi",
+          "area": {
+            "ko": "도구·AI 비서",
+            "en": "Tools & AI assistant"
+          },
+          "title": {
+            "ko": "호롱이 114→121단계 · 푸름이 1월 무료 창구 3곳·프레스킷 3종·출품 마스터 캘린더·마스터 인벤토리",
+            "en": "Horongi stages 114→121 · Poreumi: three free January windows, three press kits, submission calendar, file master inventory"
+          },
+          "desc": {
+            "ko": "브라우저 터널이 12:11 복구되면서 호롱이 Doc AI RAG Ops는 114단계(커버리지 97.57%)부터 120단계(97.63%, 후보 zip 14,153,178 bytes)까지 일곱 단계를 잇달아 통과하고 121단계를 지시받았습니다. 푸름이는 《사진에 없는 사람》 v22b를 대전 출품본으로 확정하고 《마지막 음이 오기 전에》 보완본(자막 오차 0프레임·대사 +2.49dB)을 완성했습니다. 12곳→2분기 14곳 영화제를 조사해 무료 상위 3곳(Upstream 1/2 07:59·Video Hackers 1/15·CortoCircuito 2/1)의 접수 순서표와 확인 메일 초안을 만들고, 1분기 출품 마스터 캘린더·프레스킷 3종·출품용 파일 마스터 인벤토리(Drive 해시 5/5 일치)를 PDF로 받아 두었습니다. 결제·접수·메일 발송은 0건입니다.",
+            "en": "With the browser tunnel back at 12:11, Horongi's Doc AI RAG Ops passed seven stages in a row, 114 (97.57% coverage) through 120 (97.63%, candidate zip 14,153,178 bytes), and was directed to stage 121. Poreumi confirmed 《The One Outside the Frame》 v22b as the Daejeon entry and finished the review cut of 《Before the Last Note》 (zero subtitle offset, dialogue +2.49 dB). After surveying 12 festivals and 14 second-quarter ones, it built one-page submission sheets and draft confirmation emails for the top three free windows (Upstream 2 Jan 07:59, Video Hackers 15 Jan, CortoCircuito 1 Feb), plus PDFs for the Q1 submission calendar, three press kits and the file master inventory (5/5 Drive hashes matched). No payments, submissions or emails were sent."
+          },
+          "figure": {
+            "ko": "호롱이 114→121단계 · 푸름이 프레스킷 3종·캘린더·인벤토리",
+            "en": "Horongi 114→121 · Poreumi: 3 press kits, calendar, inventory"
+          },
+          "metrics": [
+            {
+              "ko": "호롱이 Doc AI RAG Ops 114→120단계 완료·121단계 지시 — 2,101 total·2,098 passed·0 failed, 커버리지 97.63%, 120단계 게이트 PASS",
+              "en": "Horongi Doc AI RAG Ops stages 114→120 complete, stage 121 directed — 2,101 total, 2,098 passed, 0 failed, 97.63% coverage, stage 120 gate PASS"
+            },
+            {
+              "ko": "푸름이 《사진에 없는 사람》 v22b 대전 확정 · 《마지막 음이 오기 전에》 보완본 3:21.499·FHD·−18.89 LUFS·자막 16개 오차 0프레임·SHA b644ac68",
+              "en": "Poreumi: The One Outside the Frame v22b confirmed for Daejeon; Before the Last Note review cut 3:21.499, FHD, −18.89 LUFS, 16 cues at zero offset, SHA b644ac68"
+            },
+            {
+              "ko": "1월 무료 창구 3곳 — Upstream(1/2 07:59·Festhome $3.50 수수료)·Video Hackers(1/15)·CortoCircuito(2/1), 접수 순서표 PDF 3종·확인 메일 초안(미발송)",
+              "en": "Three free January windows — Upstream (2 Jan 07:59, $3.50 Festhome fee), Video Hackers (15 Jan), CortoCircuito (1 Feb); three submission-sheet PDFs and unsent confirmation drafts"
+            },
+            {
+              "ko": "2027 Q1 출품 마스터 캘린더(A4 1장)·공용 영문 프레스킷 3종·출품용 파일 마스터 인벤토리(Drive 해시 5/5 일치) — 결제·접수·메일 0건",
+              "en": "2027 Q1 submission master calendar (one A4 page), three shared English press kits, file master inventory (5/5 Drive hashes match) — zero payments, submissions or emails"
+            }
+          ],
+          "links": [
+            {
+              "label": {
+                "ko": "포트폴리오",
+                "en": "Portfolio"
+              },
+              "url": "index.html"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "md": "12.26",
