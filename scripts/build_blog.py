@@ -78,7 +78,7 @@ UI = {
         "brief_aria": "이 글 한눈에 보기", "brief_question": "이 글의 질문",
         "brief_who": "읽을 대상", "brief_map": "이 글의 흐름", "brief_layers": "층위",
         "copy": "링크 복사", "prev": "이전 글", "next": "다음 글",
-        "author_role": "국가기록원 공업연구사 · 기록관리 × AI",
+        "author_role": "기록과 AI로 만드는 개발자 · 크리에이터",
         "author_bio": "공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.",
         "readtime": "분 소요", "back": "블로그 홈", "portfolio": "포트폴리오",
         "blog_name": "기록과 추론",
@@ -103,7 +103,7 @@ UI = {
         "brief_aria": "The piece at a glance", "brief_question": "The question",
         "brief_who": "Who it is for", "brief_map": "How the piece runs", "brief_layers": "Layers",
         "copy": "Copy link", "prev": "Previous", "next": "Next",
-        "author_role": "Industrial Research Officer, National Archives of Korea · Archives × AI",
+        "author_role": "Developer &amp; Creator · Records × AI",
         "author_bio": "Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.",
         "readtime": " min read", "back": "Blog home", "portfolio": "Portfolio",
         "blog_name": "Records & Reasoning",
@@ -645,7 +645,7 @@ def build_feed(lang: str, posts: list[dict]) -> str:
     base = f"{SITE}/blog/" + ("en/" if lang == "en" else "")
     title = "기록과 추론" if lang == "ko" else "Records &amp; Reasoning"
     desc = (
-        "공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사."
+        "공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터."
         if lang == "ko"
         else "Engineering notes on what actually runs between public archives and AI. By Chang-gi Song."
     )

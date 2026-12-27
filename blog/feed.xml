@@ -4,9 +4,9 @@
     <title>기록과 추론</title>
     <link>https://changgi.archives.ai.kr/blog/</link>
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 국가기록원 공업연구사.</description>
+    <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:07:28 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:51:22 +0900</lastBuildDate>
     <item>
       <title>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</link>

@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:07:28 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:51:22 +0900</lastBuildDate>
     <item>
       <title>Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</link>
