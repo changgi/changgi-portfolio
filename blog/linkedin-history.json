@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T09:14:09+09:00",
+  "updated": "2026-12-27T13:44:11+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -359,22 +359,22 @@
       "title": "Can 92 KB of Rust Grow the PBR Maps That 11 MB of Photo Scans Deliver?",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/mapsynth-92kb-pbr.html",
       "file": "blog/linkedin/mapsynth-92kb-pbr.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-27T09:14:09+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
-      "chars": 1206
+      "posted_at": "2026-12-27T13:44:11+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542812307987517440/",
+      "chars": 1305
     },
     {
       "slug": "musicfast-signed-url-1117",
       "title": "Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?",
       "article": "https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html",
       "file": "blog/linkedin/musicfast-signed-url-1117.md",
-      "status": "drafted",
+      "status": "posted",
       "generated_at": "2026-12-27T09:14:09+09:00",
-      "posted_at": null,
-      "linkedin_url": null,
-      "chars": 1474
+      "posted_at": "2026-12-27T13:44:11+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542811932865708032/",
+      "chars": 1443
     }
   ]
 }
