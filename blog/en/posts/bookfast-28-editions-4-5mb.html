@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap? — Records & Reasoning</title>
+<meta name="description" content="BookFast, an ebook store, now carries 16 titles in 28 editions (2,751 pages). The original EPUB and PDF files weighed 292.5 MB; compressed, they total 47.1 MB and the largest file is 2.87 MB (EPUB) or 1.23 MB (PDF). Tables of contents (518 entries), a chapter-1 sample and 10-page previews are extracted automatically. Live pages return 200 with zero horizontal overflow at 390 px, and full downloads sit behind 401 and 402.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?">
+<meta property="og:description" content="BookFast, an ebook store, now carries 16 titles in 28 editions (2,751 pages). The original EPUB and PDF files weighed 292.5 MB; compressed, they total 47.1 MB and the largest file is 2.87 MB (EPUB) or 1.23 MB (PDF). Tables of contents (518 entries), a chapter-1 sample and 10-page previews are extracted automatically. Live pages return 200 with zero horizontal overflow at 390 px, and full downloads sit behind 401 and 402.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/bookfast-editions-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?">
+<meta name="twitter:description" content="BookFast, an ebook store, now carries 16 titles in 28 editions (2,751 pages). The original EPUB and PDF files weighed 292.5 MB; compressed, they total 47.1 MB and the largest file is 2.87 MB (EPUB) or 1.23 MB (PDF). Tables of contents (518 entries), a chapter-1 sample and 10-page previews are extracted automatically. Live pages return 200 with zero horizontal overflow at 390 px, and full downloads sit behind 401 and 402.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/bookfast-editions-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?", "description": "BookFast, an ebook store, now carries 16 titles in 28 editions (2,751 pages). The original EPUB and PDF files weighed 292.5 MB; compressed, they total 47.1 MB and the largest file is 2.87 MB (EPUB) or 1.23 MB (PDF). Tables of contents (518 entries), a chapter-1 sample and 10-page previews are extracted automatically. Live pages return 200 with zero horizontal overflow at 390 px, and full downloads sit behind 401 and 402.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html", "image": "https://changgi.archives.ai.kr/blog/og/bookfast-editions-en.png", "keywords": "BookFast, EPUB, PyMuPDF, Vercel, Field-to-Product", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/bookfast-28-editions-4-5mb.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?</h1>
+      <p class="article__dek">Fifty-six files at 45.0 MiB fit inside a 250 MB function bundle, but each one has to come down under the 4.5 MB response cap for the function to serve it directly. Here is the EPUB image recompression, the PDF 72 dpi rewrite, the TOC extraction and the entitlement gate.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 28, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">BookFast</span><span class="tagline">EPUB</span><span class="tagline">PyMuPDF</span><span class="tagline">Vercel</span><span class="tagline">Field-to-Product</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">How do you serve 28 book editions (<span class="nw">292.5 MB</span>) from a serverless function capped at <span class="nw">4.5 MB</span> per response?</p>
+      <p class="brief__ans">Recode EPUB images to JPEG (113.9 to <span class="nw">29.4 MB</span>) and rewrite PDFs at <span class="nw">72 dpi</span> (178.6 to <span class="nw">17.8 MB</span>). The largest files land at <span class="nw">2.87 MB</span> (EPUB) and <span class="nw">1.23 MB</span> (PDF), under the cap.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers building a paid download API for ebooks or PDFs</li><li>Engineers fitting files under a <span class="nw">4.5 MB</span> serverless response cap</li><li>Publishers extracting EPUB tables of contents and sample chapters</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-wall-is-the-45-mb-response-not-the-250-mb-bundle"><span class="n">01</span><span>The wall is the <span class="nw">4.5 MB</span> response, not the <span class="nw">250 MB</span> bundle</span></a></li><li><a href="#epub-re-bake-the-images-as-jpeg-and-fix-every-reference"><span class="n">02</span><span>EPUB: re-bake the images as JPEG and fix every reference</span></a></li><li><a href="#a-2292-mb-pdf-becomes-059-mb"><span class="n">03</span><span>A <span class="nw">22.92 MB</span> PDF becomes <span class="nw">0.59 MB</span></span></a></li><li><a href="#previews-of-10-pages-are-public-full-files-sit-behind-401-and-402"><span class="n">04</span><span>Previews of 10 pages are public; full files sit behind 401 and 402</span></a></li><li><a href="#table-of-contents-from-epub-nav-chapter-1-from-page-shape"><span class="n">05</span><span>Table of contents from EPUB nav, chapter 1 from page shape</span></a></li><li><a href="#16-titles-28-editions-on-one-shelf-and-16-og-cards-at-1200630"><span class="n">06</span><span>16 titles, 28 editions on one shelf, and 16 OG cards at 1200×630</span></a></li><li><a href="#what-was-verified-and-what-was-not"><span class="n">07</span><span>What was verified, and what was not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — <span class="nw">250 MB</span> bundle vs <span class="nw">4.5 MB</span> cap</li><li>L2 — EPUB and PDF compression</li><li>L3 — TOC, sample, live check</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of December 28, BookFast (bookfast.archives.ai.kr) grew to 16 titles in 28 editions. That includes four new books in eight editions finished on the morning of December 27. The editions add up to 2,751 pages, and the original EPUB and PDF files weigh <span class="nw">292.5 MB</span>.</p>
+<p>Those files live inside the serverless function bundle. Yesterday MusicFast moved <span class="nw">4.9 GB</span> of audio out of a <span class="nw">250 MB</span> bundle and into Storage; here the choice went the other way, because 56 files at 45.0 MiB sit well under <span class="nw">250 MB</span> and there was no reason to move them out. A different limit did apply: Vercel caps a non-streamed function response body at <span class="nw">4.5 MB</span>. For the function to hand a book over directly, every edition had to drop below that number.</p>
+<h2 id="the-wall-is-the-45-mb-response-not-the-250-mb-bundle"><span class="num">01</span>The wall is the <span class="nw">4.5 MB</span> response, not the <span class="nw">250 MB</span> bundle</h2>
+<p>BookFast has one download route: <code>/api/download/[id]</code>. In <code>next.config.ts</code>, <code>outputFileTracingIncludes</code> bundles the 28 EPUB and 28 PDF files from <code>private-books/</code> with that route. The total is <span class="nw">47.1 MB</span>, under a fifth of the <span class="nw">250 MB</span> function size limit. Bundle size was never the problem.</p>
+<p>The limit sat on the response. Vercel caps a non-streamed function response body at <span class="nw">4.5 MB</span>. Among the 28 originals, EPUB added up to <span class="nw">113.9 MB</span> and PDF to <span class="nw">178.6 MB</span>; the largest EPUB was <span class="nw">13.81 MB</span> and the largest PDF <span class="nw">22.92 MB</span>. Nine EPUB and fourteen PDF files exceeded <span class="nw">4.5 MB</span>. Yesterday MusicFast routed all 1,117 tracks through one 302 path instead of branching for the 46 files above 4.5 MiB; here the route shrinks the file itself.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Min–max</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original EPUB (before)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">113.9 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.24–13.81 MB</span></td>
+<td>book packages</td>
+</tr>
+<tr>
+<td>Original PDF (before)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">178.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.28–22.92 MB</span></td>
+<td>book packages</td>
+</tr>
+<tr>
+<td>Compressed EPUB</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">29.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.11–2.87 MB</span></td>
+<td><code>private-books/</code> (bundle)</td>
+</tr>
+<tr>
+<td>Compressed PDF</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">17.8 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.24–1.23 MB</span></td>
+<td><code>private-books/</code> (bundle)</td>
+</tr>
+<tr>
+<td>Preview PDF (10 pages)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">5,178,387 B</td>
+<td style="text-align: right;"><span class="nw">43,143–359,070 </span>B</td>
+<td><code>public/previews/</code> (public)</td>
+</tr>
+<tr>
+<td>Book OG cards</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><span class="nw">50,030–92,823 </span>B</td>
+<td style="text-align: right;">1200×630</td>
+<td><code>public/og/books/</code> (public)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The total dropped from <span class="nw">292.5 MB</span> to <span class="nw">47.1 MB</span>, <span class="nw">16.1%</span> of the original. EPUB kept <span class="nw">25.8%</span> and PDF kept <span class="nw">9.9%</span>.</p>
+<h2 id="epub-re-bake-the-images-as-jpeg-and-fix-every-reference"><span class="num">02</span>EPUB: re-bake the images as JPEG and fix every reference</h2>
+<p>An EPUB is a zip, and most of its weight is the PNG images inside. The compressor pulls each image entry out, re-encodes it as JPEG at quality 72 with the long edge capped at <span class="nw">1100 px</span>, and flattens any alpha channel onto white before converting to RGB. Once a file changes from <code>.png</code> to <code>.jpg</code>, every reference inside the container has to follow.</p>
+<p>The script opens each <code>xhtml</code>, <code>html</code>, <code>htm</code>, <code>opf</code>, <code>ncx</code>, <code>css</code> and <code>svg</code> entry, replaces the renamed file names, and rewrites the OPF&rsquo;s <code>&lt;item media-type="image/png"&gt;</code> to <code>image/jpeg</code>. Then it writes the zip again: <code>mimetype</code> as the first entry, stored uncompressed, the rest at deflate level 9. The EPUB specification requires that order, and epubcheck rejects a file whose first line breaks it.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · compress_epub</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code># 1) images -&gt; JPEG (long edge 1100px, quality 72)
+if name.lower().endswith(IMAGE_EXT):
+    im = Image.open(io.BytesIO(raw)); im.load()
+    jpeg = _jpeg_bytes(im)
+    if len(jpeg) &lt; len(raw) or name.lower().endswith(&quot;.png&quot;):
+        new_name = re.sub(r&quot;\.(png|jpe?g|webp|gif)$&quot;, &quot;.jpg&quot;, name, flags=re.I)
+        new_raw = jpeg
+# 2) text references -&gt; renamed files (+ OPF media-type)
+for old, new in renames.items():
+    txt = txt.replace(old, new)
+if name.lower().endswith(&quot;.opf&quot;):
+    txt = re.sub(r&quot;&lt;item\b[^&gt;]*&gt;&quot;, fix_item, txt)   # media-type=&quot;image/jpeg&quot;
+# 3) mimetype stored first, everything else at deflate 9
+</code></pre></div>
+<p>With that process the 28 EPUB editions went from <span class="nw">113.9 MB</span> to <span class="nw">29.4 MB</span>, an average of <span class="nw">4.07 MB</span> down to <span class="nw">1.05 MB</span> per edition. The 20 editions compressed on December 26 passed epubcheck with 0 fatals, 0 errors, 0 warnings and 0 infos. The eight new editions from December 28 went through the same pipeline; a fresh epubcheck run on those eight is not in the record yet.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/bookfast-compress-en-1228.png" alt="Table capture: BookFast compression before and after. 12-pressed-leaves-ko EPUB 7.73 MB to 0.88 MB, PDF 22.92 MB to 0.59 MB. 15-ai-media-studio-602-ko EPUB 13.81 MB to 2.87 MB, PDF 13.75 MB to 1.17 MB. 06-vibe-coding-ko PDF 14.00 MB to 1.08 MB. 01-aim-mv-production-ko PDF 8.00 MB to 1.23 MB. 13-shipfast-4-platforms-ko EPUB 9.45 MB to 1.49 MB. 10-harness-7tools-en EPUB 0.28 MB to 0.11 MB, PDF 0.28 MB to 0.24 MB. 28-edition total: EPUB 113.9 MB to 29.4 MB, PDF 178.6 MB to 17.8 MB. Largest EPUB 2.87 MB, largest PDF 1.23 MB, 28/28 pass." width="820" height="472" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Compression before and after per edition. The biggest drop is the 12-pressed-leaves-ko PDF, from <span class="nw">22.92 MB</span> to <span class="nw">0.59 MB</span>.</figcaption></figure>
+
+<h2 id="a-2292-mb-pdf-becomes-059-mb"><span class="num">03</span>A <span class="nw">22.92 MB</span> PDF becomes <span class="nw">0.59 MB</span></h2>
+<p>For PDFs the pipeline uses PyMuPDF&rsquo;s <code>rewrite_images</code>. Any embedded image above <span class="nw">90 dpi</span> is resampled to <span class="nw">72 dpi</span> and encoded as JPEG at quality 65. The save call passes <code>garbage=4, deflate=True, clean=True</code> to drop unused objects. After this pass the 28 PDF editions went from <span class="nw">178.6 MB</span> to <span class="nw">17.8 MB</span>, a tenth of the original.</p>
+<p>If a result lands above 4,300,000 bytes, the script runs a second pass: threshold <span class="nw">60 dpi</span>, target <span class="nw">56 dpi</span>, quality 50. If it still exceeds the limit, an <code>assert</code> stops the build. The cap sits at <span class="nw">4.3 MB</span> instead of <span class="nw">4.5 MB</span> to leave room for headers.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · compress_pdf</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>MAX_BYTES = 4_300_000  # Vercel serverless response body limit is 4.5 MB
+
+doc.rewrite_images(dpi_threshold=90, dpi_target=72, quality=65, lossy=True, lossless=True)
+doc.save(dst, garbage=4, deflate=True, clean=True)
+if out &gt; MAX_BYTES:  # second pass: 56 dpi, q50
+    doc.rewrite_images(dpi_threshold=60, dpi_target=56, quality=50, lossy=True, lossless=True)
+assert out &lt;= MAX_BYTES, f&quot;{dst.name} still {out} bytes (&gt; {MAX_BYTES})&quot;
+</code></pre></div>
+<p>The largest PDF after compression is 01-aim-mv-production-ko at <span class="nw">1.23 MB</span>, and the largest EPUB is 15-ai-media-studio-602-ko at <span class="nw">2.87 MB</span>. The 12-pressed-leaves-ko PDF, the heaviest original at <span class="nw">22.92 MB</span>, came down to <span class="nw">0.59 MB</span>. Books with more images shrank the most.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="Diagram: the BookFast compression pipeline. Original EPUB 113.9 MB and original PDF 178.6 MB split into two branches. EPUB re-encodes images as JPEG q72 at max 1100 px, patches references and media-type, repacks at deflate 9. PDF uses PyMuPDF rewrite_images at 72 dpi q65 and a second pass at 56 dpi q50 above 4.3 MB. The 56 files at 47.1 MB land in private-books inside the function bundle; /api/download/[id] answers 401 when signed out, 402 when locked, 200 as an attachment. Response body cap 4.5 MB, largest EPUB 2.87 MB, largest PDF 1.23 MB.">
+  <rect x="0" y="0" width="900" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">292.5 MB down to 47.1 MB — every file under the 4.5 MB response cap</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">BookFast 2026-12-28 · prep_content.py · 16 titles, 28 editions, 2,751 pages · max EPUB 2.87 MB · max PDF 1.23 MB</text>
+
+  <rect x="16" y="76" width="190" height="150" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="100" font-size="12.5" font-weight="700" fill="#0f172a">Originals, 28 editions</text>
+  <text x="30" y="122" font-size="11" fill="#334155">EPUB 113.9 MB</text>
+  <text x="30" y="142" font-size="11" fill="#334155">max 13.81 MB</text>
+  <text x="30" y="166" font-size="11" fill="#334155">PDF 178.6 MB</text>
+  <text x="30" y="186" font-size="11" fill="#334155">max 22.92 MB</text>
+  <text x="30" y="210" font-size="10.5" fill="#64748b">total 292.5 MB</text>
+
+  <line x1="206" y1="120" x2="250" y2="120" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr1228b)"/>
+  <line x1="206" y1="180" x2="250" y2="290" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr1228b)"/>
+
+  <rect x="252" y="76" width="330" height="100" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="266" y="98" font-size="12.5" font-weight="700" fill="#0f766e">EPUB · compress_epub</text>
+  <text x="266" y="118" font-size="11" fill="#0f172a">images → JPEG q72 · long edge 1100 px · white flatten</text>
+  <text x="266" y="137" font-size="11" fill="#0f172a">patch xhtml/opf/css refs · media-type → image/jpeg</text>
+  <text x="266" y="156" font-size="11" fill="#0f172a">mimetype stored first · deflate 9</text>
+  <text x="266" y="170" font-size="10.5" fill="#64748b">113.9 → 29.4 MB (25.8%)</text>
+
+  <rect x="252" y="240" width="330" height="100" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="266" y="262" font-size="12.5" font-weight="700" fill="#0f766e">PDF · compress_pdf (PyMuPDF)</text>
+  <text x="266" y="282" font-size="11" fill="#0f172a">rewrite_images 90→72 dpi · q65 · garbage=4 deflate clean</text>
+  <text x="266" y="301" font-size="11" fill="#0f172a">above 4.3 MB → second pass 60→56 dpi · q50</text>
+  <text x="266" y="320" font-size="11" fill="#0f172a">assert bytes ≤ 4,300,000</text>
+  <text x="266" y="334" font-size="10.5" fill="#64748b">178.6 → 17.8 MB (9.9%)</text>
+
+  <line x1="582" y1="126" x2="626" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228b)"/>
+  <line x1="582" y1="290" x2="626" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228b)"/>
+
+  <rect x="628" y="86" width="256" height="120" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="642" y="108" font-size="12.5" font-weight="700" fill="#0f172a">private-books · bundle</text>
+  <text x="642" y="130" font-size="11" fill="#334155">56 files · 47.1 MB (45.0 MiB)</text>
+  <text x="642" y="150" font-size="11" fill="#334155">EPUB 28 · PDF 28</text>
+  <text x="642" y="170" font-size="11" fill="#334155">below the 250 MB bundle limit</text>
+  <text x="642" y="192" font-size="10.5" fill="#64748b">outputFileTracingIncludes</text>
+
+  <rect x="628" y="226" width="256" height="112" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="642" y="248" font-size="12.5" font-weight="700" fill="#b45309">/api/download/[id]</text>
+  <text x="642" y="268" font-size="11" fill="#0f172a">401 signed out · 402 locked</text>
+  <text x="642" y="286" font-size="11" fill="#0f172a">200 attachment · EPUB / PDF</text>
+  <text x="642" y="304" font-size="11" fill="#0f172a">book_log_download row</text>
+  <text x="642" y="324" font-size="10.5" fill="#64748b">response body cap 4.5 MB</text>
+
+  <rect x="16" y="356" width="868" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="378" font-size="11.5" fill="#0f172a">Before 292.5 MB → after 47.1 MB (16.1%) · EPUB max 2.87 MB · PDF max 1.23 MB · previews 10 pages, 28 files, 5.18 MB</text>
+  <text x="30" y="400" font-size="10.5" fill="#64748b">Source: deliverables/bookfast/app/src/data/catalog.json · _work/content_report.json (2026-12-28 07:57:57 KST) · Vercel Functions Limits</text>
+  <defs>
+    <marker id="arr1228b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The compression pipeline. EPUB re-bakes the images inside; PDF re-writes the photos on each page. The output goes into the function bundle and passes a gate before it is served.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="Diagram: four things extracted from each edition. From the nav.xhtml of 28 EPUB editions the script reads 518 table-of-contents entries (7 to 29 per edition, mean 18.5). From 28 PDF editions it detects TOC pages by shape (ten or more lines ending in a page number, past 120 chars), takes the excerpt from the first body page (about 520 chars) and the chapter-1 sample from the page starting with Chapter 1 (361 to 760 chars). The first 10 pages of the compressed PDF become 28 public preview files totalling 5.18 MB. All four land in catalog.json and render as the book page's TOC, first paragraph, chapter-1 sample and preview PDF.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Four things pulled from one edition — TOC from EPUB, samples and preview from PDF</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">BookFast prep_content.py · 2026-12-28 · catalog.json fields toc · excerpt · sample · preview</text>
+
+  <rect x="16" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="94" font-size="12.5" font-weight="700" fill="#0f766e">28 EPUB · nav.xhtml</text>
+  <text x="30" y="113" font-size="11" fill="#0f172a">epub:type=toc → first ol → li text</text>
+
+  <line x1="151" y1="130" x2="151" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228d)"/>
+
+  <rect x="16" y="154" width="270" height="82" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="176" font-size="12.5" font-weight="700" fill="#0f172a">518 TOC entries</text>
+  <text x="30" y="196" font-size="11" fill="#334155">7–29 per edition · mean 18.5 · none empty</text>
+  <text x="30" y="220" font-size="11" fill="#0f766e">book page · table of contents</text>
+
+  <rect x="315" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="329" y="94" font-size="12.5" font-weight="700" fill="#0f766e">28 PDF · page shape stats</text>
+  <text x="329" y="113" font-size="11" fill="#0f172a">≥10 number-ending lines &amp; &gt;120 chars = TOC</text>
+
+  <line x1="450" y1="130" x2="450" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228d)"/>
+
+  <rect x="315" y="154" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="329" y="176" font-size="12.5" font-weight="700" fill="#0f172a">first body page → excerpt 520</text>
+  <text x="329" y="196" font-size="11" fill="#334155">ISBN and imprint pages skipped</text>
+  <text x="329" y="218" font-size="11" fill="#0f766e">book page · first paragraph</text>
+
+  <rect x="315" y="238" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="329" y="260" font-size="12.5" font-weight="700" fill="#0f172a">Chapter 1 page → sample 361–760</text>
+  <text x="329" y="280" font-size="11" fill="#334155">page starting with Chapter 1 + next page</text>
+  <text x="329" y="302" font-size="11" fill="#0f766e">book page · chapter-1 sample</text>
+
+  <rect x="614" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="628" y="94" font-size="12.5" font-weight="700" fill="#0f766e">compressed PDF · first 10 pages</text>
+  <text x="628" y="113" font-size="11" fill="#0f172a">previews are cut from the compressed copy</text>
+
+  <line x1="749" y1="130" x2="749" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228d)"/>
+
+  <rect x="614" y="154" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="628" y="176" font-size="12.5" font-weight="700" fill="#0f172a">28 preview files 5.18 MB</text>
+  <text x="628" y="196" font-size="11" fill="#334155">43,143–359,070 B · open without sign-in</text>
+  <text x="628" y="218" font-size="11" fill="#0f766e">public/previews/ · free preview links</text>
+
+  <rect x="614" y="238" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="628" y="260" font-size="12.5" font-weight="700" fill="#0f172a">catalog.json</text>
+  <text x="628" y="280" font-size="11" fill="#334155">toc · excerpt · sample · preview</text>
+  <text x="628" y="302" font-size="11" fill="#64748b">input for the book page render</text>
+
+  <rect x="16" y="326" width="868" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="352" font-size="11.5" fill="#0f172a">Source: deliverables/bookfast/app/src/data/catalog.json · 28 editions recounted 2026-12-28 09:16 KST · 28 preview files, 5,178,387 B</text>
+  <defs>
+    <marker id="arr1228d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. Where the TOC and the samples come from. EPUB is read through its nav; PDF is searched by page shape and first-line pattern.</figcaption></figure>
+
+<h2 id="previews-of-10-pages-are-public-full-files-sit-behind-401-and-402"><span class="num">04</span>Previews of 10 pages are public; full files sit behind 401 and 402</h2>
+<p>A preview is the first 10 pages cut from the compressed PDF and stored in <code>public/previews/</code>, open without signing in. Across 28 files the total is 5,178,387 bytes, from 43,143 bytes for the smallest to 359,070 for the largest. The book page shows the Korean and English preview PDF links side by side.</p>
+<p>Full files are only served by <code>/api/download/[id]?lang=ko&amp;format=epub</code>. The route first reads the session cookie, then asks <code>isBookEntitled()</code> whether the account may open this book. No session gets a 401; a session without the book unlocked gets a 402; an entitled account gets 200 with <code>application/epub+zip</code> or <code>application/pdf</code> and the Korean filename in RFC 5987 form. Each download writes a <code>book_log_download</code> row.</p>
+<p>Unlocking a book costs 50 coins. Five Polar products sit behind it: 100 coins at $4.99, 300 plus 30 bonus at $12.99, 700 plus 140 bonus at $24.99, a 30-day pass at $9.99 and a 365-day pass at $49.99. When a pass expires, books opened through the pass lock again; books unlocked with coins stay. That rule lives inside the wallet RPC, and on December 26 an 11-step DB rollback smoke matched every expected value.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>On December 28 at <span class="nw">09:16</span> KST the live <code>bookfast.archives.ai.kr</code> returned <code>/</code> 200 (103,234 B), <code>/books/13-shipfast-4-platforms</code> 200 (86,615 B), <code>/og.jpg</code> 200 (81,173 B, 1200×630), <code>/og/books/13-shipfast-4-platforms.jpg</code> 200 (78,495 B, 1200×630) and <code>/previews/13-shipfast-4-platforms-ko-sample.pdf</code> 200 (295,280 B). The <code>/api/health</code> response reported <code>bookfast</code> version 0.1.0 with <code>supabase</code>, <code>admin</code>, <code>polar</code> and <code>webhook</code> all true.</p>
+</aside>
+<h2 id="table-of-contents-from-epub-nav-chapter-1-from-page-shape"><span class="num">05</span>Table of contents from EPUB nav, chapter 1 from page shape</h2>
+<p>Two kinds of text appear on the book page. The table of contents comes from the EPUB; the sample prose comes from the PDF. The source packages differ in structure, so the extraction had to work on one set of rules.</p>
+<p>For the TOC, the script reads the first <code>&lt;ol&gt;</code> inside the <code>&lt;nav&gt;</code> marked <code>epub:type="toc"</code> in the EPUB 3 <code>nav.xhtml</code>, and takes the text of each top-level <code>&lt;li&gt;</code>. Editions produced between 7 and 29 entries; the 28 editions sum to 518, a mean of 18.5. No edition came back empty.</p>
+<p>The sample text needed more work. The opening paragraph (<code>excerpt</code>) is the first body page after the TOC, cut near 520 characters. A TOC page is recognised by its shape: ten or more lines that end in a one-to-three digit number, with more than 120 characters of text. Imprint pages are skipped by markers such as <code>ISBN</code>, a publication date or <code>All rights reserved</code>. The chapter-1 sample (<code>sample</code>) aims for 760 characters; the script finds the page whose text begins with <code>Chapter 1</code> or its Korean equivalent, joins the next page, and cuts at a sentence boundary. All 28 editions land between 361 and 760 characters, and two editions fall short of 500.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · _toc_last_index</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>def _page_stats(page) -&gt; tuple[str, int]:
+    lines = [l.strip() for l in page.get_text().splitlines() if l.strip()]
+    endnum = sum(1 for l in lines if re.search(r&quot;\d{1,3}$&quot;, l))   # lines ending in a page number
+    return &quot; &quot;.join(page.get_text().split()), endnum
+
+# TOC page: ten or more lines end in a page number and the text runs past 120 chars
+if (&quot;Contents&quot; in head or &quot;Table of Contents&quot; in head) or (endnum &gt;= 10 and len(flat) &gt; 120):
+    toc_last = i
+</code></pre></div>
+<h2 id="16-titles-28-editions-on-one-shelf-and-16-og-cards-at-1200630"><span class="num">06</span>16 titles, 28 editions on one shelf, and 16 OG cards at 1200×630</h2>
+<p>The catalogue holds 16 titles in 28 editions, 16 in Korean and 12 in English. The subject mix is three performance benchmark books, three on AI and cloud, three on development practice, two literary essay collections, two on AI video production and one on AI tools. Page counts run from 61 to 179 and sum to 2,751. The four new titles are <em>Ship 4 Paid AI Platforms in One Day</em> (92 and 84 pages), <em>Five Criteria, Ten Agents</em> (85 and 86), <em>One Creator, 602 Tracks, 26 Reels</em> (110 and 102) and <em>Operating 262 Repositories and 247 Live Services Solo</em> (76 and 78).</p>
+<p>Share cards come in two layers. The site image <code>/og.jpg</code> (1200×630, 81,173 B) carries the four newest covers, and 16 per-book cards live at <code>/og/books/&lt;id&gt;.jpg</code>. Those 16 files range from 50,030 to 92,823 B, all 1200×630. The book page&rsquo;s <code>generateMetadata</code> adds the per-book card, a canonical link and a large-image Twitter card.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live pages at 390×844 and 1280×900</td>
+<td><code>/</code> <code>/books</code> <code>/books/13-…</code> <code>/pricing</code> all scrollWidth = clientWidth, 0 console errors</td>
+</tr>
+<tr>
+<td>Required text on the book page</td>
+<td>TOC heading present · chapter-1 sample heading present · 6 preview PDF links</td>
+</tr>
+<tr>
+<td>Site counters</td>
+<td>16 titles · 28 editions · 2,751 pages rendered on the home page (UI text is Korean only)</td>
+</tr>
+<tr>
+<td>Build record (12-28 <span class="nw">08:10</span>)</td>
+<td><code>vitest run</code> 43/43 · <code>tsc --noEmit</code> 0 · <code>eslint .</code> 0 · 33 static pages</td>
+</tr>
+<tr>
+<td>Security scan (<span class="nw">08:12:16</span>, NextSAST v7.1)</td>
+<td>CRITICAL 0 · HIGH 0 · MEDIUM 0 · LOW 0 · commit <code>11472d68</code></td>
+</tr>
+<tr>
+<td>Commit and deploy</td>
+<td>GitHub <code>main</code> <code>11472d6</code> · Vercel <code>bookfast-605o4ir5t-…</code> READY</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/bookfast-live-en-1228.png" alt="Terminal capture: BookFast live checks. /api/health returns status ok, service bookfast, version 0.1.0 with supabase, admin, polar and webhook all true. / 200 103,234 B, /books/13-shipfast-4-platforms 200 86,615 B, /og.jpg 200 81,173 B at 1200x630, /og/books/13-shipfast-4-platforms.jpg 200 78,495 B at 1200x630, /previews/13-shipfast-4-platforms-ko-sample.pdf 200 295,280 B. catalog.json summary: books 16, editions 28 (ko 16, en 12), pages 2,751, toc 518 entries, 7 to 29 per edition, mean 18.5, sample 361 to 760 chars, previews 28 files 5,178,387 B, private-books 56 files 45.0 MiB, epub max 2.87 MB, pdf max 1.23 MB, og books 16 files. Playwright at 390x844 and 1280x900 shows scrollWidth equals clientWidth on four pages with 0 console errors." width="820" height="551" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. Values measured live at <span class="nw">09:16</span> KST on 2026-12-28 and recounted from catalog.json.</figcaption></figure>
+
+<p>A finished manuscript is a document; the moment it goes into a store it becomes a product. Listings and covers, a table of contents, a sample, preview PDFs, share cards, unlocking and a download log all have to attach before it is a sellable unit. This round filled the first five; the lock and the log were wired on December 26 and 27. Under the hiring keyword Field-to-Product, this is the step that carries a publishing pipeline all the way to a product&rsquo;s download gate.</p>
+<h2 id="what-was-verified-and-what-was-not"><span class="num">07</span>What was verified, and what was not</h2>
+<p>At <span class="nw">09:16</span> KST today I measured the live HTTP status and response sizes, <code>/api/health</code>, and, with Playwright Chromium, the horizontal width at <span class="nw">390 px</span> and <span class="nw">1280 px</span> plus console errors on four pages. From <code>catalog.json</code> I recounted 16 titles, 28 editions, 2,751 pages, 518 TOC entries, sample lengths, 28 preview files at 5,178,387 bytes and 16 per-book OG cards.</p>
+<p><code>vitest run</code> 43/43, <code>tsc</code> and <code>eslint</code> at 0, and the zero-finding NextSAST scan come from the <span class="nw">08:10</span> to <span class="nw">08:12</span> deploy record. This working copy has no <code>node_modules</code>, so I did not rerun them today. Real payments are still at zero, so coin grants after a live card purchase are untested; a signed webhook round trip and the 11-step DB rollback smoke cover the grant logic. GitHub-to-Vercel auto deploy is not connected, so deploys go out through the CLI.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html</li>
+<li>BookFast live — https://bookfast.archives.ai.kr</li>
+<li>Vercel Functions Limits (<span class="nw">250 MB</span> bundle, <span class="nw">4.5 MB</span> response body): https://vercel.com/docs/functions/limitations</li>
+<li>PyMuPDF Documentation — Document.rewrite_images: https://pymupdf.readthedocs.io/en/latest/document.html</li>
+<li>EPUB 3.3 — Navigation Document (nav): https://www.w3.org/TR/epub-33/#sec-nav</li>
+<li>Earlier post — Where Do You Put 1,117 Songs (<span class="nw">4.9 GB</span>) When the Serverless Function Caps at <span class="nw">250 MB</span>?: https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-wall-is-the-45-mb-response-not-the-250-mb-bundle">The wall is the 4.5 MB response, not the 250 MB bundle</a></li><li><a href="#epub-re-bake-the-images-as-jpeg-and-fix-every-reference">EPUB: re-bake the images as JPEG and fix every reference</a></li><li><a href="#a-2292-mb-pdf-becomes-059-mb">A 22.92 MB PDF becomes 0.59 MB</a></li><li><a href="#previews-of-10-pages-are-public-full-files-sit-behind-401-and-402">Previews of 10 pages are public; full files sit behind 401 and 402</a></li><li><a href="#table-of-contents-from-epub-nav-chapter-1-from-page-shape">Table of contents from EPUB nav, chapter 1 from page shape</a></li><li><a href="#16-titles-28-editions-on-one-shelf-and-16-og-cards-at-1200630">16 titles, 28 editions on one shelf, and 16 OG cards at 1200×630</a></li><li><a href="#what-was-verified-and-what-was-not">What was verified, and what was not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html&text=16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/musicfast-signed-url-1117.html"><span>Previous</span><b>Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?</b></a><a class="next" href="../posts/musicfast-charts-44px-overflow.html"><span>Next</span><b>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

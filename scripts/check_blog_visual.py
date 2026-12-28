@@ -60,6 +60,8 @@ PAGES = [
     ("ko-dramaqc", "/blog/posts/short-drama-pilot-qc.html"),
     ("ko-musicfast", "/blog/posts/musicfast-signed-url-1117.html"),
     ("ko-mapsynth", "/blog/posts/mapsynth-92kb-pbr.html"),
+    ("ko-bookfast", "/blog/posts/bookfast-28-editions-4-5mb.html"),
+    ("ko-mfover", "/blog/posts/musicfast-charts-44px-overflow.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -96,6 +98,8 @@ PAGES = [
     ("en-dramaqc", "/blog/en/posts/short-drama-pilot-qc.html"),
     ("en-musicfast", "/blog/en/posts/musicfast-signed-url-1117.html"),
     ("en-mapsynth", "/blog/en/posts/mapsynth-92kb-pbr.html"),
+    ("en-bookfast", "/blog/en/posts/bookfast-28-editions-4-5mb.html"),
+    ("en-mfover", "/blog/en/posts/musicfast-charts-44px-overflow.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

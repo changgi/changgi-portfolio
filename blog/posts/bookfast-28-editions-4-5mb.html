@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나? — 기록과 추론</title>
+<meta name="description" content="출간한 책 16종 28판(2,751쪽)을 BookFast 전자책 스토어에 올렸다. 원본 EPUB·PDF 292.5MB를 47.1MB로 눌러 최대 파일을 EPUB 2.87MB·PDF 1.23MB로 내렸다. 목차 518개 절과 1장 도입부, 10쪽 미리보기는 자동으로 뽑았다. 라이브 200과 390px 가로 넘침 0을 확인했고 전체 다운로드는 401과 402로 막았다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나?">
+<meta property="og:description" content="출간한 책 16종 28판(2,751쪽)을 BookFast 전자책 스토어에 올렸다. 원본 EPUB·PDF 292.5MB를 47.1MB로 눌러 최대 파일을 EPUB 2.87MB·PDF 1.23MB로 내렸다. 목차 518개 절과 1장 도입부, 10쪽 미리보기는 자동으로 뽑았다. 라이브 200과 390px 가로 넘침 0을 확인했고 전체 다운로드는 401과 402로 막았다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/bookfast-editions-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나?">
+<meta name="twitter:description" content="출간한 책 16종 28판(2,751쪽)을 BookFast 전자책 스토어에 올렸다. 원본 EPUB·PDF 292.5MB를 47.1MB로 눌러 최대 파일을 EPUB 2.87MB·PDF 1.23MB로 내렸다. 목차 518개 절과 1장 도입부, 10쪽 미리보기는 자동으로 뽑았다. 라이브 200과 390px 가로 넘침 0을 확인했고 전체 다운로드는 401과 402로 막았다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/bookfast-editions-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나?", "description": "출간한 책 16종 28판(2,751쪽)을 BookFast 전자책 스토어에 올렸다. 원본 EPUB·PDF 292.5MB를 47.1MB로 눌러 최대 파일을 EPUB 2.87MB·PDF 1.23MB로 내렸다. 목차 518개 절과 1장 도입부, 10쪽 미리보기는 자동으로 뽑았다. 라이브 200과 390px 가로 넘침 0을 확인했고 전체 다운로드는 401과 402로 막았다.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html", "image": "https://changgi.archives.ai.kr/blog/og/bookfast-editions-ko.png", "keywords": "BookFast, EPUB, PyMuPDF, Vercel, Field-to-Product", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/bookfast-28-editions-4-5mb.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나?</h1>
+      <p class="article__dek">파일 56개 45.0MiB는 250MB 함수 번들 안에 들어간다. 그래도 하나하나가 4.5MB 응답 한도 아래여야 함수가 직접 내려준다. EPUB 이미지 재압축과 PDF 72 dpi 재작성, 제목·목차 추출, 권한 게이트를 한 번에 적었다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 28일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">BookFast</span><span class="tagline">EPUB</span><span class="tagline">PyMuPDF</span><span class="tagline">Vercel</span><span class="tagline">Field-to-Product</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">책 28판 <span class="nw">292.5MB</span>를 서버리스 함수가 내려주려면 파일을 얼마나 줄여야 하나?</p>
+      <p class="brief__ans">EPUB은 이미지를 JPEG로 다시 눌러 <span class="nw">113.9MB</span>에서 <span class="nw">29.4MB</span>로, PDF는 <span class="nw">72 dpi</span>로 다시 써서 <span class="nw">178.6MB</span>에서 <span class="nw">17.8MB</span>로 줄였다. 최대 파일은 EPUB <span class="nw">2.87MB</span>·PDF <span class="nw">1.23MB</span>로 <span class="nw">4.5MB</span> 한도 아래다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>전자책·PDF를 유료로 내려주는 다운로드 API를 만드는 개발자</li><li>서버리스 함수 응답 <span class="nw">4.5MB</span> 한도에 파일을 맞춰야 하는 엔지니어</li><li>EPUB 목차·미리보기·맛보기 본문을 자동으로 뽑으려는 출판 실무자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#250mb-번들이-아니라-응답-본문-45mb에서-막힌다"><span class="n">01</span><span><span class="nw">250MB</span> 번들이 아니라 응답 본문 <span class="nw">4.5MB</span>에서 막힌다</span></a></li><li><a href="#epub은-그림을-다시-jpeg로-굽고-참조를-고친다"><span class="n">02</span><span>EPUB은 그림을 다시 JPEG로 굽고 참조를 고친다</span></a></li><li><a href="#pdf-2292mb는-059mb가-됐다"><span class="n">03</span><span>PDF <span class="nw">22.92MB</span>는 <span class="nw">0.59MB</span>가 됐다</span></a></li><li><a href="#미리보기-10쪽은-공개-전체-파일은-401과-402-뒤에-있다"><span class="n">04</span><span>미리보기 <span class="nw">10쪽</span>은 공개, 전체 파일은 401과 402 뒤에 있다</span></a></li><li><a href="#목차는-epub의-nav에서-1장-도입부는-쪽-모양-통계로-찾는다"><span class="n">05</span><span>목차는 EPUB의 nav에서, 1장 도입부는 쪽 모양 통계로 찾는다</span></a></li><li><a href="#16종-28판이-한-화면에-서고-og-카드도-1200630이다"><span class="n">06</span><span><span class="nw">16종</span> 28판이 한 화면에 서고 OG 카드도 1200×630이다</span></a></li><li><a href="#확인한-것과-확인하지-못한-것"><span class="n">07</span><span>확인한 것과 확인하지 못한 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — <span class="nw">250MB</span> 번들 대신 <span class="nw">4.5MB</span> 응답</li><li>2층 — EPUB·PDF 압축과 401/402 게이트</li><li>3층 — 목차·도입부 추출과 라이브 점검</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 28일</span> 아침 BookFast(bookfast.archives.ai.kr)에 책이 <span class="nw">16종</span> 28판으로 늘었다. <span class="nw">12월 27일</span> 오전에 마친 프로젝트 네 갈래 신간 <span class="nw">4종</span> 8판을 더한 숫자다. 판을 모두 합하면 <span class="nw">2,751쪽</span>이고, 원본 EPUB과 PDF를 그대로 더하면 292.5MB다.</p>
+<p>이 파일들은 서버리스 함수 번들 안에 들어 있다. 어제 MusicFast에서 <span class="nw">4.9GB</span> 음원을 <span class="nw">250MB</span> 함수 번들 밖 Storage로 옮긴 것과 반대 선택인데, <span class="nw">56개</span> 파일 45.0MiB가 <span class="nw">250MB</span> 한도 아래라서 굳이 밖으로 보낼 이유가 없었다. 대신 다른 한도가 걸렸다. Vercel 함수 응답 본문 4.5MB다. 함수가 파일을 직접 돌려주려면 판본마다 이 숫자 아래로 내려와야 했다.</p>
+<h2 id="250mb-번들이-아니라-응답-본문-45mb에서-막힌다"><span class="num">01</span><span class="nw">250MB</span> 번들이 아니라 응답 본문 <span class="nw">4.5MB</span>에서 막힌다</h2>
+<p>BookFast의 다운로드 라우트는 <code>/api/download/[id]</code> 하나다. <code>next.config.ts</code>의 <code>outputFileTracingIncludes</code>가 <code>private-books/</code>의 EPUB <span class="nw">28개</span>와 PDF <span class="nw">28개</span>를 이 라우트에 함께 묶는다. 합계 47.1MB라 함수 크기 한도 <span class="nw">250MB</span>의 <span class="nw">5분</span>의 1도 되지 않는다. 번들 문제는 없었다.</p>
+<p>한도는 응답 쪽에 있었다. Vercel은 스트리밍하지 않는 함수 응답 본문을 <span class="nw">4.5MB</span>로 제한한다. 원본 28판을 보면 EPUB은 <span class="nw">113.9MB</span>, PDF는 178.6MB였고, 가장 큰 EPUB은 <span class="nw">13.81MB</span>, 가장 큰 PDF는 22.92MB였다. 28판 가운데 <span class="nw">4.5MB</span>를 넘는 파일이 EPUB <span class="nw">9개</span>, PDF 14개다. 어제 MusicFast에서 4.5MiB를 넘는 곡 <span class="nw">46개</span>를 다른 길로 보내느니 전곡을 같은 302 경로로 보낸 것처럼, 여기서는 파일 자체를 줄이는 길을 택했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>자산</th>
+<th style="text-align: right;">파일 수</th>
+<th style="text-align: right;">합계</th>
+<th style="text-align: right;">최소~최대</th>
+<th>어디에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원본 EPUB (압축 전)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">113.9 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.24–13.81 MB</span></td>
+<td>출판 패키지</td>
+</tr>
+<tr>
+<td>원본 PDF (압축 전)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">178.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.28–22.92 MB</span></td>
+<td>출판 패키지</td>
+</tr>
+<tr>
+<td>압축 EPUB</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">29.4 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.11–2.87 MB</span></td>
+<td><code>private-books/</code> (함수 번들)</td>
+</tr>
+<tr>
+<td>압축 PDF</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><span class="nw">17.8 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.24–1.23 MB</span></td>
+<td><code>private-books/</code> (함수 번들)</td>
+</tr>
+<tr>
+<td>미리보기 PDF (<span class="nw">10쪽</span>)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">5,178,387 B</td>
+<td style="text-align: right;"><span class="nw">43,143–359,070 </span>B</td>
+<td><code>public/previews/</code> (공개)</td>
+</tr>
+<tr>
+<td>도서별 OG 카드</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><span class="nw">50,030–92,823 </span>B</td>
+<td style="text-align: right;">1200×630</td>
+<td><code>public/og/books/</code> (공개)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>합계 <span class="nw">292.5MB</span>가 <span class="nw">47.1MB</span>가 됐다. 원본의 16.1%다. EPUB은 <span class="nw">25.8%</span>, PDF는 <span class="nw">9.9%</span>로 남았다.</p>
+<h2 id="epub은-그림을-다시-jpeg로-굽고-참조를-고친다"><span class="num">02</span>EPUB은 그림을 다시 JPEG로 굽고 참조를 고친다</h2>
+<p>EPUB은 zip이다. 부피의 대부분은 안에 든 PNG 그림이다. 압축 함수는 이미지 항목을 꺼내 JPEG 품질 72, 긴 변 <span class="nw">1100px</span> 아래로 다시 굽는다. 투명 채널이 있으면 흰 배경 위에 합쳐 RGB로 만든다. 확장자가 <code>.png</code>에서 <code>.jpg</code>로 바뀌면 컨테이너 안의 참조도 같이 바뀌어야 한다.</p>
+<p><code>xhtml</code>·<code>html</code>·<code>htm</code>·<code>opf</code>·<code>ncx</code>·<code>css</code>·<code>svg</code> 파일을 하나씩 열어 바뀐 파일 이름을 문자열 치환한 뒤 OPF의 <code>&lt;item media-type="image/png"&gt;</code>도 <code>image/jpeg</code>로 고친다. 그다음 zip을 다시 쓴다. <code>mimetype</code>은 압축하지 않는 첫 항목으로 두고 나머지는 deflate 9로 묶는다. EPUB 규격이 요구하는 순서라서 이 순서를 지키지 않으면 epubcheck가 첫 줄에서 막는다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · compress_epub</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code># 1) 이미지 → JPEG (긴 변 1100px, quality 72)
+if name.lower().endswith(IMAGE_EXT):
+    im = Image.open(io.BytesIO(raw)); im.load()
+    jpeg = _jpeg_bytes(im)
+    if len(jpeg) &lt; len(raw) or name.lower().endswith(&quot;.png&quot;):
+        new_name = re.sub(r&quot;\.(png|jpe?g|webp|gif)$&quot;, &quot;.jpg&quot;, name, flags=re.I)
+        new_raw = jpeg
+# 2) 텍스트 참조 → 바뀐 파일 이름 (+ OPF media-type)
+for old, new in renames.items():
+    txt = txt.replace(old, new)
+if name.lower().endswith(&quot;.opf&quot;):
+    txt = re.sub(r&quot;&lt;item\b[^&gt;]*&gt;&quot;, fix_item, txt)   # media-type=&quot;image/jpeg&quot;
+# 3) mimetype은 압축 없이 첫 항목, 나머지는 deflate 9
+</code></pre></div>
+<p>이 과정으로 EPUB 28판이 <span class="nw">113.9MB</span>에서 <span class="nw">29.4MB</span>로 줄었다. 판본 하나당 평균 <span class="nw">4.1MB</span>에서 <span class="nw">1.05MB</span>가 됐다. 압축 결과는 <span class="nw">12월 26일</span> 20판이 epubcheck에서 0 fatals·0 errors·0 warnings·0 infos를 기록했다. <span class="nw">12월 28일</span> 신간 8판은 같은 파이프라인을 탔고, 이 8판의 epubcheck 재검 기록은 아직 없다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/bookfast-compress-ko-1228.png" alt="표 캡처: BookFast 압축 전후. 12-pressed-leaves-ko EPUB 7.73 MB에서 0.88 MB, PDF 22.92 MB에서 0.59 MB. 15-ai-media-studio-602-ko EPUB 13.81 MB에서 2.87 MB, PDF 13.75 MB에서 1.17 MB. 06-vibe-coding-ko PDF 14.00 MB에서 1.08 MB. 01-aim-mv-production-ko PDF 8.00 MB에서 1.23 MB. 13-shipfast-4-platforms-ko EPUB 9.45 MB에서 1.49 MB. 10-harness-7tools-en EPUB 0.28 MB에서 0.11 MB, PDF 0.28 MB에서 0.24 MB. 28판 합계 EPUB 113.9 MB에서 29.4 MB, PDF 178.6 MB에서 17.8 MB. 최대 EPUB 2.87 MB, 최대 PDF 1.23 MB, 28/28 통과." width="820" height="453" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 판본별 압축 전후. 가장 큰 감소는 12-pressed-leaves-ko PDF의 <span class="nw">22.92MB</span>에서 0.59MB다.</figcaption></figure>
+
+<h2 id="pdf-2292mb는-059mb가-됐다"><span class="num">03</span>PDF <span class="nw">22.92MB</span>는 <span class="nw">0.59MB</span>가 됐다</h2>
+<p>PDF은 PyMuPDF의 <code>rewrite_images</code>로 안에 든 사진을 다시 인코딩한다. 기준 해상도가 <span class="nw">90 dpi</span>를 넘는 그림은 <span class="nw">72 dpi</span>로 낮추고 JPEG 품질 65로 굽는다. 저장할 때 <code>garbage=4, deflate=True, clean=True</code>를 주어 안 쓰는 객체까지 걷어낸다. 이 과정을 거친 PDF 28판이 <span class="nw">178.6MB</span>에서 <span class="nw">17.8MB</span>로 줄었다. <span class="nw">10분</span>의 1이다.</p>
+<p>결과가 <span class="nw">4,300,000바이트</span>를 넘으면 한 번 더 돌린다. 문턱을 <span class="nw">60 dpi</span>로 낮추고 목표를 <span class="nw">56 dpi</span>, 품질 50으로 다시 굽는다. 그래도 넘으면 <code>assert</code>로 멈춘다. 상한을 <span class="nw">4.5MB</span>가 아니라 <span class="nw">4.3MB</span>로 잡은 건 헤더와 여유를 남기려는 것이다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · compress_pdf</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>MAX_BYTES = 4_300_000  # Vercel serverless response body limit is 4.5 MB
+
+doc.rewrite_images(dpi_threshold=90, dpi_target=72, quality=65, lossy=True, lossless=True)
+doc.save(dst, garbage=4, deflate=True, clean=True)
+if out &gt; MAX_BYTES:  # 2차: 56 dpi · q50
+    doc.rewrite_images(dpi_threshold=60, dpi_target=56, quality=50, lossy=True, lossless=True)
+assert out &lt;= MAX_BYTES, f&quot;{dst.name} still {out} bytes (&gt; {MAX_BYTES})&quot;
+</code></pre></div>
+<p>압축 후 가장 큰 PDF는 01-aim-mv-production-ko의 <span class="nw">1.23MB</span>이고 가장 큰 EPUB은 15-ai-media-studio-602-ko의 2.87MB다. 원본에서 가장 컸던 12-pressed-leaves-ko PDF는 <span class="nw">22.92MB</span>에서 <span class="nw">0.59MB</span>가 됐다. 그림이 많던 책일수록 줄어든 폭이 컸다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="도해: BookFast 압축 파이프라인. 원본 EPUB 113.9MB와 원본 PDF 178.6MB가 두 갈래로 나뉜다. EPUB은 이미지 JPEG q72 최대 1100px로 다시 굽고 참조와 media-type을 고쳐 deflate 9로 다시 묶는다. PDF는 PyMuPDF rewrite_images로 72 dpi q65로 다시 쓰고 4.3MB를 넘으면 56 dpi q50으로 한 번 더 돌린다. 결과물 56파일 47.1MB는 함수 번들 안 private-books에 들어가고, /api/download/[id]가 401 비로그인, 402 잠금, 200 첨부파일로 응답한다. 응답 본문 한도 4.5MB, 최대 EPUB 2.87MB, 최대 PDF 1.23MB.">
+  <rect x="0" y="0" width="900" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">292.5MB를 47.1MB로 — 파일마다 4.5MB 응답 한도 아래로</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">BookFast 2026-12-28 · prep_content.py · 16종 28판 2,751쪽 · 최대 EPUB 2.87MB · 최대 PDF 1.23MB</text>
+
+  <rect x="16" y="76" width="190" height="150" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="100" font-size="12.5" font-weight="700" fill="#0f172a">원본 패키지 28판</text>
+  <text x="30" y="122" font-size="11" fill="#334155">EPUB 113.9 MB</text>
+  <text x="30" y="142" font-size="11" fill="#334155">최대 13.81 MB</text>
+  <text x="30" y="166" font-size="11" fill="#334155">PDF 178.6 MB</text>
+  <text x="30" y="186" font-size="11" fill="#334155">최대 22.92 MB</text>
+  <text x="30" y="210" font-size="10.5" fill="#64748b">합계 292.5 MB</text>
+
+  <line x1="206" y1="120" x2="250" y2="120" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr1228a)"/>
+  <line x1="206" y1="180" x2="250" y2="290" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr1228a)"/>
+
+  <rect x="252" y="76" width="330" height="100" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="266" y="98" font-size="12.5" font-weight="700" fill="#0f766e">EPUB · compress_epub</text>
+  <text x="266" y="118" font-size="11" fill="#0f172a">이미지 → JPEG q72 · 긴 변 1100px · 흰 배경 합성</text>
+  <text x="266" y="137" font-size="11" fill="#0f172a">xhtml·opf·css 참조 치환 · media-type → image/jpeg</text>
+  <text x="266" y="156" font-size="11" fill="#0f172a">mimetype 무압축 첫 항목 · deflate 9</text>
+  <text x="266" y="170" font-size="10.5" fill="#64748b">113.9 → 29.4 MB (25.8%)</text>
+
+  <rect x="252" y="240" width="330" height="100" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="266" y="262" font-size="12.5" font-weight="700" fill="#0f766e">PDF · compress_pdf (PyMuPDF)</text>
+  <text x="266" y="282" font-size="11" fill="#0f172a">rewrite_images 90→72 dpi · q65 · garbage=4 deflate clean</text>
+  <text x="266" y="301" font-size="11" fill="#0f172a">4.3MB 초과 → 2차 60→56 dpi · q50</text>
+  <text x="266" y="320" font-size="11" fill="#0f172a">assert bytes ≤ 4,300,000</text>
+  <text x="266" y="334" font-size="10.5" fill="#64748b">178.6 → 17.8 MB (9.9%)</text>
+
+  <line x1="582" y1="126" x2="626" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228a)"/>
+  <line x1="582" y1="290" x2="626" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228a)"/>
+
+  <rect x="628" y="86" width="256" height="120" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="642" y="108" font-size="12.5" font-weight="700" fill="#0f172a">private-books · 함수 번들</text>
+  <text x="642" y="130" font-size="11" fill="#334155">56파일 · 47.1 MB (45.0 MiB)</text>
+  <text x="642" y="150" font-size="11" fill="#334155">EPUB 28 · PDF 28</text>
+  <text x="642" y="170" font-size="11" fill="#334155">250MB 번들 한도 아래</text>
+  <text x="642" y="192" font-size="10.5" fill="#64748b">outputFileTracingIncludes</text>
+
+  <rect x="628" y="226" width="256" height="112" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="642" y="248" font-size="12.5" font-weight="700" fill="#b45309">/api/download/[id]</text>
+  <text x="642" y="268" font-size="11" fill="#0f172a">401 비로그인 · 402 잠금</text>
+  <text x="642" y="286" font-size="11" fill="#0f172a">200 attachment · EPUB / PDF</text>
+  <text x="642" y="304" font-size="11" fill="#0f172a">book_log_download 기록</text>
+  <text x="642" y="324" font-size="10.5" fill="#64748b">응답 본문 한도 4.5 MB</text>
+
+  <rect x="16" y="356" width="868" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="378" font-size="11.5" fill="#0f172a">압축 전 292.5 MB → 후 47.1 MB (16.1%) · EPUB 최대 2.87 MB · PDF 최대 1.23 MB · 미리보기 10쪽 28파일 5.18 MB</text>
+  <text x="30" y="400" font-size="10.5" fill="#64748b">출처: deliverables/bookfast/app/src/data/catalog.json · _work/content_report.json (2026-12-28 07:57:57 KST) · Vercel Functions Limits</text>
+  <defs>
+    <marker id="arr1228a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 압축 파이프라인. EPUB은 안의 그림을, PDF는 쪽 안의 사진을 다시 굽는다. 결과물은 함수 번들에 들어가고 게이트를 지나야 내려온다.</figcaption></figure>
+
+<h2 id="미리보기-10쪽은-공개-전체-파일은-401과-402-뒤에-있다"><span class="num">04</span>미리보기 <span class="nw">10쪽</span>은 공개, 전체 파일은 401과 402 뒤에 있다</h2>
+<p>미리보기는 압축한 PDF에서 첫 <span class="nw">10쪽</span>을 떼어 만든다. <code>public/previews/</code>에 두어 로그인 없이 열린다. 28파일 합계 <span class="nw">5,178,387바이트</span>이고 가장 작은 파일이 <span class="nw">43,143바이트</span>, 가장 큰 파일이 359,070바이트다. 책 상세 페이지에는 국문과 English 미리보기 PDF 링크가 나란히 걸린다.</p>
+<p>전체 파일은 <code>/api/download/[id]?lang=ko&amp;format=epub</code>로만 받는다. 라우트는 먼저 세션 쿠키로 사용자를 확인하고 <code>isBookEntitled()</code>로 권한을 본다. 로그인하지 않았으면 401, 로그인했지만 책을 해제하지 않았으면 402다. 권한이 있으면 EPUB이면 <code>application/epub+zip</code>, PDF이면 <code>application/pdf</code>로 응답하고 파일 이름은 RFC 5987 방식으로 한글 그대로 싣는다. 다운로드는 <code>book_log_download</code>로 남는다.</p>
+<p>잠금 해제는 책 한 권에 50코인이다. 100코인 $4.99, 300코인+30 $12.99, 700코인+140 $24.99, 30일 패스 $9.99, 365일 패스 $49.99가 Polar에 붙어 있다. 패스가 끝나면 패스로 열었던 책은 다시 잠긴다. 코인으로 직접 해제한 책은 남는다. 이 규칙은 지갑 RPC 안에 있다. <span class="nw">12월 26일</span> DB 롤백 스모크 11단계가 기대값과 일치했다.</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p>라이브 <code>bookfast.archives.ai.kr</code>는 <span class="nw">12월 28일</span> <span class="nw">09:16</span> KST에 <code>/</code> 200(103,234 B), <code>/books/13-shipfast-4-platforms</code> 200(86,615 B), <code>/og.jpg</code> 200(81,173 B, 1200×630), <code>/og/books/13-shipfast-4-platforms.jpg</code> 200(78,495 B, 1200×630), <code>/previews/13-shipfast-4-platforms-ko-sample.pdf</code> 200(295,280 B)를 돌려줬다. <code>/api/health</code>는 <code>{"status":"ok","service":"bookfast","version":"0.1.0","supabase":true,"admin":true,"polar":true,"webhook":true}</code>였다.</p>
+</aside>
+<h2 id="목차는-epub의-nav에서-1장-도입부는-쪽-모양-통계로-찾는다"><span class="num">05</span>목차는 EPUB의 nav에서, 1장 도입부는 쪽 모양 통계로 찾는다</h2>
+<p>책 상세 페이지에 들어가는 글은 두 곳에서 뽑는다. 목차는 EPUB에서, 맛보기 본문은 PDF에서 나온다. 원본 파일마다 구조가 달라도 같은 규칙으로 동작해야 했다.</p>
+<p>목차는 EPUB 3의 <code>nav.xhtml</code>에서 <code>epub:type="toc"</code>인 <code>&lt;nav&gt;</code>의 첫 <code>&lt;ol&gt;</code> 아래 <code>&lt;li&gt;</code> 항목을 위에서부터 읽는다. 판본마다 <span class="nw">7개</span>에서 <span class="nw">29개</span> 절이 나왔고 28판을 합하면 <span class="nw">518개</span>, 평균 18.5개다. 절이 아예 없거나 0개인 판본은 없었다.</p>
+<p>맛보기 본문은 더 손이 갔다. 첫 문단(<code>excerpt</code>)은 목차를 지난 첫 본문 쪽에서 520자 안팎을 자른다. 목차 쪽을 찾는 단서는 쪽 모양이다. 줄의 <span class="nw">10줄</span> 이상이 <span class="nw">1~3자리</span> 숫자로 끝나고 글자가 120자를 넘으면 목차로 본다. 판권면은 <code>ISBN</code>·<code>발행일</code>·<code>All rights reserved</code> 표지로 건너뛴다. 1장 도입부(<code>sample</code>)는 다시 760자를 목표로 잡는다. 쪽 글의 첫머리가 <code>1장</code>·<code>제1장</code>·<code>Chapter 1</code>인 쪽을 찾아 다음 쪽 한 장까지 붙인다. 결과는 28판 모두 361자에서 760자 사이이고, 500자에 못 미치는 판본이 2개다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/bookfast/_work/prep_content.py · _toc_last_index</span><span class="lang">python</span><button type="button" class="code__copy">복사</button></div><pre><code>def _page_stats(page) -&gt; tuple[str, int]:
+    lines = [l.strip() for l in page.get_text().splitlines() if l.strip()]
+    endnum = sum(1 for l in lines if re.search(r&quot;\d{1,3}$&quot;, l))   # 숫자로 끝나는 줄
+    return &quot; &quot;.join(page.get_text().split()), endnum
+
+# 목차 쪽: 줄의 10줄 이상이 쪽 번호로 끝나고 글자가 120자 넘게 찬 쪽
+if (&quot;차례&quot; in head or &quot;Contents&quot; in head) or (endnum &gt;= 10 and len(flat) &gt; 120):
+    toc_last = i
+</code></pre></div>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/bookfast-toc-ko-1228.png" alt="화면 캡처: BookFast 책 상세의 이 책의 차례. 국문 목차 15개 절 92쪽 A5 148×210mm와 English 목차 15개 절 84쪽 6×9 in 152×228mm가 나란히 있고, 01 이 책을 30초에 판단하는 법부터 15 부록 C Polar 상품 22종 가격표까지 두 언어 목차가 보인다. 각 목차 아래에 국문 미리보기 PDF 10쪽 무료로 보기와 English 미리보기 PDF 10쪽 무료로 보기 링크가 있다." width="772" height="908" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 책 상세 페이지의 목차(라이브, 2026-12-28 <span class="nw">09:20</span> KST). EPUB nav에서 뽑은 절 제목이 국문·영문 판본별로 나란히 선다.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 380" role="img" aria-label="도해: 한 판본에서 뽑는 네 가지. EPUB 28판의 nav.xhtml에서 목차 518개 절(판본당 7~29개, 평균 18.5)을 읽는다. PDF 28판은 쪽 모양 통계로 목차 쪽(줄 끝 숫자 10줄 이상, 120자 초과)을 찾아 첫 본문 쪽에서 excerpt 520자를, 1장 패턴 쪽에서 sample 361~760자를 뽑는다. 압축 PDF의 첫 10쪽은 미리보기 28파일 5.18MB로 공개된다. 네 결과는 catalog.json을 거쳐 책 상세의 이 책의 차례, 첫 문단, 1장 도입부, 미리보기 PDF로 나온다.">
+  <rect x="0" y="0" width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">한 판본에서 네 가지를 뽑는다 — EPUB은 목차, PDF는 맛보기와 미리보기</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">BookFast prep_content.py · 2026-12-28 · catalog.json 필드 toc · excerpt · sample · preview</text>
+
+  <rect x="16" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="94" font-size="12.5" font-weight="700" fill="#0f766e">EPUB 28판 · nav.xhtml</text>
+  <text x="30" y="113" font-size="11" fill="#0f172a">epub:type=toc → 첫 ol → li 텍스트</text>
+
+  <line x1="151" y1="130" x2="151" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228c)"/>
+
+  <rect x="16" y="154" width="270" height="82" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="176" font-size="12.5" font-weight="700" fill="#0f172a">목차 518개 절</text>
+  <text x="30" y="196" font-size="11" fill="#334155">판본당 7–29개 · 평균 18.5 · 빈 판본 0</text>
+  <text x="30" y="220" font-size="11" fill="#0f766e">책 상세 · 이 책의 차례</text>
+
+  <rect x="315" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="329" y="94" font-size="12.5" font-weight="700" fill="#0f766e">PDF 28판 · 쪽 모양 통계</text>
+  <text x="329" y="113" font-size="11" fill="#0f172a">줄 끝 숫자 ≥10줄 &amp; 120자↑ = 목차 쪽</text>
+
+  <line x1="450" y1="130" x2="450" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228c)"/>
+
+  <rect x="315" y="154" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="329" y="176" font-size="12.5" font-weight="700" fill="#0f172a">첫 본문 쪽 → excerpt 520자</text>
+  <text x="329" y="196" font-size="11" fill="#334155">ISBN·발행일 쪽은 건너뛴다</text>
+  <text x="329" y="218" font-size="11" fill="#0f766e">책 상세 · 첫 문단</text>
+
+  <rect x="315" y="238" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="329" y="260" font-size="12.5" font-weight="700" fill="#0f172a">1장 패턴 쪽 → sample 361–760자</text>
+  <text x="329" y="280" font-size="11" fill="#334155">Chapter 1 첫머리 쪽 + 다음 쪽</text>
+  <text x="329" y="302" font-size="11" fill="#0f766e">책 상세 · 1장 도입부</text>
+
+  <rect x="614" y="72" width="270" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="628" y="94" font-size="12.5" font-weight="700" fill="#0f766e">압축 PDF 28판 · 첫 10쪽</text>
+  <text x="628" y="113" font-size="11" fill="#0f172a">미리보기는 압축본에서 잘라 낸다</text>
+
+  <line x1="749" y1="130" x2="749" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228c)"/>
+
+  <rect x="614" y="154" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="628" y="176" font-size="12.5" font-weight="700" fill="#0f172a">미리보기 28파일 5.18 MB</text>
+  <text x="628" y="196" font-size="11" fill="#334155">43,143–359,070 B · 로그인 없이 공개</text>
+  <text x="628" y="218" font-size="11" fill="#0f766e">public/previews/ · 무료로 보기</text>
+
+  <rect x="614" y="238" width="270" height="74" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="628" y="260" font-size="12.5" font-weight="700" fill="#0f172a">catalog.json</text>
+  <text x="628" y="280" font-size="11" fill="#334155">toc · excerpt · sample · preview</text>
+  <text x="628" y="302" font-size="11" fill="#64748b">책 상세 렌더의 입력</text>
+
+  <rect x="16" y="326" width="868" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="352" font-size="11.5" fill="#0f172a">출처: deliverables/bookfast/app/src/data/catalog.json · 28판 재집계(2026-12-28 09:16 KST) · preview 28파일 5,178,387 B</text>
+  <defs>
+    <marker id="arr1228c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 4. 목차와 맛보기를 어디서 뽑는지. EPUB은 nav를 읽고 PDF는 쪽 모양과 첫머리 패턴으로 찾는다.</figcaption></figure>
+
+<h2 id="16종-28판이-한-화면에-서고-og-카드도-1200630이다"><span class="num">06</span><span class="nw">16종</span> 28판이 한 화면에 서고 OG 카드도 1200×630이다</h2>
+<p>카탈로그는 <span class="nw">16종</span>이고 판본은 <span class="nw">28개</span>(국문 16, English 12)다. 분야는 성능 벤치마크 3, AI·클라우드 3, 개발 실무 3, 문학·에세이 2, AI 영상 제작 2, AI 도구 실무 1로 나뉜다. 쪽수는 <span class="nw">61쪽</span>에서 <span class="nw">179쪽</span> 사이이고 합계가 <span class="nw">2,751쪽</span>이다. 신간 <span class="nw">4종</span>은 하루 만에 유료 AI 플랫폼 <span class="nw">4개</span>를 런칭하는 법(<span class="nw">92쪽</span>·<span class="nw">84쪽</span>), 심사 기준 <span class="nw">5개</span>, 에이전트 <span class="nw">10개</span>(<span class="nw">85쪽</span>·<span class="nw">86쪽</span>), 혼자서 602곡, 26편의 릴스를 만든 AI 스튜디오(<span class="nw">110쪽</span>·<span class="nw">102쪽</span>), 혼자서 <span class="nw">262개</span> 저장소, <span class="nw">247개</span> 서비스를 돌리는 법(<span class="nw">76쪽</span>·<span class="nw">78쪽</span>)이다.</p>
+<p>공유 카드는 두 층이다. 사이트 대표 이미지 <code>/og.jpg</code>(1200×630, 81,173 B)에 최신 커버 네 장이 들어가고, 도서별 카드 16장이 <code>/og/books/&lt;id&gt;.jpg</code>로 있다. 16장 크기는 <span class="nw">50,030–92,823 </span>B이고 모두 1200×630이다. 책 상세의 <code>generateMetadata</code>가 도서별 카드와 canonical, <code>twitter:card=summary_large_image</code>를 붙인다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>라이브 4면 390×844 · 1280×900</td>
+<td><code>/</code> <code>/books</code> <code>/books/13-…</code> <code>/pricing</code> 모두 scrollWidth = clientWidth, 콘솔 오류 0</td>
+</tr>
+<tr>
+<td>책 상세 필수 문구</td>
+<td>&ldquo;이 책의 차례&rdquo; 있음 · &ldquo;1장 도입부&rdquo; 있음 · 미리보기 PDF 링크 <span class="nw">6개</span></td>
+</tr>
+<tr>
+<td>사이트 현황 문구</td>
+<td>&ldquo;<span class="nw">16종</span> 28판&rdquo; <span class="nw">6회</span> · &ldquo;<span class="nw">2,751쪽</span>&rdquo; <span class="nw">6회</span></td>
+</tr>
+<tr>
+<td>빌드 기록(12-28 <span class="nw">08:10</span>)</td>
+<td><code>vitest run</code> 43/43 · <code>tsc --noEmit</code> 0 · <code>eslint .</code> 0 · 정적 페이지 <span class="nw">33개</span></td>
+</tr>
+<tr>
+<td>보안 스캔(<span class="nw">08:12:16</span>, NextSAST v7.1)</td>
+<td>CRITICAL 0 · HIGH 0 · MEDIUM 0 · LOW 0 · 커밋 <code>11472d68</code></td>
+</tr>
+<tr>
+<td>커밋·배포</td>
+<td>GitHub <code>main</code> <code>11472d6</code> · Vercel <code>bookfast-605o4ir5t-…</code> READY</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/bookfast-live-ko-1228.png" alt="터미널 캡처: BookFast 라이브 점검. /api/health는 status ok service bookfast version 0.1.0에 supabase admin polar webhook 모두 true. / 200 103,234 B, /books/13-shipfast-4-platforms 200 86,615 B, /og.jpg 200 81,173 B 1200×630, /og/books/13-shipfast-4-platforms.jpg 200 78,495 B 1200×630, /previews/13-shipfast-4-platforms-ko-sample.pdf 200 295,280 B. catalog.json 집계 books 16 editions 28 ko 16 en 12 pages 2,751, toc 518 entries 7~29 per edition mean 18.5, sample 361~760 chars, previews 28 files 5,178,387 B, private-books 56 files 45.0 MiB, epub max 2.87 MB, pdf max 1.23 MB, og/books 16 files. Playwright 390×844와 1280×900에서 네 면 scrollWidth와 clientWidth가 같고 콘솔 오류 0." width="820" height="551" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 5. 2026-12-28 <span class="nw">09:16</span> KST에 라이브에서 직접 잰 값과 catalog.json 재집계.</figcaption></figure>
+
+<p>책을 완성된 문서로 두면 끝난다. 스토어에 올리는 순간 상품이 된다. 목록과 표지, 목차, 맛보기, 미리보기 PDF, 공유 카드, 잠금과 다운로드 기록이 붙어야 판매 단위가 된다. 이번 라운드가 채운 자리가 앞의 다섯이고, 잠금과 기록은 12월 26~27일에 붙어 있었다. Field-to-Product라는 채용 키워드로 보면 &ldquo;출판 파이프라인을 상품의 다운로드 게이트까지 잇는 일&rdquo;에 해당한다.</p>
+<h2 id="확인한-것과-확인하지-못한-것"><span class="num">07</span>확인한 것과 확인하지 못한 것</h2>
+<p>오늘 <span class="nw">09:16</span> KST에 라이브 HTTP와 응답 크기, <code>/api/health</code>, 그리고 Playwright Chromium으로 네 면의 <span class="nw">390px</span>·<span class="nw">1280px</span> 가로 폭과 콘솔 오류를 직접 쟀다. <code>catalog.json</code>에서 <span class="nw">16종</span> 28판 <span class="nw">2,751쪽</span>, 목차 <span class="nw">518개</span> 절, 도입부 글자 수, 미리보기 28파일 <span class="nw">5,178,387바이트</span>, 도서별 OG 16장을 다시 집계했다.</p>
+<p><code>vitest run</code> 43/43과 <code>tsc</code>·<code>eslint</code> 0, NextSAST <span class="nw">0건</span>은 <span class="nw">08:10</span>~<span class="nw">08:12</span> 배포 기록의 값이다. 이 작업 사본에는 <code>node_modules</code>가 없어 오늘 다시 돌리지 않았다. 실결제는 아직 <span class="nw">0건</span>이라 실제 카드 결제 뒤 코인 지급은 실측하지 않았다. 서명 웹훅 왕복과 DB 롤백 스모크 11단계로 지급 로직만 확인한 상태다. GitHub와 Vercel의 자동 배포는 연결되어 있지 않아 배포는 CLI로 올린다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — 16 Titles, 28 Editions, 2,751 Pages: How Do <span class="nw">292.5 MB</span> of Books Fit Under a <span class="nw">4.5 MB</span> Response Cap?: https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html</li>
+<li>BookFast 라이브 — https://bookfast.archives.ai.kr</li>
+<li>Vercel Functions Limits (함수 번들 <span class="nw">250 MB</span> · 응답 본문 <span class="nw">4.5 MB</span>): https://vercel.com/docs/functions/limitations</li>
+<li>PyMuPDF Documentation — Document.rewrite_images: https://pymupdf.readthedocs.io/en/latest/document.html</li>
+<li>EPUB 3.3 — Navigation Document (nav): https://www.w3.org/TR/epub-33/#sec-nav</li>
+<li>지난 글 — 1,117곡 <span class="nw">4.9GB</span>를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?: https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#250mb-번들이-아니라-응답-본문-45mb에서-막힌다">250MB 번들이 아니라 응답 본문 4.5MB에서 막힌다</a></li><li><a href="#epub은-그림을-다시-jpeg로-굽고-참조를-고친다">EPUB은 그림을 다시 JPEG로 굽고 참조를 고친다</a></li><li><a href="#pdf-2292mb는-059mb가-됐다">PDF 22.92MB는 0.59MB가 됐다</a></li><li><a href="#미리보기-10쪽은-공개-전체-파일은-401과-402-뒤에-있다">미리보기 10쪽은 공개, 전체 파일은 401과 402 뒤에 있다</a></li><li><a href="#목차는-epub의-nav에서-1장-도입부는-쪽-모양-통계로-찾는다">목차는 EPUB의 nav에서, 1장 도입부는 쪽 모양 통계로 찾는다</a></li><li><a href="#16종-28판이-한-화면에-서고-og-카드도-1200630이다">16종 28판이 한 화면에 서고 OG 카드도 1200×630이다</a></li><li><a href="#확인한-것과-확인하지-못한-것">확인한 것과 확인하지 못한 것</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/bookfast-28-editions-4-5mb.html&text=책 16종 28판 2,751쪽, 서버리스 응답 4.5MB 아래로 어떻게 눌렀나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/musicfast-signed-url-1117.html"><span>이전 글</span><b>1,117곡 4.9GB를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나?</b></a><a class="next" href="../posts/musicfast-charts-44px-overflow.html"><span>다음 글</span><b>데스크톱에서는 멀쩡하던 차트 페이지가 390px 아이폰에서만 44px 넘친 이유는?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

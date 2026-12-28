@@ -308,6 +308,22 @@ CARDS = [
          title="Can 92 KB of Rust\nGrow What 11 MB of\nScans Deliver?", size=66,
          sub="5.76 s for 4 materials · 16 PNG 26.2 MB · 16/16 identical · seam ≤ 1.422",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="bookfast-editions-ko", lang="ko", kicker="전자책 스토어 & 압축 · 9분",
+         title="책 28판 292.5MB,\n4.5MB 응답 한도\n아래로 어떻게 눌렀나", size=58,
+         sub="16종 28판 2,751쪽 · EPUB 113.9→29.4MB · PDF 178.6→17.8MB · 최대 2.87MB",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="bookfast-editions-en", lang="en", kicker="Ebook store & compression · 9 min",
+         title="28 Editions, 292.5 MB.\nHow Do Books Fit\nUnder 4.5 MB?", size=64,
+         sub="16 titles · 2,751 pages · EPUB 113.9→29.4 MB · PDF 178.6→17.8 MB",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="musicfast-overflow-ko", lang="ko", kicker="반응형 & 라이브 점검 · 8분",
+         title="390px 아이폰에서만\n44px 넘친 차트 페이지", size=62,
+         sub="scrollWidth 434/390 · select min-width auto · 주입 시험 390 · 넘침 0",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="musicfast-overflow-en", lang="en", kicker="Responsive & live audit · 8 min",
+         title="Fits at 1280 px,\n44 px Wide at\n390 px. Why?", size=56,
+         sub="scrollWidth 434/390 · select min-width auto · injected fix 390 · 0 overflow",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

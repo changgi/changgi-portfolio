@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 27 Dec 2026 13:36:03 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:37:26 +0900</lastBuildDate>
+    <item>
+      <title>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>The MusicFast charts page overflows horizontally by 44 px at 390x844. Three selects in the filter form keep min-width: auto, so the longest option (39 characters) pushes the grid column to 401 px. An injected style brings scrollWidth from 434 back to 390. The same audit found five metadata 404s and a canonical link pointing every page at the home URL.</description>
+    </item>
+    <item>
+      <title>16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>BookFast, an ebook store, now carries 16 titles in 28 editions (2,751 pages). The original EPUB and PDF files weighed 292.5 MB; compressed, they total 47.1 MB and the largest file is 2.87 MB (EPUB) or 1.23 MB (PDF). Tables of contents (518 entries), a chapter-1 sample and 10-page previews are extracted automatically. Live pages return 200 with zero horizontal overflow at 390 px, and full downloads sit behind 401 and 402.</description>
+    </item>
     <item>
       <title>Where Do You Put 1,117 Songs (4.9 GB) When the Serverless Function Caps at 250 MB?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</link>

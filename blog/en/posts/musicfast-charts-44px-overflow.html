@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone? — Records & Reasoning</title>
+<meta name="description" content="The MusicFast charts page overflows horizontally by 44 px at 390x844. Three selects in the filter form keep min-width: auto, so the longest option (39 characters) pushes the grid column to 401 px. An injected style brings scrollWidth from 434 back to 390. The same audit found five metadata 404s and a canonical link pointing every page at the home URL.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/musicfast-charts-44px-overflow.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?">
+<meta property="og:description" content="The MusicFast charts page overflows horizontally by 44 px at 390x844. Three selects in the filter form keep min-width: auto, so the longest option (39 characters) pushes the grid column to 401 px. An injected style brings scrollWidth from 434 back to 390. The same audit found five metadata 404s and a canonical link pointing every page at the home URL.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/musicfast-overflow-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?">
+<meta name="twitter:description" content="The MusicFast charts page overflows horizontally by 44 px at 390x844. Three selects in the filter form keep min-width: auto, so the longest option (39 characters) pushes the grid column to 401 px. An injected style brings scrollWidth from 434 back to 390. The same audit found five metadata 404s and a canonical link pointing every page at the home URL.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/musicfast-overflow-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?", "description": "The MusicFast charts page overflows horizontally by 44 px at 390x844. Three selects in the filter form keep min-width: auto, so the longest option (39 characters) pushes the grid column to 401 px. An injected style brings scrollWidth from 434 back to 390. The same audit found five metadata 404s and a canonical link pointing every page at the home URL.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html", "image": "https://changgi.archives.ai.kr/blog/og/musicfast-overflow-en.png", "keywords": "MusicFast, Responsive, Tailwind CSS, Playwright, Evals", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/musicfast-charts-44px-overflow.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</h1>
+      <p class="article__dek">Compare scrollWidth with clientWidth, then measure every element that crosses the edge. Here is the cause, the values from the injected fix, and why the fix stayed out of production.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 28, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>8 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">MusicFast</span><span class="tagline">Responsive</span><span class="tagline">Tailwind CSS</span><span class="tagline">Playwright</span><span class="tagline">Evals</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">Why does the charts page fit at <span class="nw">1280 px</span> yet overflow by <span class="nw">44 px</span> on a <span class="nw">390 px</span> iPhone?</p>
+      <p class="brief__ans">Three selects in the filter form keep min-width: auto, so the longest option (39 chars) pushes the grid column to <span class="nw">401 px</span>. Setting min-width: 0 and width: <span class="nw">100%</span> returns scrollWidth from 434 to 390.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Front-end developers chasing horizontal overflow on mobile</li><li>Engineers building a filter form in Next.js and Tailwind</li><li>QA and SRE people auditing a live page without deploying</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#44-px-at-390-is-the-difference-between-two-numbers"><span class="n">01</span><span>“<span class="nw">44 px</span> at 390” is the difference between two numbers</span></a></li><li><a href="#what-overflows-is-not-the-form-but-three-selects-inside-it"><span class="n">02</span><span>What overflows is not the form but three selects inside it</span></a></li><li><a href="#the-fix-is-three-lines-of-css-and-it-stayed-out-of-production"><span class="n">03</span><span>The fix is three lines of CSS, and it stayed out of production</span></a></li><li><a href="#the-same-audit-found-five-404s"><span class="n">04</span><span>The same audit found five 404s</span></a></li><li><a href="#the-1117-track-catalogue-is-still-47-pages"><span class="n">05</span><span>The 1,117-track catalogue is still 47 pages</span></a></li><li><a href="#the-audit-is-two-scripts-that-can-be-rerun"><span class="n">06</span><span>The audit is two scripts that can be rerun</span></a></li><li><a href="#what-was-verified-and-what-was-not"><span class="n">07</span><span>What was verified, and what was not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — measuring <span class="nw">44 px</span> at <span class="nw">390 px</span></li><li>L2 — select min-width as the cause</li><li>L3 — injected fix, not deployed</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">From <span class="nw">08:17</span> to <span class="nw">08:20</span> KST on December 28 we audited the live MusicFast site (musicfast.archives.ai.kr). The audit was read-only. We opened the home page, the pricing page and the charts page at 1280×900 desktop and 390×844 iPhone size, and one page ran past the right edge: the charts page (<code>/charts</code>), by <span class="nw">44 px</span>. Home and pricing showed <span class="nw">0 px</span> of horizontal overflow at <span class="nw">390 px</span>.</p>
+<p>We re-measured the same screens around <span class="nw">09:20</span> KST and got the same numbers. <code>/charts</code> reports <code>scrollWidth</code> 434 and <code>clientWidth</code> 390. <code>/charts?access=free</code> uses the same form and also lands at 434. This post covers why it overflows, what fixes it, and why that fix is not in production.</p>
+<h2 id="44-px-at-390-is-the-difference-between-two-numbers"><span class="num">01</span>&ldquo;<span class="nw">44 px</span> at 390&rdquo; is the difference between two numbers</h2>
+<p>Horizontal overflow is easy to see from two numbers inside the browser: <code>document.documentElement.scrollWidth</code> (the width the content actually takes) and <code>clientWidth</code> (the width of the visible window). When a <span class="nw">390 px</span> window returns 434 and 390, <span class="nw">44 px</span> of content sits outside the window.</p>
+<p>The measurement used Playwright Chromium at 390×844 with <code>is_mobile</code> and <code>has_touch</code> enabled and an iPhone user agent. Console errors were 0 on all three pages.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th style="text-align: right;">390×844 scrollWidth</th>
+<th style="text-align: right;">1280×900 scrollWidth</th>
+<th style="text-align: right;">Console errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>/pricing</code></td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>/charts</code></td>
+<td style="text-align: right;"><strong>434</strong></td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>/charts?access=free</code></td>
+<td style="text-align: right;"><strong>434</strong></td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="what-overflows-is-not-the-form-but-three-selects-inside-it"><span class="num">02</span>What overflows is not the form but three selects inside it</h2>
+<p>Counting elements one by one, 29 elements crossed the <span class="nw">390 px</span> edge. Most of them are series chips. That rail sits inside an <code>overflow-x-auto</code> container, so scrolling it sideways is expected behaviour and it does not push the page.</p>
+<p>Five elements inside the form actually widened the page: the search <code>&lt;input&gt;</code>, three <code>&lt;select&gt;</code> controls and the sort row <code>&lt;div&gt;</code>.</p>
+<p>The form card (<code>form.card</code>) is <span class="nw">358 px</span> wide, from x=16 to x=374. Taking off its <code>p-4</code> padding leaves a content width of <span class="nw">326 px</span>. Every child inside it, however, computed to <span class="nw">401 px</span>, running from x=33 to x=434. That is <span class="nw">60 px</span> past the card and <span class="nw">44 px</span> past the <span class="nw">390 px</span> window.</p>
+<p>The cause is <code>min-width</code>. The form&rsquo;s class list is <code>card mt-5 grid gap-3 p-4 md:grid-cols-[minmax(0,1fr)_repeat(4,auto)] md:items-center</code>. On mobile it falls to a single-column grid, and a grid item&rsquo;s default <code>min-width: auto</code> makes the column&rsquo;s minimum width follow the item&rsquo;s intrinsic minimum width. A select&rsquo;s intrinsic width comes from its longest <code>&lt;option&gt;</code> text.</p>
+<p>The computed values: <code>min-width</code> is <code>auto</code> and <code>max-width</code> is <code>none</code>. The longest option is 39 characters long (a volume title ending in its track count). The option counts are 16 for series, 64 for genre, 3 for access and 3 for sort. As a result the three selects compute to <span class="nw">401 px</span> and the sort select to <span class="nw">114 px</span>, and the input and sort row in the same column stretch to <span class="nw">401 px</span> as well.</p>
+<p>At <span class="nw">1280 px</span> the layout computes differently. The <code>md:</code> variant switches on <code>minmax(0,1fr)_repeat(4,auto)</code>, so the first column becomes <code>minmax(0,1fr)</code> and the selects take only their intrinsic width in <code>auto</code> tracks. Inside the <span class="nw">1,072 px</span> form the selects measure 401, 153, 156 and <span class="nw">114 px</span>, which fits within <span class="nw">1,280 px</span>. That is why the desktop view never showed the problem.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: the horizontal overflow geometry at a 390 px viewport. The visible window is 390 px; the form card runs from x=16 to x=374 (358 px); the input and three selects inside compute to 401 px, from x=33 to x=434, which is 44 px past the right edge of the window. Each select has min-width auto and the longest option is 39 characters.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">44 px of overflow at 390 px — children measure 401 px inside a 358 px form</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">musicfast.archives.ai.kr/charts · 2026-12-28 09:25 KST · Playwright Chromium 390×844</text>
+
+  <rect x="60" y="76" width="702" height="230" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="72" y="96" font-size="11" fill="#334155">viewport · clientWidth 390 px (x=0 → 390)</text>
+
+  <rect x="89" y="112" width="644" height="170" rx="8" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="101" y="132" font-size="11" fill="#334155">form.card · 358 px · x=16 → 374 · content width 326 px</text>
+
+  <rect x="119" y="148" width="722" height="110" rx="8" fill="#fff1f0" stroke="#b42318" stroke-width="1.6"/>
+  <text x="131" y="168" font-size="11.5" font-weight="700" fill="#b42318">input 1 + select 3 + sort row · 401 px · x=33 → 434</text>
+  <text x="131" y="190" font-size="11" fill="#7a271a">select min-width: auto · max-width: none</text>
+  <text x="131" y="210" font-size="11" fill="#7a271a">longest option 39 chars · a volume title ending in its track count</text>
+  <text x="131" y="230" font-size="11" fill="#7a271a">option counts 16 · 64 · 3 · 3</text>
+  <text x="131" y="250" font-size="10.5" fill="#7a271a">the single grid column grew to the select min-content width of 401 px</text>
+
+  <line x1="762" y1="76" x2="762" y2="306" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="768" y="330" font-size="10.5" fill="#334155">x=390</text>
+  <rect x="762" y="148" width="79" height="110" fill="#fee4e2" stroke="#b42318" stroke-width="1.2"/>
+  <text x="800" y="196" font-size="11.5" font-weight="700" fill="#b42318" text-anchor="middle">44 px</text>
+  <text x="800" y="214" font-size="10.5" fill="#b42318" text-anchor="middle">overflow</text>
+  <text x="846" y="282" font-size="10.5" fill="#334155">x=434</text>
+
+  <rect x="60" y="336" width="820" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="72" y="363" font-size="11.5" fill="#0f172a">29 elements past 390 px = 5 in the form + 24 overflow-x-auto chips · console errors 0 · at 1280 px scrollWidth is 1,280 (0 overflow)</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The width arithmetic at <span class="nw">390 px</span>. A select's min-content width of <span class="nw">401 px</span> grows the grid column, and the column runs <span class="nw">44 px</span> past the window edge.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/musicfast-overflow-en-1228.png" alt="Table capture: MusicFast charts page overflow measurements. viewport 390x844, scrollWidth/clientWidth 434/390 for +44 px, form.card 358 px at x=374, form children 401 px from x=33 to 434, select computed min-width auto and max-width none, longest option 39 chars, option counts 16, 64, 3, 3, 29 elements past 390, desktop 1280 form 1,072 px with scrollWidth 1280, and after an injected style scrollWidth 390 with selects 324/324/324/270 and input 324 and 0 overflow." width="820" height="541" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Values re-measured today. The last row is the result of the injected style test.</figcaption></figure>
+
+<h2 id="the-fix-is-three-lines-of-css-and-it-stayed-out-of-production"><span class="num">03</span>The fix is three lines of CSS, and it stayed out of production</h2>
+<p>The fix is short. Give the grid children <code>min-width: 0</code>, and let select and input stop at the parent width with <code>width: 100%</code> and <code>max-width: 100%</code>. In Tailwind classes that is <code>w-full max-w-full min-w-0</code> on the select and input, <code>min-w-0 max-w-full</code> on the sort row, and <code>grid-cols-1</code> on the form.</p>
+<p>We tested it straight on the live page by injecting a style rule in the browser. No server code was touched; the rule was added inside one page load and then measured again.</p>
+<div class="code"><div class="code__bar"><span class="fname">Playwright style injection · not applied to the live site</span><span class="lang">css</span><button type="button" class="code__copy">Copy</button></div><pre><code>form.card &gt; * { min-width: 0; }
+form.card select, form.card input { width: 100%; max-width: 100%; min-width: 0; }
+</code></pre></div>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scrollWidth / clientWidth (390)</td>
+<td style="text-align: right;">434 / 390</td>
+<td style="text-align: right;"><strong>390 / 390</strong></td>
+</tr>
+<tr>
+<td>elements overflowing outside scroll containers</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>select width (series · genre · access · sort)</td>
+<td style="text-align: right;">401 · 401 · 401 · 114</td>
+<td style="text-align: right;">324 · 324 · 324 · 270</td>
+</tr>
+<tr>
+<td>search input width</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">324</td>
+</tr>
+<tr>
+<td>form width</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">358</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Running the same check twice gave the same numbers each time.</p>
+<p>Even so, the fix is not live. The repository&rsquo;s <code>main</code> branch (commit <code>a953342</code>) already contains a commercial license page (<code>/license</code>) and changes to the pricing section, while the live site returns 404 for <code>/license</code> and its <code>/pricing</code> page has no license wording. The live build is the one deployed on December 27 at <span class="nw">13:34</span>, from before that commit. A <code>git push</code> or <code>vercel deploy --prod</code> right now would ship that commit too. Publishing a page whose public release has not been decided is a decision of its own, so the audit stopped at read-only and the fix is queued for the next deploy.</p>
+<aside class="callout callout--pitfall">
+<div class="callout__label">Boundary</div>
+<p>Three lines of CSS are a code problem; a production deploy is a publication decision. Once both sit in one commit, a tiny layout fix becomes a button that publishes a page nobody approved. This round recorded zero commits, zero pushes, zero deploys and zero Polar product changes.</p>
+</aside>
+<h2 id="the-same-audit-found-five-404s"><span class="num">04</span>The same audit found five 404s</h2>
+<p>Alongside the width check we read the live HTML metadata. Some pieces are present and some are not.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;title&gt;</code> per page (charts, pricing)</td>
+<td>present</td>
+</tr>
+<tr>
+<td>viewport <code>width=device-width, initial-scale=1, viewport-fit=cover</code></td>
+<td>present</td>
+</tr>
+<tr>
+<td>theme-color <code>#0c0b10</code> · color-scheme <code>dark</code></td>
+<td>present</td>
+</tr>
+<tr>
+<td>Open Graph <code>og:title</code> · <code>description</code> · <code>url</code> · <code>site_name</code> · <code>locale</code> · <code>type</code></td>
+<td>present</td>
+</tr>
+<tr>
+<td>Twitter card <code>summary_large_image</code> with title and description</td>
+<td>present</td>
+</tr>
+<tr>
+<td>robots <code>index, follow</code> · <code>icon.svg</code> · <code>/robots.txt</code> 200 · <code>/sitemap.xml</code> 200 (215,901 B)</td>
+<td>present</td>
+</tr>
+<tr>
+<td><code>og:image</code> (<code>/opengraph-image</code>)</td>
+<td><strong>404</strong></td>
+</tr>
+<tr>
+<td><code>/manifest.webmanifest</code> · <code>/site.webmanifest</code></td>
+<td><strong>404</strong></td>
+</tr>
+<tr>
+<td><code>/apple-touch-icon.png</code></td>
+<td><strong>404</strong></td>
+</tr>
+<tr>
+<td><code>/favicon.ico</code></td>
+<td><strong>404</strong></td>
+</tr>
+<tr>
+<td><code>/sw.js</code> (service worker)</td>
+<td><strong>404</strong></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>What a PWA install or a share card needs is not there yet. The only icon is an SVG, and the home-screen icon and share image both return 404. These five items go into the next deploy alongside the overflow fix.</p>
+<p>One more thing surfaced in the metadata. <code>/charts</code>, <code>/pricing</code>, <code>/charts?page=2</code> and <code>/charts?access=free</code> all emit <code>&lt;link rel="canonical"&gt;</code> and <code>og:url</code> pointing at the site root (<code>https://musicfast.archives.ai.kr</code>). To a search engine, every page declares itself a duplicate of the home page. Each page needs its own canonical and <code>og:url</code>. This was also read directly from today&rsquo;s HTML.</p>
+<h2 id="the-1117-track-catalogue-is-still-47-pages"><span class="num">05</span>The 1,117-track catalogue is still 47 pages</h2>
+<p>While measuring widths we re-read the catalogue numbers from the live pages. The 0.2.0 build that moved audio behind signed URLs yesterday is still serving.</p>
+<ul>
+<li><code>/charts</code> first line: total 1,117 tracks · <span class="nw">1–24 </span>· page 1/47</li>
+<li><code>/charts?page=47</code>: total 1,117 tracks · <span class="nw">1,105–1,117 </span>· page 47/47</li>
+<li><code>/charts?access=free</code>: total 15 tracks · <span class="nw">1–15 </span>· page 1/1</li>
+<li><code>/charts?q=</code> city pop: total 57 tracks · <span class="nw">1–24 </span>· page 1/3</li>
+<li><code>/api/health</code>: <code>version 0.2.0</code>, <code>tracks 1117</code>, <code>freeTracks 15</code>, <code>series 15</code>, <code>audio supabase-storage-signed-url</code>, with <code>supabase</code>, <code>admin</code>, <code>polar</code> and <code>webhook</code> all true</li>
+<li><code>/pricing</code> 200 (42,029 B): 30-day and 365-day passes, no license section. <code>/license</code> returns 404</li>
+</ul>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-28/musicfast-matrix-en-1228.png" alt="Terminal capture: MusicFast live checks. / 200 157,621 B 390 to 390; /charts 200 159,852 B 390 to 434; /charts?access=free 200 115,149 B 390 to 434; /pricing 200 42,029 B 390 to 390; /license 404; /opengraph-image 404; /manifest.webmanifest 404; /apple-touch-icon.png 404; /sw.js 404; /favicon.ico 404. Health shows version 0.2.0, tracks 1117, freeTracks 15, series 15, audio supabase-storage-signed-url. Catalogue counters: 1,117 tracks, page 1/47; page 47 shows 1,105 to 1,117; access=free shows 15 tracks; city pop search shows 57 tracks. NextSAST at 08:15:34: 71 files, L1 171 plus Ultra 141, 0 findings, risk score 100, commit a9533425." width="820" height="573" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. Live HTTP, catalogue counters and the health response at <span class="nw">09:16</span> KST.</figcaption></figure>
+
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 352" role="img" aria-label="Diagram: the audit sequence that located the 44 px overflow. Playwright Chromium at 390x844 compares scrollWidth 434 with clientWidth 390 on /charts. A scan of every body element finds 29 elements past 390; removing the 24 chips inside an overflow-auto rail leaves 5 elements in the form (one input, three selects, the sort row). Computed style shows min-width auto, the longest option at 39 chars and a width of 401 px. An injected style on the live page brings scrollWidth to 390 with 0 overflow and selects at 324/324/324/270. Because main carries an unreleased /license commit, nothing was deployed; the CSS fix, five 404s and the canonical fix wait for the next deploy.">
+  <rect x="0" y="0" width="900" height="352" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Finding 44 px — from one width comparison down to a single element</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">musicfast.archives.ai.kr/charts · 2026-12-28 09:25 KST · Playwright Chromium</text>
+
+  <rect x="16" y="72" width="196" height="86" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="94" font-size="12" font-weight="700" fill="#0f766e">Playwright 390×844</text>
+  <text x="28" y="114" font-size="10.5" fill="#0f172a">is_mobile · iPhone UA</text>
+  <text x="28" y="132" font-size="10.5" fill="#0f172a">/charts · console errors 0</text>
+  <text x="28" y="149" font-size="10.5" fill="#64748b">run twice, identical values</text>
+
+  <line x1="212" y1="115" x2="234" y2="115" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="238" y="72" width="196" height="86" rx="10" fill="#ffffff" stroke="#b42318" stroke-width="1.4"/>
+  <text x="250" y="94" font-size="12" font-weight="700" fill="#b42318">scrollWidth 434</text>
+  <text x="250" y="114" font-size="10.5" fill="#0f172a">clientWidth 390</text>
+  <text x="250" y="132" font-size="10.5" fill="#b42318">+44 px</text>
+  <text x="250" y="149" font-size="10.5" fill="#64748b">/ and /pricing sit at 390/390</text>
+
+  <line x1="434" y1="115" x2="456" y2="115" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="460" y="72" width="196" height="86" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="472" y="94" font-size="12" font-weight="700" fill="#0f172a">scan every body element</text>
+  <text x="472" y="114" font-size="10.5" fill="#0f172a">29 elements past 390</text>
+  <text x="472" y="132" font-size="10.5" fill="#0f172a">5 in form + 24 series chips</text>
+  <text x="472" y="149" font-size="10.5" fill="#64748b">chips sit in an overflow rail</text>
+
+  <line x1="656" y1="115" x2="678" y2="115" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="682" y="72" width="202" height="86" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="694" y="94" font-size="12" font-weight="700" fill="#0f172a">drop scroll containers</text>
+  <text x="694" y="114" font-size="10.5" fill="#0f172a">5 elements left in the form</text>
+  <text x="694" y="132" font-size="10.5" fill="#0f172a">input 1 · select 3 · sort row</text>
+  <text x="694" y="149" font-size="10.5" fill="#64748b">all 401 px · right edge x=434</text>
+
+  <line x1="783" y1="158" x2="783" y2="204" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="682" y="210" width="202" height="86" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="694" y="232" font-size="12" font-weight="700" fill="#0f172a">read computed style</text>
+  <text x="694" y="252" font-size="10.5" fill="#0f172a">min-width: auto · max-width: none</text>
+  <text x="694" y="270" font-size="10.5" fill="#0f172a">option 39 chars → 401 px</text>
+  <text x="694" y="287" font-size="10.5" fill="#64748b">the grid column grows to 401</text>
+
+  <line x1="682" y1="253" x2="660" y2="253" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="460" y="210" width="196" height="86" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="472" y="232" font-size="12" font-weight="700" fill="#0f766e">injected style test</text>
+  <text x="472" y="252" font-size="10.5" fill="#0f172a">scrollWidth 390</text>
+  <text x="472" y="270" font-size="10.5" fill="#0f172a">0 overflow · select 324/324/324/270</text>
+  <text x="472" y="287" font-size="10.5" fill="#64748b">applied in the browser only</text>
+
+  <line x1="460" y1="253" x2="438" y2="253" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="238" y="210" width="196" height="86" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="250" y="232" font-size="12" font-weight="700" fill="#b45309">not deployed</text>
+  <text x="250" y="252" font-size="10.5" fill="#0f172a">main holds /license at a953342</text>
+  <text x="250" y="270" font-size="10.5" fill="#0f172a">a push would publish it</text>
+  <text x="250" y="287" font-size="10.5" fill="#64748b">0 commits · 0 pushes · 0 deploys</text>
+
+  <line x1="238" y1="253" x2="216" y2="253" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1228g)"/>
+
+  <rect x="16" y="210" width="196" height="86" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="232" font-size="12" font-weight="700" fill="#0f172a">queued for next deploy</text>
+  <text x="28" y="252" font-size="10.5" fill="#0f172a">3 lines of overflow CSS</text>
+  <text x="28" y="270" font-size="10.5" fill="#0f172a">5 404s · canonical links</text>
+  <text x="28" y="287" font-size="10.5" fill="#64748b">live /charts still measures 434</text>
+
+  <rect x="16" y="310" width="868" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="331" font-size="11" fill="#0f172a">Run twice with identical values · NextSAST 08:15:34, 71 files, L1 171 + Ultra 141, 0 findings, commit a9533425</text>
+  <defs>
+    <marker id="arr1228g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. The audit path that found and tested the fix. The last box is where this round stopped.</figcaption></figure>
+
+<h2 id="the-audit-is-two-scripts-that-can-be-rerun"><span class="num">06</span>The audit is two scripts that can be rerun</h2>
+<p>None of this was eyeballed. <code>capture_live.py</code> opens three pages at desktop and mobile size and records HTTP status, title, <code>scrollWidth</code>, meta tags, console errors and screenshots. <code>diagnose_mobile_charts.py</code> lists every element crossing <span class="nw">390 px</span>, then exercises the free filter and the page-2 link. Output lands in <code>live_audit.json</code> and <code>mobile_charts_diag.json</code>, next to eight screenshots, all under the audit folder on disk.</p>
+<p>Because the pass condition is numeric, a rerun returns the same verdict: <code>scrollWidth == clientWidth</code>, console errors 0, HTTP 200. Under the hiring keyword Evals, this is a deterministic evaluation of a live screen. Pass and fail resolve to true or false, and a failure names the element and its pixel coordinate.</p>
+<p>The security scan ran the same day at <span class="nw">08:15:34</span> with NextSAST v7.1 (commit <code>a8166387</code>), using the 171 L1 rules and 141 Ultra rules on the 71 files of <code>changgi/musicfast</code> at <code>a9533425</code>. CRITICAL 0, HIGH 0, MEDIUM 0, LOW 0, risk score 100.</p>
+<h2 id="what-was-verified-and-what-was-not"><span class="num">07</span>What was verified, and what was not</h2>
+<p>Between <span class="nw">09:16</span> and <span class="nw">09:30</span> KST today I checked HTTP status and sizes, the health response, meta tags, canonical links and catalogue counters directly, and re-measured width at <span class="nw">390 px</span> and <span class="nw">1280 px</span> with Playwright Chromium. The style-injection test added a rule to the live page in the browser; nothing changed on the server.</p>
+<p>Real iPhone Safari (WebKit) and physical devices were not measured. This is Chromium mobile emulation, so iOS text-size adjustment and address-bar height differences sit outside the result. Widths of 320, 360, 414 and <span class="nw">768 px</span> and landscape rotation were not tested, and neither were keyboard navigation or contrast. The fix passed only as an injected style; there were no commits and no deploys. The live <code>/charts</code> page still measures <span class="nw">434 px</span>.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/musicfast-charts-<span class="nw">44px</span>-overflow.html</li>
+<li>MusicFast live — https://musicfast.archives.ai.kr/charts</li>
+<li>MDN — CSS grid layout and <code>min-width: auto</code> on grid items: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout</li>
+<li>MDN — Element.clientWidth: https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth</li>
+<li>Playwright — Emulation (viewport, isMobile, user agent): https://playwright.dev/python/docs/emulation</li>
+<li>Earlier post — Where Do You Put 1,117 Songs (<span class="nw">4.9 GB</span>) When the Serverless Function Caps at <span class="nw">250 MB</span>?: https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#44-px-at-390-is-the-difference-between-two-numbers">“44 px at 390” is the difference between two numbers</a></li><li><a href="#what-overflows-is-not-the-form-but-three-selects-inside-it">What overflows is not the form but three selects inside it</a></li><li><a href="#the-fix-is-three-lines-of-css-and-it-stayed-out-of-production">The fix is three lines of CSS, and it stayed out of production</a></li><li><a href="#the-same-audit-found-five-404s">The same audit found five 404s</a></li><li><a href="#the-1117-track-catalogue-is-still-47-pages">The 1,117-track catalogue is still 47 pages</a></li><li><a href="#the-audit-is-two-scripts-that-can-be-rerun">The audit is two scripts that can be rerun</a></li><li><a href="#what-was-verified-and-what-was-not">What was verified, and what was not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html&text=The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/bookfast-28-editions-4-5mb.html"><span>Previous</span><b>16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
