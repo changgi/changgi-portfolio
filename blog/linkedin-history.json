@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T13:44:11+09:00",
+  "updated": "2026-12-28T09:46:51+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -375,6 +375,28 @@
       "posted_at": "2026-12-27T13:44:11+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542811932865708032/",
       "chars": 1443
+    },
+    {
+      "slug": "bookfast-28-editions-4-5mb",
+      "title": "16 Titles, 28 Editions, 2,751 Pages. How Do 292.5 MB of Books Fit Under a 4.5 MB Response Cap?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/bookfast-28-editions-4-5mb.html",
+      "file": "blog/linkedin/bookfast-28-editions-4-5mb.md",
+      "status": "posted",
+      "generated_at": "2026-12-28T09:39:03+09:00",
+      "posted_at": "2026-12-28T09:42:37+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7543095165599514624/",
+      "chars": 1226
+    },
+    {
+      "slug": "musicfast-charts-44px-overflow",
+      "title": "The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html",
+      "file": "blog/linkedin/musicfast-charts-44px-overflow.md",
+      "status": "posted",
+      "generated_at": "2026-12-28T09:39:27+09:00",
+      "posted_at": "2026-12-28T09:46:51+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7543113852524224512/",
+      "chars": 1281
     }
   ]
 }

@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:37:26 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:39:26 +0900</lastBuildDate>
     <item>
       <title>데스크톱에서는 멀쩡하던 차트 페이지가 390px 아이폰에서만 44px 넘친 이유는?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/musicfast-charts-44px-overflow.html</link>

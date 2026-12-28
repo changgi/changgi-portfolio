@@ -25,7 +25,7 @@ linkedin_problem: "A filter form in a single-column CSS grid kept min-width: aut
 linkedin_points:
   - "Measured with Playwright Chromium at 390x844, iPhone UA: / and /pricing stay at 390, /charts reaches 434, console errors 0. At 1280 px all three sit at 1280."
   - "Three selects compute min-width auto and max-width none; widths are 401, 401, 401 and 114 px, dragging the input and sort row to 401 px (x=33 to 434). Of 29 elements past 390 px, 24 are chips inside an overflow-x-auto rail."
-  - "Injected in the browser only: form.card > * {min-width:0} plus width 100% on select and input brings scrollWidth to 390, 0 elements past it, selects to 324/324/324/270. Not deployed: main already carries an unreleased /license page."
+  - "Injected in the browser only: a min-width 0 rule on the form children plus width 100% on select and input brings scrollWidth to 390, 0 elements past it, selects to 324/324/324/270. Not deployed: main already carries an unreleased /license page."
 linkedin_lesson: "A layout bug is a code change; a deploy is a publication decision. Keep them in separate commits so a three-line CSS fix cannot ship a page nobody approved."
 hashtags: ["#CSSGrid", "#TailwindCSS", "#Playwright", "#ResponsiveDesign", "#NextJS"]
 ---

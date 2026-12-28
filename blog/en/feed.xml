@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:37:26 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:39:26 +0900</lastBuildDate>
     <item>
       <title>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html</link>
