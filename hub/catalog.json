@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "updated": "2026-12-26",
+ "updated": "2026-12-29",
  "source": "https://changgi.archives.ai.kr/hub/catalog.json",
- "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 238점과 1:1로 맞춘다.",
+ "note": "G1 발굴 / G2 망분리 워크벤치 / G3 교육·미디어 / G4 개발 유틸 / G5 허브 — 전시장 242점과 1:1로 맞춘다.",
  "items": [
   {
    "id": "archive-tools",
@@ -8698,6 +8698,129 @@
     "baseline_f1": 0.347,
     "scenarios": 32,
     "tests": 90
+   }
+  },
+  {
+   "id": "archive-tools-stay3d",
+   "title": {
+    "ko": "기록관 아카이브 스튜디오 3D — Blender 360° 투어",
+    "en": "Archive Studio 3D — a Blender 360° tour"
+   },
+   "group": "media",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://archive-tools-web.archives.ai.kr/stay3d/",
+   "repo": "changgi/archive-tools",
+   "summary": {
+    "ko": "외부 에셋 없이 Blender 4.5.9로 절차 모델링한 기록관 전시실 — 360° 파노라마 5장(3072×1536)·스틸 4장·.blend 3종, 둘러보기·비교 슬라이더·오프라인 HTML, 검증 23항목 PASS.",
+    "en": "A records hall modelled procedurally in Blender 4.5.9 — five 360° panoramas, four stills, three .blend files; tour, compare slider and offline HTML; 23 checks pass."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": true,
+    "api": []
+   },
+   "updated": "2026-12-29",
+   "stats": {
+    "scenes": 5,
+    "panoramas": 5,
+    "checks": 23
+   }
+  },
+  {
+   "id": "opnsense-firewall-map-plus",
+   "title": {
+    "ko": "Firewall Map+ Archive Edition v5.0.0 — 전 조직 보안 관제",
+    "en": "Firewall Map+ v5.0.0 — security operations across the organisation"
+   },
+   "group": "lab",
+   "suite": "g4",
+   "kind": "web",
+   "status": "live",
+   "url": "https://changgi.github.io/opnsense-firewall-map-plus/",
+   "repo": "changgi/opnsense-firewall-map-plus",
+   "summary": {
+    "ko": "OPNsense 방화벽 관제 대시보드 v5.0.0 — 라이브 258곳 HTTP 보안 헤더 실측(평균 26.5), 핵심 5개 서비스 방어 미들웨어·회귀 시험 14개, 게이트 13/13.",
+    "en": "OPNsense console v5.0.0 — security headers measured on 258 live URLs (average 26.5), defence middleware on five core services, 14 regression tests, 13/13 gates."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": false,
+    "api": []
+   },
+   "updated": "2026-12-29",
+   "stats": {
+    "urls": 258,
+    "core_services": 5,
+    "gates": 13
+   }
+  },
+  {
+   "id": "musicfast",
+   "title": {
+    "ko": "MusicFast — AiM 1,117곡 스트리밍·라이선스 스토어",
+    "en": "MusicFast — streaming and licensing store for 1,117 AiM tracks"
+   },
+   "group": "media",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://musicfast.archives.ai.kr/",
+   "repo": "changgi/musicfast",
+   "summary": {
+    "ko": "AiM 음원 1,117곡 스트리밍·라이선스 스토어. 12.29 /charts 모바일 넘침 44px→0·og:image 1200×630·/license·/pricing 프로덕션 배포, Playwright 18조합 통과.",
+    "en": "Streaming and licensing store for 1,117 AiM tracks. On 29 Dec the /charts mobile overflow went 44 px to 0, og:image was added and /license and /pricing shipped; 18 Playwright combinations pass."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": false,
+    "api": []
+   },
+   "updated": "2026-12-29",
+   "stats": {
+    "tracks": 1117,
+    "free": 15,
+    "series": 15
+   }
+  },
+  {
+   "id": "offscreen",
+   "title": {
+    "ko": "화면 밖 (OFFSCREEN) — 설명형 숏폼 시리즈",
+    "en": "Offscreen — an explainer short series"
+   },
+   "group": "media",
+   "suite": "g3",
+   "kind": "web",
+   "status": "live",
+   "url": "https://www.youtube.com/shorts/_g61ZRGLgSw",
+   "summary": {
+    "ko": "설명형 숏폼 「화면 밖」 EP01 「유튜브 영상은 왜 미국에서 오지 않을까?」 — 46.90초, 12.29 다섯 채널 게시, 출처 9건, 화·목·토 12:30.",
+    "en": "Offscreen EP01, “Why does a YouTube video not come from America?” — 46.90 s, posted to five channels on 29 Dec, nine sources, Tue/Thu/Sat 12:30."
+   },
+   "caps": {
+    "export": [],
+    "i18n": [
+     "ko"
+    ],
+    "offline": false,
+    "api": []
+   },
+   "updated": "2026-12-29",
+   "stats": {
+    "episodes": 1,
+    "seconds": 46.9,
+    "channels": 5
    }
   }
  ]

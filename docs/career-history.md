@@ -31,6 +31,15 @@
 
 ## 날짜별 델타
 
+### 2026-12-29 기준 (이력서·경력기술서 2026.12.29판)
+
+- **전시장 242점** — 12.29 네 점 등재(238 → 242): `archive-tools-stay3d`(239 · Blender 4.5.9 절차 모델링 · 360° 파노라마 5장 · 검증 23항목 PASS) · `opnsense-firewall-map-plus`(240 · Firewall Map+ v5.0.0 · 라이브 258곳 헤더 실측(평균 26.5) · 핵심 5개 서비스 방어 미들웨어·회귀 시험 14개 · Playwright QA 31/31) · `musicfast`(241 · AiM 1,117곡 스트리밍·라이선스 · `/charts` 넘침 44px→0 · `og:image` 1200×630 · `/license`·`/pricing`·Playwright 18조합) · `offscreen`(242 · 「화면 밖 (OFFSCREEN)」 EP01 · 46.90초 · 다섯 채널 게시).
+- **공개 저장소 251개** — GitHub `public_repos` 실측(2026-12-29).
+- **NextSAST** — gitleaks 워크플로 50개(21개 저장소) 부착·Actions 초록 · 대형 저장소 12곳 탐지 1,211→48건(8곳 1,002→44 · 4곳 209→4).
+- **AI 자격·수료 3,584건** — Microsoft Learn 배지 3,541(성취 4,396 · 2026.12.17) + 여덟 기관 43(2026.12.22). 변동 없음.
+- **저서 15종 24권 2,446쪽** — 12.25 신간 4종 반영분 그대로. 부크크 국문 5권·Amazon 영문 6권 판매 중.
+- **이력서·경력기술서 2026.12.29판** — `assets/송창기_이력서_20261229.pdf`(A4 1쪽) · `assets/docs/송창기_경력기술서_20261229.pdf`(7쪽) · 영문 2종 · `.doc` 2종. 빌더 자기검사 네 벌 문제 0.
+
 ### 2026-12-26 기준 (이력서·경력기술서 2026.12.26판)
 
 - **전시장 238점** — 12.25 타산지석 10대 에이전트 1~10호(`revision-guard-agent`·`night-oncall-agent`·`quiet-proposal-agent`·`contract-bill-guard`·`upgrade-impact-agent`·`citation-sync-agent`·`grant-radar-agent`·`solo-ops-agent`·`filing-check-agent`·`care-schedule-agent`)를 229~238번으로 등재(12.25 228점 → 238점). 10곳 모두 GitHub Pages 라이브 HTTP 200 · `agentic-repo-standard` lint 100.0 · 단위 시험 42~90건 · 학습 규칙 뒤 F1 0.980~0.981(기준선 0.229~0.415).

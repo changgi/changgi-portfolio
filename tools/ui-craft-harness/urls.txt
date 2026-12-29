@@ -238,3 +238,7 @@
 236 https://changgi.github.io/solo-ops-agent/ # solo-ops-agent (12.25 타산지석 8호)
 237 https://changgi.github.io/filing-check-agent/ # filing-check-agent (12.25 타산지석 9호)
 238 https://changgi.github.io/care-schedule-agent/ # care-schedule-agent (12.25 타산지석 10호)
+239 https://archive-tools-web.archives.ai.kr/stay3d/ # archive-tools-stay3d (12.29 stay-3d 360° 투어)
+240 https://changgi.github.io/opnsense-firewall-map-plus/ # opnsense-firewall-map-plus (12.29 v5.0.0 전 조직 보안 관제)
+241 https://musicfast.archives.ai.kr/ # musicfast (12.29 모바일·OG 수정·/license·/pricing 배포)
+242 https://www.youtube.com/shorts/_g61ZRGLgSw # offscreen (12.29 화면 밖 EP01)

@@ -76,6 +76,9 @@
       ['parallax-25d-reel', 'https://changgi.archives.ai.kr/nature-archive.html#book', '2.5D 패럴랙스 릴스', '2.5D parallax reel'],
       ['lecture-qna-kakao', 'https://qna.archives.ai.kr/', '강연 실시간 Q&A — 카톡 스킬·웹 보드', 'Live lecture Q&A — Kakao skill & web board'],
       ['lecpage-qr-sync', 'https://changgi.github.io/lecpage-qr-sync/', '교재→참여형 강의 + QR 20ms 동기화', 'handout to synced lecture, 20 ms']
+      ['archive-tools-stay3d', 'https://archive-tools-web.archives.ai.kr/stay3d/', '기록관 전시실 3D·360° 투어', 'records hall 3D, 360° tour'],
+      ['musicfast', 'https://musicfast.archives.ai.kr/', 'AiM 1,117곡 스트리밍·라이선스', '1,117 AiM tracks'],
+      ['offscreen', 'https://www.youtube.com/shorts/_g61ZRGLgSw', '화면 밖 — 설명형 숏폼', 'Offscreen explainer shorts'],
     ] },
     { id: 'g4', ko: 'G4 · 개발·데이터 유틸', en: 'G4 · Developer & data utilities', items: [
       ['nextsast', 'https://nextsast.archives.ai.kr/', 'SAST 검사', 'source-code SAST'],
@@ -263,6 +266,7 @@
       ['solo-ops-agent', 'https://changgi.github.io/solo-ops-agent/', '1인 가게 운영', 'solo store ops agent'],
       ['filing-check-agent', 'https://changgi.github.io/filing-check-agent/', '서류 사전 검수', 'filing check agent'],
       ['care-schedule-agent', 'https://changgi.github.io/care-schedule-agent/', '돌봄 일정 재조율', 'care schedule agent'],
+      ['opnsense-firewall-map-plus', 'https://changgi.github.io/opnsense-firewall-map-plus/', '전 조직 보안 관제·258곳 실측', 'security posture, 258 URLs'],
     ] },
     { id: 'g5', ko: 'G5 · 허브·큐레이션', en: 'G5 · Hub & curation', items: [
       ['UC137 · public-ax', 'https://changgi.archives.ai.kr/public-ax.html', '공공AX 발제 허브', 'public-AX talk hub'],
@@ -270,7 +274,7 @@
     ] }
   ];
 
-  /* 전환 — 238개 앱 패널 맨 위에 붙는 4개 목적지 (2026-12-19)
+  /* 전환 — 전시장 앱 패널 맨 위에 붙는 4개 목적지 (2026-12-19)
      [한국어 이름, 주소, 한국어 힌트, English name, English hint] */
   var CONVERT = [
     ['서비스 안내 — 기관·기업 AI 특강·하네스·보안 진단', 'https://changgi.archives.ai.kr/services/', '특강·견적', 'Services & pricing', 'training · quote'],
