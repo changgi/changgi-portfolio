@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T09:46:51+09:00",
+  "updated": "2026-12-29T09:34:13+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -397,6 +397,28 @@
       "posted_at": "2026-12-28T09:46:51+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7543113852524224512/",
       "chars": 1281
+    },
+    {
+      "slug": "dramafast-finale-paywall-gate",
+      "title": "The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html",
+      "file": "blog/linkedin/dramafast-finale-paywall-gate.md",
+      "status": "posted",
+      "generated_at": "2026-12-29T09:16:51+09:00",
+      "posted_at": "2026-12-29T09:34:13+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543473895178358784/",
+      "chars": 1530
+    },
+    {
+      "slug": "shipfast-core-three-languages",
+      "title": "If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html",
+      "file": "blog/linkedin/shipfast-core-three-languages.md",
+      "status": "posted",
+      "generated_at": "2026-12-29T09:16:51+09:00",
+      "posted_at": "2026-12-29T09:34:13+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543471776358367232/",
+      "chars": 1375
     }
   ]
 }
