@@ -433,8 +433,8 @@
               "en": "MusicFast post — /charts scrollWidth 434/390 at 390×844, three selects with min-width:auto pushed by a 39-character option to 401 px, injected style returning to 390, five 404s and a canonical issue (ko + en)"
             },
             {
-              "ko": "LinkedIn 영문 2건 게시(7543095165599514624·7543113852524224512), 커밋 9ed9e08·78102ca, 문체·조판·ui-craft 게이트 100.0 A+",
-              "en": "Two LinkedIn shares in English (7543095165599514624, 7543113852524224512), commits 9ed9e08 and 78102ca, style, layout and ui-craft gates 100.0 A+"
+              "ko": "LinkedIn 영문 2건 게시(7543113852524224512·7543114977193422848), 커밋 9ed9e08·78102ca, 문체·조판·ui-craft 게이트 100.0 A+",
+              "en": "Two LinkedIn shares in English (7543113852524224512, 7543114977193422848), commits 9ed9e08 and 78102ca, style, layout and ui-craft gates 100.0 A+"
             }
           ],
           "links": [
@@ -457,14 +457,14 @@
                 "ko": "LinkedIn BookFast",
                 "en": "LinkedIn BookFast"
               },
-              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543095165599514624/"
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543113852524224512/"
             },
             {
               "label": {
                 "ko": "LinkedIn MusicFast",
                 "en": "LinkedIn MusicFast"
               },
-              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543113852524224512/"
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543114977193422848/"
             }
           ]
         },
