@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:39:26 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:09:07 +0900</lastBuildDate>
+    <item>
+      <title>If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>I rebuilt the ShipFast AI backend core, 7 routes and the same wallet, webhook and BYOK rules, in Python FastAPI, std-only Rust and Rattle. All 42 shared requests returned identical status codes and body bytes. In a December 29 rerun, cold start fell from 223.41 ms to 2.62 ms (85.3×), peak RSS from 50.6 MB to 0.83 MB (60.8×), and warm throughput rose from 5,927.5 to 10,272.9 req/s (1.73×). Rattle passed 35 invariant checks; the contract proof stopped at a 2 GiB memory limit.</description>
+    </item>
+    <item>
+      <title>The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>On December 28 the short-drama platform DramaFast published the finale of its third original series, EP.04 &#x27;The Surgery Bill&#x27;, at 58.6 s. Episodes 1–3 are free; EP.04 sits behind 30 coins, a series pass at KRW 9,900 or VIP. The eight drama tables have SELECT policies only and no write grants, and the eight SECURITY DEFINER RPCs are executable by service_role alone. The Polar webhook is idempotent on both the event and the ledger ref. I rechecked 7 live URLs and the 47-case Vitest suite today.</description>
+    </item>
     <item>
       <title>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/musicfast-charts-44px-overflow.html</link>

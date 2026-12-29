@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는? — 기록과 추론</title>
+<meta name="description" content="12월 28일 숏드라마 플랫폼 DramaFast에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉(58.6초)를 최종화로 올렸다. 1~3화는 무료이고 4화는 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. drama 테이블 8개는 SELECT 정책만 있고 쓰기 권한을 회수했으며, SECURITY DEFINER RPC 8개는 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다. 오늘 라이브 7개 URL과 Vitest 47건을 다시 확인했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?">
+<meta property="og:description" content="12월 28일 숏드라마 플랫폼 DramaFast에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉(58.6초)를 최종화로 올렸다. 1~3화는 무료이고 4화는 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. drama 테이블 8개는 SELECT 정책만 있고 쓰기 권한을 회수했으며, SECURITY DEFINER RPC 8개는 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다. 오늘 라이브 7개 URL과 Vitest 47건을 다시 확인했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/dramafast-finale-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?">
+<meta name="twitter:description" content="12월 28일 숏드라마 플랫폼 DramaFast에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉(58.6초)를 최종화로 올렸다. 1~3화는 무료이고 4화는 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. drama 테이블 8개는 SELECT 정책만 있고 쓰기 권한을 회수했으며, SECURITY DEFINER RPC 8개는 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다. 오늘 라이브 7개 URL과 Vitest 47건을 다시 확인했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/dramafast-finale-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?", "description": "12월 28일 숏드라마 플랫폼 DramaFast에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉(58.6초)를 최종화로 올렸다. 1~3화는 무료이고 4화는 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. drama 테이블 8개는 SELECT 정책만 있고 쓰기 권한을 회수했으며, SECURITY DEFINER RPC 8개는 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다. 오늘 라이브 7개 URL과 Vitest 47건을 다시 확인했다.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html", "image": "https://changgi.archives.ai.kr/blog/og/dramafast-finale-ko.png", "keywords": "DramaFast, Supabase, Paywall, RLS, Auditability", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/dramafast-finale-paywall-gate.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?</h1>
+      <p class="article__dek">최종화 한 편을 공개하는 날은 영상 QC, 카탈로그 테스트, 보안 스캔, 배포, 잠금 경로를 함께 통과해야 한다. 잠긴 회차를 여는 코인은 사용자 쪽에서 만들 수 없고, 결제 웹훅만이 정해진 함수로 지급한다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 29일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>16분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">DramaFast</span><span class="tagline">Supabase</span><span class="tagline">Paywall</span><span class="tagline">RLS</span><span class="tagline">Auditability</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">4화 최종화를 잠근 숏드라마 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?</p>
+      <p class="brief__ans">drama 테이블 <span class="nw">8개</span>에 쓰기 정책이 없고 insert·update·delete 권한을 회수했다. 코인·VIP·해제는 SECURITY DEFINER RPC <span class="nw">8개</span>로만 쓰며 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>소액 결제와 코인 지갑을 붙이는 프론트·백엔드 개발자</li><li>Supabase RLS와 웹훅 멱등성을 점검하는 보안 담당자</li><li>AI로 만든 숏드라마를 서비스로 올리려는 제작자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#예고-75초가-586초-최종화로-바뀌었다"><span class="n">01</span><span>예고 <span class="nw">7.5초</span>가 <span class="nw">58.6초</span> 최종화로 바뀌었다</span></a></li><li><a href="#영상이-문을-통과해도-카탈로그와-테스트가-함께-움직여야-한다"><span class="n">02</span><span>영상이 문을 통과해도 카탈로그와 테스트가 함께 움직여야 한다</span></a></li><li><a href="#13화는-무료-4화는-잠금-판정은-네-갈래다"><span class="n">03</span><span>1~3화는 무료, 4화는 잠금 — 판정은 네 갈래다</span></a></li><li><a href="#코인을-만들-수-있는-입구는-security-definer-함수-8개뿐이다"><span class="n">04</span><span>코인을 만들 수 있는 입구는 SECURITY DEFINER 함수 8개뿐이다</span></a></li><li><a href="#결제-웹훅은-두-겹으로-멱등하다"><span class="n">05</span><span>결제 웹훅은 두 겹으로 멱등하다</span></a></li><li><a href="#최종화를-올린-날-라이브에서-직접-잰-값"><span class="n">06</span><span>최종화를 올린 날 라이브에서 직접 잰 값</span></a></li><li><a href="#확인한-것과-확인하지-못한-것"><span class="n">07</span><span>확인한 것과 확인하지 못한 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 최종화 <span class="nw">58.6초</span>와 QC</li><li>2층 — 무료 3화와 잠금 1화 판정</li><li>3층 — 쓰기 권한 <span class="nw">0개</span>·멱등 2겹</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 28일</span> 아침 DramaFast(dramafast.vercel.app)에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉를 정식 최종화로 올렸다. <span class="nw">7.5초</span>짜리 예고를 <span class="nw">58.6초</span> 완결편으로 바꾼 날이다. 이 시리즈는 1~3화가 로그인 없이 무료이고 4화 최종화만 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. 오늘 사이트에서 <code>/play/nurse-director/4</code>를 열어 보니 잠긴 회차에는 &ldquo;잠겨 있어요&rdquo;, &ldquo;로그인하고 잠금 해제&rdquo; 버튼, &ldquo;잠긴 회차 포함 전 4화 즉시 열림&rdquo; 문구가 떴다.</p>
+<p>이 글은 최종화 한 편을 공개하는 데 통과해야 했던 문들을 적는다. 영상 QC, 카탈로그와 테스트, 보안 스캔, 배포, 그리고 잠금을 여는 코인의 경로다. 마지막 문이 이번 라운드에서 가장 촘촘했다.</p>
+<h2 id="예고-75초가-586초-최종화로-바뀌었다"><span class="num">01</span>예고 <span class="nw">7.5초</span>가 <span class="nw">58.6초</span> 최종화로 바뀌었다</h2>
+<p>EP.04 〈수술비 청구서〉는 <span class="nw">58.6초</span>, 1080×1920, 30fps 세로 영상이다. 19컷 가운데 대사 컷이 <span class="nw">15개</span>, b-roll이 <span class="nw">3개</span>, 엔드카드가 1개다. 자막 큐는 <span class="nw">15개</span>이고 마스터 음량은 −15.6 LUFS, 트루피크 −2.4 dBFS, LRA 4.6이다. black 프레임과 freeze 구간은 둘 다 <span class="nw">0건</span>이다. 마스터 파일은 <span class="nw">66.45MB</span>이고 720×1280 웹본은 14.32MB다.</p>
+<p>대본은 <span class="nw">16줄</span>(대사 15 + 속마음 1)이다. Fish Audio 한국어 TTS로 목소리를 만든 뒤 VAD −35dB로 발화 경계를 재고, Vidu S3 Offline Avatar로 립싱크 클립 <span class="nw">15개</span>(1080p, 62크레딧)를 뽑았다. 성공 15/15에 실패 <span class="nw">0건</span>이다. b-roll은 Vidu Q2-pro-fast로 3컷을 썼는데, 그중 <code>m07_bill</code>(수술비 청구서 <span class="nw">38,000,000원</span>)과 <code>m08_room</code>(병실 아침)을 새로 만들어 i2v 2클립에 48크레딧을 썼다. 이번 라운드 Vidu 사용량은 110크레딧이고 잔여는 2,583에서 2,473으로 줄었다. 유료 결제는 <span class="nw">0원</span>이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">측정값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>길이·해상도·프레임</td>
+<td style="text-align: right;">58.6 s · 1080×1920 · 30fps</td>
+</tr>
+<tr>
+<td>컷</td>
+<td style="text-align: right;">19 (대사 15 · b-roll 3 · 엔드카드 1)</td>
+</tr>
+<tr>
+<td>자막 큐</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>음량 (마스터)</td>
+<td style="text-align: right;">−15.6 LUFS · TP −2.4 dBFS · LRA 4.6</td>
+</tr>
+<tr>
+<td>음량 (웹 720×1280)</td>
+<td style="text-align: right;">−15.7 LUFS · TP −1.9 dBFS</td>
+</tr>
+<tr>
+<td>black / freeze</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Whisper 자막 일치</td>
+<td style="text-align: right;">15/15 (유사도 ≥ 0.70) · 평균 0.951 · 최소 0.733</td>
+</tr>
+<tr>
+<td>첫 단어 오프셋</td>
+<td style="text-align: right;">평균 0.15 s · 최대 0.60 s</td>
+</tr>
+<tr>
+<td>파일 크기</td>
+<td style="text-align: right;">마스터 <span class="nw">66.45 MB</span> · 웹 <span class="nw">14.32 MB</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>조립은 <code>build_episodes.py --ep 4</code>가 맡았다. BGM은 <code>bgm_tense</code>에서 <code>bgm_power</code>로 덕킹 −14dB, numpy로 붐·후시미·틱·귀울림 3.4kHz SFX를 얹고 loudnorm 2-pass로 −15.6 LUFS에 맞췄다. ASS 자막은 화면 <span class="nw">70%</span> 지점에 흰색 700·<span class="nw">64px</span>로 얹고 속마음만 바이올렛 이탤릭이다. Whisper 전사와 대조해 <span class="nw">15개</span> 큐가 모두 0.70 이상의 유사도를 냈고 최저가 0.733(3번 큐)이다. 첫 단어 시작 시각 차이는 평균 <span class="nw">0.15초</span>, 최대 0.60초다.</p>
+<h2 id="영상이-문을-통과해도-카탈로그와-테스트가-함께-움직여야-한다"><span class="num">02</span>영상이 문을 통과해도 카탈로그와 테스트가 함께 움직여야 한다</h2>
+<p>앱 카탈로그 <code>src/lib/catalog.ts</code>의 <code>nurseDirector</code> 항목은 <code>totalEpisodes: 4</code>, <code>freeEpisodes: 3</code>, <code>unlockCost: 30</code>, <code>editorRank: 3</code>이다. EP.04는 제목 〈수술비 청구서〉, 길이 <span class="nw">58.6초</span>, 영상 <code>/videos/nurse-director-ep04.mp4</code>, 자막 <code>/subs/nurse-director/ep04.vtt</code>로 들어 있다. 예고 파일 <code>nurse-director-ep04-teaser.mp4</code>는 저장소에서 지웠고 라이브에서도 404를 돌려준다.</p>
+<p>카탈로그 시험은 오늘 다시 돌렸다. <code>npx vitest run</code> 결과 <span class="nw">8개</span> 파일 <span class="nw">47건</span>이 통과했고 <span class="nw">751ms</span> 걸렸다. <span class="nw">12월 28일</span> 배포 기록에는 이어서 <code>tsc --noEmit</code> <span class="nw">0건</span>, <code>eslint .</code> <span class="nw">0건</span>, <code>next build</code> 성공이 남아 있다. 시험 목록에는 &ldquo;nurse-director의 EP.04 최종화가 예고 라벨 없이 <span class="nw">50초</span>를 넘고 video·sub 경로가 실제 파일로 존재하는가&rdquo;를 고정한 항목이 들어 있다.</p>
+<p>DB 쪽은 <code>supabase/migrations/0005_nurse_director_finale.sql</code>이 맡는다. <code>drama_series</code>의 <code>total_episodes</code>와 <code>free_episodes</code>를 4와 3으로 맞추고 synopsis를 최종화 내용으로 바꾼 뒤 <code>drama_episodes</code>에 (nurse-director, 4) 행을 <code>on conflict do update</code>로 올린다. 여러 번 실행해도 결과가 같은 형태다. <span class="nw">12월 28일</span> 적용 응답은 201이었고, 그 뒤 <code>drama_series</code> 8편·<code>drama_episodes</code> 25화가 됐다.</p>
+<p>보안 스캔과 CI도 같은 커밋을 봤다. <span class="nw">12월 28일</span> NextSAST 표적 재스캔은 <code>29d27f89</code> 커밋에서 탐지 <span class="nw">0건</span>, 위험 점수 100이었고 파일 <span class="nw">60개</span>를 봤다. GitHub Actions CI 실행 <code>52183001179</code>는 gitleaks·lint·typecheck·47 tests·build를 지나 success다. Vercel 프로덕션 배포는 <code>dpl_komr1rZRAgcdTw1dYrpi963pajSH</code> READY로 dramafast.vercel.app에 붙었다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 460" role="img" aria-label="도해: DramaFast 4화 최종화의 잠금 판정과 여는 길. 시청자가 /play/nurse-director/4에 들어오면 resolveAccess가 무료(1~3화), VIP, 이미 해제, 잠금 네 갈래로 나눈다. 잠금이면 모달이 코인 30개, 전편 패스 ₩9,900, VIP 4티어, 코인팩 2종을 보여 준다. 결제는 POST /api/checkout에서 Polar로 가고, POST /api/webhook/polar가 HMAC-SHA256과 ±300초 창을 확인한 뒤 drama_polar_events에 event_id를 claim하고 원장 ref로 한 번만 지급한다. 지급은 service_role만 실행할 수 있는 SECURITY DEFINER RPC 8종이 맡는다.">
+  <rect x="0" y="0" width="900" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">4화 최종화 잠금 판정과 여는 길</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">DramaFast · EP.04 〈수술비 청구서〉 58.6 s · freeEpisodes 3 · unlockCost 30 · 2026-12-28 / 12-29</text>
+
+  <rect x="16" y="68" width="150" height="68" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="90" font-size="11.5" font-weight="700" fill="#0f172a">시청자</text>
+  <text x="28" y="108" font-size="10.5" fill="#334155">/play/nurse-director/4</text>
+  <text x="28" y="124" font-size="10.5" fill="#334155">EP.04 최종화</text>
+
+  <line x1="166" y1="102" x2="192" y2="102" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229c)"/>
+
+  <rect x="194" y="68" width="232" height="68" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="206" y="90" font-size="11.5" font-weight="700" fill="#0f766e">resolveAccess( )</text>
+  <text x="206" y="108" font-size="10.5" fill="#0f172a">1≤ep≤freeEpisodes → free</text>
+  <text x="206" y="124" font-size="10.5" fill="#0f172a">VIP · unlocked · else → locked</text>
+
+  <rect x="446" y="68" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="84" font-size="10.5" fill="#0f172a">free — 1~3화 · 로그인 없이 재생 · 200</text>
+  <rect x="446" y="98" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="114" font-size="10.5" fill="#0f172a">vip — VIP 만료 시각 &gt; now() → 재생</text>
+  <rect x="446" y="128" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="144" font-size="10.5" fill="#0f172a">unlocked — drama_unlocks에 (user, series, ep) 존재</text>
+  <rect x="446" y="158" width="438" height="24" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="458" y="174" font-size="10.5" font-weight="700" fill="#b45309">locked — 잠금 모달 표시 (게스트: 로그인하고 잠금 해제)</text>
+
+  <line x1="338" y1="136" x2="338" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229c)"/>
+  <text x="345" y="182" font-size="10.5" fill="#64748b">locked →</text>
+
+  <rect x="16" y="216" width="260" height="96" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="28" y="238" font-size="11.5" font-weight="700" fill="#b45309">잠금 모달</text>
+  <text x="28" y="256" font-size="10.5" fill="#0f172a">잔액 충분: 코인 30개로 잠금 해제</text>
+  <text x="28" y="272" font-size="10.5" fill="#0f172a">본작 전편 바로 시청 ₩9,900 ($6.99)</text>
+  <text x="28" y="288" font-size="10.5" fill="#0f172a">VIP 4티어 · 코인팩 1,099 / 1,299</text>
+  <text x="28" y="303" font-size="10" fill="#64748b">자동 잠금 해제 스위치 · Polar 안전결제</text>
+
+  <line x1="276" y1="264" x2="300" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229c)"/>
+
+  <rect x="302" y="216" width="208" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="314" y="238" font-size="11.5" font-weight="700" fill="#0f172a">POST /api/checkout</text>
+  <text x="314" y="256" font-size="10.5" fill="#334155">로그인 확인 → Polar 체크아웃</text>
+  <text x="314" y="272" font-size="10.5" fill="#334155">metadata {kind, user_id, series_id}</text>
+  <text x="314" y="288" font-size="10.5" fill="#334155">상품 7종 · KRW 표시 · USD 청구</text>
+
+  <line x1="510" y1="264" x2="534" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229c)"/>
+
+  <rect x="536" y="216" width="200" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="548" y="238" font-size="11.5" font-weight="700" fill="#0f172a">POST /api/webhook/polar</text>
+  <text x="548" y="256" font-size="10.5" fill="#334155">HMAC-SHA256 · ±300 s</text>
+  <text x="548" y="272" font-size="10.5" fill="#334155">drama_polar_events claim</text>
+  <text x="548" y="288" font-size="10.5" fill="#334155">ref = polar:&lt;order_id&gt;</text>
+  <text x="548" y="303" font-size="10" fill="#64748b">실패 시 claim 삭제 → 재시도</text>
+
+  <line x1="736" y1="264" x2="760" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229c)"/>
+
+  <rect x="762" y="216" width="122" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="774" y="238" font-size="11.5" font-weight="700" fill="#0f766e">RPC 8종</text>
+  <text x="774" y="256" font-size="10.5" fill="#0f172a">service_role</text>
+  <text x="774" y="272" font-size="10.5" fill="#0f172a">grant_coins</text>
+  <text x="774" y="288" font-size="10.5" fill="#0f172a">grant_vip · pass</text>
+  <text x="774" y="303" font-size="10.5" fill="#0f172a">unlock_episode</text>
+
+  <rect x="16" y="326" width="868" height="42" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="346" font-size="11" fill="#0f172a">drama_wallets (paid_coins · bonus_coins · vip_expires_at) → drama_coin_ledger · drama_vip_grants · drama_series_passes · drama_unlocks</text>
+  <text x="30" y="361" font-size="10" fill="#64748b">쓰기는 이 box의 표에 직접 하지 않는다. 8테이블 모두 쓰기 정책 0개 · RPC는 SECURITY DEFINER · pg_advisory_xact_lock(user_id)</text>
+
+  <rect x="16" y="380" width="868" height="58" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="402" font-size="11" fill="#0f172a">코인 차감은 보너스 코인부터, 부족하면 insufficient_coins · VIP는 남은 기간에 이어서 연장 · 패스는 그 시리즈 전 회차 해제</text>
+  <text x="30" y="422" font-size="10.5" fill="#64748b">출처: deliverables/dramafast/app/src/lib/server/access.ts · supabase/migrations/0001_drama_init.sql · 0005_nurse_director_finale.sql · BOOK_ARCHIVE_PLATFORM.md</text>
+  <defs>
+    <marker id="arr1229c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 최종화 잠금 판정과 여는 길. 무료 3화를 지나면 판정은 네 갈래로 갈리고, 잠금 회차는 결제 웹훅과 서비스 롤 함수를 지나야 열린다.</figcaption></figure>
+
+<h2 id="13화는-무료-4화는-잠금-판정은-네-갈래다"><span class="num">03</span>1~3화는 무료, 4화는 잠금 — 판정은 네 갈래다</h2>
+<p>잠금 판정은 <code>src/lib/server/access.ts</code>의 <code>resolveAccess</code>가 한다. 에피소드 번호가 1 이상이고 <code>freeEpisodes</code> 이하이면 <code>free</code>다. 아니면 VIP가 살아 있을 때 <code>vip</code>, 이미 해제 목록에 있을 때 <code>unlocked</code>, 나머지는 <code>locked</code>다. 카탈로그 기준으로 시리즈 8편 가운데 《해고당한 날, 백수 남편의 속마음이 들렸다》와 《비밀 장부》는 6화 중 3화, 《그 빛나는 기록》은 5화 중 3화, 《간호조무사라던 며느리…》는 4화 중 3화가 무료다. 한 화짜리 시리즈 4편은 전부 무료다. 전체 25화 중 16화가 무료이고 9화가 잠금이다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/dramafast/app/src/lib/server/access.ts · resolveAccess</span><span class="lang">ts</span><button type="button" class="code__copy">복사</button></div><pre><code>export function resolveAccess(args: {
+  freeEpisodes: number;
+  episodeNumber: number;
+  wallet: Wallet | null;
+  unlockedNumbers: readonly number[];
+  now?: number;
+}): AccessState {
+  const { freeEpisodes, episodeNumber, wallet, unlockedNumbers } = args;
+  if (episodeNumber &gt;= 1 &amp;&amp; episodeNumber &lt;= freeEpisodes) return &quot;free&quot;;
+  if (wallet &amp;&amp; isVipActive(wallet.vipExpiresAt, args.now)) return &quot;vip&quot;;
+  if (unlockedNumbers.includes(episodeNumber)) return &quot;unlocked&quot;;
+  return &quot;locked&quot;;
+}
+</code></pre></div>
+<p>4화 잠금 화면의 모달은 <span class="nw">7줄</span>이다. 제목(<code>4화는 잠겨 있어요</code> 또는 <code>잔액이 부족합니다. 충전해 주세요</code>), 내 지갑(<code>유료 x + 보너스 y = z 코인 · VIP ✓</code>), 잔액이 충분할 때의 <code>코인 30개로 잠금 해제</code> 버튼, 최상단 단건 오퍼 <code>본작 전편 바로 시청</code>(정가 ₩34,900에서 ₩9,900, Polar $6.99), VIP 4티어 2열 그리드, 코인 팩 <span class="nw">2종</span>, <code>에피소드 자동 잠금 해제</code> 스위치다. 게스트에게는 버튼이 <code>로그인하고 잠금 해제</code>로 바뀌고 <code>/login?next=…</code>로 보낸다. 오늘 라이브 페이지에서 이 문구들과 ₩9,900, &ldquo;코인 + 1,099 보너스&rdquo;가 그대로 내려오는 것을 확인했다.</p>
+<h2 id="코인을-만들-수-있는-입구는-security-definer-함수-8개뿐이다"><span class="num">04</span>코인을 만들 수 있는 입구는 SECURITY DEFINER 함수 8개뿐이다</h2>
+<p>DramaFast는 Supabase 공유 프로젝트 안에 <code>drama_</code> 접두 테이블 <span class="nw">8개</span>를 둔다. <code>drama_series</code>, <code>drama_episodes</code>, <code>drama_wallets</code>, <code>drama_coin_ledger</code>, <code>drama_vip_grants</code>, <code>drama_series_passes</code>, <code>drama_unlocks</code>, <code>drama_polar_events</code>다. 여덟 테이블 모두 RLS를 켰다. SELECT 정책은 7개인데 카탈로그 두 테이블은 전체 공개, 지갑·원장·VIP·패스·해제 다섯 테이블은 본인 행만, <code>drama_polar_events</code>는 정책이 없다. INSERT·UPDATE·DELETE·TRUNCATE 정책은 하나도 없다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/dramafast/app/supabase/migrations/0001_drama_init.sql · revoke</span><span class="lang">sql</span><button type="button" class="code__copy">복사</button></div><pre><code>revoke insert, update, delete, truncate on
+  public.drama_series,
+  public.drama_episodes,
+  public.drama_wallets,
+  public.drama_coin_ledger,
+  public.drama_vip_grants,
+  public.drama_series_passes,
+  public.drama_unlocks,
+  public.drama_polar_events
+from anon, authenticated;
+</code></pre></div>
+<p>이 회수 문장은 로그인한 사용자가 앱의 공개 API 키로 테이블에 직접 INSERT를 보내도 권한에서 막힌다는 뜻이다. 쓰기는 SECURITY DEFINER 함수 <span class="nw">8개</span>로만 한다. <code>drama_unlock_episode</code>, <code>drama_grant_coins</code>, <code>drama_grant_vip</code>, <code>drama_grant_series_pass</code>, <code>drama_claim_attendance</code>, <code>drama_set_auto_unlock</code>, <code>drama_find_user_by_email</code>, <code>drama_handle_new_user</code>다. 마이그레이션은 함수마다 <code>revoke all ... from public; from anon; from authenticated;</code>에 이어 <code>grant execute ... to service_role;</code>을 붙인다. service_role 키는 서버 환경변수에만 있고 브라우저 번들에 들어가지 않는다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>테이블</th>
+<th>SELECT 정책</th>
+<th>쓰기 정책</th>
+<th>쓰기 경로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drama_series</code> · <code>drama_episodes</code></td>
+<td>전체 공개</td>
+<td>없음</td>
+<td>마이그레이션</td>
+</tr>
+<tr>
+<td><code>drama_wallets</code> · <code>drama_coin_ledger</code> · <code>drama_vip_grants</code> · <code>drama_series_passes</code> · <code>drama_unlocks</code></td>
+<td>본인 행만</td>
+<td>없음</td>
+<td>RPC <span class="nw">8종</span> (service_role)</td>
+</tr>
+<tr>
+<td><code>drama_polar_events</code></td>
+<td>없음</td>
+<td>없음</td>
+<td>서비스 롤 전용</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>잠금 해제 함수 <code>drama_unlock_episode</code>는 무료 회차면 <code>free</code>, 이미 해제면 <code>already</code>, VIP면 <code>vip</code>를 돌려준다. 그 밖에는 30코인을 보너스 코인부터 차감하고 부족하면 <code>insufficient_coins</code>와 함께 잔액·필요 코인을 돌려준다. 동시 요청은 <code>pg_advisory_xact_lock(hashtextextended(p_user_id::text, 7))</code>로 사용자 단위 직렬화를 건다. <span class="nw">12월 26일</span> 실제 DB에서 트랜잭션을 열어 18단계를 돌리고 롤백하는 스모크를 했다. <code>unlock_coin_ep4</code> 뒤 보너스가 1,099에서 1,069로 줄었고, 중복 지급·중복 출석은 <code>duplicate</code>·<code>already_claimed</code>로 막혔으며, 마지막 지갑은 유료 1,099·보너스 1,074였다. 적용 뒤 RLS 8테이블 true, RPC <span class="nw">8종</span>의 anon·authenticated execute=false도 함께 확인했다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="도해: DramaFast의 데이터 쓰기 경계. 브라우저의 anon과 authenticated는 SELECT만 할 수 있고 INSERT·UPDATE·DELETE·TRUNCATE 권한은 회수됐다. drama 테이블 8개는 RLS가 켜져 있고 쓰기 정책이 없다. SECURITY DEFINER RPC 8종은 service_role만 실행하며 코인·VIP·시리즈 패스·해제를 기록한다. Polar 웹훅은 HMAC-SHA256과 ±300초 창을 확인하고 event_id를 기본키로 claim하며 원장 ref로 두 번째 멱등을 건다.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">쓰기 문이 닫힌 표 8개 — 여는 열쇠는 service_role뿐이다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">drama_* 8테이블 RLS ON · SELECT 정책 7개 · 쓰기 정책 0개 · insert·update·delete·truncate 회수</text>
+
+  <rect x="16" y="68" width="868" height="44" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="88" font-size="11.5" font-weight="700" fill="#0f172a">anon · authenticated (브라우저)</text>
+  <text x="30" y="104" font-size="10.5" fill="#334155">SELECT만 가능 — 카탈로그 2개는 전체 공개 · 지갑·원장·VIP·패스·해제는 본인 행만 · polar_events는 정책 없음</text>
+
+  <rect x="16" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_wallets</text>
+  <text x="28" y="166" font-size="10" fill="#64748b">본인만 SELECT · 쓰기 없음</text>
+  <rect x="231" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="243" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_coin_ledger</text>
+  <text x="243" y="166" font-size="10" fill="#64748b">ref 유니크 (유저별)</text>
+  <rect x="446" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_vip_grants</text>
+  <text x="458" y="166" font-size="10" fill="#64748b">ref 유니크 · 기간 연장</text>
+  <rect x="661" y="130" width="223" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="673" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_series_passes</text>
+  <text x="673" y="166" font-size="10" fill="#64748b">ref 유니크 · 시리즈 해제</text>
+
+  <rect x="16" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_unlocks</text>
+  <text x="28" y="224" font-size="10" fill="#64748b">(user, series, ep) PK</text>
+  <rect x="231" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="243" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_polar_events</text>
+  <text x="243" y="224" font-size="10" fill="#64748b">event_id PK · 정책 없음</text>
+  <rect x="446" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_series</text>
+  <text x="458" y="224" font-size="10" fill="#64748b">SELECT 전체 공개</text>
+  <rect x="661" y="188" width="223" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="673" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_episodes</text>
+  <text x="673" y="224" font-size="10" fill="#64748b">SELECT 전체 공개</text>
+
+  <rect x="16" y="258" width="430" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="280" font-size="11.5" font-weight="700" fill="#0f766e">SECURITY DEFINER RPC 8종 — execute는 service_role만</text>
+  <text x="28" y="299" font-size="10" fill="#0f172a">drama_unlock_episode · grant_coins · grant_vip · grant_series_pass</text>
+  <text x="28" y="315" font-size="10" fill="#0f172a">claim_attendance · set_auto_unlock · find_user_by_email · new_user</text>
+  <text x="28" y="333" font-size="10" fill="#334155">anon · authenticated execute=false · 보너스 코인 먼저 차감</text>
+  <text x="28" y="348" font-size="10" fill="#64748b">pg_advisory_xact_lock(hashtextextended(user_id, 7))</text>
+
+  <line x1="462" y1="306" x2="448" y2="306" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229d)"/>
+
+  <rect x="464" y="258" width="204" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="476" y="280" font-size="11.5" font-weight="700" fill="#0f172a">Polar 웹훅</text>
+  <text x="476" y="299" font-size="10" fill="#334155">HMAC-SHA256 · ±300 s</text>
+  <text x="476" y="315" font-size="10" fill="#334155">event_id PK claim</text>
+  <text x="476" y="331" font-size="10" fill="#334155">ref = polar:&lt;order_id&gt;</text>
+  <text x="476" y="347" font-size="10" fill="#64748b">order.paid → kind 매핑</text>
+
+  <rect x="684" y="258" width="200" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="696" y="280" font-size="11.5" font-weight="700" fill="#0f172a">멱등 2겹</text>
+  <text x="696" y="299" font-size="10" fill="#334155">1) drama_polar_events PK</text>
+  <text x="696" y="315" font-size="10" fill="#334155">2) 원장 ref 유니크(유저별)</text>
+  <text x="696" y="331" font-size="10" fill="#334155">실패 시 claim 삭제</text>
+  <text x="696" y="347" font-size="10" fill="#64748b">Polar 재시도가 정상 처리</text>
+
+  <rect x="16" y="364" width="868" height="46" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="384" font-size="11" fill="#0f172a">실측: 12-26 실제 DB 롤백 스모크 18단계 · 적용 후 RLS 8테이블 true · 정책 7개 · RPC 8종 anon/authenticated execute=false</text>
+  <text x="30" y="401" font-size="10.5" fill="#64748b">출처: supabase/migrations/0001_drama_init.sql · drama_unlock_episode · src/lib/server/polar.ts · polar-grants.ts · BOOK_ARCHIVE_PLATFORM.md §4</text>
+  <defs>
+    <marker id="arr1229d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 쓰기 경계. 브라우저는 읽기만 하고, 표에 쓰는 문은 서비스 롤만 실행하는 함수 <span class="nw">8개</span>와 멱등 2겹을 거치는 웹훅에만 열려 있다.</figcaption></figure>
+
+<h2 id="결제-웹훅은-두-겹으로-멱등하다"><span class="num">05</span>결제 웹훅은 두 겹으로 멱등하다</h2>
+<p>웹훅 수신기는 <code>POST /api/webhook/polar</code>다. <code>POLAR_WEBHOOK_SECRET</code>이 없으면 503 <code>webhook_not_configured</code>, 서명이 틀리면 401 <code>invalid_signature</code>로 답한다. <code>verifyPolarWebhook</code>는 <code>webhook-id</code>, <code>webhook-timestamp</code>, 본문을 이어 붙인 문자열의 HMAC-SHA256을 <code>v1,&lt;sig&gt;</code> 형식과 비교하고 타임스탬프가 <span class="nw">300초</span>를 넘게 벌어지면 거절한다. 본문이 JSON이 아니면 400, <code>webhook-id</code>도 <code>id</code>도 없으면 400과 코드 <code>missing_event_id</code>를 돌려준다.</p>
+<p>첫 번째 멱등은 이벤트 표다. <code>handlePolarEvent</code>는 결제 종류(<code>order.paid</code>)와 상품 매핑, 사용자 매칭을 확인한 뒤 <code>drama_polar_events</code>에 <code>event_id</code>를 기본키로 넣는다. 이미 있는 id면 <code>duplicate_event</code>를 돌려주고 지갑을 건드리지 않는다. 두 번째 멱등은 원장 ref다. 지급 ref는 <code>polar:&lt;order_id&gt;</code>이고 <code>drama_coin_ledger</code>·<code>drama_vip_grants</code>·<code>drama_series_passes</code>가 유저별 ref 유니크를 건다. 같은 주문이 새 이벤트 id로 다시 와도 <code>granted:false</code>와 &ldquo;already granted for this order ref&rdquo;로 끝난다. 지급 중 오류가 나면 함수는 claim을 삭제(<code>releaseEvent</code>)하고 500을 던져 Polar 재시도가 정상 처리되게 한다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>상품 kind</th>
+<th style="text-align: right;">표시 가격(KRW)</th>
+<th style="text-align: right;">Polar USD</th>
+<th>지급</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coins_1099</code></td>
+<td style="text-align: right;">₩38,900</td>
+<td style="text-align: right;">$27.99</td>
+<td>유료 1,099 + 보너스 1,099</td>
+</tr>
+<tr>
+<td><code>coins_1299</code></td>
+<td style="text-align: right;">₩46,900</td>
+<td style="text-align: right;">$32.99</td>
+<td>유료 1,299 + 보너스 1,599</td>
+</tr>
+<tr>
+<td><code>vip_1w</code></td>
+<td style="text-align: right;">₩34,900</td>
+<td style="text-align: right;">$24.99</td>
+<td>VIP +7일</td>
+</tr>
+<tr>
+<td><code>vip_2w</code></td>
+<td style="text-align: right;">₩56,900</td>
+<td style="text-align: right;">$39.99</td>
+<td>VIP +14일</td>
+</tr>
+<tr>
+<td><code>vip_1m</code></td>
+<td style="text-align: right;">₩73,900</td>
+<td style="text-align: right;">$49.99</td>
+<td>VIP +30일</td>
+</tr>
+<tr>
+<td><code>vip_1y</code></td>
+<td style="text-align: right;">₩349,000</td>
+<td style="text-align: right;">$249.99</td>
+<td>VIP +365일</td>
+</tr>
+<tr>
+<td><code>series_pass</code></td>
+<td style="text-align: right;">₩9,900 (정가 ₩34,900)</td>
+<td style="text-align: right;">$6.99</td>
+<td>해당 시리즈 전 회차 해제</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>상품 <span class="nw">7종</span>은 Polar 조직 <code>Korea Archive 43</code>에 원타임 상품으로 있다. 체크아웃은 로그인한 사용자만 만들고 metadata에 <code>kind</code>, <code>user_id</code>, <code>series_id</code>를 싣는다. 표시 가격은 원화 기준 참고로 적고 청구는 USD로 한다. 테스트는 코인 팩 1,299가 1,099보다 코인당 저렴하고 VIP 일당이 1주에서 <span class="nw">1년</span>으로 갈수록 내려가는지까지 고정한다. 실패 상태는 타입 코드로 돌려준다(503 <code>webhook_not_configured</code>, 401 <code>invalid_signature</code>, 400 <code>missing_event_id</code>, 409 <code>already_claimed</code>, 402 <code>insufficient_coins</code>).</p>
+<h2 id="최종화를-올린-날-라이브에서-직접-잰-값"><span class="num">06</span>최종화를 올린 날 라이브에서 직접 잰 값</h2>
+<p>오늘(<span class="nw">12월 29일</span> <span class="nw">08:43</span> KST) 라이브에서 직접 잰 응답이다. 새 최종화 영상은 <span class="nw">14,319,135바이트</span> <code>video/mp4</code>로 내려오고, 예고 파일은 404다. 잠금 회차 페이지는 200이지만 본문에 &ldquo;잠겨 있어요&rdquo;와 &ldquo;로그인하고 잠금 해제&rdquo;가 있고, 시리즈 페이지에는 &ldquo;4화 최종화는 코인·전편 패스·VIP로 유료 공개&rdquo; 안내와 〈수술비 청구서〉가 보인다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>요청</th>
+<th style="text-align: right;">상태</th>
+<th style="text-align: right;">크기</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">65,724 B</td>
+<td>홈</td>
+</tr>
+<tr>
+<td><code>/series/nurse-director</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">32,392 B</td>
+<td>EP.<span class="nw">01~04 </span>· 최종화</td>
+</tr>
+<tr>
+<td><code>/play/nurse-director/4</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">22,786 B</td>
+<td>잠금 문구 · 게스트</td>
+</tr>
+<tr>
+<td><code>/videos/nurse-director-ep04.mp4</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">14,319,135 B</td>
+<td><code>video/mp4</code></td>
+</tr>
+<tr>
+<td><code>/videos/nurse-director-ep04-teaser.mp4</code></td>
+<td style="text-align: right;">404</td>
+<td style="text-align: right;">12,953 B</td>
+<td>삭제된 예고</td>
+</tr>
+<tr>
+<td><code>/subs/nurse-director/ep04.vtt</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1,349 B</td>
+<td><code>text/vtt</code></td>
+</tr>
+<tr>
+<td><code>/covers/nurse-director-poster.jpg</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">148,058 B</td>
+<td>포스터 v2</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-29/dramafast-finale-ko-1229.png" alt="터미널 캡처: 2026-12-29 08:43 KST 라이브 점검. / 200 65,724 B, /series/nurse-director 200 32,392 B, /play/nurse-director/4 200 22,786 B(잠겨 있어요 · 로그인하고 잠금 해제), /videos/nurse-director-ep04.mp4 200 14,319,135 B video/mp4, teaser 404, /subs/nurse-director/ep04.vtt 200 1,349 B text/vtt, /covers/nurse-director-poster.jpg 200 148,058 B image/jpeg. npx vitest run은 Test Files 8 passed, Tests 47 passed 751ms. QC 기록은 마스터 1080×1920 30fps 58.6s 66.45MB −15.6 LUFS TP −2.4 dBFS LRA 4.6, 웹 720×1280 58.6s 14.32MB −15.7 LUFS TP −1.9 dBFS, 19컷(대사 15·b-roll 3·엔드카드 1), 자막 15큐, black 0, freeze 0, Whisper 15/15 유사도 평균 0.951 최소 0.733 첫 단어 오프셋 평균 0.15s 최대 0.60s. 커밋 29d27f8, GitHub Actions CI run 52183001179 success, NextSAST 0건(60파일, 커밋 29d27f89), Vidu 110크레딧(아바타 15클립 62 + i2v 2클립 48), 잔여 2,583에서 2,473, migration 0005 applied." width="820" height="530" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 2026-12-29 <span class="nw">08:43</span> KST 라이브 응답 <span class="nw">7줄</span>과 오늘 다시 돌린 Vitest <span class="nw">47건</span>, 그리고 <span class="nw">12월 28일</span> QC·CI·NextSAST 기록.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p><span class="nw">12월 29일</span> <span class="nw">08:43</span> KST에 라이브 <span class="nw">7개</span> URL의 상태·크기·콘텐츠 타입을, <span class="nw">08:41</span> KST에 <code>npx vitest run</code> 47 passed(8 files, <span class="nw">751ms</span>)를 직접 확인했다. QC 값(<span class="nw">58.6초</span>, 19컷, 자막 15큐, −15.6 LUFS, Whisper 15/15)은 <code>deliverables/short-drama-s3/work/qc_report_ep04.json</code>에서, CI success·NextSAST <span class="nw">0건</span>·migration 0005·Vercel 배포 READY는 <span class="nw">12월 28일</span> 기록에서 확인했다.</p>
+</aside>
+<h2 id="확인한-것과-확인하지-못한-것"><span class="num">07</span>확인한 것과 확인하지 못한 것</h2>
+<p>오늘 직접 확인한 것은 라이브 HTTP <span class="nw">7줄</span>과 <code>vitest</code> <span class="nw">47건</span>이다. 카탈로그 API와 카드 값을 <code>curl</code>로 받아 잠금 문구와 가격 표기도 함께 봤다. 이 작업 사본에는 <code>node_modules</code>가 있어서 <code>vitest</code>는 실제로 돌았지만 <code>tsc</code>·<code>eslint</code>·<code>next build</code>는 오늘 다시 돌리지 않았고 <span class="nw">12월 28일</span> 빌드 기록을 그대로 인용했다. NextSAST <span class="nw">0건</span>, CI success, Vercel 배포 READY, Supabase migration 0005 적용(201)도 <span class="nw">12월 28일</span> 기록이다.</p>
+<p>실결제는 아직 <span class="nw">0건</span>이다. Polar 상품 <span class="nw">7종</span> 등록, 체크아웃 URL 생성, 서명 웹훅 왕복과 DB 롤백 스모크 18단계까지 확인했지만 실제 카드로 결제한 뒤 코인이 지급되는 일은 일어나지 않았다. 브라우저에서 Supabase에 직접 INSERT를 보내 거부되는지도 오늘 다시 시도하지 않았고, 마이그레이션에 적힌 권한 회수와 <span class="nw">12월 26일</span> 적용 뒤 확인값(anon·authenticated execute=false)이 근거다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?: https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html</li>
+<li>DramaFast 라이브 — https://dramafast.vercel.app</li>
+<li>지난 글 — AI로 만든 <span class="nw">1분</span> 세로 드라마, 자막 <span class="nw">44개</span>가 소리와 맞다는 걸 어떻게 확인했나 (숏드라마 파일럿 QC): https://changgi.archives.ai.kr/blog/posts/short-drama-pilot-qc.html</li>
+<li>Supabase Docs — Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security</li>
+<li>PostgreSQL Docs — Explicit Locking (advisory locks): https://www.postgresql.org/docs/current/explicit-locking.html</li>
+<li>Standard Webhooks — signature specification: https://www.standardwebhooks.com/</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#예고-75초가-586초-최종화로-바뀌었다">예고 7.5초가 58.6초 최종화로 바뀌었다</a></li><li><a href="#영상이-문을-통과해도-카탈로그와-테스트가-함께-움직여야-한다">영상이 문을 통과해도 카탈로그와 테스트가 함께 움직여야 한다</a></li><li><a href="#13화는-무료-4화는-잠금-판정은-네-갈래다">1~3화는 무료, 4화는 잠금 — 판정은 네 갈래다</a></li><li><a href="#코인을-만들-수-있는-입구는-security-definer-함수-8개뿐이다">코인을 만들 수 있는 입구는 SECURITY DEFINER 함수 8개뿐이다</a></li><li><a href="#결제-웹훅은-두-겹으로-멱등하다">결제 웹훅은 두 겹으로 멱등하다</a></li><li><a href="#최종화를-올린-날-라이브에서-직접-잰-값">최종화를 올린 날 라이브에서 직접 잰 값</a></li><li><a href="#확인한-것과-확인하지-못한-것">확인한 것과 확인하지 못한 것</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html&text=4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/musicfast-charts-44px-overflow.html"><span>이전 글</span><b>데스크톱에서는 멀쩡하던 차트 페이지가 390px 아이폰에서만 44px 넘친 이유는?</b></a><a class="next" href="../posts/shipfast-core-three-languages.html"><span>다음 글</span><b>같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

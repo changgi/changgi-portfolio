@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:39:26 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:09:07 +0900</lastBuildDate>
+    <item>
+      <title>같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>쉽패스트(ShipFast AI) 백엔드 코어의 7개 라우트와 도메인 규칙을 Python FastAPI, Rust std, Rattle 세 언어로 각각 구현했다. 같은 42개 요청의 상태코드와 응답 본문 바이트가 42/42 일치했다. 12월 29일 재측정에서 콜드 스타트는 223.41ms에서 2.62ms(85.3배), 피크 RSS는 50.6MB에서 0.83MB(60.8배)였고 웜 처리량은 5,927.5에서 10,272.9 req/s(1.73배)였다. Rattle은 불변식 35건을 통과했고 계약 증명은 2GiB 메모리 한도에 막혔다.</description>
+    </item>
+    <item>
+      <title>4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>12월 28일 숏드라마 플랫폼 DramaFast에 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 EP.04 〈수술비 청구서〉(58.6초)를 최종화로 올렸다. 1~3화는 무료이고 4화는 30코인·전편 패스 ₩9,900·VIP 뒤에 있다. drama 테이블 8개는 SELECT 정책만 있고 쓰기 권한을 회수했으며, SECURITY DEFINER RPC 8개는 service_role만 실행한다. Polar 웹훅은 서명과 이벤트·원장 ref 두 겹으로 멱등하다. 오늘 라이브 7개 URL과 Vitest 47건을 다시 확인했다.</description>
+    </item>
     <item>
       <title>데스크톱에서는 멀쩡하던 차트 페이지가 390px 아이폰에서만 44px 넘친 이유는?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/musicfast-charts-44px-overflow.html</link>

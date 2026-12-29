@@ -324,6 +324,22 @@ CARDS = [
          title="Fits at 1280 px,\n44 px Wide at\n390 px. Why?", size=56,
          sub="scrollWidth 434/390 · select min-width auto · injected fix 390 · 0 overflow",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="shipfast-core-ko", lang="ko", kicker="언어 비교 & 벤치마크 · 9분",
+         title="같은 백엔드를\nPython·Rust·Rattle로\n다시 쓰면?", size=58,
+         sub="42개 요청 42/42 일치 · 콜드 223.41→2.62ms · RSS 50.6→0.83MB (60.8×)",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="shipfast-core-en", lang="en", kicker="Language benchmark · 9 min",
+         title="Same Backend,\nThree Languages.\nWhat Gets Faster?", size=64,
+         sub="42/42 byte-identical · cold 85.3× · RSS 60.8× · warm 1.73×",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="dramafast-finale-ko", lang="ko", kicker="페이월 & 데이터 권한 · 9분",
+         title="4화 최종화는 잠금,\n코인은 무엇이\n지키나?", size=62,
+         sub="8테이블 쓰기 정책 0개 · RPC 8종 service_role · 웹훅 멱등 2겹",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="dramafast-finale-en", lang="en", kicker="Paywall & data access · 9 min",
+         title="The Finale Is Locked.\nWho Can Create\nCoins?", size=64,
+         sub="8 tables, 0 write policies · service_role RPCs · 2-layer idempotency",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins? — Records & Reasoning</title>
+<meta name="description" content="On December 28 the short-drama platform DramaFast published the finale of its third original series, EP.04 &#x27;The Surgery Bill&#x27;, at 58.6 s. Episodes 1–3 are free; EP.04 sits behind 30 coins, a series pass at KRW 9,900 or VIP. The eight drama tables have SELECT policies only and no write grants, and the eight SECURITY DEFINER RPCs are executable by service_role alone. The Polar webhook is idempotent on both the event and the ledger ref. I rechecked 7 live URLs and the 47-case Vitest suite today.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?">
+<meta property="og:description" content="On December 28 the short-drama platform DramaFast published the finale of its third original series, EP.04 &#x27;The Surgery Bill&#x27;, at 58.6 s. Episodes 1–3 are free; EP.04 sits behind 30 coins, a series pass at KRW 9,900 or VIP. The eight drama tables have SELECT policies only and no write grants, and the eight SECURITY DEFINER RPCs are executable by service_role alone. The Polar webhook is idempotent on both the event and the ledger ref. I rechecked 7 live URLs and the 47-case Vitest suite today.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/dramafast-finale-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?">
+<meta name="twitter:description" content="On December 28 the short-drama platform DramaFast published the finale of its third original series, EP.04 &#x27;The Surgery Bill&#x27;, at 58.6 s. Episodes 1–3 are free; EP.04 sits behind 30 coins, a series pass at KRW 9,900 or VIP. The eight drama tables have SELECT policies only and no write grants, and the eight SECURITY DEFINER RPCs are executable by service_role alone. The Polar webhook is idempotent on both the event and the ledger ref. I rechecked 7 live URLs and the 47-case Vitest suite today.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/dramafast-finale-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?", "description": "On December 28 the short-drama platform DramaFast published the finale of its third original series, EP.04 'The Surgery Bill', at 58.6 s. Episodes 1–3 are free; EP.04 sits behind 30 coins, a series pass at KRW 9,900 or VIP. The eight drama tables have SELECT policies only and no write grants, and the eight SECURITY DEFINER RPCs are executable by service_role alone. The Polar webhook is idempotent on both the event and the ledger ref. I rechecked 7 live URLs and the 47-case Vitest suite today.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html", "image": "https://changgi.archives.ai.kr/blog/og/dramafast-finale-en.png", "keywords": "DramaFast, Supabase, Paywall, RLS, Auditability", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/dramafast-finale-paywall-gate.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?</h1>
+      <p class="article__dek">Releasing a finale takes the video QC, catalogue tests, security scan, deploy and paywall path together. Coins that open a locked episode cannot be created on the viewer&#x27;s side; the payment webhook grants them through fixed functions.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 29, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">DramaFast</span><span class="tagline">Supabase</span><span class="tagline">Paywall</span><span class="tagline">RLS</span><span class="tagline">Auditability</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">On a short-drama site whose finale is locked, what stops a viewer from minting their own coins?</p>
+      <p class="brief__ans">The 8 drama tables have no write policy and writes are revoked. Coins, VIP and unlocks go only through 8 SECURITY DEFINER RPCs that service_role alone can execute. The webhook is idempotent on event id and ledger ref.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers wiring micro-payments and coin wallets</li><li>Security reviewers checking Supabase RLS and webhook idempotency</li><li>Creators taking an AI-made short drama to a live service</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#a-75-second-teaser-became-a-586-second-finale"><span class="n">01</span><span>A 7.5-second teaser became a 58.6-second finale</span></a></li><li><a href="#a-passing-video-still-has-to-move-the-catalogue-and-its-tests"><span class="n">02</span><span>A passing video still has to move the catalogue and its tests</span></a></li><li><a href="#three-episodes-are-free-the-fourth-is-locked-and-the-decision-has-four-branches"><span class="n">03</span><span>Three episodes are free, the fourth is locked, and the decision has four branches</span></a></li><li><a href="#only-eight-security-definer-functions-can-create-coins"><span class="n">04</span><span>Only eight SECURITY DEFINER functions can create coins</span></a></li><li><a href="#the-payment-webhook-is-idempotent-in-two-layers"><span class="n">05</span><span>The payment webhook is idempotent in two layers</span></a></li><li><a href="#what-the-live-site-returned-on-release-day"><span class="n">06</span><span>What the live site returned on release day</span></a></li><li><a href="#what-i-checked-and-what-i-did-not"><span class="n">07</span><span>What I checked and what I did not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — finale 58.6 s and QC</li><li>L2 — three free, one locked</li><li>L3 — no writes, idempotent twice</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of December 28, DramaFast (dramafast.vercel.app) published EP.04, &ldquo;The Surgery Bill&rdquo;, as the proper finale of &ldquo;The Nurse They Scorned Was the Hospital Director&rdquo;. A 7.5-second teaser became a 58.6-second completed episode. Episodes <span class="nw">1–3 </span>of the series are free without signing in; only the EP.04 finale sits behind 30 coins, a series pass at KRW 9,900 or VIP. When I opened <code>/play/nurse-director/4</code> today, the locked page showed a locked notice, a log-in-to-unlock button and a line offering all four episodes at once.</p>
+<p>This post lists the gates that a finale has to pass: video QC, the catalogue and its tests, the security scan, the deploy and the path of the coins that open a lock. That last gate was the tightest of this round.</p>
+<h2 id="a-75-second-teaser-became-a-586-second-finale"><span class="num">01</span>A 7.5-second teaser became a 58.6-second finale</h2>
+<p>EP.04 is a 58.6 s vertical video at 1080×1920 and 30fps. It holds 19 shots: 15 dialogue shots, 3 b-roll shots and 1 end card. There are 15 subtitle cues, the master loudness is −15.6 LUFS with a true peak of −2.4 dBFS and LRA 4.6, and both black frames and frozen intervals count 0. The master file is <span class="nw">66.45 MB</span> and the 720×1280 web copy is <span class="nw">14.32 MB</span>.</p>
+<p>The script is 16 lines: 15 spoken lines and 1 inner thought. Fish Audio Korean TTS built the voices, VAD at −35 dB found the speech boundaries, and Vidu S3 Offline Avatar produced 15 lip-sync clips at 1080p for 62 credits, 15 successes and 0 failures. The b-roll came from Vidu Q2-pro-fast in three shots. Two were new, a KRW 38,000,000 surgery bill and a hospital room at dawn, and the two image-to-video clips cost 48 credits. The round spent 110 Vidu credits and the balance fell from 2,583 to 2,473. Paid spend was zero.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length, resolution, frame rate</td>
+<td style="text-align: right;">58.6 s · 1080×1920 · 30fps</td>
+</tr>
+<tr>
+<td>Shots</td>
+<td style="text-align: right;">19 (15 dialogue · 3 b-roll · 1 end card)</td>
+</tr>
+<tr>
+<td>Subtitle cues</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Loudness (master)</td>
+<td style="text-align: right;">−15.6 LUFS · TP −2.4 dBFS · LRA 4.6</td>
+</tr>
+<tr>
+<td>Loudness (web 720×1280)</td>
+<td style="text-align: right;">−15.7 LUFS · TP −1.9 dBFS</td>
+</tr>
+<tr>
+<td>Black / freeze</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Whisper subtitle match</td>
+<td style="text-align: right;">15/15 (similarity ≥ 0.70) · mean 0.951 · min 0.733</td>
+</tr>
+<tr>
+<td>First-word offset</td>
+<td style="text-align: right;">mean 0.15 s · max 0.60 s</td>
+</tr>
+<tr>
+<td>File size</td>
+<td style="text-align: right;">master <span class="nw">66.45 MB</span> · web <span class="nw">14.32 MB</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p><code>build_episodes.py --ep 4</code> did the assembly. The BGM ducks from <code>bgm_tense</code> to <code>bgm_power</code> by −14 dB, numpy adds boom, whoosh, tick and 3.4 kHz ear-ring SFX, and a two-pass loudnorm lands on −15.6 LUFS. ASS subtitles sit at <span class="nw">70%</span> of the frame height in white, weight 700, <span class="nw">64 px</span>, with inner thoughts in violet italics. Compared against a Whisper transcript, all 15 cues scored 0.70 or higher, the lowest at 0.733 on cue 3. The first word starts 0.15 s off on average and at most 0.60 s off.</p>
+<h2 id="a-passing-video-still-has-to-move-the-catalogue-and-its-tests"><span class="num">02</span>A passing video still has to move the catalogue and its tests</h2>
+<p>The <code>nurseDirector</code> entry in <code>src/lib/catalog.ts</code> sets <code>totalEpisodes: 4</code>, <code>freeEpisodes: 3</code>, <code>unlockCost: 30</code> and <code>editorRank: 3</code>. EP.04 carries the title &ldquo;The Surgery Bill&rdquo;, a 58.6 s duration, the video <code>/videos/nurse-director-ep04.mp4</code> and the subtitle <code>/subs/nurse-director/ep04.vtt</code>. The teaser file <code>nurse-director-ep04-teaser.mp4</code> was removed from the repository, and the live site returns 404 for it.</p>
+<p>I reran the catalogue tests today. <code>npx vitest run</code> passed 47 tests across 8 files in <span class="nw">751 ms</span>. The December 28 deploy record adds <code>tsc --noEmit</code> at 0, <code>eslint .</code> at 0 and a successful <code>next build</code>. One of the tests pins the EP.04 finale: no teaser label, a duration above 50 s, and video and subtitle paths that exist on disk.</p>
+<p>On the database side, <code>supabase/migrations/0005_nurse_director_finale.sql</code> does the work. It sets <code>total_episodes</code> and <code>free_episodes</code> on <code>drama_series</code> to 4 and 3, rewrites the synopsis for the finale, and upserts the (nurse-director, 4) row in <code>drama_episodes</code> with <code>on conflict do update</code>. Running it more than once lands on the same state. The December 28 apply returned 201, and the catalogue then held 8 series and 25 episodes.</p>
+<p>Security scan and CI looked at the same commit. The December 28 targeted NextSAST rescan at commit <code>29d27f89</code> found 0 issues, a risk score of 100 and 60 files. GitHub Actions run <code>52183001179</code> passed gitleaks, lint, typecheck, 47 tests and build with a success status. The Vercel production deployment <code>dpl_komr1rZRAgcdTw1dYrpi963pajSH</code> reached READY and was aliased to dramafast.vercel.app.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 460" role="img" aria-label="Diagram: the lock decision and unlock path for DramaFast's EP.04 finale. A viewer opens /play/nurse-director/4 and resolveAccess splits into four outcomes: free for episodes 1 to 3, VIP, already unlocked, or locked. A locked episode opens a modal offering 30 coins, a KRW 9,900 series pass, four VIP tiers and two coin packs. POST /api/checkout goes to Polar, then POST /api/webhook/polar checks HMAC-SHA256 inside a 300-second window, claims the event id in drama_polar_events and grants once under a ledger ref. The grant runs in one of eight SECURITY DEFINER RPCs executable only by service_role.">
+  <rect x="0" y="0" width="900" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">The EP.04 lock decision and the path that opens it</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">DramaFast · EP.04 "The Surgery Bill" 58.6 s · freeEpisodes 3 · unlockCost 30 · 2026-12-28 / 12-29</text>
+
+  <rect x="16" y="68" width="150" height="68" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="90" font-size="11.5" font-weight="700" fill="#0f172a">Viewer</text>
+  <text x="28" y="108" font-size="10.5" fill="#334155">/play/nurse-director/4</text>
+  <text x="28" y="124" font-size="10.5" fill="#334155">EP.04 finale</text>
+
+  <line x1="166" y1="102" x2="192" y2="102" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-c)"/>
+
+  <rect x="194" y="68" width="232" height="68" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="206" y="90" font-size="11.5" font-weight="700" fill="#0f766e">resolveAccess( )</text>
+  <text x="206" y="108" font-size="10.5" fill="#0f172a">1 ≤ ep ≤ freeEpisodes → free</text>
+  <text x="206" y="124" font-size="10.5" fill="#0f172a">VIP · unlocked · else → locked</text>
+
+  <rect x="446" y="68" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="84" font-size="10.5" fill="#0f172a">free — episodes 1–3 · plays without login · 200</text>
+  <rect x="446" y="98" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="114" font-size="10.5" fill="#0f172a">vip — VIP expiry &gt; now() → plays</text>
+  <rect x="446" y="128" width="438" height="24" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="144" font-size="10.5" fill="#0f172a">unlocked — row in drama_unlocks for (user, series, ep)</text>
+  <rect x="446" y="158" width="438" height="24" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="458" y="174" font-size="10.5" font-weight="700" fill="#b45309">locked — paywall modal (guest: log in to unlock)</text>
+
+  <line x1="338" y1="136" x2="338" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-c)"/>
+  <text x="345" y="182" font-size="10.5" fill="#64748b">locked →</text>
+
+  <rect x="16" y="216" width="260" height="96" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="28" y="238" font-size="11.5" font-weight="700" fill="#b45309">Paywall modal</text>
+  <text x="28" y="256" font-size="10.5" fill="#0f172a">Enough coins: unlock with 30 coins</text>
+  <text x="28" y="272" font-size="10.5" fill="#0f172a">Whole series now KRW 9,900 ($6.99)</text>
+  <text x="28" y="288" font-size="10.5" fill="#0f172a">VIP 4 tiers · coin packs 1,099 / 1,299</text>
+  <text x="28" y="303" font-size="10" fill="#64748b">Auto-unlock switch · Polar secure checkout</text>
+
+  <line x1="276" y1="264" x2="300" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-c)"/>
+
+  <rect x="302" y="216" width="208" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="314" y="238" font-size="11.5" font-weight="700" fill="#0f172a">POST /api/checkout</text>
+  <text x="314" y="256" font-size="10.5" fill="#334155">login check → Polar checkout</text>
+  <text x="314" y="272" font-size="10.5" fill="#334155">metadata {kind, user_id, series_id}</text>
+  <text x="314" y="288" font-size="10.5" fill="#334155">7 products · KRW shown · USD billed</text>
+
+  <line x1="510" y1="264" x2="534" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-c)"/>
+
+  <rect x="536" y="216" width="200" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="548" y="238" font-size="11.5" font-weight="700" fill="#0f172a">POST /api/webhook/polar</text>
+  <text x="548" y="256" font-size="10.5" fill="#334155">HMAC-SHA256 · ±300 s</text>
+  <text x="548" y="272" font-size="10.5" fill="#334155">drama_polar_events claim</text>
+  <text x="548" y="288" font-size="10.5" fill="#334155">ref = polar:&lt;order_id&gt;</text>
+  <text x="548" y="303" font-size="10" fill="#64748b">On error delete claim → retry</text>
+
+  <line x1="736" y1="264" x2="760" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-c)"/>
+
+  <rect x="762" y="216" width="122" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="774" y="238" font-size="11.5" font-weight="700" fill="#0f766e">8 RPCs</text>
+  <text x="774" y="256" font-size="10.5" fill="#0f172a">service_role</text>
+  <text x="774" y="272" font-size="10.5" fill="#0f172a">grant_coins</text>
+  <text x="774" y="288" font-size="10.5" fill="#0f172a">grant_vip · pass</text>
+  <text x="774" y="303" font-size="10.5" fill="#0f172a">unlock_episode</text>
+
+  <rect x="16" y="326" width="868" height="42" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="346" font-size="11" fill="#0f172a">drama_wallets (paid_coins · bonus_coins · vip_expires_at) → drama_coin_ledger · drama_vip_grants · drama_series_passes · drama_unlocks</text>
+  <text x="30" y="361" font-size="10" fill="#64748b">These tables take no direct writes: 0 write policies across all 8 · RPCs are SECURITY DEFINER · pg_advisory_xact_lock(user_id)</text>
+
+  <rect x="16" y="380" width="868" height="58" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="402" font-size="11" fill="#0f172a">Unlock spends bonus coins first and returns insufficient_coins when short · VIP extends from the remaining period · a pass unlocks every episode of that series</text>
+  <text x="30" y="422" font-size="10.5" fill="#64748b">Source: deliverables/dramafast/app/src/lib/server/access.ts · supabase/migrations/0001_drama_init.sql · 0005_nurse_director_finale.sql · BOOK_ARCHIVE_PLATFORM.md</text>
+  <defs>
+    <marker id="arr1229en-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The lock decision and the unlock path. Past the three free episodes the decision has four branches, and a locked episode opens only through the payment webhook and service-role functions.</figcaption></figure>
+
+<h2 id="three-episodes-are-free-the-fourth-is-locked-and-the-decision-has-four-branches"><span class="num">03</span>Three episodes are free, the fourth is locked, and the decision has four branches</h2>
+<p>The lock decision lives in <code>resolveAccess</code> in <code>src/lib/server/access.ts</code>. If the episode number is at least 1 and at most <code>freeEpisodes</code>, the answer is <code>free</code>. Otherwise an active VIP wallet gets <code>vip</code>, an episode already in the unlocked list gets <code>unlocked</code>, and everything else gets <code>locked</code>. In the catalogue, &ldquo;Fired Today&rdquo; and &ldquo;Secret Ledger&rdquo; have 3 free of 6 episodes, &ldquo;The Shining Chronicle&rdquo; has 3 free of 5, and &ldquo;The Nurse They Scorned&rdquo; has 3 free of 4. The four single-episode series are fully free. Across 25 episodes, 16 are free and 9 are locked.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/dramafast/app/src/lib/server/access.ts · resolveAccess</span><span class="lang">ts</span><button type="button" class="code__copy">Copy</button></div><pre><code>export function resolveAccess(args: {
+  freeEpisodes: number;
+  episodeNumber: number;
+  wallet: Wallet | null;
+  unlockedNumbers: readonly number[];
+  now?: number;
+}): AccessState {
+  const { freeEpisodes, episodeNumber, wallet, unlockedNumbers } = args;
+  if (episodeNumber &gt;= 1 &amp;&amp; episodeNumber &lt;= freeEpisodes) return &quot;free&quot;;
+  if (wallet &amp;&amp; isVipActive(wallet.vipExpiresAt, args.now)) return &quot;vip&quot;;
+  if (unlockedNumbers.includes(episodeNumber)) return &quot;unlocked&quot;;
+  return &quot;locked&quot;;
+}
+</code></pre></div>
+<p>The modal on a locked episode has seven parts: a title (episode locked, or &ldquo;balance is short, please top up&rdquo;), the wallet line (paid plus bonus coins, VIP mark), an unlock button for 30 coins when the balance covers it, a single-episode offer at the top for the whole series at KRW 9,900 down from KRW 34,900 ($6.99), a two-column grid of four VIP tiers, two coin packs, and an auto-unlock switch. For a guest the button becomes &ldquo;log in to unlock&rdquo; and routes to <code>/login?next=…</code>. Today the live page returned those strings, the KRW 9,900 price and the 1,099-plus-1,099 coin pack copy.</p>
+<h2 id="only-eight-security-definer-functions-can-create-coins"><span class="num">04</span>Only eight SECURITY DEFINER functions can create coins</h2>
+<p>DramaFast keeps eight tables with a <code>drama_</code> prefix inside a shared Supabase project: <code>drama_series</code>, <code>drama_episodes</code>, <code>drama_wallets</code>, <code>drama_coin_ledger</code>, <code>drama_vip_grants</code>, <code>drama_series_passes</code>, <code>drama_unlocks</code> and <code>drama_polar_events</code>. All eight have RLS enabled. There are 7 SELECT policies: the two catalogue tables are public, the five wallet, ledger, VIP, pass and unlock tables allow only the owner&rsquo;s rows, and <code>drama_polar_events</code> has no policy at all. There are zero INSERT, UPDATE, DELETE or TRUNCATE policies.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/dramafast/app/supabase/migrations/0001_drama_init.sql · revoke</span><span class="lang">sql</span><button type="button" class="code__copy">Copy</button></div><pre><code>revoke insert, update, delete, truncate on
+  public.drama_series,
+  public.drama_episodes,
+  public.drama_wallets,
+  public.drama_coin_ledger,
+  public.drama_vip_grants,
+  public.drama_series_passes,
+  public.drama_unlocks,
+  public.drama_polar_events
+from anon, authenticated;
+</code></pre></div>
+<p>That revoke means a signed-in viewer who sends an INSERT to a table with the app&rsquo;s public API key is stopped by the permission check itself. Writes happen only through eight SECURITY DEFINER functions: <code>drama_unlock_episode</code>, <code>drama_grant_coins</code>, <code>drama_grant_vip</code>, <code>drama_grant_series_pass</code>, <code>drama_claim_attendance</code>, <code>drama_set_auto_unlock</code>, <code>drama_find_user_by_email</code> and <code>drama_handle_new_user</code>. For each function the migration runs <code>revoke all ... from public; from anon; from authenticated;</code> and then <code>grant execute ... to service_role;</code>. The service_role key lives only in server environment variables and never enters the browser bundle.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>SELECT policy</th>
+<th>Write policy</th>
+<th>Write path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drama_series</code> · <code>drama_episodes</code></td>
+<td>public read</td>
+<td>none</td>
+<td>migrations</td>
+</tr>
+<tr>
+<td><code>drama_wallets</code> · <code>drama_coin_ledger</code> · <code>drama_vip_grants</code> · <code>drama_series_passes</code> · <code>drama_unlocks</code></td>
+<td>own rows only</td>
+<td>none</td>
+<td>8 RPCs (service_role)</td>
+</tr>
+<tr>
+<td><code>drama_polar_events</code></td>
+<td>none</td>
+<td>none</td>
+<td>service role only</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The unlock function <code>drama_unlock_episode</code> returns <code>free</code> for a free episode, <code>already</code> if the episode is already unlocked, and <code>vip</code> for an active VIP. Otherwise it takes 30 coins, spending bonus coins first, and returns <code>insufficient_coins</code> with the balance and required amount when the wallet is short. Concurrent calls serialize per user through <code>pg_advisory_xact_lock(hashtextextended(p_user_id::text, 7))</code>. On December 26 a smoke test opened a real transaction, ran 18 steps and rolled back. After <code>unlock_coin_ep4</code> the bonus balance fell from 1,099 to 1,069, duplicate grants and a second attendance claim came back <code>duplicate</code> and <code>already_claimed</code>, and the final wallet held 1,099 paid and 1,074 bonus coins. After applying the migration all 8 tables reported RLS true and all 8 RPCs reported execute=false for anon and authenticated.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: the DramaFast data write boundary. The browser roles anon and authenticated can only SELECT, and insert, update, delete and truncate are revoked. The eight drama tables have RLS on and zero write policies. Eight SECURITY DEFINER RPCs executable only by service_role record coins, VIP days, series passes and unlocks. The Polar webhook checks HMAC-SHA256 inside a 300-second window, claims the event id as a primary key and applies a second idempotency check through the unique ledger ref.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Eight tables with the write door shut — only service_role holds the key</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">drama_* 8 tables ✓ RLS on · 7 SELECT policies · 0 write policies · insert, update, delete, truncate revoked</text>
+
+  <rect x="16" y="68" width="868" height="44" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="30" y="88" font-size="11.5" font-weight="700" fill="#0f172a">anon · authenticated (browser)</text>
+  <text x="30" y="104" font-size="10.5" fill="#334155">SELECT only — catalogue tables are public · wallets, ledger, VIP, passes, unlocks are own rows only · polar_events has no policy</text>
+
+  <rect x="16" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_wallets</text>
+  <text x="28" y="166" font-size="10" fill="#64748b">own SELECT · no write</text>
+  <rect x="231" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="243" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_coin_ledger</text>
+  <text x="243" y="166" font-size="10" fill="#64748b">unique ref per user</text>
+  <rect x="446" y="130" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_vip_grants</text>
+  <text x="458" y="166" font-size="10" fill="#64748b">unique ref · extends VIP</text>
+  <rect x="661" y="130" width="223" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="673" y="150" font-size="11" font-weight="700" fill="#0f172a">drama_series_passes</text>
+  <text x="673" y="166" font-size="10" fill="#64748b">unique ref · series unlock</text>
+
+  <rect x="16" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="28" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_unlocks</text>
+  <text x="28" y="224" font-size="10" fill="#64748b">(user, series, ep) PK</text>
+  <rect x="231" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="243" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_polar_events</text>
+  <text x="243" y="224" font-size="10" fill="#64748b">event_id PK · no policy</text>
+  <rect x="446" y="188" width="208" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="458" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_series</text>
+  <text x="458" y="224" font-size="10" fill="#64748b">public SELECT</text>
+  <rect x="661" y="188" width="223" height="48" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="673" y="208" font-size="11" font-weight="700" fill="#0f172a">drama_episodes</text>
+  <text x="673" y="224" font-size="10" fill="#64748b">public SELECT</text>
+
+  <rect x="16" y="258" width="430" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="280" font-size="11.5" font-weight="700" fill="#0f766e">8 SECURITY DEFINER RPCs — execute for service_role only</text>
+  <text x="28" y="299" font-size="10" fill="#0f172a">drama_unlock_episode · grant_coins · grant_vip · grant_series_pass</text>
+  <text x="28" y="315" font-size="10" fill="#0f172a">claim_attendance · set_auto_unlock · find_user_by_email · new_user</text>
+  <text x="28" y="333" font-size="10" fill="#334155">anon and authenticated execute=false · bonus coins spent first</text>
+  <text x="28" y="348" font-size="10" fill="#64748b">pg_advisory_xact_lock(hashtextextended(user_id, 7))</text>
+
+  <line x1="462" y1="306" x2="448" y2="306" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-d)"/>
+
+  <rect x="464" y="258" width="204" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="476" y="280" font-size="11.5" font-weight="700" fill="#0f172a">Polar webhook</text>
+  <text x="476" y="299" font-size="10" fill="#334155">HMAC-SHA256 · ±300 s</text>
+  <text x="476" y="315" font-size="10" fill="#334155">event_id PK claim</text>
+  <text x="476" y="331" font-size="10" fill="#334155">ref = polar:&lt;order_id&gt;</text>
+  <text x="476" y="347" font-size="10" fill="#64748b">order.paid → kind mapping</text>
+
+  <rect x="684" y="258" width="200" height="96" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="696" y="280" font-size="11.5" font-weight="700" fill="#0f172a">Double idempotency</text>
+  <text x="696" y="299" font-size="10" fill="#334155">1) drama_polar_events PK</text>
+  <text x="696" y="315" font-size="10" fill="#334155">2) ledger ref unique per user</text>
+  <text x="696" y="331" font-size="10" fill="#334155">On error delete the claim</text>
+  <text x="696" y="347" font-size="10" fill="#64748b">Polar retry then succeeds</text>
+
+  <rect x="16" y="364" width="868" height="46" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="384" font-size="11" fill="#0f172a">Measured: Dec 26 DB rollback smoke of 18 steps on the real database · after apply RLS true on 8 tables · 7 policies · 8 RPCs execute=false for anon and authenticated</text>
+  <text x="30" y="401" font-size="10.5" fill="#64748b">Source: supabase/migrations/0001_drama_init.sql · drama_unlock_episode · src/lib/server/polar.ts · polar-grants.ts · BOOK_ARCHIVE_PLATFORM.md §4</text>
+  <defs>
+    <marker id="arr1229en-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The write boundary. The browser reads only; the door to the tables opens for eight service-role functions and for a webhook with two idempotency checks.</figcaption></figure>
+
+<h2 id="the-payment-webhook-is-idempotent-in-two-layers"><span class="num">05</span>The payment webhook is idempotent in two layers</h2>
+<p>The webhook receiver is <code>POST /api/webhook/polar</code>. Without <code>POLAR_WEBHOOK_SECRET</code> it answers 503 <code>webhook_not_configured</code>; a bad signature gets 401 <code>invalid_signature</code>. <code>verifyPolarWebhook</code> compares the HMAC-SHA256 of <code>webhook-id</code>, <code>webhook-timestamp</code> and the body against a <code>v1,&lt;sig&gt;</code> header and rejects timestamps more than 300 seconds away. A body that is not JSON gets 400, and a request with neither <code>webhook-id</code> nor <code>id</code> gets 400 <code>missing_event_id</code>.</p>
+<p>The first idempotency layer is the event table. <code>handlePolarEvent</code> checks the event type (<code>order.paid</code>), maps the product and resolves the customer, then inserts the <code>event_id</code> as the primary key of <code>drama_polar_events</code>. An id that already exists returns <code>duplicate_event</code> without touching a wallet. The second layer is the ledger ref. The grant ref is <code>polar:&lt;order_id&gt;</code>, and <code>drama_coin_ledger</code>, <code>drama_vip_grants</code> and <code>drama_series_passes</code> each enforce a unique ref per user. The same order arriving under a new event id ends with <code>granted:false</code> and &ldquo;already granted for this order ref&rdquo;. If a grant throws, the handler deletes the claim (<code>releaseEvent</code>) and returns 500 so Polar&rsquo;s retry is processed normally.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Product kind</th>
+<th style="text-align: right;">Shown price (KRW)</th>
+<th style="text-align: right;">Polar USD</th>
+<th>Grant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coins_1099</code></td>
+<td style="text-align: right;">38,900</td>
+<td style="text-align: right;">$27.99</td>
+<td>1,099 paid + 1,099 bonus</td>
+</tr>
+<tr>
+<td><code>coins_1299</code></td>
+<td style="text-align: right;">46,900</td>
+<td style="text-align: right;">$32.99</td>
+<td>1,299 paid + 1,599 bonus</td>
+</tr>
+<tr>
+<td><code>vip_1w</code></td>
+<td style="text-align: right;">34,900</td>
+<td style="text-align: right;">$24.99</td>
+<td>VIP +7 days</td>
+</tr>
+<tr>
+<td><code>vip_2w</code></td>
+<td style="text-align: right;">56,900</td>
+<td style="text-align: right;">$39.99</td>
+<td>VIP +14 days</td>
+</tr>
+<tr>
+<td><code>vip_1m</code></td>
+<td style="text-align: right;">73,900</td>
+<td style="text-align: right;">$49.99</td>
+<td>VIP +30 days</td>
+</tr>
+<tr>
+<td><code>vip_1y</code></td>
+<td style="text-align: right;">349,000</td>
+<td style="text-align: right;">$249.99</td>
+<td>VIP +365 days</td>
+</tr>
+<tr>
+<td><code>series_pass</code></td>
+<td style="text-align: right;">9,900 (list 34,900)</td>
+<td style="text-align: right;">$6.99</td>
+<td>unlocks every episode of the series</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The seven products are one-time products in the Polar organisation &ldquo;Korea Archive 43&rdquo;. Checkout can only be created by a signed-in user and carries <code>kind</code>, <code>user_id</code> and <code>series_id</code> in metadata. The KRW price is shown for reference and the charge is in USD. Tests pin the unit economics: the 1,299 coin pack is cheaper per coin than the 1,099 pack, and VIP cost per day falls from one week to one year. Failure states come back as typed codes (503 <code>webhook_not_configured</code>, 401 <code>invalid_signature</code>, 400 <code>missing_event_id</code>, 409 <code>already_claimed</code>, 402 <code>insufficient_coins</code>).</p>
+<h2 id="what-the-live-site-returned-on-release-day"><span class="num">06</span>What the live site returned on release day</h2>
+<p>On December 29 at <span class="nw">08:43</span> KST the live site answered as follows. The new finale video comes back as 14,319,135 bytes of <code>video/mp4</code>, and the teaser path returns 404. The locked episode page is a 200 whose body carries the locked notice and the log-in-to-unlock button, and the series page shows &ldquo;The Surgery Bill&rdquo; with a line that the finale is paid through coins, the series pass or VIP.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th style="text-align: right;">Status</th>
+<th style="text-align: right;">Size</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">65,724 B</td>
+<td>home</td>
+</tr>
+<tr>
+<td><code>/series/nurse-director</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">32,392 B</td>
+<td>episodes <span class="nw">1–4, </span>finale</td>
+</tr>
+<tr>
+<td><code>/play/nurse-director/4</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">22,786 B</td>
+<td>locked copy, guest</td>
+</tr>
+<tr>
+<td><code>/videos/nurse-director-ep04.mp4</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">14,319,135 B</td>
+<td><code>video/mp4</code></td>
+</tr>
+<tr>
+<td><code>/videos/nurse-director-ep04-teaser.mp4</code></td>
+<td style="text-align: right;">404</td>
+<td style="text-align: right;">12,953 B</td>
+<td>removed teaser</td>
+</tr>
+<tr>
+<td><code>/subs/nurse-director/ep04.vtt</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1,349 B</td>
+<td><code>text/vtt</code></td>
+</tr>
+<tr>
+<td><code>/covers/nurse-director-poster.jpg</code></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">148,058 B</td>
+<td>poster v2</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-29/dramafast-finale-en-1229.png" alt="Terminal capture: live checks run on 2026-12-29 at 08:43 KST. Root 200 with 65,724 bytes, /series/nurse-director 200 with 32,392 bytes, /play/nurse-director/4 200 with 22,786 bytes and a locked copy, /videos/nurse-director-ep04.mp4 200 with 14,319,135 bytes video/mp4, the teaser 404, /subs/nurse-director/ep04.vtt 200 with 1,349 bytes text/vtt, /covers/nurse-director-poster.jpg 200 with 148,058 bytes image/jpeg. npx vitest run reported 8 test files passed and 47 tests passed in 751ms. The QC record lists master 1080x1920 30fps 58.6s 66.45MB, minus 15.6 LUFS, TP minus 2.4 dBFS, LRA 4.6; web 720x1280 58.6s 14.32MB, minus 15.7 LUFS, TP minus 1.9 dBFS; 19 shots (15 lines, 3 b-roll, 1 end card); 15 subtitle cues; black 0; freeze 0; Whisper 15/15 mean similarity 0.951, min 0.733; first-word offset mean 0.15s, max 0.60s. Commit 29d27f8, GitHub Actions CI run 52183001179 success, NextSAST 0 findings (60 files, commit 29d27f89), Vidu 110 credits (15 avatar clips 62 plus 2 i2v clips 48), balance 2,583 to 2,473, migration 0005 applied." width="820" height="530" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. Seven live responses at <span class="nw">08:43</span> KST on 2026-12-29, the 47-case Vitest run from today, and the December 28 QC, CI and NextSAST records.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>At <span class="nw">08:43</span> KST on December 29 I checked status, size and content type for 7 live URLs, and at <span class="nw">08:41</span> KST I ran <code>npx vitest run</code> with 47 passed across 8 files in <span class="nw">751 ms</span>. The QC numbers (58.6 s, 19 shots, 15 subtitle cues, −15.6 LUFS, Whisper 15/15) come from <code>deliverables/short-drama-s3/work/qc_report_ep04.json</code>; CI success, NextSAST zero findings, migration 0005 and the Vercel READY deployment come from the December 28 records.</p>
+</aside>
+<h2 id="what-i-checked-and-what-i-did-not"><span class="num">07</span>What I checked and what I did not</h2>
+<p>Today I checked the 7 live HTTP responses and the 47 Vitest cases. I also read the page body so the locked copy, the KRW 9,900 price and the coin pack labels were confirmed on the live site. This working copy has <code>node_modules</code>, so Vitest actually ran; <code>tsc</code>, <code>eslint</code> and <code>next build</code> were not rerun today and the December 28 build record is quoted as is. NextSAST zero findings, CI success, the Vercel READY deployment and the Supabase migration 0005 apply (201) are also December 28 records.</p>
+<p>Real payments are still at zero. The seven Polar products exist, checkout URL creation works, and the signed webhook round trip plus the 18-step DB rollback smoke cover the grant logic, but no card has ever paid and no coin has been granted from a live purchase. Nor did I resend a direct INSERT from the browser to Supabase today; the basis is the revoke statements in the migration and the values confirmed after the December 26 apply (execute=false for anon and authenticated).</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/dramafast-finale-paywall-gate.html</li>
+<li>DramaFast live — https://dramafast.vercel.app</li>
+<li>Earlier post — How Do You Check That 44 Subtitles in an AI-Made Vertical Drama Line Up With the Sound? (short-drama pilot QC): https://changgi.archives.ai.kr/blog/en/posts/short-drama-pilot-qc.html</li>
+<li>Supabase Docs — Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security</li>
+<li>PostgreSQL Docs — Explicit Locking (advisory locks): https://www.postgresql.org/docs/current/explicit-locking.html</li>
+<li>Standard Webhooks — signature specification: https://www.standardwebhooks.com/</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#a-75-second-teaser-became-a-586-second-finale">A 7.5-second teaser became a 58.6-second finale</a></li><li><a href="#a-passing-video-still-has-to-move-the-catalogue-and-its-tests">A passing video still has to move the catalogue and its tests</a></li><li><a href="#three-episodes-are-free-the-fourth-is-locked-and-the-decision-has-four-branches">Three episodes are free, the fourth is locked, and the decision has four branches</a></li><li><a href="#only-eight-security-definer-functions-can-create-coins">Only eight SECURITY DEFINER functions can create coins</a></li><li><a href="#the-payment-webhook-is-idempotent-in-two-layers">The payment webhook is idempotent in two layers</a></li><li><a href="#what-the-live-site-returned-on-release-day">What the live site returned on release day</a></li><li><a href="#what-i-checked-and-what-i-did-not">What I checked and what I did not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/dramafast-finale-paywall-gate.html&text=The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/musicfast-charts-44px-overflow.html"><span>Previous</span><b>The Charts Page Fits at 1280 px. Why Does It Overflow by 44 px on a 390 px iPhone?</b></a><a class="next" href="../posts/shipfast-core-three-languages.html"><span>Next</span><b>If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

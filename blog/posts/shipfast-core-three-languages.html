@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나? — 기록과 추론</title>
+<meta name="description" content="쉽패스트(ShipFast AI) 백엔드 코어의 7개 라우트와 도메인 규칙을 Python FastAPI, Rust std, Rattle 세 언어로 각각 구현했다. 같은 42개 요청의 상태코드와 응답 본문 바이트가 42/42 일치했다. 12월 29일 재측정에서 콜드 스타트는 223.41ms에서 2.62ms(85.3배), 피크 RSS는 50.6MB에서 0.83MB(60.8배)였고 웜 처리량은 5,927.5에서 10,272.9 req/s(1.73배)였다. Rattle은 불변식 35건을 통과했고 계약 증명은 2GiB 메모리 한도에 막혔다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?">
+<meta property="og:description" content="쉽패스트(ShipFast AI) 백엔드 코어의 7개 라우트와 도메인 규칙을 Python FastAPI, Rust std, Rattle 세 언어로 각각 구현했다. 같은 42개 요청의 상태코드와 응답 본문 바이트가 42/42 일치했다. 12월 29일 재측정에서 콜드 스타트는 223.41ms에서 2.62ms(85.3배), 피크 RSS는 50.6MB에서 0.83MB(60.8배)였고 웜 처리량은 5,927.5에서 10,272.9 req/s(1.73배)였다. Rattle은 불변식 35건을 통과했고 계약 증명은 2GiB 메모리 한도에 막혔다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/shipfast-core-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?">
+<meta name="twitter:description" content="쉽패스트(ShipFast AI) 백엔드 코어의 7개 라우트와 도메인 규칙을 Python FastAPI, Rust std, Rattle 세 언어로 각각 구현했다. 같은 42개 요청의 상태코드와 응답 본문 바이트가 42/42 일치했다. 12월 29일 재측정에서 콜드 스타트는 223.41ms에서 2.62ms(85.3배), 피크 RSS는 50.6MB에서 0.83MB(60.8배)였고 웜 처리량은 5,927.5에서 10,272.9 req/s(1.73배)였다. Rattle은 불변식 35건을 통과했고 계약 증명은 2GiB 메모리 한도에 막혔다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/shipfast-core-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?", "description": "쉽패스트(ShipFast AI) 백엔드 코어의 7개 라우트와 도메인 규칙을 Python FastAPI, Rust std, Rattle 세 언어로 각각 구현했다. 같은 42개 요청의 상태코드와 응답 본문 바이트가 42/42 일치했다. 12월 29일 재측정에서 콜드 스타트는 223.41ms에서 2.62ms(85.3배), 피크 RSS는 50.6MB에서 0.83MB(60.8배)였고 웜 처리량은 5,927.5에서 10,272.9 req/s(1.73배)였다. Rattle은 불변식 35건을 통과했고 계약 증명은 2GiB 메모리 한도에 막혔다.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html", "image": "https://changgi.archives.ai.kr/blog/og/shipfast-core-ko.png", "keywords": "Rust, Rattle, FastAPI, Benchmark, Evals", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/shipfast-core-three-languages.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?</h1>
+      <p class="article__dek">같은 지갑·웹훅·BYOK 규칙을 세 번 구현했으니 남는 차이는 언어 몫이다. 콜드 스타트와 메모리에서는 큰 차이가 났고, 요청마다 새 연결을 여는 웜 워크로드에서는 차이가 작았다. 12월 25일과 29일 두 날의 측정값을 함께 둔다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 29일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>13분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Rust</span><span class="tagline">Rattle</span><span class="tagline">FastAPI</span><span class="tagline">Benchmark</span><span class="tagline">Evals</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">같은 백엔드 계약을 Python·Rust·Rattle로 다시 쓰면 콜드 스타트와 메모리는 얼마나 달라지나?</p>
+      <p class="brief__ans"><span class="nw">42개</span> 요청의 상태코드와 본문 바이트가 42/42 일치했다. <span class="nw">12월 29일</span> 재측정에서 콜드 스타트는 <span class="nw">223.41ms</span>에서 <span class="nw">2.62ms</span>(<span class="nw">85.3배</span>), 피크 RSS는 <span class="nw">50.6MB</span>에서 <span class="nw">0.83MB</span>(<span class="nw">60.8배</span>)였고 웜 처리량은 1.73배였다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>같은 백엔드를 다른 언어로 다시 쓰려는 개발자</li><li>콜드 스타트와 메모리 한도를 재는 서버리스 엔지니어</li><li>에이전트가 만든 코드를 계약 회귀 테스트로 검증하려는 팀</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#같은-지갑-규칙을-pythonrustrattle이-각각-들고-있다"><span class="n">01</span><span>같은 지갑 규칙을 Python·Rust·Rattle이 각각 들고 있다</span></a></li><li><a href="#42개-요청을-순서대로-보내고-상태코드와-본문을-바이트로-맞댔다"><span class="n">02</span><span><span class="nw">42개</span> 요청을 순서대로 보내고 상태코드와 본문을 바이트로 맞댔다</span></a></li><li><a href="#콜드-스타트-22341ms가-262ms가-됐다"><span class="n">03</span><span>콜드 스타트 <span class="nw">223.41ms</span>가 <span class="nw">2.62ms</span>가 됐다</span></a></li><li><a href="#웜-처리량은-136배와-173배-사이에서-흔들렸다"><span class="n">04</span><span>웜 처리량은 <span class="nw">1.36배</span>와 <span class="nw">1.73배</span> 사이에서 흔들렸다</span></a></li><li><a href="#rust는-외부-crate-없이-sha-256과-json-파서를-직접-썼다"><span class="n">05</span><span>Rust는 외부 crate 없이 SHA-256과 JSON 파서를 직접 썼다</span></a></li><li><a href="#rattle은-불변식-35건을-통과하고-증명-단계에서-멈췄다"><span class="n">06</span><span>Rattle은 불변식 <span class="nw">35건</span>을 통과하고 증명 단계에서 멈췄다</span></a></li><li><a href="#다시-쓸-때-지켜야-할-것은-속도보다-승인-게이트의-응답이다"><span class="n">07</span><span>다시 쓸 때 지켜야 할 것은 속도보다 승인 게이트의 응답이다</span></a></li><li><a href="#확인한-값과-다시-돌리지-않은-값"><span class="n">08</span><span>확인한 값과 다시 돌리지 않은 값</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — <span class="nw">42개</span> 시나리오 바이트 일치</li><li>2층 — 콜드 스타트·RSS·웜 처리량</li><li>3층 — Rattle 불변식과 막힌 증명</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 25일</span>과 29일, 쉽패스트(ShipFast AI)의 백엔드 코어를 세 가지 언어로 나란히 돌렸다. 원본은 Next.js와 Supabase로 만든 쉽패스트 앱이다. 그 안의 도메인 규칙과 HTTP 계약만 떼어 Python(FastAPI), Rust(std만 사용), Rattle(Rust 다이얼렉트)로 다시 썼다. 같은 <span class="nw">42개</span> 요청을 보내 상태코드와 응답 본문 바이트를 맞댄 결과가 42/42 일치였다. 콜드 스타트는 <span class="nw">223.41ms</span>에서 <span class="nw">2.62ms</span>, 피크 RSS는 <span class="nw">50.6MB</span>에서 <span class="nw">0.83MB</span>가 됐다.</p>
+<p>하지만 웜 처리량은 <span class="nw">1.73배</span> 차이에 그쳤다. 하루 전 <span class="nw">12월 25일</span> 측정에서는 1.36배였다. 이 글은 세 구현이 같게 지킨 것과 빨라진 폭, Rattle이 멈춘 자리를 측정값 그대로 적는다.</p>
+<h2 id="같은-지갑-규칙을-pythonrustrattle이-각각-들고-있다"><span class="num">01</span>같은 지갑 규칙을 Python·Rust·Rattle이 각각 들고 있다</h2>
+<p>쉽패스트 앱의 돈 경로는 세 파일에서 나온다. 플랜은 $49/$99/$199 세 개이고 각각 500·1,000·2,500크레딧을 지급한다. Polar 웹훅은 Standard Webhooks 방식의 HMAC-SHA256 서명과 ±<span class="nw">300초</span> 시계 창을 확인한다. 크레딧은 1,000토큰을 1크레딧으로 바꾸고 최소 1을 보장하며 월 한도 100을 넘으면 결제를 거절한다. BYOK 키는 마스킹만 돌려주고 평문을 응답에 담지 않는다.</p>
+<p>이 규칙을 <span class="nw">7개</span> HTTP 라우트로 옮겼다. <code>GET /health</code>, <code>GET /pricing</code>, <code>GET /credits/balance</code>, <code>POST /credits/consume</code>, <code>POST /webhooks/polar</code>, <code>POST /byok/validate</code>, <code>GET /auth/session</code>이다. 404와 405는 <code>{"error":{"code","message"}}</code> 봉투로 답한다. 시계는 <code>SHIPFAST_FIXED_NOW=1798156800</code>(2026-12-25T<span class="nw">00:00:00</span>Z)으로 고정했고 사용자 <span class="nw">6명</span>과 웹훅·권한·경계 시나리오 <span class="nw">42개</span>를 공통 파일로 두었다.</p>
+<p>세 구현의 크기는 이렇다. Python은 앱 <span class="nw">836줄</span>에 테스트 <span class="nw">390줄</span>이고 <code>pytest</code> <span class="nw">24건</span>이 통과했다(오늘 재실행 <span class="nw">0.36초</span>). Rust는 소스 <span class="nw">2,480줄</span>에 테스트 <span class="nw">333줄</span>이고 외부 crate <span class="nw">0개</span>, <code>unsafe</code> <span class="nw">0줄</span>이며 <code>cargo test --release</code> <span class="nw">15건</span>이 통과했다(오늘 재실행). Rattle은 <code>main.rt</code> <span class="nw">225줄</span>에 불변식 함수 <span class="nw">12개</span>와 자체 검사 <span class="nw">35건</span>을 담았다. 프리빌드 rattle로 컴파일한 바이너리가 <code>35 checks, 0 failures</code>를 출력했다(오늘 재실행).</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 440" role="img" aria-label="도해: 쉽패스트 백엔드 코어를 Python FastAPI, Rust std, Rattle 세 구현으로 만들고 같은 요청 42개를 상태코드와 본문 바이트로 비교한다. Python은 앱 836줄에 pytest 24건, Rust는 2,480줄에 unsafe 0줄과 cargo test 15건, Rattle은 main.rt 225줄에 불변식 12함수와 35건 검사다. 세 구현에 같은 요청 42개를 보내 42/42 일치를 확인했고, 12월 29일 벤치에서 콜드 스타트 85.3배, 피크 RSS 60.8배, 웜 처리량 1.73배였다.">
+  <rect x="0" y="0" width="900" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">같은 계약 7개 라우트를 세 구현으로 — 42개 요청을 바이트로 채점</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">ShipFast AI 백엔드 코어 · 2026-12-25 / 12-29 · common/scenarios.json 42개 · 고정 시계 2026-12-25T00:00:00Z</text>
+
+  <rect x="16" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="94" font-size="12.5" font-weight="700" fill="#0f766e">① Python · FastAPI</text>
+  <text x="30" y="114" font-size="11" fill="#0f172a">앱 836줄 · 테스트 390줄</text>
+  <text x="30" y="133" font-size="11" fill="#0f172a">pytest 24 passed · 0.36 s</text>
+  <text x="30" y="152" font-size="11" fill="#0f172a">콜드 223.41 ms · RSS 50.6 MB</text>
+  <text x="30" y="168" font-size="10.5" fill="#64748b">의존성 14개 패키지</text>
+
+  <rect x="315" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="329" y="94" font-size="12.5" font-weight="700" fill="#0f766e">② Rust · std만</text>
+  <text x="329" y="114" font-size="11" fill="#0f172a">2,480줄 · crate 0 · unsafe 0</text>
+  <text x="329" y="133" font-size="11" fill="#0f172a">cargo test 15 passed</text>
+  <text x="329" y="152" font-size="11" fill="#0f172a">콜드 2.62 ms · RSS 0.83 MB</text>
+  <text x="329" y="168" font-size="10.5" fill="#64748b">바이너리 620,968 B · 빌드 4.64 s</text>
+
+  <rect x="614" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="628" y="94" font-size="12.5" font-weight="700" fill="#b45309">③ Rattle · Rust 다이얼렉트</text>
+  <text x="628" y="114" font-size="11" fill="#0f172a">main.rt 225줄 · 불변식 12함수</text>
+  <text x="628" y="133" font-size="11" fill="#0f172a">35 checks, 0 failures</text>
+  <text x="628" y="152" font-size="11" fill="#0f172a">컴파일 0.32 s · 129,832 B</text>
+  <text x="628" y="168" font-size="10.5" fill="#b45309">계약 증명은 2 GiB 한도에 막힘</text>
+
+  <line x1="151" y1="176" x2="151" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229a)"/>
+  <line x1="450" y1="176" x2="450" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229a)"/>
+  <line x1="749" y1="176" x2="749" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229a)"/>
+
+  <rect x="110" y="208" width="680" height="76" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="124" y="232" font-size="12.5" font-weight="700" fill="#0f172a">같은 요청 42개 → 상태코드 + 응답 본문 바이트 완전 비교</text>
+  <text x="124" y="252" font-size="11" fill="#334155">헬스·가격 2 · 세션 4 · 크레딧 10 · Polar 웹훅 15 · BYOK 5 · 라우팅 2 · 최종 잔액 4</text>
+  <text x="124" y="271" font-size="10.5" fill="#64748b">bench/run_scenarios.py · JSON 키 순서까지 같은 직렬화 · 2026-12-29 재실행</text>
+
+  <line x1="300" y1="284" x2="300" y2="310" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229a)"/>
+  <line x1="600" y1="284" x2="600" y2="310" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229a)"/>
+
+  <rect x="110" y="312" width="360" height="70" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="124" y="336" font-size="12.5" font-weight="700" fill="#0f766e">파리티 42/42 일치 (ALL MATCH)</text>
+  <text x="124" y="356" font-size="11" fill="#0f172a">기대와 다른 응답 0건 · 401·402·404·405 봉투까지</text>
+  <text x="124" y="373" font-size="10.5" fill="#64748b">중복 웹훅 duplicate_event · 같은 order granted:false</text>
+
+  <rect x="490" y="312" width="300" height="70" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="504" y="336" font-size="12.5" font-weight="700" fill="#0f172a">벤치 재측정 · 2026-12-29</text>
+  <text x="504" y="356" font-size="11" fill="#0f172a">콜드 85.3× · RSS 60.8× · 웜 1.73×</text>
+  <text x="504" y="373" font-size="10.5" fill="#64748b">2,000건 × 3회 · 요청마다 새 연결 · 중앙값</text>
+
+  <rect x="16" y="398" width="868" height="30" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="418" font-size="10.5" fill="#64748b">출처: deliverables/shipfast-3way-benchmark/COMPARISON_REPORT.md · raw/bench_results.json (2026-12-29 08:41 KST·raw/bench_results_20261225.json 보존)</text>
+  <defs>
+    <marker id="arr1229a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 세 구현과 <span class="nw">42개</span> 시나리오 하네스. 같은 계약에 같은 응답을 내는지가 먼저다. 속도는 그다음이다.</figcaption></figure>
+
+<h2 id="42개-요청을-순서대로-보내고-상태코드와-본문을-바이트로-맞댔다"><span class="num">02</span><span class="nw">42개</span> 요청을 순서대로 보내고 상태코드와 본문을 바이트로 맞댔다</h2>
+<p>파리티 하네스는 같은 요청 바이트를 Python 서버와 Rust 서버에 순서대로 보낸 뒤 상태코드와 응답 본문 문자열을 완전 비교한다. JSON은 키 순서까지 같게 직렬화한다. Python은 <code>json.dumps(ensure_ascii=False, separators=(",",":"))</code>로, Rust는 직접 만든 JSON 작성기로 쓴다. 오늘 다시 돌린 하네스도 <code>PARITY: 42/42 scenarios identical (ALL MATCH)</code>를 출력했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th style="text-align: right;">개수</th>
+<th>대표 시나리오</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>헬스·가격</td>
+<td style="text-align: right;">2</td>
+<td><code>/health</code> 고정 시계 · <code>/pricing</code></td>
+<td>200 일치</td>
+</tr>
+<tr>
+<td>세션</td>
+<td style="text-align: right;">4</td>
+<td>헤더 없음 401 · 서명 1글자 조작 401 <code>invalid_session</code> · 만료 401 <code>session_expired</code></td>
+<td>일치</td>
+</tr>
+<tr>
+<td>크레딧</td>
+<td style="text-align: right;">10</td>
+<td>1,500토큰→2크레딧(1500→1498) · 같은 ref 재시도 <code>charged:false,duplicate:true</code> · 잔액 0 → 402 · 월 한도 → 402 <code>monthly_cap_reached</code></td>
+<td>일치</td>
+</tr>
+<tr>
+<td>Polar 웹훅</td>
+<td style="text-align: right;">15</td>
+<td><code>order.paid</code> EARLY → +500 · 같은 webhook-id 재전송 <code>duplicate_event</code> · 새 id·같은 order → <code>granted:false</code> · 잘못된 서명 401 · <span class="nw">301초</span> 지연 401 · 본문 <span class="nw">1바이트</span> 변조 401</td>
+<td>일치</td>
+</tr>
+<tr>
+<td>BYOK</td>
+<td style="text-align: right;">5</td>
+<td>유효 키 → <code>••••••••1234</code>(평문 미노출) · 짧은 키 400 · 내부 공백 400</td>
+<td>일치</td>
+</tr>
+<tr>
+<td>라우팅</td>
+<td style="text-align: right;">2</td>
+<td>404 <code>not_found</code> · <code>DELETE /pricing</code> 405 <code>method_not_allowed</code></td>
+<td>일치</td>
+</tr>
+<tr>
+<td>최종 잔액</td>
+<td style="text-align: right;">4</td>
+<td>user_rich 1,998(1500−2+500) · user_poor 2,501(1+2,500) · user_zero 1,000 · user_by_email 1,000</td>
+<td>일치</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>가장 눈에 띄는 대목은 웹훅이다. 정상 결제 한 건이 500크레딧을 지급한다. 같은 이벤트가 다시 오면 아무것도 바꾸지 않는다. 이벤트 id가 새로워도 주문 ref가 같으면 <code>granted:false</code>와 &ldquo;Ledger ref already existed&rdquo;를 돌려준다. 서명 검증이 실패하거나 타임스탬프가 <span class="nw">300초</span>를 넘거나 본문이 1바이트라도 바뀌면 401이다. 세 구현이 이 모든 경계에서 같은 바이트를 냈다.</p>
+<h2 id="콜드-스타트-22341ms가-262ms가-됐다"><span class="num">03</span>콜드 스타트 <span class="nw">223.41ms</span>가 <span class="nw">2.62ms</span>가 됐다</h2>
+<p>오늘(<span class="nw">12월 29일</span> <span class="nw">08:41</span> KST) 같은 벤치마크를 다시 돌렸다. 워크로드는 <span class="nw">10개</span> 요청을 순환하고 요청마다 새 TCP 연결을 연다. 워밍업 <span class="nw">100건</span> 뒤 2,000건씩 <span class="nw">3회</span> 측정하고 중앙값을 쓴다. 콜드 스타트는 프로세스를 띄우고 첫 <code>/health</code> 200까지를 <span class="nw">5회</span> 잰 값이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>지표</th>
+<th style="text-align: right;">Python FastAPI</th>
+<th style="text-align: right;">Rust std</th>
+<th style="text-align: right;">배수</th>
+<th><span class="nw">12월 25일</span> 값과 배수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>콜드 스타트 중앙값</td>
+<td style="text-align: right;"><span class="nw">223.41 ms</span></td>
+<td style="text-align: right;"><span class="nw">2.62 ms</span></td>
+<td style="text-align: right;">85.3×</td>
+<td>212.27 → <span class="nw">2.62 ms</span> (81.0×)</td>
+</tr>
+<tr>
+<td>피크 RSS</td>
+<td style="text-align: right;"><span class="nw">50.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.83 MB</span></td>
+<td style="text-align: right;">60.8×</td>
+<td>49.9 → <span class="nw">0.94 MB</span> (53.0×)</td>
+</tr>
+<tr>
+<td>웜 처리량</td>
+<td style="text-align: right;">5,927.5 req/s</td>
+<td style="text-align: right;">10,272.9 req/s</td>
+<td style="text-align: right;">1.73×</td>
+<td>6,041.7 → 8,218.7 req/s (1.36×)</td>
+</tr>
+<tr>
+<td>p50</td>
+<td style="text-align: right;"><span class="nw">0.159 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.090 ms</span></td>
+<td style="text-align: right;">1.77×</td>
+<td>0.156 → <span class="nw">0.114 ms</span> (1.37×)</td>
+</tr>
+<tr>
+<td>p95</td>
+<td style="text-align: right;"><span class="nw">0.220 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.142 ms</span></td>
+<td style="text-align: right;">1.55×</td>
+<td>0.218 → <span class="nw">0.192 ms</span> (1.14×)</td>
+</tr>
+<tr>
+<td>p99</td>
+<td style="text-align: right;"><span class="nw">0.286 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.203 ms</span></td>
+<td style="text-align: right;">1.41×</td>
+<td>0.280 → <span class="nw">0.256 ms</span> (1.09×)</td>
+</tr>
+<tr>
+<td>최대</td>
+<td style="text-align: right;"><span class="nw">0.492 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.455 ms</span></td>
+<td style="text-align: right;">1.08×</td>
+<td>0.726 → <span class="nw">0.617 ms</span> (1.18×)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>콜드 스타트 표본은 Python이 745.42, 223.41, 218.02, 224.82, 221.50ms였고 Rust가 3.17, 2.63, 2.58, 2.60, 2.62ms였다. <span class="nw">12월 25일</span> Python의 첫 표본이 1,235.34ms였던 것처럼 첫 한 번은 페이지 캐시가 식어 크게 나온다. 중앙값으로 비교한다. 피크 RSS는 <code>/proc/&lt;pid&gt;/status</code>의 <code>VmHWM</code>을 읽었다. 세 회차 값은 Python 51,676·51,852·<span class="nw">51,768KB</span>, Rust 980·848·852KB였다.</p>
+<h2 id="웜-처리량은-136배와-173배-사이에서-흔들렸다"><span class="num">04</span>웜 처리량은 <span class="nw">1.36배</span>와 <span class="nw">1.73배</span> 사이에서 흔들렸다</h2>
+<p>같은 코드로 이틀 연속 재니 웜 처리량 배수가 <span class="nw">1.36배</span>와 <span class="nw">1.73배</span>로 벌어졌다. Rust의 세 회차 값이 <span class="nw">12월 25일</span> 8,070.2·8,384.9·8,218.7 req/s였다가 오늘 9,190.1·10,345.8·10,272.9 req/s로 올라갔다. Python은 5,754.7·6,041.7·6,091.3에서 5,927.5·5,904.8·6,091.1로 거의 그대로였다.</p>
+<p>왜 웜 차이가 작은지는 워크로드를 보면 나온다. 요청당 JSON이 수백 바이트이고 HMAC-SHA256은 Python <code>hmac</code>도 OpenSSL(C)이라 연결 수립과 syscall, 파싱 오버헤드가 시간을 지배한다. 이 컨테이너에서 잰 TCP connect+close 바닥값은 p50 <span class="nw">0.020ms</span>·p95 0.030ms다. Python/uvicorn은 단일 이벤트 루프로 비동기 처리한다. Rust 서버는 연결마다 스레드를 만든다. 표본이 3회라서 p95와 p99는 최댓값에 가깝다. 더 큰 본문과 동시 연결, CPU가 무거운 작업에서의 순위는 측정하지 않았다.</p>
+<p>차이가 커지는 곳은 콜드 스타트와 메모리다. 서버리스나 CLI처럼 프로세스를 자주 띄우는 자리에서는 <span class="nw">223ms</span>와 <span class="nw">2.62ms</span>의 차이가 누적된다. 상주 서버 한 대에서 초당 요청 수만 보면 <span class="nw">1.4~1.7배</span> 차이로 좁혀진다.</p>
+<h2 id="rust는-외부-crate-없이-sha-256과-json-파서를-직접-썼다"><span class="num">05</span>Rust는 외부 crate 없이 SHA-256과 JSON 파서를 직접 썼다</h2>
+<p>Rust 구현은 std만 쓴다. 외부 crate가 0개라 SHA-256/HMAC(RFC 4231 벡터로 검증), base64, JSON 파서와 직렬화, HTTP/1.1 파서, 스레드 서버, epoch↔ISO 날짜 변환까지 직접 들어 있다. <code>unsafe</code>는 한 줄도 없다. 이 컨테이너에 gcc·cc·clang 같은 C 링커가 없어서 musl 정적 타깃에 rustc 번들 <code>rust-lld</code>와 <code>link-self-contained=yes</code>로 우회했다. 클린 릴리스 빌드는 <span class="nw">4.64초</span>, 바이너리는 <span class="nw">620,968바이트</span>(<span class="nw">606.4KB</span>, static-pie, stripped)다.</p>
+<p>Python 쪽은 앱 <span class="nw">836줄</span>에 런타임 의존성 <span class="nw">14개</span> 패키지가 붙는다. 오늘 벤치 스크립트가 집계한 의존성 크기는 <span class="nw">14.4MB</span>이고 <span class="nw">12월 25일</span> 리포트의 값은 15.8MB였다(CPython 런타임은 별도). 기능은 같지만 배포물의 모양이 다르다. 하나는 인터프리터와 패키지 묶음이고 다른 하나는 <span class="nw">606KB</span> 정적 바이너리 하나다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="도해: Rattle 컴파일 파이프라인. main.rt 225줄을 interface 0.09초, bodies 0.02초, object dev 0.14초, link 0.07초로 컴파일해 합계 0.32초, 바이너리 129,832바이트를 얻었다. 실행은 0.0003초, RSS 12.0MB, 불변식 35건 통과다. 계약 증명 rattle contracts는 AnTT 세션 term 아레나 커밋에서 OOM으로 죽었다(exit -6, 4.3초, RSS 269MB). verdict는 core.theorem 881MB, std.theorem 864MB를 읽어야 해 512MiB 파일 한도를 넘고, 업스트림 요구는 컴파일러 16GiB RAM이다. 따라서 정형 검증 통과는 아니다.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Rattle은 불변식까지 컴파일했고 계약 증명에서 멈췄다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">anthropics/rattle 3237c14 프리빌드 · main.rt 225줄 · dev(unproved) 빌드 · 컨테이너 RLIMIT_DATA 2 GiB · RAM 3.9 GiB · 스왑 0</text>
+
+  <text x="24" y="82" font-size="12" font-weight="700" fill="#0f766e">① 컴파일·실행 — 통과</text>
+  <rect x="16" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="114" font-size="11.5" font-weight="700" fill="#0f172a">interface</text>
+  <text x="28" y="132" font-size="11" fill="#334155">0.09 s · 21.1 MB</text>
+  <text x="28" y="146" font-size="10" fill="#64748b">rti + rtc</text>
+
+  <rect x="178" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="190" y="114" font-size="11.5" font-weight="700" fill="#0f172a">bodies</text>
+  <text x="190" y="132" font-size="11" fill="#334155">0.02 s · 22.7 MB</text>
+  <text x="190" y="146" font-size="10" fill="#64748b">rtb + rtg</text>
+
+  <rect x="340" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="352" y="114" font-size="11.5" font-weight="700" fill="#0f172a">object (dev)</text>
+  <text x="352" y="132" font-size="11" fill="#334155">0.14 s · 14.0 MB</text>
+  <text x="352" y="146" font-size="10" fill="#64748b">.rts</text>
+
+  <rect x="502" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="514" y="114" font-size="11.5" font-weight="700" fill="#0f172a">link --unproved</text>
+  <text x="514" y="132" font-size="11" fill="#334155">0.07 s · 11.8 MB</text>
+  <text x="514" y="146" font-size="10" fill="#64748b">합계 0.32 s</text>
+
+  <rect x="670" y="92" width="214" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="682" y="112" font-size="11.5" font-weight="700" fill="#0f766e">shipfast_rattle 129,832 B</text>
+  <text x="682" y="130" font-size="11" fill="#0f172a">실행 0.0003 s · RSS 12.0 MB</text>
+  <text x="682" y="146" font-size="11" fill="#0f766e">35 checks, 0 failures</text>
+
+  <text x="24" y="194" font-size="12" font-weight="700" fill="#b45309">② 계약 증명 — 차단</text>
+  <rect x="16" y="204" width="420" height="110" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="30" y="226" font-size="12" font-weight="700" fill="#b45309">rattle contracts · AnTT 증명</text>
+  <text x="30" y="246" font-size="11" fill="#0f172a">세션 term 아레나 커밋에서 Out of memory (os error 12)</text>
+  <text x="30" y="264" font-size="11" fill="#0f172a">exit −6 · 4.3 s · RSS 269 MB · 27 GiB 주소공간 요구</text>
+  <text x="30" y="283" font-size="11" fill="#334155">RLIMIT_DATA 2 GiB · RLIMIT_FSIZE 512 MiB · CPU 300 s</text>
+  <text x="30" y="301" font-size="10.5" fill="#64748b">verdict: core.theorem 881 MB · std.theorem 864 MB &gt; 512 MiB</text>
+
+  <rect x="456" y="204" width="428" height="110" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="470" y="226" font-size="12" font-weight="700" fill="#0f172a">이 컨테이너에서 불가능한 것</text>
+  <text x="470" y="246" font-size="11" fill="#334155">계약 requires/ensures 초안은 미검증 상태로 보관</text>
+  <text x="470" y="264" font-size="11" fill="#334155">업스트림 요구: 컴파일러 16 GiB · 부트스트랩 32 GiB·12코어·4~6 h</text>
+  <text x="470" y="283" font-size="11" fill="#334155">공식 Bazel 경로는 gcc 없음으로 실패(Cannot find gcc or CC)</text>
+  <text x="470" y="301" font-size="10.5" fill="#64748b">같은 커밋 프리빌드 rattle로 Bazel 스텝을 CLI로 재현</text>
+
+  <rect x="16" y="332" width="868" height="52" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="354" font-size="11.5" fill="#0f172a">결과: 증명 없는 dev 빌드에서 불변식 35건 통과까지 · 정형 검증 통과는 아님 · 16 GiB 이상 환경에서 contracts를 이어서 실행</text>
+  <text x="30" y="374" font-size="10.5" fill="#64748b">출처: shipfast-rattle/feasibility/05_compile_and_run.log · 06_proof_attempt.log · 06_contracts_attempt.log (2026-12-25) · 오늘은 바이너리 실행만 재확인</text>
+  <defs>
+    <marker id="arr1229b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. Rattle 빌드 4단계와 막힌 증명 단계. <span class="nw">0.32초</span> 컴파일과 <span class="nw">35건</span> 검사는 통과했다. 기계 증명은 메모리 한도에서 멈췄다.</figcaption></figure>
+
+<div class="code"><div class="code__bar"><span class="fname">deliverables/shipfast-3way-benchmark/shipfast-rattle/rattle_crate/src/main.rt · evaluate_gate</span><span class="lang">rust</span><button type="button" class="code__copy">복사</button></div><pre><code>fn evaluate_gate(balance: i64, monthly_spent: i64, monthly_cap: i64) -&gt; Gate {
+    if balance &lt; 1 {
+        return Gate::InsufficientCredits;
+    }
+    if monthly_cap &gt; 0 &amp;&amp; monthly_spent &gt;= monthly_cap {
+        return Gate::MonthlyCapReached;
+    }
+    Gate::Allow
+}
+
+fn spend_balance(balance: i64, amount: i64) -&gt; Option&lt;i64&gt; {
+    if balance &lt; amount { None } else { Some(balance - amount) }
+}
+</code></pre></div>
+<h2 id="rattle은-불변식-35건을-통과하고-증명-단계에서-멈췄다"><span class="num">06</span>Rattle은 불변식 <span class="nw">35건</span>을 통과하고 증명 단계에서 멈췄다</h2>
+<p>Rattle은 Anthropic이 <span class="nw">12월 17일</span> 공개한 에이전트용 언어다. Rust 문법에 <code>requires</code>/<code>ensures</code> 계약을 붙이고 AnTT 증명기로 기계 검증한다. 이번 비교에서는 같은 커밋(<code>3237c14</code>)의 재현 가능한 프리빌드 rattle로 <code>main.rt</code> <span class="nw">225줄</span>을 실제로 컴파일해 실행했다. interface <span class="nw">0.09초</span>, bodies <span class="nw">0.02초</span>, object(dev) <span class="nw">0.14초</span>, link <span class="nw">0.07초</span>로 합 0.32초였다. 바이너리는 <span class="nw">129,832바이트</span>이다. 실행은 <span class="nw">0.0003초</span>에 피크 RSS 12.0MB였다. <span class="nw">35건</span> 검사에 실패는 <span class="nw">0건</span>이다.</p>
+<p>문제는 그 다음이다. 계약 증명(<code>rattle contracts</code>)은 AnTT가 세션 term 아레나를 커밋하다가 <code>Out of memory (os error 12)</code>로 죽었다(exit −6, <span class="nw">4.3초</span>, RSS <span class="nw">269MB</span>). 컨테이너 한도는 <code>RLIMIT_DATA</code> 2GiB, <code>RLIMIT_FSIZE</code> 512MiB, RAM 3.9GiB, 스왑 0이다. <code>verdict</code>가 읽어야 하는 <code>core.theorem</code>은 <span class="nw">881MB</span>, <code>std.theorem</code>은 864MB라 512MiB 파일 한도로는 만들 수도 없다. 업스트림 요구는 컴파일러 16GiB RAM, 부트스트랩 32GiB·12코어·<span class="nw">4~6시간</span>이다.</p>
+<p>그래서 이번 Rattle 결과는 &ldquo;증명 없는 dev 빌드에서 불변식 <span class="nw">35건</span> 통과&rdquo;까지이고 정형 검증 통과는 아니다. Rattle 구현은 HTTP 서버를 이식한 것이 아닌 <span class="nw">12개</span> 불변식 함수라서 <span class="nw">42개</span> 시나리오 이식도 아니다. 계약 초안(<code>requires</code>/<code>ensures</code>)은 <code>draft_uncompiled/</code>에 미검증 상태로 남아 있다.</p>
+<h2 id="다시-쓸-때-지켜야-할-것은-속도보다-승인-게이트의-응답이다"><span class="num">07</span>다시 쓸 때 지켜야 할 것은 속도보다 승인 게이트의 응답이다</h2>
+<p>세 언어 비교에서 배포 여부를 가를 숫자는 속도표가 아니라 파리티 42/42다. 이 백엔드는 크레딧 차감(<code>/credits/consume</code>)과 웹훅 지급(<code>/webhooks/polar</code>)처럼 승인 게이트가 걸린 부작용(Approval-gated side effects)을 다룬다. 잔액이 없으면 402, 월 한도를 넘으면 402, 서명이 틀리면 401, 중복 이벤트면 변화 없음이다. 다시 쓴 코드가 이 게이트 하나를 잘못 옮기면 사용자는 공짜로 크레딧을 받거나 결제하고도 못 받는다.</p>
+<p>그래서 재작성 전에 <span class="nw">42개</span> 기대값을 고정해 두었다. 새 구현이 같은 상태코드와 같은 본문을 내는지 바이트로 채점했다. 기대와 다른 응답은 <span class="nw">0건</span>이다. 평가(Evals &amp; FP/FN)라는 키워드로 보면 <span class="nw">42개</span> 시나리오는 거대한 평가 세트가 아니라 최소한의 회귀 평가다. 정상·오류·경계를 골고루 덮지만 전수 증명은 아니다. 속도가 <span class="nw">85배</span> 빨라져도 이 <span class="nw">42건</span> 중 하나가 어긋나면 배포하면 안 된다.</p>
+<h2 id="확인한-값과-다시-돌리지-않은-값"><span class="num">08</span>확인한 값과 다시 돌리지 않은 값</h2>
+<p>오늘(<span class="nw">12월 29일</span> <span class="nw">08:41</span>~<span class="nw">08:44</span> KST) 직접 돌린 것은 <code>pytest</code> <span class="nw">24건</span>, <code>cargo test --release</code> <span class="nw">15건</span>, 파리티 42/42, 벤치마크 재측정, <code>shipfast_rattle</code> 불변식 <span class="nw">35건</span>이다. 벤치마크를 다시 돌리면서 <span class="nw">12월 25일</span> <code>raw/bench_results.json</code>은 <code>raw/bench_results_20261225.json</code>으로 보존했다.</p>
+<p>다시 돌리지 않은 것은 Rattle 컴파일과 증명 시도다. <span class="nw">0.32초</span>·<span class="nw">129,832바이트</span>·AnTT OOM 값은 <span class="nw">12월 25일</span> 로그(<code>feasibility/05_compile_and_run.log</code>·<code>06_proof_attempt.log</code>)의 기록이다. 오늘 재현한 것은 이미 만들어 둔 바이너리의 실행까지다. 비교 범위는 <span class="nw">7개</span> 라우트의 백엔드 코어이고 Next.js 화면·Supabase Postgres/RLS·LLM 스트리밍·AES-256-GCM 저장 암호화는 세 구현 어디에도 없다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-29/shipfast-core-ko-1229.png" alt="터미널 캡처: 2026-12-29 08:41 KST에 직접 실행한 결과. pytest 24 passed in 0.36s. cargo test --release는 lib 10 passed, tests/api.rs 4 passed, doc 1 passed로 15 passed. bench/run_scenarios.py는 PARITY: 42/42 scenarios identical (ALL MATCH). bench/run_bench.py는 python 콜드 스타트 중앙값 223.41ms, 웜 5927 req/s, p50 0.159ms, p95 0.220ms, 피크 RSS 50.6MB, rust는 콜드 2.62ms, 웜 10273 req/s, p50 0.090ms, p95 0.142ms, 피크 RSS 0.8MB. shipfast_rattle은 invariants: 35 checks, 0 failures. 12월 25일 리포트 값 212.27→2.62ms, 49.9→0.94MB, 6,041.7→8,218.7 req/s도 함께 적혀 있다." width="820" height="467" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 2026-12-29 <span class="nw">08:41</span> KST에 직접 돌린 테스트·파리티·벤치마크와 Rattle 불변식 검사.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p><span class="nw">12월 29일</span> <span class="nw">08:41</span>~<span class="nw">08:44</span> KST에 <code>pytest</code> 24 passed(<span class="nw">0.36초</span>), <code>cargo test --release</code> 15 passed, <code>bench/run_scenarios.py</code> 42/42 identical, <code>bench/run_bench.py --requests 2000 --runs 3 --cold-runs 5</code> 재측정, <code>shipfast_rattle</code> 35 checks·0 failures를 직접 확인했다. <span class="nw">12월 25일</span> 리포트의 212.27→<span class="nw">2.62ms</span>(81.0×)·49.9→<span class="nw">0.94MB</span>(53.0×)·6,041.7→8,218.7 req/s(1.36×)와 Rattle 컴파일 <span class="nw">0.32초</span>는 같은 폴더 <code>COMPARISON_REPORT.md</code>와 <code>feasibility/</code> 로그의 기록이다.</p>
+</aside>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?: https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html</li>
+<li>지난 글 — Rust·Rattle로 다시 쓰면 정말 <span class="nw">25배</span> 빠른가 (NextSAST 세 언어 코어): https://changgi.archives.ai.kr/blog/posts/nextsast-three-way-core.html</li>
+<li>지난 글 — AI가 쓴 코드를 수학으로 증명하면 끝일까? (Rattle 정형 검증): https://changgi.archives.ai.kr/blog/posts/rattle-formal-verification.html</li>
+<li>Standard Webhooks — 서명 규격(webhook-id·webhook-timestamp·webhook-signature): https://www.standardwebhooks.com/</li>
+<li>Anthropic Rattle 저장소: https://github.com/anthropics/rattle</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#같은-지갑-규칙을-pythonrustrattle이-각각-들고-있다">같은 지갑 규칙을 Python·Rust·Rattle이 각각 들고 있다</a></li><li><a href="#42개-요청을-순서대로-보내고-상태코드와-본문을-바이트로-맞댔다">42개 요청을 순서대로 보내고 상태코드와 본문을 바이트로 맞댔다</a></li><li><a href="#콜드-스타트-22341ms가-262ms가-됐다">콜드 스타트 223.41ms가 2.62ms가 됐다</a></li><li><a href="#웜-처리량은-136배와-173배-사이에서-흔들렸다">웜 처리량은 1.36배와 1.73배 사이에서 흔들렸다</a></li><li><a href="#rust는-외부-crate-없이-sha-256과-json-파서를-직접-썼다">Rust는 외부 crate 없이 SHA-256과 JSON 파서를 직접 썼다</a></li><li><a href="#rattle은-불변식-35건을-통과하고-증명-단계에서-멈췄다">Rattle은 불변식 35건을 통과하고 증명 단계에서 멈췄다</a></li><li><a href="#다시-쓸-때-지켜야-할-것은-속도보다-승인-게이트의-응답이다">다시 쓸 때 지켜야 할 것은 속도보다 승인 게이트의 응답이다</a></li><li><a href="#확인한-값과-다시-돌리지-않은-값">확인한 값과 다시 돌리지 않은 값</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html&text=같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/dramafast-finale-paywall-gate.html"><span>이전 글</span><b>4화 최종화 잠금 사이트에서 사용자가 코인을 스스로 만들 수 없는 이유는?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

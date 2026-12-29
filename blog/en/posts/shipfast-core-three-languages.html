@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster? — Records & Reasoning</title>
+<meta name="description" content="I rebuilt the ShipFast AI backend core, 7 routes and the same wallet, webhook and BYOK rules, in Python FastAPI, std-only Rust and Rattle. All 42 shared requests returned identical status codes and body bytes. In a December 29 rerun, cold start fell from 223.41 ms to 2.62 ms (85.3×), peak RSS from 50.6 MB to 0.83 MB (60.8×), and warm throughput rose from 5,927.5 to 10,272.9 req/s (1.73×). Rattle passed 35 invariant checks; the contract proof stopped at a 2 GiB memory limit.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?">
+<meta property="og:description" content="I rebuilt the ShipFast AI backend core, 7 routes and the same wallet, webhook and BYOK rules, in Python FastAPI, std-only Rust and Rattle. All 42 shared requests returned identical status codes and body bytes. In a December 29 rerun, cold start fell from 223.41 ms to 2.62 ms (85.3×), peak RSS from 50.6 MB to 0.83 MB (60.8×), and warm throughput rose from 5,927.5 to 10,272.9 req/s (1.73×). Rattle passed 35 invariant checks; the contract proof stopped at a 2 GiB memory limit.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/shipfast-core-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?">
+<meta name="twitter:description" content="I rebuilt the ShipFast AI backend core, 7 routes and the same wallet, webhook and BYOK rules, in Python FastAPI, std-only Rust and Rattle. All 42 shared requests returned identical status codes and body bytes. In a December 29 rerun, cold start fell from 223.41 ms to 2.62 ms (85.3×), peak RSS from 50.6 MB to 0.83 MB (60.8×), and warm throughput rose from 5,927.5 to 10,272.9 req/s (1.73×). Rattle passed 35 invariant checks; the contract proof stopped at a 2 GiB memory limit.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/shipfast-core-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?", "description": "I rebuilt the ShipFast AI backend core, 7 routes and the same wallet, webhook and BYOK rules, in Python FastAPI, std-only Rust and Rattle. All 42 shared requests returned identical status codes and body bytes. In a December 29 rerun, cold start fell from 223.41 ms to 2.62 ms (85.3×), peak RSS from 50.6 MB to 0.83 MB (60.8×), and warm throughput rose from 5,927.5 to 10,272.9 req/s (1.73×). Rattle passed 35 invariant checks; the contract proof stopped at a 2 GiB memory limit.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html", "image": "https://changgi.archives.ai.kr/blog/og/shipfast-core-en.png", "keywords": "Rust, Rattle, FastAPI, Benchmark, Evals", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/shipfast-core-three-languages.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?</h1>
+      <p class="article__dek">Three implementations of one contract leave the language as the only variable. Cold start and memory differ by two orders of magnitude. A warm loopback workload that opens a new connection per request separates them far less. Both measurement days are shown.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 29, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Rust</span><span class="tagline">Rattle</span><span class="tagline">FastAPI</span><span class="tagline">Benchmark</span><span class="tagline">Evals</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">If you rewrite the same backend contract in Python, Rust and Rattle, how much do cold start and memory change?</p>
+      <p class="brief__ans">All 42 requests matched byte for byte. In the Dec 29 rerun cold start went from <span class="nw">223.41 ms</span> to <span class="nw">2.62 ms</span> (85.3×), peak RSS from <span class="nw">50.6 MB</span> to <span class="nw">0.83 MB</span> (60.8×), and warm throughput rose 1.73×.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers rewriting a backend in another language</li><li>Serverless engineers measuring cold start and memory limits</li><li>Teams checking agent-written code with contract regression tests</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#three-implementations-carry-the-same-wallet-rules"><span class="n">01</span><span>Three implementations carry the same wallet rules</span></a></li><li><a href="#42-requests-sent-in-order-compared-down-to-the-byte"><span class="n">02</span><span>42 requests, sent in order, compared down to the byte</span></a></li><li><a href="#cold-start-went-from-22341-ms-to-262-ms"><span class="n">03</span><span>Cold start went from <span class="nw">223.41 ms</span> to <span class="nw">2.62 ms</span></span></a></li><li><a href="#warm-throughput-swung-between-136-and-173"><span class="n">04</span><span>Warm throughput swung between 1.36× and 1.73×</span></a></li><li><a href="#rust-wrote-its-own-sha-256-and-json-parser-with-no-crates"><span class="n">05</span><span>Rust wrote its own SHA-256 and JSON parser with no crates</span></a></li><li><a href="#rattle-passed-35-invariant-checks-and-stopped-at-the-proof-step"><span class="n">06</span><span>Rattle passed 35 invariant checks and stopped at the proof step</span></a></li><li><a href="#what-a-rewrite-has-to-keep-is-the-answer-from-a-gated-side-effect-not-the-speed"><span class="n">07</span><span>What a rewrite has to keep is the answer from a gated side effect, not the speed</span></a></li><li><a href="#what-was-rerun-today-and-what-was-not"><span class="n">08</span><span>What was rerun today and what was not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 42 scenarios, byte for byte</li><li>L2 — cold start, RSS, throughput</li><li>L3 — Rattle invariants vs proof</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 25 and 29 I ran the same ShipFast AI backend core in three languages. The original app is a Next.js and Supabase SaaS. I took only its domain rules and HTTP contract and rebuilt them in Python (FastAPI), Rust (std only) and Rattle, a Rust dialect from Anthropic. All 42 shared requests came back with identical status codes and response body bytes. Cold start went from <span class="nw">223.41 ms</span> to <span class="nw">2.62 ms</span> and peak RSS from <span class="nw">50.6 MB</span> to <span class="nw">0.83 MB</span>.</p>
+<p>Warm throughput, however, moved only 1.73×. A day earlier, on December 25, it moved 1.36×. This post lays out what the three implementations keep identical, how much faster the Rust side gets, and where Rattle stopped, using the measured numbers as they are.</p>
+<h2 id="three-implementations-carry-the-same-wallet-rules"><span class="num">01</span>Three implementations carry the same wallet rules</h2>
+<p>The money path of ShipFast AI comes from three source files. There are three plans at $49, $99 and $199 that grant 500, 1,000 and 2,500 credits. The Polar webhook checks a Standard Webhooks HMAC-SHA256 signature inside a ±300 s clock window. Credits convert 1,000 tokens into 1 credit with a minimum of 1, and a request is rejected once the monthly cap of 100 is reached. A BYOK key is returned masked only; the plaintext never appears in a response.</p>
+<p>Those rules became 7 HTTP routes: <code>GET /health</code>, <code>GET /pricing</code>, <code>GET /credits/balance</code>, <code>POST /credits/consume</code>, <code>POST /webhooks/polar</code>, <code>POST /byok/validate</code> and <code>GET /auth/session</code>. Unknown routes answer 404 and wrong methods 405, both in the envelope <code>{"error":{"code","message"}}</code>. The clock is pinned to <code>SHIPFAST_FIXED_NOW=1798156800</code> (2026-12-25T<span class="nw">00:00:00</span>Z). Six seeded users and 42 webhook, auth and boundary scenarios live in shared files.</p>
+<p>Here is the size of each implementation. Python is 836 app lines plus 390 test lines, with 24 <code>pytest</code> cases passing in 0.36 s when rerun today. Rust is 2,480 source lines plus 333 test lines, with 0 external crates and 0 <code>unsafe</code> lines; <code>cargo test --release</code> passed 15 cases today. Rattle is a 225-line <code>main.rt</code> holding 12 invariant functions and 35 self-checks, and the binary built with a prebuilt rattle compiler printed <code>35 checks, 0 failures</code> today.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 440" role="img" aria-label="Diagram: the ShipFast AI backend core built as three implementations in Python FastAPI, std-only Rust and Rattle, with the same 42 requests compared by status code and response body bytes. Python has 836 app lines and 24 pytest cases; Rust has 2,480 lines, 0 unsafe lines and 15 cargo tests; Rattle has a 225-line main.rt with 12 invariant functions and 35 checks. All 42 requests matched. The December 29 benchmark measured 85.3× cold start, 60.8× lower peak RSS and 1.73× warm throughput.">
+  <rect x="0" y="0" width="900" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">One contract, 7 routes, three builds — graded on 42 requests, byte for byte</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">ShipFast AI backend core · 2026-12-25 / 12-29 · 42 shared scenarios · fixed clock 2026-12-25T00:00:00Z</text>
+
+  <rect x="16" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="94" font-size="12.5" font-weight="700" fill="#0f766e">1 · Python FastAPI</text>
+  <text x="30" y="114" font-size="11" fill="#0f172a">836 app lines · 390 test lines</text>
+  <text x="30" y="133" font-size="11" fill="#0f172a">pytest 24 passed · 0.36 s</text>
+  <text x="30" y="152" font-size="11" fill="#0f172a">cold 223.41 ms · RSS 50.6 MB</text>
+  <text x="30" y="168" font-size="10.5" fill="#64748b">14 runtime packages</text>
+
+  <rect x="315" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="329" y="94" font-size="12.5" font-weight="700" fill="#0f766e">2 · Rust, std only</text>
+  <text x="329" y="114" font-size="11" fill="#0f172a">2,480 lines · 0 crates · 0 unsafe</text>
+  <text x="329" y="133" font-size="11" fill="#0f172a">cargo test 15 passed</text>
+  <text x="329" y="152" font-size="11" fill="#0f172a">cold 2.62 ms · RSS 0.83 MB</text>
+  <text x="329" y="168" font-size="10.5" fill="#64748b">binary 620,968 B · build 4.64 s</text>
+
+  <rect x="614" y="72" width="270" height="104" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="628" y="94" font-size="12.5" font-weight="700" fill="#b45309">3 · Rattle, Rust dialect</text>
+  <text x="628" y="114" font-size="11" fill="#0f172a">main.rt 225 lines · 12 invariants</text>
+  <text x="628" y="133" font-size="11" fill="#0f172a">35 checks, 0 failures</text>
+  <text x="628" y="152" font-size="11" fill="#0f172a">compile 0.32 s · 129,832 B</text>
+  <text x="628" y="168" font-size="10.5" fill="#b45309">contract proof blocked by a 2 GiB limit</text>
+
+  <line x1="151" y1="176" x2="151" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-a)"/>
+  <line x1="450" y1="176" x2="450" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-a)"/>
+  <line x1="749" y1="176" x2="749" y2="206" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-a)"/>
+
+  <rect x="110" y="208" width="680" height="76" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="124" y="232" font-size="12.5" font-weight="700" fill="#0f172a">Same 42 requests → status code + response body bytes, compared exactly</text>
+  <text x="124" y="252" font-size="11" fill="#334155">health/pricing 2 · session 4 · credits 10 · Polar webhook 15 · BYOK 5 · routing 2 · final balances 4</text>
+  <text x="124" y="271" font-size="10.5" fill="#64748b">bench/run_scenarios.py · JSON serialized with the same key order · rerun 2026-12-29</text>
+
+  <line x1="300" y1="284" x2="300" y2="310" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-a)"/>
+  <line x1="600" y1="284" x2="600" y2="310" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1229en-a)"/>
+
+  <rect x="110" y="312" width="360" height="70" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="124" y="336" font-size="12.5" font-weight="700" fill="#0f766e">Parity 42/42 identical (ALL MATCH)</text>
+  <text x="124" y="356" font-size="11" fill="#0f172a">0 responses differ · 401/402/404/405 envelopes included</text>
+  <text x="124" y="373" font-size="10.5" fill="#64748b">Duplicate webhook → duplicate_event · same order → granted:false</text>
+
+  <rect x="490" y="312" width="300" height="70" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="504" y="336" font-size="12.5" font-weight="700" fill="#0f172a">Benchmark rerun · 2026-12-29</text>
+  <text x="504" y="356" font-size="11" fill="#0f172a">cold 85.3× · RSS 60.8× · warm 1.73×</text>
+  <text x="504" y="373" font-size="10.5" fill="#64748b">2,000 requests × 3 runs · new connection each · median</text>
+
+  <rect x="16" y="398" width="868" height="30" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="418" font-size="10.5" fill="#64748b">Source: deliverables/shipfast-3way-benchmark/COMPARISON_REPORT.md · raw/bench_results.json (2026-12-29 08:41 KST; Dec 25 raw kept as raw/bench_results_20261225.json)</text>
+  <defs>
+    <marker id="arr1229en-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Three implementations and the 42-scenario harness. Matching the contract comes first; speed is the second question.</figcaption></figure>
+
+<h2 id="42-requests-sent-in-order-compared-down-to-the-byte"><span class="num">02</span>42 requests, sent in order, compared down to the byte</h2>
+<p>The parity harness sends the same request bytes to the Python server and the Rust server in sequence and compares the status code and the full response body string. JSON is serialized with the same key order on both sides: Python uses <code>json.dumps(ensure_ascii=False, separators=(",",":"))</code> and Rust uses a hand-written JSON writer. Today&rsquo;s rerun printed <code>PARITY: 42/42 scenarios identical (ALL MATCH)</code> and exited cleanly.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Count</th>
+<th>Example scenario</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health, pricing</td>
+<td style="text-align: right;">2</td>
+<td><code>/health</code> with the fixed clock · <code>/pricing</code></td>
+<td>200 matched</td>
+</tr>
+<tr>
+<td>Session</td>
+<td style="text-align: right;">4</td>
+<td>No header 401 · one-character signature edit 401 <code>invalid_session</code> · expired 401 <code>session_expired</code></td>
+<td>matched</td>
+</tr>
+<tr>
+<td>Credits</td>
+<td style="text-align: right;">10</td>
+<td>1,500 tokens → 2 credits (1500 → 1498) · same ref retry <code>charged:false,duplicate:true</code> · zero balance → 402 · monthly cap → 402 <code>monthly_cap_reached</code></td>
+<td>matched</td>
+</tr>
+<tr>
+<td>Polar webhook</td>
+<td style="text-align: right;">15</td>
+<td><code>order.paid</code> EARLY → +500 · same webhook-id replay <code>duplicate_event</code> · new id, same order → <code>granted:false</code> · bad signature 401 · 301 s late 401 · 1-byte body edit 401</td>
+<td>matched</td>
+</tr>
+<tr>
+<td>BYOK</td>
+<td style="text-align: right;">5</td>
+<td>Valid key → <code>••••••••1234</code> (plaintext hidden) · short key 400 · inner space 400</td>
+<td>matched</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td style="text-align: right;">2</td>
+<td>404 <code>not_found</code> · <code>DELETE /pricing</code> 405 <code>method_not_allowed</code></td>
+<td>matched</td>
+</tr>
+<tr>
+<td>Final balances</td>
+<td style="text-align: right;">4</td>
+<td>user_rich 1,998 (1500−2+500) · user_poor 2,501 (1+2,500) · user_zero 1,000 · user_by_email 1,000</td>
+<td>matched</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The webhook rows carry the most weight. One valid payment grants 500 credits, and the same event delivered again changes nothing. A fresh event id for the same order ref still returns <code>granted:false</code> with &ldquo;Ledger ref already existed&rdquo;. If signature verification fails, the timestamp is more than 300 s off, or a single byte of the body changes, the answer is 401. All three implementations produced the same bytes at every one of those boundaries.</p>
+<h2 id="cold-start-went-from-22341-ms-to-262-ms"><span class="num">03</span>Cold start went from <span class="nw">223.41 ms</span> to <span class="nw">2.62 ms</span></h2>
+<p>Today, December 29 at <span class="nw">08:41</span> KST, I reran the same benchmark. The workload cycles through 10 requests and opens a new TCP connection for each one. After 100 warm-up requests it runs 2,000 requests three times and takes the median. Cold start is five runs from process spawn to the first <code>/health</code> 200.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Python FastAPI</th>
+<th style="text-align: right;">Rust std</th>
+<th style="text-align: right;">Ratio</th>
+<th>Dec 25 values and ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cold start median</td>
+<td style="text-align: right;"><span class="nw">223.41 ms</span></td>
+<td style="text-align: right;"><span class="nw">2.62 ms</span></td>
+<td style="text-align: right;">85.3×</td>
+<td>212.27 → <span class="nw">2.62 ms</span> (81.0×)</td>
+</tr>
+<tr>
+<td>Peak RSS</td>
+<td style="text-align: right;"><span class="nw">50.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">0.83 MB</span></td>
+<td style="text-align: right;">60.8×</td>
+<td>49.9 → <span class="nw">0.94 MB</span> (53.0×)</td>
+</tr>
+<tr>
+<td>Warm throughput</td>
+<td style="text-align: right;">5,927.5 req/s</td>
+<td style="text-align: right;">10,272.9 req/s</td>
+<td style="text-align: right;">1.73×</td>
+<td>6,041.7 → 8,218.7 req/s (1.36×)</td>
+</tr>
+<tr>
+<td>p50</td>
+<td style="text-align: right;"><span class="nw">0.159 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.090 ms</span></td>
+<td style="text-align: right;">1.77×</td>
+<td>0.156 → <span class="nw">0.114 ms</span> (1.37×)</td>
+</tr>
+<tr>
+<td>p95</td>
+<td style="text-align: right;"><span class="nw">0.220 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.142 ms</span></td>
+<td style="text-align: right;">1.55×</td>
+<td>0.218 → <span class="nw">0.192 ms</span> (1.14×)</td>
+</tr>
+<tr>
+<td>p99</td>
+<td style="text-align: right;"><span class="nw">0.286 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.203 ms</span></td>
+<td style="text-align: right;">1.41×</td>
+<td>0.280 → <span class="nw">0.256 ms</span> (1.09×)</td>
+</tr>
+<tr>
+<td>Max</td>
+<td style="text-align: right;"><span class="nw">0.492 ms</span></td>
+<td style="text-align: right;"><span class="nw">0.455 ms</span></td>
+<td style="text-align: right;">1.08×</td>
+<td>0.726 → <span class="nw">0.617 ms</span> (1.18×)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The cold start samples for Python were 745.42, 223.41, 218.02, 224.82 and <span class="nw">221.50 ms</span>, and for Rust 3.17, 2.63, 2.58, 2.60 and <span class="nw">2.62 ms</span>. On December 25 the first Python sample was <span class="nw">1,235.34 ms</span>; the first run always lands high because the page cache is cold. The comparison uses the median. Peak RSS is <code>VmHWM</code> from <code>/proc/&lt;pid&gt;/status</code>; the three runs measured 51,676, 51,852 and <span class="nw">51,768 KB</span> for Python and 980, 848 and <span class="nw">852 KB</span> for Rust.</p>
+<h2 id="warm-throughput-swung-between-136-and-173"><span class="num">04</span>Warm throughput swung between 1.36× and 1.73×</h2>
+<p>Running the same code on two consecutive days put the warm throughput ratio anywhere between 1.36× and 1.73×. Rust&rsquo;s three runs were 8,070.2, 8,384.9 and 8,218.7 req/s on December 25, then 9,190.1, 10,345.8 and 10,272.9 req/s today. Python stayed almost flat, from 5,754.7, 6,041.7 and 6,091.3 to 5,927.5, 5,904.8 and 6,091.1 req/s.</p>
+<p>The workload explains why the warm gap stays small. Each request carries a few hundred bytes of JSON, and HMAC-SHA256 in Python <code>hmac</code> also runs in OpenSSL, which is C. Connection setup, syscalls and parsing dominate the clock. The TCP connect-and-close floor I measured in this container is p50 <span class="nw">0.020 ms</span> and p95 <span class="nw">0.030 ms</span>. Python with uvicorn serves on a single event loop; the Rust server spawns a thread per connection. With only three runs, p95 and p99 sit close to the maximum. I did not measure larger bodies, concurrent connections or CPU-heavy work.</p>
+<p>Cold start and memory are where the gap widens. A process that starts often, as in serverless or a CLI, accumulates the distance between <span class="nw">223 ms</span> and <span class="nw">2.62 ms</span>. On one long-lived server, looking only at requests per second, the gap narrows to 1.4×–1.7×.</p>
+<h2 id="rust-wrote-its-own-sha-256-and-json-parser-with-no-crates"><span class="num">05</span>Rust wrote its own SHA-256 and JSON parser with no crates</h2>
+<p>The Rust implementation uses std only. With 0 external crates, SHA-256 and HMAC (checked against RFC 4231 vectors), base64, a JSON parser and writer, an HTTP/1.1 parser, a threaded server and epoch-to-ISO date conversion are all in the tree. There is not a single line of <code>unsafe</code>. The container has no C compiler such as gcc, cc or clang, so the build targets static musl with rustc&rsquo;s bundled <code>rust-lld</code> and <code>link-self-contained=yes</code>. A clean release build takes 4.64 s and produces a 620,968-byte binary (<span class="nw">606.4 KB</span>, static-pie, stripped).</p>
+<p>The Python side is 836 app lines plus 14 runtime packages. The benchmark script summed those packages at <span class="nw">14.4 MB</span> today, and the December 25 report recorded <span class="nw">15.8 MB</span>, with the CPython runtime on top. The features are the same, yet the shape of the deliverable differs: an interpreter with a package bundle on one side, a <span class="nw">606 KB</span> static binary on the other.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: the Rattle compile pipeline. A 225-line main.rt compiled through interface 0.09 s, bodies 0.02 s, object dev 0.14 s and link 0.07 s, for 0.32 s total and a 129,832-byte binary. Running it takes 0.0003 s at 12.0 MB RSS and passes 35 invariant checks. The contract proof step, rattle contracts, died in the AnTT session term arena with out-of-memory at exit minus 6, 4.3 s and 269 MB RSS. verdict needs core.theorem at 881 MB and std.theorem at 864 MB, beyond the 512 MiB file limit; upstream asks for 16 GiB RAM for the compiler. Formal verification is not passed.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Rattle compiled the invariants and stopped at the contract proof</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">anthropics/rattle 3237c14 prebuilt · main.rt 225 lines · dev (unproved) build · container RLIMIT_DATA 2 GiB · RAM 3.9 GiB · no swap</text>
+
+  <text x="24" y="82" font-size="12" font-weight="700" fill="#0f766e">1 · Compile and run — passed</text>
+  <rect x="16" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="114" font-size="11.5" font-weight="700" fill="#0f172a">interface</text>
+  <text x="28" y="132" font-size="11" fill="#334155">0.09 s · 21.1 MB</text>
+  <text x="28" y="146" font-size="10" fill="#64748b">rti + rtc</text>
+
+  <rect x="178" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="190" y="114" font-size="11.5" font-weight="700" fill="#0f172a">bodies</text>
+  <text x="190" y="132" font-size="11" fill="#334155">0.02 s · 22.7 MB</text>
+  <text x="190" y="146" font-size="10" fill="#64748b">rtb + rtg</text>
+
+  <rect x="340" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="352" y="114" font-size="11.5" font-weight="700" fill="#0f172a">object (dev)</text>
+  <text x="352" y="132" font-size="11" fill="#334155">0.14 s · 14.0 MB</text>
+  <text x="352" y="146" font-size="10" fill="#64748b">.rts</text>
+
+  <rect x="502" y="92" width="150" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="514" y="114" font-size="11.5" font-weight="700" fill="#0f172a">link --unproved</text>
+  <text x="514" y="132" font-size="11" fill="#334155">0.07 s · 11.8 MB</text>
+  <text x="514" y="146" font-size="10" fill="#64748b">total 0.32 s</text>
+
+  <rect x="670" y="92" width="214" height="62" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="682" y="112" font-size="11.5" font-weight="700" fill="#0f766e">shipfast_rattle 129,832 B</text>
+  <text x="682" y="130" font-size="11" fill="#0f172a">run 0.0003 s · RSS 12.0 MB</text>
+  <text x="682" y="146" font-size="11" fill="#0f766e">35 checks, 0 failures</text>
+
+  <text x="24" y="194" font-size="12" font-weight="700" fill="#b45309">2 · Contract proof — blocked</text>
+  <rect x="16" y="204" width="420" height="110" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="30" y="226" font-size="12" font-weight="700" fill="#b45309">rattle contracts · AnTT proof</text>
+  <text x="30" y="246" font-size="11" fill="#0f172a">Session term arena commit: Out of memory (os error 12)</text>
+  <text x="30" y="264" font-size="11" fill="#0f172a">exit −6 · 4.3 s · RSS 269 MB · 27 GiB address space requested</text>
+  <text x="30" y="283" font-size="11" fill="#334155">RLIMIT_DATA 2 GiB · RLIMIT_FSIZE 512 MiB · CPU 300 s</text>
+  <text x="30" y="301" font-size="10.5" fill="#64748b">verdict: core.theorem 881 MB · std.theorem 864 MB &gt; 512 MiB</text>
+
+  <rect x="456" y="204" width="428" height="110" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="470" y="226" font-size="12" font-weight="700" fill="#0f172a">Out of reach in this container</text>
+  <text x="470" y="246" font-size="11" fill="#334155">The requires/ensures draft stays unverified on disk</text>
+  <text x="470" y="264" font-size="11" fill="#334155">Upstream: compiler 16 GiB RAM · bootstrap 32 GiB, 12 cores, 4–6 h</text>
+  <text x="470" y="283" font-size="11" fill="#334155">Official Bazel path fails with no gcc: Cannot find gcc or CC</text>
+  <text x="470" y="301" font-size="10.5" fill="#64748b">The Bazel steps were replayed through the prebuilt rattle CLI</text>
+
+  <rect x="16" y="332" width="868" height="52" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="30" y="354" font-size="11.5" fill="#0f172a">Result: 35 invariant checks pass in an unproved dev build · formal verification is not passed · rerun contracts on a 16 GiB machine</text>
+  <text x="30" y="374" font-size="10.5" fill="#64748b">Source: shipfast-rattle/feasibility/05_compile_and_run.log · 06_proof_attempt.log · 06_contracts_attempt.log (2026-12-25); today only the binary was rerun</text>
+  <defs>
+    <marker id="arr1229en-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Rattle's four compile steps and the blocked proof. Compilation in 0.32 s and 35 checks pass; the machine-checked proof stops at the memory limit.</figcaption></figure>
+
+<div class="code"><div class="code__bar"><span class="fname">deliverables/shipfast-3way-benchmark/shipfast-rattle/rattle_crate/src/main.rt · evaluate_gate</span><span class="lang">rust</span><button type="button" class="code__copy">Copy</button></div><pre><code>fn evaluate_gate(balance: i64, monthly_spent: i64, monthly_cap: i64) -&gt; Gate {
+    if balance &lt; 1 {
+        return Gate::InsufficientCredits;
+    }
+    if monthly_cap &gt; 0 &amp;&amp; monthly_spent &gt;= monthly_cap {
+        return Gate::MonthlyCapReached;
+    }
+    Gate::Allow
+}
+
+fn spend_balance(balance: i64, amount: i64) -&gt; Option&lt;i64&gt; {
+    if balance &lt; amount { None } else { Some(balance - amount) }
+}
+</code></pre></div>
+<h2 id="rattle-passed-35-invariant-checks-and-stopped-at-the-proof-step"><span class="num">06</span>Rattle passed 35 invariant checks and stopped at the proof step</h2>
+<p>Rattle is an agent-oriented language Anthropic released on December 17. It pairs Rust syntax with <code>requires</code>/<code>ensures</code> contracts and checks them with the AnTT prover. For this comparison I compiled and ran the 225-line <code>main.rt</code> with a reproducible prebuilt rattle from the same commit (<code>3237c14</code>). The steps took 0.09 s for the interface, 0.02 s for bodies, 0.14 s for the dev object and 0.07 s for the link, 0.32 s in total. The binary is 129,832 bytes, runs in 0.0003 s at <span class="nw">12.0 MB</span> peak RSS and reports 0 failures across 35 checks.</p>
+<p>The trouble starts at the next step. <code>rattle contracts</code> died while AnTT committed its session term arena, with <code>Out of memory (os error 12)</code>, exit −6 after 4.3 s at <span class="nw">269 MB</span> RSS. The container limits are <code>RLIMIT_DATA</code> 2 GiB, <code>RLIMIT_FSIZE</code> 512 MiB, 3.9 GiB of RAM and no swap. <code>verdict</code> needs <code>core.theorem</code> at <span class="nw">881 MB</span> and <code>std.theorem</code> at <span class="nw">864 MB</span>, both beyond the 512 MiB file limit. Upstream asks for 16 GiB of RAM for the compiler and 32 GiB, 12 cores and 4 to 6 hours for the bootstrap.</p>
+<p>So the Rattle result reaches &ldquo;35 invariant checks pass in an unproved dev build&rdquo; and no further. Formal verification is not passed. The Rattle port is also not the HTTP server: it is 12 invariant functions, so porting the 42 scenarios was out of scope. The contract draft with <code>requires</code>/<code>ensures</code> sits in <code>draft_uncompiled/</code> without verification.</p>
+<h2 id="what-a-rewrite-has-to-keep-is-the-answer-from-a-gated-side-effect-not-the-speed"><span class="num">07</span>What a rewrite has to keep is the answer from a gated side effect, not the speed</h2>
+<p>For this three-language comparison, the number that decides whether to ship is parity at 42/42, not the speed table. The backend handles gated side effects: a credit deduction on <code>/credits/consume</code> and a grant on <code>/webhooks/polar</code>. No balance means 402, the monthly cap means 402, a bad signature means 401, a duplicate event means no change. One gate moved incorrectly in a rewrite lets a user take credits for free or pay without receiving them.</p>
+<p>So the 42 expectations were fixed before the rewrite and every new implementation was graded on producing the same status code and the same body bytes. Zero responses differed. In the Evals &amp; FP/FN vocabulary, 42 scenarios are a minimal regression suite rather than a large evaluation set. They cover valid, error and boundary paths but are not an exhaustive proof. If one of the 42 breaks, an 85× speedup still does not make the rewrite shippable.</p>
+<h2 id="what-was-rerun-today-and-what-was-not"><span class="num">08</span>What was rerun today and what was not</h2>
+<p>Today, December 29 between <span class="nw">08:41</span> and <span class="nw">08:44</span> KST, I ran <code>pytest</code> (24), <code>cargo test --release</code> (15), the parity harness (42/42), the benchmark rerun and the <code>shipfast_rattle</code> binary (35 checks). Before rerunning the benchmark I copied the December 25 <code>raw/bench_results.json</code> to <code>raw/bench_results_20261225.json</code> first.</p>
+<p>The Rattle compile and the proof attempt were not rerun. The 0.32 s compile, the 129,832-byte binary and the AnTT out-of-memory line come from the December 25 logs (<code>feasibility/05_compile_and_run.log</code> and <code>06_proof_attempt.log</code>). What I reproduced today stops at running the binary that was already built. The scope is the 7-route backend core; the Next.js UI, Supabase Postgres and RLS, LLM streaming and AES-256-GCM encryption at rest exist in none of the three implementations.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-29/shipfast-core-en-1229.png" alt="Terminal capture: results run on 2026-12-29 at 08:41 KST. pytest 24 passed in 0.36s. cargo test --release reported 10 passed in lib, 4 passed in tests/api.rs and 1 passed in doc, for 15 passed. bench/run_scenarios.py printed PARITY: 42/42 scenarios identical (ALL MATCH). bench/run_bench.py measured python cold start median 223.41ms, warm 5927 req/s, p50 0.159ms, p95 0.220ms, peak RSS 50.6MB; rust cold 2.62ms, warm 10273 req/s, p50 0.090ms, p95 0.142ms, peak RSS 0.8MB. shipfast_rattle printed invariants: 35 checks, 0 failures. The December 25 report line lists 212.27 to 2.62ms, 49.9 to 0.94MB and 6,041.7 to 8,218.7 req/s." width="820" height="486" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. Tests, parity, benchmark and the Rattle invariant check run on 2026-12-29 at <span class="nw">08:41</span> KST.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>On December 29 at <span class="nw">08:41</span>–<span class="nw">08:44</span> KST I confirmed <code>pytest</code> 24 passed (0.36 s), <code>cargo test --release</code> 15 passed, <code>bench/run_scenarios.py</code> 42/42 identical, a fresh <code>bench/run_bench.py --requests 2000 --runs 3 --cold-runs 5</code> run and <code>shipfast_rattle</code> 35 checks, 0 failures. The December 25 report figures (212.27 → <span class="nw">2.62 ms</span>, 81.0×; 49.9 → <span class="nw">0.94 MB</span>, 53.0×; 6,041.7 → 8,218.7 req/s, 1.36×) and the Rattle compile time of 0.32 s are the record in <code>COMPARISON_REPORT.md</code> and the <code>feasibility/</code> logs.</p>
+</aside>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html</li>
+<li>Earlier post — Is a Rust and Rattle Rewrite Really 25× Faster? (NextSAST three-language core): https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html</li>
+<li>Earlier post — If a Machine Proves the AI&rsquo;s Code, What Is Still Left to Trust? (Rattle formal verification): https://changgi.archives.ai.kr/blog/en/posts/rattle-formal-verification.html</li>
+<li>Standard Webhooks — signature specification (webhook-id, webhook-timestamp, webhook-signature): https://www.standardwebhooks.com/</li>
+<li>Anthropic Rattle repository: https://github.com/anthropics/rattle</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#three-implementations-carry-the-same-wallet-rules">Three implementations carry the same wallet rules</a></li><li><a href="#42-requests-sent-in-order-compared-down-to-the-byte">42 requests, sent in order, compared down to the byte</a></li><li><a href="#cold-start-went-from-22341-ms-to-262-ms">Cold start went from 223.41 ms to 2.62 ms</a></li><li><a href="#warm-throughput-swung-between-136-and-173">Warm throughput swung between 1.36× and 1.73×</a></li><li><a href="#rust-wrote-its-own-sha-256-and-json-parser-with-no-crates">Rust wrote its own SHA-256 and JSON parser with no crates</a></li><li><a href="#rattle-passed-35-invariant-checks-and-stopped-at-the-proof-step">Rattle passed 35 invariant checks and stopped at the proof step</a></li><li><a href="#what-a-rewrite-has-to-keep-is-the-answer-from-a-gated-side-effect-not-the-speed">What a rewrite has to keep is the answer from a gated side effect, not the speed</a></li><li><a href="#what-was-rerun-today-and-what-was-not">What was rerun today and what was not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html&text=If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/dramafast-finale-paywall-gate.html"><span>Previous</span><b>The Finale Is Locked. What Stops a Viewer From Minting Their Own Coins?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

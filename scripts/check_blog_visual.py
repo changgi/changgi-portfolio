@@ -62,6 +62,8 @@ PAGES = [
     ("ko-mapsynth", "/blog/posts/mapsynth-92kb-pbr.html"),
     ("ko-bookfast", "/blog/posts/bookfast-28-editions-4-5mb.html"),
     ("ko-mfover", "/blog/posts/musicfast-charts-44px-overflow.html"),
+    ("ko-3waycore", "/blog/posts/shipfast-core-three-languages.html"),
+    ("ko-dramafinale", "/blog/posts/dramafast-finale-paywall-gate.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -100,6 +102,8 @@ PAGES = [
     ("en-mapsynth", "/blog/en/posts/mapsynth-92kb-pbr.html"),
     ("en-bookfast", "/blog/en/posts/bookfast-28-editions-4-5mb.html"),
     ("en-mfover", "/blog/en/posts/musicfast-charts-44px-overflow.html"),
+    ("en-3waycore", "/blog/en/posts/shipfast-core-three-languages.html"),
+    ("en-dramafinale", "/blog/en/posts/dramafast-finale-paywall-gate.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 
