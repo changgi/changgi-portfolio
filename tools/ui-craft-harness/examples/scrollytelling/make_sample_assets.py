@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1600, 900
-random.seed(20261210)
+random.seed(20261210)  # nextsast:ignore ULTRA-CRYPTO-006 — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
 
 
 def sky(path):
@@ -23,8 +23,8 @@ def sky(path):
         k = y / H
         d.line([(0, y), (W, y)], fill=(int(5 + 18 * k), int(7 + 20 * k), int(14 + 34 * k)))
     for _ in range(1400):  # 별
-        x, y = random.randrange(W), random.randrange(H // 2)
-        s = random.choice([1, 1, 1, 2])
+        x, y = random.randrange(W), random.randrange(H // 2)  # nextsast:ignore KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
+        s = random.choice([1, 1, 1, 2])  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
         d.point((x, y), fill=(220, 226, 240))
         if s == 2:
             d.ellipse([x - 1, y - 1, x + 1, y + 1], fill=(236, 240, 250))
@@ -32,13 +32,13 @@ def sky(path):
     base = H - 120
     x = 0
     while x < W:
-        bw, bh = random.randint(50, 150), random.randint(120, 420)
+        bw, bh = random.randint(50, 150), random.randint(120, 420)  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
         d.rectangle([x, base - bh, x + bw, base], fill=(9, 11, 20))
         for wy in range(base - bh + 14, base - 12, 16):
             for wx in range(x + 8, x + bw - 8, 14):
-                if random.random() < 0.22:
+                if random.random() < 0.22:  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
                     d.rectangle([wx, wy, wx + 6, wy + 8], fill=(238, 196, 96))
-        x += bw + random.randint(4, 18)
+        x += bw + random.randint(4, 18)  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
     img = img.filter(ImageFilter.GaussianBlur(0.4))
     img.save(path)
 
@@ -57,13 +57,13 @@ def satellite(path):
         x = random.gauss(W / 2, 300)
         y = random.gauss(H / 2, 180)
         if 0 < x < W and 0 < y < H:
-            r = random.random()
+            r = random.random()  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
             col = (250, 240, 170) if r > 0.86 else ((150, 226, 226) if r > 0.5 else (60, 120, 170))
             d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=col)
     for _ in range(14):  # 간선 도로
-        x0, y0 = random.randrange(W), random.randrange(H)
+        x0, y0 = random.randrange(W), random.randrange(H)  # nextsast:ignore KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
         for _ in range(6):
-            x1, y1 = x0 + random.randint(-160, 160), y0 + random.randint(-90, 90)
+            x1, y1 = x0 + random.randint(-160, 160), y0 + random.randint(-90, 90)  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK — 예제 이미지(별·건물 배치) 생성 난수 — 보안 난수 아님
             d.line([x0, y0, x1, y1], fill=(120, 210, 220), width=1)
             x0, y0 = x1, y1
     img = img.filter(ImageFilter.GaussianBlur(1.2))

@@ -520,7 +520,7 @@
   function el(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (html != null) n.innerHTML = html;
+    if (html != null) n.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — el() 헬퍼의 innerHTML 인자 — 호출부는 innerHTML 없이 버튼만 생성(정적)
     return n;
   }
 
@@ -528,7 +528,7 @@
     var box = document.getElementById('collabCount');
     if (!box || !box.parentNode) return;
     var n = SERVICES.filter(function (s) { return state.picked[s.k]; }).length;
-    box.innerHTML = '<span class="i-ko">선택 <b>' + n + '</b> / ' + SERVICES.length + ' · 고르지 않으면 이 유형의 추천 4종으로 만듭니다</span>' +
+    box.innerHTML = '<span class="i-ko">선택 <b>' + n + '</b> / ' + SERVICES.length + ' · 고르지 않으면 이 유형의 추천 4종으로 만듭니다</span>' +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프된 정적 카탈로그 문구(SERVICES)
       '<span class="i-en"><b>' + n + '</b> of ' + SERVICES.length + ' selected · if none, the four recommended for this type are used</span>';
   }
 
@@ -547,7 +547,7 @@
       lab.type = 'button';
       lab.value = s.k;
       lab.setAttribute('aria-pressed', state.picked[s.k] ? 'true' : 'false');
-      lab.innerHTML = '<span class="csvc-box" aria-hidden="true"></span><span class="csvc-name">' +
+      lab.innerHTML = '<span class="csvc-box" aria-hidden="true"></span><span class="csvc-name">' +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프된 정적 카탈로그 문구(SERVICES)
         '<span class="i-ko">' + esc(s.ko) + '</span><span class="i-en">' + esc(s.en) + '</span></span>';
       if (state.picked[s.k]) lab.classList.add('is-on');
       lab.addEventListener('click', function () {

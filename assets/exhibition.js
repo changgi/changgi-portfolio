@@ -36,13 +36,13 @@
     var ogl = document.querySelector('meta[property="og:locale"]');
     if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'ko_KR');
     if (!opts || opts.store !== false) {
-      try { localStorage.setItem('song-lang', l); } catch (e) {}
+      try { localStorage.setItem('song-lang', l); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       /* 직접 고른 언어를 URL 에도 남긴다 — 해외에서도 링크·북마크가 같은 언어로 열린다 */
       try {
         var u = new URL(location.href);
         u.searchParams.set('lang', l);
         history.replaceState(null, '', u.pathname + u.search + u.hash);
-      } catch (e) {}
+      } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     }
     /* 이미 남아 있는 질문 카드의 '익명의 독자'·삭제 이름표도 지금 언어로 다시 그린다 */
     if (rerender) rerender();
@@ -72,7 +72,7 @@
     } catch (e) { return []; }
   }
   function write(arr) {
-    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(-40))); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(-40))); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function stamp(ts) {

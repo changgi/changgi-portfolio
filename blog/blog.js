@@ -8,7 +8,7 @@
   try {
     var saved = localStorage.getItem('rr-theme');
     if (saved === 'dark' || saved === 'light') doc.documentElement.setAttribute('data-theme', saved);
-  } catch (e) {}
+  } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
   var themeBtn = doc.querySelector('[data-theme-toggle]');
   if (themeBtn) {
     var sync = function () {
@@ -27,7 +27,7 @@
       var dark = doc.documentElement.getAttribute('data-theme') === 'dark';
       var next = dark ? 'light' : 'dark';
       doc.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('rr-theme', next); } catch (e) {}
+      try { localStorage.setItem('rr-theme', next); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       sync();
     });
     sync();
@@ -124,7 +124,7 @@
       ta.style.top = '-1000px';
       doc.body.appendChild(ta);
       ta.select();
-      try { doc.execCommand('copy'); done(); } catch (e) {}
+      try { doc.execCommand('copy'); done(); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       doc.body.removeChild(ta);
     }
   });
@@ -146,7 +146,7 @@
         ta.value = location.href;
         doc.body.appendChild(ta);
         ta.select();
-        try { doc.execCommand('copy'); done(); } catch (e) {}
+        try { doc.execCommand('copy'); done(); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
         doc.body.removeChild(ta);
       }
     });

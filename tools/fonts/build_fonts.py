@@ -88,7 +88,7 @@ def download(ttf_dir: pathlib.Path) -> None:
             continue
         url = RAW + urllib.request.quote(rel)
         print(f'· 받기 {label} ← {url}')
-        urllib.request.urlretrieve(url, dest)
+        urllib.request.urlretrieve(url, dest)  # nextsast:ignore ULTRA-INT-001 — 빌드 도구가 구글 폰트 공식 저장소(raw.githubusercontent)의 오픈소스 TTF를 받는 단계 — 런타임 입력 아님
         print(f'  {dest.stat().st_size / 1e6:.1f}MB')
 
 

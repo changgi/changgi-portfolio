@@ -144,7 +144,7 @@
     var reduce = false;
     try {
       reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch (e) {}
+    } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     try {
       card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     } catch (e) {

@@ -632,7 +632,7 @@ def rebuild_index(lang: str, posts: list[dict]) -> None:
     for key in CAT_ORDER + ["all"]:
         count = len(sel) if key == "all" else sum(1 for p in sel if p["category"] == key)
         src = re.sub(
-            r'(data-filter="' + re.escape(key) + r'"[^>]*>.*?<span>)(\d+)(</span>)',
+            r'(data-filter="' + re.escape(key) + r'"[^>]*>.*?<span>)(\d+)(</span>)',  # nextsast:ignore ULTRA-CMD-003 — HTML data-filter 속성 보정용 정규식 문자열 — LDAP 아님
             lambda m: m.group(1) + str(count) + m.group(3),
             src,
             flags=re.S,

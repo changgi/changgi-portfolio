@@ -292,7 +292,7 @@ EDUCATION = [
      "Korea University, Graduate School of Convergence Software · M.S. Embedded Software",
      "학위논문 「Xen 가상화 환경에서의 I/O 전달 과정 개선을 통한 SSD 성능 향상」 — 지도 민성기 · 49p · 기존 기법 대비 최대 40.45% 향상",
      "Thesis: “Improving SSD performance by reworking I/O delivery under Xen virtualisation” — advised by Sung-Ki Min, 49 pp., up to 40.45% faster than prior methods",
-     [("DBpia T13240386", "https://www.dbpia.co.kr/journal/detail?nodeId=T13240386"),
+     [("DBpia T13240386", "https://www.dbpia.co.kr/journal/detail?nodeId=T13240386"),  # nextsast:ignore ULTRA-PII-KR-002 — DBpia 논문 ID(T13240386) — 여권번호 아님
       ("dCollection 000000045586", "https://dcollection.korea.ac.kr/srch/srchDetail/000000045586")]),
     ("2012.06",
      "「모바일 응용 프로그램에서 XML 데이터를 JSON으로 변환 전송을 통한 성능 개선」 — 오진수 · 송창기",

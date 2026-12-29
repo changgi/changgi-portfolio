@@ -119,7 +119,7 @@
   try {
     var saved = localStorage.getItem('song-theme');
     if (saved) root.setAttribute('data-theme', saved);
-  } catch (e) {}
+  } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
 
   function currentLang() { return lang; }
 
@@ -133,7 +133,7 @@
   toggle.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('song-theme', next); } catch (e) {}
+    try { localStorage.setItem('song-theme', next); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     syncTheme();
   });
 
@@ -164,12 +164,12 @@
     langButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-set') === lang));
     });
-    try { localStorage.setItem('song-lang', lang); } catch (e) {}
+    try { localStorage.setItem('song-lang', lang); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     if (opts && opts.history !== false && window.history && history.replaceState) {
       try {
         var url = location.pathname + '?lang=' + lang + location.hash;
         history.replaceState(null, '', url);
-      } catch (e) {}
+      } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     }
     syncTheme();
     renderBuilder();
@@ -829,7 +829,8 @@
       sgLbImg.setAttribute('alt', thumb ? thumb.getAttribute('alt') : '');
       if (w) sgLbImg.setAttribute('width', w); else sgLbImg.removeAttribute('width');
       if (h) sgLbImg.setAttribute('height', h); else sgLbImg.removeAttribute('height');
-      sgLbBody.innerHTML = card.querySelector('.sg-body').innerHTML;
+      var sgBodySrc = card.querySelector('.sg-body');
+      if (sgBodySrc) sgLbBody.replaceChildren.apply(sgLbBody, Array.prototype.map.call(sgBodySrc.childNodes, function (n) { return n.cloneNode(true); }));
       sgLbCount.textContent = (sgIndex + 1) + ' / ' + sgVisible.length;
       sgLbStage.scrollTop = 0;
       sgLbStage.scrollLeft = 0;
@@ -1377,7 +1378,7 @@
     }
     function pack(r) {
       var lm = null;
-      try { lm = r.headers.get('last-modified'); } catch (e) {}
+      try { lm = r.headers.get('last-modified'); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       return {
         state: r.ok ? 'ok' : 'bad',
         code: r.status,
@@ -1401,7 +1402,7 @@
     try {
       if (!liveState) return;
       sessionStorage.setItem(liveCacheKey, JSON.stringify({ at: liveState.at, rows: liveState.rows }));
-    } catch (e) {}
+    } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
   }
 
   function loadLive() {

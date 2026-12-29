@@ -71,7 +71,7 @@
       lbImg.removeAttribute('width');
       lbImg.removeAttribute('height');
     }
-    if (body) lbBody.innerHTML = body.innerHTML;
+    if (body) lbBody.replaceChildren.apply(lbBody, Array.prototype.map.call(body.childNodes, function (n) { return n.cloneNode(true); }));
     lbCount.textContent = (index + 1) + ' / ' + visible.length;
     var solo = visible.length < 2;
     lbPrev.disabled = solo;
@@ -140,7 +140,7 @@
   try {
     var savedTheme = localStorage.getItem('song-theme');
     if (savedTheme) root.setAttribute('data-theme', savedTheme);
-  } catch (e) {}
+  } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
 
   function syncTheme() {
     if (!theme) return;
@@ -154,7 +154,7 @@
     theme.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      try { localStorage.setItem('song-theme', next); } catch (e) {}
+      try { localStorage.setItem('song-theme', next); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       syncTheme();
     });
   }
@@ -169,10 +169,10 @@
     langButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-set') === next));
     });
-    try { localStorage.setItem('song-lang', next); } catch (e) {}
+    try { localStorage.setItem('song-lang', next); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     if (!opts || opts.history !== false) {
       if (window.history && history.replaceState) {
-        try { history.replaceState(null, '', location.pathname + '?lang=' + next + location.hash); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?lang=' + next + location.hash); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       }
     }
     if (!lb.hasAttribute('hidden')) paint();

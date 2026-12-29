@@ -223,7 +223,7 @@
 
     drag = { t: t, id: e.pointerId, y0: e.clientY, dy: 0 };
     t.classList.add('is-dragging');
-    try { t.setPointerCapture(e.pointerId); } catch (err) {}
+    try { t.setPointerCapture(e.pointerId); } catch (err) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
   }
 
   function onMove(e) {
@@ -246,7 +246,7 @@
     var t = drag.t, dy = drag.dy;
     drag = null;
     t.classList.remove('is-dragging');
-    try { t.releasePointerCapture(e.pointerId); } catch (err) {}
+    try { t.releasePointerCapture(e.pointerId); } catch (err) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
 
     var g = t.querySelector('.grip-text');
     if (g) g.textContent = S.gripIdle;
@@ -643,12 +643,12 @@
       if (status && status.getAttribute('data-saved')) renderStatus(m, status.getAttribute('data-saved'));
     }
 
-    try { localStorage.setItem('song-lang', lang); } catch (e) {}
+    try { localStorage.setItem('song-lang', lang); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
 
     if ((!opts || opts.history !== false) && history.replaceState) {
       try {
         history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash);
-      } catch (e) {}
+      } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     }
 
     announceMonth();

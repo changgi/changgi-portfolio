@@ -141,7 +141,7 @@ async function loadFeed() {
     req.headers = { "Cache-Control": "no-cache" };
     const feed = await req.loadJSON();
     if (isValidFeed(feed)) {
-      try { fm.writeString(cachePath, JSON.stringify(feed)); } catch (e) {}
+      try { fm.writeString(cachePath, JSON.stringify(feed)); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       return { feed, source: "live" };
     }
   } catch (e) {
@@ -153,7 +153,7 @@ async function loadFeed() {
       const cached = JSON.parse(fm.readString(cachePath));
       if (isValidFeed(cached)) return { feed: cached, source: "cache" };
     }
-  } catch (e) {}
+  } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
 
   return { feed: FALLBACK_FEED, source: "fallback" };
 }

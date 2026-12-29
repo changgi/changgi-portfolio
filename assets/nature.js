@@ -15,7 +15,7 @@
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === l ? 'true' : 'false');
     });
-    try { localStorage.setItem('song-lang', l); } catch (e) {}
+    try { localStorage.setItem('song-lang', l); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
   }
   buttons.forEach(function (b) {
     b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === (root.getAttribute('data-lang') || 'ko') ? 'true' : 'false');

@@ -54,7 +54,7 @@
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      try { localStorage.setItem('song-theme', next); } catch (e) {}
+      try { localStorage.setItem('song-theme', next); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       syncTheme();
     });
   }
@@ -81,11 +81,11 @@
     });
     var lt = document.getElementById('langToggle');
     if (lt) lt.setAttribute('aria-label', lang === 'en' ? 'Language' : '언어 선택');
-    try { localStorage.setItem('song-lang', lang); } catch (e) {}
+    try { localStorage.setItem('song-lang', lang); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     if ((!opts || opts.history !== false) && window.history && history.replaceState) {
       try {
         history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash);
-      } catch (e) {}
+      } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     }
     syncTheme();
     syncPresent();
@@ -234,12 +234,12 @@
     try {
       var saved = localStorage.getItem(key);
       if (saved) ta.value = saved;
-    } catch (e) {}
+    } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
     var timer;
     ta.addEventListener('input', function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        try { localStorage.setItem(key, ta.value); memoState(ta.getAttribute('data-memo'), S().saved); } catch (e) {}
+        try { localStorage.setItem(key, ta.value); memoState(ta.getAttribute('data-memo'), S().saved); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 빈 catch — localStorage·DOM API 실패 무시(사파리 프라이빗 모드 등) — 의도된 폴백
       }, 350);
     });
   });
@@ -280,7 +280,7 @@
         if (!btn.getAttribute('data-label-html')) btn.setAttribute('data-label-html', btn.innerHTML);
         btn.textContent = S().copiedShort;
         clearTimeout(btn._copyTimer);
-        btn._copyTimer = setTimeout(function () { btn.innerHTML = btn.getAttribute('data-label-html'); }, 1600);
+        btn._copyTimer = setTimeout(function () { btn.innerHTML = btn.getAttribute('data-label-html'); }, 1600);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 버튼 자신이 data-label-html 에 저장한 원래 라벨 복원 — 외부 입력 아님
       });
     });
   });
@@ -511,9 +511,9 @@
   Array.prototype.slice.call(document.querySelectorAll('[data-qr]')).forEach(function (box) {
     var url = box.getAttribute('data-qr');
     try {
-      box.innerHTML = qrSvg(url, url);
+      box.innerHTML = qrSvg(url, url);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 data-qr 값으로 만든 SVG(qrSvg) — title은 esc(), 경로는 QR.encode
     } catch (e) {
-      box.innerHTML = '<p style="font-size:11px;color:#333;background:#fff;padding:6px">' + esc(url) + '</p>';
+      box.innerHTML = '<p style="font-size:11px;color:#333;background:#fff;padding:6px">' + esc(url) + '</p>';  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc(url) 이스케이프 완료
     }
   });
 
@@ -764,7 +764,7 @@
       btn.classList.add('is-done');
       clearTimeout(btn._docTimer);
       btn._docTimer = setTimeout(function () {
-        btn.innerHTML = btn.getAttribute('data-label-html');
+        btn.innerHTML = btn.getAttribute('data-label-html');  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 버튼 자신이 data-label-html 에 저장한 원래 라벨 복원 — 외부 입력 아님
         btn.classList.remove('is-done');
       }, 2600);
     });
