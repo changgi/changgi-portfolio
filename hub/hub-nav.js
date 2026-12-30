@@ -75,7 +75,7 @@
       ['brand-campaign-cardnews', 'assets/img/samples/brand-campaign-cardnews-sheet.webp', '캠페인 카드뉴스 스킬', 'campaign card news'],
       ['parallax-25d-reel', 'https://changgi.archives.ai.kr/nature-archive.html#book', '2.5D 패럴랙스 릴스', '2.5D parallax reel'],
       ['lecture-qna-kakao', 'https://qna.archives.ai.kr/', '강연 실시간 Q&A — 카톡 스킬·웹 보드', 'Live lecture Q&A — Kakao skill & web board'],
-      ['lecpage-qr-sync', 'https://changgi.github.io/lecpage-qr-sync/', '교재→참여형 강의 + QR 20ms 동기화', 'handout to synced lecture, 20 ms']
+      ['lecpage-qr-sync', 'https://changgi.github.io/lecpage-qr-sync/', '교재→참여형 강의 + QR 20ms 동기화', 'handout to synced lecture, 20 ms'],
       ['archive-tools-stay3d', 'https://archive-tools-web.archives.ai.kr/stay3d/', '기록관 전시실 3D·360° 투어', 'records hall 3D, 360° tour'],
       ['musicfast', 'https://musicfast.archives.ai.kr/', 'AiM 1,117곡 스트리밍·라이선스', '1,117 AiM tracks'],
       ['offscreen', 'https://www.youtube.com/shorts/_g61ZRGLgSw', '화면 밖 — 설명형 숏폼', 'Offscreen explainer shorts'],
