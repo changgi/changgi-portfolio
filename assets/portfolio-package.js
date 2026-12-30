@@ -278,7 +278,8 @@
     });
     (d.websessions || []).forEach(function (s) {
       n++;
-      rows.push([n, en ? 'Web session' : '웹세션', s.n, en ? s.en : s.ko, en ? s.ef : s.kf, s.u, s.r || ('https://github.com/changgi/' + s.n)]);
+      var addr = s.u || (en ? 'Made private · site unpublished (2026-12-28)' : '비공개 전환 · 사이트 내림 (2026-12-28)');
+      rows.push([n, en ? 'Web session' : '웹세션', s.n, en ? s.en : s.ko, en ? s.ef : s.kf, addr, s.r || (s.u ? 'https://github.com/changgi/' + s.n : '')]);
     });
     return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
   }

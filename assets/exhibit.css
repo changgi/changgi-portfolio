@@ -252,6 +252,10 @@ html[data-theme="light"] .btn-gold:hover{color:#fffdf8}
 .ex-gh{color:var(--muted);font:500 11.5px/1 var(--mono);letter-spacing:.06em}
 .ex-live svg,.ex-gh svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ex-live:hover,.ex-gh:hover{text-decoration:underline}
+/* 비공개 전환·내림 카드 — 공개 링크 없이 상태만 적는다(2026-12-30) */
+.ex-card.is-off .ex-thumb img{filter:grayscale(.72) brightness(.7)}
+.ex-card.is-off .ex-state{color:#f4ecdd;background:rgba(10,8,6,.72);border:1px solid rgba(244,236,221,.28)}
+.ex-off{display:inline-flex;align-items:center;min-height:44px;font:500 11.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}
 
 /* ── 공유 — 카드 사진 위 한 개의 단추, 지금 언어 그대로의 딥링크 (2026.12.08) ── */
 .ex-share{position:absolute;right:10px;bottom:10px;z-index:3;width:44px;height:44px;padding:0;display:inline-flex;

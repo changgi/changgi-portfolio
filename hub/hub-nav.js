@@ -29,7 +29,6 @@
       ['nara-discovery-repro', 'https://changgi.github.io/nara-discovery-repro/', '발굴 재현 파이프라인', 'reproduction pipeline'],
       ['kara-project', 'https://kara-project.archives.ai.kr/', '500만 페이지 발굴', '5m pages, re-catalogued'],
       ['cbi-reel-scanner', 'https://cbi.archives.ai.kr/', '필름 릴 원격 판독', 'film reel scanning'],
-      ['korea-records-paper-v20', 'https://korea-records-paper-v20.archives.ai.kr/', 'SCI 논문·정본 수치', 'paper & fixed figures'],
       ['jokbo-tree-viewer', 'https://changgi.github.io/jokbo-tree-viewer/', '족보 CD 계보 열람', 'genealogy tree from a CD'],
       ['morocco-records-law-compare', 'https://changgi.github.io/morocco-records-law-compare/', '모로코 법령 6개국 대조', 'Morocco law, six countries'],
       ['reading-desk', 'https://changgi.github.io/reading-desk/', '판독·빈칸 추정·봉인', 'read, infer gaps, seal'],

@@ -54,8 +54,8 @@ assets/docs/public-ax-handout-20261218-en.pdf   같은 핸드아웃 영문판 �
 tools/ui-craft-harness/    UI 크래프트·안티슬롭 하네스 v1.2.1 — core 6 + extended 9 감사기(audit_ui_craft.py) · 단일/일괄/자기검증(verify_ui_craft.py·verify_all.py·test_rules.py) · 7개 저장소 흡수 기록(RULES.md) · 전시장 218개 주소 목록(urls.txt)
 assets/img/                WebP 스크린샷(books/preview/ 에 미리보기 삽화 4점) · profile-bw.jpg(워드 .doc용 같은 흑백 프로필) · OG 카드 · 필름 포스터(poster.webp) · 소개 영상 포스터(intro-poster.webp, 44KB)
 assets/img/profile-bw.webp  히어로 스피커 카드용 흑백 프로필 1080×1350 (따뜻한 모노톤·비네트) · assets/img/profile-bw-square.webp 1000×1000 (경력 소개 판·특별전 선언 서명)
-hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 242점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
-hub/catalog.json           전시 242점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps
+hub/hub-nav.js             제품군 공통 내비게이션 — 5대 제품군 241점 목록을 파일 안에 품은 1파일(외부 요청 0) · 44px 터치·ESC/바깥 클릭·다크/라이트·reduced-motion · data-group(현재 군)·data-lang · html[data-lang] 변화 감지
+hub/catalog.json           전시 242점 기계용 목록(schema v1.0) — id·제목(ko/en)·group(discovery/public/media/lab/hub)·suite(g1~g5)·kind·status·url·repo·summary·caps (12-30: korea-records-paper-v20은 status private · 라이브 241)
 hub/catalog.schema.json    catalog.json 스키마 v1.0 (같은 경로에서 $schema가 실제로 열립니다)
 hub/index.html             제품군 지도 페이지(/hub/) — catalog.json 하나를 읽어 G1~G5 222점을 그리고, 군별 개수는 파일에서 셉니다 · KO/EN
 hub/README.md              한 줄로 붙이는 법(data-group) · catalog.json 형식 · 검사 명령
@@ -64,7 +64,7 @@ zero-leak/privacy.html     Chrome Web Store 제출용 개인정보처리방침 �
 zero-leak/zero-leak.css    두 면의 스타일 — 계열 C 토큰(한지·먹·금) · 46rem 읽기 폭 · 표 자기 상자 스크롤 · prefers-reduced-motion
 zero-leak/guard-banner.webp 가드 배너 실제 화면(1280×800 PNG → 960×600 WebP, 27KB)
 robots.txt · sitemap.xml   크롤러용 2파일 — 사이트 6면(/·/hub/·books·books-exhibition·public-ax·retro-2026) + /zero-leak/·/zero-leak/privacy.html
-assets/img/shots/          242개 라이브 서비스 실제 화면 썸네일 WebP (960×604, 242장) + 표본 시트 3장(assets/img/samples)
+assets/img/shots/          242점 전시 썸네일 WebP (960×604, 242장 — 라이브 241 + 비공개 카드 1) + 표본 시트 3장(assets/img/samples)
 assets/img/credentials/    AI 자격·수료 8기관의 실제 수료증·배지 화면 WebP 16장(1600w + 800w) · 리스트 뷰용 기관 뱃지 타일 8장(badge-openai·claude·google·aws·kaggle·hf·ms·ibm.webp, 240×240 — OpenAI는 발급 배지 원형 크롭, IBM은 8-bar, 나머지는 기관 공식 표식) — OpenAI 검증 화면 · Claude 수료 배지 · Google Skills 자격 8배지 · AWS 수료증 두 장 · IBM SkillsBuild Credly 배지(2026-12-10) · assets/img/submissions/codegeist-live-* 3장(Jira 라이브 검증)
 assets/img/books/          저서 표지 WebP 10장 — 한·영 5종(95/122 · 68/77 · 38/40 · 33/37 · 36/36쪽) 표지 1600×2560을 480×768(1.6:1)로 줄인 것 · 내지 미리보기 6장 560px
 CNAME                      changgi.archives.ai.kr
@@ -77,6 +77,14 @@ CNAME                      changgi.archives.ai.kr
 - 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: `scripts/doc_sync_facts.json` 의 사실 **15개**를 사이트 **56면**(README·`index.html`·`gallery.html`·`books.html`·`books-exhibition.html`·`public-ax.html`·`architecture.html`·`retro-2026.html`·`nature-archive.html`·`zero-leak/index.html`·`hub/index.html`·`toolkit/index.html`·`blog/**/*.html`)과 대조합니다.
 - 게이트 음성 자기시험 — `python3 scripts/test_gates_negative.py`: 블로그 문체 · UI 크래프트 · 수치 동기화 · 글 관문에 일부러 결함을 넣은 표본을 먹여 실제로 빨간불이 되는지 확인합니다(감사기·humanizer 가 없는 환경의 항목은 건너뜀으로 남습니다).
 - 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 수치 동기화 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `index.html` 자격·수료 총계 · MS Learn 배지 수 · `toolkit/index.html` ai-dev-toolkit 판을 지난 값으로 되돌린 변이 3)
+
+## 12-30 — 스테일 링크 4건 정리: korea-records-paper-v20 비공개·내림 반영, 라이브 241 · 라이브 체크 응답/연결 구분 (2026-12-30)
+
+- **korea-records-paper-v20(전시 24번 · G1) — 비공개 전환(12-28) 뒤 남아 있던 404 링크 2건 정리** — `index.html` 카드 #24에서 `data-live`·`data-repo`와 라이브·GitHub 링크를 빼고, 흑백 처리한 카드에 `비공개 전환 · 사이트 내림 (2026-12-28) — 공개 링크 없음` 상태를 적었습니다(카드는 기록으로 유지, 전시 카드 242점 그대로). `hub/hub-nav.js` G1 목록에서 빼 241항목(버튼 `제품군 · 241`), `hub/catalog.json`은 `status: private`(url·repo 제거, 항목 242개 그대로), `assets/portfolio-summary.js`·`portfolio-package.js`의 요약서(.doc)·카탈로그 CSV는 링크 대신 비공개 상태를 적습니다.
+- **라이브 242 → 241 정합** — `index.html`·`hub/index.html`·`services/index.html`·`hub/hub-nav.js`의 라이브 수 표기(241개 라이브 · 지금, 241개 주소 · 제품군 지도 · 241)를 실제 라이브 카드 241장에 맞췄습니다. 전시 카드 242점·필터 242는 그대로입니다.
+- **라이브 체크 정합** — 242/242 응답의 원인은 ① 내려간 Pages 404에도 `data-live`가 남아 있었고 ② CORS 헤더가 없어 코드를 못 읽은 opaque 응답(내려간 Pages 404 포함)을 `연결됨`으로 세어 응답 수에 넣던 것입니다. 이제 HTTP 코드를 확인한 2xx만 `응답`으로 세고 연결만 된 주소는 `연결만 N`으로 따로 셉니다.
+- **유지한 링크** — 미디어이슈 `m.mediaissue.net/3576686`는 실제 브라우저에서 정상 기사(2026-10-15 박종완 기자)로 열려 유지. AGENSI `www.agensi.io/skills/global-archive-research`는 실제 브라우저와 Chrome UA로 HTTP 200(Global Archive Research | Agensi)으로 열려 유지(Lightpanda UA에만 503).
+- **검증** — `verification/changgi-portfolio` doctor(preflight 포함)·prove 8/8 PASS · hub-nav 241항목 단언 갱신 · 링크 스윕에서 두 404 소멸 확인.
 
 ## 12-29 — 전시장 242점(4점 추가) · Blender 360° 투어 하네스 · Firewall Map+ v5.0.0 · NextSAST CI 게이트 · 「화면 밖」 EP01 · MusicFast (2026-12-29)
 

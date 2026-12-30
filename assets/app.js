@@ -10,8 +10,8 @@
   /* ── 언어별 문자열 ─────────────────────── */
   var TEXT = {
     ko: {
-      title: '송창기 — 기록관리 × AI · 226개의 라이브 전시',
-      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 226개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
+      title: '송창기 — 기록관리 × AI · 241개의 라이브 전시',
+      desc: '기록을 아는 사람이 만드는 AI. 국가기록원 공업연구사 송창기가 운영하는 241개 라이브 서비스 — 0바이트 업무 하네스, 고문서 MCP, 공공 기록 AI. 지금 열리는 주소로 증명합니다.',
       nav: '주요 섹션',
       langLabel: '언어 선택 — 한국어',
       theme: '밝은 화면으로 전환',
@@ -1200,28 +1200,32 @@
       idle: liveCards.length + ' services',
       checking: 'checking…',
       answering: ' answering',
+      reachedOnly: function (n) { return ' · reached only ' + n; },
       reached: 'reached',
       noAnswer: 'no answer',
       unchecked: 'not checked',
       deployed: 'deployed ',
       noDeploy: 'deploy time not exposed',
       open: 'open',
-      stamp: function (at, ans, total, code, dep) {
+      stamp: function (at, ans, total, code, dep, reached) {
         return 'Checked ' + at + ' KST from your browser · answering ' + ans + '/' + total +
+          (reached ? ' · reached without code ' + reached : '') +
           ' (HTTP code read on ' + code + ') · deploy time read on ' + dep + '/' + total;
       }
     } : {
       idle: liveCards.length + '개 서비스',
       checking: '확인 중…',
       answering: ' 응답',
+      reachedOnly: function (n) { return ' · 연결만 ' + n; },
       reached: '연결됨',
       noAnswer: '응답 없음',
       unchecked: '미확인',
       deployed: '배포 ',
       noDeploy: '배포 시각 비공개',
       open: '열기',
-      stamp: function (at, ans, total, code, dep) {
+      stamp: function (at, ans, total, code, dep, reached) {
         return at + ' KST 확인 · 이 브라우저에서 직접 요청 · 응답 ' + ans + '/' + total +
+          (reached ? ' · 코드 없이 연결만 ' + reached : '') +
           ' (HTTP 코드 확인 ' + code + ') · 배포 시각 확인 ' + dep + '/' + total;
       }
     };
@@ -1276,14 +1280,16 @@
       return;
     }
     var rows = liveState.rows;
-    var ans = 0, code = 0, dep = 0, pending = 0;
+    var ans = 0, reached = 0, code = 0, dep = 0, pending = 0;
     rows.forEach(function (r) {
-      if (r.live.state === 'ok' || r.live.state === 'warn') ans++;
+      /* HTTP 코드를 확인한 2xx(ok)만 응답으로 센다. CORS 헤더가 없어 코드를 못 읽고 연결만 된 주소(warn)는 따로 센다 — 내려간 GitHub Pages 404도 opaque 응답이라 warn 으로 온다 */
+      if (r.live.state === 'ok') ans++;
+      if (r.live.state === 'warn') reached++;
       if (r.live.state === 'ok' || r.live.state === 'bad') code++;
       if (r.live.state === 'ok' || r.live.state === 'warn') { if (r.live.lastmod) dep++; }
       if (r.live.state === 'run') pending++;
     });
-    if (badge) badge.textContent = pending ? T.checking : (ans + '/' + rows.length + T.answering);
+    if (badge) badge.textContent = pending ? T.checking : (ans + '/' + rows.length + T.answering + (reached ? T.reachedOnly(reached) : ''));
 
     var frag = document.createDocumentFragment();
     rows.forEach(function (r) {
@@ -1348,7 +1354,7 @@
       stamp.hidden = false;
       stamp.textContent = pending
         ? kstFull(new Date().toISOString()) + ' KST · ' + T.checking
-        : T.stamp(kstFull(liveState.at), ans, rows.length, code, dep);
+        : T.stamp(kstFull(liveState.at), ans, rows.length, code, dep, reached);
     }
   }
 

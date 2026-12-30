@@ -26,7 +26,6 @@
 21 https://nextsast.archives.ai.kr/ # nextsast
 22 https://eduzoom.archives.ai.kr/ # eduzoom
 23 https://chosen-joseon-lecture.archives.ai.kr/ # chosen-joseon-lecture
-24 https://korea-records-paper-v20.archives.ai.kr/ # korea-records-paper-v20
 25 https://meeting-copilot.archives.ai.kr/ # meeting-copilot
 26 https://discord-ai-assistant.archives.ai.kr/ # discord-ai-assistant
 27 https://openclaw.archives.ai.kr/ # openclaw-framework

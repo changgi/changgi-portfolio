@@ -269,11 +269,10 @@
    "group": "discovery",
    "suite": "g1",
    "kind": "paper",
-   "status": "live",
-   "url": "https://korea-records-paper-v20.archives.ai.kr/",
+   "status": "private",
    "summary": {
-    "ko": "해외 소장 한국 기록 발굴 AI 방법론 논문과 정본 수치 15항 자동 검증, 투고 패키지.",
-    "en": "A paper on AI discovery of Korean records held overseas, with 15 figures verified automatically."
+    "ko": "해외 소장 한국 기록 발굴 AI 방법론 논문과 정본 수치 15항 자동 검증, 투고 패키지. 2026-12-28 비공개 전환·사이트 내림.",
+    "en": "A paper on AI discovery of Korean records held overseas, with 15 figures verified automatically. Made private and unpublished on 28 Dec 2026."
    },
    "caps": {
     "export": [],
@@ -284,8 +283,7 @@
     "offline": false,
     "api": []
    },
-   "updated": "2026-12-08",
-   "repo": "changgi/korea-records-paper-v20"
+   "updated": "2026-12-30"
   },
   {
    "id": "kofiu-harness",

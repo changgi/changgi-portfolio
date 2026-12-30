@@ -211,12 +211,12 @@
     },
     {
       n: 'korea-records-paper-v20',
-      ko: '해외 기록 발굴 방법론 SCI 논문 v20 — 정본 수치 재현 저장소',
-      en: 'SCI paper v20 on finding records abroad, with a reproduction repository',
+      ko: '해외 기록 발굴 방법론 SCI 논문 v20 — 정본 수치 재현 저장소 (2026-12-28 비공개 전환 · 사이트 내림)',
+      en: 'SCI paper v20 on finding records abroad, with a reproduction repository (made private, site unpublished 28 Dec 2026)',
       kf: '103쪽 · 투고 부속 8종 · 쿼리 1,943 · 재현 검증 15/15',
       ef: '103 pages · 8 submission supplements · 1,943 queries · 15/15 reproduced',
-      u: 'https://korea-records-paper-v20.archives.ai.kr/',
-      r: 'https://github.com/changgi/korea-records-paper-v20'
+      offKo: '비공개 전환 · 사이트 내림 (2026-12-28)',
+      offEn: 'Made private · site unpublished (28 Dec 2026)'
     },
     {
       n: 'meeting-copilot',
@@ -771,6 +771,13 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* 공개 주소 칸 — 비공개 전환 등으로 공개 링크가 없는 항목은 링크 대신 상태를 적는다 */
+  function wsAddr(s, en) {
+    if (!s.u) return esc(en ? (s.offEn || 'not public') : (s.offKo || '비공개'));
+    return '<a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a>'
+      + (s.r ? '<br><a href="' + esc(s.r) + '">github.com/changgi/' + esc(s.n) + '</a>' : '');
+  }
+
   function nowParts() {
     var d = new Date();
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -905,7 +912,7 @@
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:18%"><col style="width:28%"><col style="width:29%"><col style="width:21%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
     WEBSESSIONS.forEach(function (s, i) {
-      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/changgi/' + esc(s.n) + '</a></td></tr>');
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url">' + wsAddr(s, en) + '</td></tr>');
     });
     g.push('</table>');
 
@@ -970,7 +977,7 @@
     g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:29%"><col style="width:31%"><col style="width:16%"></colgroup>');
     g.push('<tr><th class="c">#</th><th>' + esc(L('저장소', 'Repository')) + '</th><th>' + esc(L('내용', 'What it is')) + '</th><th>' + esc(L('핵심 수치', 'Key figures')) + '</th><th>' + esc(L('공개 주소', 'Address')) + '</th></tr>');
     WEBSESSIONS.slice(10).forEach(function (s, i) {
-      g.push('<tr><td class="c">' + (23 + i) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url"><a href="' + esc(s.u) + '">' + esc(s.u.replace(/^https:\/\//, '')) + '</a><br><a href="' + esc(s.r) + '">github.com/changgi/' + esc(s.n) + '</a></td></tr>');
+      g.push('<tr><td class="c">' + (23 + i) + '</td><td class="svc">' + esc(s.n) + '</td><td>' + esc(en ? s.en : s.ko) + '</td><td>' + esc(en ? s.ef : s.kf) + '</td><td class="url">' + wsAddr(s, en) + '</td></tr>');
     });
     g.push('</table>');
 
