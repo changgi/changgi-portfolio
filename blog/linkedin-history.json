@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T09:34:13+09:00",
+  "updated": "2026-12-30T09:19:02+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -419,6 +419,28 @@
       "posted_at": "2026-12-29T09:34:13+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543471776358367232/",
       "chars": 1375
+    },
+    {
+      "slug": "bookk-cover-page-raster-300dpi",
+      "title": "The Front Cover Was in the EPUB. Why Did the Review Say It Was Missing?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/bookk-cover-page-raster-300dpi.html",
+      "file": "blog/linkedin/bookk-cover-page-raster-300dpi.md",
+      "status": "posted",
+      "generated_at": "2026-12-30T09:11:14+09:00",
+      "posted_at": "2026-12-30T09:19:02+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543831676393672704/",
+      "chars": 1464
+    },
+    {
+      "slug": "supabase-5gb-quota-audit",
+      "title": "The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html",
+      "file": "blog/linkedin/supabase-5gb-quota-audit.md",
+      "status": "posted",
+      "generated_at": "2026-12-30T09:11:14+09:00",
+      "posted_at": "2026-12-30T09:19:02+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543832577170923521/",
+      "chars": 1509
     }
   ]
 }
