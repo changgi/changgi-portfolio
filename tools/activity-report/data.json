@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "site": "https://changgi.archives.ai.kr",
  "page": "report.html",
  "title": {
@@ -15,6 +15,923 @@
   "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
  },
  "days": [
+  {
+   "date": "2026-12-30",
+   "md": "12.30",
+   "short": {
+    "ko": "수",
+    "en": "Wed"
+   },
+   "weekday": {
+    "ko": "수요일",
+    "en": "Wednesday"
+   },
+   "summary": {
+    "ko": "크리스마스 EP48~EP55 8회차 5채널 게시(Drive 994파일·0원) · 부크크 757966 『숫자로 증명하는 성능 최적화』 도서승인→최종 입점·서점 LIVE(ISBN 9791112427205)·726740 심사요청 · 기술블로그 2편 국·영 4면(부크크 300dpi 표지·Supabase 5.38GB 실사) · Supabase 절약 실행(VACUUM −195MB·records→semi 583,844행·−$11.66/월·R2 미활성) · Edge 확장 2종 게시 확인·5채널 홍보 · CI 2건 초록(musicfast·records-ai-workspace)·notification-server v33·PR #7 머지·ClubFast PR #1 · Ghidra×NextSAST Step 1·2 통과 · AI Pose Gallery MCP·awesome-ai-agents 흡수 · Blender 3D 도시 22곳 완주 · Lightpanda 스파이크·627링크 스윕 · 100일 도전 Day 7 게시 · 인스타 경품 11건 응모 · 포트폴리오 report.html 390px 넘침 해소·허브 내비 242점 복구·스테일 링크 2건 정리 · 프로젝트 14회차(275저장소·CI 58→실패 0)·레지스트리 276·84·261 · 호롱이 138→145단계·푸름이 D98~D142 · 드라이브 백업 잔여 0·대화 10,098턴 · 《심야 국밥집의 약속》 YouTube 차단 해제",
+    "en": "Christmas EP48–EP55, eight episodes on five channels (994 Drive files, zero cost) · Bookk 757966 《숫자로 증명하는 성능 최적화》 approved, entered and live in the store (ISBN 9791112427205), 726740 submitted · two tech posts in four Korean/English pages (Bookk 300 dpi cover, Supabase 5.38 GB audit) · Supabase savings executed (VACUUM −195 MB, records→semi 583,844 rows, −$11.66/mo, R2 inactive) · two Edge extensions confirmed live and promoted on five channels · two CI runs green (musicfast, records-ai-workspace), notification-server v33 and PR #7 merged, ClubFast PR #1 · Ghidra × NextSAST steps 1 and 2 pass · AI Pose Gallery MCP and awesome-ai-agents absorbed · Blender 3D city for 22 sites finished · Lightpanda spike and 627-link sweep · 100-Day Day 7 posted · eleven Instagram giveaways entered · report.html 390 px overflow fixed, 242-item hub menu restored, two stale links removed · project round 14 (275 repos, CI 58 → 0 failing) and registry at 276, 84, 261 · Horongi 138→145, Poreumi D98–D142 · Drive backups ending at zero pending, 10,098 chat turns · 《심야 국밥집의 약속》 unblocked on YouTube"
+   },
+   "items": [
+    {
+     "slug": "christmas-ep48-55",
+     "area": {
+      "ko": "영상·음악",
+      "en": "Video & music"
+     },
+     "title": {
+      "ko": "크리스마스 시리즈 EP48~EP55 여덟 회차 5채널 게시 — 요일 4:9~10부터 시 91:1~2까지, 전 회차 유료 0원·Drive 994파일",
+      "en": "Christmas series EP48–EP55 posted on five channels — 1 John 4:9–10 to Psalm 91:1–2, all at zero paid cost, 994 Drive files"
+     },
+     "desc": {
+      "ko": "01:55 출격한 EP48 「하나님이 그의 독생자를 세상에 보내심은」(요일 4:9~10, 형식 C·새 찬양 109.94초·릴스 39.31초·Drive 114파일)이 04:00 크레딧 리필 뒤 04:54 5채널 게시를 마쳤고, 04:55 EP49 「때가 차매 하나님이 그 아들을 보내사」(갈 4:4~5, 형식 D·40.17초·117파일) 05:37, 07:55 EP50 「하나님이 우리를 사랑하시는 사랑을 우리가 알고 믿었노니」(요일 4:16, 형식 A·33.64초·112파일) 09:27, 10:55 EP51 「빛이 비치매 어둠이 깨닫지 못하더라」(요 1:5·눅 1:78~79, 형식 B·39.73초·136파일) 12:03, 13:55 EP52 「해 돋는 데서부터 지는 데까지」(시 113:3, 형식 C·새 찬양 110.14초·릴스 41.70초·107파일) 15:10, 17:56 EP53 「수고하고 무거운 짐 진 자들아 다 내게로 오라」(마 11:28, 형식 D·43.34초·124파일) 19:15, 19:55 EP54 「두려워 말라 내가 너와 함께 함이니라」(사 41:10, 형식 A·42.86초·127파일) 20:46, 22:55 EP55 「지존자의 은밀한 곳에 거하는 자」(시 91:1~2, 형식 B·42.93초·157파일) 23:49로 이어져 3시간 간격 여덟 회차가 Instagram·Facebook·Threads·LinkedIn·YouTube Shorts에 모두 게시됐습니다. 전 회차 대본 100/100·세이프존 위반 0·−15.5 LUFS·유료 0원·AiM 제외였고 Drive 백업은 합계 994파일, EP52부터 새 재생목록 「성탄 시리즈 「예수님이 주인공」 EP49–52」(PLQwefRsCjJho)를 열어 EP53~EP55는 PLEMaRS84WI0Q에 이어 담았습니다.",
+      "en": "EP48 “God sent his only Son into the world” (1 John 4:9–10, format C; new song 109.94 s, reel 39.31 s, 114 Drive files) was launched at 01:55 and finished its five-channel posting at 04:54 after the 04:00 credit refill. Then every three hours: EP49 “When the fullness of time had come” (Gal 4:4–5, D, 40.17 s, 117 files) 05:37, EP50 “We know and believe the love God has for us” (1 John 4:16, A, 33.64 s, 112 files) 09:27, EP51 “The light shines in the darkness” (John 1:5, Luke 1:78–79, B, 39.73 s, 136 files) 12:03, EP52 “From the rising of the sun to its setting” (Ps 113:3, C; new song 110.14 s, reel 41.70 s, 107 files) 15:10, EP53 “Come to me, all who labour and are heavy laden” (Matt 11:28, D, 43.34 s, 124 files) 19:15, EP54 “Fear not, for I am with you” (Isa 41:10, A, 42.86 s, 127 files) 20:46 and EP55 “He who dwells in the shelter of the Most High” (Ps 91:1–2, B, 42.93 s, 157 files) 23:49. All eight went to Instagram, Facebook, Threads, LinkedIn and YouTube Shorts with script 100/100, zero safe-zone violations, −15.5 LUFS and zero paid cost, excluding AiM, with 994 Drive files in total; EP52 opened the playlist “예수님이 주인공 EP49–52” (PLQwefRsCjJho) and EP53–EP55 joined PLEMaRS84WI0Q."
+     },
+     "figure": {
+      "ko": "EP48~EP55 8회차 · 5채널 · Drive 994파일 · 0원",
+      "en": "8 episodes EP48–EP55 · 5 channels · 994 Drive files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "EP48 요일 4:9~10 C — 04:54 완료·릴스 39.31초·새 찬양 109.94초·114파일·YT shorts/-sHuZHUiFqI / EP49 갈 4:4~5 D — 05:37·40.17초·117파일·YT shorts/B7pGGNhUe2U",
+       "en": "EP48 1 John 4:9–10 C — done 04:54, reel 39.31 s, new song 109.94 s, 114 files, YT shorts/-sHuZHUiFqI / EP49 Gal 4:4–5 D — 05:37, 40.17 s, 117 files, YT shorts/B7pGGNhUe2U"
+      },
+      {
+       "ko": "EP50 요일 4:16 A — 09:27·33.64초·112파일·YT shorts/eyzSQYNqi7Y / EP51 요 1:5·눅 1:78~79 B — 12:03·39.73초·136파일·YT shorts/0lhBJEBQLiM",
+       "en": "EP50 1 John 4:16 A — 09:27, 33.64 s, 112 files, YT shorts/eyzSQYNqi7Y / EP51 John 1:5, Luke 1:78–79 B — 12:03, 39.73 s, 136 files, YT shorts/0lhBJEBQLiM"
+      },
+      {
+       "ko": "EP52 시 113:3 C — 15:10·41.70초·107파일·YT shorts/JqmdlMEG2SE·새 재생목록 PLQwefRsCjJho / EP53 마 11:28 D — 19:15·43.34초·124파일·YT shorts/h6Ze0AmhGZM",
+       "en": "EP52 Ps 113:3 C — 15:10, 41.70 s, 107 files, YT shorts/JqmdlMEG2SE, new playlist PLQwefRsCjJho / EP53 Matt 11:28 D — 19:15, 43.34 s, 124 files, YT shorts/h6Ze0AmhGZM"
+      },
+      {
+       "ko": "EP54 사 41:10 A — 20:46·42.86초·127파일·YT shorts/mLTVTjctleo / EP55 시 91:1~2 B — 23:49·42.93초·157파일·YT shorts/8b9WSfCcu7c",
+       "en": "EP54 Isa 41:10 A — 20:46, 42.86 s, 127 files, YT shorts/mLTVTjctleo / EP55 Ps 91:1–2 B — 23:49, 42.93 s, 157 files, YT shorts/8b9WSfCcu7c"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "YouTube Shorts EP55",
+        "en": "YouTube Shorts EP55"
+       },
+       "url": "https://youtube.com/shorts/8b9WSfCcu7c"
+      },
+      {
+       "label": {
+        "ko": "Instagram EP55",
+        "en": "Instagram EP55"
+       },
+       "url": "https://www.instagram.com/p/Dhk2eKCE-YZ/"
+      }
+     ]
+    },
+    {
+     "slug": "books-bookk-757966",
+     "area": {
+      "ko": "저술·출판",
+      "en": "Books & publishing"
+     },
+     "title": {
+      "ko": "부크크 757966 『숫자로 증명하는 성능 최적화』 도서승인 → 최종 입점·서점 LIVE — 앞표지 300dpi 재회신, ISBN 9791112427205 · 726740 심사요청",
+      "en": "Bookk 757966 《숫자로 증명하는 성능 최적화》 approved and live in the Bookk store — 300 dpi cover re-sent, ISBN 9791112427205, 726740 submitted"
+     },
+     "desc": {
+      "ko": "06:56:49 부크크 앞표지.pdf 1쪽 전체를 300dpi PNG(2481×3508·846,200B)로 렌더해 OEBPS/images/cover.png에 넣은 수정본 EPUB(2,749,529B·epubcheck 5.4.0 0/0/0/0)을 info@bookk.co.kr로 다시 보냈습니다. 14:10 도서승인 메일(도서번호 757966·ISBN 9791112427205·전자책 10,900원)이 와서 승인확인 → 최종 입점을 0원으로 마쳤고(월 4,900원 정기구독 모달은 닫음), 16:23 부크크 서점 LIVE와 외부 유통 5곳(스콘·북큐브·밀리의 서재·알라딘·예스24) 자동 신청을 확인했습니다. 유통신청은 35→40건, 심사 목록은 10→9건이 됐습니다. 16:15에는 빈 심사 슬롯에 726740 『혼자서 28개 서비스를 만들었다』(전자책 12,900원)를 0원으로 심사요청했습니다.",
+      "en": "At 06:56:49 the corrected EPUB (2,749,529 B, epubcheck 5.4.0 0/0/0/0) was sent back to info@bookk.co.kr, its cover.png rendered at 300 dpi from the whole first page of Bookk’s 앞표지.pdf (2481×3508, 846,200 B). The 14:10 approval mail (book 757966, ISBN 9791112427205, e-book ₩10,900) led to 승인확인 and final entry at zero cost (the ₩4,900/month subscription modal was closed), and at 16:23 the Bookk store went live with automatic applications to five external channels (Scon, Bookcube, Millie’s Library, Aladin, YES24). Distribution applications rose 35→40 and the review list fell 10→9. At 16:15 the freed review slot took 726740 《혼자서 28개 서비스를 만들었다》 (e-book ₩12,900) at zero cost."
+     },
+     "figure": {
+      "ko": "757966 서점 LIVE · ISBN 9791112427205 · EPUB 2,749,529B · 726740 심사요청",
+      "en": "757966 live in store · ISBN 9791112427205 · 2,749,529 B EPUB · 726740 submitted"
+     },
+     "metrics": [
+      {
+       "ko": "757966 전자책 10,900원 · 도서승인 14:10 · 최종 입점 16:23(0원) · 외부 유통 5곳 신청(유통신청 35→40·심사 10→9)",
+       "en": "757966 e-book ₩10,900 · approval 14:10 · final entry 16:23 (free) · five external channels applied (35→40, reviews 10→9)"
+      },
+      {
+       "ko": "앞표지 300dpi PNG 2481×3508·846,200B · EPUB 2,749,529B · epubcheck 5.4.0 0/0/0/0 · 회신 06:56:49",
+       "en": "cover 300 dpi PNG 2481×3508, 846,200 B · EPUB 2,749,529 B · epubcheck 5.4.0 0/0/0/0 · re-sent 06:56:49"
+      },
+      {
+       "ko": "726740 『혼자서 28개 서비스를 만들었다』 전자책 12,900원 심사요청 16:15(0원) · KDP 페이퍼백 B0HXDZR63C Live 재확인",
+       "en": "726740 《혼자서 28개 서비스를 만들었다》 e-book ₩12,900 submitted 16:15 (free) · KDP paperback B0HXDZR63C re-confirmed live"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "부크크 서점 757966",
+        "en": "Bookk store 757966"
+       },
+       "url": "https://bookk.co.kr/bookStore/6b31f551de0a51805929fcda"
+      },
+      {
+       "label": {
+        "ko": "저서",
+        "en": "Books"
+       },
+       "url": "books.html"
+      }
+     ]
+    },
+    {
+     "slug": "techblog-1230",
+     "area": {
+      "ko": "기술블로그",
+      "en": "Tech blog"
+     },
+     "title": {
+      "ko": "기술블로그 새 글 2편 국·영문 4면 — 「앞표지는 넣었다는데, 부크크는 왜 '로고 누락'이라고 했을까?」·「Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?」",
+      "en": "Two new tech posts in four Korean/English pages — why Bookk called the front cover missing, and why 1.63 GB on the Supabase dashboard was 5.38 GB"
+     },
+     "desc": {
+      "ko": "09:09 커밋 856a97e로 12-30 글 2편을 국·영문 4면으로 발행하고 09:19 커밋 ac2d676으로 LinkedIn 영문 2건 게시를 기록했습니다. 「앞표지는 넣었다는데, 부크크는 왜 '로고 누락'이라고 했을까?」는 1600×2560 내장 JPEG 위에 BOOKK 벡터 로고 7개를 겹쳐 그린 앞표지.pdf에서 이미지만 떼어 비교한 검사가 낳은 반려와 300dpi 래스터 재회신(2481×3508 PNG·epubcheck 5.4.0 0/0/0/0)을, 「Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?」는 기간 평균 1.63GB와 실제 객체 3,351개 5.38GB의 차이, 월 $49.46→$27.50(−44%) 절감안을 읽기 전용 조사 단계로 정리했습니다. 게이트 0건·UI 크래프트 100.0 A+ 4편, LinkedIn 영문 2건(share 7543831676393672704·7543832577170923521)이 게시됐습니다.",
+      "en": "Commit 856a97e at 09:09 published the two 12-30 posts as four Korean/English pages, and commit ac2d676 at 09:19 recorded two English LinkedIn shares. “The Front Cover Was in the EPUB. Why Did the Review Say It Was Missing?” covers a rejection caused by a check that compared only the embedded image of Bookk’s 앞표지.pdf (a 1600×2560 JPEG under seven vector BOOKK logos) and the 300 dpi raster re-send (2481×3508 PNG, epubcheck 5.4.0 0/0/0/0). “The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?” lays out the gap between the 1.63 GB period average and the real 3,351 objects at 5.38 GB, and a $49.46 → $27.50 (−44%) saving plan at the read-only audit stage. Gates 0 findings, UI Craft 100.0 A+ on all four pages, and two English LinkedIn shares (7543831676393672704, 7543832577170923521) went out."
+     },
+     "figure": {
+      "ko": "2편 국·영 4면 · 1.63GB vs 5.38GB · 300dpi EPUB · LinkedIn 영문 2건",
+      "en": "2 posts, 4 pages · 1.63 GB vs 5.38 GB · 300 dpi EPUB · 2 English LinkedIn shares"
+     },
+     "metrics": [
+      {
+       "ko": "커밋 856a97e(09:09) 4면 + ac2d676(09:19) LinkedIn 2건 · 게이트 0건 · UI 크래프트 100.0 A+ 4편",
+       "en": "commit 856a97e (09:09) four pages + ac2d676 (09:19) two LinkedIn shares · gates 0 findings · UI Craft 100.0 A+ on four pages"
+      },
+      {
+       "ko": "글 1 부크크 EPUB 앞표지 300dpi — 1600×2560 내장 JPEG + BOOKK 벡터 로고 7개 · 2481×3508 PNG · epubcheck 0/0/0/0 · 반려까지 13시간",
+       "en": "post 1 Bookk EPUB cover 300 dpi — 1600×2560 embedded JPEG plus seven vector BOOKK logos · 2481×3508 PNG · epubcheck 0/0/0/0 · rejected 13 hours after sending"
+      },
+      {
+       "ko": "글 2 Supabase 저장량 실사 — 대시보드 기간 평균 1.631/1GB vs 실제 3,351객체 5.38GB · Pro $49.46→$27.50(−44%) 읽기 전용 조사",
+       "en": "post 2 Supabase storage audit — dashboard period average 1.631/1 GB vs real 3,351 objects at 5.38 GB · Pro $49.46→$27.50 (−44%), read-only"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "부크크 앞표지 300dpi",
+        "en": "Bookk cover 300 dpi"
+       },
+       "url": "blog/posts/bookk-cover-page-raster-300dpi.html"
+      },
+      {
+       "label": {
+        "ko": "Supabase 5.38GB 실사",
+        "en": "Supabase 5.38 GB audit"
+       },
+       "url": "blog/posts/supabase-5gb-quota-audit.html"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 1",
+        "en": "LinkedIn 1"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7543831676393672704/"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 2",
+        "en": "LinkedIn 2"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7543832577170923521/"
+      }
+     ]
+    },
+    {
+     "slug": "supabase-quota-savings",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "Supabase 절약 실행 — VACUUM FULL 664→477.5MiB(−195MB)·records→semi 1단계 583,844행 완료, 2단계는 원상복구(−$11.66/월) · R2는 hCaptcha·결제 오류로 미활성",
+      "en": "Supabase savings executed — VACUUM FULL 664→477.5 MiB (−195 MB), records→semi step 1 of 583,844 rows done, step 2 reverted ($11.66/mo saved), R2 left inactive behind hCaptcha and a payment error"
+     },
+     "desc": {
+      "ko": "09:13 사용자가 절약 선택 카드에 「추천안 일괄 진행」으로 답해 실행에 들어갔습니다. open-go-kr-archive는 VACUUM FULL로 664MiB→477.5MiB(−195MB)가 됐고(실제 491,383행·119,432행 확인), records→semi 1단계는 PostgreSQL 포트가 막혀 Management API SQL로 43테이블 583,844행을 gzip JSONL·80MB로 백업(Drive 8파일)해 host의 records 스키마에 적재했습니다. 행 수 차이 0·인덱스 112·함수 81·RLS 43/43·정책 38로 옮긴 뒤 커밋 c490020과 Vercel 재배포로 /feed/records 5,492건이 정상 응답했습니다. 2단계(stock→새 Free 조직)는 무료 프로젝트 한도가 계정당 2개라 Transfer 뒤 Resume가 막혀 사용자가 「원상복구」를 골랐고, stock을 changgi Pro로 되돌린 뒤 open-go-kr-archive를 재개해 문서 491,384건·stocks 726개를 확인했습니다. 절감은 월 $11.66(Pro 예상 $49.39)으로 줄었습니다. Cloudflare R2는 결제 오류와 hCaptcha 「나는 인간입니다」에서 멈춰 활성화되지 않았고, 대비 코드 changgi/musicfast 4d3a37c(R2 환경변수가 없으면 기존 Supabase로 폴백)와 준비 스크립트 4종을 푸시해 두었습니다.",
+      "en": "At 09:13 the user answered the savings card with “run the recommendation in full” and execution began. VACUUM FULL on open-go-kr-archive took it from 664 MiB to 477.5 MiB (−195 MB; 491,383 document rows and 119,432 file rows confirmed). In records→semi step 1, with the PostgreSQL port blocked, 43 tables and 583,844 rows were backed up through the Management API SQL as 80 MB of gzip JSONL (eight Drive files) and loaded into the host’s records schema: row count difference 0, 112 indexes, 81 functions, RLS 43/43, 38 policies. Commit c490020 and a Vercel redeploy then served /feed/records with 5,492 rows. Step 2 (stock → a new Free organisation) was blocked because the free project limit of two is per account, so Resume failed after the transfer; the user chose “restore”, stock returned to changgi Pro and open-go-kr-archive resumed with 491,384 documents and 726 stocks confirmed. The saving fell to $11.66 a month (Pro estimate $49.39). Cloudflare R2 stopped at a payment error and the hCaptcha “I am human” check and stayed inactive; the fallback code (changgi/musicfast 4d3a37c, falling back to Supabase when R2 env vars are absent) and four preparation scripts were pushed."
+     },
+     "figure": {
+      "ko": "VACUUM −195MB · 583,844행 이전 · −$11.66/월 · R2 미활성",
+      "en": "VACUUM −195 MB · 583,844 rows moved · −$11.66/mo · R2 inactive"
+     },
+     "metrics": [
+      {
+       "ko": "VACUUM FULL 664MiB→477.5MiB(−195MB) · open-go-kr-archive 문서 491,383행·파일 119,432행 확인 · 재개 후 491,384건",
+       "en": "VACUUM FULL 664→477.5 MiB (−195 MB) · open-go-kr-archive 491,383 documents, 119,432 files confirmed · 491,384 after resume"
+      },
+      {
+       "ko": "records→semi 1단계 — 43테이블 583,844행(gzip JSONL 80MB·Drive 8파일) 행 수 차이 0 · 인덱스 112·함수 81·RLS 43/43·정책 38 · 커밋 c490020 · /feed/records 5,492",
+       "en": "records→semi step 1 — 43 tables, 583,844 rows (80 MB gzip JSONL, 8 Drive files), row difference 0 · 112 indexes, 81 functions, RLS 43/43, 38 policies · commit c490020 · /feed/records 5,492"
+      },
+      {
+       "ko": "2단계 원상복구 — stock changgi Pro 복귀·stocks 726개 · 월 절감 $11.66(Pro 예상 $49.39) · changgigo Free는 DB 516/500MB·Storage 1.68/1GB 초과 유지(유예 2027-01-28)",
+       "en": "step 2 restored — stock back on changgi Pro, 726 stocks · $11.66/mo saved (Pro estimate $49.39) · changgigo Free still over quota at DB 516/500 MB, storage 1.68/1 GB (grace to 2027-01-28)"
+      },
+      {
+       "ko": "R2 — 결제 오류·hCaptcha로 미활성 · changgi/musicfast 4d3a37c(R2 env 없으면 Supabase 폴백)·준비 스크립트 4종",
+       "en": "R2 — inactive after a payment error and hCaptcha · changgi/musicfast 4d3a37c (Supabase fallback without R2 env) and four preparation scripts"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "edge-extensions-live",
+     "area": {
+      "ko": "크롬 확장",
+      "en": "Extensions"
+     },
+     "title": {
+      "ko": "Microsoft Edge 스토어 확장 2종 게시 확인 — NextSAST GitHub PR Guard·Public Style & Humanizer Guard, 5채널 홍보",
+      "en": "Two extensions confirmed live in the Microsoft Edge store — NextSAST GitHub PR Guard and Public Style & Humanizer Guard — promoted on five channels"
+     },
+     "desc": {
+      "ko": "10:03 공개 스토어 목록 실측으로 「NextSAST GitHub PR Guard — Local Scan」과 「Public Style & Humanizer Guard」(게시자 Changgi Song) 둘 다 게시(승인)된 것을 확인했습니다(Partner Center 로그인 화면은 빈 화면, Gmail 결과 메일 0통). 사용자가 「sns 홍보 추진해줘」라고 답해 10:40 Instagram 9장 캐러셀·Threads·Facebook·LinkedIn 영문·YouTube 커뮤니티 5채널에 실제 기능만 담은 새 문안으로 게시를 마쳤습니다(X는 로그인돼 있지 않아 제외).",
+      "en": "At 10:03 the public store listings confirmed both “NextSAST GitHub PR Guard — Local Scan” and “Public Style & Humanizer Guard” (publisher Changgi Song) as published (Partner Center stayed on a blank sign-in screen; no result mail arrived). The user replied “sns 홍보 추진해줘”, and by 10:40 a nine-image Instagram carousel, Threads, Facebook, an English LinkedIn post and the YouTube community tab carried new copy limited to real features on five channels; X was left out because it is not signed in."
+     },
+     "figure": {
+      "ko": "Edge 확장 2종 게시 · 5채널 홍보 · X 제외",
+      "en": "2 Edge extensions live · promoted on 5 channels · X excluded"
+     },
+     "metrics": [
+      {
+       "ko": "NextSAST GitHub PR Guard — Local Scan — microsoftedge.microsoft.com/addons/detail/opbfndiegjdejofdollcboondcbciepaa",
+       "en": "NextSAST GitHub PR Guard — Local Scan — microsoftedge.microsoft.com/addons/detail/opbfndiegjdejofdollcboondcbciepaa"
+      },
+      {
+       "ko": "Public Style & Humanizer Guard — microsoftedge.microsoft.com/addons/detail/chohkciglcoofbhbplgjfkbiadlgpkpo",
+       "en": "Public Style & Humanizer Guard — microsoftedge.microsoft.com/addons/detail/chohkciglcoofbhbplgjfkbiadlgpkpo"
+      },
+      {
+       "ko": "홍보 5채널 — Instagram p/DhjdjEwCCxX(9장 캐러셀)·Threads DhjdWhfH7SN·Facebook·LinkedIn urn:li:ugcPost:7543851941047517186·YouTube 커뮤니티 · X 제외",
+       "en": "five channels — Instagram p/DhjdjEwCCxX (9-image carousel), Threads DhjdWhfH7SN, Facebook, LinkedIn urn:li:ugcPost:7543851941047517186, YouTube community · X excluded"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Edge — NextSAST GitHub PR Guard",
+        "en": "Edge — NextSAST GitHub PR Guard"
+       },
+       "url": "https://microsoftedge.microsoft.com/addons/detail/opbfndiegjdejofdollcboondcbciepaa"
+      },
+      {
+       "label": {
+        "ko": "Edge — Public Style & Humanizer Guard",
+        "en": "Edge — Public Style & Humanizer Guard"
+       },
+       "url": "https://microsoftedge.microsoft.com/addons/detail/chohkciglcoofbhbplgjfkbiadlgpkpo"
+      },
+      {
+       "label": {
+        "ko": "Instagram 홍보",
+        "en": "Instagram post"
+       },
+       "url": "https://www.instagram.com/p/DhjdjEwCCxX/"
+      }
+     ]
+    },
+    {
+     "slug": "dev-ci-green",
+     "area": {
+      "ko": "개발·SaaS",
+      "en": "Engineering & SaaS"
+     },
+     "title": {
+      "ko": "MusicFast·records-ai-workspace CI 빨간불 2건 초록 — 65424b6·e33a66c, ClubFast /me?lang=en 언어 보존 Draft PR #1",
+      "en": "Two red CI runs turn green on MusicFast and records-ai-workspace (65424b6, e33a66c) — plus ClubFast Draft PR #1 preserving /me?lang=en language"
+     },
+     "desc": {
+      "ko": "14회차 점검에서 잡힌 CI 실패 2건을 고쳤습니다. changgi/musicfast 65424b6은 gate_selftest.json·doc_sync_facts.json·README.md의 시험 수를 68→77로 맞춰 CI run 52741720705가 success(gate_selftest 7/7·verify_doc_sync 10/10)가 됐고, changgi/records-ai-workspace e33a66c는 src/services/supabase.ts에 RecordsSupabaseClient 타입 별칭을 도입해 TS2322 4건을 없애 CI run 52742052206의 잡 6개가 모두 통과했습니다. 저녁에는 ClubFast Draft PR #1(f358039)이 /me?lang=en 로그인 가드에서 언어를 보존하도록 고쳐 vitest 40/40·CI 52770149123·Vercel 모두 통과했습니다.",
+      "en": "The two CI failures caught in check round 14 were fixed. On changgi/musicfast, 65424b6 aligned the test counts in gate_selftest.json, doc_sync_facts.json and README.md from 68 to 77, turning CI run 52741720705 to success (gate_selftest 7/7, verify_doc_sync 10/10). On changgi/records-ai-workspace, e33a66c introduced a RecordsSupabaseClient type alias in src/services/supabase.ts to clear four TS2322 errors, and all six jobs of CI run 52742052206 passed. In the evening ClubFast Draft PR #1 (f358039) kept the language through the /me?lang=en sign-in guard with vitest 40/40, CI 52770149123 and Vercel all passing."
+     },
+     "figure": {
+      "ko": "CI 2건 초록 · 65424b6·e33a66c · ClubFast PR #1 40/40",
+      "en": "2 CI runs green · 65424b6, e33a66c · ClubFast PR #1 40/40"
+     },
+     "metrics": [
+      {
+       "ko": "musicfast 65424b6 — 시험 수 68→77 동기화 · CI run 52741720705 success · gate_selftest 7/7 · verify_doc_sync 10/10",
+       "en": "musicfast 65424b6 — test counts synced 68→77 · CI run 52741720705 success · gate_selftest 7/7 · verify_doc_sync 10/10"
+      },
+      {
+       "ko": "records-ai-workspace e33a66c — RecordsSupabaseClient 타입 별칭 · TS2322 4건 해소 · CI run 52742052206 success(잡 6개)",
+       "en": "records-ai-workspace e33a66c — RecordsSupabaseClient type alias · four TS2322 errors cleared · CI run 52742052206 success (six jobs)"
+      },
+      {
+       "ko": "clubfast Draft PR #1 f358039 — /me?lang=en 로그인 가드 언어 보존 · vitest 40/40 · CI 52770149123 · Vercel pass",
+       "en": "clubfast Draft PR #1 f358039 — language kept through the /me?lang=en sign-in guard · vitest 40/40 · CI 52770149123 · Vercel pass"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "notification-server-v33",
+     "area": {
+      "ko": "개발·인프라",
+      "en": "Engineering & infrastructure"
+     },
+     "title": {
+      "ko": "notification-server v33·PR #7 머지(cc512c2)와 dual-pc-video-wall·kara-project·tna-korea-project — 공유 링크 5건 개선분 정리, 프로젝트 개요 190파일·31,867줄",
+      "en": "notification-server v33, PR #7 merged (cc512c2), dual-pc-video-wall, kara-project and tna-korea-project — five shared links handled, project overview at 190 files and 31,867 lines"
+     },
+     "desc": {
+      "ko": "사용자가 보낸 공유 링크 5건(개선분 3·프로젝트화 2)을 정리했습니다. kara-project(43438a89)는 3-way 병합 5d9ab49 뒤 ci.yml 푸시가 GitHub App workflows 권한 부족으로 거절돼 웹 커밋 c35d6fc→35b868a로 반영(CI 52747372977·Pages 52747371151 성공), tna-korea-project(17eb0ec2)는 mkdir 1줄을 고쳐 dda457f 푸시(39 passed·0 error), notification-server는 v33(769beb2·Pages 200·CI 52745969483 성공)에 이어 PR #7을 squash 머지(cc512c2·ESLint 10 flat config·Jest 30.5.2·CI 52760714686 success·PR #2 자동 CLOSED)하고 PR #3·#4·#6과 named export(2a62547)까지 CI 초록으로 합쳤습니다. 프로젝트화 A(7436c354)는 changgi/dual-pc-video-wall로 GitHub Pages 라이브(HTTP 200·CI 3/3·NextSAST 0)를 열었고, 후속 정리로 PROJECT_OVERVIEW.html이 190파일·31,867줄(테이블 칩 137/137 정합·main a341d63·gh-pages df9f3f8)이 됐습니다.",
+      "en": "Five shared links the user sent (three improvements, two project setups) were handled. kara-project (43438a89) finished a 3-way merge (5d9ab49); pushing ci.yml was refused for lack of GitHub App workflows permission, so the change went in through web commits c35d6fc→35b868a (CI 52747372977 and Pages 52747371151 succeeded). tna-korea-project (17eb0ec2) had a one-line mkdir fix pushed as dda457f (39 passed, 0 errors). notification-server reached v33 (769beb2, Pages 200, CI 52745969483) and then squash-merged PR #7 (cc512c2, ESLint 10 flat config, Jest 30.5.2, CI 52760714686 success, PR #2 auto-closed), followed by PR #3, #4, #6 and a named export (2a62547), all green. Project setup A (7436c354) opened changgi/dual-pc-video-wall live on GitHub Pages (HTTP 200, CI 3/3, NextSAST 0), and the follow-up cleanup brought PROJECT_OVERVIEW.html to 190 files and 31,867 lines with table chips 137/137 consistent (main a341d63, gh-pages df9f3f8)."
+     },
+     "figure": {
+      "ko": "v33 · PR #7 머지 · 4개 저장소 라이브 · 190파일 31,867줄",
+      "en": "v33 · PR #7 merged · 4 repos live · 190 files, 31,867 lines"
+     },
+     "metrics": [
+      {
+       "ko": "notification-server v33 769beb2(Pages 200·CI 52745969483) · PR #7 cc512c2 머지(ESLint 10·Jest 30.5.2·CI 52760714686 success·PR #2 CLOSED) · PR #3·#4·#6+named export 2a62547",
+       "en": "notification-server v33 769beb2 (Pages 200, CI 52745969483) · PR #7 cc512c2 merged (ESLint 10, Jest 30.5.2, CI 52760714686 success, PR #2 closed) · PR #3, #4, #6 and named export 2a62547"
+      },
+      {
+       "ko": "dual-pc-video-wall Pages 라이브(HTTP 200·CI 3/3·NextSAST 0) · PROJECT_OVERVIEW.html 190파일·31,867줄(테이블 칩 137/137·main a341d63·gh-pages df9f3f8)",
+       "en": "dual-pc-video-wall live on Pages (HTTP 200, CI 3/3, NextSAST 0) · PROJECT_OVERVIEW.html 190 files, 31,867 lines (table chips 137/137, main a341d63, gh-pages df9f3f8)"
+      },
+      {
+       "ko": "kara-project 35b868a(CI 52747372977·Pages 52747371151 성공) · tna-korea-project dda457f(39 passed·0 error)",
+       "en": "kara-project 35b868a (CI 52747372977, Pages 52747371151 success) · tna-korea-project dda457f (39 passed, 0 errors)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "ghidra-nextsast",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "Ghidra×NextSAST 소스+바이너리 양방향 보안 점검 스파이크 — GitHub Actions 무료 러너로 Step 1·2 통과(52757055880·52766410981), 라벨 오탐 1건 수정",
+      "en": "Ghidra × NextSAST binary-plus-source security spike — Steps 1 and 2 pass on free GitHub Actions runners (52757055880, 52766410981), one label false positive fixed"
+     },
+     "desc": {
+      "ko": "사용자가 보낸 Ghidra(NSA 리버스 엔지니어링 프레임워크) 글을 정리해 NextSAST와의 양방향 점검 설계안(451줄, 로컬 설치 대신 GitHub Actions 무료 러너 권장)을 만들고 사용자 승인으로 웹 커밋·실행에 들어갔습니다. Step 1 워크플로 첫 실행 52755226870이 26초 만에 중단돼 원인을 고쳐 53eeb9b로 재실행한 52757055880이 120초 rc=0으로, NextSAST CI 52757008937이 1,581 passed로 통과했습니다. Step 2 바이너리 게이트(bc4af22·run 52763588511)는 차단 0건에 문자열 라벨 오탐 1건을 잡아내 9a8892e로 고쳤고(11/11 테스트·nextsast-rust 후보 1→0) 재실행 52766410981이 nextsast-rust 후보 0·rattle 5종 유지로 통과했습니다.",
+      "en": "A Ghidra (NSA’s reverse-engineering framework) article the user sent was written up into a two-way scanning design with NextSAST (451 lines, recommending free GitHub Actions runners over a local install). Web commits and runs followed with the user’s approval. Step 1’s first run 52755226870 stopped after 26 seconds; after fixes in 53eeb9b the rerun 52757055880 finished in 120 s with rc=0, and NextSAST CI 52757008937 passed with 1,581 tests. Step 2’s binary gate (bc4af22, run 52763588511) blocked nothing and caught one string-label false positive, fixed in 9a8892e (11/11 tests, nextsast-rust candidates 1→0); rerun 52766410981 passed with zero nextsast-rust candidates and the five rattle findings kept."
+     },
+     "figure": {
+      "ko": "Step 1·2 통과 · 1,581 passed · 오탐 1→0 · 무료 러너",
+      "en": "Steps 1–2 pass · 1,581 passed · false positive 1→0 · free runners"
+     },
+     "metrics": [
+      {
+       "ko": "Step 1 — run 52757055880 120초 rc=0 · NextSAST CI 52757008937 1,581 passed · 수정 53eeb9b(mkdir -p·set +e·pip 1줄화·nextsast:ignore-file)",
+       "en": "Step 1 — run 52757055880 120 s, rc=0 · NextSAST CI 52757008937 1,581 passed · fix 53eeb9b (mkdir -p, set +e, single-line pip install, nextsast:ignore-file)"
+      },
+      {
+       "ko": "Step 2 — ghidra-binary-gate.yml bc4af22 · run 52763588511 차단 0·라벨 오탐 1 · 9a8892e 수정(11/11 테스트·후보 1→0) · 재실행 52766410981 후보 0·rattle 5종 유지",
+       "en": "Step 2 — ghidra-binary-gate.yml bc4af22 · run 52763588511 blocked 0, one label false positive · fix 9a8892e (11/11 tests, candidates 1→0) · rerun 52766410981 zero candidates, five rattle findings kept"
+      },
+      {
+       "ko": "설계안 451줄 · 보정안·테스트 4ff72d6(8/8) · 범위: 업로드 소스+바이너리 양방향",
+       "en": "design 451 lines · adjustment and tests 4ff72d6 (8/8) · scope: uploaded source and binaries in both directions"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "NextSAST",
+        "en": "NextSAST"
+       },
+       "url": "https://nextsast.archives.ai.kr/"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "github-red-lights",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "GitHub 빨간불 해소 — korus-records gitleaks 수정(d45b3e4)·korea-archive-mcp #556 자동 종료·nrich 재수집(arch 101건 복구), archive-bm-tools PR #49·#50 머지·#51 Draft",
+      "en": "GitHub red lights cleared — korus-records gitleaks fix (d45b3e4), korea-archive-mcp #556 closed, nrich recrawled (101 arch rows restored), archive-bm-tools #49 and #50 merged, #51 drafted"
+     },
+     "desc": {
+      "ko": "korus-records는 tests/test_identity.py 21행 테스트 더미 키가 gitleaks 전체 이력 스캔에 걸린 문제를 .gitleaks.toml 허용 목록과 인라인 주석(d45b3e4)으로 고쳐 ci·deploy·uptime 3종을 통과시켰습니다. korea-archive-mcp #556은 외부 TNA API 일시 503이 원인이었고 재실행 52622010154(182건 실패 0)가 통과하며 자동 종료됐으며, nrich 로컬 재수집으로 arch 101건을 복구(8ca2f12·20/21종 성공·Pages 배포 52748852517 성공)했습니다. archive-bm-tools는 PR #49(e92f9d4)·#50(97f9bc2)이 머지되고 Draft PR #51(db3952a·mandate_map.py CP949와 pre_tool_guard.py -o 원본/x 우회 차단)이 CI 초록으로 올라왔습니다. 새 열린 이슈 #557(foia 시간 초과)도 확인했습니다.",
+      "en": "korus-records cleared a gitleaks full-history hit on the test dummy key at line 21 of tests/test_identity.py with an allow list in .gitleaks.toml and an inline comment (d45b3e4), passing ci, deploy and uptime. korea-archive-mcp #556 traced to a temporary 503 from the external TNA API and closed itself when rerun 52622010154 passed (182 tests, 0 failures). A local nrich recrawl restored 101 arch rows (8ca2f12, 20 of 21 types succeeded, Pages deploy 52748852517 success). archive-bm-tools merged PR #49 (e92f9d4) and #50 (97f9bc2) and raised Draft PR #51 (db3952a: CP949 in mandate_map.py and blocking the pre_tool_guard.py -o bypass) with CI green. New issue #557 (foia timeout) was noted."
+     },
+     "figure": {
+      "ko": "#556 자동 종료 · arch 101건 복구 · PR #49·#50 머지 · #51 Draft",
+      "en": "#556 closed · 101 arch rows restored · PR #49, #50 merged · #51 drafted"
+     },
+     "metrics": [
+      {
+       "ko": "korus-records d45b3e4 — .gitleaks.toml 허용 목록+인라인 주석 · ci·deploy·uptime 3종 통과",
+       "en": "korus-records d45b3e4 — .gitleaks.toml allow list and inline comment · ci, deploy, uptime all pass"
+      },
+      {
+       "ko": "korea-archive-mcp #556 — 재실행 52622010154 182건 실패 0 자동 종료 · nrich 로컬 재수집 8ca2f12(20/21종 성공) arch 101건 복구 · Pages 52748852517 success",
+       "en": "korea-archive-mcp #556 — rerun 52622010154, 182 tests 0 failures, auto-closed · nrich local recrawl 8ca2f12 (20/21 types) restored 101 arch rows · Pages 52748852517 success"
+      },
+      {
+       "ko": "archive-bm-tools PR #49 e92f9d4 머지 · PR #50 97f9bc2 머지 · Draft PR #51 db3952a(mandate_map CP949·pre_tool_guard -o 우회 차단) CI 초록",
+       "en": "archive-bm-tools PR #49 e92f9d4 merged · PR #50 97f9bc2 merged · Draft PR #51 db3952a (mandate_map CP949, pre_tool_guard -o bypass blocked) CI green"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "korea-archive-mcp #556",
+        "en": "korea-archive-mcp #556"
+       },
+       "url": "https://github.com/changgi/korea-archive-mcp/issues/556"
+      },
+      {
+       "label": {
+        "ko": "archive-bm-tools PR #51",
+        "en": "archive-bm-tools PR #51"
+       },
+       "url": "https://github.com/changgi/archive-bm-tools/pull/51"
+      }
+     ]
+    },
+    {
+     "slug": "ai-pose-gallery-mcp",
+     "area": {
+      "ko": "MCP·도구",
+      "en": "MCP & tools"
+     },
+     "title": {
+      "ko": "AI Pose Gallery MCP 완전 흡수 — ai-dev-toolkit 3.81.0(a90fd04), 8도구·7,162건·CC0 Portrait 1,499장 · awesome-ai-agents 3.82.0(698개 에이전트)도 흡수",
+      "en": "AI Pose Gallery MCP fully absorbed — ai-dev-toolkit 3.81.0 (a90fd04) with eight tools, 7,162 items and 1,499 CC0 portraits — plus awesome-ai-agents 3.82.0 (698 agents)"
+     },
+     "desc": {
+      "ko": "사용자가 공유한 AI Pose Gallery MCP(https://ai-pose-gallery.anhao.app/mcp)를 실측해 HTTP 200·Streamable HTTP·무인증·8도구·7,162건, 라이선스는 Portrait 1,499장·Shisei 57세트만 CC0 1.0임을 확인하고 「완벽하게 다 흡수해줘」 지시로 흡수했습니다. 표준 라이브러리만 쓰는 pose_gallery_mcp.py(1,010줄·SFW 강제·CC0 태그)를 만들어 로컬 테스트 39/39 OK, NextSAST 93/100(CRITICAL 0·HIGH 0), 실전 샘플 3종·활용 가이드 246줄을 갖췄고 ai-dev-toolkit 3.81.0(a90fd04)은 toolkit-gates·toolkit-selftest 모두 success, 스킬 75→76이 됐습니다. 이어서 사용자가 보낸 slavakurilyak/awesome-ai-agents는 3.82.0(86fe15e)으로 흡수해 698개 에이전트·36개 카테고리를 찾는 검색 CLI(skills/agent-ecosystem-finder)를 더했습니다.",
+      "en": "The AI Pose Gallery MCP the user shared (https://ai-pose-gallery.anhao.app/mcp) was measured as HTTP 200, Streamable HTTP, no auth, eight tools and 7,162 items, with only 1,499 portraits and 57 Shisei sets under CC0 1.0. On “absorb it completely” it was absorbed: a standard-library-only pose_gallery_mcp.py (1,010 lines, SFW enforced, CC0 tags) passed 39/39 local tests, scored NextSAST 93/100 (CRITICAL 0, HIGH 0), with three practical samples and a 246-line guide; ai-dev-toolkit 3.81.0 (a90fd04) passed toolkit-gates and toolkit-selftest and moved skills 75→76. The user’s slavakurilyak/awesome-ai-agents was then absorbed as 3.82.0 (86fe15e), adding a search CLI (skills/agent-ecosystem-finder) over 698 agents in 36 categories."
+     },
+     "figure": {
+      "ko": "3.81.0·3.82.0 · 8도구 7,162건 · 39/39 OK · 698 에이전트",
+      "en": "3.81.0, 3.82.0 · 8 tools, 7,162 items · 39/39 OK · 698 agents"
+     },
+     "metrics": [
+      {
+       "ko": "AI Pose Gallery MCP — HTTP 200·8도구·7,162건·Portrait 1,499장 CC0 1.0 · pose_gallery_mcp.py 1,010줄 · 로컬 테스트 39/39 · NextSAST 93/100(CRITICAL 0·HIGH 0) · 샘플 3종·가이드 246줄",
+       "en": "AI Pose Gallery MCP — HTTP 200, 8 tools, 7,162 items, 1,499 CC0 portraits · pose_gallery_mcp.py 1,010 lines · 39/39 local tests · NextSAST 93/100 (CRITICAL 0, HIGH 0) · three samples, 246-line guide"
+      },
+      {
+       "ko": "ai-dev-toolkit 3.81.0 a90fd04 — toolkit-gates·toolkit-selftest success · 스킬 75→76",
+       "en": "ai-dev-toolkit 3.81.0 a90fd04 — toolkit-gates and toolkit-selftest success · skills 75→76"
+      },
+      {
+       "ko": "awesome-ai-agents 3.82.0 86fe15e — agent-ecosystem-finder CLI · 698개 에이전트·36 카테고리",
+       "en": "awesome-ai-agents 3.82.0 86fe15e — agent-ecosystem-finder CLI · 698 agents, 36 categories"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "AI Pose Gallery MCP",
+        "en": "AI Pose Gallery MCP"
+       },
+       "url": "https://ai-pose-gallery.anhao.app/mcp"
+      },
+      {
+       "label": {
+        "ko": "awesome-ai-agents",
+        "en": "awesome-ai-agents"
+       },
+       "url": "https://github.com/slavakurilyak/awesome-ai-agents"
+      }
+     ]
+    },
+    {
+     "slug": "lightpanda-sweep",
+     "area": {
+      "ko": "도구·개발",
+      "en": "Tools & engineering"
+     },
+     "title": {
+      "ko": "Lightpanda 브라우저 스파이크(0.45초·62.3MB vs Chromium 2.23초·764.0MB) → 링크 스윕·doctor 사전 게이트 — 627링크 결함 4건·신규 Pages 7곳 588/588 HTTP 200",
+      "en": "Lightpanda browser spike (0.45 s, 62.3 MB vs Chromium 2.23 s, 764.0 MB) → link sweep and doctor pre-gate — 4 real defects in 627 links, 588/588 HTTP 200 on new Pages sites"
+     },
+     "desc": {
+      "ko": "사용자가 보낸 Facebook 릴스의 Lightpanda 오픈소스를 실측해 0.45초·62.3MB(Chromium 2.23초·764.0MB)의 차이를 확인하고 링크 스윕과 doctor 사전 게이트를 적용했습니다. 포트폴리오 링크 627개 스윕에서 실제 결함 4건·회귀 0건, 쉽패스트·신규 Pages 7곳 스윕은 588/588 HTTP 200으로 통과했습니다.",
+      "en": "Lightpanda, an open-source browser from a Facebook reel the user sent, measured 0.45 s and 62.3 MB against Chromium’s 2.23 s and 764.0 MB; a link sweep and a doctor pre-gate were then applied. A 627-link portfolio sweep found four real defects with zero regressions, and the sweep of the ShipFast and seven new Pages sites passed 588/588 with HTTP 200."
+     },
+     "figure": {
+      "ko": "0.45초·62.3MB · 627링크 결함 4건 · 588/588 200",
+      "en": "0.45 s, 62.3 MB · 4 defects in 627 links · 588/588 200"
+     },
+     "metrics": [
+      {
+       "ko": "Lightpanda 스파이크 — 0.45초·62.3MB vs Chromium 2.23초·764.0MB (deliverables/reference/lightpanda-spike-20261230.md)",
+       "en": "Lightpanda spike — 0.45 s, 62.3 MB vs Chromium 2.23 s, 764.0 MB (deliverables/reference/lightpanda-spike-20261230.md)"
+      },
+      {
+       "ko": "링크 스윕 — 627링크 실제 결함 4건·회귀 0건",
+       "en": "link sweep — 627 links, four real defects, zero regressions"
+      },
+      {
+       "ko": "쉽패스트·신규 Pages 7곳 Lightpanda 스윕 — 588/588 HTTP 200",
+       "en": "Lightpanda sweep of ShipFast and seven new Pages sites — 588/588 HTTP 200"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "blender-3d-22-sites",
+     "area": {
+      "ko": "도구·개발",
+      "en": "Tools & engineering"
+     },
+     "title": {
+      "ko": "Blender 코드 3D 도시 22곳 완주 — 사용자 요청 21곳을 서울 3곳·배치 A~D(4·4·4·6곳)로 나눠 4슬롯 병행, 곳마다 5초 프리뷰·overview",
+      "en": "Blender code-built 3D city for 22 sites — 21 requested sites split into Seoul 3 and batches A–D (4, 4, 4, 6) across four parallel slots, each with a 5-second preview and an overview"
+     },
+     "desc": {
+      "ko": "청계광장 468동 스파이크에 이어 사용자가 세 차례에 걸쳐 서울 3곳·배치 A 4곳·배치 B 4곳·배치 C 4곳·배치 D 6곳, 모두 21곳을 요청해 4개 슬롯을 전부 채워 Cycles CPU로 병행 제작했습니다(청계광장 포함 22곳). 각 지역은 640×360·24fps 5~5.5초 프리뷰 MP4, .blend, contact_sheet.png, meta.json, all_sites_overview.png로 묶였고 카메라 프로브 issues 0·근접 하한 검사 0건·NextSAST 0건이었습니다. 배치 B에서는 교육청 청사가 2026년 4월 용산 신청사로 이전한 사실을 반영했고, 배치 D는 120프레임·8spp로 240MB를 산출했습니다. 4슬롯이 Blender로 채워진 동안 성탄 EP53은 슬롯이 빌 때까지 대기했습니다.",
+      "en": "After the 468-building Cheonggye Plaza spike the user requested, over three messages, 21 more sites — Seoul 3 and batches A 4, B 4, C 4 and D 6 — filling all four slots with parallel Cycles CPU renders (22 sites including the spike). Each site came with a 640×360, 24 fps, 5–5.5 s preview MP4, .blend, contact_sheet.png, meta.json and a shared all_sites_overview.png, with camera probe issues 0, zero near-ground checks and NextSAST 0. Batch B reflected the education office’s move to its new Yongsan building in April 2026, and batch D produced 240 MB at 120 frames and 8 spp. While the four slots were busy with Blender, Christmas EP53 waited for a free slot."
+     },
+     "figure": {
+      "ko": "22곳 완주 · 21곳 요청 · 4슬롯 병행 · 프리뷰 MP4 21편",
+      "en": "22 sites done · 21 requested · 4 parallel slots · 21 preview MP4s"
+     },
+     "metrics": [
+      {
+       "ko": "서울 3곳(12초 프리뷰 10.8분) · 배치 A 4곳(5.5초·10spp·전 프레임 검사 0) · 배치 B 4곳(169MB) · 배치 C 4곳(5.0초·카메라 충돌 0) · 배치 D 6곳(240MB·120프레임·8spp·issues 0·NextSAST 0)",
+       "en": "Seoul 3 (12 s preview, 10.8 min) · batch A 4 (5.5 s, 10 spp, zero frame-check issues) · batch B 4 (169 MB) · batch C 4 (5.0 s, zero camera collisions) · batch D 6 (240 MB, 120 frames, 8 spp, issues 0, NextSAST 0)"
+      },
+      {
+       "ko": "청계광장 468동 스파이크 포함 22곳 · 곳마다 .blend·contact_sheet.png·meta.json·all_sites_overview.png",
+       "en": "22 sites including the 468-building Cheonggye Plaza spike · each with .blend, contact_sheet.png, meta.json and all_sites_overview.png"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "100day-day7",
+     "area": {
+      "ko": "100일 도전",
+      "en": "100-day challenge"
+     },
+     "title": {
+      "ko": "100일 도전 Day 7(D-94) 인스타그램 릴스 게시 — 19:42:52, 34.30초, 프로필 331→332·Drive 40파일",
+      "en": "100-Day Challenge Day 7 (D-94) Instagram reel posted — 19:42:52, 34.30 s, profile 331→332, 40 Drive files"
+     },
+     "desc": {
+      "ko": "19:08 출격한 Day 7 릴스가 19:42:52 1차 시도 만에 Instagram(https://www.instagram.com/p/DhkdpY7Bj_d/)에 게시됐습니다. 핵심 문장은 「하루 만에 3D 도시 22곳, 서점 입점 1권, 그리고 쉼표 하나였습니다.」였고, 프로필 게시물 331→332·고정 댓글 873자·AI 레이블 켬, QC는 34.30초·−15.5 LUFS·TP −1.5 dBFS·black/freeze 0·자막 18큐 PASS·세이프존 위반 0·대본 100/100·표현 금지어 0·유료 0원이었습니다. Drive에는 40파일이 백업됐고 다음 Day 8은 12-31 19:00(D-93)입니다.",
+      "en": "The Day 7 reel launched at 19:08 was posted to Instagram (https://www.instagram.com/p/DhkdpY7Bj_d/) at 19:42:52 on the first attempt. Its key line was “22 3D cities, one book into the store, and one comma — in a single day”; the profile went 331→332 posts, with an 873-character pinned comment and the AI label on. QC: 34.30 s, −15.5 LUFS, TP −1.5 dBFS, black/freeze 0, 18 subtitle cues PASS, zero safe-zone violations, script 100/100, zero banned expressions, zero paid cost. Forty files were backed up to Drive; Day 8 is 31 Dec 19:00 (D-93)."
+     },
+     "figure": {
+      "ko": "Day 7 게시 19:42:52 · 프로필 331→332 · 34.30초 · 0원",
+      "en": "Day 7 posted 19:42:52 · profile 331→332 · 34.30 s · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "Instagram p/DhkdpY7Bj_d · 19:42:52 게시 · AI 레이블 켬 · 고정 댓글 873자 · 프로필 331→332",
+       "en": "Instagram p/DhkdpY7Bj_d · posted 19:42:52 · AI label on · 873-character pinned comment · profile 331→332"
+      },
+      {
+       "ko": "34.30초 · −15.5 LUFS · TP −1.5 dBFS · black/freeze 0 · 자막 18큐 PASS · 세이프존 0 · 대본 100/100 · 표현 금지어 0 · 유료 0원",
+       "en": "34.30 s · −15.5 LUFS · TP −1.5 dBFS · black/freeze 0 · 18 subtitle cues PASS · safe zone 0 · script 100/100 · banned expressions 0 · zero cost"
+      },
+      {
+       "ko": "Drive peacle/100day-challenge_day007_D-94_20261230 40파일 · 다음 Day 8 2026-12-31 19:00(D-93)",
+       "en": "Drive peacle/100day-challenge_day007_D-94_20261230, 40 files · next Day 8, 31 Dec 2026 19:00 (D-93)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Instagram Day 7",
+        "en": "Instagram Day 7"
+       },
+       "url": "https://www.instagram.com/p/DhkdpY7Bj_d/"
+      }
+     ]
+    },
+    {
+     "slug": "giveaway-entries",
+     "area": {
+      "ko": "생활",
+      "en": "Everyday"
+     },
+     "title": {
+      "ko": "인스타그램 경품 응모 11건 — 오사카 오마이 호텔 숙박권 + 인스타 경품 10건, 당첨 발표 확인 예약 5회차·오사카 1회차 등록",
+      "en": "Eleven Instagram giveaway entries — an Osaka hotel stay plus ten giveaways, with five result-check schedules and one for Osaka"
+     },
+     "desc": {
+      "ko": "10:56 사용자가 보낸 Instagram 링크로 오마이 호텔×오리엔탈 호텔 오사카 4곳 숙박권 댓글 이벤트(포스트 DhUv--ks9LV·발표 2027-01-06)에 팔로우·댓글로 응모하고 1/6 확인 예약을 걸었습니다. 15:04 「이런 거 처럼 응모할 거 찾아서 다 응모해줘」 지시로 서브에이전트가 9건(안동월영호텔·행복황촌 마을호텔·네스트호텔·호텔 더 보타닉 세운 명동·밀리토피아호텔 바이마린 위례·데이투·힐리언스 선마을×오리온·오리온·해운대 씨클라우드호텔)에 응모했고, 「더 찾아바」로 해남 호텔 울돌소리(@uldolsori)까지 찾아내 오후 응모는 10건이 됐습니다. 발표일 확인 예약을 12-31 18:00·2027-01-01 18:00·01-05 21:00·01-08 18:00·01-27 18:00 다섯 회차로 등록했고, 당첨 시 개인정보 제출은 사용자에게 묻도록 경계를 적어 두었습니다. 태그 요건·이미지 댓글·회원가입은 지침대로 건너뛰었습니다.",
+      "en": "At 10:56 a link the user sent entered the Ohmy Hotel × Oriental Hotels Osaka comment giveaway (post DhUv--ks9LV, drawn 2027-01-06) by following and commenting, with a check scheduled for 6 Jan. At 15:04 the instruction “find things like this and enter them all” sent a subagent into nine more (Andong Wolyeong Hotel, Haengbok Hwangchon Village Hotel, Nest Hotel, Hotel The Botanic Seun Myeongdong, Militopia Hotel bymarine Wirye, Dayto, Healience Sun Village × Orion, Orion, Haeundae Sea Cloud Hotel); “더 찾아바” then found Haenam Hotel Uldolsori (@uldolsori), making ten in the afternoon. Result checks were registered for 31 Dec 18:00, 1 Jan 18:00, 5 Jan 21:00, 8 Jan 18:00 and 27 Jan 18:00, with a note to ask the user before submitting personal details on a win. Tag-a-friend, image-comment and sign-up requirements were skipped per the rule."
+     },
+     "figure": {
+      "ko": "응모 11건 · 발표 확인 예약 5회차+1 · 오사카 1/6",
+      "en": "11 entries · 5 check schedules plus one · Osaka 6 Jan"
+     },
+     "metrics": [
+      {
+       "ko": "오사카 오마이 호텔×오리엔탈 호텔 4곳 숙박권 — @ohmyhotel_ohmytrip·포스트 DhUv--ks9LV·기간 12/24~12/31·발표 2027-01-06 · 1/6 확인 예약",
+       "en": "Osaka Ohmy Hotel × Oriental Hotels stay for four hotels — @ohmyhotel_ohmytrip, post DhUv--ks9LV, 12/24–12/31, drawn 2027-01-06 · check scheduled 6 Jan"
+      },
+      {
+       "ko": "인스타 경품 10건 — 숙박권 6·쿠폰/상품 4 · @changgi2021 팔로우+댓글 · entries.md",
+       "en": "10 Instagram giveaways — six stays, four coupons or goods · @changgi2021 follow and comment · entries.md"
+      },
+      {
+       "ko": "당첨 발표 확인 예약 5회차 — 2026-12-31 18:00 · 2027-01-01 18:00 · 01-05 21:00 · 01-08 18:00 · 01-27 18:00",
+       "en": "five result-check schedules — 31 Dec 2026 18:00, 1 Jan 2027 18:00, 5 Jan 21:00, 8 Jan 18:00, 27 Jan 18:00"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "오사카 오마이 호텔 이벤트",
+        "en": "Osaka Ohmy Hotel giveaway"
+       },
+       "url": "https://www.instagram.com/p/DhUv--ks9LV/"
+      },
+      {
+       "label": {
+        "ko": "해남 호텔 울돌소리",
+        "en": "Haenam Hotel Uldolsori"
+       },
+       "url": "https://www.instagram.com/uldolsori/p/Dhg-8mvEjph/"
+      }
+     ]
+    },
+    {
+     "slug": "portfolio-1230",
+     "area": {
+      "ko": "포트폴리오",
+      "en": "Portfolio"
+     },
+     "title": {
+      "ko": "포트폴리오 12-30 정비 — report.html 390px 넘침 46px 해소(31c6f72)·허브 내비 242점 복구(3f4eca8·PR #1)·스테일 링크 2건 정리(8947529)",
+      "en": "Portfolio cleanup — 46 px mobile overflow fixed on report.html (31c6f72), 242-item hub menu restored (3f4eca8, PR #1), two stale links removed (8947529)"
+     },
+     "desc": {
+      "ko": "밤사이 검증에서 report.html의 390px 가로 넘침 46px(기술블로그 12-29 urn 토큰)가 잡혀 .rp-desc에 overflow-wrap:anywhere를 넣어 0px로 해소했습니다(31c6f72). 허브 내비는 g3 items의 쉼표 하나 누락으로 hub-nav.js:442 TypeError가 나 242점 메뉴가 51점에서 끊기던 결함을 PR #1(3f4eca8)로 고쳐 프로덕션 재검증 PASS(sameOriginErrors 0·허브 내비 242개 전부 렌더·게이트 N-8/8·F-5/5)가 됐습니다. 저녁에는 korea-records-paper-v20 비공개 전환을 반영해 404 링크 2건을 지우고 라이브 241과 정합을 맞췄으며(8947529·234/241 응답·연결만 7·prove 8/8 PASS), build_registry.py 병합 순서도 고쳤습니다.",
+      "en": "Overnight verification caught a 46 px horizontal overflow at 390 px on report.html (a 12-29 tech-blog urn token); overflow-wrap:anywhere on .rp-desc brought it to 0 px (31c6f72). The hub navigation threw a hub-nav.js:442 TypeError from one missing comma in g3 items and cut the 242-item menu at 51 items; PR #1 (3f4eca8) fixed it and production re-verification passed (sameOriginErrors 0, all 242 hub nav items render, gates N-8/8 and F-5/5). In the evening korea-records-paper-v20 having gone private was reflected by removing two 404 links and aligning with 241 live items (8947529, 234/241 respond with 7 connect-only, prove 8/8 PASS), and the build_registry.py merge order was fixed."
+     },
+     "figure": {
+      "ko": "390px 46→0px · 242점 메뉴 복구 · 스테일 링크 2건 정리 · prove 8/8",
+      "en": "390 px 46→0 px · 242-item menu restored · 2 stale links removed · prove 8/8"
+     },
+     "metrics": [
+      {
+       "ko": "31c6f72 — .rp-desc overflow-wrap:anywhere · 390px 가로 넘침 46px→0 (기술블로그 12-29 urn 토큰)",
+       "en": "31c6f72 — overflow-wrap:anywhere on .rp-desc · 390 px overflow 46 px→0 (12-29 tech-blog urn token)"
+      },
+      {
+       "ko": "3f4eca8 PR #1 — hub-nav.js:442 쉼표 누락 TypeError · 242점 메뉴 51점에서 끊김 해소 · sameOriginErrors 0 · 게이트 N-8/8·F-5/5",
+       "en": "3f4eca8 PR #1 — missing comma TypeError at hub-nav.js:442 · 242-item menu no longer cut at 51 · sameOriginErrors 0 · gates N-8/8, F-5/5"
+      },
+      {
+       "ko": "8947529 — 스테일 링크 2건 제거 · 라이브 241 정합 · 234/241 응답·연결만 7 · prove 8/8 PASS",
+       "en": "8947529 — two stale links removed · aligned with 241 live · 234/241 answer, 7 connect-only · prove 8/8 PASS"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "projects-round14",
+     "area": {
+      "ko": "포트폴리오",
+      "en": "Portfolio"
+     },
+     "title": {
+      "ko": "전체 프로젝트 14회차 점검 — 저장소 275·라이브 259면·CI 58곳 실패 2건 → 3순위 개선 승인으로 모두 초록, 레지스트리 276저장소·84제품·261라이브·CI 60 실패 0",
+      "en": "Project check round 14 — 275 repos, 259 live pages, 2 of 58 CI runs failing → all green after the top-three fixes; registry rebuilt at 276 repos, 84 products, 261 live and 60 CI with no failures"
+     },
+     "desc": {
+      "ko": "20:13 실측 기준 저장소 275(공개 262·비공개 13)·라이브 259면·CI 58곳 중 실패 2(musicfast 52649667693·records-ai-workspace 52650359789)·열린 PR 2·열린 이슈 4·NextSAST 표적 8곳 1,426건 유지·게이트 표준 쌍 36/58이었고, 파클 비서실 미니앱을 83카드로 갱신했습니다. 사용자가 「바로 개선 진행」을 눌러 1~3순위(CI 2건 수정, korea-archive-mcp nrich 재수집, report.html 넘침·build_registry.py·PR #49/#50 확인)를 3팀 동시 출격으로 돌려 CI 2건 초록·390px 넘침 0·drive.mjs prove 8/8 PASS·PR #49/#50 충돌 0이 됐습니다. 밤에 notification-server PR #7 머지 뒤 레지스트리를 다시 빌드해 저장소 276·제품 84·라이브 261·CI 60(실패 0)·G4 22가 됐습니다.",
+      "en": "As measured at 20:13: 275 repositories (262 public, 13 private), 259 live pages, 2 of 58 CI runs failing (musicfast 52649667693, records-ai-workspace 52650359789), 2 open PRs, 4 open issues, NextSAST’s eight target repos holding at 1,426 findings, 36 of 58 pairs on the standard gate; the Parcle secretariat mini-app was refreshed to 83 cards. The user pressed “바로 개선 진행” and the top three fixes — two CI repairs, the korea-archive-mcp nrich recrawl, and report.html overflow, build_registry.py and PR #49/#50 checks — ran in three parallel teams: both CI runs green, 390 px overflow 0, drive.mjs prove 8/8 PASS, PR #49/#50 with no conflicts. After notification-server PR #7 merged at night the registry was rebuilt to 276 repositories, 84 products, 261 live, 60 CI runs with 0 failures, G4 22."
+     },
+     "figure": {
+      "ko": "14회차 · 275저장소·259라이브·CI 58 → 276·84·261·CI 60 실패 0",
+      "en": "Round 14 · 275 repos, 259 live, CI 58 → 276, 84, 261, CI 60 with 0 failures"
+     },
+     "metrics": [
+      {
+       "ko": "14회차 20:13 — 저장소 275(공개 262·비공개 13) · 라이브 259면 · CI 58곳 실패 2 · 열린 PR 2 · 열린 이슈 4 · NextSAST 8곳 1,426 유지 · 게이트 표준 쌍 36/58",
+       "en": "round 14 at 20:13 — 275 repos (262 public, 13 private) · 259 live pages · 58 CI, 2 failing · 2 open PRs · 4 open issues · NextSAST eight repos hold at 1,426 · 36/58 standard gate pairs"
+      },
+      {
+       "ko": "3순위 개선 결과 — CI 2건 초록 · report.html 390px 넘침 0 · drive.mjs prove 8/8 PASS · PR #49/#50 충돌 0 · 파클 비서실 83카드",
+       "en": "top-three outcome — both CI runs green · report.html 390 px overflow 0 · drive.mjs prove 8/8 PASS · PR #49/#50 no conflicts · Parcle secretariat 83 cards"
+      },
+      {
+       "ko": "레지스트리 재빌드 22:38 — 저장소 275→276 · 제품 83→84 · 라이브 259→261 · CI 58→60(실패 0) · G4 21→22",
+       "en": "registry rebuilt 22:38 — repos 275→276 · products 83→84 · live 259→261 · CI 58→60 (0 failing) · G4 21→22"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "horongi-poreumi",
+     "area": {
+      "ko": "도구·AI 비서",
+      "en": "Tools & AI assistant"
+     },
+     "title": {
+      "ko": "호롱이 138→145단계 완료·146단계 착수(98.36→98.73%·missing 379→312) — 푸름이 D98~D142 45종 수령, D143 지시",
+      "en": "Horongi stages 138→145 done and 146 started (98.36→98.73%, missing 379→312) — Poreumi D98–D142, 45 cards received, D143 requested"
+     },
+     "desc": {
+      "ko": "호롱이는 00:19 138단계(138/138 PASS·98.36%·missing 379)를 시작으로 139·140·141·142·143·144단계를 거쳐 20:47 145단계(145/145 PASS·2,598 total·2,595 passed·98.73%·missing 312·후보 zip 14,588,957B·1,734파일)까지 여덟 단계를 완료했고, 21:11 146단계(프롬프트 인젝션·도구 호출 경계 게이트, 검색 품질 회귀 등)를 지시해 23:41까지 진행 중이었습니다. 푸름이는 이날 하루 D98~D142 45장의 A4 1장 PDF를 내려받아 전했고(영화제 제출 스펙 대조·기제출 3곳 추적·2027 캘린더 1~8탄·신규 무료 영화제 10선·제출 판단 카드 등), 23:46 D143 〈2027년 2월 원페이지 실행 체크카드〉를 지시했습니다.",
+      "en": "Horongi completed eight stages on the day: 138 at 00:19 (138/138 PASS, 98.36%, missing 379), then 139 through 144, to 145 at 20:47 (145/145 PASS, 2,598 total, 2,595 passed, 98.73%, missing 312, candidate zip 14,588,957 B with 1,734 files); stage 146 (prompt-injection and tool-boundary gates, retrieval quality regression) was ordered at 21:11 and was running at 23:41. Poreumi delivered 45 one-page A4 PDFs, D98 through D142 (festival submission spec checks, follow-up on three earlier submissions, the 2027 calendars 1–8, ten new free festivals, submission decision cards), and D143 “February 2027 one-page execution check card” was ordered at 23:46."
+     },
+     "figure": {
+      "ko": "호롱이 138→145 완료·146 진행 · 98.73% · missing 312 · 푸름이 D98~D142 45종",
+      "en": "Horongi 138→145 done, 146 running · 98.73% · missing 312 · Poreumi D98–D142, 45 cards"
+     },
+     "metrics": [
+      {
+       "ko": "호롱이 138(00:19·missing 379)→139→140→141→142→143→144→145(20:47·145/145 PASS·2,598 total·98.73%·missing 312·zip 14,588,957B·1,734파일) · 146단계 21:11 지시·23:41 진행 중",
+       "en": "Horongi 138 (00:19, missing 379)→139→140→141→142→143→144→145 (20:47, 145/145 PASS, 2,598 total, 98.73%, missing 312, zip 14,588,957 B, 1,734 files) · stage 146 ordered 21:11, running 23:41"
+      },
+      {
+       "ko": "푸름이 D98~D142 45장 수령 — 영화제 제출 스펙 대조(D108)·기제출 결과 통지(D109)·1~12월 캘린더·무료 영화제 10선(D126·D131·D135)·출품 판단 카드(D127 제주·D128·D132·D134) · D143 지시 23:46",
+       "en": "Poreumi D98–D142, 45 cards — submission spec check (D108), follow-up on three submissions (D109), month calendars and ten free festivals (D126, D131, D135), decision cards (D127 Jeju, D128, D132, D134) · D143 ordered 23:46"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "ops-backup-1230",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "워크스페이스·대화 드라이브 백업 — 델타 1,920파일(1.06GB) 포함 하루 7회 업로드·최종 잔여 0, 대화 10,098턴·57일·썸네일 2,070장 · Render 502→200 복구",
+      "en": "Workspace and chat backups to Drive — seven uploads through the day including a 1,920-file, 1.06 GB delta, ending with zero pending; chat archive 10,098 turns over 57 days with 2,070 thumbnails; Render 502→200 recovered"
+     },
+     "desc": {
+      "ko": "워크스페이스 증분 백업이 05:44 00_live 36개·08:44 137개(33.8MB)·11:44 델타 1,920개(약 1.06GB) tar 3묶음·14:44 139파일 64.2MiB와 live 38개·21시경 4묶음 3,533파일 1.31GiB(md5 불일치 0)·23:44 743파일 291.4MiB로 이어져 최종 대기 0이 됐습니다. 17:44에는 Blender 3팀 병행 렌더 부하로 스캔에 194.7초가 걸려 2,303파일(0.66GiB)을 남긴 채 업로드 0건으로 끝났고, 20:44 gog 스킬 미로드로 한 번 더 멈춘 뒤 재실행으로 마무리됐습니다. 스냅샷은 917단위·220.19GB·누적 192,178파일이며, 대화 기록 백업은 9,935→9,991→10,098턴·57일·썸네일 2,070장·Folder 16 6파일로 동기화됐습니다. 04:00 Render 무료 인스턴스 예열 핑의 HTTP 502는 재확인에서 /health 200으로 정상 복구됐고, 「전국 채용 허브」·「피클 자동화 현황판」(예약 50건: 활성 24·1회 25·일시정지 1)·「4인 단톡」 노션 동기화도 갱신했습니다.",
+      "en": "Workspace incremental backups ran through the day: 05:44 00_live 36, 08:44 137 files (33.8 MB), 11:44 a 1,920-file delta (~1.06 GB) in three tars, 14:44 139 files of 64.2 MiB plus 38 live files, around 21:00 four bundles of 3,533 files and 1.31 GiB (md5 mismatches 0), and 23:44 743 files and 291.4 MiB — ending with nothing pending. At 17:44 three parallel Blender renders stretched the scan to 194.7 s, leaving 2,303 files (0.66 GiB) with zero uploaded; at 20:44 an unloaded gog skill stopped it once more, and a rerun finished it. The snapshot stands at 917 units and 220.19 GB with 192,178 tracked files; the chat backup synced at 10,098 turns over 57 days, 2,070 thumbnails and six files in Folder 16. The 04:00 Render warm-up ping’s HTTP 502 recovered to /health 200 on recheck, and the 전국 채용 허브 and 피클 자동화 현황판 mini-apps (50 scheduled actions: 24 active, 25 once, 1 paused) and the 4인 단톡 Notion sync were refreshed."
+     },
+     "figure": {
+      "ko": "백업 잔여 0 · 3,533파일 1.31GiB · 대화 10,098턴 · Render 200",
+      "en": "backlog 0 · 3,533 files, 1.31 GiB · 10,098 chat turns · Render 200"
+     },
+     "metrics": [
+      {
+       "ko": "증분 업로드 — 00_live 36→137개(33.8MB)→델타 1,920개(~1.06GB·tar 3)→139파일 64.2MiB+live 38→3,533파일 1.31GiB(md5 0)→743파일 291.4MiB · 최종 대기 0",
+       "en": "incremental uploads — 00_live 36→137 files (33.8 MB)→delta 1,920 files (~1.06 GB, 3 tars)→139 files of 64.2 MiB plus 38 live→3,533 files, 1.31 GiB (md5 0)→743 files, 291.4 MiB · final backlog 0"
+      },
+      {
+       "ko": "17:44 스캔 지연 194.7초·대기 2,303파일(0.66GiB) 업로드 0 · 20:44 gog 미로드 0건 → 재실행 완료 · 스냅샷 917단위·220.19GB·누적 192,178파일",
+       "en": "17:44 scan 194.7 s, 2,303 files (0.66 GiB) left with 0 uploaded · 20:44 gog not loaded, 0 files → finished on rerun · snapshot 917 units, 220.19 GB, 192,178 files tracked"
+      },
+      {
+       "ko": "대화 기록 백업 10,098턴·57일·썸네일 2,070장 · Folder 16 6파일 · Render /health 502→200 · 미니앱 현황판 50건(활성 24·1회 25·일시정지 1)",
+       "en": "chat backup 10,098 turns, 57 days, 2,070 thumbnails · Folder 16, 6 files · Render /health 502→200 · dashboard mini-app 50 actions (24 active, 25 once, 1 paused)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "gukbap-youtube-unblock",
+     "area": {
+      "ko": "영상·숏폼",
+      "en": "Video & shorts"
+     },
+     "title": {
+      "ko": "《심야 국밥집의 약속》 YouTube 전 세계 차단 해제 — 무료 보관함 곡 「A Quiet Thought」로 교체, 07:01 공개·제한 없음 확인",
+      "en": "《심야 국밥집의 약속》 unblocked on YouTube worldwide — swapped to the free library track “A Quiet Thought”, public with no restrictions at 07:01"
+     },
+     "desc": {
+      "ko": "12-29 YouTube가 CC BY-NC-ND 오디오 소유권을 주장해 전 세계 차단된 《심야 국밥집의 약속》(ySuRN4cSR-4)을 YouTube Studio 「곡 바꾸기」로 무료 보관함 곡 「A Quiet Thought」(Wayne Jones·믹스 37%)로 바꿔 저장했습니다. 07:01 기준 소유권 주장이 해제돼 공개·제한 — 상태로 돌아왔고(유료 0원), WebAudio RMS 실측으로 사장님·남성 대사와 빗소리·새 BGM이 유지되는 것을 확인했습니다. Instagram·Facebook·Threads·LinkedIn은 청구가 없어 그대로 두었고, 증빙은 EVIDENCE.md·POSTED.md에 남겼습니다.",
+      "en": "《심야 국밥집의 약속》 (ySuRN4cSR-4), blocked worldwide on 29 December after a YouTube claim on its CC BY-NC-ND audio, was switched in YouTube Studio’s “replace song” to the free library track “A Quiet Thought” (Wayne Jones, 37% mix). At 07:01 the claim was released and the Short was public with no restrictions (zero paid cost); WebAudio RMS checks confirmed the owner’s and male dialogue, the rain and the new BGM remained. Instagram, Facebook, Threads and LinkedIn had no claims and were left alone; evidence is in EVIDENCE.md and POSTED.md."
+     },
+     "figure": {
+      "ko": "소유권 주장 해제 · 07:01 공개 · 0원 · BGM 「A Quiet Thought」",
+      "en": "claim released · public 07:01 · zero cost · BGM “A Quiet Thought”"
+     },
+     "metrics": [
+      {
+       "ko": "YouTube Shorts ySuRN4cSR-4 — 07:01 공개·제한 — · 무료 보관함 곡 「A Quiet Thought」(Wayne Jones·믹스 37%·음소거 OFF) · 유료 0원",
+       "en": "YouTube Shorts ySuRN4cSR-4 — public, restrictions none at 07:01 · free library track “A Quiet Thought” (Wayne Jones, 37% mix, mute off) · zero cost"
+      },
+      {
+       "ko": "WebAudio RMS 실측 — 사장님·남성 대사·빗소리·새 BGM 유지 확인 · EVIDENCE.md·POSTED.md",
+       "en": "WebAudio RMS checks — owner and male dialogue, rain and new BGM retained · EVIDENCE.md, POSTED.md"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "YouTube Shorts 《심야 국밥집의 약속》",
+        "en": "YouTube Shorts"
+       },
+       "url": "https://www.youtube.com/shorts/ySuRN4cSR-4"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-29",
    "md": "12.29",
