@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB? — Records & Reasoning</title>
+<meta name="description" content="The Free org changgigo showed Storage Size 1.631/1 GB (163%) on the Supabase dashboard, but listing every object through the Storage API gave 3,351 files and 5.38 GB, all of it the MusicFast catalogue. The 1.63 GB figure was a period average for the Dec 21 to Jan 21 cycle; moving the 4.69 GiB of audio masters to Cloudflare R2 leaves 0.46 GB. The database over quota (0.711/0.5 GB) is one project, open-go-kr-archive at 678.39 MB, a VACUUM FULL candidate. For the three Pro databases, absorbing records-ai-workspace into semi-dashboard&#x27;s records schema and moving stock-valuation-platform to a new Free org would cut the bill from $49.46 to $27.50 a month (−44%). This was a read-only audit: 0 changes.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?">
+<meta property="og:description" content="The Free org changgigo showed Storage Size 1.631/1 GB (163%) on the Supabase dashboard, but listing every object through the Storage API gave 3,351 files and 5.38 GB, all of it the MusicFast catalogue. The 1.63 GB figure was a period average for the Dec 21 to Jan 21 cycle; moving the 4.69 GiB of audio masters to Cloudflare R2 leaves 0.46 GB. The database over quota (0.711/0.5 GB) is one project, open-go-kr-archive at 678.39 MB, a VACUUM FULL candidate. For the three Pro databases, absorbing records-ai-workspace into semi-dashboard&#x27;s records schema and moving stock-valuation-platform to a new Free org would cut the bill from $49.46 to $27.50 a month (−44%). This was a read-only audit: 0 changes.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/supabase-quota-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?">
+<meta name="twitter:description" content="The Free org changgigo showed Storage Size 1.631/1 GB (163%) on the Supabase dashboard, but listing every object through the Storage API gave 3,351 files and 5.38 GB, all of it the MusicFast catalogue. The 1.63 GB figure was a period average for the Dec 21 to Jan 21 cycle; moving the 4.69 GiB of audio masters to Cloudflare R2 leaves 0.46 GB. The database over quota (0.711/0.5 GB) is one project, open-go-kr-archive at 678.39 MB, a VACUUM FULL candidate. For the three Pro databases, absorbing records-ai-workspace into semi-dashboard&#x27;s records schema and moving stock-valuation-platform to a new Free org would cut the bill from $49.46 to $27.50 a month (−44%). This was a read-only audit: 0 changes.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/supabase-quota-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?", "description": "The Free org changgigo showed Storage Size 1.631/1 GB (163%) on the Supabase dashboard, but listing every object through the Storage API gave 3,351 files and 5.38 GB, all of it the MusicFast catalogue. The 1.63 GB figure was a period average for the Dec 21 to Jan 21 cycle; moving the 4.69 GiB of audio masters to Cloudflare R2 leaves 0.46 GB. The database over quota (0.711/0.5 GB) is one project, open-go-kr-archive at 678.39 MB, a VACUUM FULL candidate. For the three Pro databases, absorbing records-ai-workspace into semi-dashboard's records schema and moving stock-valuation-platform to a new Free org would cut the bill from $49.46 to $27.50 a month (−44%). This was a read-only audit: 0 changes.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html", "image": "https://changgi.archives.ai.kr/blog/og/supabase-quota-en.png", "keywords": "Supabase, Storage, Cost, Audit, Billing", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/supabase-5gb-quota-audit.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?</h1>
+      <p class="article__dek">Storage, database and billing overrun on different layers. The dashboard&#x27;s 1.63 GB was a period average far below what was actually stored. Before measuring anything else I checked which number was the current total.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 30, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>13 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Supabase</span><span class="tagline">Storage</span><span class="tagline">Cost</span><span class="tagline">Audit</span><span class="tagline">Billing</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">The Free Supabase dashboard reads <span class="nw">1.63 GB</span>. How much is really stored, and where is the bill leaking?</p>
+      <p class="brief__ans">The real objects total 3,351 files and <span class="nw">5.38 GB</span>, all the MusicFast catalogue; <span class="nw">1.63 GB</span> was a period average. Plan B would cut the Pro bill from $49.46 to $27.50 a month (−<span class="nw">44%</span>), but nothing has been executed yet.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers running several Supabase projects across pricing tiers</li><li>Teams auditing storage and database quota before a grace period ends</li><li>Architects deciding whether to move audio assets off managed storage</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-dashboards-163-gb-was-a-period-average-not-the-current-total"><span class="n">01</span><span>The dashboard’s <span class="nw">1.63 GB</span> was a period average, not the current total</span></a></li><li><a href="#counting-3351-objects-at-538-gb-all-of-it-is-the-musicfast-catalogue"><span class="n">02</span><span>Counting 3,351 objects at <span class="nw">5.38 GB</span>: all of it is the MusicFast catalogue</span></a></li><li><a href="#the-database-over-quota-is-one-project-open-go-kr-archive-at-67839-mb"><span class="n">03</span><span>The database over quota is one project: open-go-kr-archive at <span class="nw">678.39 MB</span></span></a></li><li><a href="#to-get-under-1-gb-move-the-469-gib-of-audio-masters-to-r2"><span class="n">04</span><span>To get under <span class="nw">1 GB</span>, move the 4.69 GiB of audio masters to R2</span></a></li><li><a href="#three-pro-projects-each-billed-as-its-own-micro-instance"><span class="n">05</span><span>Three Pro projects, each billed as its own Micro instance</span></a></li><li><a href="#the-stock-project-has-no-source-so-plan-b-absorbs-and-moves"><span class="n">06</span><span>The stock project has no source, so Plan B absorbs and moves</span></a></li><li><a href="#three-layers-measured-nothing-changed-yet"><span class="n">07</span><span>Three layers measured, nothing changed yet</span></a></li><li><a href="#what-i-measured-and-what-is-still-unchecked"><span class="n">08</span><span>What I measured and what is still unchecked</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — avg <span class="nw">1.63 GB</span> vs <span class="nw">5.38 GB</span> real</li><li>L2 — storage, DB, billing layers</li><li>L3 — $49.46 → $27.50 plan, not run</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On the morning of December 30 I opened the Supabase dashboard for two organizations. The first line of the Usage Summary for the Free org changgigo read Storage Size 1.631 / <span class="nw">1 GB</span> (<span class="nw">163%</span>). The <span class="nw">1 GB</span> cap was already <span class="nw">63%</span> over. One line lower, in small type, came the label Average in period <span class="nw">1.63 GB</span>.</p>
+<p>That small line means <span class="nw">1.63 GB</span> is not what is stored right now. Listing the buckets through the Storage API gave 3,351 objects and 5,376,987,503 bytes (<span class="nw">5.376 GB</span>). That is more than three times the dashboard number. The audit was read-only: no project was deleted, transferred or paused, no object was removed, and no payment or upgrade was made.</p>
+<p>This post covers how the storage, database and billing layers disagree, which number to measure first, and the saving plan that so far exists only as a proposal.</p>
+<h2 id="the-dashboards-163-gb-was-a-period-average-not-the-current-total"><span class="num">01</span>The dashboard&rsquo;s <span class="nw">1.63 GB</span> was a period average, not the current total</h2>
+<p>The billing cycle of the <code>changgigo</code> org runs from December 21, 2026 to January 21, 2027. The Usage Summary numbers appear to be time-weighted averages over that cycle. The screen labels them <code>Average in period 1.63 GB</code> and <code>overage 0.63 GB</code>, and the <span class="nw">1.12 GB</span> in a December 29 <span class="nw">04:41</span> email was the average at that moment too.</p>
+<p>The upload time explains the low figure. The MusicFast catalogue of 1,117 tracks finished uploading at <span class="nw">01:32</span> KST on December 27. Storage was zero for the first six days of the cycle, December 21 to 26. That zero pulls the average down to <span class="nw">1.63 GB</span>. Left alone, the average at the end of the cycle on January 21 would be about <span class="nw">4.4 GB</span> (<span class="nw">5.376 GB</span> × 25.3 days ÷ 31 days).</p>
+<p>The Database Size on the same screen reads <code>0.711 / 0.5 GB (142%)</code>. That one is the actual size. Egress 0.138/<span class="nw">5 GB</span>, Cached Egress 0.115/<span class="nw">5 GB</span>, Log Ingestion 0.027/<span class="nw">1 GB</span> and MAU 1/50,000 stay inside their caps.</p>
+<p>The warning on the dashboard says the grace period has started because Storage and Database quotas are exceeded, and that the grace period ends on January 28, 2027. After that the Fair Use Policy applies and requests to the projects return HTTP 402. The <code>shipfast-ai</code> project in <code>changgigo</code> is the shared database for five products: ShipFast, MusicFast, DramaFast, ClubFast and BookFast. Left as is, five services and <code>open-go-kr-archive</code> stop on the same day.</p>
+<p>Whether the period average is the official quota criterion is not confirmed by the dashboard wording. Reading it as a period average is my inference. The certain fact is one: actual Storage of <span class="nw">5.376 GB</span> sits above the <span class="nw">1 GB</span> cap.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="Diagram: read-only audit on 2026-12-30 between 06:45 and 07:20 KST. Three layers overrun. Storage, changgigo Free: cap 1 GB, real 3,351 objects 5.376 GB, dashboard 1.631 GB is the Dec 21 to Jan 21 cycle average; musicfast-audio 4,691.6 MiB is 91.5%, previews 358.3 MiB, covers 77.0 MiB. Database, changgigo Free: cap 0.5 GB at 0.711 GB; open-go-kr-archive 678.39 MB with documents 587 MB and files 64 MB. Billing, changgi Pro: projected $49.46 a month, Pro $25.00 plus compute $19.96 plus tax $4.50, three Micros at $9.68 each is $29.04 minus a $10 credit. Plan B reaches $27.50 a month, 44% down. Grace ends 2027-01-28.">
+  <rect x="0" y="0" width="900" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Three layers, three different overruns</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-30 06:45–07:20 KST · dashboard and Storage API · read-only · 0 changes</text>
+
+  <rect x="16" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="92" font-size="12.5" font-weight="700" fill="#0f766e">1. Storage · changgigo (Free)</text>
+  <text x="30" y="112" font-size="11" fill="#0f172a">cap 1 GB · real 5.376 GB (163%)</text>
+  <text x="30" y="130" font-size="11" fill="#0f172a">3,351 objects · 3 buckets · 1,117 tracks</text>
+  <text x="30" y="152" font-size="10.5" fill="#b45309">dashboard 1.631 GB = cycle average</text>
+  <text x="30" y="168" font-size="10.5" fill="#64748b">Dec 21–Jan 21 · upload done Dec 27 01:32</text>
+  <text x="30" y="190" font-size="11" fill="#0f172a">musicfast-audio 4,691.6 MiB (91.5%)</text>
+  <text x="30" y="208" font-size="11" fill="#0f172a">musicfast-previews 358.3 MiB (7.0%)</text>
+  <text x="30" y="226" font-size="11" fill="#0f172a">musicfast-covers 77.0 MiB (1.5%)</text>
+  <text x="30" y="248" font-size="10.5" fill="#64748b">1:1 with music_tracks 1,117 rows · 0 orphans</text>
+  <rect x="30" y="264" width="254" height="52" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="42" y="284" font-size="11" font-weight="700" fill="#0f766e">Plan A: audio masters to R2</text>
+  <text x="42" y="302" font-size="10.5" fill="#0f172a">move 4.69 GiB → 0.46 GB left</text>
+
+  <rect x="309" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="323" y="92" font-size="12.5" font-weight="700" fill="#b45309">2. Database · changgigo (Free)</text>
+  <text x="323" y="112" font-size="11" fill="#0f172a">cap 0.5 GB · real 0.711 GB (142%)</text>
+  <text x="323" y="130" font-size="11" fill="#0f172a">open-go-kr-archive 678.39 MB</text>
+  <text x="323" y="152" font-size="11" fill="#0f172a">documents · 38 cols · est. 0 rows</text>
+  <text x="323" y="168" font-size="10.5" fill="#64748b">587 MB (suspected deleted-row bloat)</text>
+  <text x="323" y="188" font-size="11" fill="#0f172a">files · 18 cols · est. 0 rows · 64 MB</text>
+  <text x="323" y="208" font-size="11" fill="#0f172a">collection_runs · 173 rows · 288 kB</text>
+  <text x="323" y="230" font-size="10.5" fill="#64748b">shipfast-ai 45.14 MB = shared by 5 products</text>
+  <rect x="323" y="264" width="254" height="52" rx="8" fill="#fff7ed" stroke="#b45309"/>
+  <text x="335" y="284" font-size="11" font-weight="700" fill="#b45309">VACUUM FULL candidate (not run)</text>
+  <text x="335" y="302" font-size="10.5" fill="#0f172a">documents · files → under 0.5 GB</text>
+
+  <rect x="602" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="616" y="92" font-size="12.5" font-weight="700" fill="#0f172a">3. Billing · changgi (Pro)</text>
+  <text x="616" y="112" font-size="11" fill="#0f172a">projected $49.46 / mo (due Jan 29)</text>
+  <text x="616" y="130" font-size="11" fill="#0f172a">Pro $25.00 + compute $19.96</text>
+  <text x="616" y="148" font-size="11" fill="#0f172a">+ tax 10.01% $4.50 = $49.46</text>
+  <text x="616" y="170" font-size="10.5" fill="#64748b">3 × Micro $9.68 = $29.04 − $10 credit</text>
+  <text x="616" y="192" font-size="11" fill="#0f172a">semi-dashboard 2.4 GB · 50 tables</text>
+  <text x="616" y="210" font-size="11" fill="#0f172a">records-ai-ws 695.9 MB · 43 tables</text>
+  <text x="616" y="228" font-size="11" fill="#0f172a">stock-valuation 278.6 MB · 8 tables</text>
+  <text x="616" y="246" font-size="10.5" fill="#64748b">stock has no GitHub source · anon direct read</text>
+  <rect x="616" y="264" width="254" height="52" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="628" y="284" font-size="11" font-weight="700" fill="#0f766e">Plan B: $27.50 / mo (−44%)</text>
+  <text x="628" y="302" font-size="10.5" fill="#0f172a">absorb records into semi + stock to new Free org</text>
+
+  <rect x="16" y="400" width="868" height="34" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="30" y="422" font-size="11" fill="#991b1b">Grace ends 2027-01-28 → HTTP 402 for changgigo → ShipFast, MusicFast, DramaFast, ClubFast, BookFast + open-go-kr-archive stop</text>
+  <text x="24" y="456" font-size="10" fill="#64748b">Source: deliverables/supabase-quota-merge-20261230/REPORT.md · storage_inventory.json (2026-12-30 06:50) · db_tables/*.tsv</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Storage overruns in changgigo Free at <span class="nw">5.38 GB</span>, the database in the same org at <span class="nw">0.711 GB</span>, and billing in changgi Pro across three Micro databases.</figcaption></figure>
+
+<h2 id="counting-3351-objects-at-538-gb-all-of-it-is-the-musicfast-catalogue"><span class="num">02</span>Counting 3,351 objects at <span class="nw">5.38 GB</span>: all of it is the MusicFast catalogue</h2>
+<p>At <span class="nw">06:50</span> KST on December 30 I listed every object in the three buckets of the <code>shipfast-ai</code> project through the Storage API.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Access</th>
+<th style="text-align: right;">Objects</th>
+<th style="text-align: right;">Size</th>
+<th style="text-align: right;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>musicfast-audio</code></td>
+<td>Private</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">4,691.6 MiB (<span class="nw">4,919.5 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">91.5%</span></td>
+</tr>
+<tr>
+<td><code>musicfast-previews</code></td>
+<td>Public</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">358.3 MiB (<span class="nw">375.7 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">7.0%</span></td>
+</tr>
+<tr>
+<td><code>musicfast-covers</code></td>
+<td>Public</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">77.0 MiB (<span class="nw">80.7 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">1.5%</span></td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td style="text-align: right;">3,351</td>
+<td style="text-align: right;">5,126.9 MiB = <span class="nw">5.376 GB</span></td>
+<td style="text-align: right;"><span class="nw">100%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Matching paths 1:1 against the 1,117 rows of <code>music_tracks</code> gave 0 missing, 0 orphans and 0 duplicate paths. All 15 free tracks and 1,102 locked tracks are stored. Previews are <span class="nw">328.5 KB</span> each; covers run from 23.0 to <span class="nw">153.8 KB</span>. The audio average is <span class="nw">4,301 KB</span> (min 2,352, max 6,212), which is 192 kbps MP3 at a mean length of 183 seconds.</p>
+<p>The other eight projects hold 0 storage. The <code>documents</code> bucket of <code>open-go-kr-archive</code> has 0 files too. There are no test uploads, unused buckets, duplicates or orphan files. Nothing can be deleted safely. The <span class="nw">5.38 GB</span> is the live MusicFast catalogue itself.</p>
+<h2 id="the-database-over-quota-is-one-project-open-go-kr-archive-at-67839-mb"><span class="num">03</span>The database over quota is one project: open-go-kr-archive at <span class="nw">678.39 MB</span></h2>
+<p>One project causes the database overrun: <code>open-go-kr-archive</code>, at <span class="nw">678.39 MB</span> across three tables.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Columns</th>
+<th style="text-align: right;">Estimated rows</th>
+<th style="text-align: right;">Estimated size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>documents</code></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="nw">587 MB</span></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="nw">64 MB</span></td>
+</tr>
+<tr>
+<td><code>collection_runs</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">288 kB</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>An estimated 0 rows taking <span class="nw">587 MB</span> looks like bloat from deleted rows whose space was never reclaimed. That is a hypothesis built on the dashboard&rsquo;s estimated sizes. The proposed action is to run <code>VACUUM FULL documents; VACUUM FULL files; ANALYZE;</code> in the SQL editor. It may lock the tables for seconds to minutes; <code>REINDEX</code> follows if needed. This has not been run either.</p>
+<p>The <code>shipfast-ai</code> database at <span class="nw">45.14 MB</span> is shared by five products and must not be touched. The remaining seven projects are Paused and cost 0.</p>
+<h2 id="to-get-under-1-gb-move-the-469-gib-of-audio-masters-to-r2"><span class="num">04</span>To get under <span class="nw">1 GB</span>, move the 4.69 GiB of audio masters to R2</h2>
+<p>Of the <span class="nw">5.376 GB</span>, <span class="nw">91.5%</span> is the original MP3 files. Previews plus covers add up to 435.3 MiB (<span class="nw">0.46 GB</span>), which sits under the <span class="nw">1 GB</span> cap.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Method</th>
+<th style="text-align: right;">Storage left</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (recommended)</td>
+<td>Move <code>musicfast-audio</code> 1,117 objects (4.69 GiB) to Cloudflare R2, verify, then delete from Supabase</td>
+<td style="text-align: right;">435.3 MiB (<span class="nw">0.46 GB</span>)</td>
+<td>R2 free <span class="nw">10 GB</span>, 0 egress · one code location to change</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A plus previews and covers to R2</td>
+<td style="text-align: right;">0 B</td>
+<td>would need <code>preview_url</code> and <code>cover_url</code> updated in 1,117 rows · more work</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Upgrade changgigo to Pro</td>
+<td style="text-align: right;"><span class="nw">100 GB</span> cap</td>
+<td>+$25/mo · against the saving goal</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Recompress audio to 64 kbps only</td>
+<td style="text-align: right;">about <span class="nw">1.8 GB</span></td>
+<td>cannot reach <span class="nw">1 GB</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Plan A takes six steps. Create an R2 bucket and API token, upload the 1,117 local masters under the same <code>audio/&lt;id&gt;.mp3</code> keys, and check count and size. Switch <code>createSignedAudioUrl</code> in MusicFast <code>src/lib/server/storage.ts</code> and the signed URL in <code>/api/download/[id]</code> to R2 presigned GET with a 900-second TTL, and add <code>R2_ACCOUNT_ID</code>, <code>R2_ACCESS_KEY_ID</code>, <code>R2_SECRET_ACCESS_KEY</code> and <code>R2_BUCKET</code>. After deploy, check on the live site that free tracks answer 302, previews work, and the download signed URL answers 200 or 206. Only after that passes, delete the 1,117 Supabase objects. The deletion list is ready in <code>musicfast-audio-objects.txt</code> with 1,117 lines.</p>
+<p>The timing is calculated too. The cycle runs December 21 to January 21, 31 days. With <span class="nw">5.376 GB</span> stored since <span class="nw">01:32</span> on December 27, deleting on the morning of December 30 puts the cycle average at about <span class="nw">0.97 GB</span>. By the evening it is <span class="nw">1.06 GB</span>, and every day later adds about <span class="nw">0.16 GB</span>. The hard deadline is the cycle reset on January 21, 2027. Actual storage must be down to <span class="nw">0.46 GB</span> before then so the next cycle starts at <span class="nw">0.46 GB</span> and the HTTP 402 after the January 28 grace end is avoided.</p>
+<h2 id="three-pro-projects-each-billed-as-its-own-micro-instance"><span class="num">05</span>Three Pro projects, each billed as its own Micro instance</h2>
+<p>The overrun on the billing layer is in the <code>changgi</code> org (Pro). Its cycle runs from December 29, 2026 to January 29, 2027. The Upcoming Invoice shows Pro Plan $25.00, projected compute $19.96, subtotal $44.96, tax $4.50 and a total of $49.46 due January 29. The spend cap is enabled.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>ref</th>
+<th>Region</th>
+<th style="text-align: right;">DB</th>
+<th style="text-align: right;">WAL</th>
+<th style="text-align: right;">Disk (of <span class="nw">8 GB</span>)</th>
+<th style="text-align: right;">Tables</th>
+<th style="text-align: right;">Estimated rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semi-dashboard</code></td>
+<td><code>zhhdbwxlurgozdqesfkp</code></td>
+<td>ap-southeast-1</td>
+<td style="text-align: right;"><span class="nw">2.4 GB</span></td>
+<td style="text-align: right;"><span class="nw">224 MB</span></td>
+<td style="text-align: right;"><span class="nw">36%</span></td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10,578,903</td>
+</tr>
+<tr>
+<td><code>records-ai-workspace</code></td>
+<td><code>wmrvypokepngnbcgsjkn</code></td>
+<td>ap-northeast-2</td>
+<td style="text-align: right;"><span class="nw">695.9 MB</span></td>
+<td style="text-align: right;"><span class="nw">112 MB</span></td>
+<td style="text-align: right;"><span class="nw">12%</span></td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">580,136</td>
+</tr>
+<tr>
+<td><code>stock-valuation-platform</code></td>
+<td><code>emntsjwdnkkjtiellnsz</code></td>
+<td>ap-northeast-2</td>
+<td style="text-align: right;"><span class="nw">278.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">96 MB</span></td>
+<td style="text-align: right;"><span class="nw">7%</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">273,171</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>All three run on Micro instances. The rate is $0.01344 per hour, which is $9.68 for 720 hours a month. Three of them cost $29.04; after the $10 Pro compute credit that is $19.04. The dashboard projection was $19.96. Usage shows Egress 0.069/<span class="nw">250 GB</span>, Storage 0/<span class="nw">100 GB</span>, MAU 0/100,000, Edge Function 21 and Log Ingestion 0.041/<span class="nw">20 GB</span>, so nothing outside database and compute is over. None of the three apps uses Supabase Storage or Auth.</p>
+<p>Inside the databases the three projects have different shapes.</p>
+<ul>
+<li><strong>semi-dashboard</strong> has 50 tables and an estimated 10,578,903 rows. <code>price_history</code> (7,387,366 rows, <span class="nw">1,555 MB</span>) and <code>agent_opinions</code> (2,327,212 rows, <span class="nw">668 MB</span>) are most of it. Next.js 15, 94 API routes, 22 Vercel Crons, 17 migration files. All code uses the default <code>public</code> schema.</li>
+<li><strong>records-ai-workspace</strong> has 43 tables and 580,136 rows. <code>ontology_sources</code> 168,270 rows at <span class="nw">135 MB</span>, <code>paper_sections</code> 19,795 rows at <span class="nw">122 MB</span>, <code>ontology_relationships</code> 107,463 rows at <span class="nw">72 MB</span>, <code>kv_cache</code> 30,331 rows at <span class="nw">69 MB</span>. Its extensions include <code>vector</code>, and it calls <code>createClient</code> in 6 places.</li>
+<li><strong>stock-valuation-platform</strong> has 8 tables and 273,171 rows; <code>valuation_results</code> (249,638 rows, <span class="nw">245 MB</span>) is nearly all of it. This app has no GitHub repository. It was deployed by hand with the Vercel CLI in April 2026 and has no Git link. The browser calls Supabase REST directly with a single anon key.</li>
+</ul>
+<p>Memory use was <span class="nw">41%</span> for semi, <span class="nw">59%</span> for records and <span class="nw">39%</span> for stock.</p>
+<h2 id="the-stock-project-has-no-source-so-plan-b-absorbs-and-moves"><span class="num">06</span>The stock project has no source, so Plan B absorbs and moves</h2>
+<p>The first calculation was to merge the three databases into one. At Micro rates the three cost $29.04, so one would be $9.68, covered by the $10 credit, leaving Pro at $25 and a total of $27.50. One project blocks that arithmetic. <code>stock-valuation-platform</code> has no source repository, so its app cannot be changed, and it reads the <code>public</code> schema directly with an anon key. Moving its tables to a new schema name breaks the app.</p>
+<p>Plan B came out of that constraint. Step 1 absorbs <code>records-ai-workspace</code> into the <code>semi-dashboard</code> project as a <code>records</code> schema. Step 2 transfers <code>stock-valuation-platform</code> to a new Free org.</p>
+<p>The preparation for step 1 is in the SQL draft. Back up each project with <code>pg_dump</code>, create schema <code>records</code> on the <code>semi-dashboard</code> host, and add the extensions records used: <code>vector</code>, <code>pg_trgm</code> and <code>pg_net</code>. Rewrite the <code>public.</code> prefix in the dump to <code>records.</code>, load it and apply grants. Add <code>records</code> to Exposed schemas in the dashboard, add <code>db: { schema: 'records' }</code> to the 6 <code>createClient</code> calls in records, switch the Vercel environment variables to the host values and redeploy. Verify <code>/api/health</code>, reads and writes. Delete the original project after a week of observation, and the Micro count drops from 3 to 2.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/supabase-quota-merge-20261230/merge_schema_setup.sql · records schema setup (excerpt, comments translated)</span><span class="lang">sql</span><button type="button" class="code__copy">Copy</button></div><pre><code>create schema if not exists records;
+
+-- extensions the records project used
+create extension if not exists vector   with schema extensions;
+create extension if not exists pg_trgm  with schema extensions;
+create extension if not exists pg_net   with schema extensions;
+
+grant usage on schema records to anon, authenticated, service_role;
+grant all on all tables    in schema records to anon, authenticated, service_role;
+grant all on all sequences in schema records to anon, authenticated, service_role;
+grant all on all functions in schema records to anon, authenticated, service_role;
+-- after restore: ANALYZE; NOTIFY pgrst, 'reload schema';
+</code></pre></div>
+<p>Step 2 needs a fresh Free org because <code>changgigo</code> already has 2 of 2 active projects and is over quota. The stock database of <span class="nw">278.6 MB</span> fits the <span class="nw">0.5 GB</span> Free limit and its Storage is 0. A Free project can be auto-paused after 7 days of inactivity, though.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>State</th>
+<th style="text-align: right;">Compute</th>
+<th style="text-align: right;">After credit</th>
+<th style="text-align: right;">Pro</th>
+<th style="text-align: right;">Monthly bill incl. tax</th>
+<th style="text-align: right;">Saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current (3 Micro)</td>
+<td style="text-align: right;">$29.04</td>
+<td style="text-align: right;">$19.04 (projected $19.96)</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">$49.46</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>records into semi (2 Micro)</td>
+<td style="text-align: right;">$19.36</td>
+<td style="text-align: right;">$9.36</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">about $37.80</td>
+<td style="text-align: right;">−$11.66/mo</td>
+</tr>
+<tr>
+<td>+ stock to new Free org (1 Micro)</td>
+<td style="text-align: right;">$9.68</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">about $27.50</td>
+<td style="text-align: right;">−$21.96/mo (−<span class="nw">44%</span>)</td>
+</tr>
+<tr>
+<td>Alternative A: 3 into 1 Small</td>
+<td style="text-align: right;">$14.83</td>
+<td style="text-align: right;">$4.83</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">about $32.82</td>
+<td style="text-align: right;">−$16.64/mo</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The yearly saving is $21.96 × 12 ≈ $264, about 0.36 to 0.38 million won at the rate used in the report.</p>
+<p>Alternative A merges all three into one database. Using the sourceless stock project as the host leaves the stock app unchanged. It means moving <span class="nw">3.1 GB</span> of data, and memory use of <span class="nw">41%</span>, <span class="nw">59%</span> and <span class="nw">39%</span> does not fit in one Micro (<span class="nw">1 GB</span>). The host has to be a Small at $0.0206 per hour ($14.83 a month), which puts the bill at about $32.82. That costs more than Plan B and takes more work.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: monthly bill with tax. Current three Micros cost 49.46 dollars. Step 1 absorbing records into semi costs 37.80 dollars, saving 11.66. Plan B moving stock to a new Free org costs 27.50 dollars, saving 21.96 or 44 percent. Alternative A with one Small costs 32.82 dollars, saving 16.64.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Pro monthly bill $49.46 → $27.50 (with tax, dashboard projection)</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Scale: $10 = 100 px · Pro $25.00 + compute + tax 10.01% · Micro $0.01344/h × 720h = $9.68</text>
+
+  <text x="24" y="94" font-size="11.5" font-weight="700" fill="#0f172a">Current · 3 Micro</text>
+  <rect x="220" y="78" width="495" height="26" rx="5" fill="#b91c1c"/>
+  <text x="727" y="96" font-size="12" font-weight="700" fill="#0f172a">$49.46</text>
+
+  <text x="24" y="144" font-size="11.5" font-weight="700" fill="#0f172a">Step 1 · records→semi</text>
+  <rect x="220" y="128" width="378" height="26" rx="5" fill="#b45309"/>
+  <text x="610" y="146" font-size="12" font-weight="700" fill="#0f172a">$37.80 · −$11.66/mo</text>
+
+  <text x="24" y="194" font-size="11.5" font-weight="700" fill="#0f766e">Plan B · 1 Micro</text>
+  <rect x="220" y="178" width="275" height="26" rx="5" fill="#0f766e"/>
+  <text x="507" y="196" font-size="12" font-weight="700" fill="#0f766e">$27.50 · −$21.96/mo (−44%)</text>
+
+  <text x="24" y="244" font-size="11.5" font-weight="700" fill="#0f172a">Alt A · 1 Small</text>
+  <rect x="220" y="228" width="328" height="26" rx="5" fill="#64748b"/>
+  <text x="560" y="246" font-size="12" font-weight="700" fill="#0f172a">$32.82 · −$16.64/mo</text>
+
+  <line x1="220" y1="70" x2="220" y2="268" stroke="#475569" stroke-width="1.2"/>
+  <line x1="220" y1="268" x2="760" y2="268" stroke="#475569" stroke-width="1.2"/>
+
+  <rect x="24" y="292" width="852" height="46" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="38" y="312" font-size="11" fill="#0f172a">Yearly saving: −$21.96 × 12 ≈ $264 · effort 2–3 hours · rollback: restore env values</text>
+  <text x="38" y="330" font-size="10.5" fill="#0f766e">Before execution: 0 changes made in this audit · final deletion only after a week of observation</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. Plan B absorbs records into semi and moves stock to a new Free org, cutting Micro instances from three to one.</figcaption></figure>
+
+<h2 id="three-layers-measured-nothing-changed-yet"><span class="num">07</span>Three layers measured, nothing changed yet</h2>
+<p>This audit was read-only. No project deletion, transfer or pause, no object deletion, payment, upgrade, app code change, environment variable change or dump and restore was made. The current state is an investigation with a proposal. Execution approval has not been given.</p>
+<p>What should not happen at this stage is written down too. Original projects go only after verification and a week of observation. Pro projects cannot be paused; the Pause button is disabled and the dashboard says they &ldquo;will always be running&rdquo;. App code, environment variables and dumps stay untouched until approval.</p>
+<p>Four risks remain. A stock project moved to a Free org can be auto-paused after 7 days of inactivity. Absorbing records can miss RLS policies or the pgvector extension. Preventing write loss during cutover needs a low-traffic window and a freeze. The semi database grows by about <span class="nw">0.7 GB</span> a month, so its <span class="nw">8 GB</span> disk fills before long. After the merge, <span class="nw">3.4 GB</span> of data plus WAL and system comes to about <span class="nw">4.5 GB</span> (<span class="nw">56%</span>), and old rows in <code>price_history</code> need pruning alongside.</p>
+<h2 id="what-i-measured-and-what-is-still-unchecked"><span class="num">08</span>What I measured and what is still unchecked</h2>
+<p>These are the measured values: the Usage Summary Storage Size 1.631/<span class="nw">1 GB</span> (<span class="nw">163%</span>), Database Size 0.711/<span class="nw">0.5 GB</span> (<span class="nw">142%</span>), grace period ending 2027-01-28. The full Storage API listing: 3,351 objects, 5,376,987,503 bytes (<span class="nw">5.376 GB</span>), and buckets of 4,691.6 MiB, 358.3 MiB and 77.0 MiB. The <code>open-go-kr-archive</code> database at <span class="nw">678.39 MB</span> with its three tables. The <code>changgi</code> Pro projection of $49.46 and the three projects&rsquo; database sizes, table counts and estimated rows. At <span class="nw">08:43</span> today I re-read <code>storage_inventory.json</code> and <code>db_tables/*.tsv</code> and got the same numbers.</p>
+<p>Some things stay unchecked. Whether the period average is the official quota criterion is not confirmed by the dashboard wording. How much <code>VACUUM FULL</code> would reclaim is a hypothesis until it runs. Per-table rows and sizes are dashboard estimates. The won conversion of about 0.36 to 0.38 million is the report&rsquo;s conversion of $264.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-30/supabase-quota-en-1230.png" alt="Terminal capture: read-only audit on 2026-12-30 at 06:50 KST, 0 changes. musicfast-audio 1,117 objects 4,691.6 MiB 91.5% private, musicfast-previews 1,117 objects 358.3 MiB 7.0% public, musicfast-covers 1,117 objects 77.0 MiB 1.5% public, total 3,351 objects 5,126.9 MiB = 5.376 GB. 1:1 with music_tracks 1,117 rows, missing 0, orphans 0, duplicate paths 0, test buckets 0. Dashboard Usage Summary cycle Dec 21 to Jan 21, Storage Size 1.631/1 GB 163% Average in period 1.63 GB, Database Size 0.711/0.5 GB 142%, grace ends 2027-01-28 HTTP 402. open-go-kr-archive DB 678.39 MB, documents 587 MB est. 0 rows, files 64 MB est. 0 rows. changgi Pro Upcoming Invoice cycle Dec 29 to Jan 29, Pro $25.00 + compute $19.96 = $44.96 + tax $4.50 = $49.46 due Jan 29. 3 × Micro $0.01344/h × 720h = $9.68 → $29.04 − $10 credit → $19.04 projected $19.96. semi-dashboard 2.4 GB 50 tables 10,578,903 rows, records-ai-ws 695.9 MB 43 tables 580,136 rows, stock-valuation 278.6 MB 8 tables 273,171 rows no GitHub source. Plan B: absorb records into semi −$11.66 → $37.80, move stock to a new Free org −$10.30 → $27.50/mo −44%." width="820" height="550" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The read-only audit at <span class="nw">06:50</span> KST on 2026-12-30. Nothing was changed in storage, database or billing; execution awaits approval.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Between <span class="nw">06:45</span> and <span class="nw">07:20</span> KST on December 30, 2026 I read the dashboard and the Storage API in read-only mode. <code>storage_inventory.json</code> (<span class="nw">06:50</span> KST): 3,351 objects, 5,376,987,503 bytes, 5,126.9 MiB. <code>db_tables/*.tsv</code>: semi-dashboard 50 tables and 10,578,903 rows, records-ai-workspace 43 tables and 580,136 rows, stock-valuation-platform 8 tables and 273,171 rows. <code>merge_schema_setup.sql</code> is a 3,881-byte draft and has not been run. <code>musicfast-audio-objects.txt</code> holds 1,117 lines of deletion candidates. At <span class="nw">08:43</span> today I re-read the same files and the numbers matched. Changes made in this audit: 0.</p>
+</aside>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html</li>
+<li>Earlier post — Where Do You Put 1,117 Songs (<span class="nw">4.9 GB</span>) When the Serverless Function Caps at <span class="nw">250 MB</span>? (MusicFast signed URLs): https://changgi.archives.ai.kr/blog/en/posts/musicfast-signed-url-1117.html</li>
+<li>Supabase — Storage documentation: https://supabase.com/docs/guides/storage</li>
+<li>Supabase — Pricing (Free, Pro, compute rates): https://supabase.com/pricing</li>
+<li>Cloudflare R2 — Pricing (<span class="nw">10 GB</span> free, zero egress): https://developers.cloudflare.com/r2/pricing/</li>
+<li>PostgreSQL — VACUUM FULL documentation: https://www.postgresql.org/docs/current/sql-vacuum.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-dashboards-163-gb-was-a-period-average-not-the-current-total">The dashboard’s 1.63 GB was a period average, not the current total</a></li><li><a href="#counting-3351-objects-at-538-gb-all-of-it-is-the-musicfast-catalogue">Counting 3,351 objects at 5.38 GB: all of it is the MusicFast catalogue</a></li><li><a href="#the-database-over-quota-is-one-project-open-go-kr-archive-at-67839-mb">The database over quota is one project: open-go-kr-archive at 678.39 MB</a></li><li><a href="#to-get-under-1-gb-move-the-469-gib-of-audio-masters-to-r2">To get under 1 GB, move the 4.69 GiB of audio masters to R2</a></li><li><a href="#three-pro-projects-each-billed-as-its-own-micro-instance">Three Pro projects, each billed as its own Micro instance</a></li><li><a href="#the-stock-project-has-no-source-so-plan-b-absorbs-and-moves">The stock project has no source, so Plan B absorbs and moves</a></li><li><a href="#three-layers-measured-nothing-changed-yet">Three layers measured, nothing changed yet</a></li><li><a href="#what-i-measured-and-what-is-still-unchecked">What I measured and what is still unchecked</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html&text=The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/bookk-cover-page-raster-300dpi.html"><span>Previous</span><b>The Front Cover Was in the EPUB. Why Did the Review Say It Was Missing?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

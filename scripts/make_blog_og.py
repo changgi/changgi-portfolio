@@ -340,6 +340,22 @@ CARDS = [
          title="The Finale Is Locked.\nWho Can Create\nCoins?", size=64,
          sub="8 tables, 0 write policies · service_role RPCs · 2-layer idempotency",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="bookk-cover-ko", lang="ko", kicker="출판 & PDF · 8분",
+         title="앞표지는 넣었다는데\n왜 '로고 누락'일까?", size=68,
+         sub="앞표지.pdf 1쪽 300dpi PNG · 바뀐 엔트리 2/56 · epubcheck 0/0/0/0",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="bookk-cover-en", lang="en", kicker="Publishing & PDF · 8 min",
+         title="The Cover Was in the EPUB.\nWhy Call It Missing?", size=56,
+         sub="300 dpi page render 2481×3508 · 2 of 56 entries · epubcheck 0/0/0/0",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="supabase-quota-ko", lang="ko", kicker="클라우드 & 비용 · 9분",
+         title="대시보드 1.63GB,\n실제 저장소는\n왜 5.38GB였나?", size=60,
+         sub="3,351개 5.376GB · 기간 평균 · $49.46 → $27.50",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="supabase-quota-en", lang="en", kicker="Cloud & Cost · 9 min",
+         title="Dashboard: 1.63 GB.\nThe Real Storage\nWas 5.38 GB.", size=62,
+         sub="3,351 objects · 5.376 GB · $49.46 → $27.50 a month (−44%)",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

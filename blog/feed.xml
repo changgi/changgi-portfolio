@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:09:07 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:04:48 +0900</lastBuildDate>
+    <item>
+      <title>Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>Free 조직 changgigo의 대시보드 Storage Size는 1.631/1GB(163%)였지만 Storage API로 전수 목록을 세니 실제 객체는 3,351개 5.38GB로 전부 MusicFast 카탈로그였다. 1.63GB는 주기 12-21~1-21의 기간 평균이었고 원본 음원 4.69GiB를 Cloudflare R2로 옮기면 0.46GB만 남는다. DB 0.711/0.5GB의 원인도 open-go-kr-archive 678.39MB 하나이고 VACUUM FULL 후보다. changgi Pro 3개 DB는 records→semi 흡수와 stock→새 Free 조직 이전으로 월 $49.46에서 $27.50(−44%)까지 줄일 수 있다. 아무것도 바꾸지 않은 읽기 전용 조사 단계다.</description>
+    </item>
+    <item>
+      <title>앞표지는 넣었다는데, 부크크는 왜 &#x27;로고 누락&#x27;이라고 했을까?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/bookk-cover-page-raster-300dpi.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/bookk-cover-page-raster-300dpi.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>부크크의 판권지 수정 요청에 맞춰 ISBN을 채운 EPUB을 보냈더니 13시간 만에 &#x27;원고 1페이지에 앞표지 파일이 누락됐다&#x27;는 답이 왔다. 부크크의 앞표지.pdf는 1600×2560 내장 JPEG 위에 BOOKK 벡터 로고 7개를 겹쳐 그린 파일이었다. 내장 JPEG만 뽑아 비교한 탓에 로고 빠진 옛 표지가 남았고, PDF 1쪽 전체를 300dpi PNG(2481×3508)로 렌더해 cover.png에 넣은 수정본(2,749,529B)을 epubcheck 5.4.0 0/0/0/0으로 통과시켜 12월 30일 06:56:49 KST에 다시 보냈다.</description>
+    </item>
     <item>
       <title>같은 백엔드를 Python·Rust·Rattle로 다시 쓰면 무엇이 빨라지나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/shipfast-core-three-languages.html</link>

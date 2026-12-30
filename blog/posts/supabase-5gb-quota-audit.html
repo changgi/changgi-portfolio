@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나? — 기록과 추론</title>
+<meta name="description" content="Free 조직 changgigo의 대시보드 Storage Size는 1.631/1GB(163%)였지만 Storage API로 전수 목록을 세니 실제 객체는 3,351개 5.38GB로 전부 MusicFast 카탈로그였다. 1.63GB는 주기 12-21~1-21의 기간 평균이었고 원본 음원 4.69GiB를 Cloudflare R2로 옮기면 0.46GB만 남는다. DB 0.711/0.5GB의 원인도 open-go-kr-archive 678.39MB 하나이고 VACUUM FULL 후보다. changgi Pro 3개 DB는 records→semi 흡수와 stock→새 Free 조직 이전으로 월 $49.46에서 $27.50(−44%)까지 줄일 수 있다. 아무것도 바꾸지 않은 읽기 전용 조사 단계다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?">
+<meta property="og:description" content="Free 조직 changgigo의 대시보드 Storage Size는 1.631/1GB(163%)였지만 Storage API로 전수 목록을 세니 실제 객체는 3,351개 5.38GB로 전부 MusicFast 카탈로그였다. 1.63GB는 주기 12-21~1-21의 기간 평균이었고 원본 음원 4.69GiB를 Cloudflare R2로 옮기면 0.46GB만 남는다. DB 0.711/0.5GB의 원인도 open-go-kr-archive 678.39MB 하나이고 VACUUM FULL 후보다. changgi Pro 3개 DB는 records→semi 흡수와 stock→새 Free 조직 이전으로 월 $49.46에서 $27.50(−44%)까지 줄일 수 있다. 아무것도 바꾸지 않은 읽기 전용 조사 단계다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/supabase-quota-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?">
+<meta name="twitter:description" content="Free 조직 changgigo의 대시보드 Storage Size는 1.631/1GB(163%)였지만 Storage API로 전수 목록을 세니 실제 객체는 3,351개 5.38GB로 전부 MusicFast 카탈로그였다. 1.63GB는 주기 12-21~1-21의 기간 평균이었고 원본 음원 4.69GiB를 Cloudflare R2로 옮기면 0.46GB만 남는다. DB 0.711/0.5GB의 원인도 open-go-kr-archive 678.39MB 하나이고 VACUUM FULL 후보다. changgi Pro 3개 DB는 records→semi 흡수와 stock→새 Free 조직 이전으로 월 $49.46에서 $27.50(−44%)까지 줄일 수 있다. 아무것도 바꾸지 않은 읽기 전용 조사 단계다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/supabase-quota-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?", "description": "Free 조직 changgigo의 대시보드 Storage Size는 1.631/1GB(163%)였지만 Storage API로 전수 목록을 세니 실제 객체는 3,351개 5.38GB로 전부 MusicFast 카탈로그였다. 1.63GB는 주기 12-21~1-21의 기간 평균이었고 원본 음원 4.69GiB를 Cloudflare R2로 옮기면 0.46GB만 남는다. DB 0.711/0.5GB의 원인도 open-go-kr-archive 678.39MB 하나이고 VACUUM FULL 후보다. changgi Pro 3개 DB는 records→semi 흡수와 stock→새 Free 조직 이전으로 월 $49.46에서 $27.50(−44%)까지 줄일 수 있다. 아무것도 바꾸지 않은 읽기 전용 조사 단계다.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html", "image": "https://changgi.archives.ai.kr/blog/og/supabase-quota-ko.png", "keywords": "Supabase, Storage, Cost, Audit, Billing", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/supabase-5gb-quota-audit.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?</h1>
+      <p class="article__dek">저장소·DB·요금은 각각 다른 층에서 초과한다. 대시보드의 1.63GB는 기간 평균이었고 실제 양은 그 세 배가 넘었다. 재기 전에 어느 숫자가 현재량인지부터 확인했다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 30일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>15분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Supabase</span><span class="tagline">Storage</span><span class="tagline">Cost</span><span class="tagline">Audit</span><span class="tagline">Billing</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">Free Supabase 대시보드가 <span class="nw">1.63GB</span>라고 했는데 실제 저장량은 얼마이고 요금은 어디서 새나?</p>
+      <p class="brief__ans">실제 객체는 <span class="nw">3,351개</span> <span class="nw">5.38GB</span>로 전부 MusicFast 카탈로그였고 <span class="nw">1.63GB</span>는 주기 평균이었다. Pro <span class="nw">3개</span> DB는 통합안 B로 월 $49.46에서 $27.50(−<span class="nw">44%</span>)으로 줄일 수 있지만 아직 실행 전이다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>Supabase 프로젝트를 여러 개 운영하며 요금을 점검하는 개발자</li><li>유예 종료 전에 스토리지·DB 쿼터를 실사하는 팀</li><li>관리형 저장소에서 음원 자산을 옮길지 결정하는 아키텍트</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#대시보드의-163gb는-현재량이-아니라-주기-평균이었다"><span class="n">01</span><span>대시보드의 <span class="nw">1.63GB</span>는 현재량이 아니라 주기 평균이었다</span></a></li><li><a href="#3351개-538gb를-세어-보니-전부-musicfast-카탈로그였다"><span class="n">02</span><span><span class="nw">3,351개</span> <span class="nw">5.38GB</span>를 세어 보니 전부 MusicFast 카탈로그였다</span></a></li><li><a href="#db-0711gb의-범인은-open-go-kr-archive-67839mb다"><span class="n">03</span><span>DB <span class="nw">0.711GB</span>의 범인은 open-go-kr-archive 678.39MB다</span></a></li><li><a href="#1gb-아래로-내리려면-원본-음원-469gib를-r2로-옮긴다"><span class="n">04</span><span><span class="nw">1GB</span> 아래로 내리려면 원본 음원 4.69GiB를 R2로 옮긴다</span></a></li><li><a href="#pro-세-db는-각자-micro로-과금되고-있었다"><span class="n">05</span><span>Pro 세 DB는 각자 Micro로 과금되고 있었다</span></a></li><li><a href="#소스가-없는-stock은-스키마를-옮길-수-없다"><span class="n">06</span><span>소스가 없는 stock은 스키마를 옮길 수 없다</span></a></li><li><a href="#세-층을-재고-아직-아무것도-바꾸지-않았다"><span class="n">07</span><span>세 층을 재고 아직 아무것도 바꾸지 않았다</span></a></li><li><a href="#확인한-값과-확인하지-못한-것"><span class="n">08</span><span>확인한 값과 확인하지 못한 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 기간 평균 <span class="nw">1.63GB</span> vs 실제 <span class="nw">5.38GB</span></li><li>2층 — 저장소·DB·요금의 세 층</li><li>3층 — $49.46 → $27.50 절감안</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 30일</span> 아침, Supabase 두 조직의 대시보드를 열었다. Free 조직 <code>changgigo</code>의 Usage Summary 첫 줄에는 <code>Storage Size 1.631 / 1 GB (163%)</code>가 찍혀 있었다. 한도 <span class="nw">1GB</span>를 이미 <span class="nw">63%</span> 넘겼다는 뜻이다. 그런데 같은 화면 한 줄 아래에 작은 글씨로 <code>Average in period 1.63 GB</code>가 붙어 있었다.</p>
+<p>그 말은 <span class="nw">1.63GB</span>가 지금 저장된 양이 아니라는 뜻이다. Storage API로 버킷을 전수로 세니 객체 <span class="nw">3,351개</span>, 합계 <span class="nw">5,376,987,503바이트</span>(<span class="nw">5.376GB</span>)가 나왔다. 대시보드 숫자의 세 배가 넘는다. 이 조사는 읽기 전용으로 했다. 프로젝트 삭제·이전·Pause, 오브젝트 삭제, 결제·업그레이드를 하나도 하지 않았다.</p>
+<p>이 글은 저장소·DB·요금 세 층에서 숫자가 서로 어떻게 다른지, 무엇을 먼저 재야 하는지, 그리고 지금은 조사와 제안까지만 해 둔 절감안을 적는다.</p>
+<h2 id="대시보드의-163gb는-현재량이-아니라-주기-평균이었다"><span class="num">01</span>대시보드의 <span class="nw">1.63GB</span>는 현재량이 아니라 주기 평균이었다</h2>
+<p><code>changgigo</code> 조직의 청구 주기는 <span class="nw">2026년 12월 21일</span>부터 <span class="nw">2027년 1월 21일</span>까지다. Usage Summary의 숫자는 이 주기 안에서 시간 가중 평균을 낸 값으로 보인다. 화면 문구가 <code>Average in period 1.63 GB</code>, <code>overage 0.63 GB</code>라고 적혀 있고 <span class="nw">12월 29일</span> 04시 <span class="nw">41분</span>에 온 메일에 찍힌 <span class="nw">1.12GB</span>도 그 시점의 평균이었다.</p>
+<p>왜 낮게 보이는지는 업로드 시각에 있다. MusicFast 카탈로그 1,117곡의 업로드가 <span class="nw">12월 27일</span> 01시 <span class="nw">32분</span> KST에 끝났다. 주기 첫 6일(21~26일)의 저장량은 0이었다. 그 0이 평균에 섞여 <span class="nw">1.63GB</span>로 보인다. 손대지 않으면 주기가 끝나는 <span class="nw">1월 21일</span>에는 평균이 약 <span class="nw">4.4GB</span>가 된다(<span class="nw">5.376GB</span> × 25.3일 ÷ 31일).</p>
+<p>같은 화면의 Database Size는 <code>0.711 / 0.5 GB (142%)</code>다. 이쪽은 실제 크기다. Egress 0.138/<span class="nw">5GB</span>, Cached Egress 0.115/<span class="nw">5GB</span>, Log Ingestion 0.027/<span class="nw">1GB</span>, MAU 1/50,000으로 나머지 항목은 한도 안이다.</p>
+<p>대시보드가 안내한 경고는 이렇다. 유예 기간이 시작됐고 저장소·DB 쿼터를 넘겼으며 유예는 <span class="nw">2027년 1월 28일</span>에 끝난다. 그 뒤에는 Fair Use Policy가 적용돼 프로젝트 요청이 402 상태 코드를 돌려준다. <code>changgigo</code>의 <code>shipfast-ai</code> 프로젝트는 ShipFast·MusicFast·DramaFast·ClubFast·BookFast 다섯 제품의 공용 DB다. 그대로 두면 다섯 서비스와 <code>open-go-kr-archive</code>가 같은 날 함께 멈춘다.</p>
+<p>기간 평균이 쿼터 판정의 공식 기준인지는 대시보드 문구만으로 확인되지 않는다. 이 글에서는 기간 평균이라고 읽었지만 추정이다. 확실한 사실은 실제 Storage <span class="nw">5.376GB</span>가 한도 <span class="nw">1GB</span> 위에 있다는 것 하나다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 470" role="img" aria-label="도해: 2026년 12월 30일 06시 45분에서 07시 20분 KST 읽기 전용 실사. 세 층이 나뉜다. 저장소 changgigo Free는 한도 1GB, 실제 3,351개 5.376GB, 대시보드 1.631GB는 12월 21일에서 1월 21일 주기 평균이다. musicfast-audio 4,691.6MiB가 91.5%, previews 358.3MiB, covers 77.0MiB다. DB changgigo Free는 한도 0.5GB에 0.711GB로, open-go-kr-archive 678.39MB가 documents 587MB와 files 64MB를 차지한다. 요금 changgi Pro는 월 예상 49.46달러로 Pro 25달러, compute 19.96달러, 세금 4.50달러이고 Micro 3개에 9.68달러씩 29.04달러에서 10달러 크레딧을 뺀다. 통합안 B로 월 27.50달러, 44% 절감이다. 유예 종료는 2027년 1월 28일이다.">
+  <rect x="0" y="0" width="900" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">세 층에서 서로 다른 숫자가 초과하고 있었다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-30 06:45~07:20 KST · 대시보드·Storage API 읽기 전용 실측 · 변경 0건</text>
+
+  <rect x="16" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="30" y="92" font-size="12.5" font-weight="700" fill="#0f766e">① 저장소 · changgigo (Free)</text>
+  <text x="30" y="112" font-size="11" fill="#0f172a">한도 1 GB · 실제 5.376 GB (163%)</text>
+  <text x="30" y="130" font-size="11" fill="#0f172a">객체 3,351개 · 3개 버킷 · 1,117곡</text>
+  <text x="30" y="152" font-size="10.5" fill="#b45309">대시보드 1.631 GB = 주기 평균</text>
+  <text x="30" y="168" font-size="10.5" fill="#64748b">12-21~1-21 · 12-27 01:32 업로드 완료</text>
+  <text x="30" y="190" font-size="11" fill="#0f172a">musicfast-audio 4,691.6 MiB (91.5%)</text>
+  <text x="30" y="208" font-size="11" fill="#0f172a">musicfast-previews 358.3 MiB (7.0%)</text>
+  <text x="30" y="226" font-size="11" fill="#0f172a">musicfast-covers 77.0 MiB (1.5%)</text>
+  <text x="30" y="248" font-size="10.5" fill="#64748b">music_tracks 1,117행과 1:1 · 고아 0</text>
+  <rect x="30" y="264" width="254" height="52" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="42" y="284" font-size="11" font-weight="700" fill="#0f766e">A안: 음원 원본을 R2로</text>
+  <text x="42" y="302" font-size="10.5" fill="#0f172a">4.69 GiB 이전 → 남는 것 0.46 GB</text>
+
+  <rect x="309" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="323" y="92" font-size="12.5" font-weight="700" fill="#b45309">② DB · changgigo (Free)</text>
+  <text x="323" y="112" font-size="11" fill="#0f172a">한도 0.5 GB · 실제 0.711 GB (142%)</text>
+  <text x="323" y="130" font-size="11" fill="#0f172a">open-go-kr-archive 678.39 MB</text>
+  <text x="323" y="152" font-size="11" fill="#0f172a">documents · 38컬럼 · 추정 0행</text>
+  <text x="323" y="168" font-size="10.5" fill="#64748b">587 MB (삭제분 bloat 추정)</text>
+  <text x="323" y="188" font-size="11" fill="#0f172a">files · 18컬럼 · 추정 0행 · 64 MB</text>
+  <text x="323" y="208" font-size="11" fill="#0f172a">collection_runs · 173행 · 288 kB</text>
+  <text x="323" y="230" font-size="10.5" fill="#64748b">shipfast-ai 45.14 MB = 5개 제품 공용</text>
+  <rect x="323" y="264" width="254" height="52" rx="8" fill="#fff7ed" stroke="#b45309"/>
+  <text x="335" y="284" font-size="11" font-weight="700" fill="#b45309">VACUUM FULL 후보 (미실행)</text>
+  <text x="335" y="302" font-size="10.5" fill="#0f172a">documents · files → 0.5 GB 아래로</text>
+
+  <rect x="602" y="68" width="282" height="318" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="616" y="92" font-size="12.5" font-weight="700" fill="#0f172a">③ 요금 · changgi (Pro)</text>
+  <text x="616" y="112" font-size="11" fill="#0f172a">예상 청구 $49.46 / 월 (due Jan 29)</text>
+  <text x="616" y="130" font-size="11" fill="#0f172a">Pro $25.00 + compute $19.96</text>
+  <text x="616" y="148" font-size="11" fill="#0f172a">+ 세금 10.01% $4.50 = $49.46</text>
+  <text x="616" y="170" font-size="10.5" fill="#64748b">Micro 3개 × $9.68 = $29.04 − $10 크레딧</text>
+  <text x="616" y="192" font-size="11" fill="#0f172a">semi-dashboard 2.4 GB · 50 tables</text>
+  <text x="616" y="210" font-size="11" fill="#0f172a">records-ai-ws 695.9 MB · 43 tables</text>
+  <text x="616" y="228" font-size="11" fill="#0f172a">stock-valuation 278.6 MB · 8 tables</text>
+  <text x="616" y="246" font-size="10.5" fill="#64748b">stock은 GitHub 소스 없음 · anon 직접 조회</text>
+  <rect x="616" y="264" width="254" height="52" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="628" y="284" font-size="11" font-weight="700" fill="#0f766e">권장안 B: 월 $27.50 (−44%)</text>
+  <text x="628" y="302" font-size="10.5" fill="#0f172a">records→semi 흡수 + stock→새 Free 조직</text>
+
+  <rect x="16" y="400" width="868" height="34" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="30" y="422" font-size="11" fill="#991b1b">유예 종료 2027-01-28 → changgigo 402 → ShipFast·MusicFast·DramaFast·ClubFast·BookFast + open-go-kr-archive 중단 위험</text>
+  <text x="24" y="456" font-size="10" fill="#64748b">출처: deliverables/supabase-quota-merge-20261230/REPORT.md · storage_inventory.json (2026-12-30 06:50) · db_tables/*.tsv</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 저장소는 changgigo Free에서 <span class="nw">5.38GB</span>로, DB는 같은 조직에서 <span class="nw">0.711GB</span>로, 요금은 changgi Pro <span class="nw">3개</span> DB에서 각각 과금되고 있었다.</figcaption></figure>
+
+<h2 id="3351개-538gb를-세어-보니-전부-musicfast-카탈로그였다"><span class="num">02</span><span class="nw">3,351개</span> <span class="nw">5.38GB</span>를 세어 보니 전부 MusicFast 카탈로그였다</h2>
+<p><span class="nw">12월 30일</span> 06시 <span class="nw">50분</span> KST에 <code>shipfast-ai</code> 프로젝트의 Storage API로 세 버킷의 객체를 전수로 받아 셌다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>버킷</th>
+<th>공개</th>
+<th style="text-align: right;">객체 수</th>
+<th style="text-align: right;">크기</th>
+<th style="text-align: right;">비중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>musicfast-audio</code></td>
+<td>Private</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">4,691.6 MiB (<span class="nw">4,919.5 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">91.5%</span></td>
+</tr>
+<tr>
+<td><code>musicfast-previews</code></td>
+<td>Public</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">358.3 MiB (<span class="nw">375.7 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">7.0%</span></td>
+</tr>
+<tr>
+<td><code>musicfast-covers</code></td>
+<td>Public</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">77.0 MiB (<span class="nw">80.7 MB</span>)</td>
+<td style="text-align: right;"><span class="nw">1.5%</span></td>
+</tr>
+<tr>
+<td>합계</td>
+<td></td>
+<td style="text-align: right;">3,351</td>
+<td style="text-align: right;">5,126.9 MiB = <span class="nw">5.376 GB</span></td>
+<td style="text-align: right;"><span class="nw">100%</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p><code>music_tracks</code> 1,117행과 경로를 1:1로 맞대 보니 누락 0, 고아 0, 경로 중복 0이었다. 무료 15곡과 잠금 1,102곡이 모두 저장돼 있다. 미리듣기는 전부 <span class="nw">328.5KB</span>, 커버는 23.0~153.8KB다. 원본 오디오 평균은 <span class="nw">4,301KB</span>(최소 2,352, 최대 6,212)로 192kbps MP3이고 평균 길이는 183초다.</p>
+<p>다른 프로젝트 <span class="nw">8개</span>의 저장소는 0이었다. <code>open-go-kr-archive</code>의 <code>documents</code> 버킷에도 파일이 0개다. 테스트 업로드, 미사용 버킷, 중복, 고아 파일이 하나도 없다는 뜻이다. 안전하게 지울 임시 파일은 <span class="nw">0건</span>이다. <span class="nw">5.38GB</span>는 지금 라이브로 서비스 중인 MusicFast 카탈로그 그 자체다.</p>
+<h2 id="db-0711gb의-범인은-open-go-kr-archive-67839mb다"><span class="num">03</span>DB <span class="nw">0.711GB</span>의 범인은 open-go-kr-archive 678.39MB다</h2>
+<p>조직 DB 한도의 원인은 <code>open-go-kr-archive</code> 한 프로젝트다. DB 크기 <span class="nw">678.39MB</span>이고 테이블은 셋이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>테이블</th>
+<th style="text-align: right;">컬럼</th>
+<th style="text-align: right;">추정 행</th>
+<th style="text-align: right;">추정 크기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>documents</code></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="nw">587 MB</span></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="nw">64 MB</span></td>
+</tr>
+<tr>
+<td><code>collection_runs</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">288 kB</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>추정 행이 0인데 <span class="nw">587MB</span>를 차지한다. 삭제된 행의 자리(dead tuple)가 회수되지 않은 bloat로 보이며 이는 대시보드 추정 크기로 세운 가설이다. 실행안은 SQL Editor에서 <code>VACUUM FULL documents; VACUUM FULL files; ANALYZE;</code>를 돌리는 것이다. 수 초에서 수 분 잠금이 생길 수 있고 부족하면 <code>REINDEX</code>를 붙인다. 이 명령도 아직 실행하지 않았다.</p>
+<p>같은 조직의 <code>shipfast-ai</code> DB <span class="nw">45.14MB</span>는 다섯 제품이 함께 쓰는 DB다. 손대면 안 된다. 나머지 프로젝트 <span class="nw">7개</span>는 Paused 상태로 과금이 0이다.</p>
+<h2 id="1gb-아래로-내리려면-원본-음원-469gib를-r2로-옮긴다"><span class="num">04</span><span class="nw">1GB</span> 아래로 내리려면 원본 음원 4.69GiB를 R2로 옮긴다</h2>
+<p>지금 실제 <span class="nw">5.376GB</span> 중 <span class="nw">91.5%</span>가 원본 MP3다. 미리듣기와 커버를 합치면 435.3MiB(<span class="nw">0.46GB</span>)로 <span class="nw">1GB</span> 한도 아래다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>안</th>
+<th>방법</th>
+<th style="text-align: right;">남는 용량</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (권장)</td>
+<td><code>musicfast-audio</code> <span class="nw">1,117개</span>(4.69GiB)를 Cloudflare R2로 이전한 뒤 검증하고 Supabase에서 삭제</td>
+<td style="text-align: right;">435.3 MiB (<span class="nw">0.46 GB</span>)</td>
+<td>R2 무료 <span class="nw">10GB</span>·이그레스 <span class="nw">0원</span> · 코드 <span class="nw">1곳</span> 수정</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A에 미리듣기·커버까지 R2로</td>
+<td style="text-align: right;">0 B</td>
+<td>DB의 <code>preview_url</code>·<code>cover_url</code> 1,117행 갱신 필요 · 수고 큼</td>
+</tr>
+<tr>
+<td>C</td>
+<td>changgigo를 Pro로 업그레이드</td>
+<td style="text-align: right;">한도 <span class="nw">100GB</span></td>
+<td>+$25/월 · 절감 목표와 상충</td>
+</tr>
+<tr>
+<td>D</td>
+<td>음원을 64kbps로 압축만</td>
+<td style="text-align: right;">약 <span class="nw">1.8 GB</span></td>
+<td><span class="nw">1GB</span> 아래로 내릴 수 없음</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>A안의 순서는 여섯 단계다. R2 버킷과 API 토큰을 만들고 로컬 원본 <span class="nw">1,117개</span>를 <code>audio/&lt;id&gt;.mp3</code> 키 그대로 올려 크기와 개수를 대조한다. MusicFast <code>src/lib/server/storage.ts</code>의 <code>createSignedAudioUrl</code>과 <code>/api/download/[id]</code>의 서명 URL을 R2 presigned GET(TTL <span class="nw">900초</span>)으로 바꾸고 <code>R2_ACCOUNT_ID</code>·<code>R2_ACCESS_KEY_ID</code>·<code>R2_SECRET_ACCESS_KEY</code>·<code>R2_BUCKET</code> 환경변수를 넣는다. 배포 뒤 라이브에서 무료곡 302와 미리듣기, 다운로드 서명 URL이 200/206을 내는지 확인한다. 그 검증을 통과한 뒤에만 Supabase 오브젝트 <span class="nw">1,117개</span>를 지운다. 삭제 목록은 <code>musicfast-audio-objects.txt</code>에 <span class="nw">1,117줄</span>로 준비해 두었다.</p>
+<p>시점도 계산해 두었다. 주기는 <span class="nw">12월 21일</span>~<span class="nw">1월 21일</span>(31일)이다. <span class="nw">12월 27일</span> 01시 <span class="nw">32분</span>에 <span class="nw">5.376GB</span>가 쌓인 뒤라서, <span class="nw">12월 30일</span> 오전인 지금 지우면 이번 주기 평균이 약 <span class="nw">0.97GB</span>로 끝난다. 저녁이면 <span class="nw">1.06GB</span>, 하루 늦을 때마다 약 0.16GB씩 오른다. 절대 데드라인은 <span class="nw">2027년 1월 21일</span> 주기 리셋이다. 그 전에 실제 <span class="nw">0.46GB</span>로 내려 두어야 다음 주기가 <span class="nw">0.46GB</span>에서 시작하고 <span class="nw">1월 28일</span> 유예 종료 뒤의 402를 피한다.</p>
+<h2 id="pro-세-db는-각자-micro로-과금되고-있었다"><span class="num">05</span>Pro 세 DB는 각자 Micro로 과금되고 있었다</h2>
+<p>요금이 초과하는 층은 <code>changgi</code> 조직(Pro)이다. 청구 주기는 <span class="nw">2026년 12월 29일</span>부터 <span class="nw">2027년 1월 29일</span>까지이고 Upcoming Invoice에는 Pro Plan $25.00, compute 투영 $19.96, 소계 $44.96, 세금 $4.50, 합계 $49.46(due Jan 29)이 찍혀 있다. Spend cap은 켜져 있다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>프로젝트</th>
+<th>ref</th>
+<th>리전</th>
+<th style="text-align: right;">DB</th>
+<th style="text-align: right;">WAL</th>
+<th style="text-align: right;">디스크(<span class="nw">8GB</span>)</th>
+<th style="text-align: right;">테이블</th>
+<th style="text-align: right;">추정 행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semi-dashboard</code></td>
+<td><code>zhhdbwxlurgozdqesfkp</code></td>
+<td>ap-southeast-1</td>
+<td style="text-align: right;"><span class="nw">2.4 GB</span></td>
+<td style="text-align: right;"><span class="nw">224 MB</span></td>
+<td style="text-align: right;"><span class="nw">36%</span></td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10,578,903</td>
+</tr>
+<tr>
+<td><code>records-ai-workspace</code></td>
+<td><code>wmrvypokepngnbcgsjkn</code></td>
+<td>ap-northeast-2</td>
+<td style="text-align: right;"><span class="nw">695.9 MB</span></td>
+<td style="text-align: right;"><span class="nw">112 MB</span></td>
+<td style="text-align: right;"><span class="nw">12%</span></td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">580,136</td>
+</tr>
+<tr>
+<td><code>stock-valuation-platform</code></td>
+<td><code>emntsjwdnkkjtiellnsz</code></td>
+<td>ap-northeast-2</td>
+<td style="text-align: right;"><span class="nw">278.6 MB</span></td>
+<td style="text-align: right;"><span class="nw">96 MB</span></td>
+<td style="text-align: right;"><span class="nw">7%</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">273,171</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>세 프로젝트는 모두 Micro 인스턴스다. 단가는 시간당 $0.01344로 월 <span class="nw">720시간</span>이면 $9.68이다. 세 개가 $29.04이고 Pro 크레딧 $10을 빼면 $19.04가 된다. 대시보드 투영값은 $19.96이었다. Usage의 Egress 0.069/<span class="nw">250GB</span>, Storage 0/<span class="nw">100GB</span>, MAU 0/100,000, Edge Function 21, Log Ingestion 0.041/<span class="nw">20GB</span>로 DB와 컴퓨트 바깥에는 초과가 없다. 세 앱 모두 Supabase Storage와 Auth를 쓰지 않는다.</p>
+<p>DB 안을 들여다보면 성격이 셋으로 갈린다.</p>
+<ul>
+<li><strong>semi-dashboard</strong>는 테이블 <span class="nw">50개</span>, 추정 10,578,903행이다. <code>price_history</code> 7,387,366행 <span class="nw">1,555MB</span>와 <code>agent_opinions</code> 2,327,212행 <span class="nw">668MB</span>가 대부분이다. Next.js 15, API 라우트 <span class="nw">94개</span>, Vercel Cron <span class="nw">22개</span>, 마이그레이션 17파일. 코드는 전부 기본 <code>public</code> 스키마를 쓴다.</li>
+<li><strong>records-ai-workspace</strong>는 테이블 <span class="nw">43개</span>, 580,136행이다. <code>ontology_sources</code> 168,270행 <span class="nw">135MB</span>, <code>paper_sections</code> 19,795행 <span class="nw">122MB</span>, <code>ontology_relationships</code> 107,463행 <span class="nw">72MB</span>, <code>kv_cache</code> 30,331행 <span class="nw">69MB</span>. 확장에 <code>vector</code>가 있고 <code>createClient</code> 호출이 <span class="nw">6곳</span>이다.</li>
+<li><strong>stock-valuation-platform</strong>은 테이블 <span class="nw">8개</span>, 273,171행이다. <code>valuation_results</code> 249,638행 <span class="nw">245MB</span>가 거의 전부다. 그런데 이 앱은 GitHub 저장소가 없다. <span class="nw">2026년</span> 4월 Vercel CLI로 수동 배포했고 Git이 연결돼 있지 않다. 브라우저에서 anon 키 하나로 Supabase REST를 직접 호출한다.</li>
+</ul>
+<p>메모리 사용률은 semi <span class="nw">41%</span>, records <span class="nw">59%</span>, stock 39%였다.</p>
+<h2 id="소스가-없는-stock은-스키마를-옮길-수-없다"><span class="num">06</span>소스가 없는 stock은 스키마를 옮길 수 없다</h2>
+<p>세 DB를 하나로 합치는 계산을 먼저 해 봤다. Micro 단가로 세 개가 $29.04이니 하나로 줄이면 compute가 $9.68로 떨어지고 크레딧 $10이 이를 덮는다. Pro $25만 남아 월 $27.50이 된다. 그런데 계산이 서지 않는 자리가 있다. <code>stock-valuation-platform</code>은 소스 저장소가 없어 앱 코드를 고칠 수 없고 anon 키로 <code>public</code> 스키마를 직접 조회한다. 스키마를 새 이름으로 옮기면 앱이 깨진다.</p>
+<p>그래서 권장안 B를 만들었다. 1단계로 <code>records-ai-workspace</code>를 <code>semi-dashboard</code> 프로젝트 안의 <code>records</code> 스키마로 흡수한다. 2단계로 <code>stock-valuation-platform</code>은 프로젝트 Transfer로 새 Free 조직으로 옮긴다.</p>
+<p>1단계의 준비물은 SQL 초안에 정리해 두었다. 각 프로젝트를 <code>pg_dump</code>로 백업한 다음, 호스트인 <code>semi-dashboard</code>에 <code>records</code> 스키마를 만들고 records가 쓰던 확장 <code>vector</code>·<code>pg_trgm</code>·<code>pg_net</code>을 추가한다. 덤프의 <code>public.</code> 접두를 <code>records.</code>로 바꿔 적재하고 grant를 건다. 대시보드 Exposed schemas에 <code>records</code>를 더하고 records 코드의 <code>createClient</code> <span class="nw">6곳</span>에 <code>db: { schema: 'records' }</code>를 붙인다. Vercel 환경변수를 호스트 값으로 바꿔 재배포하고 <code>/api/health</code>와 조회·쓰기를 검증한다. 1주일 관찰 뒤 원본 프로젝트를 지우면 Micro가 <span class="nw">3개</span>에서 <span class="nw">2개</span>로 줄어든다.</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/supabase-quota-merge-20261230/merge_schema_setup.sql · records 스키마 자리</span><span class="lang">sql</span><button type="button" class="code__copy">복사</button></div><pre><code>create schema if not exists records;
+
+-- records 원본이 쓰던 확장
+create extension if not exists vector   with schema extensions;
+create extension if not exists pg_trgm  with schema extensions;
+create extension if not exists pg_net   with schema extensions;
+
+grant usage on schema records to anon, authenticated, service_role;
+grant all on all tables    in schema records to anon, authenticated, service_role;
+grant all on all sequences in schema records to anon, authenticated, service_role;
+grant all on all functions in schema records to anon, authenticated, service_role;
+-- 복원 뒤: ANALYZE; NOTIFY pgrst, 'reload schema';
+</code></pre></div>
+<p>2단계는 <code>changgigo</code>가 이미 활성 2/2에 쿼터 초과라서 새 Free 조직을 하나 만들어야 한다. stock DB <span class="nw">278.6MB</span>는 Free 한도 <span class="nw">0.5GB</span> 안이고 Storage는 0이다. 다만 Free 프로젝트는 7일 비활동이면 자동 Pause될 수 있다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>상태</th>
+<th style="text-align: right;">Compute</th>
+<th style="text-align: right;">크레딧 차감 후</th>
+<th style="text-align: right;">Pro</th>
+<th style="text-align: right;">세금 포함 월 청구</th>
+<th style="text-align: right;">절감</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>현재 (Micro <span class="nw">3개</span>)</td>
+<td style="text-align: right;">$29.04</td>
+<td style="text-align: right;">$19.04 (투영 $19.96)</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">$49.46</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>records→semi 흡수 (Micro <span class="nw">2개</span>)</td>
+<td style="text-align: right;">$19.36</td>
+<td style="text-align: right;">$9.36</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">약 $37.80</td>
+<td style="text-align: right;">−$11.66/월</td>
+</tr>
+<tr>
+<td>+ stock 새 Free 조직 (Micro <span class="nw">1개</span>)</td>
+<td style="text-align: right;">$9.68</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">약 $27.50</td>
+<td style="text-align: right;">−$21.96/월 (−<span class="nw">44%</span>)</td>
+</tr>
+<tr>
+<td>대안 A: <span class="nw">3개</span>를 <span class="nw">1개</span> Small로</td>
+<td style="text-align: right;">$14.83</td>
+<td style="text-align: right;">$4.83</td>
+<td style="text-align: right;">$25</td>
+<td style="text-align: right;">약 $32.82</td>
+<td style="text-align: right;">−$16.64/월</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>연 절감은 $21.96 × 12 ≈ $264이고 REPORT 기준 약 <span class="nw">36~38</span>만원이다.</p>
+<p>대안 A는 세 개를 정말 하나의 DB로 합치는 안이다. 소스가 없는 stock 프로젝트를 호스트로 쓰면 stock 앱은 0 변경으로 둘 수 있다. 대신 데이터 <span class="nw">3.1GB</span>를 옮겨야 하고 메모리 사용률 <span class="nw">41%</span>·<span class="nw">59%</span>·<span class="nw">39%</span>를 한 Micro(<span class="nw">1GB</span>)에 합치면 넘친다. 호스트를 Small($0.0206/h, 월 $14.83)로 올려야 안정하니 월 $32.82가 된다. 권장안 B보다 비싸고 수고도 크다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 세금 포함 월 청구 절감 비교 막대. 현재 Micro 3개는 49.46달러, records를 semi로 흡수한 1단계는 37.80달러로 11.66달러 절감, stock을 새 Free 조직으로 옮긴 권장안 B는 27.50달러로 21.96달러 절감, 44퍼센트 절감이다. 대안 A 3개를 1개 Small로 합치면 32.82달러로 16.64달러 절감이다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Pro 월 청구 $49.46 → $27.50 (세금 포함, 대시보드 투영값)</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">가로 눈금: $10 = 100px · Pro $25.00 + compute + 세금 10.01% · Micro $0.01344/h × 720h = $9.68</text>
+
+  <text x="24" y="94" font-size="11.5" font-weight="700" fill="#0f172a">현재 · Micro 3개</text>
+  <rect x="220" y="78" width="495" height="26" rx="5" fill="#b91c1c"/>
+  <text x="727" y="96" font-size="12" font-weight="700" fill="#0f172a">$49.46</text>
+
+  <text x="24" y="144" font-size="11.5" font-weight="700" fill="#0f172a">1단계 · records→semi</text>
+  <rect x="220" y="128" width="378" height="26" rx="5" fill="#b45309"/>
+  <text x="610" y="146" font-size="12" font-weight="700" fill="#0f172a">$37.80 · −$11.66/월</text>
+
+  <text x="24" y="194" font-size="11.5" font-weight="700" fill="#0f766e">권장안 B · Micro 1개</text>
+  <rect x="220" y="178" width="275" height="26" rx="5" fill="#0f766e"/>
+  <text x="507" y="196" font-size="12" font-weight="700" fill="#0f766e">$27.50 · −$21.96/월 (−44%)</text>
+
+  <text x="24" y="244" font-size="11.5" font-weight="700" fill="#0f172a">대안 A · 1개 Small로</text>
+  <rect x="220" y="228" width="328" height="26" rx="5" fill="#64748b"/>
+  <text x="560" y="246" font-size="12" font-weight="700" fill="#0f172a">$32.82 · −$16.64/월</text>
+
+  <line x1="220" y1="70" x2="220" y2="268" stroke="#475569" stroke-width="1.2"/>
+  <line x1="220" y1="268" x2="760" y2="268" stroke="#475569" stroke-width="1.2"/>
+
+  <rect x="24" y="292" width="852" height="46" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="38" y="312" font-size="11" fill="#0f172a">연 절감: −$21.96 × 12 ≈ $264 (REPORT 기준 약 36~38만원) · 공수 2~3시간 · 되돌리기: env 원복</text>
+  <text x="38" y="330" font-size="10.5" fill="#0f766e">실행 전: 이 조사에서 바꾼 것 0건 · 최종 삭제는 1주 관찰 뒤 별도 확인</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 권장안 B는 records를 semi에 흡수하고 stock을 새 Free 조직으로 옮겨 Micro를 <span class="nw">3개</span>에서 <span class="nw">1개</span>로 줄인다.</figcaption></figure>
+
+<h2 id="세-층을-재고-아직-아무것도-바꾸지-않았다"><span class="num">07</span>세 층을 재고 아직 아무것도 바꾸지 않았다</h2>
+<p>이번 조사는 읽기 전용이었다. 프로젝트 삭제, 이전, Pause, 오브젝트 삭제, 결제·업그레이드, 앱 코드 수정, 환경변수 변경, 덤프·복원을 하나도 하지 않았다. 지금 상태는 조사와 제안까지다. 실행 승인은 아직 받지 않았다.</p>
+<p>지금 단계에서 하지 않는 것이 좋은 것도 적어 둔다. 원본 프로젝트는 검증과 1주 관찰이 끝난 뒤에만 지운다. Pro 플랜은 Pause 버튼이 비활성이고 &ldquo;will always be running&rdquo;이라 멈출 수 없다. 앱 코드와 환경변수, DB 덤프·복원은 승인 전까지 건드리지 않는다.</p>
+<p>남은 위험은 넷이다. Free 조직으로 옮긴 stock 프로젝트가 7일 비활동으로 자동 Pause될 수 있다. records를 흡수할 때 RLS 정책이나 pgvector 확장이 빠지면 안 된다. cutover 동안의 쓰기 유실을 막으려면 저트래픽 시간대와 동결 창이 필요하다. semi DB가 월 0.7GB씩 커지고 있어서 <span class="nw">8GB</span> 디스크가 머지 않아 찬다. 합친 뒤 <span class="nw">3.4GB</span> 남짓에 WAL과 System을 더하면 약 <span class="nw">4.5GB</span>(<span class="nw">56%</span>)이고 <code>price_history</code> 오래된 행 정리가 함께 필요하다.</p>
+<h2 id="확인한-값과-확인하지-못한-것"><span class="num">08</span>확인한 값과 확인하지 못한 것</h2>
+<p>확인한 값은 이렇다. 대시보드 Usage Summary의 Storage Size 1.631/<span class="nw">1GB</span>(<span class="nw">163%</span>), Database Size 0.711/<span class="nw">0.5GB</span>(<span class="nw">142%</span>), 유예 종료 2027-01-28. Storage API 전수 목록 <span class="nw">3,351개</span> <span class="nw">5,376,987,503바이트</span>(<span class="nw">5.376GB</span>). 버킷별 4,691.6MiB·358.3MiB·77.0MiB. <code>open-go-kr-archive</code> DB <span class="nw">678.39MB</span>와 테이블 셋. <code>changgi</code> Pro의 예상 청구 $49.46과 세 프로젝트의 DB 크기·테이블 수·추정 행. 오늘 08시 <span class="nw">43분</span>에 <code>storage_inventory.json</code>과 <code>db_tables/*.tsv</code>를 다시 읽어 같은 숫자를 확인했다.</p>
+<p>확인하지 못한 것이 있다. 기간 평균이 쿼터 판정의 공식 기준인지는 대시보드 문구만으로 확인되지 않았다. <code>VACUUM FULL</code>로 회수될 크기도 실행 전이라 가설이다. 테이블별 행과 크기는 대시보드 추정값이다. 원화 환산 약 <span class="nw">36~38</span>만원은 REPORT가 $264를 환산한 값이다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-30/supabase-quota-ko-1230.png" alt="터미널 캡처: 2026년 12월 30일 06시 50분 KST 읽기 전용 실사, 변경 0건. musicfast-audio 1,117개 4,691.6MiB 91.5% private, musicfast-previews 1,117개 358.3MiB 7.0% public, musicfast-covers 1,117개 77.0MiB 1.5% public, 합계 3,351개 5,126.9MiB 5.376GB. music_tracks 1,117행과 1:1, 누락 0, 고아 0, 경로 중복 0, 테스트 버킷 0. 대시보드 Usage Summary 주기 12-21~1-21, Storage Size 1.631/1GB 163% Average in period 1.63GB, Database Size 0.711/0.5GB 142%, 유예 종료 2027-01-28 402. open-go-kr-archive DB 678.39MB, documents 587MB 추정 0행, files 64MB 추정 0행. changgi Pro Upcoming Invoice 주기 12-29~1-29, Pro 25.00달러 + compute 19.96달러 = 44.96달러 + tax 4.50달러 = 49.46달러 due Jan 29. 3 × Micro 0.01344달러/h × 720h = 9.68달러 → 29.04달러 - 10달러 크레딧 → 19.04달러 투영 19.96달러. semi-dashboard 2.4GB 50 tables 10,578,903행, records-ai-ws 695.9MB 43 tables 580,136행, stock-valuation 278.6MB 8 tables 273,171행 GitHub 소스 없음. 안 B records→semi 흡수 -11.66달러 → 37.80달러, stock→새 Free 조직 -10.30달러 → 27.50달러/월 -44%." width="820" height="530" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 2026-12-30 <span class="nw">06:50</span> KST 읽기 전용 실사. 저장소·DB·요금에서 바꾼 것은 <span class="nw">0건</span>이고 실행은 승인 대기다.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p><span class="nw">2026년 12월 30일</span> 06시 <span class="nw">45분</span>~07시 <span class="nw">20분</span> KST에 대시보드와 Storage API를 읽기 전용으로 확인했다. <code>storage_inventory.json</code>(<span class="nw">06:50</span> KST): 객체 <span class="nw">3,351개</span>, <span class="nw">5,376,987,503바이트</span>, 5,126.9MiB. <code>db_tables/*.tsv</code>: semi-dashboard 50테이블 10,578,903행, records-ai-workspace 43테이블 580,136행, stock-valuation-platform 8테이블 273,171행. <code>merge_schema_setup.sql</code>은 <span class="nw">3,881바이트</span> 초안이며 미실행이다. <code>musicfast-audio-objects.txt</code>에 삭제 후보 <span class="nw">1,117줄</span>. 오늘 08시 <span class="nw">43분</span>에 같은 파일을 다시 읽어 숫자가 같음을 확인했다. 이 조사에서 변경한 것은 <span class="nw">0건</span>이다.</p>
+</aside>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — The Dashboard Said <span class="nw">1.63 GB</span>. Why Was the Real Supabase Storage <span class="nw">5.38 GB</span>?: https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html</li>
+<li>지난 글 — 1,117곡 <span class="nw">4.9GB</span>를 서버리스에 넣을 수 없다면, 음원을 어디에 둬야 하나? (MusicFast 서명 URL): https://changgi.archives.ai.kr/blog/posts/musicfast-signed-url-1117.html</li>
+<li>Supabase — Storage 관리와 사용량 문서: https://supabase.com/docs/guides/storage</li>
+<li>Supabase — Pricing(Free·Pro·컴퓨트 단가): https://supabase.com/pricing</li>
+<li>Cloudflare R2 — 가격(무료 <span class="nw">10GB</span>·이그레스 <span class="nw">0원</span>): https://developers.cloudflare.com/r2/pricing/</li>
+<li>PostgreSQL — VACUUM FULL 문서: https://www.postgresql.org/docs/current/sql-vacuum.html</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#대시보드의-163gb는-현재량이-아니라-주기-평균이었다">대시보드의 1.63GB는 현재량이 아니라 주기 평균이었다</a></li><li><a href="#3351개-538gb를-세어-보니-전부-musicfast-카탈로그였다">3,351개 5.38GB를 세어 보니 전부 MusicFast 카탈로그였다</a></li><li><a href="#db-0711gb의-범인은-open-go-kr-archive-67839mb다">DB 0.711GB의 범인은 open-go-kr-archive 678.39MB다</a></li><li><a href="#1gb-아래로-내리려면-원본-음원-469gib를-r2로-옮긴다">1GB 아래로 내리려면 원본 음원 4.69GiB를 R2로 옮긴다</a></li><li><a href="#pro-세-db는-각자-micro로-과금되고-있었다">Pro 세 DB는 각자 Micro로 과금되고 있었다</a></li><li><a href="#소스가-없는-stock은-스키마를-옮길-수-없다">소스가 없는 stock은 스키마를 옮길 수 없다</a></li><li><a href="#세-층을-재고-아직-아무것도-바꾸지-않았다">세 층을 재고 아직 아무것도 바꾸지 않았다</a></li><li><a href="#확인한-값과-확인하지-못한-것">확인한 값과 확인하지 못한 것</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html&text=Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="이전 글 / 다음 글"><a href="../posts/bookk-cover-page-raster-300dpi.html"><span>이전 글</span><b>앞표지는 넣었다는데, 부크크는 왜 &#x27;로고 누락&#x27;이라고 했을까?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

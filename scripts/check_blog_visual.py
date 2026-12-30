@@ -64,6 +64,8 @@ PAGES = [
     ("ko-mfover", "/blog/posts/musicfast-charts-44px-overflow.html"),
     ("ko-3waycore", "/blog/posts/shipfast-core-three-languages.html"),
     ("ko-dramafinale", "/blog/posts/dramafast-finale-paywall-gate.html"),
+    ("ko-bookkcover", "/blog/posts/bookk-cover-page-raster-300dpi.html"),
+    ("ko-supabasequota", "/blog/posts/supabase-5gb-quota-audit.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -104,6 +106,8 @@ PAGES = [
     ("en-mfover", "/blog/en/posts/musicfast-charts-44px-overflow.html"),
     ("en-3waycore", "/blog/en/posts/shipfast-core-three-languages.html"),
     ("en-dramafinale", "/blog/en/posts/dramafast-finale-paywall-gate.html"),
+    ("en-bookkcover", "/blog/en/posts/bookk-cover-page-raster-300dpi.html"),
+    ("en-supabasequota", "/blog/en/posts/supabase-5gb-quota-audit.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

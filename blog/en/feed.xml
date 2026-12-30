@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:09:07 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:04:48 +0900</lastBuildDate>
+    <item>
+      <title>The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>The Free org changgigo showed Storage Size 1.631/1 GB (163%) on the Supabase dashboard, but listing every object through the Storage API gave 3,351 files and 5.38 GB, all of it the MusicFast catalogue. The 1.63 GB figure was a period average for the Dec 21 to Jan 21 cycle; moving the 4.69 GiB of audio masters to Cloudflare R2 leaves 0.46 GB. The database over quota (0.711/0.5 GB) is one project, open-go-kr-archive at 678.39 MB, a VACUUM FULL candidate. For the three Pro databases, absorbing records-ai-workspace into semi-dashboard&#x27;s records schema and moving stock-valuation-platform to a new Free org would cut the bill from $49.46 to $27.50 a month (−44%). This was a read-only audit: 0 changes.</description>
+    </item>
+    <item>
+      <title>The Front Cover Was in the EPUB. Why Did the Review Say It Was Missing?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/bookk-cover-page-raster-300dpi.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/bookk-cover-page-raster-300dpi.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Bookk asked for a rights-page fix and its attached front cover on page 1. I sent an EPUB with both; 13 hours later the review said the front cover file was missing from page 1. Their front-cover PDF is a 1600×2560 JPEG with a BOOKK vector logo drawn over it in seven paths. Because I had compared only the embedded JPEG, the old logo-less cover stayed. I rendered the whole PDF page at 300 dpi as a 2481×3508 PNG, added a zero-margin style to the cover page, and resent a 2,749,529-byte EPUB that passed epubcheck 5.4.0 with 0/0/0/0 at 06:56:49 KST on December 30.</description>
+    </item>
     <item>
       <title>If You Rewrite the Same Backend in Python, Rust and Rattle, What Actually Gets Faster?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/shipfast-core-three-languages.html</link>
