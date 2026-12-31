@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T09:19:02+09:00",
+  "updated": "2026-12-31T09:34:58+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -441,6 +441,28 @@
       "posted_at": "2026-12-30T09:19:02+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7543832577170923521/",
       "chars": 1509
+    },
+    {
+      "slug": "gate-selftest-21-repos-57-of-58",
+      "title": "The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html",
+      "file": "blog/linkedin/gate-selftest-21-repos-57-of-58.md",
+      "status": "posted",
+      "generated_at": "2026-12-31T09:23:05+09:00",
+      "posted_at": "2026-12-31T09:32:43+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544198177621524480/",
+      "chars": 1733
+    },
+    {
+      "slug": "nextsast-306-to-zero-10-repos",
+      "title": "306 Findings Down to Zero. How Many Were Real Vulnerabilities?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html",
+      "file": "blog/linkedin/nextsast-306-to-zero-10-repos.md",
+      "status": "posted",
+      "generated_at": "2026-12-31T09:23:05+09:00",
+      "posted_at": "2026-12-31T09:34:58+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544198992755249152/",
+      "chars": 1723
     }
   ]
 }
