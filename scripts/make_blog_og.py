@@ -372,6 +372,22 @@ CARDS = [
          title="306 Findings.\nZero Left.\nHow Many Were Real?", size=62,
          sub="10 repos 306 → 0 · 3 XSS, 2 verified downloads fixed · 272 ignore lines with reasons",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="bookk-listing-ko", lang="ko", kicker="출판 & 입점 · 8분",
+         title="승인 메일이 온 뒤에도\n서점에 책이 없었다", size=64,
+         sub="승인 14:10 → 입점 16:22:13 → 유통 5곳 16:22:34 · 지출 0원",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="bookk-listing-en", lang="en", kicker="Publishing & listing · 8 min",
+         title="The Approval Email Came.\nThe Store Was Empty.", size=58,
+         sub="Approved 14:10 · listed 16:22:13 · 5 distributors 16:22:34 · 0 won spent",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="health-boundary-ko", lang="ko", kicker="장애 분류 & 자동 종료 · 9분",
+         title="자동 이슈 세 개,\n왜 하나만 닫혔나?", size=66,
+         sub="오분류 2/4 · 시험 41→44 · 30,647건 복원 · #557만 CLOSED",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="health-boundary-en", lang="en", kicker="Observability & triage · 9 min",
+         title="Three Issues Open.\nWhy Did Only One\nClose Itself?", size=64,
+         sub="2 of 4 false positives · tests 41 → 44 · 30,647 records restored · only #557 closed",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

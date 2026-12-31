@@ -68,6 +68,8 @@ PAGES = [
     ("ko-supabasequota", "/blog/posts/supabase-5gb-quota-audit.html"),
     ("ko-gateselftest", "/blog/posts/gate-selftest-21-repos-57-of-58.html"),
     ("ko-nextsast306", "/blog/posts/nextsast-306-to-zero-10-repos.html"),
+    ("ko-bookklisting", "/blog/posts/bookk-approval-final-listing.html"),
+    ("ko-healthboundary", "/blog/posts/health-issues-auto-close-boundary.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -112,6 +114,8 @@ PAGES = [
     ("en-supabasequota", "/blog/en/posts/supabase-5gb-quota-audit.html"),
     ("en-gateselftest", "/blog/en/posts/gate-selftest-21-repos-57-of-58.html"),
     ("en-nextsast306", "/blog/en/posts/nextsast-306-to-zero-10-repos.html"),
+    ("en-bookklisting", "/blog/en/posts/bookk-approval-final-listing.html"),
+    ("en-healthboundary", "/blog/en/posts/health-issues-auto-close-boundary.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

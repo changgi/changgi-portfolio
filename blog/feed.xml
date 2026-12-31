@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:14:19 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:55:40 +0900</lastBuildDate>
+    <item>
+      <title>기관 장애를 우리 회귀로 세던 자동 이슈 세 개, 왜 하나만 닫혔나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/health-issues-auto-close-boundary.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/health-issues-auto-close-boundary.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>12월 30일 10시 59분 health 실행이 기지 외 채널 장애 4곳(commons·i815·nara·ndl)으로 실패하며 #552를 열었고 같은 실행이 foia의 ⛔ 외부 차단을 0건 표지 회귀로 읽어 #557을 열었다. commons의 cirrussearch-too-busy와 nara 429는 외부 일시 지연이었다. 12월 31일 워크플로 인라인 판정을 health_watchdog.py로 연결하고 too-busy 표지를 transient에 넣어 시험 41→44항목을 통과시켰고 nrich 열화 색인을 30,647건으로 되돌렸다. 05:50 회복을 실측한 #557만 닫고 #555·#552는 열어 두었다.</description>
+    </item>
+    <item>
+      <title>도서승인 메일이 왔는데 서점에는 왜 아직 책이 없었을까?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/bookk-approval-final-listing.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/bookk-approval-final-listing.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>12월 30일 14시 10분, 부크크 [도서승인] 메일이 왔다. 그런데 서점에는 아직 책이 없었다. 작가 페이지의 「최종확인」 카드에서 「승인확인」을 눌러 내지 EPUB을 내려받아 보낸 파일과 맞대고 「최종 입점」을 누르자 16시 22분 13초에 서점 노출이 시작됐고 외부 유통 5곳 신청이 자동으로 접수됐다. 16시 15분에는 다음 책 726740을 0원으로 심사요청했다.</description>
+    </item>
     <item>
       <title>보안 스캔 306건을 0건으로 만들었는데 진짜 취약점은 몇 건이었나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/nextsast-306-to-zero-10-repos.html</link>

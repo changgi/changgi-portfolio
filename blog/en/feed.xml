@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:14:19 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:55:40 +0900</lastBuildDate>
+    <item>
+      <title>Three Monitoring Issues Opened Overnight. Why Did Only One Close Itself?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/health-issues-auto-close-boundary.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/health-issues-auto-close-boundary.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>At 10:59 KST on December 30, the health workflow for korea-archive-mcp failed on four channels outside its known base list (commons, i815, nara, ndl) and kept issue #552 open. The same run read an external block on foia as a zero-result marker regression and opened #557. commons returned cirrussearch-too-busy and nara returned HTTP 429, both transient faults on the agency side. On December 31 the inline judgment was replaced with scripts/health_watchdog.py, too-busy was added to the transient markers (41 to 44 test items), and the degraded nrich index was reverted to 30,647 records. Only #557, whose recovery was measured at 05:50, was closed.</description>
+    </item>
+    <item>
+      <title>The Approval Email Arrived. Why Was the Book Still Not in the Store?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/bookk-approval-final-listing.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/bookk-approval-final-listing.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>At 14:10 KST on December 30, Bookk sent the [Book Approved] email for the ebook. The store still had no trace of it. The author page kept one card in Final Check: I opened Approval Check, downloaded the interior EPUB and compared it with the file I had sent, then pressed Final Listing. At 16:22:13 the store page opened and five external distribution requests were filed automatically. At 16:15 I had already submitted the next book, 726740, for review at a cost of zero.</description>
+    </item>
     <item>
       <title>306 Findings Down to Zero. How Many Were Real Vulnerabilities?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html</link>
