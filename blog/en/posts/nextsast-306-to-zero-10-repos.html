@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>306 Findings Down to Zero. How Many Were Real Vulnerabilities? — Records & Reasoning</title>
+<meta name="description" content="Between 05:41 and 06:41 KST on 2026-12-31, NextSAST v7.1 scanned 10 repositories before and after cleanup: 306 findings (215 in 6 repos plus 91 in 4) went to zero. Code changes covered 3 XSS spots in lecpage-qr-sync, 2 unverified downloads in kyle-song, a CORS wildcard in nara-ai-project, a systemPrompt injection in openclaw-framework and a pip pin in archives-law-chatbot. The other 272 lines carry a nextsast:ignore marker with a stated reason.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/nextsast-306-to-zero-10-repos.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="306 Findings Down to Zero. How Many Were Real Vulnerabilities?">
+<meta property="og:description" content="Between 05:41 and 06:41 KST on 2026-12-31, NextSAST v7.1 scanned 10 repositories before and after cleanup: 306 findings (215 in 6 repos plus 91 in 4) went to zero. Code changes covered 3 XSS spots in lecpage-qr-sync, 2 unverified downloads in kyle-song, a CORS wildcard in nara-ai-project, a systemPrompt injection in openclaw-framework and a pip pin in archives-law-chatbot. The other 272 lines carry a nextsast:ignore marker with a stated reason.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-306-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="306 Findings Down to Zero. How Many Were Real Vulnerabilities?">
+<meta name="twitter:description" content="Between 05:41 and 06:41 KST on 2026-12-31, NextSAST v7.1 scanned 10 repositories before and after cleanup: 306 findings (215 in 6 repos plus 91 in 4) went to zero. Code changes covered 3 XSS spots in lecpage-qr-sync, 2 unverified downloads in kyle-song, a CORS wildcard in nara-ai-project, a systemPrompt injection in openclaw-framework and a pip pin in archives-law-chatbot. The other 272 lines carry a nextsast:ignore marker with a stated reason.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/nextsast-306-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "306 Findings Down to Zero. How Many Were Real Vulnerabilities?", "description": "Between 05:41 and 06:41 KST on 2026-12-31, NextSAST v7.1 scanned 10 repositories before and after cleanup: 306 findings (215 in 6 repos plus 91 in 4) went to zero. Code changes covered 3 XSS spots in lecpage-qr-sync, 2 unverified downloads in kyle-song, a CORS wildcard in nara-ai-project, a systemPrompt injection in openclaw-framework and a pip pin in archives-law-chatbot. The other 272 lines carry a nextsast:ignore marker with a stated reason.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html", "image": "https://changgi.archives.ai.kr/blog/og/nextsast-306-en.png", "keywords": "NextSAST, Security, XSS, Triage, Static Analysis", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/nextsast-306-to-zero-10-repos.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>306 Findings Down to Zero. How Many Were Real Vulnerabilities?</h1>
+      <p class="article__dek">Zero findings does not mean the code is safe. This is a split between what was fixed in code and what was marked with a reason.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 31, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>11 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">NextSAST</span><span class="tagline">Security</span><span class="tagline">XSS</span><span class="tagline">Triage</span><span class="tagline">Static Analysis</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">A NextSAST scan of 306 findings went to zero. How many of them were real vulnerabilities?</p>
+      <p class="brief__ans">10 repos went from 306 findings (215 in 6 + 91 in 4) to 0. Code fixes: 3 XSS, 2 unverified downloads, CORS wildcard, systemPrompt injection, pip/uv pins; the other 272 lines carry nextsast:ignore with a reason each.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Security reviewers triaging static analysis false positives</li><li>Developers clearing scan findings across several repositories</li><li>Teams asking what a zero-finding scan really guarantees</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#306-findings-came-from-two-baselines"><span class="n">01</span><span>306 findings came from two baselines</span></a></li><li><a href="#nearly-half-of-the-306-came-from-one-innerhtml-rule"><span class="n">02</span><span>Nearly half of the 306 came from one innerHTML rule</span></a></li><li><a href="#fixed-in-code-3-xss-spots-and-2-unverified-downloads"><span class="n">03</span><span>Fixed in code: 3 XSS spots and 2 unverified downloads</span></a></li><li><a href="#what-was-not-fixed-got-a-reason-on-its-line"><span class="n">04</span><span>What was not fixed got a reason on its line</span></a></li><li><a href="#where-the-scanner-was-wrong-checked-again-in-10-repos"><span class="n">05</span><span>Where the scanner was wrong, checked again in 10 repos</span></a></li><li><a href="#zero-is-zero-and-it-carries-a-date-and-a-commit"><span class="n">06</span><span>Zero is zero, and it carries a date and a commit</span></a></li><li><a href="#what-i-measured-and-what-i-could-not"><span class="n">07</span><span>What I measured and what I could not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 306 findings, two baselines</li><li>L2 — code fixes vs marked reasons</li><li>L3 — what zero does not say</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At <span class="nw">05:41</span> and <span class="nw">06:03</span> KST on December 31, NextSAST v7.1 scanned 10 repositories. Six of them returned 215 findings and the other four returned 91. The total was 306, including 18 CRITICAL and 193 HIGH.</p>
+<p>At <span class="nw">06:12</span> and <span class="nw">06:41</span> the same repositories were scanned again and returned 0. Every repository scored 100.0 on the risk scale.</p>
+<p>If all 306 had been vulnerabilities, ten repositories would not have been fixed in half a day. Zero findings does not mean the code became safe, either. This post is about which findings were fixed in code, which were left in place with a reason written down, and what zero covers.</p>
+<h2 id="306-findings-came-from-two-baselines"><span class="num">01</span>306 findings came from two baselines</h2>
+<p>The tool is NextSAST v7.1 (<code>changgi/nextsast</code>, commit <code>a816638</code>), running the L1 ruleset (rules_v5, 171 rules) and the Ultra engine with 141 rules. L2 and L3 were off. The target was 10 of the 276 changgi repositories (263 public, 13 private).</p>
+<p>There were two baselines because the work ran on two tracks. One scanned the first 6 repositories at <span class="nw">05:41</span> (<code>2026-12-31-targeted-baseline</code>); the other scanned the remaining 4 at <span class="nw">06:03</span> (<code>2026-12-31-mid4-before</code>).</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Baseline</th>
+<th>Time (KST)</th>
+<th style="text-align: right;">Repos</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">H</th>
+<th style="text-align: right;">M</th>
+<th style="text-align: right;">L</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2026-12-31-targeted-baseline</code></td>
+<td><span class="nw">05:41</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><code>2026-12-31-mid4-before</code></td>
+<td><span class="nw">06:03</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">34</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Per repository, before and after. One of the four, <code>tna-korea-project</code>, was at zero from the start and got no change.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">Before (C/H/M/L/I)</th>
+<th style="text-align: right;">After</th>
+<th>Final commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>powerlingo</code></td>
+<td style="text-align: right;">48 (0/41/0/0/7)</td>
+<td style="text-align: right;">0</td>
+<td><code>7c8598d</code></td>
+</tr>
+<tr>
+<td><code>openclaw-framework</code></td>
+<td style="text-align: right;">43 (3/15/11/13/1)</td>
+<td style="text-align: right;">0</td>
+<td><code>3b0ec6e</code></td>
+</tr>
+<tr>
+<td><code>holding-rights</code></td>
+<td style="text-align: right;">41 (0/33/2/4/2)</td>
+<td style="text-align: right;">0</td>
+<td><code>ea4ef4e</code></td>
+</tr>
+<tr>
+<td><code>nara-ai-project</code></td>
+<td style="text-align: right;">41 (8/33/0/0/0)</td>
+<td style="text-align: right;">0</td>
+<td><code>4320cc1</code></td>
+</tr>
+<tr>
+<td><code>reading-desk</code></td>
+<td style="text-align: right;">41 (0/33/2/4/2)</td>
+<td style="text-align: right;">0</td>
+<td><code>f2157cd</code></td>
+</tr>
+<tr>
+<td><code>lecpage-qr-sync</code></td>
+<td style="text-align: right;">33 (7/26/0/0/0)</td>
+<td style="text-align: right;">0</td>
+<td><code>d702c9b</code></td>
+</tr>
+<tr>
+<td><code>kamp-records-collab</code></td>
+<td style="text-align: right;">32 (0/3/2/5/22)</td>
+<td style="text-align: right;">0</td>
+<td><code>5ddaee1</code></td>
+</tr>
+<tr>
+<td><code>kyle-song</code></td>
+<td style="text-align: right;">26 (0/8/0/18/0)</td>
+<td style="text-align: right;">0</td>
+<td><code>7a5efe9</code></td>
+</tr>
+<tr>
+<td><code>archives-law-chatbot</code></td>
+<td style="text-align: right;">1 (0/1/0/0/0)</td>
+<td style="text-align: right;">0</td>
+<td><code>d18e70b</code></td>
+</tr>
+<tr>
+<td><code>tna-korea-project</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td><code>bc41325</code> (no change)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="nearly-half-of-the-306-came-from-one-innerhtml-rule"><span class="num">02</span>Nearly half of the 306 came from one innerHTML rule</h2>
+<p>Merging the top-rule tables of both baselines gives 15 rules covering 273 findings; the other 33 come from rules that did not make the top lists.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">6 repos</th>
+<th style="text-align: right;">4 repos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KR-GOV-KISA-1-04-XSS-001</code></td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-4-03-EXCEPT-001</code></td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-2-09-RAND-001</code></td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><code>ULTRA-TLS-002</code></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>ULTRA-CRYPTO-006</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-2-03-RAND-WEAK</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td><code>ULTRA-FW-002</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>RELIABILITY-DEPLOY-NO-ROLLBACK</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>RELIABILITY-NO-GRACEFUL-SHUTDOWN</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-1-05-CMD-001</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>ULTRA-OAUTH-003</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>AIBOM-AI-UNREGISTERED</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>ULTRA-ATTCK-003</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>SBOM-NO-LOCKFILE</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>ULTRA-INT-002</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Others</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>XSS-001 alone accounts for 143 findings, <span class="nw">46.7%</span> of the total. The rule flags any <code>innerHTML</code> assignment no matter where the value comes from: an empty-string reset, a constant template, a value behind a sanitizing wrapper all match. Deciding whether a line is a false positive meant opening it and tracing the value&rsquo;s source.</p>
+<p>In <code>holding-rights</code> and <code>reading-desk</code> the wrapper named <code>trustedHtml()</code> does not escape anything, despite the name. Both repos checked each line to confirm that only <code>escapeHtml()</code>, <code>esc()</code> or a static translation dictionary is interpolated, and wrote that down as the reason. In <code>powerlingo</code> the values came mostly from the <code>t()</code> dictionary and static SVG templates.</p>
+<h2 id="fixed-in-code-3-xss-spots-and-2-unverified-downloads"><span class="num">03</span>Fixed in code: 3 XSS spots and 2 unverified downloads</h2>
+<p>Five repositories got code changes. The rest kept their logic.</p>
+<p><strong><code>lecpage-qr-sync</code> (33 to 0, <code>d702c9b</code>)</strong> — three lines let a value from the course material reach <code>innerHTML</code> without escaping. <code>app/js/app.js</code> gained <code>thumbHtml(slide, i)</code> and <code>recentRowHtml(deck, item)</code>, which wrap <code>slide.title</code>, <code>slide.image</code> and <code>deck.title</code> in <code>escapeHtml()</code>. <code>app/js/presenter.js</code> gained <code>stripThumbHtml(slide, i)</code> using <code>escape()</code>, and the <code>roomCode</code> that comes from the URL <code>?room=</code> is now passed through <code>escape(roomCode)</code>. <code>npm test</code> passed 29/29, the document check passed, and CI finished success.</p>
+<p><strong><code>kyle-song</code> (26 to 0, <code>7a5efe9</code>)</strong> — two <code>urlretrieve</code> calls without integrity verification were HIGH. A new function in <code>src/song/common.py</code>, <code>download_verified(url, dest, sha256, what)</code>, downloads into a <code>.part</code> file, hashes 1 MiB chunks as they arrive, and deletes the file and raises <code>ValueError</code> on a mismatch.</p>
+<div class="code"><div class="code__bar"><span class="fname">src/song/common.py · download_verified (message text translated)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>    part = dest.with_name(dest.name + &quot;.part&quot;)
+    digest = hashlib.sha256()
+    try:
+        with urllib.request.urlopen(url, timeout=120) as resp, open(part, &quot;wb&quot;) as out:
+            while chunk := resp.read(1 &lt;&lt; 20):
+                digest.update(chunk)
+                out.write(chunk)
+        got = digest.hexdigest()
+        if got != sha256.lower():
+            raise ValueError(f&quot;{what}: SHA-256 mismatch (expected {sha256}, got {got})&quot;)
+        part.replace(dest)
+    finally:
+        if part.exists():
+            part.unlink()
+</code></pre></div>
+<p>That function now fetches the Noto Sans KR font (10,414,588 bytes) and the GeneralUser GS soundfont (32,319,396 bytes). Three workflows (<code>ci.yml</code>, <code>deploy.yml</code>, <code>security.yml</code>) pin <code>pip install uv</code> to <code>uv==0.13.12</code>. <code>uv run pytest -q</code> reports 81 passed, 15 skipped.</p>
+<p><strong><code>nara-ai-project</code> (41 to 0, <code>4320cc1</code>)</strong> — <code>api/app.py</code> had CORS at <code>allow_origins=["*"]</code>. It now reads an environment variable <code>CORS_ORIGINS</code> whose default lists three public demo origins and the local port 8000. A new <code>docs/AIBOM.md</code> records the four models loaded through <code>from_pretrained(</code> (EXAONE 3.5, nara-sft-v1, bge-m3-korean, nara-classifier-v1) with their source and code location. The CI install line pins <code>ruff==0.17.8 mypy==2.5.0 pytest==9.2.0</code> in the workflow.</p>
+<p><strong><code>openclaw-framework</code> (43 to 0, <code>3b0ec6e</code>)</strong> — four changes. <code>lib/streaming.js</code> passed the request body&rsquo;s <code>systemPrompt</code> straight through; it now uses the server constant <code>MULTI_AGENT_SYSTEM_PROMPT</code>. The CORS check in <code>server.js</code> matched <code>origin.includes("localhost")</code>; it is now the exact regex <code>LOCAL_ORIGIN</code>. Five MCP servers changed <code>Access-Control-Allow-Origin: *</code> to local origins only. The CI template gained a gitleaks step and a secret-first test token.</p>
+<p><strong><code>archives-law-chatbot</code> (1 to 0, <code>d18e70b</code>)</strong> — <code>Dockerfile</code> ran <code>pip install --no-cache-dir --upgrade pip</code>, an unpinned version. It is now <code>pip==26.3.1</code>. This line previously carried a <code>nextsast:ignore</code> comment saying requirements.txt already pinned every package. It is the only place where a suppression comment was replaced by an actual fix. <code>pytest</code> reports 361 passed, 2 skipped.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 460" role="img" aria-label="Diagram: per-repo findings before and after. powerlingo 48, openclaw-framework 43, holding-rights 41, nara-ai-project 41, reading-desk 41, lecpage-qr-sync 33, kamp-records-collab 32, kyle-song 26, archives-law-chatbot 1, tna-korea-project 0, all ending at 0. Code fixes in openclaw-framework, nara-ai-project, lecpage-qr-sync, kyle-song and archives-law-chatbot; holding-rights and reading-desk got reasons plus new CI; powerlingo and kamp-records-collab reasons only; tna-korea-project unchanged.">
+  <rect x="0" y="0" width="900" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Findings per repo, before and after: 48 down to 0</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Bar is the baseline count · scale 1 finding = 8px · label on the right says whether code changed</text>
+
+  <text x="24" y="86" font-size="11.5" font-weight="700" fill="#0f172a">powerlingo</text>
+  <rect x="200" y="72" width="384" height="20" rx="4" fill="#b45309"/>
+  <text x="590" y="87" font-size="11" fill="#0f172a">48 to 0</text>
+  <text x="660" y="87" font-size="10.5" fill="#64748b">reasons only, 48 lines</text>
+
+  <text x="24" y="120" font-size="11.5" font-weight="700" fill="#0f172a">openclaw-framework</text>
+  <rect x="200" y="106" width="344" height="20" rx="4" fill="#b91c1c"/>
+  <text x="550" y="121" font-size="11" fill="#0f172a">43 to 0</text>
+  <text x="660" y="121" font-size="10.5" fill="#0f766e">code: systemPrompt, CORS, 5 MCP</text>
+
+  <text x="24" y="154" font-size="11.5" font-weight="700" fill="#0f172a">holding-rights</text>
+  <rect x="200" y="140" width="328" height="20" rx="4" fill="#b45309"/>
+  <text x="534" y="155" font-size="11" fill="#0f172a">41 to 0</text>
+  <text x="660" y="155" font-size="10.5" fill="#64748b">reasons, 41 lines, new CI</text>
+
+  <text x="24" y="188" font-size="11.5" font-weight="700" fill="#0f172a">nara-ai-project</text>
+  <rect x="200" y="174" width="328" height="20" rx="4" fill="#b91c1c"/>
+  <text x="534" y="189" font-size="11" fill="#0f172a">41 to 0</text>
+  <text x="660" y="189" font-size="10.5" fill="#0f766e">code: CORS allowlist, AIBOM</text>
+
+  <text x="24" y="222" font-size="11.5" font-weight="700" fill="#0f172a">reading-desk</text>
+  <rect x="200" y="208" width="328" height="20" rx="4" fill="#b45309"/>
+  <text x="534" y="223" font-size="11" fill="#0f172a">41 to 0</text>
+  <text x="660" y="223" font-size="10.5" fill="#64748b">reasons, 41 lines, new CI</text>
+
+  <text x="24" y="256" font-size="11.5" font-weight="700" fill="#0f172a">lecpage-qr-sync</text>
+  <rect x="200" y="242" width="264" height="20" rx="4" fill="#b91c1c"/>
+  <text x="470" y="257" font-size="11" fill="#0f172a">33 to 0</text>
+  <text x="660" y="257" font-size="10.5" fill="#0f766e">code: 3 XSS spots</text>
+
+  <text x="24" y="290" font-size="11.5" font-weight="700" fill="#0f172a">kamp-records-collab</text>
+  <rect x="200" y="276" width="256" height="20" rx="4" fill="#b45309"/>
+  <text x="462" y="291" font-size="11" fill="#0f172a">32 to 0</text>
+  <text x="660" y="291" font-size="10.5" fill="#64748b">reasons, 31 lines</text>
+
+  <text x="24" y="324" font-size="11.5" font-weight="700" fill="#0f172a">kyle-song</text>
+  <rect x="200" y="310" width="208" height="20" rx="4" fill="#b91c1c"/>
+  <text x="414" y="325" font-size="11" fill="#0f172a">26 to 0</text>
+  <text x="660" y="325" font-size="10.5" fill="#0f766e">code: 2 verified downloads, uv pin</text>
+
+  <text x="24" y="358" font-size="11.5" font-weight="700" fill="#0f172a">archives-law-chatbot</text>
+  <rect x="200" y="344" width="8" height="20" rx="2" fill="#b91c1c"/>
+  <text x="214" y="359" font-size="11" fill="#0f172a">1 to 0</text>
+  <text x="660" y="359" font-size="10.5" fill="#0f766e">code: pip==26.3.1</text>
+
+  <text x="24" y="392" font-size="11.5" font-weight="700" fill="#0f172a">tna-korea-project</text>
+  <text x="200" y="392" font-size="11" fill="#0f172a">0 to 0</text>
+  <text x="660" y="392" font-size="10.5" fill="#64748b">no change, 7 existing ignore lines</text>
+
+  <rect x="16" y="408" width="868" height="36" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="30" y="431" font-size="10.5" fill="#0f172a">Rescan: targeted-after2 06:12, 6 repos, 0 findings · mid4-after 06:41, 4 repos, 0 findings · all 10 at risk score 100.0</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. Before and after per repository. Five repos got code changes; the rest reached zero through reasons written on each line, or through existing markers.</figcaption></figure>
+
+<p><code>holding-rights</code> and <code>reading-desk</code> have no logic change. They did get a new <code>.github/workflows/ci.yml</code> running <code>node --test</code> and gitleaks, and both finished success. <code>tna-korea-project</code> already had a reason comment on its <code>random.Random(seed)</code> line before the <span class="nw">05:41</span> baseline, so it scanned at zero and got no new commit.</p>
+<h2 id="what-was-not-fixed-got-a-reason-on-its-line"><span class="num">04</span>What was not fixed got a reason on its line</h2>
+<p>Lines left as they were carry a <code>nextsast:ignore</code> marker. The harness <code>rules/suppression.py</code> defines three forms: a bare marker drops every finding on that line, a comma list of rule IDs drops only those rules, and <code>ignore-file</code> within the first 20 lines suppresses the whole file. Text after a dash is kept as the reason. The module docstring states the principle: with no marker, nothing is discarded, and no default lowers sensitivity.</p>
+<div class="code"><div class="code__bar"><span class="fname">app/js/presenter.js · lecpage-qr-sync line 124 (reason text translated)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>    compact.innerHTML = rows  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 - rows are key(A~), numbers and booleans only; option text is never placed in this block
+</code></pre></div>
+<div class="code"><div class="code__bar"><span class="fname">src/song/mv.py · kyle-song line 104 (reason text translated)</span><span class="lang">python</span><button type="button" class="code__copy">Copy</button></div><pre><code>    rnd = random.Random(7)  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001, KR-GOV-KISA-2-03-RAND-WEAK - placement seed (7) for 90 MV particles: deterministic visuals, not a security random
+</code></pre></div>
+<div class="code"><div class="code__bar"><span class="fname">expand/js/reader.js · powerlingo line 183 (reason text translated)</span><span class="lang">js</span><button type="button" class="code__copy">Copy</button></div><pre><code>    tools.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 - reading tool buttons: static SVG and the t() dictionary only
+</code></pre></div>
+<p>Comparing the commits before and after through <code>gh api .../compare</code>, the new <code>nextsast:ignore</code> lines total 272 across 8 repositories: <code>lecpage-qr-sync</code> 32, <code>kyle-song</code> 16, <code>openclaw-framework</code> 26, <code>nara-ai-project</code> 37, <code>powerlingo</code> 48, <code>holding-rights</code> 41, <code>reading-desk</code> 41, <code>kamp-records-collab</code> 31. The 32 in <code>lecpage-qr-sync</code> include the 3 lines that were fixed in code, because the rule regex still matches a fixed line and the reason belongs there with it.</p>
+<p>The parser misreads one rule ID. The <code>_RULE_ID</code> regex picks up IDs that start with prefixes such as <code>ULTRA</code>, <code>KR-GOV-KISA</code> or <code>AI</code>, so inside <code>AIBOM-AI-UNREGISTERED</code> it sees <code>AI-UNREGISTERED</code> and does not turn off the right rule. The 4 lines hit by that rule carry a bare <code>nextsast:ignore</code> without an ID. Those lines load models through <code>from_pretrained(</code>; they were handled instead by a new model list, <code>docs/AIBOM.md</code>, which records the four models.</p>
+<p>A marker is a delete command, not a verification. The scanner simply drops the line. So the reason has to say what was checked: &ldquo;rows are key(A~), numbers and booleans only&rdquo; states what the value is, and &ldquo;deterministic visuals, not a security random&rdquo; states where the number is used.</p>
+<h2 id="where-the-scanner-was-wrong-checked-again-in-10-repos"><span class="num">05</span>Where the scanner was wrong, checked again in 10 repos</h2>
+<p>Because the rules are line-level regexes, several context blind spots surfaced during cleanup: the value source on the line is not read, the window is short, or a keyword of another language matches as a substring.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it matched</th>
+<th>Actual code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ULTRA-TLS-002</code></td>
+<td>the string <code>http://</code></td>
+<td>HWPX XML namespace, sitemap schema URL, a URL scheme prefix check, a 127.0.0.1 loopback MCP server</td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-2-09-RAND-001</code></td>
+<td><code>Math.random()</code></td>
+<td>request IDs, a document id fallback, demo seeds, an art seed <code>random.Random(7)</code></td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-4-03-EXCEPT-001</code></td>
+<td>empty <code>catch</code></td>
+<td>an intentional empty catch around a localStorage save</td>
+</tr>
+<tr>
+<td><code>ULTRA-OAUTH-003</code></td>
+<td>an OAuth flow</td>
+<td>PKCE S256, with <code>code_challenge</code> and <code>code_verifier</code> on the next lines</td>
+</tr>
+<tr>
+<td><code>ULTRA-SESS-001</code></td>
+<td>a cookie</td>
+<td>a BYOK local-storage cookie with <code>SameSite=Lax</code> and <code>Secure</code></td>
+</tr>
+<tr>
+<td><code>RELIABILITY-NO-HEALTH-CHECK</code></td>
+<td>no <code>/health</code></td>
+<td>a <code>/health</code> route at line 1389, outside the 1000-char window</td>
+</tr>
+<tr>
+<td><code>RELIABILITY-DEPLOY-NO-ROLLBACK</code></td>
+<td>no rollback</td>
+<td>a Docker Compose <code>deploy:</code> key and an Actions job key named <code>deploy:</code></td>
+</tr>
+<tr>
+<td><code>KR-GOV-KISA-3-04-CSRF</code></td>
+<td>CSRF</td>
+<td>a Bearer shared-token webhook, not a cookie session</td>
+</tr>
+<tr>
+<td><code>ULTRA-INFO-002</code></td>
+<td>information leak</td>
+<td><code>app.disable("x-powered-by")</code>, a security line</td>
+</tr>
+<tr>
+<td><code>ULTRA-INT-002</code></td>
+<td>install without integrity</td>
+<td><code>pnpm install --frozen-lockfile</code> matched as the substring npm install</td>
+</tr>
+<tr>
+<td><code>ULTRA-AWS-003</code></td>
+<td>AWS access</td>
+<td>CCTV event location, type and confidence strings only</td>
+</tr>
+<tr>
+<td><code>PREDICT-ISMS-WEAK-LOGGING</code></td>
+<td>weak logging</td>
+<td>the substring auth inside <code>opts.author</code></td>
+</tr>
+<tr>
+<td><code>ULTRA-PII-KR-001</code></td>
+<td>personal data</td>
+<td>demo sample names, a JACAR BID number matching the format</td>
+</tr>
+<tr>
+<td><code>ULTRA-AUTH-001</code></td>
+<td>authentication</td>
+<td><code>SecurityLevel</code> enum labels &ldquo;secret&rdquo; and &ldquo;top_secret&rdquo; for record classification</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The table is not a list of excuses. These are places where the rule engine cannot see context, and a code change can turn the same line into a risk again. That is why each reason states where the value comes from, and a change to that source means revisiting the marker again.</p>
+<h2 id="zero-is-zero-and-it-carries-a-date-and-a-commit"><span class="num">06</span>Zero is zero, and it carries a date and a commit</h2>
+<p>The final scans ran on a fresh clone of remote <code>main</code>. <code>2026-12-31-targeted-after2</code> at <span class="nw">06:12:49</span> returned 0 for 6 repos; <code>2026-12-31-mid4-after</code> at <span class="nw">06:41:26</span> returned 0 for 4 repos. All ten scored 100.0 on the risk scale.</p>
+<p>CI: <code>deploy-prebuilt</code> on <code>openclaw-framework</code> and <code>nara-ai-project</code>, test and deploy-prebuilt on <code>powerlingo</code>, and the new CI on <code>holding-rights</code> and <code>reading-desk</code> all finished success. <code>archives-law-chatbot</code> has no workflow. Its template includes gitleaks, but an existing HTML balance check fails on a pre-existing drift in <code>frontend/index.html</code> (309 div opens against 306 closes), so it was not enabled.</p>
+<p>The six workflow file changes were committed through the browser GitHub web editor, because the GitHub App token refuses pushes to <code>.github/workflows/*</code>. Two are new CI files for <code>holding-rights</code> and <code>reading-desk</code>; four pin versions in the <code>nara-ai-project</code> and <code>powerlingo</code> workflows.</p>
+<p>Zero covers a narrow range. Only L1 and Ultra ran today; L2 and L3 were off. This was not a penetration test or dynamic analysis. A vulnerability that matches no rule never enters the number. And the 272 <code>nextsast:ignore</code> lines are sentences I wrote. If a sentence is wrong, the zero is wrong too.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: composition of the 306 findings and the zero after rescan. 10 repos, 306 findings: CRITICAL 18, HIGH 193, MEDIUM 17, LOW 44, INFO 34. 6 repos had 215 at 05:41 and 4 repos had 91 at 06:03. The 06:12 and 06:41 rescans returned 0 in all 10 with risk score 100.0. Top rules: XSS-001 143, EXCEPT-001 34, RAND-001 25, TLS-002 14.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">The 306 findings and the zero</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">NextSAST v7.1 (a816638) · L1 rules_v5 + Ultra 141 · L2/L3 off · 2026-12-31 05:41-06:41 KST</text>
+
+  <text x="24" y="90" font-size="11.5" font-weight="700" fill="#0f172a">Before · 10 repos, 306 findings</text>
+  <rect x="24" y="100" width="50" height="36" fill="#991b1b"/>
+  <rect x="74" y="100" width="537" height="36" fill="#dc2626"/>
+  <rect x="611" y="100" width="47" height="36" fill="#f59e0b"/>
+  <rect x="658" y="100" width="122" height="36" fill="#64748b"/>
+  <rect x="780" y="100" width="95" height="36" fill="#94a3b8"/>
+  <text x="37" y="123" font-size="12" font-weight="700" fill="#ffffff">18</text>
+  <text x="320" y="123" font-size="12" font-weight="700" fill="#ffffff">HIGH 193</text>
+  <text x="664" y="123" font-size="11" fill="#ffffff">44</text>
+  <text x="800" y="123" font-size="11" fill="#0f172a">34</text>
+  <text x="700" y="152" font-size="10.5" fill="#475569">CRITICAL 18 · HIGH 193 · MEDIUM 17 · LOW 44 · INFO 34</text>
+
+  <text x="24" y="190" font-size="11.5" font-weight="700" fill="#0f766e">After · 10 repos, 0 findings · risk score 100.0</text>
+  <rect x="24" y="200" width="851" height="36" rx="6" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="380" y="223" font-size="13" font-weight="700" fill="#0f766e">0 findings</text>
+
+  <rect x="24" y="254" width="414" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="276" font-size="11" font-weight="700" fill="#0f172a">6 repos · 215 to 0</text>
+  <text x="38" y="294" font-size="10.5" fill="#475569">05:41 baseline 215, 06:12 after2 0</text>
+  <text x="38" y="310" font-size="10.5" fill="#475569">C11 H156 M15 L21 I12 to 0</text>
+
+  <rect x="462" y="254" width="414" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="476" y="276" font-size="11" font-weight="700" fill="#0f172a">4 repos · 91 to 0</text>
+  <text x="476" y="294" font-size="10.5" fill="#475569">06:03 mid4-before 91, 06:41 mid4-after 0</text>
+  <text x="476" y="310" font-size="10.5" fill="#475569">C7 H37 M2 L23 I22 to 0</text>
+
+  <text x="24" y="350" font-size="10.5" fill="#475569">Top rules: XSS-001 143 (46.7%) · EXCEPT-001 34 · RAND-001 25 · TLS-002 14 · CRYPTO-006 9 · RAND-WEAK 9 · FW-002 7</text>
+  <text x="24" y="370" font-size="10.5" fill="#475569">DEPLOY-NO-ROLLBACK 6 · NO-GRACEFUL-SHUTDOWN 6 · OAUTH-003 4 · CMD-001 4 · AIBOM 4 · ATTCK 3 · SBOM 3 · INT 2 · other 33</text>
+  <text x="24" y="398" font-size="10.5" fill="#0f766e">Code fixes in 5 repos: lecpage-qr-sync · kyle-song · nara-ai-project · openclaw-framework · archives-law-chatbot</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The 306 findings included 18 CRITICAL and 193 HIGH. The 10-repo rescan returned 0 in all ten.</figcaption></figure>
+
+<h2 id="what-i-measured-and-what-i-could-not"><span class="num">07</span>What I measured and what I could not</h2>
+<p>Measured: the totals 215, 91, 0, 0 and the per-severity counts from the <span class="nw">05:41</span>, <span class="nw">06:03</span>, <span class="nw">06:12</span> and <span class="nw">06:41</span> KST snapshots. The per-repo before and after with commits <code>d18e70b</code>, <code>3b0ec6e</code>, <code>ea4ef4e</code>, <code>4320cc1</code>, <code>f2157cd</code>, <code>7c8598d</code>, <code>d702c9b</code>, <code>5ddaee1</code>, <code>7a5efe9</code>. File counts and added or deleted lines pulled again today through <code>gh api .../compare</code>, and the 272 newly added <code>nextsast:ignore</code> lines counted from those diffs. The marker syntax and prefix regex were read from the <code>rules/suppression.py</code> source.</p>
+<p>Not checked: how many of the 306 were exploitable vulnerabilities was not decided by this scan. For 272 lines outside the five code-fix repos, the reasons are my own statements. How many more findings L2 and L3 would add was not measured today. The 7 existing <code>nextsast:ignore</code> lines in <code>tna-korea-project</code> were added in an earlier round and were not reviewed again.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-31/nextsast-306-en-1231.png" alt="Terminal capture: NextSAST 10 repos, 306 to 0, on 2026-12-31. Baseline: targeted-baseline 05:41 6 repos 215 findings C11 H156 M15 L21 I12, mid4-before 06:03 4 repos 91 findings C7 H37 M2 L23 I22, total 10 repos 306 findings C18 H193 M17 L44 I34. Final: targeted-after2 06:12 6 repos 0 findings risk score 100.0, mid4-after 06:41 4 repos 0 findings risk score 100.0. Fixed in code: lecpage-qr-sync 3 XSS (thumbHtml, recentRowHtml, stripThumbHtml escape), kyle-song download_verified() SHA-256 download x2 uv==0.13.12, nara-ai-project CORS allowlist docs/AIBOM.md ruff==0.17.8, openclaw-framework systemPrompt server constant CORS regex 5 MCP ACAO, archives-law-chatbot pip==26.3.1. nextsast:ignore added 272 lines in 8 repos (compare diff), 0 findings left." width="820" height="526" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The scan ledger for <span class="nw">05:41</span>-<span class="nw">06:41</span> KST on 2026-12-31: 306 findings in 10 repos to 0, code fixes in 5 repos and 272 lines of stated reasons.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>I re-read the four scan snapshots from <span class="nw">05:41</span> to <span class="nw">06:41</span> KST on 2026-12-31 (<code>targeted-baseline</code>, <code>targeted-after2</code>, <code>mid4-before</code>, <code>mid4-after</code>): totals 215, 0, 91, 0 with per-repo values. Today I pulled <code>gh api repos/changgi/&lt;repo&gt;/compare/&lt;before&gt;...&lt;after&gt;</code> for 9 repositories and counted 272 newly added <code>nextsast:ignore</code> lines across 8 repos. The marker syntax and prefix regex in <code>rules/suppression.py</code> were read from source. No repository code was changed while writing this post.</p>
+</aside>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/nextsast-306-to-zero-10-repos.html</li>
+<li>Earlier post — I Scanned Every One of My 239 GitHub Repos With the Static Analyzer I Built: https://changgi.archives.ai.kr/blog/en/posts/my-scanner-flagged-22562.html</li>
+<li>Earlier post — Is a Rust and Rattle Rewrite Really 25x Faster? 1,015 Identical Findings Across Three Languages: https://changgi.archives.ai.kr/blog/en/posts/nextsast-three-way-core.html</li>
+<li>OWASP — Cross Site Scripting Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</li>
+<li>CWE-79 — Improper Neutralization of Input During Web Page Generation (XSS): https://cwe.mitre.org/data/definitions/79.html</li>
+<li>CWE-494 — Download of Code Without Integrity Check: https://cwe.mitre.org/data/definitions/494.html</li>
+<li>Python Docs — hashlib: https://docs.python.org/3/library/hashlib.html</li>
+<li>NextSAST repository: https://github.com/changgi/nextsast</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#306-findings-came-from-two-baselines">306 findings came from two baselines</a></li><li><a href="#nearly-half-of-the-306-came-from-one-innerhtml-rule">Nearly half of the 306 came from one innerHTML rule</a></li><li><a href="#fixed-in-code-3-xss-spots-and-2-unverified-downloads">Fixed in code: 3 XSS spots and 2 unverified downloads</a></li><li><a href="#what-was-not-fixed-got-a-reason-on-its-line">What was not fixed got a reason on its line</a></li><li><a href="#where-the-scanner-was-wrong-checked-again-in-10-repos">Where the scanner was wrong, checked again in 10 repos</a></li><li><a href="#zero-is-zero-and-it-carries-a-date-and-a-commit">Zero is zero, and it carries a date and a commit</a></li><li><a href="#what-i-measured-and-what-i-could-not">What I measured and what I could not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html&text=306 Findings Down to Zero. How Many Were Real Vulnerabilities?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/gate-selftest-21-repos-57-of-58.html"><span>Previous</span><b>The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

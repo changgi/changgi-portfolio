@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops? — Records & Reasoning</title>
+<meta name="description" content="On 2026-12-31 at 05:57 KST a gate_selftest.py harness and a per-repo spec went into 21 repositories. The 84 cases (21 clean + 63 injected defects, 41 distinct mutations) passed 4/4 locally and all 21 CI runs returned success. The registry count for gate-selftest went from 36 to 57 of 58, but the commit that would add the self-test step to each CI workflow was refused in all 21 repos because the GitHub App lacks workflows permission.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?">
+<meta property="og:description" content="On 2026-12-31 at 05:57 KST a gate_selftest.py harness and a per-repo spec went into 21 repositories. The 84 cases (21 clean + 63 injected defects, 41 distinct mutations) passed 4/4 locally and all 21 CI runs returned success. The registry count for gate-selftest went from 36 to 57 of 58, but the commit that would add the self-test step to each CI workflow was refused in all 21 repos because the GitHub App lacks workflows permission.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/gate-selftest-21-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?">
+<meta name="twitter:description" content="On 2026-12-31 at 05:57 KST a gate_selftest.py harness and a per-repo spec went into 21 repositories. The 84 cases (21 clean + 63 injected defects, 41 distinct mutations) passed 4/4 locally and all 21 CI runs returned success. The registry count for gate-selftest went from 36 to 57 of 58, but the commit that would add the self-test step to each CI workflow was refused in all 21 repos because the GitHub App lacks workflows permission.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/gate-selftest-21-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?", "description": "On 2026-12-31 at 05:57 KST a gate_selftest.py harness and a per-repo spec went into 21 repositories. The 84 cases (21 clean + 63 injected defects, 41 distinct mutations) passed 4/4 locally and all 21 CI runs returned success. The registry count for gate-selftest went from 36 to 57 of 58, but the commit that would add the self-test step to each CI workflow was refused in all 21 repos because the GitHub App lacks workflows permission.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html", "image": "https://changgi.archives.ai.kr/blog/og/gate-selftest-21-en.png", "keywords": "CI, Gate, Mutation Test, GitHub Actions, Registry", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/gate-selftest-21-repos-57-of-58.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?</h1>
+      <p class="article__dek">A registry counts a gate when the file exists. Here is what 57 of 58 says, and what it does not say.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>December 31, 2026</b></span><span class="sep" aria-hidden="true"></span>
+        <span>10 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">CI</span><span class="tagline">Gate</span><span class="tagline">Mutation Test</span><span class="tagline">GitHub Actions</span><span class="tagline">Registry</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">When the registry says 57 of 58 repos carry a gate, how do you know the gate actually stops a defect?</p>
+      <p class="brief__ans">A gate_selftest harness that injects defects went into 21 repos: 84 cases (21 clean + 63 injected) passed 4/4 locally and 21/21 CI runs were green. The CI step that runs it is pending in all 21 (workflows permission).</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers who attach CI gates repo by repo</li><li>Anyone who has seen a green gate and doubted it checked anything</li><li>Teams counting gate coverage in a registry</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-registry-counts-a-gate-when-a-file-exists"><span class="n">01</span><span>The registry counts a gate when a file exists</span></a></li><li><a href="#a-gate-proves-itself-only-when-a-defect-is-put-in-front-of-it"><span class="n">02</span><span>A gate proves itself only when a defect is put in front of it</span></a></li><li><a href="#a-mutation-has-to-hit-a-rule-the-tests-actually-guard"><span class="n">03</span><span>A mutation has to hit a rule the tests actually guard</span></a></li><li><a href="#all-21-ci-runs-are-green-and-none-of-them-ran-the-gate"><span class="n">04</span><span>All 21 CI runs are green, and none of them ran the gate</span></a></li><li><a href="#write-a-same-size-mutation-in-the-same-second-and-python-runs-stale-bytecode"><span class="n">05</span><span>Write a same-size mutation in the same second and Python runs stale bytecode</span></a></li><li><a href="#so-what-does-57-of-58-promise"><span class="n">06</span><span>So what does 57 of 58 promise?</span></a></li><li><a href="#what-i-measured-and-what-i-could-not"><span class="n">07</span><span>What I measured and what I could not</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — 57/58 counts file presence</li><li>L2 — 84 injected-defect cases</li><li>L3 — CI step blocked (workflows)</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">On December 31 at <span class="nw">05:55</span> KST I rebuilt the project registry. The gate-selftest column moved from 36 repositories to 57. That matches the doc-sync gate count, measured by pulling the <code>scripts/</code> listing of 249 repositories again.</p>
+<p>The number alone looks like a filled gap. The registry decides that a repo has gate-selftest when <code>scripts/gate_selftest.py</code> and <code>scripts/gate_selftest.json</code> exist in its <code>scripts/</code> folder. A file can sit there while the gate catches nothing, and the green mark stays the same.</p>
+<p>This post records the morning I attached the same harness to 21 repositories and tried to make each gate stop by putting a real defect in front of it. It also records one thing that is still missing in all 21: the CI step that would run the gate.</p>
+<h2 id="the-registry-counts-a-gate-when-a-file-exists"><span class="num">01</span>The registry counts a gate when a file exists</h2>
+<p>The source for the gate column is <code>deliverables/project-registry/data/gate-scripts.json</code>. For each repository it stores the list of file names in the <code>scripts/</code> tree, and <code>build_registry.py</code> fills the gate-selftest column when <code>gate_selftest.py</code> appears in that list. The list refreshed at <span class="nw">05:55</span> KST on 2026-12-31 covered 249 repositories.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositories with a <code>scripts/</code> listing</td>
+<td style="text-align: right;">249</td>
+</tr>
+<tr>
+<td>Repositories with <code>gate_selftest.py</code></td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>Repositories with <code>verify_doc_sync.py</code></td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>doc-sync present, gate-selftest missing</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>gate-selftest before this batch (same report)</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The 57 is a direct count from today&rsquo;s gate-scripts.json. The previous value of 36 comes from the <span class="nw">05:57</span> batch report; I could not recount it because no snapshot of the earlier registry was kept.</p>
+<p>The 58th seat belongs to <code>archive-tools</code>, which stays untouched until its review ends. It has no <code>scripts/</code> folder and was not among the 21 repositories. The 21 split into two groups: 11 repos for the ten-taesanji project family and its hub, and 10 job-agent repositories.</p>
+<h2 id="a-gate-proves-itself-only-when-a-defect-is-put-in-front-of-it"><span class="num">02</span>A gate proves itself only when a defect is put in front of it</h2>
+<p>The <code>gate_selftest.py</code> attached to each repository is a negative (mutation) harness. A case in the spec JSON walks this loop: back up the original bytes, apply a mutation to break a file, run the gate command, compare the outcome with the expectation, and finally restore the original bytes. After restoring it checks the sha256. When the directory is a git repository it also compares <code>git status --porcelain</code> before and after, so a test cannot leave the tree dirty.</p>
+<p>The harness docstring carries this line: a checker that is always green is decoration, not a checker. A deleted rule or a regex that no longer matches still leaves the light green.</p>
+<p>A case comes as a pair: one clean case and three defect-injection cases. The clean case confirms that untouched input passes. The other three remove a real rule or change a single value to see whether the unit tests turn red.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="Diagram: one loop of gate_selftest. Step 1 backs up the original bytes and applies a mutation: find/replace, write, append or delete, and a case fails when the target string is missing. Step 2 runs the gate command without a shell, as an argument list. Step 3 compares exit zero or nonzero, output_has, output_not_has, pattern and max_seconds. Step 4 restores the original bytes and checks sha256 and git status. A case is one clean plus three injected defects, 21 repositories times four is 84 cases and 41 distinct mutations.">
+  <rect x="0" y="0" width="900" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">One loop of gate_selftest: break it, run it, restore it by hash</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">harness sha256 ff9b30ac... identical in 21 repos · 2026-12-31 05:57 KST · spec gate_selftest.json</text>
+
+  <rect x="16" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="94" font-size="12.5" font-weight="700" fill="#0f766e">1. Back up, mutate</text>
+  <text x="28" y="116" font-size="10.5" fill="#0f172a">Keep the original bytes</text>
+  <text x="28" y="134" font-size="10.5" fill="#0f172a">find/replace · write · append</text>
+  <text x="28" y="152" font-size="10.5" fill="#0f172a">delete: one way to break it</text>
+  <text x="28" y="172" font-size="10.5" fill="#475569">Missing target string</text>
+  <text x="28" y="188" font-size="10.5" fill="#475569">fails the case at once</text>
+
+  <rect x="232" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="244" y="94" font-size="12.5" font-weight="700" fill="#0f766e">2. Run the gate</text>
+  <text x="244" y="116" font-size="10.5" fill="#0f172a">No shell, an argument list</text>
+  <text x="244" y="134" font-size="10.5" fill="#0f172a">{py} is the current python</text>
+  <text x="244" y="152" font-size="10.5" fill="#0f172a">Python: unittest discover</text>
+  <text x="244" y="170" font-size="10.5" fill="#0f172a">Node: node --test</text>
+  <text x="244" y="188" font-size="10.5" fill="#475569">per-case timeout 120-180 s</text>
+
+  <rect x="448" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="460" y="94" font-size="12.5" font-weight="700" fill="#0f766e">3. Compare</text>
+  <text x="460" y="116" font-size="10.5" fill="#0f172a">exit zero: clean case</text>
+  <text x="460" y="134" font-size="10.5" fill="#0f172a">exit nonzero: injected case</text>
+  <text x="460" y="152" font-size="10.5" fill="#0f172a">output_has · output_not_has</text>
+  <text x="460" y="170" font-size="10.5" fill="#0f172a">pattern · max_seconds</text>
+  <text x="460" y="188" font-size="10.5" fill="#475569">Any mismatch fails the case</text>
+
+  <rect x="664" y="70" width="220" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="676" y="94" font-size="12.5" font-weight="700" fill="#0f766e">4. Restore and check</text>
+  <text x="676" y="116" font-size="10.5" fill="#0f172a">Put the original bytes back</text>
+  <text x="676" y="134" font-size="10.5" fill="#0f172a">and compare the sha256</text>
+  <text x="676" y="152" font-size="10.5" fill="#0f172a">git status --porcelain before/after</text>
+  <text x="676" y="172" font-size="10.5" fill="#475569">A failed restore is exit 1 too</text>
+  <text x="676" y="188" font-size="10.5" fill="#475569">finally removes the mutation</text>
+
+  <rect x="16" y="238" width="868" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="30" y="263" font-size="11.5" fill="#0f172a">One case = 1 clean (expect green) + 3 injected defects (expect red) · 21 repos x 4 = 84 cases = 21 clean + 63 injected · 41 mutations</text>
+
+  <rect x="16" y="290" width="424" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="28" y="312" font-size="11" font-weight="700" fill="#0f172a">11 taesanji repos</text>
+  <text x="28" y="332" font-size="10.5" fill="#475569">7 Python unittest (3 run a JS engine through QuickJS) · 4 node --test</text>
+
+  <rect x="460" y="290" width="424" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="472" y="312" font-size="11" font-weight="700" fill="#0f172a">10 job-agent repos</text>
+  <text x="472" y="332" font-size="10.5" fill="#475569">all node --test · runbook Q1 · learning gate · 3 domain rules each</text>
+
+  <text x="24" y="376" font-size="10.5" fill="#64748b">A gate that misses the defect fails the case. The clean case exists so a gate that is always red cannot look good.</text>
+  <text x="24" y="398" font-size="10.5" fill="#64748b">21 repos PASS 4/4 locally · 21 pushed commits · 21 CI runs success · each commit touches only two scripts files</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. For every case the harness backs up, mutates, runs, judges and restores, then confirms by hash that the file is back to its original bytes.</figcaption></figure>
+
+<p>The 21 repositories received 84 cases in total, with 41 distinct mutations between them. The harness is the same bytes in every repo (sha256 <code>ff9b30ac...</code>). In the spec, <code>why</code> states which rule the case targets and <code>mutations</code> carries the exact find and replace strings.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositories updated</td>
+<td style="text-align: right;">21 (11 taesanji + 10 job agents)</td>
+</tr>
+<tr>
+<td>Cases</td>
+<td style="text-align: right;">84 (21 clean + 63 injected)</td>
+</tr>
+<tr>
+<td>Distinct mutations</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td>Harness sha256</td>
+<td style="text-align: right;"><code>ff9b30ac...</code> same in 21 repos</td>
+</tr>
+<tr>
+<td>Local self-test</td>
+<td style="text-align: right;">PASS 4/4 in all 21</td>
+</tr>
+<tr>
+<td>Pushed commits</td>
+<td style="text-align: right;">21 (<code>scripts/gate_selftest.py</code> and <code>scripts/gate_selftest.json</code>)</td>
+</tr>
+<tr>
+<td>CI runs</td>
+<td style="text-align: right;">21 success, headSha matched on re-check</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<h2 id="a-mutation-has-to-hit-a-rule-the-tests-actually-guard"><span class="num">03</span>A mutation has to hit a rule the tests actually guard</h2>
+<p>A mutation placed at random tells you little. It has to aim at a rule the repository&rsquo;s unit tests defend. The first design used the path-traversal guard in four agent repos. Removing the single 403 guard line in <code>server/server.mjs</code> left all four test suites exiting 0. Their tests did not hold that guard at all.</p>
+<p>Those four repos switched to domain mutations. <code>filing-check-agent</code> removes the missing-document verdict (<code>if (!doc.submitted)</code>), <code>grant-radar-agent</code> removes the closed-deadline verdict (<code>ann.daysLeft &lt; 0</code>), <code>night-oncall-agent</code> removes the production-environment check (<code>ev.env === 'production'</code>), and <code>revision-guard-agent</code> zeroes the count of negated words.</p>
+<p><code>dongne-yeonyeok</code> keeps its URL scheme guard in two layers, so removing one line still passed the tests. Turning the tests red needed two mutations in one case: the regex check and the protocol check. On <code>taesanji-10</code> the arrow mutation initially hit only one project&rsquo;s data; I widened it to cover all ten project records.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Injected defect</th>
+<th>Rule that breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>malro-sincheongseo</code></td>
+<td>drop the <code>signature_missing</code> branch</td>
+<td>attachment signature check (7 rejection reasons)</td>
+</tr>
+<tr>
+<td><code>gonggae-panjeong</code></td>
+<td>drop the personal-information partial-disclosure branch</td>
+<td>partial disclosure verdict</td>
+</tr>
+<tr>
+<td><code>binjanjigi-pyeonji</code></td>
+<td><code>[:k]</code> to <code>[:1]</code></td>
+<td>top-k candidate recall</td>
+</tr>
+<tr>
+<td><code>jumal-girokgwan</code></td>
+<td>token-mismatch exclusion <code>return 0</code> to <code>return 1</code></td>
+<td>43 channels, 24 scenarios</td>
+</tr>
+<tr>
+<td><code>gyosil-jilmunpan</code></td>
+<td><code>THRESHOLD</code> 0.25 to 0.99</td>
+<td>question clustering</td>
+</tr>
+<tr>
+<td><code>minwon-annae-mun</code></td>
+<td>unknown label instead of the unclassified label</td>
+<td>repeated-civil-complaint classification</td>
+</tr>
+<tr>
+<td><code>dongne-yeonyeok</code></td>
+<td>remove both URL scheme guards</td>
+<td><code>isValidUrl</code></td>
+</tr>
+<tr>
+<td><code>taesanji-10</code></td>
+<td>add <code>document.body.innerHTML</code> to <code>app/app.js</code></td>
+<td>innerHTML ban</td>
+</tr>
+<tr>
+<td><code>care-schedule-agent</code></td>
+<td>learning gate <code>passed = true</code></td>
+<td>rejection-reason learning rule</td>
+</tr>
+<tr>
+<td><code>revision-guard-agent</code></td>
+<td><code>const arrow = null</code></td>
+<td>revision arrow instruction parsing</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Some mutations repeat across repos. Nine of the ten job agents flip the runbook&rsquo;s quietly-pass rule (Q1) to alert. All ten set the learning gate&rsquo;s regression condition (<code>misses === 0 &amp;&amp; fpAfter &lt; fpBefore</code>) to always true. Six keep the path-traversal 403 guard mutation.</p>
+<h2 id="all-21-ci-runs-are-green-and-none-of-them-ran-the-gate"><span class="num">04</span>All 21 CI runs are green, and none of them ran the gate</h2>
+<p>All 21 CI runs on the pushed commits returned success. I reopened each one with <code>gh run view</code> today and confirmed that the conclusion is success and that the headSha matches the commit. The earliest run is 52837806857 (<code>malro-sincheongseo</code>) and the latest is 52837962181 (<code>upgrade-impact-agent</code>), the two ends of the batch.</p>
+<p>That green covers the unit tests, the document-number check (<code>verify_doc_sync.py --gate</code>) and the HTTP 200 check. <code>gate_selftest.py</code> does not run inside CI yet.</p>
+<p>For each repository I prepared a change that adds the self-test step after the document-number step in <code>.github/workflows/ci.yml</code> and committed it locally. The push was refused in all 21 with the same line.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">Copy</button></div><pre><code>refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission
+</code></pre></div>
+<p>The cause is the GitHub App token used for this work: it has no <code>workflows</code> write permission. A commit carrying only the two scripts files went through normally. The patched workflows are archived as <code>work-gate-batch6/_ci_gate_workflow/&lt;repo&gt;.ci.yml</code> (21 files) and a combined patch, <code>all_ci_gate.diff</code> (288 lines).</p>
+<div class="code"><div class="code__bar"><span class="fname">work-gate-batch6/_ci_gate_workflow/all_ci_gate.diff - step names in the file are Korean; translated for this page</span><span class="lang">yaml</span><button type="button" class="code__copy">Copy</button></div><pre><code>       - name: Document number check
+         run: python3 scripts/verify_doc_sync.py --gate
+
++      - name: Gate self-test (injected defect: does it stop?)
++        run: python3 scripts/gate_selftest.py
++
+       - name: Static server 200 check
+</code></pre></div>
+<p>Pulling <code>ci.yml</code> from main today shows that in <code>binjanjigi-pyeonji</code> the step after the document-number check is the static-server check, with no self-test between them. On the same branch, <code>scripts/gate_selftest.py</code> hashes to the same sha256 as the harness in the other 20 repos. The gate file is in the repository. The line that calls it is not.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="Diagram: the three layers behind the registry's 57 of 58. Layer 1, file presence, is 57 of 58 repos. Layer 2, local self-test, is 21 of 21 repos PASS 4/4. Layer 3, CI workflow step, is 0 of 21 because the GitHub App workflows permission was refused; the 21 patched files and all_ci_gate.diff wait in the _ci_gate_workflow folder.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Which layer does the registry's 57 of 58 speak for?</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-31 05:55 KST gate-scripts.json · 249 repos · 58 seats for the gate pair</text>
+
+  <text x="24" y="100" font-size="11.5" font-weight="700" fill="#0f172a">1. File presence</text>
+  <text x="24" y="116" font-size="10" fill="#64748b">HEAD:scripts/gate_selftest.py</text>
+  <rect x="210" y="82" width="600" height="28" rx="5" fill="#e2e8f0"/>
+  <rect x="210" y="82" width="590" height="28" rx="5" fill="#0f766e"/>
+  <text x="822" y="101" font-size="12" font-weight="700" fill="#0f766e">57 / 58</text>
+
+  <text x="24" y="160" font-size="11.5" font-weight="700" fill="#0f172a">2. Local self-test</text>
+  <text x="24" y="176" font-size="10" fill="#64748b">the 21 repos updated here</text>
+  <rect x="210" y="142" width="600" height="28" rx="5" fill="#0f766e"/>
+  <text x="822" y="161" font-size="12" font-weight="700" fill="#0f766e">21 / 21</text>
+
+  <text x="24" y="220" font-size="11.5" font-weight="700" fill="#b91c1c">3. CI workflow step</text>
+  <text x="24" y="236" font-size="10" fill="#64748b">inside ci.yml on every push</text>
+  <rect x="210" y="202" width="600" height="28" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="5 4"/>
+  <text x="822" y="221" font-size="12" font-weight="700" fill="#b91c1c">0 / 21</text>
+
+  <rect x="16" y="258" width="868" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="30" y="283" font-size="11" fill="#991b1b">GitHub App workflows permission refused · refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml</text>
+
+  <rect x="16" y="306" width="868" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="30" y="328" font-size="10.5" fill="#0f172a">Archived: _ci_gate_workflow/&lt;repo&gt;.ci.yml x21 + all_ci_gate.diff (288 lines) · main's ci.yml has no step yet (checked today)</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The registry's 57 of 58 counts layer 1 only. The local self-test passed in all 21 repos; layer 3, the CI step, is empty in every one of the 21.</figcaption></figure>
+
+<p>So 57 of 58 means the file exists and the local self-test passes. It does not mean a gate runs on every push in CI. That distinction matters more than the number that changed today.</p>
+<h2 id="write-a-same-size-mutation-in-the-same-second-and-python-runs-stale-bytecode"><span class="num">05</span>Write a same-size mutation in the same second and Python runs stale bytecode</h2>
+<p>Re-running the harness on a fresh clone today surfaced a failure the batch report did not have. I cloned <code>binjanjigi-pyeonji</code> again (HEAD <code>0e87f00</code>) and ran <code>python3 scripts/gate_selftest.py</code> in the clone.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Condition</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>no <code>__pycache__</code></td>
+<td>4/4 PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>immediately again</td>
+<td>3/4, <code>topk-truncated</code> exit 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>__pycache__</code> deleted</td>
+<td>4/4 PASS</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>On run 2 the <code>topk-truncated</code> case saw all 12 unit tests finish OK after the mutation. The mutation replaces <code>sorted_candidates(blank)[:k]</code> with <code>[:1]</code>, a one-line edit that keeps the character count identical. CPython validates a .pyc by the source&rsquo;s modification time in whole seconds and its size. Writing a file of the same size in the same second as the .pyc created on run 1 leaves the cache valid, and the interpreter executes bytecode from the untouched source.</p>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">Copy</button></div><pre><code>git clone --depth 1 https://github.com/changgi/binjanjigi-pyeonji.git
+cd binjanjigi-pyeonji
+find . -name __pycache__ -type d -exec rm -rf {} +
+python3 scripts/gate_selftest.py   # 4/4 PASS
+python3 scripts/gate_selftest.py   # 3/4 - topk-truncated exit 0 (same second, same size)
+</code></pre></div>
+<p>The test suite in this repo finishes in under 0.001 s, so runs 1 and 2 land in the same second. A repository with slower tests would rarely hit the same second, which is my guess rather than a measurement. What I confirmed today is narrower: the failure reproduces on this repo when the harness runs twice back to back, and deleting <code>__pycache__</code> makes it go away.</p>
+<p>The <code>why</code> text in this repo&rsquo;s spec asks whether 14 unit tests are green, while <code>tests/test_engine.py</code> holds 12 tests today. The mutation targets and the expectations are unchanged.</p>
+<h2 id="so-what-does-57-of-58-promise"><span class="num">06</span>So what does 57 of 58 promise?</h2>
+<p>Counting what changed today: one harness and 21 per-repo specs exist, 21 commits and 21 CI runs finished green, and the registry column reads 57 of 58. In each repo <code>python3 scripts/gate_selftest.py</code> exits 4/4 (with the .pyc exception above when run twice in a row), and <code>verify_doc_sync.py --gate</code> passes in all 21.</p>
+<p>What it does not promise belongs in the same paragraph. The CI step is 0 of 21. The registry column is counted from file presence, so it cannot tell whether CI ever runs the file. <code>archive-tools</code> stays in the 58th seat, frozen for its review.</p>
+<p>There are two ways forward. Give the GitHub App the <code>workflows</code> write permission and re-push the 21 archived <code>ci.yml</code> files, or commit those 21 files through the browser editor with separate approval. Until then, 57 of 58 means the gate lives in the repo and catches defects locally.</p>
+<h2 id="what-i-measured-and-what-i-could-not"><span class="num">07</span>What I measured and what I could not</h2>
+<p>Measured: the <span class="nw">05:55</span> KST gate-scripts.json of 2026-12-31 lists 249 repositories, 57 with <code>gate_selftest.py</code>, 57 with <code>verify_doc_sync.py</code>, and 0 with doc-sync only. The 21 commits and 21 CI runs in <code>work-gate-batch6/GATE21_REPORT.md</code> were reopened with <code>gh run view</code> today: conclusion success, headSha matched. The harness sha256 is identical in 21 repos. On a fresh clone run 1 gave 4/4, run 2 gave 3/4, and run 3 after removing <code>__pycache__</code> gave 4/4. Main&rsquo;s <code>ci.yml</code> has no self-test step, and main&rsquo;s <code>scripts/gate_selftest.py</code> hashes to the shared harness.</p>
+<p>Not checked: the previous value of 36 comes from the same batch report because no earlier registry snapshot exists. How many seconds the step adds in CI is something to measure on the day it is wired. Whether the .pyc condition appears in the other Python repos was not reproduced there.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-31/gate-selftest-en-1231.png" alt="Terminal capture: the standard gate rollout report at 2026-12-31 05:57 KST. gate_selftest.py 36 to 57 of 58, matching doc-sync 57, last one archive-tools frozen. doc-sync present, gate-selftest missing 0. Harness sha256 ff9b30ac... same in 21 repos, 21 commits, 21 CI runs success. Per-repo PASS 4/4: binjanjigi-pyeonji 0e87f00 CI 52837897774, malro-sincheongseo 33346c9 CI 52837806857, care-schedule-agent 85d042f CI 52837902212. All 21 repos, 84 cases = 21 clean + 63 injected, 41 distinct mutations. CI workflow step: GitHub App refused workflows permission 21/21, refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission, archived _ci_gate_workflow/repo.ci.yml x21 + all_ci_gate.diff." width="820" height="482" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The <span class="nw">05:57</span> KST report on 2026-12-31: 21 repos, 84 cases, 21 green CI runs, and the CI workflow step held back by the workflows permission refusal.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Between <span class="nw">05:55</span> and <span class="nw">05:57</span> KST on 2026-12-31 I read gate-scripts.json and GATE21_REPORT.md again. At <span class="nw">08:40</span>-<span class="nw">08:50</span> KST the same day I reopened all 21 CI runs with <code>gh run view</code> (conclusion success, headSha matched) and cloned <code>binjanjigi-pyeonji</code> fresh to run gate_selftest three times: 4/4, 3/4, 4/4. Main&rsquo;s <code>ci.yml</code> goes from the document-number step straight to the static-server check, and main&rsquo;s <code>scripts/gate_selftest.py</code> has the shared sha256 <code>ff9b30aca325af8c...</code>. No repository code was changed for this post.</p>
+</aside>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition (same figures, Korean text): https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html</li>
+<li>Earlier post — Handing a Repository to an Agent? Why PRODUCT.md and verify Have to Be Gates: https://changgi.archives.ai.kr/blog/en/posts/agentic-repo-standard.html</li>
+<li>Earlier post — What Separates People Who Use AI Well From People You Can Trust With a Verdict?: https://changgi.archives.ai.kr/blog/en/posts/who-checks-the-green-check.html</li>
+<li>GitHub Docs — Choosing permissions for a GitHub App: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app</li>
+<li>GitHub Docs — Workflow syntax for GitHub Actions: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions</li>
+<li>Python Docs — Cached bytecode invalidation: https://docs.python.org/3/reference/import.html#cached-bytecode-invalidation</li>
+<li>Wikipedia — Mutation testing: https://en.wikipedia.org/wiki/Mutation_testing</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-registry-counts-a-gate-when-a-file-exists">The registry counts a gate when a file exists</a></li><li><a href="#a-gate-proves-itself-only-when-a-defect-is-put-in-front-of-it">A gate proves itself only when a defect is put in front of it</a></li><li><a href="#a-mutation-has-to-hit-a-rule-the-tests-actually-guard">A mutation has to hit a rule the tests actually guard</a></li><li><a href="#all-21-ci-runs-are-green-and-none-of-them-ran-the-gate">All 21 CI runs are green, and none of them ran the gate</a></li><li><a href="#write-a-same-size-mutation-in-the-same-second-and-python-runs-stale-bytecode">Write a same-size mutation in the same second and Python runs stale bytecode</a></li><li><a href="#so-what-does-57-of-58-promise">So what does 57 of 58 promise?</a></li><li><a href="#what-i-measured-and-what-i-could-not">What I measured and what I could not</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html&text=The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/supabase-5gb-quota-audit.html"><span>Previous</span><b>The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?</b></a><a class="next" href="../posts/nextsast-306-to-zero-10-repos.html"><span>Next</span><b>306 Findings Down to Zero. How Many Were Real Vulnerabilities?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

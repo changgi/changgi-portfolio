@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나? — 기록과 추론</title>
+<meta name="description" content="2026-12-31 05:57 KST 회차에서 gate_selftest.py와 저장소별 스펙을 21개 저장소에 부착했다. 84개 케이스(정상 21 + 결함 주입 63, 변이 41종)를 돌려 로컬 4/4, CI 21/21이 모두 success였다. 레지스트리의 gate-selftest는 36곳에서 57/58이 됐지만 CI 워크플로에 자기시험 단계를 넣는 커밋은 GitHub App의 workflows 권한 거절로 21곳 모두 보류다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?">
+<meta property="og:description" content="2026-12-31 05:57 KST 회차에서 gate_selftest.py와 저장소별 스펙을 21개 저장소에 부착했다. 84개 케이스(정상 21 + 결함 주입 63, 변이 41종)를 돌려 로컬 4/4, CI 21/21이 모두 success였다. 레지스트리의 gate-selftest는 36곳에서 57/58이 됐지만 CI 워크플로에 자기시험 단계를 넣는 커밋은 GitHub App의 workflows 권한 거절로 21곳 모두 보류다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/gate-selftest-21-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?">
+<meta name="twitter:description" content="2026-12-31 05:57 KST 회차에서 gate_selftest.py와 저장소별 스펙을 21개 저장소에 부착했다. 84개 케이스(정상 21 + 결함 주입 63, 변이 41종)를 돌려 로컬 4/4, CI 21/21이 모두 success였다. 레지스트리의 gate-selftest는 36곳에서 57/58이 됐지만 CI 워크플로에 자기시험 단계를 넣는 커밋은 GitHub App의 workflows 권한 거절로 21곳 모두 보류다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/gate-selftest-21-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?", "description": "2026-12-31 05:57 KST 회차에서 gate_selftest.py와 저장소별 스펙을 21개 저장소에 부착했다. 84개 케이스(정상 21 + 결함 주입 63, 변이 41종)를 돌려 로컬 4/4, CI 21/21이 모두 success였다. 레지스트리의 gate-selftest는 36곳에서 57/58이 됐지만 CI 워크플로에 자기시험 단계를 넣는 커밋은 GitHub App의 workflows 권한 거절로 21곳 모두 보류다.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html", "image": "https://changgi.archives.ai.kr/blog/og/gate-selftest-21-ko.png", "keywords": "CI, Gate, Mutation Test, GitHub Actions, Registry", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/gate-selftest-21-repos-57-of-58.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?</h1>
+      <p class="article__dek">레지스트리는 파일이 있으면 게이트로 센다. 57/58이 말해 주는 것과 말해 주지 않는 것을 나눠 적는다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2026년 12월 31일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">CI</span><span class="tagline">Gate</span><span class="tagline">Mutation Test</span><span class="tagline">GitHub Actions</span><span class="tagline">Registry</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">레지스트리에서 게이트가 57/58라고 할 때, 그 게이트가 결함을 실제로 멈추는지는 어떻게 확인하나?</p>
+      <p class="brief__ans">결함을 일부러 넣는 gate_selftest를 <span class="nw">21개</span> 저장소에 붙여 <span class="nw">84개</span> 케이스(정상 21 + 주입 63)를 돌렸고 로컬 4/4, CI 21/21이 통과했다. 다만 CI 워크플로에 단계를 넣는 커밋은 workflows 권한 거절로 <span class="nw">21곳</span> 모두 보류다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>저장소마다 CI 게이트를 붙여 관리하는 개발자</li><li>게이트가 초록인데 정말 검사가 되는지 의심해 본 적 있는 사람</li><li>문서 수치와 게이트 커버리지를 레지스트리로 세는 팀</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#레지스트리는-파일이-있으면-게이트로-셉니다"><span class="n">01</span><span>레지스트리는 파일이 있으면 게이트로 셉니다</span></a></li><li><a href="#결함을-일부러-넣어-봐야-게이트가-게이트인지-압니다"><span class="n">02</span><span>결함을 일부러 넣어 봐야 게이트가 게이트인지 압니다</span></a></li><li><a href="#변이는-그-저장소의-규칙을-건드려야-테스트가-멈춥니다"><span class="n">03</span><span>변이는 그 저장소의 규칙을 건드려야 테스트가 멈춥니다</span></a></li><li><a href="#21곳의-ci는-초록이지만-게이트를-돌린-초록은-아닙니다"><span class="n">04</span><span><span class="nw">21곳</span>의 CI는 초록이지만 게이트를 돌린 초록은 아닙니다</span></a></li><li><a href="#같은-크기-변이를-같은-초에-쓰면-pyc가-옛-코드를-돌려줍니다"><span class="n">05</span><span>같은 크기 변이를 같은 초에 쓰면 .pyc가 옛 코드를 돌려줍니다</span></a></li><li><a href="#그래서-5758은-무엇을-약속하나"><span class="n">06</span><span>그래서 57/58은 무엇을 약속하나</span></a></li><li><a href="#확인한-값과-확인하지-못한-것"><span class="n">07</span><span>확인한 값과 확인하지 못한 것</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 57/58은 파일 존재를 센다</li><li>2층 — 결함 주입 84케이스</li><li>3층 — workflows 권한으로 멈춘 단계</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">12월 31일</span> 05시 <span class="nw">55분</span> KST, 프로젝트 레지스트리를 다시 돌렸다. 「게이트」 칸에서 gate-selftest가 붙은 저장소가 <span class="nw">36곳</span>에서 <span class="nw">57곳</span>이 됐다. doc-sync 게이트와 같은 수다. <span class="nw">249개</span> 저장소의 <code>scripts/</code> 목록을 다시 받아 센 값이다.</p>
+<p>숫자만 보면 빈칸을 다 채운 것 같다. 그런데 레지스트리가 gate-selftest를 세는 기준은 저장소의 <code>scripts/</code> 폴더에 <code>gate_selftest.py</code>와 <code>gate_selftest.json</code>이 있는지다. 파일이 있어도 게이트가 결함을 못 잡으면 그 초록은 아무것도 뜻하지 않는다.</p>
+<p>이 글은 <span class="nw">21개</span> 저장소에 같은 하네스를 붙이면서 결함을 일부러 넣어 게이트가 정말 0이 아닌 코드로 멈추는지 시험한 기록이다. 그리고 그 게이트를 CI에서 돌리는 단계 하나가 권한 때문에 <span class="nw">21곳</span> 모두 빠져 있다는 사실도 함께 적는다.</p>
+<h2 id="레지스트리는-파일이-있으면-게이트로-셉니다"><span class="num">01</span>레지스트리는 파일이 있으면 게이트로 셉니다</h2>
+<p>게이트 판정에 쓰는 원본은 <code>deliverables/project-registry/data/gate-scripts.json</code>이다. 저장소마다 <code>scripts/</code> 트리의 파일 이름 목록을 받아 두고 <code>build_registry.py</code>가 그 목록에 <code>gate_selftest.py</code>가 있는지로 gate-selftest 칸을 채운다. 2026-12-31 <span class="nw">05:55</span> KST에 다시 받은 목록은 <span class="nw">249개</span> 저장소짜리였다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scripts 목록을 받은 저장소</td>
+<td style="text-align: right;">249</td>
+</tr>
+<tr>
+<td><code>gate_selftest.py</code>가 있는 저장소</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td><code>verify_doc_sync.py</code>가 있는 저장소</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>doc-sync는 있고 gate-selftest는 없는 저장소</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>부착 전 gate-selftest (같은 회차 보고)</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>57이라는 숫자는 오늘 gate-scripts.json에서 직접 셌고 직전 값 36은 같은 날 <span class="nw">05:57</span> 회차 보고가 기록한 값이다. 레지스트리 스냅샷을 따로 떠 두지 않아 36은 오늘 다시 세지 못했다.</p>
+<p>58번째 자리는 심사가 끝날 때까지 손대지 않는 <code>archive-tools</code>다. <code>scripts/</code> 폴더가 없어 이번에 붙인 <span class="nw">21곳</span>에도 들지 않았다. <span class="nw">21곳</span>은 두 묶음이다. 타산지석 10대 프로젝트와 그 허브(<span class="nw">11곳</span>), 그리고 직업 에이전트 <span class="nw">10종</span>(<span class="nw">10곳</span>)이다.</p>
+<h2 id="결함을-일부러-넣어-봐야-게이트가-게이트인지-압니다"><span class="num">02</span>결함을 일부러 넣어 봐야 게이트가 게이트인지 압니다</h2>
+<p>각 저장소에 붙인 <code>gate_selftest.py</code>는 음성 자기시험(mutation) 하네스다. 스펙 JSON에 케이스를 적어 두면, 케이스마다 원본 바이트를 백업하고 변이를 적용해 파일을 망가뜨리고 게이트 명령을 돌리고 기대와 대조한 뒤에 원래 바이트로 되돌린다. 되돌린 파일은 sha256으로 확인한다. git 저장소이면 시험 전후의 <code>git status --porcelain</code>도 비교해, 시험이 저장소를 더럽힌 채 끝나지 않았는지 본다.</p>
+<p>하네스 머리말에 이런 문장이 있다. 「검사기가 늘 초록이면 검사기가 아니라 장식이다.」 규칙을 지웠거나 정규식이 어긋나 아무것도 잡지 못해도 초록불은 그대로이기 때문이다.</p>
+<p>케이스는 정상 <span class="nw">1개</span>와 결함 주입 <span class="nw">3개</span>로 짝을 이룬다. 깨끗한 입력에서 초록이 나오는지 확인하는 케이스가 한 자리를 차지하고 나머지 셋은 저장소의 실제 규칙을 빼거나 값 하나를 바꿔 단위 시험이 빨간불을 켜는지 본다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 430" role="img" aria-label="도해: gate_selftest 한 바퀴. ① 원본 바이트를 백업하고 변이를 적용한다. 변이는 find/replace, write, append, delete 중 하나이고 대상 문자열이 없으면 케이스가 실패한다. ② 게이트 명령을 셸 없이 인자 목록으로 실행한다. ③ exit zero/nonzero, output_has, output_not_has, pattern, max_seconds와 대조한다. ④ 원래 바이트로 되돌리고 sha256과 git status 전후를 확인한다. 케이스는 정상 1개와 결함 주입 3개, 21개 저장소 곱하기 4는 84케이스이고 변이는 41종이다.">
+  <rect x="0" y="0" width="900" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">gate_selftest 한 바퀴 — 결함을 넣고, 돌리고, 바이트로 되돌린다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">하네스 sha256 ff9b30ac… 21곳 동일 · 개정 2026-12-31 05:57 KST · 스펙 gate_selftest.json</text>
+
+  <rect x="16" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="28" y="94" font-size="12.5" font-weight="700" fill="#0f766e">① 백업 → 변이</text>
+  <text x="28" y="116" font-size="10.5" fill="#0f172a">원본 바이트를 그대로 보관</text>
+  <text x="28" y="134" font-size="10.5" fill="#0f172a">find/replace · write · append</text>
+  <text x="28" y="152" font-size="10.5" fill="#0f172a">delete 중 하나로 망가뜨림</text>
+  <text x="28" y="172" font-size="10.5" fill="#475569">대상 문자열이 없으면</text>
+  <text x="28" y="188" font-size="10.5" fill="#475569">변이 적용 실패로 케이스 종료</text>
+
+  <rect x="232" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="244" y="94" font-size="12.5" font-weight="700" fill="#0f766e">② 게이트 실행</text>
+  <text x="244" y="116" font-size="10.5" fill="#0f172a">셸을 거치지 않고 인자 목록으로</text>
+  <text x="244" y="134" font-size="10.5" fill="#0f172a">{py} = 지금 파이썬 실행 파일</text>
+  <text x="244" y="152" font-size="10.5" fill="#0f172a">Python: unittest discover</text>
+  <text x="244" y="170" font-size="10.5" fill="#0f172a">Node: node --test</text>
+  <text x="244" y="188" font-size="10.5" fill="#475569">케이스별 timeout 120~180초</text>
+
+  <rect x="448" y="70" width="208" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="460" y="94" font-size="12.5" font-weight="700" fill="#0f766e">③ 기대와 대조</text>
+  <text x="460" y="116" font-size="10.5" fill="#0f172a">exit zero — 정상 케이스</text>
+  <text x="460" y="134" font-size="10.5" fill="#0f172a">exit nonzero — 주입 케이스</text>
+  <text x="460" y="152" font-size="10.5" fill="#0f172a">output_has · output_not_has</text>
+  <text x="460" y="170" font-size="10.5" fill="#0f172a">pattern · max_seconds</text>
+  <text x="460" y="188" font-size="10.5" fill="#475569">하나라도 어긋나면 실패</text>
+
+  <rect x="664" y="70" width="220" height="150" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="676" y="94" font-size="12.5" font-weight="700" fill="#0f766e">④ 원복과 확인</text>
+  <text x="676" y="116" font-size="10.5" fill="#0f172a">원래 바이트로 되돌리고</text>
+  <text x="676" y="134" font-size="10.5" fill="#0f172a">sha256이 같은지 확인</text>
+  <text x="676" y="152" font-size="10.5" fill="#0f172a">git status --porcelain 전후 비교</text>
+  <text x="676" y="172" font-size="10.5" fill="#475569">원복이 어긋나도 하네스 exit 1</text>
+  <text x="676" y="188" font-size="10.5" fill="#475569">변이는 finally에서 지운다</text>
+
+  <rect x="16" y="238" width="868" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="30" y="263" font-size="11.5" fill="#0f172a">케이스 1개 = 정상 1개(초록 기대) + 결함 주입 3개(빨강 기대) · 21곳 × 4 = 84케이스 = 정상 21 + 주입 63 · 변이 41종</text>
+
+  <rect x="16" y="290" width="424" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="28" y="312" font-size="11" font-weight="700" fill="#0f172a">타산지석 11곳</text>
+  <text x="28" y="332" font-size="10.5" fill="#475569">Python unittest 7곳(그중 3곳은 QuickJS로 JS 엔진) · node --test 4곳</text>
+
+  <rect x="460" y="290" width="424" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="472" y="312" font-size="11" font-weight="700" fill="#0f172a">직업 에이전트 10곳</text>
+  <text x="472" y="332" font-size="10.5" fill="#475569">모두 node --test · 런북 Q1·학습 관문·도메인 규칙 3개씩</text>
+
+  <text x="24" y="376" font-size="10.5" fill="#64748b">결함을 못 잡으면 그 게이트는 실패다. 늘 빨간 게이트를 잘 잡는다고 착각하지 않으려고 정상 케이스를 함께 둔다.</text>
+  <text x="24" y="398" font-size="10.5" fill="#64748b">로컬 21곳 PASS 4/4 · 푸시 커밋 21개 · CI run 21개 success · 커밋은 scripts/ 두 파일만</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 하네스는 케이스마다 백업, 변이, 실행, 판정, 원복을 한 바퀴 돌고 원본이 그대로인지 해시로 확인한다.</figcaption></figure>
+
+<p>오늘 <span class="nw">21개</span> 저장소에 들어간 케이스는 <span class="nw">84개</span>이고 서로 다른 변이는 <span class="nw">41종</span>이다. 하네스 파일은 <span class="nw">21곳</span> 모두 같은 바이트다(sha256 <code>ff9b30ac…</code>). 스펙의 <code>why</code>에는 그 케이스가 어떤 규칙을 겨냥하는지 적혀 있고 <code>mutations</code>에는 찾을 문자열과 바꿀 문자열이 그대로 들어 있다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>부착한 저장소</td>
+<td style="text-align: right;"><span class="nw">21곳</span> (타산지석 11 + 직업 에이전트 10)</td>
+</tr>
+<tr>
+<td>케이스</td>
+<td style="text-align: right;">84 (정상 21 + 결함 주입 63)</td>
+</tr>
+<tr>
+<td>서로 다른 변이</td>
+<td style="text-align: right;"><span class="nw">41종</span></td>
+</tr>
+<tr>
+<td>하네스 sha256</td>
+<td style="text-align: right;"><code>ff9b30ac…</code> <span class="nw">21곳</span> 동일</td>
+</tr>
+<tr>
+<td>로컬 자기시험</td>
+<td style="text-align: right;"><span class="nw">21곳</span> 모두 PASS 4/4</td>
+</tr>
+<tr>
+<td>푸시 커밋</td>
+<td style="text-align: right;"><span class="nw">21개</span> (<code>scripts/gate_selftest.py</code> · <code>scripts/gate_selftest.json</code>)</td>
+</tr>
+<tr>
+<td>CI run</td>
+<td style="text-align: right;"><span class="nw">21개</span> 모두 success (headSha 일치 재확인)</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<h2 id="변이는-그-저장소의-규칙을-건드려야-테스트가-멈춥니다"><span class="num">03</span>변이는 그 저장소의 규칙을 건드려야 테스트가 멈춥니다</h2>
+<p>변이는 아무 데나 넣으면 안 된다. 그 저장소의 단위 시험이 지키고 있는 규칙을 겨냥해야 한다. 첫 설계에 넣은 변이 가운데 <span class="nw">4개</span> 에이전트 저장소의 경로 탈출 가드가 있었다. <code>server/server.mjs</code>의 403 가드 한 줄을 지워 봤지만 그 네 곳의 테스트는 0으로 끝났다. 그 시험이 그 가드를 붙잡고 있지 않다는 뜻이다.</p>
+<p>그래서 그 네 곳은 도메인 규칙 변이로 바꿨다. <code>filing-check-agent</code>는 필수 서류 미제출 판정(<code>if (!doc.submitted)</code>), <code>grant-radar-agent</code>는 마감 지난 공고 판정(<code>ann.daysLeft &lt; 0</code>), <code>night-oncall-agent</code>는 운영 환경 판정(<code>ev.env === 'production'</code>), <code>revision-guard-agent</code>는 부정 표현 횟수 세기다.</p>
+<p><code>dongne-yeonyeok</code>은 URL 스킴 가드가 두 겹이라 한 줄만 지웠을 때 테스트가 통과했다. 정규식 검사와 URL 프로토콜 검사를 함께 지우는 변이 두 개를 한 케이스에 넣어야 빨간불이 켜졌다. <code>taesanji-10</code>은 통계 화살표를 바꾸는 변이가 프로젝트 하나에만 걸리던 것을 고쳐, <span class="nw">10개</span> 프로젝트 데이터에 모두 적용되게 했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>저장소</th>
+<th>주입한 결함</th>
+<th>무너지는 규칙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>malro-sincheongseo</code></td>
+<td><code>signature_missing</code> 분기 제거</td>
+<td>첨부 서명 확인(반려 사유 <span class="nw">7종</span>)</td>
+</tr>
+<tr>
+<td><code>gonggae-panjeong</code></td>
+<td>제6호 개인정보 부분공개 분기 제거</td>
+<td>부분공개 판정</td>
+</tr>
+<tr>
+<td><code>binjanjigi-pyeonji</code></td>
+<td><code>[:k]</code> → <code>[:1]</code></td>
+<td>top-k 후보 재현율</td>
+</tr>
+<tr>
+<td><code>jumal-girokgwan</code></td>
+<td>토큰 불일치 제외 <code>return 0</code> → <code>return 1</code></td>
+<td>43채널 24 시나리오</td>
+</tr>
+<tr>
+<td><code>gyosil-jilmunpan</code></td>
+<td><code>THRESHOLD</code> 0.25 → 0.99</td>
+<td>질문 묶기</td>
+</tr>
+<tr>
+<td><code>minwon-annae-mun</code></td>
+<td>미분류 라벨 &ldquo;미분류&rdquo; → &ldquo;기타&rdquo;</td>
+<td>반복 민원 분류</td>
+</tr>
+<tr>
+<td><code>dongne-yeonyeok</code></td>
+<td>URL 스킴 가드 두 곳 제거</td>
+<td><code>isValidUrl</code></td>
+</tr>
+<tr>
+<td><code>taesanji-10</code></td>
+<td><code>app/app.js</code>에 <code>document.body.innerHTML</code> 추가</td>
+<td>innerHTML 금지</td>
+</tr>
+<tr>
+<td><code>care-schedule-agent</code></td>
+<td>학습 관문 <code>passed = true</code></td>
+<td>거절 이유 학습 규칙</td>
+</tr>
+<tr>
+<td><code>revision-guard-agent</code></td>
+<td><code>const arrow = null</code></td>
+<td>수정 지시 화살표 해석</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>같은 변이를 여러 저장소에 반복한 자리도 있다. 직업 에이전트 <span class="nw">10종</span> 가운데 <span class="nw">9곳</span>은 런북의 조용히 통과(Q1) 규칙을 알림으로 바꾸는 변이를, <span class="nw">10곳</span>은 학습 관문의 회귀 조건(<code>misses === 0 &amp;&amp; fpAfter &lt; fpBefore</code>)을 항상 참으로 바꾸는 변이를 쓴다. <span class="nw">6곳</span>은 경로 탈출 403 가드를 지우는 변이를 그대로 둔다.</p>
+<h2 id="21곳의-ci는-초록이지만-게이트를-돌린-초록은-아닙니다"><span class="num">04</span><span class="nw">21곳</span>의 CI는 초록이지만 게이트를 돌린 초록은 아닙니다</h2>
+<p>부착한 커밋 <span class="nw">21개</span>의 CI run <span class="nw">21개</span>는 모두 success다. 오늘 <code>gh run view</code>로 <span class="nw">21개</span>를 하나씩 다시 열어 conclusion과 headSha를 확인했고, 모두 그 커밋을 가리켰다. 가장 빠른 run은 <code>malro-sincheongseo</code>의 52837806857이고, 가장 늦은 run은 <code>upgrade-impact-agent</code>의 52837962181이다.</p>
+<p>그런데 이 초록은 단위 시험, 문서 수치 대조(<code>verify_doc_sync.py --gate</code>), 화면 200 확인을 돌린 결과다. <code>gate_selftest.py</code>는 아직 CI 안에서 돌지 않는다.</p>
+<p>각 저장소 <code>.github/workflows/ci.yml</code>의 「문서 수치 대조」 단계 뒤에 자기시험 단계를 넣는 수정본을 만들어 커밋까지 했다. push는 <span class="nw">21곳</span> 모두 같은 문장으로 거절됐다.</p>
+<div class="code"><div class="code__bar"><span class="fname">text</span><span class="lang">text</span><button type="button" class="code__copy">복사</button></div><pre><code>refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission
+</code></pre></div>
+<p>원인은 이 작업에 쓰는 GitHub App 토큰에 <code>workflows</code> 쓰기 권한이 없다는 것이다. 스크립트 두 파일만 담은 커밋은 정상으로 올라갔다. 수정본은 <code>work-gate-batch6/_ci_gate_workflow/&lt;저장소&gt;.ci.yml</code> <span class="nw">21개</span>와 통합 패치 <code>all_ci_gate.diff</code>(<span class="nw">288줄</span>)로 보관했다.</p>
+<div class="code"><div class="code__bar"><span class="fname">work-gate-batch6/_ci_gate_workflow/all_ci_gate.diff · binjanjigi-pyeonji.ci.yml 발췌</span><span class="lang">diff</span><button type="button" class="code__copy">복사</button></div><pre><code>       - name: 문서 수치 대조
+         run: python3 scripts/verify_doc_sync.py --gate
+
++      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
++        run: python3 scripts/gate_selftest.py
++
+       - name: 정적 서버 200 확인
+</code></pre></div>
+<p>오늘 main의 <code>ci.yml</code>을 직접 받아 보니 <code>binjanjigi-pyeonji</code>는 「문서 수치 대조」 다음이 「정적 서버 200 확인」이고 그 사이에 자기시험 단계가 없다. 같은 저장소 main의 <code>scripts/gate_selftest.py</code>는 sha256이 <span class="nw">21곳</span> 공통 하네스와 같다. 게이트 파일은 올라갔고 그 게이트를 부르는 줄은 아직 없다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 360" role="img" aria-label="도해: 레지스트리의 57/58이 말하는 세 층. ① 파일 존재는 58곳 중 57곳. ② 로컬 자기시험은 21곳 모두 PASS 4/4. ③ CI 워크플로 단계는 21곳 중 0곳, GitHub App workflows 권한 거절로 _ci_gate_workflow 폴더에 21개 파일과 all_ci_gate.diff로 보관 중이다.">
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">레지스트리의 57/58은 어느 층까지 말하는가</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-31 05:55 KST gate-scripts.json · 249개 저장소 · 게이트 쌍 기준 58곳</text>
+
+  <text x="24" y="100" font-size="11.5" font-weight="700" fill="#0f172a">① 파일 존재</text>
+  <text x="24" y="116" font-size="10" fill="#64748b">HEAD:scripts/gate_selftest.py</text>
+  <rect x="210" y="82" width="600" height="28" rx="5" fill="#e2e8f0"/>
+  <rect x="210" y="82" width="590" height="28" rx="5" fill="#0f766e"/>
+  <text x="822" y="101" font-size="12" font-weight="700" fill="#0f766e">57 / 58</text>
+
+  <text x="24" y="160" font-size="11.5" font-weight="700" fill="#0f172a">② 로컬 자기시험</text>
+  <text x="24" y="176" font-size="10" fill="#64748b">이번에 붙인 21곳</text>
+  <rect x="210" y="142" width="600" height="28" rx="5" fill="#0f766e"/>
+  <text x="822" y="161" font-size="12" font-weight="700" fill="#0f766e">21 / 21</text>
+
+  <text x="24" y="220" font-size="11.5" font-weight="700" fill="#b91c1c">③ CI 워크플로 단계</text>
+  <text x="24" y="236" font-size="10" fill="#64748b">ci.yml 안에서 매 푸시마다</text>
+  <rect x="210" y="202" width="600" height="28" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="5 4"/>
+  <text x="822" y="221" font-size="12" font-weight="700" fill="#b91c1c">0 / 21</text>
+
+  <rect x="16" y="258" width="868" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="30" y="283" font-size="11" fill="#991b1b">GitHub App workflows 권한 거절 · refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml</text>
+
+  <rect x="16" y="306" width="868" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="30" y="328" font-size="10.5" fill="#0f172a">보관: _ci_gate_workflow/&lt;저장소&gt;.ci.yml 21개 + all_ci_gate.diff 288줄 · main의 ci.yml은 아직 단계 없음(오늘 직접 확인)</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. 레지스트리의 57/58은 ① 파일 존재만 센다. 로컬 시험은 <span class="nw">21곳</span> 모두 통과했고 ③ CI 단계는 <span class="nw">21곳</span> 모두 비어 있다.</figcaption></figure>
+
+<p>정리하면 57/58은 파일 존재와 로컬 자기시험 통과를 뜻하고 매 푸시마다 CI에서 도는 게이트를 뜻하지는 않는다. 이 구분이 오늘 바뀐 숫자보다 중요하다.</p>
+<h2 id="같은-크기-변이를-같은-초에-쓰면-pyc가-옛-코드를-돌려줍니다"><span class="num">05</span>같은 크기 변이를 같은 초에 쓰면 .pyc가 옛 코드를 돌려줍니다</h2>
+<p>오늘 새 클론에서 하네스를 다시 돌려 보니 회차 보고에는 없던 실패가 하나 나왔다. <code>binjanjigi-pyeonji</code>를 새로 받아(HEAD <code>0e87f00</code>) <code>python3 scripts/gate_selftest.py</code>를 돌렸을 때다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>회차</th>
+<th>조건</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nw">1회</span></td>
+<td><code>__pycache__</code> 없음</td>
+<td>4/4 PASS</td>
+</tr>
+<tr>
+<td><span class="nw">2회</span></td>
+<td>바로 이어서 한 번 더</td>
+<td>3/4, <code>topk-truncated</code> exit 0</td>
+</tr>
+<tr>
+<td><span class="nw">3회</span></td>
+<td><code>__pycache__</code> 삭제</td>
+<td>4/4 PASS</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p><span class="nw">2회</span>에서 <code>topk-truncated</code>는 변이를 넣은 뒤에도 단위 시험 <span class="nw">12개</span>가 OK로 끝났다. 변이는 <code>sorted_candidates(blank)[:k]</code>를 <code>[:1]</code>로 바꾸는 한 줄 치환이라 글자 수가 그대로다. CPython은 소스의 수정 시각(초)과 크기로 .pyc가 유효한지 판단한다. <span class="nw">1회</span>에서 만든 .pyc와 같은 초에, 같은 크기의 파일을 쓰면 캐시가 그대로 유효하다고 판단해 손대지 않은 코드의 바이트코드를 실행한다.</p>
+<div class="code"><div class="code__bar"><span class="fname">bash</span><span class="lang">bash</span><button type="button" class="code__copy">복사</button></div><pre><code>git clone --depth 1 https://github.com/changgi/binjanjigi-pyeonji.git
+cd binjanjigi-pyeonji
+find . -name __pycache__ -type d -exec rm -rf {} +
+python3 scripts/gate_selftest.py   # 4/4 PASS
+python3 scripts/gate_selftest.py   # 3/4 — topk-truncated exit 0 (같은 초 · 같은 크기)
+</code></pre></div>
+<p>이 저장소의 시험은 <span class="nw">0.001초</span> 안에 끝나서 <span class="nw">1회</span>와 <span class="nw">2회</span>가 같은 초에 들어간다. 시험이 오래 걸리는 저장소에서는 같은 초에 걸리기 어려워 이 조건이 잘 드러나지 않는다. 이건 추정이다. 오늘 확인한 것은 이 저장소에서 두 번 이어 돌리면 재현되고 <code>__pycache__</code>를 지우면 사라진다는 것까지다.</p>
+<p>스펙의 <code>why</code> 문구에는 단위 시험 <span class="nw">14개</span>가 초록인지 묻는다고 적혀 있는데 오늘 센 <code>tests/test_engine.py</code>의 시험은 12개다. 변이 대상과 기대값은 그대로다.</p>
+<h2 id="그래서-5758은-무엇을-약속하나"><span class="num">06</span>그래서 57/58은 무엇을 약속하나</h2>
+<p>오늘 바뀐 것을 셈하면 이렇다. 하네스 한 벌과 저장소별 스펙 <span class="nw">21개</span>가 생겼고 커밋 <span class="nw">21개</span>와 CI run <span class="nw">21개</span>가 초록으로 끝났고 레지스트리의 gate-selftest는 57/58이 됐다. 각 저장소에서 <code>python3 scripts/gate_selftest.py</code>는 4/4로 끝난다(다만 위의 .pyc 조건에서 두 번 연속으로 돌리면 예외다). <code>verify_doc_sync.py --gate</code>도 <span class="nw">21곳</span> 모두 PASS다.</p>
+<p>약속하지 않는 것도 적는다. CI 단계는 0/21이다. 레지스트리 카운트는 파일 존재 기준이라 CI가 그 파일을 실행하는지 모른다. <code>archive-tools</code>는 심사 동결이라 58번째 자리에 그대로 남았다.</p>
+<p>수순은 둘이다. GitHub App에 <code>workflows</code> 쓰기 권한을 주고 보관한 <code>ci.yml</code> <span class="nw">21개</span>를 다시 올리거나, 별도 승인 아래 브라우저 편집기로 <span class="nw">21개</span> 파일을 올린다. 그 전까지 57/58은 &ldquo;게이트가 저장소 안에 있고 로컬에서 결함을 잡는다&rdquo;까지의 뜻이다.</p>
+<h2 id="확인한-값과-확인하지-못한-것"><span class="num">07</span>확인한 값과 확인하지 못한 것</h2>
+<p>확인한 값은 이렇다. 2026-12-31 <span class="nw">05:55</span> KST gate-scripts.json에서 <span class="nw">249개</span> 저장소 중 <code>gate_selftest.py</code> <span class="nw">57곳</span>, <code>verify_doc_sync.py</code> <span class="nw">57곳</span>, doc-sync만 있고 gate-selftest가 없는 저장소 <span class="nw">0곳</span>. <code>work-gate-batch6/GATE21_REPORT.md</code>의 <span class="nw">21개</span> 커밋과 CI run <span class="nw">21개</span>는 오늘 <code>gh run view</code>로 conclusion success와 headSha 일치를 재확인했다. 하네스 <span class="nw">21곳</span> sha256 동일. 새 클론에서 1회차 4/4, 2회차 3/4, <code>__pycache__</code> 삭제 후 4/4. main의 <code>ci.yml</code>에 자기시험 단계가 없다는 것과 <code>scripts/gate_selftest.py</code>의 해시도 직접 확인했다.</p>
+<p>확인하지 못한 것은 이렇다. 부착 전 <span class="nw">36곳</span>은 같은 회차 보고의 값이고 이 글을 쓰면서 다시 세지 못했다(레지스트리 스냅샷이 남아 있지 않다). CI 단계를 붙인 뒤 <span class="nw">21곳</span>에서 실제로 몇 초가 걸리는지는 붙는 날에 잰다. .pyc 조건이 Python 시험을 쓰는 다른 저장소에서도 나는지는 거기서 재현해 보지 않았다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2026-12-31/gate-selftest-ko-1231.png" alt="터미널 캡처: 2026-12-31 05:57 KST 표준 게이트 부착 보고. gate_selftest.py 36 → 57/58, doc-sync 57과 일치, 남은 1곳 archive-tools 동결. doc-sync 있는데 gate-selftest 없는 저장소 0. 하네스 sha256 ff9b30ac… 21곳 동일, 커밋 21개, CI run 21개 success. 저장소별 PASS 4/4 — binjanjigi-pyeonji 0e87f00 CI 52837897774, malro-sincheongseo 33346c9 CI 52837806857, care-schedule-agent 85d042f CI 52837902212. 21곳 모두 84케이스 = 정상 21 + 결함 주입 63, 변이 41종. CI 워크플로 단계 추가는 GitHub App workflows 권한 거절 21/21, refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission, 보관 _ci_gate_workflow/repo.ci.yml 21개 + all_ci_gate.diff." width="820" height="465" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. 2026-12-31 <span class="nw">05:57</span> KST 보고. <span class="nw">21곳</span> 84케이스, CI <span class="nw">21개</span> success, CI 워크플로 단계는 workflows 권한 거절로 보관 중이다.</figcaption></figure>
+
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p>2026-12-31 <span class="nw">05:55</span>~<span class="nw">05:57</span> KST에 gate-scripts.json과 GATE21_REPORT.md를 다시 읽고 오늘 <span class="nw">08:40</span>~<span class="nw">08:50</span> KST에 <code>gh run view</code>로 CI run <span class="nw">21개</span>의 conclusion success와 headSha 일치를 재확인했다. 같은 시각에 <code>binjanjigi-pyeonji</code>를 새로 클론해 gate_selftest를 세 번 돌려 4/4, 3/4, 4/4를 얻었다. main의 <code>ci.yml</code>에는 「문서 수치 대조」 다음에 자기시험 단계가 없고 main의 <code>scripts/gate_selftest.py</code> sha256은 <span class="nw">21곳</span> 공통 하네스와 같은 <code>ff9b30aca325af8c…</code>이다. 오늘 이 글을 쓰면서 저장소 코드를 고친 것은 없다.</p>
+</aside>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — 21 More Repos Now Carry the Gate. Does It Actually Stop?: https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html</li>
+<li>지난 글 — 에이전트에게 저장소를 맡기기 전에, PRODUCT.md와 verify는 왜 강제 게이트여야 하나: https://changgi.archives.ai.kr/blog/posts/agentic-repo-standard.html</li>
+<li>지난 글 — AI를 잘 쓰는 사람과 판정을 맡길 수 있는 사람은 무엇이 다른가: https://changgi.archives.ai.kr/blog/posts/who-checks-the-green-check.html</li>
+<li>GitHub Docs — Choosing permissions for a GitHub App: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app</li>
+<li>GitHub Docs — Workflow syntax for GitHub Actions: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions</li>
+<li>Python Docs — Cached bytecode invalidation: https://docs.python.org/3/reference/import.html#cached-bytecode-invalidation</li>
+<li>Wikipedia — Mutation testing: https://en.wikipedia.org/wiki/Mutation_testing</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#레지스트리는-파일이-있으면-게이트로-셉니다">레지스트리는 파일이 있으면 게이트로 셉니다</a></li><li><a href="#결함을-일부러-넣어-봐야-게이트가-게이트인지-압니다">결함을 일부러 넣어 봐야 게이트가 게이트인지 압니다</a></li><li><a href="#변이는-그-저장소의-규칙을-건드려야-테스트가-멈춥니다">변이는 그 저장소의 규칙을 건드려야 테스트가 멈춥니다</a></li><li><a href="#21곳의-ci는-초록이지만-게이트를-돌린-초록은-아닙니다">21곳의 CI는 초록이지만 게이트를 돌린 초록은 아닙니다</a></li><li><a href="#같은-크기-변이를-같은-초에-쓰면-pyc가-옛-코드를-돌려줍니다">같은 크기 변이를 같은 초에 쓰면 .pyc가 옛 코드를 돌려줍니다</a></li><li><a href="#그래서-5758은-무엇을-약속하나">그래서 57/58은 무엇을 약속하나</a></li><li><a href="#확인한-값과-확인하지-못한-것">확인한 값과 확인하지 못한 것</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html&text=게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/supabase-5gb-quota-audit.html"><span>이전 글</span><b>Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?</b></a><a class="next" href="../posts/nextsast-306-to-zero-10-repos.html"><span>다음 글</span><b>보안 스캔 306건을 0건으로 만들었는데 진짜 취약점은 몇 건이었나?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

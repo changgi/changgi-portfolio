@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다. 송창기, 기록과 AI로 만드는 개발자 · 크리에이터.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:04:48 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:14:19 +0900</lastBuildDate>
+    <item>
+      <title>보안 스캔 306건을 0건으로 만들었는데 진짜 취약점은 몇 건이었나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/nextsast-306-to-zero-10-repos.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/nextsast-306-to-zero-10-repos.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>2026-12-31 05:41~06:41 KST에 NextSAST v7.1로 저장소 10곳을 전후로 스캔해 306건(6곳 215 + 4곳 91)이 0건이 됐다. 코드로 고친 것은 lecpage-qr-sync의 XSS 3곳, kyle-song의 검증 없는 다운로드 2곳, nara-ai-project의 CORS 와일드카드, openclaw-framework의 systemPrompt 주입, archives-law-chatbot의 pip 버전 고정 등이고 나머지 272줄에는 줄마다 근거를 단 nextsast:ignore를 붙였다.</description>
+    </item>
+    <item>
+      <title>게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?</title>
+      <link>https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>아키텍처 &amp; 보안</category>
+      <description>2026-12-31 05:57 KST 회차에서 gate_selftest.py와 저장소별 스펙을 21개 저장소에 부착했다. 84개 케이스(정상 21 + 결함 주입 63, 변이 41종)를 돌려 로컬 4/4, CI 21/21이 모두 success였다. 레지스트리의 gate-selftest는 36곳에서 57/58이 됐지만 CI 워크플로에 자기시험 단계를 넣는 커밋은 GitHub App의 workflows 권한 거절로 21곳 모두 보류다.</description>
+    </item>
     <item>
       <title>Supabase 대시보드가 1.63GB라는데 실제 저장소는 왜 5.38GB였나?</title>
       <link>https://changgi.archives.ai.kr/blog/posts/supabase-5gb-quota-audit.html</link>

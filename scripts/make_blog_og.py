@@ -356,6 +356,22 @@ CARDS = [
          title="Dashboard: 1.63 GB.\nThe Real Storage\nWas 5.38 GB.", size=62,
          sub="3,351 objects · 5.376 GB · $49.46 → $27.50 a month (−44%)",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="gate-selftest-21-ko", lang="ko", kicker="CI 게이트 & 자기시험 · 9분",
+         title="게이트는 57/58,\n그 게이트가 정말\n멈추는지는?", size=64,
+         sub="84케이스 = 정상 21 + 주입 63 · CI 21/21 success · CI 단계는 권한 대기",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="gate-selftest-21-en", lang="en", kicker="CI gates & self-test · 9 min",
+         title="The Gate Sits in\n57 of 58 Repos.\nDoes It Stop?", size=64,
+         sub="84 cases = 21 clean + 63 injected · 21/21 CI success · workflow step blocked",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="nextsast-306-ko", lang="ko", kicker="보안 스캔 & 오탐 정리 · 9분",
+         title="스캔 306건이 0건,\n진짜 취약점은\n몇 건이었나?", size=66,
+         sub="10곳 306 → 0 · XSS 3곳·검증 다운로드 2곳 코드 수정 · nextsast:ignore 추가 272줄",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="nextsast-306-en", lang="en", kicker="Security scan & triage · 9 min",
+         title="306 Findings.\nZero Left.\nHow Many Were Real?", size=62,
+         sub="10 repos 306 → 0 · 3 XSS, 2 verified downloads fixed · 272 ignore lines with reasons",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

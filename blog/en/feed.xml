@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:04:48 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:14:19 +0900</lastBuildDate>
+    <item>
+      <title>306 Findings Down to Zero. How Many Were Real Vulnerabilities?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/nextsast-306-to-zero-10-repos.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Between 05:41 and 06:41 KST on 2026-12-31, NextSAST v7.1 scanned 10 repositories before and after cleanup: 306 findings (215 in 6 repos plus 91 in 4) went to zero. Code changes covered 3 XSS spots in lecpage-qr-sync, 2 unverified downloads in kyle-song, a CORS wildcard in nara-ai-project, a systemPrompt injection in openclaw-framework and a pip pin in archives-law-chatbot. The other 272 lines carry a nextsast:ignore marker with a stated reason.</description>
+    </item>
+    <item>
+      <title>The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>On 2026-12-31 at 05:57 KST a gate_selftest.py harness and a per-repo spec went into 21 repositories. The 84 cases (21 clean + 63 injected defects, 41 distinct mutations) passed 4/4 locally and all 21 CI runs returned success. The registry count for gate-selftest went from 36 to 57 of 58, but the commit that would add the self-test step to each CI workflow was refused in all 21 repos because the GitHub App lacks workflows permission.</description>
+    </item>
     <item>
       <title>The Dashboard Said 1.63 GB. Why Was the Real Supabase Storage 5.38 GB?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html</link>

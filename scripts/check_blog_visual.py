@@ -66,6 +66,8 @@ PAGES = [
     ("ko-dramafinale", "/blog/posts/dramafast-finale-paywall-gate.html"),
     ("ko-bookkcover", "/blog/posts/bookk-cover-page-raster-300dpi.html"),
     ("ko-supabasequota", "/blog/posts/supabase-5gb-quota-audit.html"),
+    ("ko-gateselftest", "/blog/posts/gate-selftest-21-repos-57-of-58.html"),
+    ("ko-nextsast306", "/blog/posts/nextsast-306-to-zero-10-repos.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -108,6 +110,8 @@ PAGES = [
     ("en-dramafinale", "/blog/en/posts/dramafast-finale-paywall-gate.html"),
     ("en-bookkcover", "/blog/en/posts/bookk-cover-page-raster-300dpi.html"),
     ("en-supabasequota", "/blog/en/posts/supabase-5gb-quota-audit.html"),
+    ("en-gateselftest", "/blog/en/posts/gate-selftest-21-repos-57-of-58.html"),
+    ("en-nextsast306", "/blog/en/posts/nextsast-306-to-zero-10-repos.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 
