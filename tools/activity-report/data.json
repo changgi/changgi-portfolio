@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "site": "https://changgi.archives.ai.kr",
  "page": "report.html",
  "title": {
@@ -15,6 +15,752 @@
   "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
  },
  "days": [
+  {
+   "date": "2026-12-31",
+   "md": "12.31",
+   "short": {
+    "ko": "목",
+    "en": "Thu"
+   },
+   "weekday": {
+    "ko": "목요일",
+    "en": "Thursday"
+   },
+   "summary": {
+    "ko": "크리스마스 EP56~EP58 3회차 5채널 게시(히 13:8 C·새 찬양 104.98초·Drive 108파일 / 고후 5:17 D·42.27초·새 재생목록 PLEoUi9sZMkO8·114파일 / 마 28:20 A·44.77초·138파일) · 기술블로그 국·영 4면 발행(e12e184→c9aee70, 표준 게이트 21곳 57/58·결함 주입 84케이스 / NextSAST 10곳 306→0건) + LinkedIn 영문 2건 · 표준 게이트 21곳 부착 36/58→57/58(CI 21/21 success, ci.yml 자기시험 3줄은 workflows 권한 거절로 21곳 보류) · NextSAST 상위 6곳 215→0·중위 4곳 91→0(306→0건, 코드 수정 XSS 3·다운로드 2·CORS·systemPrompt·pip/uv 핀, 272줄 근거 nextsast:ignore) · korea-archive-mcp #557 종료·#555 정상 색인 30,647 복귀·#552 OPEN(health.yml 차단 표지·시험 41→44) · 파클 비서실(276저장소·261라이브·CI 실패 0)·카일 사무실(1,725편·58일·1,270.0시간) 갱신 · ONE CREDIT Arena Zero 제출창 오픈(2027-01-07 07:00 마감)·공식 엔드카드 packshot_16x9.mp4(9.000초·14.4MB) 확보, 합성/게시 선택 대기 · 화면 밖 EP02 5채널 지연 게시(YouTube BcjRCuvg-WM·IG DhmiQMphS_V) · 화면 밖 EP05 「전자레인지와 와이파이」 완료(54.800초·대본 95/100·Drive 51파일) · 글로벌 AI 채용 서울 2건 발굴(career_matrix 17→19) · 호롱이 146→149 완료(98.78→98.92%·missing 302→274)·150 지시, 푸름이 D144~D158 15장 수령(D159는 크레딧 소진으로 미확인) · 드라이브 증분 375+363파일·대화 10,227턴·58일, 09:00 전화는 음성사서함 · 크레딧 소진으로 정기 회차 두 차례 중단(09:44~14:49·15:35~22:49, 성탄 EP59·EP60 등 미실행) · 활동 보고 12-30 19항목 배포(e091317 → 57날짜·226항목·PDF 226건)",
+    "en": "Christmas EP56–EP58, three episodes on five channels (Heb 13:8 C, 104.98 s new song, 108 Drive files / 2 Cor 5:17 D, 42.27 s, new playlist PLEoUi9sZMkO8, 114 files / Matt 28:20 A, 44.77 s, 138 files) · two tech posts in four Korean/English pages (e12e184→c9aee70; standard gate on 21 repos at 57/58 with 84 mutation cases / NextSAST 10 repos 306→0) and two English LinkedIn shares · standard gate attached to 21 repos, registry 36/58→57/58 (CI 21/21 success; the three-line ci.yml self-test step held on all 21 for lack of workflows permission) · NextSAST top six 215→0 and next four 91→0 (306→0; code fixes XSS 3, downloads 2, CORS, systemPrompt, pip/uv pins; 272 lines with reasoned nextsast:ignore) · korea-archive-mcp #557 closed, #555 back to the normal 30,647 index, #552 open (health.yml block marker, tests 41→44) · Parcle secretariat (276 repos, 261 live, 0 CI failures) and Kayle office (1,725 episodes, 58 days, 1,270.0 h) refreshed · ONE CREDIT Arena Zero submission window open (closes 2027-01-07 07:00) and official end card packshot_16x9.mp4 (9.000 s, 14.4 MB) secured, compositing choice pending · OFFSCREEN EP02 posted late on five channels (YouTube BcjRCuvg-WM, IG DhmiQMphS_V) · OFFSCREEN EP05 finished (54.800 s, script 95/100, 51 Drive files) · two new Seoul AI roles found (career_matrix 17→19) · Horongi 146→149 done (98.78→98.92%, missing 302→274) and 150 ordered; Poreumi D144–D158, 15 cards received (D159 unconfirmed after credits ran out) · Drive deltas of 375 + 363 files, chat archive 10,227 turns over 58 days, 09:00 phone practice hit voicemail · scheduled runs stalled twice after credits ran out (09:44–14:49, 15:35–22:49), leaving EP59, EP60 and others unrun · activity report 12-30 published with 19 items (e091317 → 57 days, 226 items, 226 PDFs)"
+   },
+   "items": [
+    {
+     "slug": "christmas-ep56-58",
+     "area": {
+      "ko": "영상·음악",
+      "en": "Video & music"
+     },
+     "title": {
+      "ko": "크리스마스 시리즈 EP56~EP58 세 회차 5채널 게시 — 히 13:8·고후 5:17·마 28:20, 새 찬양 104.98초·재생목록 PLEoUi9sZMkO8 신설·Drive 360파일",
+      "en": "Christmas series EP56–EP58 posted on five channels — Heb 13:8, 2 Cor 5:17, Matt 28:20; 104.98 s new song, new playlist PLEoUi9sZMkO8, 360 Drive files"
+     },
+     "desc": {
+      "ko": "01:55 출격한 EP56 「예수 그리스도는 어제나 오늘이나 영원토록 동일하시니라」(히 13:8, 형식 C·EP53~56 묶음 마지막)이 02:18~02:37 5채널 게시를 마쳤고(새 찬양 104.98초·2.53MB, 1차 생성 2:01을 고쳐 재생성, 일러스트 4점·포스터 5종, 묵상 국 358자·영 276단어, 릴스 38.83초) 02:46 완료 보고를 받았습니다. 04:55 출격한 EP57 「보라 새것이 되었도다」(고후 5:17, 형식 D·EP57~60 묶음 1편)은 06:09 완료(릴스 42.27초·자막 24/24·Drive 114파일), 07:55 출격한 EP58 「내가 세상 끝날까지 너희와 항상 함께 있으리라」(마 28:20, 형식 A)은 09:37 완료(릴스 44.77초·일러스트 4점·포스터 5종·묵상 국 341자·영 220단어·산출 207파일·215MB·Drive 138파일·15폴더)입니다. 세 회차 모두 유료 0원·−15.5 LUFS·TP −2.5 dBTP·세이프존 위반 0·대본 100/100이고 Drive 백업은 합계 360파일·실패 0이며, EP57에서 새 재생목록 「성탄 시리즈 EP57–60」(PLEoUi9sZMkO8)을 열었습니다. 02:42 크레딧 소진으로 EP56 보고 처리가 04:00 충전 뒤로 밀렸고, 09:44부터 정기 회차가 멈춰 16:55 EP59와 19:55 EP60은 이날 나가지 못했습니다.",
+      "en": "EP56 “Jesus Christ is the same yesterday and today and forever” (Heb 13:8, format C, last of the EP53–56 set) was launched at 01:55 and finished its five-channel posting at 02:18–02:37 (new song 104.98 s, 2.53 MB, regenerated after a first 2:01 take; four illustrations, five posters, meditation 358 Korean characters and 276 English words, reel 38.83 s), reported done at 02:46. EP57 “Behold, the new has come” (2 Cor 5:17, D, first of EP57–60) launched at 04:55 and finished at 06:09 (reel 42.27 s, 24/24 captions, 114 Drive files), and EP58 “I am with you always, to the end of the age” (Matt 28:20, A) launched at 07:55 and finished at 09:37 (reel 44.77 s, four illustrations, five posters, meditation 341 Korean characters and 220 English words, 207 output files, 215 MB, 138 Drive files in 15 folders). All three cost nothing, ran at −15.5 LUFS with TP −2.5 dBTP, zero safe-zone violations and script 100/100, totalled 360 Drive files with zero failures, and EP57 opened the new playlist “성탄 시리즈 EP57–60” (PLEoUi9sZMkO8). A credit shortfall at 02:42 held the EP56 report until the 04:00 refill, and the scheduled runs stalling from 09:44 kept EP59 (16:55) and EP60 (19:55) from going out that day."
+     },
+     "figure": {
+      "ko": "EP56~EP58 3회차 · 5채널 · Drive 360파일 · 0원",
+      "en": "3 episodes EP56–EP58 · 5 channels · 360 Drive files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "EP56 히 13:8 C — 02:46 완료·릴스 38.83초·새 찬양 104.98초·Drive 108파일·YT shorts/a6D_JiHO4DY·IG DhlK5ueh5lT / EP57 고후 5:17 D — 06:09 완료·42.27초·114파일·YT shorts/7nnu1DYJa4U·IG Dhlf-P0hIY4",
+       "en": "EP56 Heb 13:8 C — done 02:46, reel 38.83 s, new song 104.98 s, 108 Drive files, YT shorts/a6D_JiHO4DY, IG DhlK5ueh5lT / EP57 2 Cor 5:17 D — done 06:09, 42.27 s, 114 files, YT shorts/7nnu1DYJa4U, IG Dhlf-P0hIY4"
+      },
+      {
+       "ko": "EP58 마 28:20 A — 09:37 완료·44.77초·자막 25/25·일러스트 4점·포스터 5종·산출 207파일·215MB·Drive 138파일·15폴더·YT shorts/QmeSAUIt9SU·IG Dhl0oBiBzrR",
+       "en": "EP58 Matt 28:20 A — done 09:37, 44.77 s, 25/25 captions, four illustrations, five posters, 207 output files, 215 MB, 138 Drive files in 15 folders, YT shorts/QmeSAUIt9SU, IG Dhl0oBiBzrR"
+      },
+      {
+       "ko": "재생목록 — EP56은 PLEMaRS84WI0Q 4편, EP57에서 「성탄 시리즈 EP57–60」 PLEoUi9sZMkO8 신설, EP58은 PLEoUi9sZMkO8 2편 · 전 회차 5채널(IG·FB·Threads 4연속·LinkedIn·YouTube Shorts)·유료 0원·AiM 제외",
+       "en": "Playlists — EP56 joined PLEMaRS84WI0Q as its 4th video, EP57 opened “성탄 시리즈 EP57–60” (PLEoUi9sZMkO8), EP58 became its 2nd · all three on five channels (IG, FB, four-part Threads, LinkedIn, YouTube Shorts), zero paid cost, AiM excluded"
+      },
+      {
+       "ko": "특이 — 02:42 크레딧 소진으로 EP56 보고 04:00 충전 뒤 처리 · 09:44 정기 회차 중단으로 EP59(16:55)·EP60(19:55) 미실행",
+       "en": "Note — a credit shortfall at 02:42 delayed the EP56 report until the 04:00 refill · the stall from 09:44 left EP59 (16:55) and EP60 (19:55) unrun"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "YouTube Shorts EP58",
+        "en": "YouTube Shorts EP58"
+       },
+       "url": "https://www.youtube.com/shorts/QmeSAUIt9SU"
+      },
+      {
+       "label": {
+        "ko": "Instagram EP58",
+        "en": "Instagram EP58"
+       },
+       "url": "https://www.instagram.com/p/Dhl0oBiBzrR/"
+      }
+     ]
+    },
+    {
+     "slug": "techblog-1231",
+     "area": {
+      "ko": "기술블로그",
+      "en": "Tech blog"
+     },
+     "title": {
+      "ko": "기술블로그 새 글 2편 국·영문 4면 — 「게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?」·「보안 스캔 306건을 0건으로 만들었는데 진짜 취약점은 몇 건이었나?」",
+      "en": "Two new tech posts in four Korean/English pages — whether the 57/58 gate really stops defects, and how many of 306 scan findings were real"
+     },
+     "desc": {
+      "ko": "09:20 커밋 e12e184로 12-31 글 2편을 국·영문 4면으로 발행하고 09:35 커밋 c9aee70으로 LinkedIn 영문 2건 게시를 기록했습니다. 「게이트를 21곳에 더 붙여 57/58이 됐는데 그 게이트가 정말 멈추는지는 어떻게 확인했나?」는 gate_selftest.py를 21개 저장소에 붙여 84개 케이스(정상 21+결함 주입 63·변이 41종)를 돌려 로컬 4/4·CI 21/21 success, 레지스트리 gate-selftest 36→57을 기록하면서 CI 워크플로 단계 추가는 GitHub App workflows 권한 거절로 21곳 보류임을 함께 적었고, 「보안 스캔 306건을 0건으로 만들었는데 진짜 취약점은 몇 건이었나?」는 NextSAST v7.1로 10곳 306건(C 18·H 193)을 0건으로 정리하는 동안 코드로 고친 것(XSS 3·검증 없는 다운로드 2·CORS 와일드카드·systemPrompt 주입·pip/uv 고정)과 272줄의 근거 있는 nextsast:ignore를 나눠 적었습니다. 5대 게이트 오류 0·UI 크래프트 100.0 A+ 4편, 새 글 4면과 목록·피드 2종·OG 4장·터미널 캡처 4장·sitemap 모두 HTTP 200·영문 2면 한글 0건, pages-build-deployment 52869562633 success였고 LinkedIn 영문 2건(7544198177621524480·7544198992755249152)은 링크 미리보기 카드가 뜨지 않아 미리보기 없이 올라갔습니다.",
+      "en": "Commit e12e184 at 09:20 published the two 12-31 posts as four Korean/English pages, and commit c9aee70 at 09:35 recorded two English LinkedIn shares. “We attached the gate to 21 more repos and reached 57/58 — how do we know the gate actually stops anything?” reports 84 cases run against gate_selftest.py in 21 repositories (21 clean plus 63 defect injections, 41 mutation kinds), local 4/4 and CI 21/21 success, and the registry’s gate-selftest moving 36→57, while stating that the CI workflow step was held for all 21 because the GitHub App lacks workflows write permission. “We took 306 scan findings to zero — how many were real vulnerabilities?” separates what was fixed in code (XSS 3, unverified downloads 2, a CORS wildcard, systemPrompt injection, pip/uv pinning) from 272 lines given a reasoned nextsast:ignore. Five gates reported zero errors, UI Craft scored 100.0 A+ on all four pages, the four new pages with index, two feeds, four OG images, four terminal captures and sitemap all returned HTTP 200, the two English pages contained no Korean, and pages-build-deployment 52869562633 succeeded; the two English LinkedIn shares (7544198177621524480, 7544198992755249152) went out without a preview card because the link preview did not render."
+     },
+     "figure": {
+      "ko": "2편 국·영 4면 · 결함 주입 84케이스 · 306→0건 · UI 크래프트 100.0 A+ 4편",
+      "en": "2 posts, 4 pages · 84 defect-injection cases · 306→0 findings · UI Craft 100.0 A+ on 4 pages"
+     },
+     "metrics": [
+      {
+       "ko": "커밋 e12e184(09:20) 4면 발행 + c9aee70(09:35) LinkedIn 2건(urn:li:share:7544198177621524480·7544198992755249152) · pages-build-deployment 52869562633 success · 5대 게이트 0건·ui-craft 100.0 A+ 4편",
+       "en": "commit e12e184 (09:20) four pages + c9aee70 (09:35) two LinkedIn shares (urn:li:share:7544198177621524480, 7544198992755249152) · pages-build-deployment 52869562633 success · five gates 0 findings · ui-craft 100.0 A+ on four pages"
+      },
+      {
+       "ko": "글 1 표준 게이트 21곳 — 84케이스(정상 21+결함 주입 63·변이 41종) · 로컬 4/4·CI 21/21 success · 레지스트리 gate-selftest 36→57 · workflows 권한 거절로 CI 단계 21곳 보류",
+       "en": "post 1 standard gate on 21 repos — 84 cases (21 clean + 63 injected, 41 mutation kinds) · local 4/4, CI 21/21 success · registry gate-selftest 36→57 · CI step held on all 21 by the workflows permission refusal"
+      },
+      {
+       "ko": "글 2 NextSAST 10곳 306→0 — 306건(C 18·H 193) → 0건 · 코드 수정 XSS 3·다운로드 2·CORS·systemPrompt·pip/uv 핀 · 272줄 근거 nextsast:ignore",
+       "en": "post 2 NextSAST 10 repos 306→0 — 306 findings (C 18, H 193) → 0 · code fixes XSS 3, downloads 2, CORS, systemPrompt, pip/uv pins · 272 lines of reasoned nextsast:ignore"
+      },
+      {
+       "ko": "유의 — LinkedIn 두 글 모두 링크 미리보기 카드 미표시(「미리보기를 표시할 수 없습니다」) · 1번 글은 국문 링크를 뺀 상태 · AIBOM.md가 http://AIBOM.md로 자동 인식 · gate_selftest 공통본 .pyc 캐시 무효화 한계 발견",
+       "en": "Note — both LinkedIn posts showed no link preview (“미리보기를 표시할 수 없습니다”) · the first went out without the Korean link · AIBOM.md was auto-linked as http://AIBOM.md · a .pyc cache invalidation limit was found in the shared gate_selftest"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "게이트 57/58 (국문)",
+        "en": "Gate 57/58 (Korean)"
+       },
+       "url": "blog/posts/gate-selftest-21-repos-57-of-58.html"
+      },
+      {
+       "label": {
+        "ko": "NextSAST 306→0 (국문)",
+        "en": "NextSAST 306→0 (Korean)"
+       },
+       "url": "blog/posts/nextsast-306-to-zero-10-repos.html"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 1",
+        "en": "LinkedIn 1"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7544198177621524480/"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 2",
+        "en": "LinkedIn 2"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7544198992755249152/"
+      }
+     ]
+    },
+    {
+     "slug": "gate-selftest-21-repos",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "표준 게이트 21곳 부착 — 레지스트리 gate-selftest 36→57/58(doc-sync 57과 일치), 로컬 4/4·CI 21/21 success, 84케이스(정상 21+결함 주입 63)",
+      "en": "Standard gate attached to 21 repos — registry gate-selftest 36→57 of 58 (matching doc-sync 57), local 4/4 and CI 21/21 success, 84 cases (21 clean + 63 injected)"
+     },
+     "desc": {
+      "ko": "05:38 「계속」으로 4슬롯을 채울 때 출격한 서브에이전트가 05:57 완료를 보고했습니다. 타산지석 10호 11곳과 직업 에이전트 10곳 모두에 scripts/gate_selftest.py와 gate_selftest.json을 부착·푸시해 21곳 전부 CI success, 05:55 레지스트리 재수집에서 gate-selftest 36→57(doc-sync 57과 일치, archive-tools 동결 무접촉)이 됐습니다. 결함 주입 시험은 84개 케이스(정상 21+주입 63, 변이 41종)로 로컬 4/4 PASS·verify_doc_sync.py --gate PASS를 통과했으나, .github/workflows/ci.yml에 자기시험 단계 3줄을 넣는 커밋은 GitHub App의 workflows 쓰기 권한이 없어 푸시가 거절돼 수정본 21개와 패치를 work-gate-batch6/_ci_gate_workflow/에 보관한 상태입니다.",
+      "en": "A subagent dispatched at 05:38 when the user’s “계속” filled the fourth slot reported completion at 05:57. It attached and pushed scripts/gate_selftest.py and gate_selftest.json to all 21 repositories — 11 from the ten-project set and 10 job-agent repositories — with CI success on all 21; the 05:55 registry rebuild moved gate-selftest from 36 to 57 (matching doc-sync at 57; archive-tools left untouched). The mutation run passed 84 cases (21 clean plus 63 injected, 41 mutation kinds) with local 4/4 PASS and verify_doc_sync.py --gate PASS, but the commit adding the three-line self-test step to .github/workflows/ci.yml was rejected for all 21 because the GitHub App lacks workflows write permission, leaving 21 modified files and the patches in work-gate-batch6/_ci_gate_workflow/."
+     },
+     "figure": {
+      "ko": "gate-selftest 36→57/58 · CI 21/21 success · 84케이스 · ci.yml 단계 21곳 보류",
+      "en": "gate-selftest 36→57 of 58 · CI 21/21 success · 84 cases · ci.yml step held on 21"
+     },
+     "metrics": [
+      {
+       "ko": "부착 21곳(타산지석 10호 11곳+직업 에이전트 10곳) — scripts/gate_selftest.py·gate_selftest.json 푸시 · CI success 21/21 · 레지스트리 gate-selftest 36→57/58(doc-sync 57 일치·249저장소 scripts 목록 05:55 재수집)",
+       "en": "attached on 21 (11 ten-project repos + 10 job-agent repos) — scripts/gate_selftest.py and gate_selftest.json pushed · CI success 21/21 · registry gate-selftest 36→57/58 (matching doc-sync 57, 249 repo script lists re-collected at 05:55)"
+      },
+      {
+       "ko": "자기시험 — 84케이스(정상 21+결함 주입 63·변이 41종) · 로컬 4/4 PASS · verify_doc_sync.py --gate PASS",
+       "en": "self-test — 84 cases (21 clean + 63 injected, 41 mutation kinds) · local 4/4 PASS · verify_doc_sync.py --gate PASS"
+      },
+      {
+       "ko": "보류 — .github/workflows/ci.yml 자기시험 단계 3줄 커밋, GitHub App workflows 쓰기 권한 없음으로 21곳 푸시 거절 · 수정본 21개·패치 work-gate-batch6/_ci_gate_workflow/ 보관",
+       "en": "held — the three-line self-test step in .github/workflows/ci.yml was rejected on all 21 for lack of GitHub App workflows write permission · 21 modified files and patches kept in work-gate-batch6/_ci_gate_workflow/"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "게이트 57/58 (국문)",
+        "en": "Gate 57/58 (Korean)"
+       },
+       "url": "blog/posts/gate-selftest-21-repos-57-of-58.html"
+      },
+      {
+       "label": {
+        "ko": "게이트 57/58 (영문)",
+        "en": "Gate 57/58 (English)"
+       },
+       "url": "blog/en/posts/gate-selftest-21-repos-57-of-58.html"
+      }
+     ]
+    },
+    {
+     "slug": "nextsast-10-repos-zero",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "NextSAST 10개 저장소 306→0건 — 상위 6곳 215→0·중위 4곳 91→0, 코드 수정과 근거 있는 오탐 정리, 위험점수 100",
+      "en": "NextSAST 306→0 findings across 10 repos — top six 215→0, next four 91→0, real fixes plus documented suppressions, risk score 100"
+     },
+     "desc": {
+      "ko": "05:38 「계속」으로 출격한 두 서브에이전트가 06:14(상위 6곳)와 06:42(중위 4곳)에 완료를 보고했습니다. 상위 6곳은 215→0건으로 archives-law-chatbot(1→0, d18e70b pip 핀 고정)·openclaw-framework(43→0, 3b0ec6e systemPrompt 고정·CORS 정규식·MCP 로컬 출처)·holding-rights(41→0, 339072c+CI 신설 ea4ef4e)·nara-ai-project(41→0, 0e7ce60·d8c27ed·4320cc1 CORS 화이트리스트·docs/AIBOM.md)·reading-desk(41→0, f993fec+CI 신설 f2157cd)·powerlingo(48→0, 170df63·7c8598d)가 0건이 됐고, 중위 4곳은 91→0건으로 lecpage-qr-sync(33→0, XSS 3곳 수정 d702c9b27)·kamp-records-collab(32→0, d022ae720)·kyle-song(26→0, download_verified() 58f1bfe1e)·tna-korea-project(0→0)가 정리됐습니다. 스캔은 NextSAST v7.1로 전후 각각 돌려 306건(CRITICAL 18·HIGH 193)이 0건·위험점수 100이 됐고, 코드로 고친 것은 XSS 3곳·검증 없는 다운로드 2곳·CORS 와일드카드·systemPrompt 주입·pip·uv 버전 고정이며 나머지 272줄에는 줄마다 근거를 단 nextsast:ignore를 붙였습니다. .github/workflows 6건은 브라우저 웹 편집기로 커밋했고 archive-tools·archive-bm-tools는 건드리지 않았습니다.",
+      "en": "Two subagents dispatched at 05:38 with the user’s “계속” reported at 06:14 (top six) and 06:42 (next four). The top six went 215→0: archives-law-chatbot (1→0, d18e70b pip pinning), openclaw-framework (43→0, 3b0ec6e systemPrompt fixing, CORS regex, local MCP origins), holding-rights (41→0, 339072c plus new CI ea4ef4e), nara-ai-project (41→0, 0e7ce60, d8c27ed, 4320cc1 CORS allowlist and docs/AIBOM.md), reading-desk (41→0, f993fec plus new CI f2157cd) and powerlingo (48→0, 170df63, 7c8598d). The next four went 91→0: lecpage-qr-sync (33→0, three XSS fixes in d702c9b27), kamp-records-collab (32→0, d022ae720), kyle-song (26→0, download_verified() in 58f1bfe1e) and tna-korea-project (0→0). NextSAST v7.1 scanned before and after: 306 findings (18 CRITICAL, 193 HIGH) became 0 at risk score 100; fixes in code were three XSS sites, two unverified downloads, a CORS wildcard, systemPrompt injection and pip/uv pinning, while the other 272 lines received a line-by-line reasoned nextsast:ignore. Six workflow files were committed through the GitHub web editor, and archive-tools and archive-bm-tools were left untouched."
+     },
+     "figure": {
+      "ko": "10곳 306→0건 · 상위 6곳 215→0 · 중위 4곳 91→0 · 위험점수 100",
+      "en": "10 repos 306→0 · top six 215→0 · next four 91→0 · risk score 100"
+     },
+     "metrics": [
+      {
+       "ko": "상위 6곳 215→0 — archives-law-chatbot 1→0(d18e70b) · openclaw-framework 43→0(3b0ec6e) · holding-rights 41→0(339072c·CI ea4ef4e) · nara-ai-project 41→0(0e7ce60·d8c27ed·4320cc1) · reading-desk 41→0(f993fec·CI f2157cd) · powerlingo 48→0(170df63·7c8598d)",
+       "en": "top six 215→0 — archives-law-chatbot 1→0 (d18e70b) · openclaw-framework 43→0 (3b0ec6e) · holding-rights 41→0 (339072c, CI ea4ef4e) · nara-ai-project 41→0 (0e7ce60, d8c27ed, 4320cc1) · reading-desk 41→0 (f993fec, CI f2157cd) · powerlingo 48→0 (170df63, 7c8598d)"
+      },
+      {
+       "ko": "중위 4곳 91→0 — lecpage-qr-sync 33→0(XSS 3곳 수정 d702c9b27·CI 52840980698) · kamp-records-collab 32→0(d022ae720·CI 52841353381) · kyle-song 26→0(download_verified 58f1bfe1e·uv 0.13.12 고정·CI 52844550207) · tna-korea-project 0→0(bc4132506 유지)",
+       "en": "next four 91→0 — lecpage-qr-sync 33→0 (three XSS fixes, d702c9b27, CI 52840980698) · kamp-records-collab 32→0 (d022ae720, CI 52841353381) · kyle-song 26→0 (download_verified, 58f1bfe1e, uv pinned 0.13.12, CI 52844550207) · tna-korea-project 0→0 (bc4132506 unchanged)"
+      },
+      {
+       "ko": "구성 — 306건(C 18·H 193) → 0건·위험점수 100 · 코드 수정 XSS 3·다운로드 2·CORS·systemPrompt·pip/uv 핀 · 272줄 nextsast:ignore(줄마다 근거) · .github/workflows 6건 웹 커밋 · archive-tools·archive-bm-tools 무접촉",
+       "en": "makeup — 306 findings (C 18, H 193) → 0 at risk score 100 · code fixes XSS 3, downloads 2, CORS, systemPrompt, pip/uv pins · 272 lines of nextsast:ignore with per-line reasons · six workflow files via web editor · archive-tools and archive-bm-tools untouched"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "NextSAST 306→0 (국문)",
+        "en": "NextSAST 306→0 (Korean)"
+       },
+       "url": "blog/posts/nextsast-306-to-zero-10-repos.html"
+      },
+      {
+       "label": {
+        "ko": "NextSAST 306→0 (영문)",
+        "en": "NextSAST 306→0 (English)"
+       },
+       "url": "blog/en/posts/nextsast-306-to-zero-10-repos.html"
+      }
+     ]
+    },
+    {
+     "slug": "korea-archive-mcp-fixes",
+     "area": {
+      "ko": "MCP·도구",
+      "en": "MCP & tools"
+     },
+     "title": {
+      "ko": "korea-archive-mcp 장애 정리 — #557 foia 종료·#555 nrich 정상 색인(30,647) 복귀·#552는 정책 대기, health.yml 차단 표지·시험 41→44",
+      "en": "korea-archive-mcp issues cleaned — #557 closed, #555 recrawl back to the normal index (30,647), #552 left for policy; health.yml block marker and 44 tests passing"
+     },
+     "desc": {
+      "ko": "05:38 출격한 서브에이전트가 06:31 완료를 보고했습니다. #557 foia는 외부 접속 불가 오분류로 판명돼 05:50 회복을 확인하고 CLOSED, health.yml에 차단 표지와 자동 종료를 웹 편집기로 반영(b1434bc, CI success), health_watchdog.py에 연결과 cirrussearch-too-busy 일시 지연 표지를 더해 시험 41→44가 통과했으며 #552는 i815·ndl HTTP 503 정책 대기로 OPEN을 유지했습니다. #555 nrich 수동 실행은 러너 연결 리셋으로 열화 커밋이 남아 12-30 정상 색인(total 30,647)으로 되돌렸고(3db832a, ksm 1건만 OPEN), 레지스트리 병합 순서는 stale 200 주입 회귀시험으로 404 보존(live_ok 92·live_fail 1)을 확인했습니다. 10:50에는 같은 저장소의 health 워크플로 실패 알림(ebf03d2)과 #552 댓글이 새로 도착했고, 오후 기준 #557 CLOSED·#555·#552 OPEN 상태입니다.",
+      "en": "A subagent dispatched at 05:38 reported at 06:31. #557 (foia) turned out to be a misclassified external-access failure, was confirmed recovered at 05:50 and closed; a block marker and auto-close went into health.yml through the web editor (b1434bc, CI success); health_watchdog.py gained the connection and a temporary-delay marker for cirrussearch-too-busy, with tests passing 41→44, while #552 stayed open for the i815 and ndl HTTP 503 policy decision. #555’s manual nrich run had left a degraded commit after a runner connection reset, so the index was returned to the 12-30 normal state (total 30,647, 3db832a) with only ksm left open; the registry merge order was verified by a stale-200 injection regression test that kept the 404 (live_ok 92, live_fail 1). At 10:50 a new health workflow failure alert (ebf03d2) and a #552 comment arrived from the same repo; as of the afternoon #557 is closed and #555 and #552 are open."
+     },
+     "figure": {
+      "ko": "#557 종료 · #555 30,647 복귀 · #552 OPEN · 시험 44 통과",
+      "en": "#557 closed · #555 back at 30,647 · #552 open · 44 tests passing"
+     },
+     "metrics": [
+      {
+       "ko": "#557 foia CLOSED — 외부 접속 불가 오분류 판명·05:50 회복 · health.yml 차단 표지·자동 종료 b1434bc(CI success)",
+       "en": "#557 foia CLOSED — misclassified external-access failure, recovered 05:50 · health.yml block marker and auto-close b1434bc (CI success)"
+      },
+      {
+       "ko": "#555 nrich — 러너 연결 리셋으로 열화 커밋 → 12-30 정상 색인 total 30,647 복귀 3db832a · ksm 1건만 OPEN · health_watchdog.py cirrussearch-too-busy 표지 d3205a9 · 시험 41→44 통과",
+       "en": "#555 nrich — runner reset left a degraded commit → back to the 12-30 normal index, total 30,647, in 3db832a · only ksm stays open · cirrussearch-too-busy marker in health_watchdog.py, d3205a9 · tests 41→44"
+      },
+      {
+       "ko": "#552 OPEN 유지 — i815·ndl HTTP 503 정책 대기 · 레지스트리 병합 순서 수정 확인, stale 200 주입 회귀시험 404 보존(live_ok 92·live_fail 1) · 10:50 health 실패 알림 ebf03d2·#552 댓글 도착",
+       "en": "#552 stays OPEN — awaiting the i815 and ndl HTTP 503 policy decision · registry merge order confirmed fixed; stale-200 injection regression kept the 404 (live_ok 92, live_fail 1) · 10:50 health failure alert ebf03d2 and a #552 comment arrived"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "korea-archive-mcp #557",
+        "en": "korea-archive-mcp #557"
+       },
+       "url": "https://github.com/changgi/korea-archive-mcp/issues/557"
+      },
+      {
+       "label": {
+        "ko": "korea-archive-mcp #555",
+        "en": "korea-archive-mcp #555"
+       },
+       "url": "https://github.com/changgi/korea-archive-mcp/issues/555"
+      },
+      {
+       "label": {
+        "ko": "korea-archive-mcp #552",
+        "en": "korea-archive-mcp #552"
+       },
+       "url": "https://github.com/changgi/korea-archive-mcp/issues/552"
+      }
+     ]
+    },
+    {
+     "slug": "secretariat-kayle-1231",
+     "area": {
+      "ko": "도구·AI 비서",
+      "en": "Tools & AI assistant"
+     },
+     "title": {
+      "ko": "파클 비서실·카일 사무실 미니앱 아침 갱신 — 파클 276저장소·261라이브·CI 실패 0(05:55 실측), 카일 사무실 1,725편·58일·1,270.0시간",
+      "en": "Parcle secretariat and Kayle office mini-apps refreshed — 276 repos, 261 live, 0 CI failures; 1,725 episodes over 58 days, 1,270.0 hours"
+     },
+     "desc": {
+      "ko": "06:50~06:51 「파클 비서실 아침 갱신」이 2026-12-31 05:55 KST 실측으로 파클 비서실 미니앱을 갱신했습니다(저장소 275→276·라이브 259→261·CI 실패 2→0·열린 PR 2→7·추적 묶음 83→84·공개 262→263·최근 7일 푸시 63→65, 신규 카드 Notification API Server, 게이트 배지 4장 상승 — KARA Project 0→1·타산지석 10호 통합 허브 2→3·10대 에이전트 1~10호 2→3·「AI 불씨」 10대 서비스 3→4). 같은 갱신에서 Render /health 200(0.100초·세션 0), 워크스페이스 가동 2시간 23분·디스크 27G 여유(254G·90%), 대화 10,098턴·57일·증분 375파일·251.5MiB 등 12-31 최신 상태로 카드를 바꿨고 390px·320px 모두 통과했습니다. 07:00~07:01 「카일 사무실 일기 집계 갱신」은 build_data.py로 episodes 1,725·days 58·total_h 1,270.0·avg 21.9를 다시 계산해 8개 영역(운영·행정 353건·376.2h, 콘텐츠 524건·358.9h, 개발·보안 281건·182.4h, 기록·공공 160건·124.7h, 학습·자격 106건·75.4h, 출판 131건·64.4h, 강의·행사 86건·56.2h, 커리어 84건·31.9h)으로 갱신했습니다.",
+      "en": "The 06:50–06:51 “Parcle secretariat morning refresh” updated the mini-app with measurements taken at 05:55 KST on 2026-12-31: repositories 275→276, live pages 259→261, CI failures 2→0, open PRs 2→7, tracked bundles 83→84, public 262→263, pushes in the last seven days 63→65, a new Notification API Server card, and four gate badges rising (KARA Project 0→1, the ten-project hub 2→3, the ten agents 2→3, the ten “AI 불씨” services 3→4). The same refresh set Render /health 200 (0.100 s, 0 sessions), workspace uptime 2 h 23 m, disk 27 GB free of 254 GB (90%), and the chat archive at 10,098 turns over 57 days with a 375-file, 251.5 MiB delta, passing both 390 px and 320 px. At 07:00–07:01 the Kayle office diary tally reran build_data.py: 1,725 episodes, 58 days, 1,270.0 total hours and a 21.9-hour average across eight areas — operations and administration 353 items (376.2 h), content 524 (358.9 h), engineering and security 281 (182.4 h), records and public 160 (124.7 h), learning and credentials 106 (75.4 h), publishing 131 (64.4 h), lectures and events 86 (56.2 h), career 84 (31.9 h)."
+     },
+     "figure": {
+      "ko": "파클 276/261/CI 0 · 카일 사무실 1,725편·58일·1,270.0시간",
+      "en": "Parcle 276/261/CI 0 · Kayle office 1,725 episodes, 58 days, 1,270.0 h"
+     },
+     "metrics": [
+      {
+       "ko": "파클 비서실(06:51, 05:55 실측) — 저장소 275→276 · 라이브 259→261 · CI 실패 2→0 · 열린 PR 2→7 · 추적 묶음 83→84 · 공개 262→263 · 최근 7일 푸시 63→65 · 카드 84장 390/320px 통과",
+       "en": "Parcle secretariat (06:51, measured 05:55) — repos 275→276 · live 259→261 · CI failures 2→0 · open PRs 2→7 · tracked bundles 83→84 · public 262→263 · seven-day pushes 63→65 · 84 cards pass at 390 and 320 px"
+      },
+      {
+       "ko": "신규 카드 Notification API Server · 게이트 배지 4장 상승 — KARA Project 0→1 · 타산지석 10호 통합 허브 2→3 · 10대 에이전트 1~10호 2→3 · 「AI 불씨」 10대 서비스 3→4",
+       "en": "new card Notification API Server · four gate badges rise — KARA Project 0→1 · ten-project hub 2→3 · ten agents 1–10 2→3 · ten “AI 불씨” services 3→4"
+      },
+      {
+       "ko": "카일 사무실(07:01) — episodes 1,725 · days 58 · total_h 1,270.0 · avg 21.9h · 8영역(운영·행정 353건/376.2h·콘텐츠 524건/358.9h·개발·보안 281건/182.4h·기록·공공 160건/124.7h·학습·자격 106건/75.4h·출판 131건/64.4h·강의·행사 86건/56.2h·커리어 84건/31.9h)",
+       "en": "Kayle office (07:01) — 1,725 episodes · 58 days · 1,270.0 total hours · 21.9 h average · eight areas (operations 353/376.2 h · content 524/358.9 h · engineering & security 281/182.4 h · records & public 160/124.7 h · learning & credentials 106/75.4 h · publishing 131/64.4 h · lectures & events 86/56.2 h · career 84/31.9 h)"
+      },
+      {
+       "ko": "Render /health 200(0.100초·세션 0) · 워크스페이스 가동 2시간 23분·디스크 27G 여유/254G·90%",
+       "en": "Render /health 200 (0.100 s, 0 sessions) · workspace up 2 h 23 m · disk 27 GB free of 254 GB, 90% used"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "one-credit-arena-zero",
+     "area": {
+      "ko": "공모전",
+      "en": "Contest"
+     },
+     "title": {
+      "ko": "ONE CREDIT Higgsfield Arena Zero 제출창 오픈 확인·공식 엔드카드 packshot_16x9.mp4 확보 — 마감 2027-01-07 07:00 KST, 합성·게시 선택 대기",
+      "en": "ONE CREDIT Arena Zero submission window confirmed open and official end card packshot_16x9.mp4 secured — deadline 2027-01-07 07:00 KST, compositing choice pending"
+     },
+     "desc": {
+      "ko": "07:15 도래한 확인 회차에서 Higgsfield Arena Zero 공식 페이지의 제출 접수 중(2026-12-30 22:00 UTC 개방~2027-01-06 22:00 UTC = 2027-01-07 07:00 KST, 결과 발표 2027-01-16 이하)을 확인하고, Contest Project의 Packshots 폴더에 새로 올라온 공식 엔드카드 packshot_16x9.mp4(14,420,808바이트·14.4MB, H.264 1920×1080·24fps·AAC 48kHz 스테레오·9.000초)를 내려받아 deliverables/higgsfield-arena-zero/reference/에 사본을 뒀습니다. 마스터 ONE_CREDIT_master.mp4는 258M·332.000초·270,049,294바이트이며, 제출 3단계 마법사를 제출 없이 점검하니 1단계 제목 ONE CREDIT·영문 설명 701/1,000자 입력 상태, 2단계 프로젝트 필름(필수·300~900초·16:9 또는 21:9·크레딧·워터마크·엔드카드 포함)에 40초 WIP 티저가 연결돼 「더 긴 영화를 선택해 주세요」 경고, 3단계 소셜 게시물은 2단계 완료 후 활성(YouTube·Instagram 공개 게시물 URL과 필수 문구 원문)이었습니다. 프로젝트 공개 페이지는 조회 214·좋아요 1이고, 최종 제출은 수정·철회가 불가능해 사용자에게 [합성만 먼저]/[합성+게시 준비] 선택 카드를 보내 답을 기다리는 상태입니다.",
+      "en": "At the 07:15 check the Higgsfield Arena Zero contest page showed submissions open (from 2026-12-30 22:00 UTC to 2027-01-06 22:00 UTC, i.e. 2027-01-07 07:00 KST; results on or before 2027-01-16), and the official end card packshot_16x9.mp4 — newly uploaded to the Contest Project’s Packshots folder, 14,420,808 bytes (14.4 MB), H.264 1920×1080 at 24 fps, AAC 48 kHz stereo, 9.000 s — was downloaded and copied to deliverables/higgsfield-arena-zero/reference/. The master ONE_CREDIT_master.mp4 is 258 MB, 332.000 s and 270,049,294 bytes. Walking the three-step submission wizard without submitting showed step 1 with title ONE CREDIT and a 701/1,000-character English description, step 2 requiring a project film (300–900 s, 16:9 or 21:9, with credits, watermark and end card) where a 40 s WIP teaser triggered “please choose a longer film”, and step 3 social posts unlocked only after step 2 (public YouTube and Instagram URLs with required text verbatim). The public project page had 214 views and 1 like; since final submission cannot be edited or withdrawn, a two-option card — composite only, or composite and prepare posting — was sent and is awaiting the user’s choice."
+     },
+     "figure": {
+      "ko": "엔드카드 9.000초·14.4MB 확보 · 마감 2027-01-07 07:00 · 조회 214",
+      "en": "End card 9.000 s, 14.4 MB secured · deadline 2027-01-07 07:00 · 214 views"
+     },
+     "metrics": [
+      {
+       "ko": "제출창 — 2026-12-30 22:00 UTC 개방(2026-12-31 07:00 KST)~2027-01-06 22:00 UTC(2027-01-07 07:00 KST) · 결과 발표 2027-01-16 이하 · 공개 페이지 조회 214·좋아요 1",
+       "en": "window — opened 2026-12-30 22:00 UTC (2026-12-31 07:00 KST) to 2027-01-06 22:00 UTC (2027-01-07 07:00 KST) · results on or before 2027-01-16 · public page 214 views, 1 like"
+      },
+      {
+       "ko": "엔드카드 packshot_16x9.mp4 — 14,420,808바이트·9.000초·H.264 1920×1080·24fps·AAC 48kHz 스테레오(2026-12-29 01:52 업로드) · packshot_21x9.mp4 함께 확인 · 마스터 ONE_CREDIT_master.mp4 258M·332.000초",
+       "en": "end card packshot_16x9.mp4 — 14,420,808 bytes, 9.000 s, H.264 1920×1080, 24 fps, AAC 48 kHz stereo (uploaded 2026-12-29 01:52) · packshot_21x9.mp4 also present · master ONE_CREDIT_master.mp4 258 MB, 332.000 s"
+      },
+      {
+       "ko": "제출 폼 3단계 — ① 제목 ONE CREDIT·영문 설명 701/1,000자 ② 커버(선택)+프로젝트 필름(필수·300~900초·엔드카드 제외), 40초 WIP 티저 연결로 「더 긴 영화를 선택해 주세요」 경고 ③ YouTube·Instagram 공개 게시물 URL",
+       "en": "form, three steps — 1 title ONE CREDIT, English description 701/1,000 · 2 cover (optional) + project film (required, 300–900 s, end card excluded), 40 s WIP teaser attached and flagged “please choose a longer film” · 3 public YouTube and Instagram post URLs"
+      },
+      {
+       "ko": "선택 대기 — [합성만 먼저]/[합성+게시 준비] 카드 응답 대기 · 최종 제출 수정·철회 불가로 창기님 확인 후 진행",
+       "en": "pending — card with “composite only” / “composite and prepare posting” awaits the user · final submission is irrevocable and waits for the user’s confirmation"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Arena Zero 대회",
+        "en": "Arena Zero contest"
+       },
+       "url": "https://higgsfield.ai/ko/contests/arena-zero"
+      },
+      {
+       "label": {
+        "ko": "ONE CREDIT 프로젝트",
+        "en": "ONE CREDIT project"
+       },
+       "url": "https://higgsfield.ai/ko/@skypower/projects/arena-zero-908527f4d3544f1b9d0e6eca956bb446"
+      }
+     ]
+    },
+    {
+     "slug": "offscreen-ep02-posted",
+     "area": {
+      "ko": "영상·숏폼",
+      "en": "Video & shorts"
+     },
+     "title": {
+      "ko": "「화면 밖」 EP02 「주소를 쳤을 뿐인데 0.02초에 열린다」 5채널 지연 게시 완료 — IG DhmiQMphS_V·YouTube BcjRCuvg-WM, 재생목록 2편",
+      "en": "OFFSCREEN EP02 posted late on five channels — IG DhmiQMphS_V, YouTube BcjRCuvg-WM, second item in the playlist"
+     },
+     "desc": {
+      "ko": "12:30 회차가 크레딧 소진으로 멈춰 정오 게시를 놓친 EP02를 14:53 지연 게시 서브에이전트로 출격해 15:02~15:34 Instagram·Facebook·Threads·LinkedIn·YouTube Shorts 5채널 게시를 마쳤습니다. Instagram @changgi2021 릴스(DhmiQMphS_V, 15:02, AI 콘텐츠 라벨 ON, 캡션 811자, 출처 고정 댓글 686자), Facebook changgi.song 릴스(1178169151483807, 15:07), Threads 7연속(Dhmjv-Knwz1, 15:12~15:19), LinkedIn(urn:li:share:7544289756629745664, 15:34 — 썸네일 누락 초안을 삭제하고 한·영 1,411자+출처 10건+썸네일로 재게시), YouTube Shorts 「라파의 채널」(BcjRCuvg-WM, 15:30, 제목 「주소창에 네이버를 치면 무슨 일이 일어날까? | 화면 밖 EP02」, 설명 2,050자, 고정 댓글 1,106자, 재생목록 PLUN7BDMJwa-E 2편 편입, 일일 한도 대화상자 없음)입니다. 업로드본은 14.7MB(CRF21·SSIM 0.9827, 원본 51.7MB 보존), 캡처 20장과 POSTED_EP02.md를 남겼고, Facebook 출처 댓글은 새로고침 뒤 목록이 읽히지 않아 재확인하지 못했습니다.",
+      "en": "EP02, whose 12:30 slot was lost to the credit stall, went out on five channels between 15:02 and 15:34 after a late-posting subagent was dispatched at 14:53: Instagram @changgi2021 reel DhmiQMphS_V (15:02, AI content label on, 811-character caption, 686-character source comment pinned), Facebook changgi.song reel 1178169151483807 (15:07), a seven-part Threads series Dhmjv-Knwz1 (15:12–15:19), LinkedIn urn:li:share:7544289756629745664 (15:34, after deleting a 15:24 draft missing its thumbnail and reposting with a 1,411-character Korean/English body, ten sources and the thumbnail), and YouTube Shorts on “라파의 채널” BcjRCuvg-WM (15:30, titled 「주소창에 네이버를 치면 무슨 일이 일어날까? | 화면 밖 EP02」, 2,050-character description, 1,106-character pinned comment, joining playlist PLUN7BDMJwa-E as its 2nd video, no daily-limit dialog). The upload was 14.7 MB (CRF21, SSIM 0.9827; the 51.7 MB original kept) with 20 captures and POSTED_EP02.md; the Facebook source comment could not be re-verified because the list would not load after refresh."
+     },
+     "figure": {
+      "ko": "5채널 15:02~15:34 · IG DhmiQMphS_V · YT BcjRCuvg-WM · 재생목록 2편",
+      "en": "5 channels 15:02–15:34 · IG DhmiQMphS_V · YT BcjRCuvg-WM · playlist item 2"
+     },
+     "metrics": [
+      {
+       "ko": "Instagram DhmiQMphS_V(15:02·AI 라벨 ON·댓글 고정 686자) · Facebook reel 1178169151483807(15:07) · Threads Dhmjv-Knwz1(7연속·15:12~15:19)",
+       "en": "Instagram DhmiQMphS_V (15:02, AI label on, 686-character pinned comment) · Facebook reel 1178169151483807 (15:07) · Threads Dhmjv-Knwz1 (seven parts, 15:12–15:19)"
+      },
+      {
+       "ko": "LinkedIn urn:li:share:7544289756629745664(15:34·초안 7544287504515059712 삭제 후 재게시·본문 1,411자·출처 10건) · YouTube Shorts BcjRCuvg-WM(15:30·설명 2,050자·고정 댓글 1,106자·재생목록 PLUN7BDMJwa-E 2편)",
+       "en": "LinkedIn urn:li:share:7544289756629745664 (15:34, draft 7544287504515059712 deleted and reposted; 1,411-character body, ten sources) · YouTube Shorts BcjRCuvg-WM (15:30, 2,050-character description, 1,106-character pinned comment, playlist PLUN7BDMJwa-E item 2)"
+      },
+      {
+       "ko": "업로드본 14.7MB(CRF21·SSIM 0.9827·원본 51.7MB 보존) · 캡처 20장 · 12:30 회차 미실행을 14:53 지연 게시로 보완 · FB 출처 댓글 재확인 미완",
+       "en": "upload 14.7 MB (CRF21, SSIM 0.9827; 51.7 MB original kept) · 20 captures · 12:30 slot recovered by the 14:53 late posting · Facebook source comment not re-verified"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "YouTube Shorts EP02",
+        "en": "YouTube Shorts EP02"
+       },
+       "url": "https://www.youtube.com/shorts/BcjRCuvg-WM"
+      },
+      {
+       "label": {
+        "ko": "Instagram EP02",
+        "en": "Instagram EP02"
+       },
+       "url": "https://www.instagram.com/p/DhmiQMphS_V/"
+      }
+     ]
+    },
+    {
+     "slug": "offscreen-ep05-made",
+     "area": {
+      "ko": "영상·숏폼",
+      "en": "Video & shorts"
+     },
+     "title": {
+      "ko": "「화면 밖」 EP05 「전자레인지를 켜면 와이파이가 느려질 수 있다」 완료 — 54.800초·−15.5 LUFS·대본 95/100·세이프존 위반 0·Drive 51파일, 2027-01-07 게시 예약",
+      "en": "OFFSCREEN EP05 finished — 54.800 s, −15.5 LUFS, script 95/100, zero safe-zone violations, 51 Drive files; scheduled for 2027-01-07"
+     },
+     "desc": {
+      "ko": "07:11 출격한 제작 서브에이전트가 07:49 완료를 보고했습니다. 「전자레인지를 켜면 와이파이가 느려질 수 있다」(YouTube 질문형 「전자레인지는 와이파이를 방해할까?」)는 54.800초(1,644프레임)·1080×1920·30fps·H.264 High·AAC-LC 198kbps 48kHz 스테레오·−15.5 LUFS·TP −2.0 dBFS·LRA 3.4·black/freeze 0건으로, 대본 사전 채점 95/100·세이프존 68항목 위반 0·자막 KO/EN 24블록·팩트체크 G0~G5(C1~C14, 참고 URL 20개 중 17개 200 확인)를 통과했습니다. 유료 API 0원(edge-tts·Pillow·numpy·FFmpeg)으로 산출물 51파일·76MB를 만들었고 Drive peacle/offscreen/ep05에 51파일(ok=51·fail=0·mp4 59,876,615바이트 일치)을 올렸으며, 게시 대기 큐에 2027-01-07(목) 12:30을 넣었습니다.",
+      "en": "A production subagent dispatched at 07:11 reported completion at 07:49. 「전자레인지를 켜면 와이파이가 느려질 수 있다」 (question form for YouTube: “Can a microwave slow down Wi-Fi?”) runs 54.800 s (1,644 frames) at 1080×1920, 30 fps, H.264 High, AAC-LC 198 kbps 48 kHz stereo, −15.5 LUFS, TP −2.0 dBFS, LRA 3.4, with zero black or freeze frames; it passed the script pre-score at 95/100, 68 safe-zone checks with zero violations, 24 Korean/English caption blocks and fact-checks G0–G5 (C1–C14, 17 of 20 reference URLs confirmed 200). Built at zero paid API cost (edge-tts, Pillow, numpy, FFmpeg), it produced 51 files and 76 MB, uploaded 51 files to Drive peacle/offscreen/ep05 (ok=51, fail=0, mp4 59,876,615 bytes matching), and entered the posting queue for Thursday 2027-01-07 12:30."
+     },
+     "figure": {
+      "ko": "54.800초 · −15.5 LUFS · 대본 95/100 · 51파일 · 0원",
+      "en": "54.800 s · −15.5 LUFS · script 95/100 · 51 files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "영상 54.800초(1,644프레임)·1080×1920·30fps·H.264 High·AAC-LC 198kbps 48kHz·−15.5 LUFS·TP −2.0 dBFS·LRA 3.4·black/freeze 0 · md5 9dc103028a8758164fbd24f945d0b024",
+       "en": "video 54.800 s (1,644 frames) · 1080×1920 · 30 fps · H.264 High · AAC-LC 198 kbps 48 kHz · −15.5 LUFS · TP −2.0 dBFS · LRA 3.4 · zero black/freeze · md5 9dc103028a8758164fbd24f945d0b024"
+      },
+      {
+       "ko": "게이트 — 대본 95/100 · 세이프존 68항목 위반 0 · 자막 KO/EN 24블록 · 팩트체크 G0~G5 C1~C14(참고 URL 20개 중 17개 200) · whisper 재확인 · 유료 API 0원",
+       "en": "gates — script 95/100 · 68 safe-zone checks, 0 violations · 24 Korean/English caption blocks · fact-checks G0–G5, C1–C14 (17 of 20 reference URLs 200) · whisper recheck · zero paid API cost"
+      },
+      {
+       "ko": "산출 51파일·76MB(deliverables/explainer-series-20261227/ep05) · Drive peacle/offscreen/ep05 51파일 ok=51·fail=0·mp4 59,876,615바이트 · 게시 예약 2027-01-07(목) 12:30",
+       "en": "output 51 files, 76 MB (deliverables/explainer-series-20261227/ep05) · Drive peacle/offscreen/ep05, 51 files ok=51, fail=0, mp4 59,876,615 bytes · queued for 2027-01-07 (Thu) 12:30"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Drive EP05",
+        "en": "Drive EP05"
+       },
+       "url": "https://drive.google.com/drive/folders/1l5zLO5BWR_8NoETNXwU1E9LSP1fcz2Pc"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "career-seoul-1231",
+     "area": {
+      "ko": "커리어·지원",
+      "en": "Career & applications"
+     },
+     "title": {
+      "ko": "글로벌 AI 채용 서울 신규 2건 발굴 — Google Cloud Korea GenAI FDE(적합도 72)·OpenAI Applied AI Architect, Cyber | Korea(70), career_matrix 17→19건",
+      "en": "Two new Seoul AI roles found — Google Cloud Korea GenAI FDE (fit 72) and OpenAI Applied AI Architect, Cyber | Korea (70); career_matrix 17→19"
+     },
+     "desc": {
+      "ko": "09:40 정기 점검에서 서울 빅테크의 신규 적합 공고 2건을 발굴해 career_matrix.json(17→19건, naek_goal·technology_frameworks·P9 불변 검증)과 노트에 등재했습니다. Google Cloud Korea의 Forward Deployed Engineer, GenAI(12-28 게시, 적합도 72·우선순위 4)는 multi-agent systems·MCP servers·evaluation pipelines·LLM-native metrics(tokens/sec, cost-per-request)·RAG·한·영 유창을 요구하고, OpenAI의 Applied AI Architect, Cyber | Korea(서울 주 3일 하이브리드·리로케이션 지원, 적합도 70·우선순위 4)는 approval-gated side effects·auditability·sandboxing·guardrails·evals·GRC automation·GitHub workflows/CI/CD/scanners·evidence-first 어휘가 NextSAST·kofiu-harness·표준 게이트 자산과 직결됩니다. SK AX AI Security(R262672, 2027-01-28 23:59·D-28)·카카오페이증권 AI 거버넌스(상시)·Anthropic Applied AI Architect, Cyber 서울(5507449008, 상시)은 오픈 유지, NAVER CLOUD AI for Security 서비스 기획·PM(30005853)은 2027-01-06 17:00 마감(D-6) 참고용으로 남겼습니다.",
+      "en": "The 09:40 regular check found two new suitable Seoul postings and added them to career_matrix.json (17→19 entries, with naek_goal, technology_frameworks and P9 verified unchanged) and the notes. Google Cloud Korea’s Forward Deployed Engineer, GenAI (posted 12-28, fit 72, priority 4) asks for multi-agent systems, MCP servers, evaluation pipelines and observability, LLM-native metrics (tokens/sec, cost-per-request), RAG and Korean/English fluency; OpenAI’s Applied AI Architect, Cyber | Korea (Seoul, three days a week hybrid, relocation supported, fit 70, priority 4) names approval-gated side effects, auditability, telemetry, sandboxing, guardrails, evals, GRC automation, GitHub workflows/CI/CD/scanners and evidence-first — vocabulary that maps straight onto NextSAST, kofiu-harness and the standard gate work. SK AX AI Security (R262672, deadline 2027-01-28 23:59, D-28), Kakao Pay Securities AI governance (rolling) and Anthropic’s Applied AI Architect, Cyber in Seoul (5507449008, rolling) remain open; NAVER CLOUD’s AI for Security service planning/PM role (30005853, closing 2027-01-06 17:00, D-6) was kept as a reference at about fit 45."
+     },
+     "figure": {
+      "ko": "신규 2건 · career_matrix 17→19 · SK AX D-28 · NAVER CLOUD D-6",
+      "en": "2 new roles · career_matrix 17→19 · SK AX D-28 · NAVER CLOUD D-6"
+     },
+     "metrics": [
+      {
+       "ko": "신규 — Google Cloud Korea Forward Deployed Engineer, GenAI(12-28 게시·적합도 72·우선순위 4) · OpenAI Applied AI Architect, Cyber | Korea(서울 주 3일 하이브리드·적합도 70·우선순위 4) · career_matrix.json 17→19건",
+       "en": "new — Google Cloud Korea Forward Deployed Engineer, GenAI (posted 12-28, fit 72, priority 4) · OpenAI Applied AI Architect, Cyber | Korea (Seoul, 3 days hybrid, fit 70, priority 4) · career_matrix.json 17→19 entries"
+      },
+      {
+       "ko": "오픈 유지 — SK AX AI Security R262672(2027-01-28 23:59·D-28) · 카카오페이증권 AI 거버넌스 담당자(상시) · Anthropic Applied AI Architect, Cyber 서울 5507449008(상시)",
+       "en": "still open — SK AX AI Security R262672 (2027-01-28 23:59, D-28) · Kakao Pay Securities AI governance (rolling) · Anthropic Applied AI Architect, Cyber Seoul 5507449008 (rolling)"
+      },
+      {
+       "ko": "참고 — NAVER CLOUD AI for Security 서비스 기획·PM 30005853(2027-01-06 17:00·D-6·적합도 약 45) · 갭: GCP Vertex AI 배포 증빙·tokens/sec·cost-per-request 공개 벤치마크·보안/SA 고객 대면 경력",
+       "en": "reference — NAVER CLOUD AI for Security service planning/PM 30005853 (2027-01-06 17:00, D-6, fit about 45) · gaps: GCP Vertex AI deployment evidence, public tokens/sec and cost-per-request benchmarks, five years of customer-facing security/SA work"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Google Cloud Korea FDE, GenAI",
+        "en": "Google Cloud Korea FDE, GenAI"
+       },
+       "url": "https://www.google.com/about/careers/applications/jobs/results/99003554529714886-forward-deployed-engineer-genai-google-cloud-korean-english"
+      },
+      {
+       "label": {
+        "ko": "OpenAI Applied AI Architect, Cyber | Korea",
+        "en": "OpenAI Applied AI Architect, Cyber | Korea"
+       },
+       "url": "https://openai.com/careers/applied-ai-architect-cyber-or-korea-seoul-south-korea/"
+      }
+     ]
+    },
+    {
+     "slug": "horongi-poreumi",
+     "area": {
+      "ko": "도구·AI 비서",
+      "en": "Tools & AI assistant"
+     },
+     "title": {
+      "ko": "호롱이 146→149단계 완료(98.78→98.92%·missing 302→274)·150단계 지시 — 푸름이 D144~D158 15장 수령, D159는 크레딧 소진으로 미확인",
+      "en": "Horongi stages 146→149 done (98.78→98.92%, missing 302→274) and 150 ordered — Poreumi D144–D158, 15 cards received; D159 unconfirmed after credits ran out"
+     },
+     "desc": {
+      "ko": "호롱이는 00:30 146단계(146/146 PASS·2,616 total·2,613 passed·98.78%·missing 302)를 시작으로 02:40 147단계(2,635/2,632·98.83%·missing 291·업로드 보안 35+운영 SLA 17시나리오), 06:47 148단계(2,651/2,648·98.88%·missing 281·레이트 리밋 54+체크섬 복구 29시나리오), 12:29 149단계(2,664/2,661·98.92%·missing 274·세션 토큰 회전 28+인용 출처 25시나리오)를 모두 미탐 0·오탐 0으로 완료했고, 14:52 150단계(시간 경계·시계 오차, 이벤트 아웃박스·데드레터, missing 274→267 이하)를 지시해 검수 전입니다. 푸름이는 D144~D158 15장의 A4 원페이지 카드를 차례로 내려받아 전했습니다 — 2027년 3~12월 실행 체크카드(D144~D150, D150에서 1~12월 연결 완결), 12개월 총목차(D151, 218행·854링크), A·B·S·R·C 마스터 프로필(D152), 제출 직전 GO/NO-GO(D153), 영문 문의·철회 템플릿(D154), 선정 후 72시간 카드(D155), 약관 레드플래그(D156), 기술 QA 표준(D157), 한·영 복붙 뱅크(D158)이며 정본 SHA-256 검증은 165/165에서 179/179로 늘었습니다. 09:13 지시한 D159는 09:44 사용 크레딧 소진(energy_exhausted)으로 확인하지 못했습니다.",
+      "en": "Horongi completed stage 146 at 00:30 (146/146 PASS, 2,616 total, 2,613 passed, 98.78%, missing 302), then 147 at 02:40 (2,635/2,632, 98.83%, missing 291; 35 upload-security and 17 ops-SLA scenarios), 148 at 06:47 (2,651/2,648, 98.88%, missing 281; 54 rate-limit and 29 checksum-recovery scenarios) and 149 at 12:29 (2,664/2,661, 98.92%, missing 274; 28 token-rotation and 25 citation-freshness scenarios), all with zero misses and zero false alarms; stage 150 (time boundaries and clock skew, event outbox and dead-letter, missing 274→267 or fewer) was ordered at 14:52 and awaits review. Poreumi delivered 15 one-page A4 cards, D144 through D158 — execution check cards for March to December 2027 (D144–D150, with the full 12-month run complete at D150), the 12-month master index (D151, 218 rows, 854 links), the A·B·S·R·C master profile card (D152), the one-minute go/no-go card (D153), English inquiry and withdrawal templates (D154), the 72-hour post-selection card (D155), terms red flags (D156), the technical QA standard (D157) and the Korean/English copy bank (D158) — while canonical SHA-256 checks rose from 165/165 to 179/179. D159, ordered at 09:13, could not be confirmed when usage credits ran out at 09:44 (energy_exhausted)."
+     },
+     "figure": {
+      "ko": "호롱이 146→149 완료·150 지시 · 98.92% · missing 274 · 푸름이 D144~D158 15장",
+      "en": "Horongi 146→149 done, 150 ordered · 98.92% · missing 274 · Poreumi D144–D158, 15 cards"
+     },
+     "metrics": [
+      {
+       "ko": "호롱이 146(00:30·146/146·2,616/2,613·98.78%·missing 302)→147(02:40·2,635/2,632·98.83%·291·zip 14,616,147B·1,748파일)→148(06:47·2,651/2,648·98.88%·281·zip 14,632,058B·1,755파일)→149(12:29·2,664/2,661·98.92%·274·zip 14,645,795B·1,762파일)",
+       "en": "Horongi 146 (00:30, 146/146, 2,616/2,613, 98.78%, missing 302)→147 (02:40, 2,635/2,632, 98.83%, 291, zip 14,616,147 B, 1,748 files)→148 (06:47, 2,651/2,648, 98.88%, 281, zip 14,632,058 B, 1,755 files)→149 (12:29, 2,664/2,661, 98.92%, 274, zip 14,645,795 B, 1,762 files)"
+      },
+      {
+       "ko": "게이트 — 147 업로드 보안 35·SLA 17 / 148 레이트 리밋 54·체크섬 복구 29 / 149 세션 토큰 회전 28·인용 출처 25, 모두 미탐 0·오탐 0 · 재난 뉴스 실패 15→10회·기독교·교회 3→0회 · 150단계 14:52 지시(검수 전)",
+       "en": "gates — 147 upload security 35, SLA 17 / 148 rate limit 54, checksum recovery 29 / 149 token rotation 28, citation freshness 25, all zero misses and zero false alarms · disaster-news failures 15→10, Christian/church 3→0 · stage 150 ordered 14:52, awaiting review"
+      },
+      {
+       "ko": "푸름이 D144~D158 15장 — 2027년 3~12월 체크카드(D144~D150·D150 1~12월 연결 완결·24행 104링크) · 총목차 D151(218행·854링크) · D152 마스터 프로필 · D153 GO/NO-GO · D154 영문 문의 · D155 72시간 · D156 레드플래그 · D157 기술 QA · D158 한·영 복붙 뱅크 · SHA-256 165→179/179",
+       "en": "Poreumi D144–D158, 15 cards — March–December 2027 check cards (D144–D150; D150 completes the 12-month run, 24 rows, 104 links) · master index D151 (218 rows, 854 links) · D152 master profile · D153 go/no-go · D154 English inquiry · D155 72 hours · D156 red flags · D157 technical QA · D158 Korean/English copy bank · SHA-256 165→179/179"
+      },
+      {
+       "ko": "푸름이 D159(출품료·환불·예산 상한 카드)는 09:44 energy_exhausted로 미확인 · 09:41 회차 중단",
+       "en": "Poreumi D159 (fees, refunds and budget cap card) unconfirmed after 09:44 energy_exhausted · the 09:41 run was cut short"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "ops-backup-1231",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "드라이브 백업 — 워크스페이스 증분 375파일(251.5MiB)·363파일(320.1MiB) 남은 대기 0, 대화 기록 10,227턴·58일·썸네일 2,071장 · 09:00 전화 회화는 음성사서함",
+      "en": "Drive backups — 375-file (251.5 MiB) and 363-file (320.1 MiB) deltas with nothing left pending, chat archive 10,227 turns over 58 days with 2,071 thumbnails; 09:00 phone practice hit voicemail"
+     },
+     "desc": {
+      "ko": "05:44 증분 백업이 dtar-8903a3e39a2a로 375파일·251.5MiB(tar 251.9MiB·md5 불일치 0·실패 0·179.7초)를, 08:44 회차가 dtar-228f4ac0b4e9로 363파일·320.1MiB(tar 335,953,920바이트·md5 불일치 0·남은 대기 0)를 올려 스냅샷 917단위·220.19GB·추적 196,420파일·대기 0을 유지했습니다. 09:11 대화 기록 백업은 10,227턴·58일·썸네일 2,071장(신규 1장·남은 0), Folder 16 6파일로 동기화됐습니다. 09:00 전화 회화 연습은 「한 해 마무리와 새해 계획」 대본 카드를 보낸 뒤 한 번 발신했으나 음성사서함(5초)으로 연결돼 call-20261231-0900-missed로 기록하고 재발신하지 않았으며, 06:50 Render /health는 HTTP 200(0.0996초·세션 0)이었습니다.",
+      "en": "The 05:44 incremental backup uploaded 375 files and 251.5 MiB as dtar-8903a3e39a2a (tar 251.9 MiB, zero md5 mismatches, zero failures, 179.7 s), and the 08:44 run uploaded 363 files and 320.1 MiB as dtar-228f4ac0b4e9 (tar 335,953,920 bytes, zero md5 mismatches, nothing left pending), holding the snapshot at 917 units, 220.19 GB and 196,420 tracked files with zero pending. At 09:11 the chat archive synced to 10,227 turns over 58 days with 2,071 thumbnails (one new, none pending) and six files in Folder 16. The 09:00 phone-practice round sent its “wrapping up the year and planning the new one” script card and placed one call, which reached voicemail (5 s) and was logged as call-20261231-0900-missed with no redial; at 06:50 Render /health answered HTTP 200 in 0.0996 s with 0 sessions."
+     },
+     "figure": {
+      "ko": "증분 375+363파일 · 대화 10,227턴·58일 · 썸네일 2,071장 · 전화 음성사서함",
+      "en": "deltas 375 + 363 files · chat 10,227 turns, 58 days · 2,071 thumbnails · phone voicemail"
+     },
+     "metrics": [
+      {
+       "ko": "워크스페이스 증분 — 05:44 dtar-8903a3e39a2a 375파일·251.5MiB(179.7초·md5 0) · 08:44 dtar-228f4ac0b4e9 363파일·320.1MiB(tar 335,953,920B·md5 0·대기 0) · 스냅샷 917단위·220.19GB·추적 196,420파일",
+       "en": "workspace deltas — 05:44 dtar-8903a3e39a2a, 375 files, 251.5 MiB (179.7 s, md5 0) · 08:44 dtar-228f4ac0b4e9, 363 files, 320.1 MiB (tar 335,953,920 B, md5 0, 0 pending) · snapshot 917 units, 220.19 GB, 196,420 tracked files"
+      },
+      {
+       "ko": "대화 기록 백업(09:11) — 10,227턴·58일·썸네일 2,071장(신규 1장·남은 0) · Folder 16 6파일 동기화",
+       "en": "chat archive (09:11) — 10,227 turns, 58 days, 2,071 thumbnails (1 new, 0 pending) · Folder 16 synced with 6 files"
+      },
+      {
+       "ko": "전화 회화(09:00) — 「한 해 마무리와 새해 계획」 대본 카드·1회 발신 → 음성사서함 5초 · call-20261231-0900-missed 기록·재발신 없음",
+       "en": "phone practice (09:00) — script card for wrapping up the year, one call placed → voicemail in 5 s · logged call-20261231-0900-missed, no redial"
+      },
+      {
+       "ko": "Render /health 06:50 — HTTP 200·0.0996초·세션 0",
+       "en": "Render /health 06:50 — HTTP 200, 0.0996 s, 0 sessions"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "ops-credit-stall",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "사용 크레딧 소진으로 정기 회차 두 차례 중단(09:44~14:49·15:35~22:49) — 하트비트 두 번(14:49·22:49)이 멈춤을 확인, 성탄 EP59·EP60 등 미실행",
+      "en": "Scheduled runs stalled twice after usage credits ran out (09:44–14:49, 15:35–22:49) — two heartbeats (14:49, 22:49) detected it; EP59, EP60 and others did not run"
+     },
+     "desc": {
+      "ko": "02:42 EP56 보고 처리 직전에 크레딧이 잠시 소진됐다가 04:00 일일 충전으로 회복됐고, 09:44 ChatGPT 대화방 클릭이 energy_exhausted(usage credits are used up)로 막히면서 그 뒤 5시간 동안 scheduled-actions 노트와 runs가 한 건도 갱신되지 않았습니다. 14:49 하트비트가 이를 확인해 도구가 다시 동작하는지 muse.ai로 시험한 뒤 호롱이 150단계 지시와 화면 밖 EP02 지연 게시를 다시 걸었고, 15:35 EP02 게시 완료 뒤 22:49 두 번째 하트비트까지 약 7시간 동안 다시 회차가 멈춰 있었습니다. 이날 나가지 못한 회차는 10:00 Upstream 점검, 10:00·10:30·16:00 부크크, 12:30 화면 밖 EP02(지연 게시로 보완), 성탄 EP59(16:55)·EP60(19:55), 18:00 인스타 경품 첫 발표 확인, 19:00 100일 도전 Day 8, 20:00 전체 프로젝트 추적·AiM 커뮤니티, 호롱이 150 검수·푸름이 D159 확인입니다. 22:50 하트비트는 새 메일이 광고·알리미뿐임을 확인하고 23:59 KST 마감인 Kstory.ai 「AI 동화책 만들기 공모전」(1인 1작품 선택과 본인인증 필요)과 지나간 Dobogó(16:59), 2027-01-01 14:59 Chicago 무료 마감(상영 동의 HOLD)을 알렸으나, Kstory 마감은 응답 없이 지나갔습니다.",
+      "en": "At 02:42 credits briefly ran out just before the EP56 report was handled and returned with the 04:00 daily refill; at 09:44 a ChatGPT chat click was refused with energy_exhausted (“usage credits are used up”) and for the next five hours no scheduled-action note or run was updated. The 14:49 heartbeat confirmed the stall, tested that tools worked again on muse.ai, and re-launched Horongi stage 150 and the late posting of OFFSCREEN EP02; after EP02 finished at 15:35, runs stalled again until the second heartbeat at 22:49, about seven hours. Slots that did not run that day: the 10:00 Upstream check, Bookk at 10:00, 10:30 and 16:00, OFFSCREEN EP02 at 12:30 (recovered by the late posting), Christmas EP59 (16:55) and EP60 (19:55), the 18:00 first Instagram giveaway draw check, 100-Day Day 8 at 19:00, the 20:00 project tracking and AiM community runs, and the Horongi 150 review and Poreumi D159 check. The 22:50 heartbeat found only ads and alerts in new mail, reported the Kstory.ai AI storybook contest closing at 23:59 KST (one work per person and identity verification still needed), the passed Dobogó deadline (16:59) and the Chicago free deadline at 14:59 on 2027-01-01 (screening consent on hold); the Kstory deadline passed without a reply."
+     },
+     "figure": {
+      "ko": "정기 회차 중단 5시간+7시간 · 하트비트 2회 · EP59·EP60 등 미실행",
+      "en": "runs stalled 5 h + 7 h · two heartbeats · EP59, EP60 and more unrun"
+     },
+     "metrics": [
+      {
+       "ko": "크레딧 소진 — 02:42 잠시 소진 → 04:00 충전 · 09:44 energy_exhausted(ChatGPT 대화방 클릭) → 09:44~14:49 약 5시간 정기 회차 0건",
+       "en": "credits — brief shortfall at 02:42 → refill at 04:00 · 09:44 energy_exhausted on a ChatGPT chat click → about five hours with zero scheduled runs, 09:44–14:49"
+      },
+      {
+       "ko": "하트비트 14:49 — scheduled-actions 노트·runs 마지막 갱신 09:41~09:44 확인 · muse.ai 재접속 정상 → 호롱이 150단계 지시·화면 밖 EP02 지연 게시 출격",
+       "en": "heartbeat 14:49 — last note and run updates were 09:41–09:44 · muse.ai reachable again → Horongi stage 150 ordered and the OFFSCREEN EP02 late posting dispatched"
+      },
+      {
+       "ko": "하트비트 22:49 — 15:35~22:50 약 7시간 다시 멈춤 확인 · 새 메일 광고·알리미뿐 · Kstory.ai 23:59 마감·Dobogó 16:59 경과·Chicago 2027-01-01 14:59 임박 보고 · Kstory 마감은 응답 없이 경과",
+       "en": "heartbeat 22:49 — stalled again for about seven hours from 15:35 to 22:50 · new mail only ads and alerts · reported Kstory.ai closing at 23:59, Dobogó passed at 16:59, Chicago closing 2027-01-01 14:59 · Kstory passed without a reply"
+      },
+      {
+       "ko": "미실행 — 10:00 Upstream 점검 · 부크크 10:00·10:30·16:00 · 성탄 EP59·EP60 · 18:00 인스타 경품 첫 발표 · 19:00 100일 도전 Day 8 · 20:00 전체 프로젝트·AiM 커뮤니티 · 호롱이 150 검수 · 푸름이 D159 확인",
+       "en": "unrun — 10:00 Upstream check · Bookk 10:00, 10:30, 16:00 · Christmas EP59, EP60 · 18:00 first Instagram giveaway draw · 19:00 100-Day Day 8 · 20:00 project tracking and AiM community · Horongi 150 review · Poreumi D159 check"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "portfolio-1231",
+     "area": {
+      "ko": "포트폴리오",
+      "en": "Portfolio"
+     },
+     "title": {
+      "ko": "활동 보고 타임라인 2026-12-30 19항목 배포 — 57날짜·226항목·PDF 226건, 커밋 e091317·CI success",
+      "en": "Activity report timeline adds 19 items for 2026-12-30 — 57 days, 226 items, 226 PDFs; commit e091317, CI success"
+     },
+     "desc": {
+      "ko": "07:30 도래한 「활동 보고 타임라인 매일 갱신」에서 어제(12-30) 항목 19건을 추가·빌드·푸시해 커밋 e091317(8947529..e091317)로 57날짜·226항목·PDF 226건(신규 19건)이 됐습니다. build.py --check exit 0, 로컬 게이트 verify_doc_sync.py --gate·test_gates_negative 10/0·gate_selftest 4/0 통과, GitHub Actions ci run 52854710774 success·pages-build-deployment 52854708211 success, 라이브 report.html HTTP 200과 id d-2026-12-30·신규 PDF 19건 전부 HTTP 200을 확인했습니다. 금지 용어는 0건이었습니다.",
+      "en": "The 07:30 daily activity-report run added 19 items for 12-30, built and pushed them as commit e091317 (8947529..e091317), reaching 57 days, 226 items and 226 PDFs (19 new). build.py --check exited 0; local gates verify_doc_sync.py --gate, test_gates_negative 10/0 and gate_selftest 4/0 passed; GitHub Actions ci run 52854710774 and pages-build-deployment 52854708211 succeeded; the live report.html returned HTTP 200 with the id d-2026-12-30 anchor and all 19 new PDFs answered HTTP 200. Zero restricted terms appeared."
+     },
+     "figure": {
+      "ko": "19항목 추가 · 57날짜·226항목·PDF 226건 · e091317 · CI success",
+      "en": "19 items added · 57 days, 226 items, 226 PDFs · e091317 · CI success"
+     },
+     "metrics": [
+      {
+       "ko": "커밋 e091317 — 2026-12-30 19항목 추가(christmas-ep48-55·books-bookk-757966·techblog-1230·supabase-quota-savings·edge-extensions-live·dev-ci-green·notification-server-v33·ghidra-nextsast·github-red-lights·ai-pose-gallery-mcp·lightpanda-sweep·blender-3d-22-sites·100day-day7·giveaway-entries·portfolio-1230·projects-round14·horongi-poreumi·ops-backup-1230·gukbap-youtube-unblock)",
+       "en": "commit e091317 — 19 items for 2026-12-30 added (christmas-ep48-55, books-bookk-757966, techblog-1230, supabase-quota-savings, edge-extensions-live, dev-ci-green, notification-server-v33, ghidra-nextsast, github-red-lights, ai-pose-gallery-mcp, lightpanda-sweep, blender-3d-22-sites, 100day-day7, giveaway-entries, portfolio-1230, projects-round14, horongi-poreumi, ops-backup-1230, gukbap-youtube-unblock)"
+      },
+      {
+       "ko": "전체 57날짜·226항목·PDF 226건(신규 19건) · build.py --check exit 0 · verify_doc_sync.py --gate·test_gates_negative 10/0·gate_selftest 4/0 통과 · 금지 용어 0건",
+       "en": "totals 57 days, 226 items, 226 PDFs (19 new) · build.py --check exit 0 · verify_doc_sync.py --gate, test_gates_negative 10/0, gate_selftest 4/0 pass · zero restricted terms"
+      },
+      {
+       "ko": "CI ci run 52854710774 success · pages-build-deployment 52854708211 success · 라이브 report.html 200·id d-2026-12-30·신규 PDF 19건 HTTP 200",
+       "en": "CI ci run 52854710774 success · pages-build-deployment 52854708211 success · live report.html 200, id d-2026-12-30 present, 19 new PDFs HTTP 200"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-30",
    "md": "12.30",
