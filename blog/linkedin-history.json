@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01T09:02:48+09:00",
+  "updated": "2027-01-02T05:32:54+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -485,6 +485,28 @@
       "posted_at": "2027-01-01T09:02:48+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544553493571780608/",
       "chars": 1928
+    },
+    {
+      "slug": "gate-61-of-62-dependabot-gitleaks",
+      "title": "The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html",
+      "file": "blog/linkedin/gate-61-of-62-dependabot-gitleaks.md",
+      "status": "posted",
+      "generated_at": "2027-01-02T05:24:03+09:00",
+      "posted_at": "2027-01-02T05:32:54+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544862975069978624/",
+      "chars": 2229
+    },
+    {
+      "slug": "supabase-period-average-trap",
+      "title": "Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html",
+      "file": "blog/linkedin/supabase-period-average-trap.md",
+      "status": "posted",
+      "generated_at": "2027-01-02T05:24:03+09:00",
+      "posted_at": "2027-01-02T05:30:19+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544862119406759936/",
+      "chars": 1897
     }
   ]
 }
