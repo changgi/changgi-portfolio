@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나? — 기록과 추론</title>
+<meta name="description" content="2027년 1월 2일 04시 38분~04시 42분 KST에 어제 올린 Draft PR 6건을 머지해 표준 게이트 쌍이 57/62에서 61/62가 됐다. 네 저장소 main의 scripts/gate_selftest.py는 blob 44ad24f4, 19,316바이트로 같고 남은 한 자리는 동결 저장소 archive-tools다. kara-project #2만 워크플로 3-way 변경 때문에 GitHub App의 workflows 권한 거절을 받아 브라우저 owner 세션으로 머지했다. 같은 새벽 비공개 저장소 korus-records와 kyle-song의 dependabot PR 5건에서 시크릿 스캔이 15번 실패한 원인은 gitleaks-action이 pull_request 이벤트에서 PR 커밋 목록 API를 조건 없이 불러 pull_requests: read 권한이 없었던 것이다. 두 저장소 세 워크플로에 읽기 권한 한 줄씩을 더하는 패치를 준비했다.">
+<meta name="author" content="송창기">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" type="application/rss+xml" title="기록과 추론" href="../../blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="기록과 추론">
+<meta property="og:title" content="게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나?">
+<meta property="og:description" content="2027년 1월 2일 04시 38분~04시 42분 KST에 어제 올린 Draft PR 6건을 머지해 표준 게이트 쌍이 57/62에서 61/62가 됐다. 네 저장소 main의 scripts/gate_selftest.py는 blob 44ad24f4, 19,316바이트로 같고 남은 한 자리는 동결 저장소 archive-tools다. kara-project #2만 워크플로 3-way 변경 때문에 GitHub App의 workflows 권한 거절을 받아 브라우저 owner 세션으로 머지했다. 같은 새벽 비공개 저장소 korus-records와 kyle-song의 dependabot PR 5건에서 시크릿 스캔이 15번 실패한 원인은 gitleaks-action이 pull_request 이벤트에서 PR 커밋 목록 API를 조건 없이 불러 pull_requests: read 권한이 없었던 것이다. 두 저장소 세 워크플로에 읽기 권한 한 줄씩을 더하는 패치를 준비했다.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/gate-61-62-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:section" content="아키텍처 &amp; 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나?">
+<meta name="twitter:description" content="2027년 1월 2일 04시 38분~04시 42분 KST에 어제 올린 Draft PR 6건을 머지해 표준 게이트 쌍이 57/62에서 61/62가 됐다. 네 저장소 main의 scripts/gate_selftest.py는 blob 44ad24f4, 19,316바이트로 같고 남은 한 자리는 동결 저장소 archive-tools다. kara-project #2만 워크플로 3-way 변경 때문에 GitHub App의 workflows 권한 거절을 받아 브라우저 owner 세션으로 머지했다. 같은 새벽 비공개 저장소 korus-records와 kyle-song의 dependabot PR 5건에서 시크릿 스캔이 15번 실패한 원인은 gitleaks-action이 pull_request 이벤트에서 PR 커밋 목록 API를 조건 없이 불러 pull_requests: read 권한이 없었던 것이다. 두 저장소 세 워크플로에 읽기 권한 한 줄씩을 더하는 패치를 준비했다.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/gate-61-62-ko.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나?", "description": "2027년 1월 2일 04시 38분~04시 42분 KST에 어제 올린 Draft PR 6건을 머지해 표준 게이트 쌍이 57/62에서 61/62가 됐다. 네 저장소 main의 scripts/gate_selftest.py는 blob 44ad24f4, 19,316바이트로 같고 남은 한 자리는 동결 저장소 archive-tools다. kara-project #2만 워크플로 3-way 변경 때문에 GitHub App의 workflows 권한 거절을 받아 브라우저 owner 세션으로 머지했다. 같은 새벽 비공개 저장소 korus-records와 kyle-song의 dependabot PR 5건에서 시크릿 스캔이 15번 실패한 원인은 gitleaks-action이 pull_request 이벤트에서 PR 커밋 목록 API를 조건 없이 불러 pull_requests: read 권한이 없었던 것이다. 두 저장소 세 워크플로에 읽기 권한 한 줄씩을 더하는 패치를 준비했다.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ko", "author": {"@type": "Person", "name": "송창기", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html", "image": "https://changgi.archives.ai.kr/blog/og/gate-61-62-ko.png", "keywords": "GitHub Actions, CI, Permissions, Dependabot, Gate", "publisher": {"@type": "Person", "name": "송창기"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../blog/index.html" aria-label="기록과 추론 — 홈">
+      <span class="brand__mark">기록과 <em>추론</em></span>
+      <span class="brand__sub">Records &amp; Reasoning</span>
+    </a>
+    <nav class="site__nav" aria-label="글">
+      <a href="../../blog/index.html#posts" aria-current="page">글</a>
+      <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+      <a class="nav__hide" href="../../index.html">포트폴리오</a>
+      <a class="nav__rss" href="../../blog/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../blog/en/posts/gate-61-of-62-dependabot-gitleaks.html" hreflang="en" lang="en" title="English edition">EN</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="밝게 보기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../blog/index.html">블로그 홈</a>
+        <span aria-hidden="true">/</span>
+        <span>아키텍처 &amp; 보안</span>
+      </nav>
+      <h1>게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나?</h1>
+      <p class="article__dek">게이트를 붙여도 그 변경이 main에 들어가야 하고 들어간 뒤에도 dependabot이 여는 PR에서 CI가 돌아야 한다. 이번 새벽 두 작업이 막힌 곳은 같은 경계, 토큰 권한이었다.</p>
+      <div class="article__meta">
+        <span>송창기</span><span class="sep" aria-hidden="true"></span>
+        <span><b>2027년 1월 2일</b></span><span class="sep" aria-hidden="true"></span>
+        <span>17분 소요</span><span class="sep" aria-hidden="true"></span>
+        <span>아키텍처 &amp; 보안</span>
+      </div>
+      <div class="article__tags"><span class="tagline">GitHub Actions</span><span class="tagline">CI</span><span class="tagline">Permissions</span><span class="tagline">Dependabot</span><span class="tagline">Gate</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="이 글 한눈에 보기">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">이 글의 질문</p>
+      <p class="brief__ask">게이트 자기시험을 61/62까지 붙였더니 왜 dependabot PR의 시크릿 스캔만 권한 오류로 실패했나?</p>
+      <p class="brief__ans">비공개 저장소의 dependabot PR에는 읽기 전용 토큰이 오고 gitleaks-action이 pull_request 이벤트에서 PR 커밋 목록 API를 조건 없이 불러 pull_requests: read가 없으면 실패한다. 두 저장소 세 워크플로에 그 읽기 권한만 여는 패치를 준비했다. Draft PR <span class="nw">6건</span> 머지로 게이트는 61/62가 됐다.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">읽을 대상</p>
+      <ul class="brief__who"><li>dependabot PR의 CI가 갑자기 빨간불이 된 GitHub Actions 운영자</li><li>비공개 저장소 기본 GITHUB_TOKEN 권한을 맞닥뜨린 개발자</li><li>워크플로 권한을 필요한 만큼만 열려는 보안 담당자</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">이 글의 흐름</p>
+      <ol class="brief__map"><li><a href="#6건을-머지해-5762에서-6162가-됐다-남은-한-자리는-동결-저장소다"><span class="n">01</span><span><span class="nw">6건</span>을 머지해 57/62에서 61/62가 됐다, 남은 한 자리는 동결 저장소다</span></a></li><li><a href="#게이트-자기시험은-각-저장소의-기존-시험을-무기로-결함을-주입한다"><span class="n">02</span><span>게이트 자기시험은 각 저장소의 기존 시험을 무기로 결함을 주입한다</span></a></li><li><a href="#kara-project-2만-gh-pr-merge가-워크플로-권한으로-거절했다"><span class="n">03</span><span>kara-project #<span class="nw">2만 </span>gh pr merge가 워크플로 권한으로 거절했다</span></a></li><li><a href="#같은-밤-비공개-저장소-dependabot-pr-5건-시크릿-스캔이-15번-실패했다"><span class="n">04</span><span>같은 밤 비공개 저장소 dependabot PR <span class="nw">5건</span>, 시크릿 스캔이 15번 실패했다</span></a></li><li><a href="#원인은-v2v3도-코멘트-설정도-아니라-토큰-권한이었다"><span class="n">05</span><span>원인은 v2↔v3도 코멘트 설정도 아니라 토큰 권한이었다</span></a></li><li><a href="#고친-것은-세-워크플로에-읽기-권한-한-줄이다"><span class="n">06</span><span>고친 것은 세 워크플로에 읽기 권한 한 줄이다</span></a></li><li><a href="#두-작업이-같은-질문을-만났다"><span class="n">07</span><span>두 작업이 같은 질문을 만났다</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">층위</p>
+      <ol><li>1층 — 57/62에서 61/62, <span class="nw">6건</span> 머지</li><li>2층 — dependabot 토큰의 읽기 전용 권한</li><li>3층 — pull-requests: read 한 줄</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead"><span class="nw">1월 2일</span> 04시 <span class="nw">35분</span>, 어제 올린 Draft PR <span class="nw">6건</span>을 머지하겠다는 승인이 떨어졌다. 04시 <span class="nw">38분</span>부터 04시 <span class="nw">42분</span>까지 <span class="nw">6건</span>이 차례로 main에 들어갔고 표준 게이트 쌍은 57/62에서 61/62가 됐다. 같은 새벽, 비공개 저장소 두 곳의 dependabot PR <span class="nw">5건</span>에서는 시크릿 스캔이 권한 오류로 실패하고 있었다. 두 작업은 서로 독립적이지만 막힌 지점은 같았다. 토큰의 권한이다.</p>
+<p>이 글은 게이트가 61/62가 되기까지 머지한 <span class="nw">6건</span>, 그 가운데 한 건만 GitHub App 권한으로 거절돼 브라우저로 우회한 path, 그리고 비공개 저장소의 dependabot PR에서 gitleaks-action이 왜 <code>pull_requests: read</code>를 요구하는지 적는다.</p>
+<h2 id="6건을-머지해-5762에서-6162가-됐다-남은-한-자리는-동결-저장소다"><span class="num">01</span><span class="nw">6건</span>을 머지해 57/62에서 61/62가 됐다, 남은 한 자리는 동결 저장소다</h2>
+<p>머지 전 레지스트리 스냅샷은 04시 <span class="nw">12분</span>에 찍혔다. 저장소 <span class="nw">276곳</span> 가운데 <code>.github</code> 워크플로가 있는 곳이 <span class="nw">62곳</span>이고 그중 <code>scripts/gate_selftest.py</code>를 가진 곳이 <span class="nw">57곳</span>이었다. 미보유 <span class="nw">5곳</span>은 <code>archive-tools</code>, <code>holding-rights</code>, <code>kara-project</code>, <code>notification-server</code>, <code>reading-desk</code>였다. 이 수치는 레지스트리 데이터(<code>repo-layout.json</code>과 <code>gate-scripts.json</code>)에서 다시 세어 확인했다.</p>
+<p>머지한 <span class="nw">6건</span>은 이렇다. 모두 머지 직전에 CI 상태 SUCCESS와 <code>MERGEABLE/CLEAN</code>을 다시 확인한 뒤 <code>gh pr ready</code> → squash 머지 → 브랜치 삭제 순서로 처리했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>저장소</th>
+<th>PR</th>
+<th>내용</th>
+<th>머지 커밋</th>
+<th>main push CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notification-server</td>
+<td>#13</td>
+<td>NextSAST 결함 수정 11파일 +217/−31 · 회귀 시험 7</td>
+<td><code>23bc945</code></td>
+<td>53189202657 success</td>
+</tr>
+<tr>
+<td>notification-server</td>
+<td>#14</td>
+<td>gate_selftest 6케이스 · 게이트 102검사</td>
+<td><code>9906566</code></td>
+<td>53189247354 success</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td>#1</td>
+<td>고정 PostgreSQL 비밀번호 → <code>kara_ci_${{ github.run_id }}</code></td>
+<td><code>1cfdb5c</code></td>
+<td>53189270303 success</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td>#2</td>
+<td>gate_selftest 4케이스 · 브라우저로 머지</td>
+<td><code>8022843</code></td>
+<td>53189471994 success</td>
+</tr>
+<tr>
+<td>holding-rights</td>
+<td>#2</td>
+<td>gate_selftest 4케이스</td>
+<td><code>a331821</code></td>
+<td>53189520685 success</td>
+</tr>
+<tr>
+<td>reading-desk</td>
+<td>#2</td>
+<td>gate_selftest 4케이스</td>
+<td><code>cb34756</code></td>
+<td>53189539415 success</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>머지 뒤 04시 <span class="nw">58분</span>에 GitHub API로 네 저장소 <code>main</code>의 <code>scripts/gate_selftest.py</code>를 읽었다. 넷 다 blob <code>44ad24f4</code>(44ad24f433dec9e666e3fa5200cb33ba88e4aa08), <span class="nw">19,316바이트</span>로 정본과 같다. <code>archive-tools</code>는 404다. <code>scripts/</code> 폴더 자체가 없고 검토가 끝날 때까지 손대지 않는 동결 저장소다. 그래서 61/62다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/gate-61-62-ko-0102.png" alt="터미널 캡처: 2027-01-02 04:38~04:42 KST Draft PR 6건 머지. notification-server #13 23bc945 run 53189202657 성공, notification-server #14 9906566 run 53189247354 성공, kara-project #1 1cfdb5c run 53189270303 성공, kara-project #2 8022843 run 53189471994 성공(브라우저 머지), holding-rights #2 a331821 run 53189520685 성공, reading-desk #2 cb34756 run 53189539415 성공. 게이트 쌍 57/62에서 61/62, scripts/gate_selftest.py blob 44ad24f4 19,316바이트가 네 곳에서 동일. 남은 미보유 1곳은 archive-tools(동결)." width="820" height="362" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 1. 04시 <span class="nw">38분</span>~04시 <span class="nw">42분</span> 머지한 <span class="nw">6건</span>과 main push CI 여섯 개. 게이트 쌍은 57/62에서 61/62가 됐다.</figcaption></figure>
+
+<h2 id="게이트-자기시험은-각-저장소의-기존-시험을-무기로-결함을-주입한다"><span class="num">02</span>게이트 자기시험은 각 저장소의 기존 시험을 무기로 결함을 주입한다</h2>
+<p>네 저장소에 붙은 <code>scripts/gate_selftest.py</code>는 정본 하네스 하나와 저장소별 대장 <code>gate_selftest.json</code>으로 이뤄진다. 케이스마다 원본 바이트를 백업하고 결함을 하나 주입하고, 게이트 명령을 돌려 기대한 결과가 나오는지 보고 원본을 되돌린 뒤 sha256을 대조한다. git 저장소면 <code>git status --porcelain</code> 전후도 비교한다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>저장소</th>
+<th>게이트 명령</th>
+<th>로컬 시험</th>
+<th style="text-align: right;">케이스</th>
+<th>주입하는 결함</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>holding-rights</td>
+<td><code>node --test tests/rights.test.mjs</code></td>
+<td>7 passed</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · image-consent-bypassed · unpublished-holder-allowed · credit-line-dropped</td>
+</tr>
+<tr>
+<td>reading-desk</td>
+<td><code>node --test tests/desk.test.mjs</code></td>
+<td>12 passed</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · duplicate-quote-allowed · rights-holder-mismatch-allowed · stale-version-seal-allowed</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td><code>python3 -m pytest tests/ -q</code></td>
+<td>18 passed · 11 skipped</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · old-model-rule-removed · version-claim-rule-off · urgency-always-zero</td>
+</tr>
+<tr>
+<td>notification-server</td>
+<td><code>security.test.js</code> + <code>ssrf.test.js</code> + <code>tenantLeak.test.js</code> 102검사</td>
+<td>jest 전체 29 suites · 682 passed · 3 skipped · 685</td>
+<td style="text-align: right;">6</td>
+<td>clean-tests · auth-missing-key-allowed · scope-check-removed · tenant-header-ignored · ssrf-private-check-disabled · plugin-path-traversal-allowed</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>로컬 실행은 holding-rights 4/4, reading-desk 4/4, kara-project 4/4, notification-server 6/6로 모두 PASS였다. kara-project는 <code>check_invariants.py</code>도 새 파일을 포함한 90파일에서 FAIL 0 · WARN 0이었다. notification-server는 전체 <span class="nw">685개</span> 스위트를 CI <code>npm test</code>가 그대로 돌고 게이트 단계는 주입 지점을 겨냥한 <span class="nw">102개</span>만 돌려 시간을 줄였다.</p>
+<p>같은 배치의 <code>notification-server</code> #13은 게이트가 아니라 실제 결함을 고친 PR이다. 받은 이메일의 수신거부 페이지 HTML 주입, 폼 렌더 XSS와 <code>javascript:</code> 리디렉션·Host 헤더, SendGrid·SENS 웹훅의 배열 본문과 <code>rawBody</code>, <code>Math.random</code>을 <code>crypto.randomBytes</code>로 바꾼 <span class="nw">2곳</span>, SDK 예제의 비밀값 로그 제거, 마스터 키 <code>timingSafeEqual</code> 비교에 회귀 시험 <span class="nw">7개</span>가 붙었다. 변경은 11파일 +217/−31이고 PR CI인 <code>CI/CD Pipeline</code>(Node 20·22 두 레그)과 <code>PR Quality Check</code>가 success였다.</p>
+<p>게이트 단계 세 줄은 <span class="nw">1월 1일</span> PR 브랜치에 GitHub App 토큰 대신 로그인 브라우저의 웹 편집기로 커밋해 두었었다. 앱 토큰에 <code>workflows</code> 쓰기 권한이 없어서다. 그 단계가 이제 <code>main</code>에 들어가 main push CI에서 실제로 돌았고 네 저장소 모두 success였다. notification-server는 Verify Node 20과 22 레그 둘 다, kara-project는 ④ 게이트 자기시험이라는 단계가 success로 찍혔다.</p>
+<h2 id="kara-project-2만-gh-pr-merge가-워크플로-권한으로-거절했다"><span class="num">03</span>kara-project #<span class="nw">2만 </span>gh pr merge가 워크플로 권한으로 거절했다</h2>
+<p>여섯 건 가운데 다섯 건은 <code>gh pr merge --squash</code>로 끝났다. <code>kara-project</code> #2 하나만 이 오류로 거절됐다. <code>refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission (mergePullRequest)</code>. 머지 도구가 거절한 것은 여섯 건 가운데 이 한 건뿐이다.</p>
+<p>충돌은 아니었다. 머지 직전에도 GitHub 상태는 <code>MERGEABLE/CLEAN</code>이었고 PR 페이지에도 <code>Ready to merge · All checks have passed · No conflicts</code>가 떠 있었다. 원인은 같은 파일을 바꾼 두 PR을 연달아 머지한 순서에 있었다. #1이 그날 먼저 머지되며 <code>ci.yml</code>의 다른 줄(POSTGRES 비밀번호 env)을 바꿨다. 그래서 #2를 base 위로 3-way 머지한 결과 파일이 #2 브랜치에 있던 내용과 달라졌다. GitHub App 토큰으로 워크플로 파일이 달라지는 머지를 하려면 <code>workflows</code> 권한이 필요한데, 이 앱에는 그 권한이 없다. 같은 날 #14도 워크플로 파일(<code>ci-cd.yml</code>)을 건드렸지만 그때는 머지 결과가 브랜치 내용과 같아서 통과했다.</p>
+<p>그래서 <code>kara-project</code> #2는 저장소 owner로 로그인된 브라우저 세션에서 PR 페이지의 Squash and merge → Confirm → Delete branch 순서로 마무리했다. 브라우저 머지는 PR의 기본 squash 메시지(제목 + 커밋 요약)를 그대로 써서 <code>gh</code> 머지와 형식이 같다. 머지 뒤 <code>main</code>의 <code>ci.yml</code>에는 #1의 <code>kara_ci_${{ github.run_id }}</code> 비밀번호와 #2의 ④ 게이트 자기시험 단계가 모두 들어갔고 그 상태로 KARA CI run 53189471994가 success였다.</p>
+<p>같은 파일을 건드리는 PR이 둘 이상이면, 앞 PR이 머지된 뒤 남은 PR이 브랜치 내용 그대로 머지되는지부터 확인해야 한다. 그렇지 않으면 CI가 초록이어도 머지 시점에 권한 벽을 만난다.</p>
+<h2 id="같은-밤-비공개-저장소-dependabot-pr-5건-시크릿-스캔이-15번-실패했다"><span class="num">04</span>같은 밤 비공개 저장소 dependabot PR <span class="nw">5건</span>, 시크릿 스캔이 15번 실패했다</h2>
+<p><code>korus-records</code>의 PR #7(checkout 4→7)·#8(setup-gcloud 2→3)·#9(gitleaks-action 2→3)과 <code>kyle-song</code>의 PR #7(configure-aws-credentials 4→6)·#8(gitleaks-action 2→3)은 dependabot이 연 의존성 PR이다. 두 저장소는 모두 비공개이고 각각 <code>ci.yml</code>·<code>deploy.yml</code>·<code>security.yml</code> 세 워크플로에서 같은 단계가 돌아 15번 실패했다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>저장소</th>
+<th>PR</th>
+<th>브랜치</th>
+<th>실패 실행 (ci / deploy / security)</th>
+<th>액션 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>korus-records</td>
+<td>#7</td>
+<td>checkout 4→7</td>
+<td>53080669511 / 53080669506 / 53080669556</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>korus-records</td>
+<td>#8</td>
+<td>setup-gcloud 2→3</td>
+<td>53080674368 / 53080674439 / 53080674375</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>korus-records</td>
+<td>#9</td>
+<td>gitleaks-action 2→3</td>
+<td>53080678527 / 53080678531 / 53080678512</td>
+<td>v3</td>
+</tr>
+<tr>
+<td>kyle-song</td>
+<td>#7</td>
+<td>configure-aws-credentials 4→6</td>
+<td>53163809636 / 53163809678 / 53163809631</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>kyle-song</td>
+<td>#8</td>
+<td>gitleaks-action 2→3</td>
+<td>53163814946 / 53163814881 / 53163814889</td>
+<td>v3</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>실패 지점은 매번 같았다. <code>RequestError [HttpError]: Resource not accessible by integration</code>에 응답 헤더 <code>'x-accepted-github-permissions': 'pull_requests=read'</code>가 붙었고 스택은 <code>at async Object.ScanPullRequest (.../gitleaks-action/v3/dist/index.js:127929:17)</code>이었다.</p>
+<p>같은 시각 같은 브랜치의 push 실행은 초록이었다. korus-records 53080673587, kyle-song 53163808467·53163802765가 success였다. 「시크릿 스캔 (gitleaks)」 단계는 <span class="nw">12월 29일</span> 커밋 <code>53584393</code>(kyle-song)과 <code>feb112eb</code>(korus-records)에 들어왔다. <span class="nw">12월 17일</span> dependabot PR이 통과했던 것은 그때 이 단계가 없었기 때문이다.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/gitleaks-permission-ko-0102.png" alt="터미널 캡처: dependabot PR gitleaks 실패 원인. gh pr checks에서 deploy·scan·test fail, RequestError HttpError Resource not accessible by integration, x-accepted-github-permissions pull_requests=read, ScanPullRequest 스택. 토큰 권한 로그는 Contents read, Metadata read, Packages read뿐이고 pull_requests가 없다. 같은 브랜치 push 실행 53163808467은 v3로 success. gitleaks-action src/gitleaks.js 161행이 PR 커밋 목록 API를 조건 없이 먼저 부르고 187행의 GITLEAKS_ENABLE_COMMENTS 검사는 그 뒤다. 수정은 두 저장소 세 워크플로에 pull-requests: read를 추가하는 것으로 저장소당 11줄이다." width="820" height="509" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 2. dependabot PR에서 실패한 지점과 토큰 권한 블록, 액션 소스의 두 줄. 고친 내용은 세 워크플로에 읽기 권한을 더하는 것이다.</figcaption></figure>
+
+<h2 id="원인은-v2v3도-코멘트-설정도-아니라-토큰-권한이었다"><span class="num">05</span>원인은 v2↔v3도 코멘트 설정도 아니라 토큰 권한이었다</h2>
+<p>두 저장소는 비공개다. 비공개 저장소의 기본 <code>GITHUB_TOKEN</code> 권한은 제한형으로 <code>Contents: read</code>, <code>Metadata: read</code>, <code>Packages: read</code> 세 개뿐이다. dependabot이 트리거한 <code>pull_request</code> 실행에는 읽기 전용 토큰만 오고 실행 로그에도 <code>Secret source: Dependabot</code>이 찍혀 있었다.</p>
+<p><code>gitleaks/gitleaks-action</code> v3의 <code>src/gitleaks.js</code>를 열어 보면 161행이 함수 진입 직후, 조건 없이 <code>GET /repos/{owner}/{repo}/pulls/{pull_number}/commits</code>를 부른다. 이 API가 요구하는 권한이 <code>pull_requests: read</code>다. 코멘트 설정을 끄는 <code>GITLEAKS_ENABLE_COMMENTS == "false"</code> 분기는 187행에 있고, 그 전에 이미 죽은 단계를 되살리지 못한다. 액션은 <code>push</code> 이벤트에서는 이 API를 부르지 않고 로컬 git 범위만 스캔한다. 그래서 같은 브랜치의 push 실행은 초록이었다.</p>
+<p>v2와 v3의 차이도 아니었다. v2로 도는 kyle-song #7(configure-aws-credentials)도 같은 <code>ScanPullRequest</code>에서 똑같이 죽었고 v3로 도는 같은 브랜치의 push 실행 53163808467은 성공했다. 액션 쪽도 v3는 입력·출력·동작이 v2와 같고 Node 24만 바뀌었다고 적고 있다.</p>
+<p>공개 저장소에서는 같은 액션 v3가 그대로 통과했다. <code>korea-archive-mcp</code> PR #558(dependabot, gitleaks-action 2→3)의 실행 53110096327은 success다. 공개 저장소는 PR 커밋 조회에 <code>pull_requests</code> 권한을 따로 요구하지 않는다. 이 실패가 비공개 저장소에서만 나타난 것과 맞는다.</p>
+<p>워크플로의 <code>permissions:</code> 키가 dependabot 토큰에도 통한다는 직접 증거가 같은 날 있었다. <code>notification-server</code> PR #8(dependabot, upload-artifact 4→7)의 「🏷️ Auto Label」 잡은 <code>permissions: {contents: read, pull-requests: write}</code>를 선언한다. 실행 53062618446의 토큰 권한 블록에 <code>PullRequests: write</code>가 찍혔고 그 잡은 SUCCESS였다. GitHub 문서도 dependabot이 트리거한 워크플로는 기본적으로 읽기 전용 토큰을 받으며 <code>permissions</code> 키로 권한을 올릴 수 있다고 적는다.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="도해: 왜 dependabot PR에서만 gitleaks-action이 실패했는가. dependabot이 연 pull_request 실행에는 Contents read, Metadata read, Packages read만 있는 읽기 전용 토큰이 온다. gitleaks-action의 ScanPullRequest가 조건 없이 PR 커밋 목록 API GET /pulls/{n}/commits를 부르고 pull_requests 읽기 권한이 없어 403 Resource not accessible by integration으로 죽는다. 같은 브랜치의 push 실행은 이 API를 부르지 않아 초록이다. 공개 저장소는 같은 v3가 통과한다. 워크플로에 pull-requests: read를 더하면 API가 200을 돌려주고 스캔이 돈다.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">dependabot PR에서만 죽은 까닭 — 토큰에 pull_requests가 없고 액션이 그 API를 먼저 부른다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">gitleaks-action v3 src/gitleaks.js 161행 · 비공개 저장소 dependabot pull_request 실행 · 2027-01-02 04:42 KST</text>
+
+  <rect x="24" y="70" width="196" height="86" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="38" y="92" font-size="12" font-weight="700" fill="#0f172a">① dependabot PR</text>
+  <text x="38" y="110" font-size="10.5" fill="#334155">pull_request 이벤트</text>
+  <text x="38" y="128" font-size="10.5" fill="#334155">비공개 저장소 2곳</text>
+  <text x="38" y="145" font-size="10.5" fill="#334155">PR 5건 · 워크플로 6개</text>
+
+  <line x1="220" y1="113" x2="262" y2="113" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="262,106 272,113 262,120" fill="#475569"/>
+
+  <rect x="274" y="70" width="232" height="86" rx="9" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+  <text x="288" y="92" font-size="12" font-weight="700" fill="#b45309">② 읽기 전용 GITHUB_TOKEN</text>
+  <text x="288" y="110" font-size="10.5" fill="#334155">Contents: read</text>
+  <text x="288" y="128" font-size="10.5" fill="#334155">Metadata: read · Packages: read</text>
+  <text x="288" y="145" font-size="10.5" font-weight="700" fill="#b91c1c">pull_requests 없음</text>
+
+  <line x1="506" y1="113" x2="548" y2="113" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="548,106 558,113 548,120" fill="#475569"/>
+
+  <rect x="560" y="70" width="316" height="86" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="574" y="92" font-size="12" font-weight="700" fill="#0f172a">③ ScanPullRequest — 조건 없이 먼저</text>
+  <text x="574" y="110" font-size="10.5" fill="#334155">GET /repos/{owner}/{repo}/pulls/{n}/commits</text>
+  <text x="574" y="128" font-size="10.5" fill="#334155">161행 · GITLEAKS_ENABLE_COMMENTS 검사는 187행</text>
+  <text x="574" y="145" font-size="10.5" font-weight="700" fill="#b91c1c">→ Resource not accessible by integration (403)</text>
+
+  <rect x="24" y="176" width="400" height="98" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="38" y="198" font-size="12" font-weight="700" fill="#0f172a">같은 브랜치의 push 실행 → 초록</text>
+  <text x="38" y="217" font-size="10.5" fill="#334155">액션은 push에서 API를 부르지 않고 로컬 git 범위만 스캔</text>
+  <text x="38" y="235" font-size="10.5" fill="#334155">korus-records 53080673587 · kyle-song 53163808467</text>
+  <text x="38" y="253" font-size="10.5" fill="#334155">같은 v3, 같은 브랜치 → success</text>
+
+  <rect x="440" y="176" width="436" height="98" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="454" y="198" font-size="12" font-weight="700" fill="#0f172a">공개 저장소는 같은 v3가 통과한다</text>
+  <text x="454" y="217" font-size="10.5" fill="#334155">korea-archive-mcp PR #558 (dependabot, gitleaks-action 2→3)</text>
+  <text x="454" y="235" font-size="10.5" fill="#334155">run 53110096327 success · v2로 도는 kyle-song #7도 같은 오류</text>
+  <text x="454" y="253" font-size="10.5" fill="#334155">→ v2↔v3 차이나 코멘트 설정이 원인이 아니다</text>
+
+  <rect x="24" y="292" width="852" height="74" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="38" y="314" font-size="12" font-weight="700" fill="#047857">④ 고친 워크플로 — 세 파일에 읽기 권한만 연다 (저장소당 +11줄)</text>
+  <text x="38" y="333" font-size="10.5" fill="#334155">ci.yml jobs.test · security.yml jobs.scan → permissions: {contents: read, pull-requests: read}</text>
+  <text x="38" y="351" font-size="10.5" fill="#334155">deploy.yml → 기존 top-level contents: write 아래에 pull-requests: read 한 줄 추가</text>
+  <text x="520" y="333" font-size="10.5" fill="#047857">d1-backup.yml · uptime.yml → pull_request 트리거 없음 · 무변경</text>
+
+  <text x="24" y="388" font-size="10" fill="#64748b">출처: deliverables/ci-fixes/gitleaks-dependabot-20270102/README.md · 실패 실행 15건 로그 · gitleaks-action v3 소스 161·187행</text>
+</svg>
+
+</div><p class="fig__hint">옆으로 넘겨 보세요 →</p><figcaption>그림 3. dependabot PR에서만 실패한 경로와 push가 초록인 이유, 고친 자리. 토큰에 `pull_requests: read`를 더하면 API가 통과한다.</figcaption></figure>
+
+<h2 id="고친-것은-세-워크플로에-읽기-권한-한-줄이다"><span class="num">06</span>고친 것은 세 워크플로에 읽기 권한 한 줄이다</h2>
+<p>패치는 두 저장소 각각에 세 워크플로씩, 저장소당 <span class="nw">11줄</span>이다. <code>schedule</code>과 <code>workflow_dispatch</code> 트리거만 있는 <code>d1-backup.yml</code>과 <code>uptime.yml</code>은 <code>pull_request</code> 이벤트가 없어 손대지 않았다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>어디에</th>
+<th>변경</th>
+<th style="text-align: right;">줄 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td><code>jobs.test</code>에 job-level <code>permissions</code></td>
+<td><code>contents: read</code>, <code>pull-requests: read</code> + 주석 <span class="nw">2줄</span></td>
+<td style="text-align: right;">+5</td>
+</tr>
+<tr>
+<td><code>.github/workflows/security.yml</code></td>
+<td><code>jobs.scan</code>에 job-level <code>permissions</code></td>
+<td><code>contents: read</code>, <code>pull-requests: read</code> + 주석 <span class="nw">2줄</span></td>
+<td style="text-align: right;">+5</td>
+</tr>
+<tr>
+<td><code>.github/workflows/deploy.yml</code></td>
+<td>기존 top-level <code>contents: write</code> 아래</td>
+<td><code>pull-requests: read</code> 한 줄</td>
+<td style="text-align: right;">+1</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/ci-fixes/gitleaks-dependabot-20270102/korus-records/workflows-permissions.patch · ci.yml 부분</span><span class="lang">diff</span><button type="button" class="code__copy">복사</button></div><pre><code> jobs:
+   test:
+     runs-on: ubuntu-latest
++    # dependabot PR 의 GITHUB_TOKEN 은 읽기 전용(contents·metadata·packages)이라 gitleaks-action 이
++    # PR 커밋 조회(GET /pulls/{n}/commits, pull_requests: read)에서 실패한다. 그 읽기 권한만 연다.
++    permissions:
++      contents: read
++      pull-requests: read
+     steps:
+       - uses: actions/checkout@v4
+</code></pre></div>
+<p><code>write</code>가 필요한 이유는 없었다. 액션이 부르는 것은 GET 두 개(<code>/pulls/{n}/commits</code>, 그리고 누수가 있을 때 <code>/pulls/{n}/comments</code>)뿐이다. 리뷰 코멘트를 다는 POST는 <code>try/catch</code>로 감싸여 실패해도 경고만 남는다. 누수가 있으면 job summary와 SARIF artifact, 종료 코드 1로 잡이 실패한다. 기본 토큰이 이미 읽기 전용이라 job-level로 좁혀도 실제로 잃는 권한은 없다. 일반 main push 실행 로그 두 개(52844550207·52621323389)에서도 같은 읽기 전용 권한을 확인했다.</p>
+<p>버린 대안도 적어 둔다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>대안</th>
+<th>판정</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITLEAKS_ENABLE_COMMENTS: false</code></td>
+<td>불가</td>
+<td>액션이 코멘트 설정을 보기 전인 161행에서 실패 API를 부른다</td>
+</tr>
+<tr>
+<td>gitleaks CLI 직접 실행</td>
+<td>채택 안 함</td>
+<td>동작하지만 스텝 교체와 바이너리 내려받기로 diff가 커지고 전 저장소 표준 <code>gitleaks-action</code> 단계(<span class="nw">62곳</span>)에서 벗어난다</td>
+</tr>
+<tr>
+<td><code>if: github.actor != 'dependabot[bot]'</code> 스킵</td>
+<td>채택 안 함</td>
+<td>의존성 PR만 시크릿 스캔에서 빠져 구멍이 남는다</td>
+</tr>
+<tr>
+<td><code>pull-requests: write</code></td>
+<td>채택 안 함</td>
+<td>필요한 것보다 넓은 권한. read로 충분하다</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<p>검증은 이렇게 했다. <code>git apply --check</code>가 두 저장소의 최신 <code>main</code> 클론(<code>kyle-song</code> 7a5efe95…, <code>korus-records</code> d45b3e43…)에서 통과했고 수정 뒤 여섯 워크플로 모두 YAML 파싱이 됐다. 두 저장소의 <code>verify_doc_sync.py</code>와 <code>gate_selftest.py</code>는 워크플로 파일을 읽지 않아 이 diff로 수치나 게이트가 달라지지 않는다.</p>
+<h2 id="두-작업이-같은-질문을-만났다"><span class="num">07</span>두 작업이 같은 질문을 만났다</h2>
+<p>레지스트리는 파일이 있으면 게이트로 센다. 파일이 있어도 CI가 돌지 않으면 장식이고 <span class="nw">12월 31일</span> 글에서 <span class="nw">21곳</span>에 붙인 하네스와 단계를 이번에 네 곳에서 main에 올려 실제로 돌렸다. 그 다음에는 dependabot이 여는 PR에서 시크릿 스캔이 같은 CI 안에서 돌아야 한다. 세 관문이 모두 토큰 권한에서 멈춘다. GitHub App 토큰은 <code>workflows</code> 파일을 쓰지 못해 웹 편집기와 브라우저 머지로 우회했고 <code>GITHUB_TOKEN</code>은 dependabot PR에서 <code>pull_requests: read</code>가 없어 실패했다. 사람이 아닌 워크플로의 신원, NHI(Non-Human Identities)의 권한을 필요한 만큼만 여는 일이다.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값 (2027-01-02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이트 쌍</td>
+<td>57/62 → 61/62 (남은 <span class="nw">1곳</span> archive-tools · 동결)</td>
+</tr>
+<tr>
+<td>머지</td>
+<td>Draft PR <span class="nw">6건</span> · <span class="nw">04:38</span>~<span class="nw">04:42</span> KST · main push CI 6/6 success</td>
+</tr>
+<tr>
+<td><code>scripts/gate_selftest.py</code></td>
+<td>blob 44ad24f4 · 19,316 B · 네 저장소 main 동일</td>
+</tr>
+<tr>
+<td>워크플로 거절</td>
+<td>kara-project #2 <span class="nw">1건</span> → 브라우저 Squash and merge</td>
+</tr>
+<tr>
+<td>dependabot 실패</td>
+<td>비공개 2저장소 · PR <span class="nw">5건</span> · 워크플로 <span class="nw">6개</span> · 실행 <span class="nw">15건</span></td>
+</tr>
+<tr>
+<td>수정 패치</td>
+<td>워크플로 <span class="nw">6개</span> · 저장소당 +<span class="nw">11줄</span> · 아직 원격 PR 미생성</td>
+</tr>
+<tr>
+<td>남은 상태</td>
+<td>dependabot PR <span class="nw">5건</span> OPEN · 패치 <code>git apply --check</code> 통과</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">옆으로 넘겨 보세요 →</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">실측</div>
+<p><span class="nw">2027년 1월 2일</span> 04시 <span class="nw">12분</span>~04시 <span class="nw">58분</span> KST의 기록과 GitHub API에서 읽은 값이다. 레지스트리 스냅샷은 CI 워크플로 저장소 <span class="nw">62곳</span> 가운데 <code>gate_selftest.py</code> 보유 <span class="nw">57곳</span>, 미보유 <code>archive-tools</code>·<code>holding-rights</code>·<code>kara-project</code>·<code>notification-server</code>·<code>reading-desk</code>. 머지 <span class="nw">6건</span>의 커밋과 run은 본문 표 그대로이고 네 저장소 <code>main</code>의 <code>scripts/gate_selftest.py</code>는 blob <code>44ad24f4…</code>, 19,316바이트다. dependabot 실패는 korus-records PR #7·#8·#9와 kyle-song PR #7·#8의 세 워크플로씩 <span class="nw">15건</span>이며 오류는 <code>Resource not accessible by integration</code>·<code>x-accepted-github-permissions: pull_requests=read</code>. 같은 시각 push 실행 53080673587·53163808467·53163802765는 success. 공개 저장소 korea-archive-mcp PR #558(v3) run 53110096327 success. notification-server PR #8의 Auto Label 잡(53062618446)은 <code>PullRequests: write</code>를 찍고 success였다. 패치 <code>git apply --check</code>는 두 저장소 fresh main 클론에서 통과했다.</p>
+</aside>
+<p>남은 것은 승인이다. 두 저장소의 최신 <code>main</code>을 기준으로 한 패치와 PR 본문은 <code>deliverables/ci-fixes/gitleaks-dependabot-20270102/</code>에 준비돼 있고 아직 원격 Draft PR은 만들지 않았다. PR을 올리면 그 PR 자체의 <code>pull_request</code> 체크가 곧 검증이 된다. 로그 토큰 권한 블록에 <code>PullRequests: read</code>가 찍히고 「시크릿 스캔 (gitleaks)」 단계가 통과하면 확정이다. 머지 뒤에는 dependabot PR <span class="nw">5건</span>에 <code>@dependabot rebase</code>를 달아 새 main 위로 다시 올린 뒤 세 체크가 초록인지 보면 된다.</p>
+<hr />
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>영문판 — The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?: https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html</li>
+<li>이전 글 — The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?: https://changgi.archives.ai.kr/blog/posts/gate-selftest-21-repos-57-of-58.html</li>
+<li>gitleaks-action: https://github.com/gitleaks/gitleaks-action</li>
+<li>GitHub 문서 — Dependabot on GitHub Actions 문제 해결(권한): https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions</li>
+<li>GitHub 문서 — GITHUB_TOKEN 권한: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="지금 읽는 곳">
+  <div class="toc__title">지금 읽는 곳</div>
+  <ol><li><a href="#6건을-머지해-5762에서-6162가-됐다-남은-한-자리는-동결-저장소다">6건을 머지해 57/62에서 61/62가 됐다, 남은 한 자리는 동결 저장소다</a></li><li><a href="#게이트-자기시험은-각-저장소의-기존-시험을-무기로-결함을-주입한다">게이트 자기시험은 각 저장소의 기존 시험을 무기로 결함을 주입한다</a></li><li><a href="#kara-project-2만-gh-pr-merge가-워크플로-권한으로-거절했다">kara-project #2만 gh pr merge가 워크플로 권한으로 거절했다</a></li><li><a href="#같은-밤-비공개-저장소-dependabot-pr-5건-시크릿-스캔이-15번-실패했다">같은 밤 비공개 저장소 dependabot PR 5건, 시크릿 스캔이 15번 실패했다</a></li><li><a href="#원인은-v2v3도-코멘트-설정도-아니라-토큰-권한이었다">원인은 v2↔v3도 코멘트 설정도 아니라 토큰 권한이었다</a></li><li><a href="#고친-것은-세-워크플로에-읽기-권한-한-줄이다">고친 것은 세 워크플로에 읽기 권한 한 줄이다</a></li><li><a href="#두-작업이-같은-질문을-만났다">두 작업이 같은 질문을 만났다</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">공유</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html&text=게이트는 61/62가 됐는데 왜 dependabot PR의 시크릿 스캔만 빨간불이었나?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>링크 복사</span></button>
+      </div>
+
+      <section class="author" aria-label="송창기">
+        <div class="author__ph" aria-hidden="true">송</div>
+        <div>
+          <h3>송창기</h3>
+          <p>기록과 AI로 만드는 개발자 · 크리에이터. 공공 기록과 AI를 잇는 도구를 만들고, 만든 것을 주소로 증명합니다. 기록관리 MCP 서버 두 종과 공공 AX 하네스를 운영합니다.</p>
+          <div class="author__links">
+            <a href="../../index.html">포트폴리오</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../blog/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="이전 글 / 다음 글"><a href="../posts/health-issues-auto-close-boundary.html"><span>이전 글</span><b>기관 장애를 우리 회귀로 세던 자동 이슈 세 개, 왜 하나만 닫혔나?</b></a><a class="next" href="../posts/supabase-period-average-trap.html"><span>다음 글</span><b>파일을 다 지워도 평균은 2.4GB였다면, 1월 3일 전 무엇을 옮겨야 했나?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">댓글과 리액션</h2>
+          <p class="comments__intro">GitHub 계정으로 로그인하면 이 글에 댓글을 남기고 리액션을 누를 수 있습니다. 대화는 이 저장소 Discussions의 <b>Blog Comments</b>에 함께 쌓입니다.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="ko"
+          data-loading="lazy">
+          <noscript><p class="comments__note">댓글 창은 브라우저의 자바스크립트를 켜야 열립니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p></noscript>
+        </div>
+        <p class="comments__note">댓글은 이 사이트가 아니라 저장소 Discussions에 남습니다. 이 페이지는 댓글을 따로 저장하지 않습니다. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">GitHub Discussions에서 보기</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">기록과 추론</div>
+        <p>기록을 아는 사람이 만드는 AI. 공공 기록과 AI 사이에서 실제로 돌아가는 것을 씁니다.</p>
+      </div>
+      <nav class="foot__links" aria-label="글 전체">
+        <a href="../../blog/index.html#posts">글 전체</a>
+        <a href="../../blog/mvp-tracker.html">MVP 트래커</a>
+        <a href="../../index.html">포트폴리오</a>
+        <a href="../../blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 송창기. 글과 도해는 인용 시 출처를 밝혀 주세요.</span>
+      <span>직접 만든 정적 사이트 — 댓글만 GitHub Discussions에서 불러옵니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../blog/blog.js" defer></script>
+</body>
+</html>

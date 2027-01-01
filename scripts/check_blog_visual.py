@@ -70,6 +70,8 @@ PAGES = [
     ("ko-nextsast306", "/blog/posts/nextsast-306-to-zero-10-repos.html"),
     ("ko-bookklisting", "/blog/posts/bookk-approval-final-listing.html"),
     ("ko-healthboundary", "/blog/posts/health-issues-auto-close-boundary.html"),
+    ("ko-supabaverage", "/blog/posts/supabase-period-average-trap.html"),
+    ("ko-gate6162", "/blog/posts/gate-61-of-62-dependabot-gitleaks.html"),
     ("ko-tracker", "/blog/mvp-tracker.html"),
     ("en-home", "/blog/en/index.html"),
     ("en-zero", "/blog/en/posts/zero-leak-mcp-architecture.html"),
@@ -116,6 +118,8 @@ PAGES = [
     ("en-nextsast306", "/blog/en/posts/nextsast-306-to-zero-10-repos.html"),
     ("en-bookklisting", "/blog/en/posts/bookk-approval-final-listing.html"),
     ("en-healthboundary", "/blog/en/posts/health-issues-auto-close-boundary.html"),
+    ("en-supabaverage", "/blog/en/posts/supabase-period-average-trap.html"),
+    ("en-gate6162", "/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html"),
     ("en-tracker", "/blog/en/mvp-tracker.html"),
 ]
 

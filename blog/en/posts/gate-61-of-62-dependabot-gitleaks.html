@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs? — Records & Reasoning</title>
+<meta name="description" content="Between 04:38 and 04:42 KST on 2027-01-02 six draft pull requests were merged and the standard gate pair moved from 57 of 62 repositories to 61 of 62. In all four repositories scripts/gate_selftest.py on main is blob 44ad24f4, 19,316 bytes; the one remaining seat is the frozen repository archive-tools. Only kara-project #2 was refused by GitHub App workflow permissions because a 3-way merge altered ci.yml, so it was merged in the owner&#x27;s browser session. On the same night secret scan steps failed 15 times on five dependabot pull requests in two private repositories. The cause was that gitleaks-action calls the pull request commits API unconditionally on pull_request events and the token lacked pull_requests: read. A patch adds that read scope to three workflows in each repository.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?">
+<meta property="og:description" content="Between 04:38 and 04:42 KST on 2027-01-02 six draft pull requests were merged and the standard gate pair moved from 57 of 62 repositories to 61 of 62. In all four repositories scripts/gate_selftest.py on main is blob 44ad24f4, 19,316 bytes; the one remaining seat is the frozen repository archive-tools. Only kara-project #2 was refused by GitHub App workflow permissions because a 3-way merge altered ci.yml, so it was merged in the owner&#x27;s browser session. On the same night secret scan steps failed 15 times on five dependabot pull requests in two private repositories. The cause was that gitleaks-action calls the pull request commits API unconditionally on pull_request events and the token lacked pull_requests: read. A patch adds that read scope to three workflows in each repository.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/gate-61-62-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?">
+<meta name="twitter:description" content="Between 04:38 and 04:42 KST on 2027-01-02 six draft pull requests were merged and the standard gate pair moved from 57 of 62 repositories to 61 of 62. In all four repositories scripts/gate_selftest.py on main is blob 44ad24f4, 19,316 bytes; the one remaining seat is the frozen repository archive-tools. Only kara-project #2 was refused by GitHub App workflow permissions because a 3-way merge altered ci.yml, so it was merged in the owner&#x27;s browser session. On the same night secret scan steps failed 15 times on five dependabot pull requests in two private repositories. The cause was that gitleaks-action calls the pull request commits API unconditionally on pull_request events and the token lacked pull_requests: read. A patch adds that read scope to three workflows in each repository.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/gate-61-62-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?", "description": "Between 04:38 and 04:42 KST on 2027-01-02 six draft pull requests were merged and the standard gate pair moved from 57 of 62 repositories to 61 of 62. In all four repositories scripts/gate_selftest.py on main is blob 44ad24f4, 19,316 bytes; the one remaining seat is the frozen repository archive-tools. Only kara-project #2 was refused by GitHub App workflow permissions because a 3-way merge altered ci.yml, so it was merged in the owner's browser session. On the same night secret scan steps failed 15 times on five dependabot pull requests in two private repositories. The cause was that gitleaks-action calls the pull request commits API unconditionally on pull_request events and the token lacked pull_requests: read. A patch adds that read scope to three workflows in each repository.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html", "image": "https://changgi.archives.ai.kr/blog/og/gate-61-62-en.png", "keywords": "GitHub Actions, CI, Permissions, Dependabot, Gate", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/gate-61-of-62-dependabot-gitleaks.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?</h1>
+      <p class="article__dek">A gate attached to a repository still has to land on main, and once there it has to run on the pull requests dependabot opens. Both blocks this morning sat at token permissions.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>January 2, 2027</b></span><span class="sep" aria-hidden="true"></span>
+        <span>12 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">GitHub Actions</span><span class="tagline">CI</span><span class="tagline">Permissions</span><span class="tagline">Dependabot</span><span class="tagline">Gate</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">After the gate reached 61 of 62 repos, why did the secret scan fail only on dependabot pull requests?</p>
+      <p class="brief__ans">Dependabot PR runs get a read-only token, and gitleaks-action calls the PR commits API unconditionally, so it needs pull_requests: read. Six merged draft PRs first took the gate from 57 to 61 of 62.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Maintainers whose dependabot pull requests turned red overnight</li><li>Developers using the default GITHUB_TOKEN on private repositories</li><li>Anyone who wants the smallest workflow permission that passes</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#six-merges-took-the-gate-from-57-of-62-to-61-of-62-one-seat-is-a-frozen-repository"><span class="n">01</span><span>Six merges took the gate from 57 of 62 to 61 of 62; one seat is a frozen repository</span></a></li><li><a href="#the-gate-self-test-injects-a-defect-into-a-rule-each-repositorys-tests-already-guard"><span class="n">02</span><span>The gate self-test injects a defect into a rule each repository’s tests already guard</span></a></li><li><a href="#only-kara-project-2-was-refused-by-gh-pr-merge-over-workflow-permissions"><span class="n">03</span><span>Only kara-project #2 was refused by gh pr merge, over workflow permissions</span></a></li><li><a href="#the-same-night-five-dependabot-prs-in-private-repos-failed-the-secret-scan-15-times"><span class="n">04</span><span>The same night, five dependabot PRs in private repos failed the secret scan 15 times</span></a></li><li><a href="#the-cause-was-neither-v2-vs-v3-nor-the-comment-setting-it-was-the-tokens-permissions"><span class="n">05</span><span>The cause was neither v2 vs v3 nor the comment setting; it was the token’s permissions</span></a></li><li><a href="#the-fix-is-a-read-scope-in-three-workflows"><span class="n">06</span><span>The fix is a read scope in three workflows</span></a></li><li><a href="#both-pieces-of-work-asked-the-same-question"><span class="n">07</span><span>Both pieces of work asked the same question</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — six merges: 57 to 61 of 62</li><li>L2 — dependabot token is read-only</li><li>L3 — one read scope, 3 workflows</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At <span class="nw">04:35</span> KST on January 2 the merge of six draft pull requests opened the day before was approved. Between <span class="nw">04:38</span> and <span class="nw">04:42</span> all six went into main one after another, and the standard gate pair moved from 57 of 62 repositories to 61 of 62. The same night, secret scan steps were failing with a permission error on five dependabot pull requests in two private repositories. The two pieces of work are independent, and both stopped at the same boundary: what the token is allowed to do.</p>
+<p>This post covers the six merges that took the gate to 61 of 62, the one merge that the GitHub App refused and had to be finished in the browser, and why gitleaks-action demands <code>pull_requests: read</code> on dependabot pull requests in private repositories.</p>
+<h2 id="six-merges-took-the-gate-from-57-of-62-to-61-of-62-one-seat-is-a-frozen-repository"><span class="num">01</span>Six merges took the gate from 57 of 62 to 61 of 62; one seat is a frozen repository</h2>
+<p>The registry snapshot before the merge was taken at <span class="nw">04:12</span> KST. Of 276 repositories, 62 had <code>.github</code> workflows, and 57 of those carried <code>scripts/gate_selftest.py</code>. The five without it were <code>archive-tools</code>, <code>holding-rights</code>, <code>kara-project</code>, <code>notification-server</code> and <code>reading-desk</code>. I recounted those figures from the registry data (<code>repo-layout.json</code> and <code>gate-scripts.json</code>) to confirm them.</p>
+<p>The six merged pull requests are below. Before each merge I re-checked CI as SUCCESS and the state as <code>MERGEABLE/CLEAN</code>, then ran <code>gh pr ready</code>, a squash merge and branch deletion.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>PR</th>
+<th>Content</th>
+<th>Merge commit</th>
+<th>main push CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notification-server</td>
+<td>#13</td>
+<td>NextSAST fixes, 11 files +217/−31, 7 regression tests</td>
+<td><code>23bc945</code></td>
+<td>53189202657 success</td>
+</tr>
+<tr>
+<td>notification-server</td>
+<td>#14</td>
+<td>gate_selftest 6 cases · 102 gate tests</td>
+<td><code>9906566</code></td>
+<td>53189247354 success</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td>#1</td>
+<td>fixed PostgreSQL password → <code>kara_ci_${{ github.run_id }}</code></td>
+<td><code>1cfdb5c</code></td>
+<td>53189270303 success</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td>#2</td>
+<td>gate_selftest 4 cases · merged in browser</td>
+<td><code>8022843</code></td>
+<td>53189471994 success</td>
+</tr>
+<tr>
+<td>holding-rights</td>
+<td>#2</td>
+<td>gate_selftest 4 cases</td>
+<td><code>a331821</code></td>
+<td>53189520685 success</td>
+</tr>
+<tr>
+<td>reading-desk</td>
+<td>#2</td>
+<td>gate_selftest 4 cases</td>
+<td><code>cb34756</code></td>
+<td>53189539415 success</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>At <span class="nw">04:58</span> I read <code>scripts/gate_selftest.py</code> from the four <code>main</code> branches through the GitHub API. All four are blob <code>44ad24f4</code> (44ad24f433dec9e666e3fa5200cb33ba88e4aa08), 19,316 bytes, identical to the canonical harness. <code>archive-tools</code> returns 404: it has no <code>scripts/</code> folder and stays untouched until its review ends. That leaves 61 of 62.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/gate-61-62-en-0102.png" alt="Terminal capture: six draft PRs merged 2027-01-02 04:38 to 04:42 KST. notification-server #13 23bc945 run 53189202657 ok, notification-server #14 9906566 run 53189247354 ok, kara-project #1 1cfdb5c run 53189270303 ok, kara-project #2 8022843 run 53189471994 ok (browser merge), holding-rights #2 a331821 run 53189520685 ok, reading-desk #2 cb34756 run 53189539415 ok. Gate pair 57/62 to 61/62, scripts/gate_selftest.py blob 44ad24f4 19,316 bytes identical in four. One seat left: archive-tools, frozen." width="820" height="362" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The six merges between <span class="nw">04:38</span> and <span class="nw">04:42</span> and their six main push CI runs. The gate pair went from 57 of 62 to 61 of 62.</figcaption></figure>
+
+<h2 id="the-gate-self-test-injects-a-defect-into-a-rule-each-repositorys-tests-already-guard"><span class="num">02</span>The gate self-test injects a defect into a rule each repository&rsquo;s tests already guard</h2>
+<p>The <code>scripts/gate_selftest.py</code> attached to the four repositories is the canonical harness plus a per-repository spec, <code>gate_selftest.json</code>. Each case backs up the original bytes, applies one defect, runs the gate command, compares the outcome with the expectation, restores the original bytes and checks the sha256. When the directory is a git repository it also compares <code>git status --porcelain</code> before and after.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Gate command</th>
+<th>Local tests</th>
+<th style="text-align: right;">Cases</th>
+<th>Injected defects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>holding-rights</td>
+<td><code>node --test tests/rights.test.mjs</code></td>
+<td>7 passed</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · image-consent-bypassed · unpublished-holder-allowed · credit-line-dropped</td>
+</tr>
+<tr>
+<td>reading-desk</td>
+<td><code>node --test tests/desk.test.mjs</code></td>
+<td>12 passed</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · duplicate-quote-allowed · rights-holder-mismatch-allowed · stale-version-seal-allowed</td>
+</tr>
+<tr>
+<td>kara-project</td>
+<td><code>python3 -m pytest tests/ -q</code></td>
+<td>18 passed · 11 skipped</td>
+<td style="text-align: right;">4</td>
+<td>clean-tests · old-model-rule-removed · version-claim-rule-off · urgency-always-zero</td>
+</tr>
+<tr>
+<td>notification-server</td>
+<td><code>security.test.js</code> + <code>ssrf.test.js</code> + <code>tenantLeak.test.js</code>, 102 tests</td>
+<td>full jest 29 suites, 682 passed, 3 skipped, 685 total</td>
+<td style="text-align: right;">6</td>
+<td>clean-tests · auth-missing-key-allowed · scope-check-removed · tenant-header-ignored · ssrf-private-check-disabled · plugin-path-traversal-allowed</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Local runs passed 4/4 in holding-rights, reading-desk and kara-project, and 6/6 in notification-server. kara-project also passed <code>check_invariants.py</code> with FAIL 0 and WARN 0 over 90 files including the new ones. In notification-server the full 685-test suite still runs under <code>npm test</code> in CI, while the gate step runs the 102 tests aimed at the injection points to keep its time short.</p>
+<p><code>notification-server</code> #13 in the same batch fixes real defects rather than adding the gate. It covers HTML injection in the unsubscribe page, form-render XSS and a <code>javascript:</code> redirect through the Host header, array bodies and <code>rawBody</code> in the SendGrid and SENS webhooks, two <code>Math.random</code> calls replaced by <code>crypto.randomBytes</code>, removal of a secret value logged in an SDK example, and a <code>timingSafeEqual</code> comparison for the master key, with seven regression tests. The change is 11 files, +217/−31, and the pull request CI (<code>CI/CD Pipeline</code> on both Node 20 and 22, plus <code>PR Quality Check</code>) was green.</p>
+<p>The three workflow lines that run the gate had been committed to the PR branches on January 1 through the logged-in browser&rsquo;s web editor, because the GitHub App token lacks workflows write permission. Now that the step is on main it actually ran in the main push CI and succeeded in all four repositories: both the Node 20 and Node 22 legs of Verify in notification-server, and the step named ④ gate self-test in kara-project.</p>
+<h2 id="only-kara-project-2-was-refused-by-gh-pr-merge-over-workflow-permissions"><span class="num">03</span>Only kara-project #2 was refused by gh pr merge, over workflow permissions</h2>
+<p>Five of the six merges finished with <code>gh pr merge --squash</code>. <code>kara-project</code> #2 alone was refused, with a GitHub App workflow error: <code>refusing to allow a GitHub App to create or update workflow .github/workflows/ci.yml without workflows permission (mergePullRequest)</code>. It was the only refusal among the six.</p>
+<p>There was no conflict. Just before the merge GitHub reported <code>MERGEABLE/CLEAN</code>, and the PR page said <code>Ready to merge · All checks have passed · No conflicts</code>. The cause was the order of two merges touching the same file. #1 merged first that morning and changed other lines of <code>ci.yml</code>, the Postgres password environment variable. A 3-way merge of #2 onto that base therefore produced a <code>ci.yml</code> different from the one on the PR branch. When a GitHub App merges a change that alters a workflow file, it needs the <code>workflows</code> permission, and this app does not have it. #14 also touched a workflow file (<code>ci-cd.yml</code>) that day and passed, because the merge result matched the branch content.</p>
+<p>So <code>kara-project</code> #2 was finished in the repository owner&rsquo;s browser session: Squash and merge, Confirm, Delete branch. The browser merge uses the default squash message (title plus commit summary), the same format as <code>gh</code>. On <code>main</code> the final <code>ci.yml</code> carries both #1&rsquo;s <code>kara_ci_${{ github.run_id }}</code> password and #2&rsquo;s ④ gate self-test step, and KARA CI run 53189471994 was green on that state.</p>
+<p>When two open pull requests touch the same workflow file, check whether the second one still merges exactly as its branch stands after the first lands. Otherwise a green CI can still meet a permission wall at the moment of merging.</p>
+<h2 id="the-same-night-five-dependabot-prs-in-private-repos-failed-the-secret-scan-15-times"><span class="num">04</span>The same night, five dependabot PRs in private repos failed the secret scan 15 times</h2>
+<p><code>korus-records</code> PR #7 (checkout 4→7), #8 (setup-gcloud 2→3) and #9 (gitleaks-action 2→3), and <code>kyle-song</code> PR #7 (configure-aws-credentials 4→6) and #8 (gitleaks-action 2→3), were opened by dependabot. Both repositories are private, and in each the same step failed across <code>ci.yml</code>, <code>deploy.yml</code> and <code>security.yml</code>: 15 failed runs.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>PR</th>
+<th>Branch</th>
+<th>Failed runs (ci / deploy / security)</th>
+<th>Action version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>korus-records</td>
+<td>#7</td>
+<td>checkout 4→7</td>
+<td>53080669511 / 53080669506 / 53080669556</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>korus-records</td>
+<td>#8</td>
+<td>setup-gcloud 2→3</td>
+<td>53080674368 / 53080674439 / 53080674375</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>korus-records</td>
+<td>#9</td>
+<td>gitleaks-action 2→3</td>
+<td>53080678527 / 53080678531 / 53080678512</td>
+<td>v3</td>
+</tr>
+<tr>
+<td>kyle-song</td>
+<td>#7</td>
+<td>configure-aws-credentials 4→6</td>
+<td>53163809636 / 53163809678 / 53163809631</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>kyle-song</td>
+<td>#8</td>
+<td>gitleaks-action 2→3</td>
+<td>53163814946 / 53163814881 / 53163814889</td>
+<td>v3</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Every failure was the same. The error read <code>RequestError [HttpError]: Resource not accessible by integration</code>, with the response header <code>'x-accepted-github-permissions': 'pull_requests=read'</code> and the stack <code>at async Object.ScanPullRequest (.../gitleaks-action/v3/dist/index.js:127929:17)</code>. All 15 runs stopped at that stack line.</p>
+<p>Push runs on the same branch at the same moment were green: korus-records 53080673587, kyle-song 53163808467 and 53163802765. The <code>gitleaks</code> step entered those repositories on December 29 in commits <code>53584393</code> (kyle-song) and <code>feb112eb</code> (korus-records). The dependabot pull requests of December 17 passed because the step did not exist then.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/gitleaks-permission-en-0102.png" alt="Terminal capture: cause of the dependabot PR gitleaks failure. gh pr checks shows deploy, scan and test fail with RequestError HttpError Resource not accessible by integration and x-accepted-github-permissions pull_requests=read at ScanPullRequest. The token permission block lists only Contents read, Metadata read and Packages read, no pull_requests. Push run 53163808467 on the same branch with v3 succeeded. gitleaks-action src/gitleaks.js line 161 calls the PR commits API unconditionally before the GITLEAKS_ENABLE_COMMENTS check at line 187. The fix adds pull-requests: read to three workflows per repository, +11 lines each." width="820" height="509" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The failing step, the token permission block and the two source lines. The fix adds a read scope to three workflows.</figcaption></figure>
+
+<h2 id="the-cause-was-neither-v2-vs-v3-nor-the-comment-setting-it-was-the-tokens-permissions"><span class="num">05</span>The cause was neither v2 vs v3 nor the comment setting; it was the token&rsquo;s permissions</h2>
+<p>Both repositories are private. The default <code>GITHUB_TOKEN</code> on a private repository is restricted to <code>Contents: read</code>, <code>Metadata: read</code> and <code>Packages: read</code>. A <code>pull_request</code> run triggered by dependabot receives only that read-only token, and the run log shows <code>Secret source: Dependabot</code> for those runs.</p>
+<p>In <code>gitleaks/gitleaks-action</code> v3, <code>src/gitleaks.js</code> line 161 calls <code>GET /repos/{owner}/{repo}/pulls/{pull_number}/commits</code> unconditionally as soon as the function starts. That API requires <code>pull_requests: read</code>. The <code>GITLEAKS_ENABLE_COMMENTS == "false"</code> branch sits at line 187, after the call, so turning comments off cannot revive a step that already died. On a <code>push</code> event the action makes no API call and scans the local git range only. That is why the push run on the same branch was green.</p>
+<p>The v2 to v3 upgrade was not the trigger either. kyle-song #7 (configure-aws-credentials) runs on v2 and died in the same <code>ScanPullRequest</code>; the v3 push run 53163808467 on the same branch succeeded. The action&rsquo;s own notes say v3 keeps the inputs, outputs and behaviour of v2 and only moves to Node 24.</p>
+<p>In a public repository the same v3 action passed unchanged. <code>korea-archive-mcp</code> PR #558 (dependabot, gitleaks-action 2→3) run 53110096327 is success. A public repository does not require the <code>pull_requests</code> scope to list pull request commits, which matches the failure being confined to private repositories.</p>
+<p>There was direct evidence the same day that the <code>permissions:</code> key reaches a dependabot token. The Auto Label job of <code>notification-server</code> PR #8 (dependabot, upload-artifact 4→7) declares <code>permissions: {contents: read, pull-requests: write}</code>. The token block of run 53062618446 shows <code>PullRequests: write</code>, and the job succeeded. GitHub&rsquo;s documentation also states that workflows triggered by Dependabot get a read-only GITHUB_TOKEN by default and that the <code>permissions</code> key can raise the token&rsquo;s access.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: why gitleaks-action failed only on dependabot pull requests. A dependabot pull_request run receives a read-only token with Contents read, Metadata read and Packages read only. The action's ScanPullRequest calls GET /pulls/{n}/commits unconditionally and dies with 403 Resource not accessible by integration because pull_requests read is missing. A push run on the same branch makes no API call and passes. A public repository passes the same v3. Adding pull-requests: read to the workflow lets the API return 200 and the scan runs.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Why only dependabot PRs died: the token has no pull_requests, and the action calls that API first</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">gitleaks-action v3 src/gitleaks.js line 161 · dependabot pull_request run on a private repo · 2027-01-02 04:42 KST</text>
+
+  <rect x="24" y="70" width="196" height="86" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="38" y="92" font-size="12" font-weight="700" fill="#0f172a">1. dependabot PR</text>
+  <text x="38" y="110" font-size="10.5" fill="#334155">pull_request event</text>
+  <text x="38" y="128" font-size="10.5" fill="#334155">2 private repositories</text>
+  <text x="38" y="145" font-size="10.5" fill="#334155">5 PRs · 6 workflows</text>
+
+  <line x1="220" y1="113" x2="262" y2="113" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="262,106 272,113 262,120" fill="#475569"/>
+
+  <rect x="274" y="70" width="232" height="86" rx="9" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+  <text x="288" y="92" font-size="12" font-weight="700" fill="#b45309">2. read-only GITHUB_TOKEN</text>
+  <text x="288" y="110" font-size="10.5" fill="#334155">Contents: read</text>
+  <text x="288" y="128" font-size="10.5" fill="#334155">Metadata: read · Packages: read</text>
+  <text x="288" y="145" font-size="10.5" font-weight="700" fill="#b91c1c">no pull_requests</text>
+
+  <line x1="506" y1="113" x2="548" y2="113" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="548,106 558,113 548,120" fill="#475569"/>
+
+  <rect x="560" y="70" width="316" height="86" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="574" y="92" font-size="12" font-weight="700" fill="#0f172a">3. ScanPullRequest, unconditional, first</text>
+  <text x="574" y="110" font-size="10.5" fill="#334155">GET /repos/{owner}/{repo}/pulls/{n}/commits</text>
+  <text x="574" y="128" font-size="10.5" fill="#334155">line 161 · comment check is at line 187</text>
+  <text x="574" y="145" font-size="10.5" font-weight="700" fill="#b91c1c">→ Resource not accessible by integration (403)</text>
+
+  <rect x="24" y="176" width="400" height="98" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="38" y="198" font-size="12" font-weight="700" fill="#0f172a">push run on the same branch → green</text>
+  <text x="38" y="217" font-size="10.5" fill="#334155">on push the action scans the local git range, no API call</text>
+  <text x="38" y="235" font-size="10.5" fill="#334155">korus-records 53080673587 · kyle-song 53163808467</text>
+  <text x="38" y="253" font-size="10.5" fill="#334155">same v3, same branch → success</text>
+
+  <rect x="440" y="176" width="436" height="98" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="454" y="198" font-size="12" font-weight="700" fill="#0f172a">a public repository passes the same v3</text>
+  <text x="454" y="217" font-size="10.5" fill="#334155">korea-archive-mcp PR #558 (dependabot, gitleaks-action 2→3)</text>
+  <text x="454" y="235" font-size="10.5" fill="#334155">run 53110096327 success · kyle-song #7 on v2 hits the same error</text>
+  <text x="454" y="253" font-size="10.5" fill="#334155">→ v2 vs v3 and the comment setting are not the cause</text>
+
+  <rect x="24" y="292" width="852" height="74" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="38" y="314" font-size="12" font-weight="700" fill="#047857">4. the fix: open one read scope in three files (+11 lines per repository)</text>
+  <text x="38" y="333" font-size="10.5" fill="#334155">ci.yml jobs.test · security.yml jobs.scan → permissions: {contents: read, pull-requests: read}</text>
+  <text x="38" y="351" font-size="10.5" fill="#334155">deploy.yml → one pull-requests: read line under the existing top-level contents: write</text>
+  <text x="560" y="333" font-size="10.5" fill="#047857">d1-backup.yml · uptime.yml: no pull_request trigger, untouched</text>
+
+  <text x="24" y="388" font-size="10" fill="#64748b">Source: deliverables/ci-fixes/gitleaks-dependabot-20270102/README.md · logs of 15 failed runs · gitleaks-action v3 source lines 161 and 187</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The path that failed only on dependabot pull requests, why push was green, and where the fix goes. Adding `pull_requests: read` to the token lets the API call through.</figcaption></figure>
+
+<h2 id="the-fix-is-a-read-scope-in-three-workflows"><span class="num">06</span>The fix is a read scope in three workflows</h2>
+<p>The patch touches three workflows in each repository, 11 lines per repository. <code>d1-backup.yml</code> and <code>uptime.yml</code> run only on <code>schedule</code> and <code>workflow_dispatch</code>, so they have no <code>pull_request</code> event and were left alone.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Where</th>
+<th>Change</th>
+<th style="text-align: right;">Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>job-level <code>permissions</code> on <code>jobs.test</code></td>
+<td><code>contents: read</code>, <code>pull-requests: read</code> plus 2 comment lines</td>
+<td style="text-align: right;">+5</td>
+</tr>
+<tr>
+<td><code>.github/workflows/security.yml</code></td>
+<td>job-level <code>permissions</code> on <code>jobs.scan</code></td>
+<td><code>contents: read</code>, <code>pull-requests: read</code> plus 2 comment lines</td>
+<td style="text-align: right;">+5</td>
+</tr>
+<tr>
+<td><code>.github/workflows/deploy.yml</code></td>
+<td>under the existing top-level <code>contents: write</code></td>
+<td>one <code>pull-requests: read</code> line</td>
+<td style="text-align: right;">+1</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<div class="code"><div class="code__bar"><span class="fname">deliverables/ci-fixes/gitleaks-dependabot-20270102/korus-records/workflows-permissions.patch · ci.yml hunk; comments in the patch file are Korean and translated for this page</span><span class="lang">diff</span><button type="button" class="code__copy">Copy</button></div><pre><code> jobs:
+   test:
+     runs-on: ubuntu-latest
++    # The dependabot PR GITHUB_TOKEN is read-only (contents, metadata, packages), so gitleaks-action
++    # fails on the PR commits call (GET /pulls/{n}/commits, pull_requests: read). Open only that read scope.
++    permissions:
++      contents: read
++      pull-requests: read
+     steps:
+       - uses: actions/checkout@v4
+</code></pre></div>
+<p>Write access was unnecessary. The action issues two GET calls: <code>/pulls/{n}/commits</code>, and <code>/pulls/{n}/comments</code> when a leak is found. The POST that creates a review comment sits in a <code>try/catch</code>, so a failure there leaves a warning only. When there is a leak, the job still fails through the job summary, the SARIF artifact and exit code 1. The default token is already read-only, so narrowing the job-level block costs no permission that was in use; two ordinary main push run logs (52844550207 and 52621323389) show the same read-only defaults.</p>
+<p>The alternatives I rejected:</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Verdict</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GITLEAKS_ENABLE_COMMENTS: false</code></td>
+<td>not viable</td>
+<td>the action calls the failing API at line 161, before it reads the comment setting</td>
+</tr>
+<tr>
+<td>run the gitleaks CLI directly</td>
+<td>rejected</td>
+<td>it works but replaces the step and downloads a binary (about 20 lines), leaving the standard <code>gitleaks-action</code> step used in 62 places</td>
+</tr>
+<tr>
+<td>skip with <code>if: github.actor != 'dependabot[bot]'</code></td>
+<td>rejected</td>
+<td>it leaves dependency pull requests unscanned, a gap</td>
+</tr>
+<tr>
+<td><code>pull-requests: write</code></td>
+<td>rejected</td>
+<td>more permission than needed; read is enough</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Verification: <code>git apply --check</code> passed on fresh <code>main</code> clones of both repositories (<code>kyle-song</code> 7a5efe95…, <code>korus-records</code> d45b3e43…), and all six patched workflows parse as YAML. <code>verify_doc_sync.py</code> and <code>gate_selftest.py</code> in both repositories do not read workflow files, so this diff changes no figures or gate results.</p>
+<h2 id="both-pieces-of-work-asked-the-same-question"><span class="num">07</span>Both pieces of work asked the same question</h2>
+<p>The registry counts a gate when the file exists. A file that never runs in CI is decoration; the harness attached to 21 repositories on December 31 got its CI step onto four more mains this morning and actually ran there. After that, the secret scan has to run inside CI on the pull requests dependabot opens. All three gates stopped at token permissions. The GitHub App token could not write workflow files, so the step went in through the web editor and the one blocked merge went through the browser. The <code>GITHUB_TOKEN</code> on dependabot pull requests lacked <code>pull_requests: read</code> and the scan died. These are non-human identities, and the job is to open exactly the scope each one needs.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value (2027-01-02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate pair</td>
+<td>57/62 → 61/62 (one left: archive-tools, frozen)</td>
+</tr>
+<tr>
+<td>Merges</td>
+<td>6 draft PRs · <span class="nw">04:38</span>-<span class="nw">04:42</span> KST · main push CI 6/6 success</td>
+</tr>
+<tr>
+<td><code>scripts/gate_selftest.py</code></td>
+<td>blob 44ad24f4 · 19,316 B · same on four mains</td>
+</tr>
+<tr>
+<td>Workflow refusal</td>
+<td>kara-project #2 only → browser Squash and merge</td>
+</tr>
+<tr>
+<td>Dependabot failures</td>
+<td>2 private repos · 5 PRs · 6 workflows · 15 runs</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td>6 workflows · +11 lines per repo · not yet opened as a remote PR</td>
+</tr>
+<tr>
+<td>Current state</td>
+<td>5 dependabot PRs OPEN · patch passes <code>git apply --check</code></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Values read from records and the GitHub API between <span class="nw">04:12</span> and <span class="nw">04:58</span> KST on 2027-01-02. The registry snapshot shows 62 repositories with CI workflows, 57 carrying <code>gate_selftest.py</code>, and five without: <code>archive-tools</code>, <code>holding-rights</code>, <code>kara-project</code>, <code>notification-server</code>, <code>reading-desk</code>. The six merge commits and runs are in the table above, and <code>scripts/gate_selftest.py</code> on the four mains is blob <code>44ad24f4…</code>, 19,316 bytes. Dependabot failures cover korus-records PR #7, #8, #9 and kyle-song PR #7, #8 across three workflows each, 15 runs, with <code>Resource not accessible by integration</code> and <code>x-accepted-github-permissions: pull_requests=read</code>. Push runs 53080673587, 53163808467 and 53163802765 at the same time were success. Public repo korea-archive-mcp PR #558 (v3) run 53110096327 was success. The Auto Label job of notification-server PR #8 (53062618446) shows <code>PullRequests: write</code> and succeeded. <code>git apply --check</code> passed on fresh main clones of both repositories.</p>
+</aside>
+<p>What remains is approval. The patch and PR bodies against both latest <code>main</code> branches sit in <code>deliverables/ci-fixes/gitleaks-dependabot-20270102/</code>, with no remote draft PR opened yet. Once the PR is opened, its own <code>pull_request</code> check becomes the live verification: the token permission block in the log should show <code>PullRequests: read</code>, and the <code>gitleaks</code> step should pass. After that merges, commenting <code>@dependabot rebase</code> on the five dependabot PRs re-creates them on the new main, and their three checks should turn green.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition — The gate reached 61 of 62; why was the secret scan red only on dependabot PRs?: https://changgi.archives.ai.kr/blog/posts/gate-61-of-62-dependabot-gitleaks.html</li>
+<li>Previous post — The Gate Now Sits in 57 of 58 Repos. How Do You Know It Actually Stops?: https://changgi.archives.ai.kr/blog/en/posts/gate-selftest-21-repos-57-of-58.html</li>
+<li>gitleaks-action: https://github.com/gitleaks/gitleaks-action</li>
+<li>GitHub Docs — Troubleshooting Dependabot on GitHub Actions (permissions): https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions</li>
+<li>GitHub Docs — GITHUB_TOKEN permissions: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#six-merges-took-the-gate-from-57-of-62-to-61-of-62-one-seat-is-a-frozen-repository">Six merges took the gate from 57 of 62 to 61 of 62; one seat is a frozen repository</a></li><li><a href="#the-gate-self-test-injects-a-defect-into-a-rule-each-repositorys-tests-already-guard">The gate self-test injects a defect into a rule each repository’s tests already guard</a></li><li><a href="#only-kara-project-2-was-refused-by-gh-pr-merge-over-workflow-permissions">Only kara-project #2 was refused by gh pr merge, over workflow permissions</a></li><li><a href="#the-same-night-five-dependabot-prs-in-private-repos-failed-the-secret-scan-15-times">The same night, five dependabot PRs in private repos failed the secret scan 15 times</a></li><li><a href="#the-cause-was-neither-v2-vs-v3-nor-the-comment-setting-it-was-the-tokens-permissions">The cause was neither v2 vs v3 nor the comment setting; it was the token’s permissions</a></li><li><a href="#the-fix-is-a-read-scope-in-three-workflows">The fix is a read scope in three workflows</a></li><li><a href="#both-pieces-of-work-asked-the-same-question">Both pieces of work asked the same question</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html&text=The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav" aria-label="Previous / Next"><a href="../posts/health-issues-auto-close-boundary.html"><span>Previous</span><b>Three Monitoring Issues Opened Overnight. Why Did Only One Close Itself?</b></a><a class="next" href="../posts/supabase-period-average-trap.html"><span>Next</span><b>Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>

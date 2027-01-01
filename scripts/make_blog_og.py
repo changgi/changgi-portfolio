@@ -388,6 +388,22 @@ CARDS = [
          title="Three Issues Open.\nWhy Did Only One\nClose Itself?", size=64,
          sub="2 of 4 false positives · tests 41 → 44 · 30,647 records restored · only #557 closed",
          foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="supabase-average-ko", lang="ko", kicker="클라우드 & 비용 · 8분",
+         title="지워도 1GB 밑으로\n안 내려가는 2.54GB,\n무엇을 옮겼나", size=60,
+         sub="기간 평균 2.54GB · 삭제로 못 막는 1월 3일 402 · 04:26 Pro 이전 · $49.09 → $68.70",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="supabase-average-en", lang="en", kicker="Cloud & Cost · 8 min",
+         title="Delete Every File.\nThe Average Is\nStill 2.4 GB.", size=64,
+         sub="Cycle average 2.54 GB · delete can't stop 402 · 04:26 transfer · $49.09 → $68.70",
+         foot="changgi.archives.ai.kr/blog/en"),
+    dict(name="gate-61-62-ko", lang="ko", kicker="CI 게이트 & 권한 · 9분",
+         title="게이트는 61/62,\n왜 dependabot PR만\n빨간불이었나?", size=58,
+         sub="PR 6건 머지 · kara-project #2 브라우저 머지 · pull_requests: read · 실패 15건",
+         foot="changgi.archives.ai.kr/blog"),
+    dict(name="gate-61-62-en", lang="en", kicker="CI gates & permissions · 9 min",
+         title="61 of 62 Repos.\nWhy Did Dependabot\nPRs Fail?", size=62,
+         sub="6 merges · kara-project #2 browser merge · pull_requests: read · 15 failed runs",
+         foot="changgi.archives.ai.kr/blog/en"),
 ]
 
 FONT_FACE = """

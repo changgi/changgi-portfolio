@@ -6,7 +6,23 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:55:40 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:11:32 +0900</lastBuildDate>
+    <item>
+      <title>Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>At 04:03 KST on 2027-01-02 the free org changgigo showed Storage Size 2.542 / 1 GB (254%) with no new uploads. One batch of 3,351 objects, 5,126.9 MiB, created in 4 minutes 16 seconds on Dec 27 at 01:10 KST was still there. The dashboard&#x27;s 1.40 to 1.68 to 2.31 to 2.54 GB was a time-weighted average over the Dec 21 to Jan 21 cycle catching up to the real storage. Deleting all of it now would still leave about 2.4 GB on Jan 3, so the 402 could not be dodged by deleting. Between 04:26 and 04:33 KST I transferred the two active projects to the changgi Pro org, leaving zero active projects in changgigo. Nine live responses returned 200 and the projected monthly bill went from $49.09 to $68.70.</description>
+    </item>
+    <item>
+      <title>The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?</title>
+      <link>https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html</link>
+      <guid isPermaLink="true">https://changgi.archives.ai.kr/blog/en/posts/gate-61-of-62-dependabot-gitleaks.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>Architecture &amp; Security</category>
+      <description>Between 04:38 and 04:42 KST on 2027-01-02 six draft pull requests were merged and the standard gate pair moved from 57 of 62 repositories to 61 of 62. In all four repositories scripts/gate_selftest.py on main is blob 44ad24f4, 19,316 bytes; the one remaining seat is the frozen repository archive-tools. Only kara-project #2 was refused by GitHub App workflow permissions because a 3-way merge altered ci.yml, so it was merged in the owner&#x27;s browser session. On the same night secret scan steps failed 15 times on five dependabot pull requests in two private repositories. The cause was that gitleaks-action calls the pull request commits API unconditionally on pull_request events and the token lacked pull_requests: read. A patch adds that read scope to three workflows in each repository.</description>
+    </item>
     <item>
       <title>Three Monitoring Issues Opened Overnight. Why Did Only One Close Itself?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/health-issues-auto-close-boundary.html</link>

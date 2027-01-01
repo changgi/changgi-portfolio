@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402? — Records & Reasoning</title>
+<meta name="description" content="At 04:03 KST on 2027-01-02 the free org changgigo showed Storage Size 2.542 / 1 GB (254%) with no new uploads. One batch of 3,351 objects, 5,126.9 MiB, created in 4 minutes 16 seconds on Dec 27 at 01:10 KST was still there. The dashboard&#x27;s 1.40 to 1.68 to 2.31 to 2.54 GB was a time-weighted average over the Dec 21 to Jan 21 cycle catching up to the real storage. Deleting all of it now would still leave about 2.4 GB on Jan 3, so the 402 could not be dodged by deleting. Between 04:26 and 04:33 KST I transferred the two active projects to the changgi Pro org, leaving zero active projects in changgigo. Nine live responses returned 200 and the projected monthly bill went from $49.09 to $68.70.">
+<meta name="author" content="Chang-gi Song">
+<link rel="canonical" href="https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html">
+<link rel="alternate" hreflang="en" href="https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html">
+<link rel="alternate" hreflang="ko" href="https://changgi.archives.ai.kr/blog/posts/supabase-period-average-trap.html">
+<link rel="alternate" type="application/rss+xml" title="Records & Reasoning" href="../../../blog/en/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Records & Reasoning">
+<meta property="og:title" content="Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?">
+<meta property="og:description" content="At 04:03 KST on 2027-01-02 the free org changgigo showed Storage Size 2.542 / 1 GB (254%) with no new uploads. One batch of 3,351 objects, 5,126.9 MiB, created in 4 minutes 16 seconds on Dec 27 at 01:10 KST was still there. The dashboard&#x27;s 1.40 to 1.68 to 2.31 to 2.54 GB was a time-weighted average over the Dec 21 to Jan 21 cycle catching up to the real storage. Deleting all of it now would still leave about 2.4 GB on Jan 3, so the 402 could not be dodged by deleting. Between 04:26 and 04:33 KST I transferred the two active projects to the changgi Pro org, leaving zero active projects in changgigo. Nine live responses returned 200 and the projected monthly bill went from $49.09 to $68.70.">
+<meta property="og:url" content="https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html">
+<meta property="og:image" content="https://changgi.archives.ai.kr/blog/og/supabase-average-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:section" content="Architecture &amp; Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?">
+<meta name="twitter:description" content="At 04:03 KST on 2027-01-02 the free org changgigo showed Storage Size 2.542 / 1 GB (254%) with no new uploads. One batch of 3,351 objects, 5,126.9 MiB, created in 4 minutes 16 seconds on Dec 27 at 01:10 KST was still there. The dashboard&#x27;s 1.40 to 1.68 to 2.31 to 2.54 GB was a time-weighted average over the Dec 21 to Jan 21 cycle catching up to the real storage. Deleting all of it now would still leave about 2.4 GB on Jan 3, so the 402 could not be dodged by deleting. Between 04:26 and 04:33 KST I transferred the two active projects to the changgi Pro org, leaving zero active projects in changgigo. Nine live responses returned 200 and the projected monthly bill went from $49.09 to $68.70.">
+<meta name="twitter:image" content="https://changgi.archives.ai.kr/blog/og/supabase-average-en.png">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?", "description": "At 04:03 KST on 2027-01-02 the free org changgigo showed Storage Size 2.542 / 1 GB (254%) with no new uploads. One batch of 3,351 objects, 5,126.9 MiB, created in 4 minutes 16 seconds on Dec 27 at 01:10 KST was still there. The dashboard's 1.40 to 1.68 to 2.31 to 2.54 GB was a time-weighted average over the Dec 21 to Jan 21 cycle catching up to the real storage. Deleting all of it now would still leave about 2.4 GB on Jan 3, so the 402 could not be dodged by deleting. Between 04:26 and 04:33 KST I transferred the two active projects to the changgi Pro org, leaving zero active projects in changgigo. Nine live responses returned 200 and the projected monthly bill went from $49.09 to $68.70.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "en", "author": {"@type": "Person", "name": "Chang-gi Song", "url": "https://changgi.archives.ai.kr/"}, "mainEntityOfPage": "https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html", "image": "https://changgi.archives.ai.kr/blog/og/supabase-average-en.png", "keywords": "Supabase, Storage, Billing, Quota, Operations", "publisher": {"@type": "Person", "name": "Chang-gi Song"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="../../../blog/en/index.html" aria-label="Records & Reasoning — home">
+      <span class="brand__mark">Records &amp; <em>Reasoning</em></span>
+      <span class="brand__sub">Archives × AI</span>
+    </a>
+    <nav class="site__nav" aria-label="Writing">
+      <a href="../../../blog/en/index.html#posts" aria-current="page">Writing</a>
+      <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+      <a class="nav__hide" href="../../../index.html">Portfolio</a>
+      <a class="nav__rss" href="../../../blog/en/feed.xml" type="application/rss+xml">RSS</a>
+      <a class="nav__lang" href="../../../blog/posts/supabase-period-average-trap.html" hreflang="ko" lang="ko" title="Korean edition">KO</a>
+      <button type="button" class="nav__icon" data-theme-toggle aria-pressed="false" aria-label="Switch to light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-moon="1"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-icon-sun="1" hidden><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="../../../blog/en/index.html">Blog home</a>
+        <span aria-hidden="true">/</span>
+        <span>Architecture &amp; Security</span>
+      </nav>
+      <h1>Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?</h1>
+      <p class="article__dek">The dashboard figure was an average over the cycle, not the stored bytes. Since deleting could not clear the limit, two projects moved to another organization before the grace period ended.</p>
+      <div class="article__meta">
+        <span>Chang-gi Song</span><span class="sep" aria-hidden="true"></span>
+        <span><b>January 2, 2027</b></span><span class="sep" aria-hidden="true"></span>
+        <span>14 min read</span><span class="sep" aria-hidden="true"></span>
+        <span>Architecture &amp; Security</span>
+      </div>
+      <div class="article__tags"><span class="tagline">Supabase</span><span class="tagline">Storage</span><span class="tagline">Billing</span><span class="tagline">Quota</span><span class="tagline">Operations</span></div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <aside class="brief" aria-label="The piece at a glance">
+    <div class="brief__cell brief__cell--q">
+      <p class="brief__k">The question</p>
+      <p class="brief__ask">The dashboard rose from 1.40 to <span class="nw">2.54 GB</span> with no new uploads. What stops the 402 when deleting files cannot?</p>
+      <p class="brief__ans">A cycle average stays near <span class="nw">2.4 GB</span> on Jan 3 even after deleting every file. At <span class="nw">04:26</span>-<span class="nw">04:33</span> KST the two active projects moved to the Pro org; three live sites returned 200 and the bill went from $49.09 to $68.70.</p>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">Who it is for</p>
+      <ul class="brief__who"><li>Developers who received a Supabase free-quota warning</li><li>Operators choosing delete, transfer or upgrade before a deadline</li><li>Anyone who has to read the dashboard&#x27;s average in period figure</li></ul>
+    </div>
+    <div class="brief__cell">
+      <p class="brief__k">How the piece runs</p>
+      <ol class="brief__map"><li><a href="#the-2542-gb-on-the-dashboard-was-an-average-over-the-cycle"><span class="n">01</span><span>The <span class="nw">2.542 GB</span> on the dashboard was an average over the cycle</span></a></li><li><a href="#no-upload-3351-objects-from-one-4-minute-16-second-batch"><span class="n">02</span><span>No upload: 3,351 objects from one 4-minute-16-second batch</span></a></li><li><a href="#140-to-168-to-231-to-254-the-denominator-moved-not-the-storage"><span class="n">03</span><span>1.40 to 1.68 to 2.31 to 2.54: the denominator moved, not the storage</span></a></li><li><a href="#delete-everything-and-the-january-3-average-is-still-24-gb"><span class="n">04</span><span>Delete everything and the January 3 average is still <span class="nw">2.4 GB</span></span></a></li><li><a href="#at-0426-i-picked-option-a-and-moved-two-projects-in-seven-minutes"><span class="n">05</span><span>At <span class="nw">04:26</span> I picked option A and moved two projects in seven minutes</span></a></li><li><a href="#the-projected-bill-went-from-4909-to-6870"><span class="n">06</span><span>The projected bill went from $49.09 to $68.70</span></a></li><li><a href="#nine-live-responses-checked-for-downtime"><span class="n">07</span><span>Nine live responses checked for downtime</span></a></li><li><a href="#what-is-left-and-what-i-could-not-verify"><span class="n">08</span><span>What is left and what I could not verify</span></a></li></ol>
+    </div>
+    <div class="brief__layers">
+      <p class="brief__k">Layers</p>
+      <ol><li>L1 — <span class="nw">2.54 GB</span> is not new uploads</li><li>L2 — deleting still leaves <span class="nw">2.4 GB</span></li><li>L3 — <span class="nw">04:26</span> transfer, <span class="nw">04:56</span> check</li></ol>
+    </div>
+  </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="article__grid">
+      <article class="prose">
+<p class="lead">At <span class="nw">04:03</span> KST on January 2, the Usage Summary for the Supabase free org <code>changgigo</code> opened with <code>Storage Size 2.542 / 1 GB (254%)</code>. No new file had been uploaded. The last upload was a batch of 1,117 tracks that started at <span class="nw">01:10</span> KST on December 27 and finished 4 minutes 16 seconds later. Yet the number climbed day by day: 1.40 on December 29, 1.68 on December 30, 2.31 on January 1, 2.54 on January 2.</p>
+<p>The banner above it read: <code>Your grace period has started. Your organization went over its quota (Storage Size Exceeded). You can continue with your projects until your grace period ends on 03 Jan, 2027. After that, the Fair Use Policy will apply. If restrictions are applied, requests to your projects will return a 402 status code.</code> On December 30 the same banner had given the grace end as January 28. Today it said January 3. The screen does not explain the change.</p>
+<p>This post covers why the number rose with no uploads, why deleting every file would not bring it down, and what was actually moved before the grace period ended, with the live responses checked afterwards.</p>
+<h2 id="the-2542-gb-on-the-dashboard-was-an-average-over-the-cycle"><span class="num">01</span>The <span class="nw">2.542 GB</span> on the dashboard was an average over the cycle</h2>
+<p>The rest of the Usage Summary at <span class="nw">04:04</span> was inside its limits. The billing cycle ran from 21 Dec 2026 to 21 Jan 2027.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Used / limit</th>
+<th>Share</th>
+<th>Dashboard wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage Size</td>
+<td>2.542 / <span class="nw">1 GB</span></td>
+<td><span class="nw">254%</span></td>
+<td>Average in period <span class="nw">2.54 GB</span> · Overage in period <span class="nw">1.54 GB</span></td>
+</tr>
+<tr>
+<td>Database Size</td>
+<td>0.516 / <span class="nw">0.5 GB</span></td>
+<td><span class="nw">103%</span></td>
+<td>over the per-project mark</td>
+</tr>
+<tr>
+<td>Egress</td>
+<td>0.246 / <span class="nw">5 GB</span></td>
+<td><span class="nw">5%</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Cached Egress</td>
+<td>0.159 / <span class="nw">5 GB</span></td>
+<td><span class="nw">3%</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Log Ingestion</td>
+<td>0.033 / <span class="nw">1 GB</span></td>
+<td><span class="nw">3%</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Monthly Active Users</td>
+<td>1 / 50,000</td>
+<td>&lt;<span class="nw">1%</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Opening the Storage Size card shows three lines: <code>Sum of all objects in your storage buckets</code>, <code>Average in period 2.54 GB</code>, <code>Overage in period 1.54 GB</code>. Below them sits <code>Billing is prorated down to the hour and will be displayed GB-Hrs</code>. The value being compared with the <span class="nw">1 GB</span> limit is a time-weighted average.</p>
+<p>The <span class="nw">0.516 GB</span> of database is almost all one project: the dashboard listed <code>open-go-kr-archive</code> at <span class="nw">491.98 MB</span> and <code>shipfast-ai</code> at <span class="nw">45.15 MB</span>. The org held nine projects and only two were active, <code>open-go-kr-archive</code> and <code>shipfast-ai</code>. The other seven (<code>archives-restore-kr</code>, <code>edu-collab</code>, <code>iarna</code>, <code>mylingo</code>, <code>power_mylingo</code>, <code>vehicle-driving-log</code>, <code>villa-inventory</code>) were paused and consumed nothing.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/supabase-usage-0102.png" alt="Screenshot: the Supabase changgigo free org Usage Summary at 04:04 KST on 2027-01-02. Billing cycle 21 Dec 2026 - 21 Jan 2027. Storage Size 2.542 / 1 GB (254%), Database Size 0.516 / 0.5 GB (103%), Egress 0.246 / 5 GB (5%), Cached Egress 0.159 / 5 GB (3%), Log Ingestion 0.033 / 1 GB (3%), Monthly Active Users 1 / 50,000 MAU. The orange banner at the top says the grace period ends on 03 Jan, 2027 and that requests will return a 402 status code afterwards." width="960" height="472" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 1. The usage summary at <span class="nw">04:04</span> KST on January 2, 2027. Storage is at <span class="nw">254%</span> and database at <span class="nw">103%</span>, both in red, and the banner gives the grace end as January 3.</figcaption></figure>
+
+<h2 id="no-upload-3351-objects-from-one-4-minute-16-second-batch"><span class="num">02</span>No upload: 3,351 objects from one 4-minute-16-second batch</h2>
+<p>In the SQL Editor of <code>shipfast-ai</code> I counted <code>storage.objects</code> by bucket. The result was three rows, 1,117 objects each. Total 3,351 objects, 5,126.9 MiB, which is <span class="nw">5,375.9 MB</span> in decimal units, or <span class="nw">5.376 GB</span>.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th style="text-align: right;">Objects</th>
+<th style="text-align: right;">MiB</th>
+<th style="text-align: right;">Decimal MB</th>
+<th>First to last created (UTC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>musicfast-audio (private)</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">4,691.6</td>
+<td style="text-align: right;">4,919.5</td>
+<td><span class="nw">16:10:43</span> to <span class="nw">16:14:56</span></td>
+</tr>
+<tr>
+<td>musicfast-previews (public)</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">358.3</td>
+<td style="text-align: right;">375.7</td>
+<td><span class="nw">16:10:42</span> to <span class="nw">16:14:55</span></td>
+</tr>
+<tr>
+<td>musicfast-covers (public)</td>
+<td style="text-align: right;">1,117</td>
+<td style="text-align: right;">77.0</td>
+<td style="text-align: right;">80.7</td>
+<td><span class="nw">16:10:40</span> to <span class="nw">16:14:55</span></td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">3,351</td>
+<td style="text-align: right;">5,126.9</td>
+<td style="text-align: right;">5,375.9</td>
+<td><span class="nw">16:10:40</span> to <span class="nw">16:14:56</span></td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Every <code>created_at</code> falls between <span class="nw">16:10:40</span> and <span class="nw">16:14:56</span> UTC on December 26. In KST that is <span class="nw">01:10:40</span> to <span class="nw">01:14:56</span> on December 27, a single batch of 4 minutes 16 seconds. No object was created in any other hour.</p>
+<p>By MIME type the rows are <code>audio/mpeg</code> 2,234 objects at 5,049.9 MiB (audio plus previews) and <code>image/jpeg</code> 1,117 objects at 77.0 MiB (covers). Audio files average 4.2 MiB with a maximum of 6.1 MiB, previews average 0.32 MiB with a maximum of 0.4 MiB, and covers top out at 0.2 MiB.</p>
+<p>All 1,117 rows in <code>music_tracks</code> carry an <code>audio_storage_path</code>, and the lowest path <code>audio/0001-saebyeok-du-siui-piano.mp3</code> matches an object name in the bucket. There are no missing tracks and effectively no orphan objects. The upload record from that night (<code>deliverables/musicfast/BULK_1117_20261227.md</code>) lists audio <span class="nw">4,919.5 MB</span>, previews <span class="nw">375.7 MB</span> and covers <span class="nw">80.7 MB</span>, the same figures today&rsquo;s SQL returned to the decimal. There was no second upload and no growth by itself; the 1,117 tracks uploaded that morning are exactly what remains.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/supabase-storage-chart-0102.png" alt="Screenshot: the Storage Size section of Supabase Usage. Included in Free Plan 1 GB, Average in period 2.54 GB, Overage in period 1.54 GB. The Average Storage Size per day bar chart reads about 3.1 GB on 26 Dec, 3.1 GB on 27 Dec, and stays flat at the 5 GB line from 28 Dec on. Above it the Database Size lists open-go-kr-archive 491.98 MB and shipfast-ai 45.15 MB." width="960" height="472" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 2. The Storage Size section of the same page. Daily bars stay flat at the <span class="nw">5 GB</span> line from December 28, while the period average reads <span class="nw">2.54 GB</span>.</figcaption></figure>
+
+<h2 id="140-to-168-to-231-to-254-the-denominator-moved-not-the-storage"><span class="num">03</span>1.40 to 1.68 to 2.31 to 2.54: the denominator moved, not the storage</h2>
+<p>I read the daily bar heights from the chart&rsquo;s SVG coordinates. December 26 and 27 sit near <span class="nw">3.1 GB</span>; from December 28 to January 1 the bars sit at about 4.8 to <span class="nw">5.0 GB</span>, flat. The bars do not move while one number climbs: the period average.</p>
+<p>The arithmetic agrees. From the cycle start on December 21 until <span class="nw">01:10</span> on December 27 the stored amount was zero. Since then 5.13 GiB has been in place for 6.13 days. That accumulates to 6.13 × 5.13 = 31.4 GiB-days. Dividing by 11.8 days elapsed at <span class="nw">04:00</span> on January 2 gives 2.66 GiB. This is a rough model, but it tracks the dashboard&rsquo;s <span class="nw">2.54 GB</span>, and the four readings 1.40, 1.68, 2.31 and 2.54 all sit on the same curve.</p>
+<p>Storage stays the same while the denominator, elapsed time, grows, so the average climbs toward the real storage instead of falling. Left alone, the average reaches 5.13 GiB × 25 days ÷ 31 days ≈ <span class="nw">4.14 GB</span> at the cycle reset on January 21.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: stored amount versus period average. Over the 31-day cycle from 2026-12-21 to 2027-01-21 the actual storage steps up to 5.13 GiB at 01:10 on December 27 and stays flat. The 1 GB free limit line sits far below. The period average starts at zero on December 27, rises through 1.40 on December 29, 1.68 on December 30, 2.31 on January 1 and 2.54 GB on January 2, and ends the cycle near 4.14 GB if nothing is done. Even deleting everything on January 2 leaves the January 3 average near 2.4 GB, above the 1 GB line. The vertical axis runs from 0 to 6 GB in steps of 1 GB.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Storage has been flat at 5.13 GiB since Dec 27. The line that climbs is the period average.</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Cycle 2026-12-21 to 2027-01-21 (31 days) · dashboard "Average in period" (time-weighted) · vertical axis in GB</text>
+
+  <line x1="70" y1="95" x2="870" y2="95" stroke="#e2e8f0"/>
+  <line x1="70" y1="140" x2="870" y2="140" stroke="#e2e8f0"/>
+  <line x1="70" y1="185" x2="870" y2="185" stroke="#e2e8f0"/>
+  <line x1="70" y1="230" x2="870" y2="230" stroke="#e2e8f0"/>
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#fee2e2"/>
+  <line x1="70" y1="320" x2="870" y2="320" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="58" y="99" font-size="10" fill="#64748b" text-anchor="end">5</text>
+  <text x="58" y="144" font-size="10" fill="#64748b" text-anchor="end">4</text>
+  <text x="58" y="189" font-size="10" fill="#64748b" text-anchor="end">3</text>
+  <text x="58" y="234" font-size="10" fill="#64748b" text-anchor="end">2</text>
+  <text x="58" y="279" font-size="10" fill="#64748b" text-anchor="end">1</text>
+  <text x="58" y="324" font-size="10" fill="#64748b" text-anchor="end">0</text>
+
+  <line x1="224.8" y1="60" x2="224.8" y2="320" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <line x1="405.5" y1="60" x2="405.5" y2="320" stroke="#b91c1c" stroke-dasharray="4 3"/>
+  <text x="224.8" y="336" font-size="10" fill="#475569" text-anchor="middle">Dec 27 01:10</text>
+  <text x="405.5" y="336" font-size="10" fill="#b91c1c" text-anchor="middle">Jan 3 grace ends</text>
+  <text x="70" y="336" font-size="10" fill="#475569" text-anchor="middle">Dec 21</text>
+  <text x="870" y="336" font-size="10" fill="#475569" text-anchor="middle">Jan 21</text>
+
+  <line x1="70" y1="275" x2="870" y2="275" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="864" y="269" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="end">Free limit 1 GB</text>
+
+  <polyline points="70,320 224.8,320 224.8,89.2 870,89.2" fill="none" stroke="#64748b" stroke-width="2.4"/>
+  <text x="600" y="82" font-size="11.5" font-weight="700" fill="#334155">Real storage 5.13 GiB (5.376 GB) · 3,351 objects</text>
+
+  <polyline points="224.8,320.0 250.6,287.0 276.5,257.0 302.3,244.4 328.1,227.7 353.9,216.1 379.7,205.7" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+  <polyline points="379.7,205.7 405.5,201.9 457.1,181.5 508.7,170.6 560.3,162.1 611.9,155.1 663.5,149.4 715.2,144.6 766.8,140.4 818.4,136.9 870,133.8" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="379.7" cy="205.7" r="4.5" fill="#1d4ed8"/>
+  <text x="388" y="199" font-size="11" font-weight="700" fill="#1d4ed8">Jan 2 04:04 → 2.54 GB</text>
+  <text x="746" y="125" font-size="10.5" fill="#1d4ed8">no action: Jan 21 ≈ 4.14 GB</text>
+
+  <polyline points="379.7,205.7 405.5,212.9 560.3,244.6 715.2,268.1 870,274.4" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="2 4"/>
+  <circle cx="405.5" cy="212.9" r="3.6" fill="#047857"/>
+  <text x="418" y="226" font-size="10.5" font-weight="700" fill="#047857">delete all on Jan 2: Jan 3 ≈ 2.4 GB, still a 402</text>
+
+  <text x="24" y="362" font-size="10.5" fill="#475569">Four measured points: Dec 29 1.40 · Dec 30 1.68 · Jan 1 2.31 · Jan 2 2.54 GB. The curve is a simple model, 5.13 GiB × days elapsed ÷ cycle days.</text>
+  <text x="24" y="380" font-size="10" fill="#64748b">Source: Supabase Usage Summary at 04:04 KST, 2027-01-02 · Average Storage Size per day bars (about 5 GB from Dec 28) · DIAGNOSIS.md §3-§4</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 3. The stored amount is flat at 5.13 GiB from December 27. The period average climbs toward it and would reach about <span class="nw">4.14 GB</span> at the end of the cycle. Deleting everything on January 2 still leaves about <span class="nw">2.4 GB</span> on January 3.</figcaption></figure>
+
+<h2 id="delete-everything-and-the-january-3-average-is-still-24-gb"><span class="num">04</span>Delete everything and the January 3 average is still <span class="nw">2.4 GB</span></h2>
+<p>I re-ran the arithmetic against the Supabase Billing FAQ and pricing page. The penalties are a paused project, a read-only database, a block on creating or transferring projects, and HTTP 402 for API requests. The FAQ says restrictions usually apply to every project in the organization. When a storage overage triggers a restriction, listing and deleting objects still works, while downloads, uploads and other services return 402. The restriction lifts immediately on a Pro upgrade or at the cycle reset on January 21, and support does not extend the grace period.</p>
+<p>The FAQ also has this line: <code>Pausing or deleting a project stops new usage from accumulating, but does not remove usage that already occurred during the current billing cycle.</code> Pausing or deleting a project leaves the average already accumulated in the cycle on the organization&rsquo;s record.</p>
+<p>I computed the January 3 average, 13.2 days into the cycle, for three scenarios.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Scenario at January 3</th>
+<th style="text-align: right;">Period average</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do nothing</td>
+<td style="text-align: right;">≈ <span class="nw">2.8 GB</span></td>
+<td>restricted</td>
+</tr>
+<tr>
+<td>Delete all 5.13 GiB of storage now</td>
+<td style="text-align: right;">≈ <span class="nw">2.4 GB</span></td>
+<td>still over → restricted</td>
+</tr>
+<tr>
+<td>Delete audio only (0.425 GiB left)</td>
+<td style="text-align: right;">≈ <span class="nw">2.6 GB</span></td>
+<td>restricted</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>Even with everything deleted, the average would not drop below <span class="nw">1 GB</span> until around January 20. The database is over on its own account: clearing storage alone leaves 0.516 / <span class="nw">0.5 GB</span> to trip the next cycle.</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 420" role="img" aria-label="Diagram: four options and the 04:26 decision. Option A moves the two active projects to the changgi Pro org: about 20 dollars a month more, no downtime, projected bill 68.70 dollars; it was chosen. Option B moves audio to Cloudflare R2 and deletes Supabase Storage: zero cost, but roughly three weeks of 402 from January 3 to 21 and an over-limit database remain. Option C upgrades changgigo itself to Pro at about 38.5 dollars a month. Option D backs up and deletes everything: zero cost, the January 3 restriction stays. The timeline below runs 04:03 diagnosis start, 04:22 diagnosis end, 04:26 approval of option A, 04:33 both transfers succeeded, 04:56 live re-check.">
+  <rect x="0" y="0" width="900" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Four ways to stop the Jan 3 402. At 04:26 the choice was A.</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">Diagnosis 2027-01-02 04:03-04:22 KST (read-only) · approval 04:26 · execution 04:26-04:33 KST</text>
+
+  <rect x="24" y="68" width="204" height="168" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+  <text x="38" y="90" font-size="12.5" font-weight="700" fill="#047857">A · move to changgi Pro (chosen)</text>
+  <text x="38" y="110" font-size="10.5" fill="#334155">both active projects transferred</text>
+  <text x="38" y="128" font-size="10.5" fill="#334155">+$10 × 2 = +$20 a month</text>
+  <text x="38" y="146" font-size="10.5" fill="#334155">projected $49.09 to $68.70</text>
+  <text x="38" y="164" font-size="10.5" fill="#334155">0 downtime · 0 deletes · 0 code edits</text>
+  <text x="38" y="186" font-size="10.5" font-weight="700" fill="#047857">04:26-04:33 both succeeded</text>
+  <text x="38" y="204" font-size="10" fill="#64748b">changgigo active 0 → no 402 target</text>
+  <text x="38" y="222" font-size="10" fill="#64748b">Pro: 100 GB storage · 8 GB DB per project</text>
+
+  <rect x="236" y="68" width="204" height="168" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="250" y="90" font-size="12.5" font-weight="700" fill="#0f172a">B · R2 move + delete Storage</text>
+  <text x="250" y="110" font-size="10.5" fill="#334155">$0 · frees 4.58 GiB</text>
+  <text x="250" y="128" font-size="10.5" fill="#b45309">Jan 3 to Jan 21: about 3 weeks of 402</text>
+  <text x="250" y="146" font-size="10.5" fill="#334155">R2 activation stuck on a payment error</text>
+  <text x="250" y="164" font-size="10.5" fill="#334155">DB 0.516 / 0.5 GB still over</text>
+  <text x="250" y="186" font-size="10" fill="#64748b">only viable if two projects can be</text>
+  <text x="250" y="202" font-size="10" fill="#64748b">down for three weeks</text>
+
+  <rect x="448" y="68" width="204" height="168" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="462" y="90" font-size="12.5" font-weight="700" fill="#0f172a">C · upgrade changgigo to Pro</text>
+  <text x="462" y="110" font-size="10.5" fill="#334155">lifted at once · no transfer</text>
+  <text x="462" y="128" font-size="10.5" fill="#334155">about $35 + tax ≈ $38.5 a month</text>
+  <text x="462" y="146" font-size="10.5" fill="#334155">≈ $27.5 if open-go is paused</text>
+  <text x="462" y="164" font-size="10.5" fill="#b45309">pays the Pro base fee twice</text>
+  <text x="462" y="186" font-size="10" fill="#64748b">changgi Pro $49 + new Pro</text>
+  <text x="462" y="202" font-size="10" fill="#64748b">≈ $87 a month in total</text>
+
+  <rect x="660" y="68" width="216" height="168" rx="9" fill="#ffffff" stroke="#64748b"/>
+  <text x="674" y="90" font-size="12.5" font-weight="700" fill="#0f172a">D · back up and delete all</text>
+  <text x="674" y="110" font-size="10.5" fill="#334155">$0 · real storage 0</text>
+  <text x="674" y="128" font-size="10.5" fill="#b45309">Jan 3 restriction unchanged</text>
+  <text x="674" y="146" font-size="10.5" fill="#334155">MusicFast audio offline</text>
+  <text x="674" y="164" font-size="10.5" fill="#334155">re-upload from local originals</text>
+
+  <line x1="40" y1="330" x2="860" y2="330" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="80" cy="330" r="6" fill="#64748b"/>
+  <text x="80" y="314" font-size="10" fill="#475569" text-anchor="middle">04:03</text>
+  <text x="80" y="352" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">diagnosis starts</text>
+  <text x="80" y="368" font-size="10" fill="#475569" text-anchor="middle">read-only · 0 changes</text>
+
+  <circle cx="255" cy="330" r="6" fill="#64748b"/>
+  <text x="255" y="314" font-size="10" fill="#475569" text-anchor="middle">04:22</text>
+  <text x="255" y="352" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">diagnosis done</text>
+  <text x="255" y="368" font-size="10" fill="#475569" text-anchor="middle">3,351 objects · 5,126.9 MiB</text>
+
+  <circle cx="430" cy="330" r="6" fill="#1d4ed8"/>
+  <text x="430" y="314" font-size="10" fill="#475569" text-anchor="middle">04:26</text>
+  <text x="430" y="352" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">option A approved</text>
+  <text x="430" y="368" font-size="10" fill="#475569" text-anchor="middle">user choice card</text>
+
+  <circle cx="605" cy="330" r="6" fill="#047857"/>
+  <text x="605" y="314" font-size="10" fill="#475569" text-anchor="middle">04:33</text>
+  <text x="605" y="352" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">2 transfers succeeded</text>
+  <text x="605" y="368" font-size="10" fill="#475569" text-anchor="middle">changgigo active 0</text>
+
+  <circle cx="790" cy="330" r="6" fill="#047857"/>
+  <text x="790" y="314" font-size="10" fill="#475569" text-anchor="middle">04:56</text>
+  <text x="790" y="352" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">live re-check</text>
+  <text x="790" y="368" font-size="10" fill="#475569" text-anchor="middle">3 services returned 200</text>
+
+  <text x="24" y="404" font-size="10" fill="#64748b">Source: DIAGNOSIS.md §5-§6 · transfer/REPORT.md · Billing page 04:32 KST, 2027-01-02 · dollar amounts before and after tax as labelled</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 4. Options A to D and the timeline from <span class="nw">04:03</span> to <span class="nw">04:56</span>. Only option A could run before the grace deadline with no downtime.</figcaption></figure>
+
+<h2 id="at-0426-i-picked-option-a-and-moved-two-projects-in-seven-minutes"><span class="num">05</span>At <span class="nw">04:26</span> I picked option A and moved two projects in seven minutes</h2>
+<p>The diagnosis ran from <span class="nw">04:03</span> to <span class="nw">04:22</span> and was read-only: no delete, no pause, no upgrade, no key change. Option A, moving the two active projects to <code>changgi</code> Pro, was approved at <span class="nw">04:26</span> and executed from <span class="nw">04:26</span> to <span class="nw">04:33</span>, seven minutes.</p>
+<p>In the dashboard&rsquo;s Transfer project dialog the target organization was <code>changgi</code>. The dialog carried two notices: <code>The costs for the target organization will increase by $10/month, as it already has active projects.</code> and a line saying a paid organization allows a free upgrade to Micro compute. The first applies per project, so two transfers add $20 a month. The free-upgrade button was not pressed, and both projects stayed on NANO. The toasts read <code>Successfully transferred project shipfast-ai.</code> and <code>Successfully transferred project open-go-kr-archive.</code> No card entry, 2FA, CAPTCHA or immediate charge appeared.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/supabase-transfer-dialog-0102.png" alt="Screenshot: the Supabase Transfer project shipfast-ai dialog. Select Target Organization shows changgi selected. A yellow notice says the costs for the target organization will increase by $10 per month, as it already has active projects, and another note says a paid organization allows a free upgrade to Micro compute. Cancel and Transfer Project buttons sit at the bottom." width="960" height="472" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 5. The Transfer project dialog for shipfast-ai around <span class="nw">04:27</span>. Target org changgi, and the notice states +$10 a month.</figcaption></figure>
+
+<p>The project lists showed the result. <code>changgigo</code> went from nine projects to seven, and all seven are PAUSED. Its sidebar reads <code>Database size 0 / 500 MB</code> and <code>File storage 2.54 / 1 GB</code>. The storage number is the period average and will fall until the cycle reset on January 21. The top banner stays, but there are zero active projects in changgigo for it to restrict. The seven paused projects were not touched.</p>
+<p><code>changgi</code> Pro went from three projects to five, all ACTIVE. The two arrivals, <code>open-go-kr-archive</code> and <code>shipfast-ai</code>, show <code>Status: Healthy</code> and <code>Last backup 2 hours ago</code> on Project Overview. Both sit in ap-northeast-2 on NANO compute. The three existing projects are <code>records-ai-workspace</code> (MICRO), <code>semi-dashboard</code> (MICRO) and <code>stock-valuation-platform</code> (NANO).</p>
+<figure class="fig"><div class="fig__scroll">
+<svg viewBox="0 0 900 400" role="img" aria-label="Diagram: organization structure before and after the transfer. Before, changgigo Free holds two active projects, shipfast-ai and open-go-kr-archive, plus seven paused, with storage period average 2.54 GB against 1 GB, database 0.516 against 0.5 GB, and grace ending January 3. Between 04:26 and 04:33 two Transfer actions move both projects to changgi Pro. After, changgi Pro holds five projects, all active, with open-go-kr-archive and shipfast-ai added on NANO. changgigo keeps only seven paused projects, zero active, and database 0 of 500 MB, so no project is left to receive the 402.">
+  <rect x="0" y="0" width="900" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">One move left zero active projects for the 402 to hit</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2027-01-02 04:26-04:33 KST · Transfer project twice · 0 deletes · 0 code changes</text>
+
+  <rect x="24" y="70" width="270" height="250" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+  <text x="40" y="94" font-size="12.5" font-weight="700" fill="#b45309">Before · changgigo (Free)</text>
+  <text x="40" y="116" font-size="10.5" fill="#334155">2 active · 7 paused</text>
+  <rect x="40" y="128" width="238" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="142" font-size="10.5" font-weight="700" fill="#0f172a">shipfast-ai · oxmahiukcsptjjrufuaz</text>
+  <text x="52" y="157" font-size="10" fill="#475569">NANO · Storage 5.13 GiB · DB 45.15 MB</text>
+  <rect x="40" y="170" width="238" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="184" font-size="10.5" font-weight="700" fill="#0f172a">open-go-kr-archive · tnsqkpuvdiinzljnfubu</text>
+  <text x="52" y="199" font-size="10" fill="#475569">NANO · DB 491.98 MB · Storage 0</text>
+  <text x="40" y="226" font-size="10.5" fill="#b45309">Storage 2.54 / 1 GB (254%, period average)</text>
+  <text x="40" y="244" font-size="10.5" fill="#b45309">Database 0.516 / 0.5 GB (103%)</text>
+  <text x="40" y="262" font-size="10.5" fill="#b91c1c">grace ends Jan 3 → 402 after that</text>
+  <text x="40" y="284" font-size="10" fill="#64748b">paused 7: archives-restore-kr · edu-collab · iarna</text>
+  <text x="40" y="299" font-size="10" fill="#64748b">mylingo · power_mylingo · vehicle-driving-log</text>
+  <text x="40" y="314" font-size="10" fill="#64748b">villa-inventory</text>
+
+  <line x1="300" y1="190" x2="346" y2="190" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="346,182 358,190 346,198" fill="#334155"/>
+  <text x="329" y="170" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Transfer ×2</text>
+  <text x="329" y="216" font-size="10" fill="#334155" text-anchor="middle">+$10/mo × 2</text>
+  <text x="329" y="231" font-size="10" fill="#334155" text-anchor="middle">04:26-04:33</text>
+
+  <rect x="366" y="70" width="300" height="250" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+  <text x="382" y="94" font-size="12.5" font-weight="700" fill="#047857">After · changgi (Pro)</text>
+  <text x="382" y="116" font-size="10.5" fill="#334155">5 ACTIVE · 2 new on NANO + 3 existing</text>
+  <rect x="382" y="128" width="268" height="32" rx="6" fill="#ffffff" stroke="#047857"/>
+  <text x="394" y="142" font-size="10.5" font-weight="700" fill="#0f172a">open-go-kr-archive · ACTIVE · Healthy · NANO</text>
+  <text x="394" y="155" font-size="10" fill="#475569">DB 491.98 MB fits the 8 GB per-project limit</text>
+  <rect x="382" y="164" width="268" height="32" rx="6" fill="#ffffff" stroke="#047857"/>
+  <text x="394" y="178" font-size="10.5" font-weight="700" fill="#0f172a">shipfast-ai · ACTIVE · Healthy · NANO</text>
+  <text x="394" y="191" font-size="10" fill="#475569">Storage 5.13 GiB fits the 100 GB allowance</text>
+  <text x="382" y="216" font-size="10.5" fill="#334155">records-ai-workspace · MICRO</text>
+  <text x="382" y="233" font-size="10.5" fill="#334155">semi-dashboard · MICRO</text>
+  <text x="382" y="250" font-size="10.5" fill="#334155">stock-valuation-platform · NANO</text>
+  <text x="382" y="274" font-size="10.5" fill="#047857">100 GB storage · 8 GB DB per project · 250 GB egress</text>
+  <text x="382" y="292" font-size="10.5" fill="#047857">projected bill $49.09 to $68.70 a month (due Jan 29)</text>
+  <text x="382" y="310" font-size="10" fill="#64748b">free Micro upgrade not pressed; both stayed NANO</text>
+
+  <rect x="680" y="70" width="196" height="250" rx="10" fill="#ffffff" stroke="#64748b"/>
+  <text x="696" y="94" font-size="12.5" font-weight="700" fill="#0f172a">After · changgigo</text>
+  <text x="696" y="116" font-size="10.5" fill="#334155">7 paused · 0 active</text>
+  <text x="696" y="140" font-size="10.5" fill="#047857">Database 0 / 500 MB</text>
+  <text x="696" y="160" font-size="10.5" fill="#334155">File storage 2.54 / 1 GB</text>
+  <text x="696" y="177" font-size="10" fill="#64748b">period average, falls until the Jan 21 reset</text>
+  <text x="696" y="202" font-size="10.5" fill="#334155">banner remains, but</text>
+  <text x="696" y="220" font-size="10.5" font-weight="700" fill="#047857">0 active projects to restrict</text>
+  <text x="696" y="246" font-size="10" fill="#64748b">7 paused projects untouched</text>
+  <text x="696" y="268" font-size="10" fill="#64748b">0 deletes · 0 pauses · 0 key changes</text>
+
+  <text x="24" y="348" font-size="10.5" fill="#475569">Both project refs are unchanged, and no external setting was edited. The three services answered 200 after the transfer (Figure 6 and the table below).</text>
+  <text x="24" y="366" font-size="10" fill="#64748b">Source: transfer/REPORT.md §1-§4 · dashboard screenshots 04:26-04:32 KST · 09-after-changgi-list.png · 10-after-changgigo-list.png</text>
+  <text x="24" y="386" font-size="10" fill="#64748b">Orgs: changgi/garrzzqnlmuxzmnllksm (Pro, ap-northeast-2) · changgigo/micjpdyaoovpornxwddm (Free)</text>
+</svg>
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 6. Before and after the transfer from <span class="nw">04:26</span> to <span class="nw">04:33</span>. Two active projects moved to changgi Pro, and changgigo kept only seven paused projects with no target left for the 402.</figcaption></figure>
+
+<h2 id="the-projected-bill-went-from-4909-to-6870"><span class="num">06</span>The projected bill went from $49.09 to $68.70</h2>
+<p>Right after the transfer, the Upcoming Invoice on the <code>changgi</code> Billing page showed the cycle <code>December 29 - January 29</code> with 27 days left. Spend cap was enabled.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costs to date — Pro Plan</td>
+<td style="text-align: right;">$25.00</td>
+</tr>
+<tr>
+<td>Projected Costs</td>
+<td style="text-align: right;">$37.45</td>
+</tr>
+<tr>
+<td>Subtotal</td>
+<td style="text-align: right;">$62.45</td>
+</tr>
+<tr>
+<td>Tax (<span class="nw">10.01%</span>)</td>
+<td style="text-align: right;">$6.25</td>
+</tr>
+<tr>
+<td>Projected Total (due on January 29)</td>
+<td style="text-align: right;">$68.70</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>That is $19.61 above the $49.09 projected on December 29. The dashboard notes <code>Add-on changes or new projects may take up to an hour to appear</code>, so the figure can move a little. The Usage page at <span class="nw">04:32</span> read Egress 0.755 / <span class="nw">250 GB</span>, Log Ingestion 0.176 / <span class="nw">20 GB</span>, Storage Size 0 / <span class="nw">100 GB</span> (still zero because of a one-hour aggregation lag), Micro Compute Hours 270h ($3.63), and five project disks including <span class="nw">2 GB</span> each for open-go-kr-archive and shipfast-ai.</p>
+<figure class="fig"><div class="fig__scroll">
+<img src="/blog/assets/2027-01-02/supabase-billing-0102.png" alt="Screenshot: the Billing page of the changgi Pro org at 04:32 KST on 2027-01-02. Upcoming Invoice for December 29 to January 29, 27 days left. Costs to date 25.00 dollars, Projected Costs 37.45 dollars, Subtotal 62.45 dollars, Tax 10.01% 6.25 dollars, Projected Total (due on January 29) 68.70 dollars. Spend cap is enabled." width="960" height="472" loading="lazy" decoding="async">
+
+</div><p class="fig__hint">Scroll sideways →</p><figcaption>Figure 7. The changgi Pro Upcoming Invoice right after the transfer. Projected total $68.70, due January 29.</figcaption></figure>
+
+<h2 id="nine-live-responses-checked-for-downtime"><span class="num">07</span>Nine live responses checked for downtime</h2>
+<p>From <span class="nw">04:29</span> to <span class="nw">04:32</span> I checked the three services. While writing this I re-ran the same addresses at <span class="nw">04:56</span>. The status codes and byte counts matched.</p>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Method</th>
+<th><span class="nw">04:29</span>-<span class="nw">04:32</span> KST</th>
+<th><span class="nw">04:56</span> KST re-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>musicfast.archives.ai.kr home</td>
+<td>GET</td>
+<td>200 · 159,547 B</td>
+<td>200 · 159,547 B</td>
+</tr>
+<tr>
+<td>musicfast-covers public bucket jpg</td>
+<td>GET</td>
+<td>200 · image/jpeg 43,676 B</td>
+<td>—</td>
+</tr>
+<tr>
+<td>musicfast-previews public bucket mp3</td>
+<td>GET</td>
+<td>200 · audio/mpeg 336,358 B</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/api/stream/0001-saebyeok-du-siui-piano</code></td>
+<td>GET</td>
+<td>302 to signed URL then 200 · audio/mpeg 4,326,656 B · <code>x-musicfast-stream: full</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>musicfast <code>/api/health</code></td>
+<td>GET</td>
+<td>200 · tracks 1117 · freeTracks 15 · audio supabase-storage-signed-url</td>
+<td>200 · version 0.2.0 · series 15 · polar true · webhook true</td>
+</tr>
+<tr>
+<td>shipfast.archives.ai.kr home</td>
+<td>GET</td>
+<td>200 · 112,571 B</td>
+<td>200 · 112,571 B</td>
+</tr>
+<tr>
+<td>shipfast <code>/api/health</code></td>
+<td>GET</td>
+<td>200 · service shipfast-ai · version 0.1.0</td>
+<td>200 · same values</td>
+</tr>
+<tr>
+<td>open-go-kr-archive.vercel.app/</td>
+<td>GET</td>
+<td>200 · rendered &ldquo;about 491,383 documents collected&rdquo;</td>
+<td>200 · 83,347 B</td>
+</tr>
+<tr>
+<td>open-go-kr-archive.vercel.app/stats</td>
+<td>GET</td>
+<td>200 · per-agency and disclosure charts</td>
+<td>200 · 15,102 B</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<p>The project overview right after the transfer showed <code>shipfast-ai</code> with 461 requests in the last 24 hours, <span class="nw">98.0%</span> success, CPU <span class="nw">3%</span>, disk <span class="nw">16%</span>, RAM <span class="nw">57%</span> and 9 of 60 connections. <code>open-go-kr-archive</code> showed 72 requests, <span class="nw">73.6%</span> success and 0 Postgres errors.</p>
+<p>One pre-existing display bug came up during the check. The <code>/documents</code> and <code>/stats</code> pages of <code>open-go-kr-archive</code> show <code>0 items</code> at the top because the <code>count: exact</code> query exceeds the 4-second database limit at roughly 490,000 rows and returns null. The page itself says so, and the estimate of about 491,383, the recent list and the charts all read real data. It predates the transfer, so I left the code alone.</p>
+<h2 id="what-is-left-and-what-i-could-not-verify"><span class="num">08</span>What is left and what I could not verify</h2>
+<div class="table__scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value (2027-01-02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnosis and execution</td>
+<td><span class="nw">04:03</span>-<span class="nw">04:22</span> diagnosis · <span class="nw">04:26</span> approval · <span class="nw">04:26</span>-<span class="nw">04:33</span> transfers</td>
+</tr>
+<tr>
+<td>Dashboard Storage Size</td>
+<td>2.542 / <span class="nw">1 GB</span> (<span class="nw">254%</span>) · Average in period <span class="nw">2.54 GB</span></td>
+</tr>
+<tr>
+<td>Real storage</td>
+<td>3,351 objects · 5,126.9 MiB · <span class="nw">5.376 GB</span>, all from the Dec 27 <span class="nw">01:10</span>-<span class="nw">01:14</span> KST batch</td>
+</tr>
+<tr>
+<td>changgigo after</td>
+<td>0 active · 7 paused · DB 0 / <span class="nw">500 MB</span> · File storage 2.54 / <span class="nw">1 GB</span> (period average)</td>
+</tr>
+<tr>
+<td>changgi Pro after</td>
+<td>5 ACTIVE · projected $68.70 (was $49.09, +$19.61)</td>
+</tr>
+<tr>
+<td>Live</td>
+<td>3 services, 9 endpoints returned 200 at the <span class="nw">04:56</span> re-check</td>
+</tr>
+</tbody>
+</table></div><p class="fig__hint">Scroll sideways →</p>
+<aside class="callout callout--evidence">
+<div class="callout__label">Measured</div>
+<p>Values read from dashboard screens, SQL SELECT results and HTTP responses between <span class="nw">04:03</span> and <span class="nw">04:56</span> KST on 2027-01-02. Usage Summary: Storage Size 2.542 / <span class="nw">1 GB</span> (<span class="nw">254%</span>), Database Size 0.516 / <span class="nw">0.5 GB</span> (<span class="nw">103%</span>), Egress 0.246 / <span class="nw">5 GB</span>, Cached Egress 0.159 / <span class="nw">5 GB</span>, Log Ingestion 0.033 / <span class="nw">1 GB</span>. SQL bucket totals: musicfast-audio 1,117 objects 4,691.6 MiB, musicfast-previews 1,117 objects 358.3 MiB, musicfast-covers 1,117 objects 77.0 MiB, total 3,351 objects 5,126.9 MiB, created <span class="nw">16:10:40</span> to <span class="nw">16:14:56</span> UTC. After the transfer, changgi Pro&rsquo;s projection: Pro $25.00 + Projected $37.45 = $62.45, tax $6.25, total $68.70. Live: musicfast home 200 with 159,547 B, stream 302 then 200 with 4,326,656 B, <code>tracks</code> 1117, <code>freeTracks</code> 15, shipfast home 200 with 112,571 B, open-go home 200, <code>/stats</code> 200. The <span class="nw">04:56</span> re-check returned the same codes and sizes.</p>
+</aside>
+<p>One fact remains. The banner on <code>changgigo</code> stays until the cycle reset on January 21. With zero active projects there is nothing in it for the restriction to hit. The bill rose by $19.61 a month. Upgrading compute to Micro is still an option, left unpressed because it raises disk and cost together.</p>
+<p>Values I could not verify. The screen does not say why the grace end moved from January 28 (as read on December 30) to January 3 (as shown on January 2). The averaging formula is read only from the wording on the page (<code>Average in period</code>, <code>GB-Hrs</code>, hourly proration); the exact equation is not published and 2.66 GiB is a rough model. I could not reproduce why the December 26 and 27 daily bars (about <span class="nw">3.1 GB</span>) sit below the real 5.13 GiB. The invoice carries a one-hour lag notice, so the final amount may move slightly. I did not check whether a Google Drive backup of the MusicFast audio exists, since a transfer required no deletion.</p>
+<hr />
+<p><strong>References</strong></p>
+<ul>
+<li>Korean edition — If Deleting Every File Still Left the Average at <span class="nw">2.4 GB</span>, What Had to Move Before Jan 3?: https://changgi.archives.ai.kr/blog/posts/supabase-period-average-trap.html</li>
+<li>Previous post — The Dashboard Said <span class="nw">1.63 GB</span>. Why Was the Real Supabase Storage <span class="nw">5.38 GB</span>?: https://changgi.archives.ai.kr/blog/en/posts/supabase-5gb-quota-audit.html</li>
+<li>Supabase Billing FAQ (Fair Use Policy, restrictions, lifting): https://supabase.com/docs/guides/platform/billing-faq</li>
+<li>Supabase pricing (Free <span class="nw">1 GB</span> storage, <span class="nw">500 MB</span> DB / Pro $25, <span class="nw">100 GB</span> storage, <span class="nw">8 GB</span> DB per project, <span class="nw">250 GB</span> egress): https://supabase.com/pricing</li>
+<li>Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/</li>
+</ul>
+      </article>
+      <aside class="toc" aria-label="Where you are">
+  <div class="toc__title">Where you are</div>
+  <ol><li><a href="#the-2542-gb-on-the-dashboard-was-an-average-over-the-cycle">The 2.542 GB on the dashboard was an average over the cycle</a></li><li><a href="#no-upload-3351-objects-from-one-4-minute-16-second-batch">No upload: 3,351 objects from one 4-minute-16-second batch</a></li><li><a href="#140-to-168-to-231-to-254-the-denominator-moved-not-the-storage">1.40 to 1.68 to 2.31 to 2.54: the denominator moved, not the storage</a></li><li><a href="#delete-everything-and-the-january-3-average-is-still-24-gb">Delete everything and the January 3 average is still 2.4 GB</a></li><li><a href="#at-0426-i-picked-option-a-and-moved-two-projects-in-seven-minutes">At 04:26 I picked option A and moved two projects in seven minutes</a></li><li><a href="#the-projected-bill-went-from-4909-to-6870">The projected bill went from $49.09 to $68.70</a></li><li><a href="#nine-live-responses-checked-for-downtime">Nine live responses checked for downtime</a></li><li><a href="#what-is-left-and-what-i-could-not-verify">What is left and what I could not verify</a></li></ol>
+</aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="article__foot">
+      <div class="share">
+        <span class="share__label">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z"/></svg>LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html&text=Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?" target="_blank" rel="noopener nofollow" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.5L6.1 22H3l7.3-8.3L2.5 2h6.4l4.5 6L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a>
+        <button type="button" data-copy-link><span data-label>Copy link</span></button>
+      </div>
+
+      <section class="author" aria-label="Chang-gi Song">
+        <div class="author__ph" aria-hidden="true">CS</div>
+        <div>
+          <h3>Chang-gi Song</h3>
+          <p>Developer &amp; Creator · Records × AI. Builds tools that connect public records with AI, and proves them with live URLs. Maintains two archival MCP servers and a public-sector AX harness.</p>
+          <div class="author__links">
+            <a href="../../../index.html">Portfolio</a>
+            <a href="https://github.com/changgi" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/changgi-song-b2914466" rel="noopener">LinkedIn</a>
+            <a href="../../../blog/en/feed.xml">RSS</a>
+          </div>
+        </div>
+      </section>
+      <nav class="article__nav article__nav--single" aria-label="Previous / Next"><a href="../posts/gate-61-of-62-dependabot-gitleaks.html"><span>Previous</span><b>The Gate Is in 61 of 62 Repos. Why Did the Secret Scan Fail Only on Dependabot PRs?</b></a></nav>
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 class="comments__title" id="comments-title">Comments &amp; reactions</h2>
+          <p class="comments__intro">Sign in with GitHub to comment on this piece and add a reaction. The thread lives in this repository’s <b>Blog Comments</b> discussion category.</p>
+        </div>
+        <div class="comments__box" data-giscus
+          data-repo="changgi/changgi-portfolio" data-repo-id="R_kgDOWGg2yw"
+          data-category="Blog Comments" data-category-id="DIC_kwDOWGg2y84DNQrt"
+          data-mapping="pathname" data-strict="0"
+          data-reactions-enabled="1" data-emit-metadata="0"
+          data-input-position="top" data-theme="https://changgi.archives.ai.kr/blog/theme/giscus-light.css" data-theme-dark="https://changgi.archives.ai.kr/blog/theme/giscus-dark.css" data-lang="en"
+          data-loading="lazy">
+          <noscript><p class="comments__note">The comment box needs JavaScript in the browser. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p></noscript>
+        </div>
+        <p class="comments__note">Comments are stored in the repository’s Discussions, not on this site. This page keeps none of them. <a href="https://github.com/changgi/changgi-portfolio/discussions/categories/blog-comments" rel="noopener">Open on GitHub Discussions</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand">Records &amp; Reasoning</div>
+        <p>AI built by someone who knows records. Notes on what actually runs between public archives and AI.</p>
+      </div>
+      <nav class="foot__links" aria-label="All writing">
+        <a href="../../../blog/en/index.html#posts">All writing</a>
+        <a href="../../../blog/en/mvp-tracker.html">MVP tracker</a>
+        <a href="../../../index.html">Portfolio</a>
+        <a href="../../../blog/en/feed.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Chang-gi Song. Please credit the source when quoting text or diagrams.</span>
+      <span>Hand-built static site — only the comments load from GitHub Discussions.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../blog/blog.js" defer></script>
+</body>
+</html>
