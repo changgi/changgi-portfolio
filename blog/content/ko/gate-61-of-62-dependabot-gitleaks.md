@@ -202,6 +202,48 @@ v2와 v3의 차이도 아니었다. v2로 도는 kyle-song #7(configure-aws-cred
 
 레지스트리는 파일이 있으면 게이트로 센다. 파일이 있어도 CI가 돌지 않으면 장식이고 12월 31일 글에서 21곳에 붙인 하네스와 단계를 이번에 네 곳에서 main에 올려 실제로 돌렸다. 그 다음에는 dependabot이 여는 PR에서 시크릿 스캔이 같은 CI 안에서 돌아야 한다. 세 관문이 모두 토큰 권한에서 멈춘다. GitHub App 토큰은 `workflows` 파일을 쓰지 못해 웹 편집기와 브라우저 머지로 우회했고 `GITHUB_TOKEN`은 dependabot PR에서 `pull_requests: read`가 없어 실패했다. 사람이 아닌 워크플로의 신원, NHI(Non-Human Identities)의 권한을 필요한 만큼만 여는 일이다.
 
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-label="도해: 게이트가 실제로 멈추는지 확인하는 세 관문. 1번 관문 파일이 있나: 레지스트리는 CI 워크플로가 있는 62곳 가운데 57곳을 gate_selftest.py 보유로 세고 12월 31일에 21곳에 하네스를 붙였다. 2번 관문 main에 들어가 CI에서 도나: 1월 2일 04시 38분~04시 42분 Draft PR 6건을 머지해 main push CI 6/6이 success였고 게이트 단계가 실제로 돌았으며 게이트 쌍은 61/62가 됐다. kara-project #2는 App workflows 권한 거절로 브라우저 Squash 머지를 했다. 3번 관문 dependabot PR에서 시크릿 스캔이 도나: 비공개 2저장소 PR 5건에서 15번 실패했고 원인은 pull_requests: read가 없었던 것이다. 세 워크플로에 저장소당 11줄을 더하는 패치를 준비했고 원격 PR은 아직 없다.">
+  <rect x="0" y="0" width="900" height="330" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">게이트가 정말 멈추는지 보는 세 관문 — 막힌 곳은 둘 다 토큰 권한이다</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-31 21곳 부착 → 2027-01-02 04:38~04:42 머지 6건 → 같은 새벽 dependabot 실패 15건</text>
+
+  <rect x="24" y="68" width="272" height="190" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="38" y="90" font-size="12" font-weight="700" fill="#0f172a">① 파일이 있나</text>
+  <text x="38" y="112" font-size="10.5" fill="#334155">CI 있는 저장소 62곳 중 57곳</text>
+  <text x="38" y="130" font-size="10.5" fill="#334155">scripts/gate_selftest.py + json</text>
+  <text x="38" y="148" font-size="10.5" fill="#334155">12-31 21곳 부착 · 84케이스 통과</text>
+  <text x="38" y="174" font-size="10.5" font-weight="700" fill="#047857">✓ 파일 존재로 셈 (57/62)</text>
+  <text x="38" y="196" font-size="10" fill="#64748b">남은 5곳(당시): archive-tools</text>
+  <text x="38" y="212" font-size="10" fill="#64748b">holding-rights · kara-project</text>
+  <text x="38" y="228" font-size="10" fill="#64748b">notification-server · reading-desk</text>
+
+  <rect x="314" y="68" width="272" height="190" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="328" y="90" font-size="12" font-weight="700" fill="#0f172a">② main에 들어가 CI에서 도나</text>
+  <text x="328" y="112" font-size="10.5" fill="#334155">Draft PR 6건 머지 → 61/62</text>
+  <text x="328" y="130" font-size="10.5" fill="#334155">main push CI 6/6 success</text>
+  <text x="328" y="148" font-size="10.5" fill="#334155">게이트 단계 실제 실행 · blob 44ad24f4</text>
+  <text x="328" y="174" font-size="10.5" font-weight="700" fill="#047857">✓ 실행 확인</text>
+  <text x="328" y="196" font-size="10" fill="#b45309">kara-project #2: App workflows</text>
+  <text x="328" y="212" font-size="10" fill="#b45309">권한 거절 → 브라우저 Squash 머지</text>
+
+  <rect x="604" y="68" width="272" height="190" rx="9" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="618" y="90" font-size="12" font-weight="700" fill="#0f172a">③ dependabot PR에서 스캔이 도나</text>
+  <text x="618" y="112" font-size="10.5" fill="#334155">비공개 2저장소 · PR 5건 · 15 실패</text>
+  <text x="618" y="130" font-size="10.5" fill="#334155">원인: pull_requests: read 없음</text>
+  <text x="618" y="148" font-size="10.5" fill="#334155">고침: 워크플로 3개 · +11줄/저장소</text>
+  <text x="618" y="174" font-size="10.5" font-weight="700" fill="#b45309">△ 패치 준비 · 원격 PR 승인 대기</text>
+  <text x="618" y="196" font-size="10" fill="#64748b">검증: git apply --check 통과</text>
+  <text x="618" y="212" font-size="10" fill="#64748b">PR을 올리면 그 PR의 pull_request</text>
+  <text x="618" y="228" font-size="10" fill="#64748b">체크가 로그에 PullRequests: read 확인</text>
+
+  <text x="24" y="282" font-size="10.5" fill="#475569">사람이 아닌 토큰의 권한(NHI)이 세 관문의 열쇠였다. App 토큰은 workflows 파일을 쓰지 못해 웹 편집기·브라우저 머지로 우회했고, GITHUB_TOKEN은 pull_requests: read가 필요했다.</text>
+  <text x="24" y="300" font-size="10" fill="#64748b">출처: registry.json 2027-01-02 04:12 KST · merge REPORT.md · deliverables/ci-fixes/gitleaks-dependabot-20270102/README.md · gh api 04:58 KST</text>
+  <text x="24" y="318" font-size="10" fill="#64748b">①은 파일 존재 · ②는 main push 실행 · ③은 pull_request 이벤트 실행을 요구한다. ③은 아직 패치 단계다.</text>
+</svg>
+<figcaption>그림 4. 세 관문과 각각에서 확인한 수치. ①·②는 통과했고 ③은 패치를 준비한 상태다.</figcaption>
+</figure>
+
 | 항목 | 값 (2027-01-02) |
 | --- | --- |
 | 게이트 쌍 | 57/62 → 61/62 (남은 1곳 archive-tools · 동결) |

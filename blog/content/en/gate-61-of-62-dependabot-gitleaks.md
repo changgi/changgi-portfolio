@@ -210,6 +210,48 @@ Verification: `git apply --check` passed on fresh `main` clones of both reposito
 
 The registry counts a gate when the file exists. A file that never runs in CI is decoration; the harness attached to 21 repositories on December 31 got its CI step onto four more mains this morning and actually ran there. After that, the secret scan has to run inside CI on the pull requests dependabot opens. All three gates stopped at token permissions. The GitHub App token could not write workflow files, so the step went in through the web editor and the one blocked merge went through the browser. The `GITHUB_TOKEN` on dependabot pull requests lacked `pull_requests: read` and the scan died. These are non-human identities, and the job is to open exactly the scope each one needs.
 
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-label="Diagram: three gates that show whether a gate really stops. Gate 1, does the file exist: the registry counts 57 of 62 repositories with CI workflows as carrying gate_selftest.py and 21 repositories received the harness on December 31. Gate 2, does it land on main and run in CI: six draft PRs merged between 04:38 and 04:42 KST on January 2, main push CI was 6 of 6 success, the gate step actually ran, and the gate pair became 61 of 62. kara-project #2 was refused by App workflows permission and merged with a browser squash. Gate 3, does the secret scan run on dependabot pull requests: five PRs in two private repositories failed 15 times because pull_requests: read was missing. A patch adds 11 lines per repository across three workflows; no remote PR yet.">
+  <rect x="0" y="0" width="900" height="330" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">Three gates for a gate that really stops; both blocks were token permissions</text>
+  <text x="24" y="50" font-size="11.5" fill="#475569">2026-12-31 harness in 21 repos → 2027-01-02 04:38-04:42 six merges → same night 15 dependabot failures</text>
+
+  <rect x="24" y="68" width="272" height="190" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="38" y="90" font-size="12" font-weight="700" fill="#0f172a">1. Does the file exist?</text>
+  <text x="38" y="112" font-size="10.5" fill="#334155">57 of 62 repos with CI carry it</text>
+  <text x="38" y="130" font-size="10.5" fill="#334155">scripts/gate_selftest.py + json</text>
+  <text x="38" y="148" font-size="10.5" fill="#334155">Dec 31: 21 repos attached, 84 cases</text>
+  <text x="38" y="174" font-size="10.5" font-weight="700" fill="#047857">✓ counted by file presence</text>
+  <text x="38" y="196" font-size="10" fill="#64748b">missing 5 then: archive-tools</text>
+  <text x="38" y="212" font-size="10" fill="#64748b">holding-rights · kara-project</text>
+  <text x="38" y="228" font-size="10" fill="#64748b">notification-server · reading-desk</text>
+
+  <rect x="314" y="68" width="272" height="190" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="328" y="90" font-size="12" font-weight="700" fill="#0f172a">2. On main and run in CI?</text>
+  <text x="328" y="112" font-size="10.5" fill="#334155">6 draft PRs merged → 61 of 62</text>
+  <text x="328" y="130" font-size="10.5" fill="#334155">main push CI 6/6 success</text>
+  <text x="328" y="148" font-size="10.5" fill="#334155">gate step ran · blob 44ad24f4</text>
+  <text x="328" y="174" font-size="10.5" font-weight="700" fill="#047857">✓ execution confirmed</text>
+  <text x="328" y="196" font-size="10" fill="#b45309">kara-project #2: App workflows</text>
+  <text x="328" y="212" font-size="10" fill="#b45309">refusal → browser squash merge</text>
+
+  <rect x="604" y="68" width="272" height="190" rx="9" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="618" y="90" font-size="12" font-weight="700" fill="#0f172a">3. Scan on dependabot PRs?</text>
+  <text x="618" y="112" font-size="10.5" fill="#334155">2 private repos · 5 PRs · 15 failed</text>
+  <text x="618" y="130" font-size="10.5" fill="#334155">cause: no pull_requests: read</text>
+  <text x="618" y="148" font-size="10.5" fill="#334155">fix: 3 workflows · +11 lines per repo</text>
+  <text x="618" y="174" font-size="10.5" font-weight="700" fill="#b45309">△ patch ready · remote PR pending</text>
+  <text x="618" y="196" font-size="10" fill="#64748b">verified: git apply --check passes</text>
+  <text x="618" y="212" font-size="10" fill="#64748b">the PR's own pull_request check</text>
+  <text x="618" y="228" font-size="10" fill="#64748b">shows PullRequests: read in the log</text>
+
+  <text x="24" y="282" font-size="10.5" fill="#475569">Non-human token permissions decided all three gates. The App token could not write workflow files, so the step went in through the web editor and one merge went through the browser.</text>
+  <text x="24" y="300" font-size="10" fill="#64748b">Source: registry.json 2027-01-02 04:12 KST · merge REPORT.md · deliverables/ci-fixes/gitleaks-dependabot-20270102/README.md · gh api 04:58 KST</text>
+  <text x="24" y="318" font-size="10" fill="#64748b">Gate 1 checks file presence, gate 2 checks a main push run, gate 3 checks a pull_request run. Gate 3 is still a patch.</text>
+</svg>
+<figcaption>Figure 4. The three gates and the figures measured at each. Gates 1 and 2 passed; gate 3 has a patch ready.</figcaption>
+</figure>
+
 | Item | Value (2027-01-02) |
 | --- | --- |
 | Gate pair | 57/62 → 61/62 (one left: archive-tools, frozen) |

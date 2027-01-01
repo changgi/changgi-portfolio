@@ -6,7 +6,7 @@
     <atom:link href="https://changgi.archives.ai.kr/blog/en/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on what actually runs between public archives and AI. By Chang-gi Song.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 02 Jan 2027 05:11:32 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:20:04 +0900</lastBuildDate>
     <item>
       <title>Delete Every File and the Cycle Average Is Still 2.4 GB. What Actually Stops the 402?</title>
       <link>https://changgi.archives.ai.kr/blog/en/posts/supabase-period-average-trap.html</link>
