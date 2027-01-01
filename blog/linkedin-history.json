@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31T09:34:58+09:00",
+  "updated": "2027-01-01T09:02:48+09:00",
   "posts": [
     {
       "slug": "harness-engineering-agentic-ai",
@@ -463,6 +463,28 @@
       "posted_at": "2026-12-31T09:34:58+09:00",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544198992755249152/",
       "chars": 1723
+    },
+    {
+      "slug": "bookk-approval-final-listing",
+      "title": "The Approval Email Arrived. Why Was the Book Still Not in the Store?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/bookk-approval-final-listing.html",
+      "file": "blog/linkedin/bookk-approval-final-listing.md",
+      "status": "posted",
+      "generated_at": "2027-01-01T08:57:31+09:00",
+      "posted_at": "2027-01-01T09:00:08+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544552797661429760/",
+      "chars": 1695
+    },
+    {
+      "slug": "health-issues-auto-close-boundary",
+      "title": "Three Monitoring Issues Opened Overnight. Why Did Only One Close Itself?",
+      "article": "https://changgi.archives.ai.kr/blog/en/posts/health-issues-auto-close-boundary.html",
+      "file": "blog/linkedin/health-issues-auto-close-boundary.md",
+      "status": "posted",
+      "generated_at": "2027-01-01T08:57:31+09:00",
+      "posted_at": "2027-01-01T09:02:48+09:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7544553493571780608/",
+      "chars": 1928
     }
   ]
 }
