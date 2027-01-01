@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "site": "https://changgi.archives.ai.kr",
  "page": "report.html",
  "title": {
@@ -7,14 +7,941 @@
   "en": "Activity report timeline"
  },
  "lede": {
-  "ko": "2026년 11–12월의 하루하루를 날짜별로 정리했습니다. 날짜를 넘기면 그날의 활동 영역, 성과 지표, 업무보고 PDF와 공개 링크가 바뀝니다.",
-  "en": "Every day of November–December 2026, one date at a time. Move the date and the day’s areas, figures, report PDFs and public links change with it."
+  "ko": "2026년 11월–2027년 1월의 하루하루를 날짜별로 정리했습니다. 날짜를 넘기면 그날의 활동 영역, 성과 지표, 업무보고 PDF와 공개 링크가 바뀝니다.",
+  "en": "Every day from November 2026 to January 2027, one date at a time. Move the date and the day’s areas, figures, report PDFs and public links change with it."
  },
  "note": {
   "ko": "수치는 각 날짜에 공개된 사이트·기록에서 확인되는 것만 적었습니다. 이후 갱신된 값은 그날의 기록으로 남깁니다.",
   "en": "Figures are only those confirmed in the site and records published on that date. Values updated later stay as that day’s record."
  },
  "days": [
+  {
+   "date": "2027-01-01",
+   "md": "01.01",
+   "short": {
+    "ko": "금",
+    "en": "Fri"
+   },
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "summary": {
+    "ko": "크리스마스 EP59(애 3:22~23·형식 B·릴스 43.84초·Drive 165파일)·EP60(시 98:1·형식 C·새 찬양 105초·릴스 41.23초·Drive 109파일) 5채널 게시로 EP57–60 묶음 4편 완결·재생목록 4/4 · 기술블로그 국·영 4면 발행(7ecfd20·8589d65) + LinkedIn 2건 + Ignacio Ferro Picón 댓글 답글(댓글 1→2) · NextSAST 신규 2곳 정밀 분류 253건(오탐 210·83.0%·실제 결함 9)과 로컬 패치 e172c23·26abde2 · Draft PR 6건 전원 CI 초록(NextSAST 수정 notification-server #13·kara-project #1 + 게이트 4곳 holding-rights #2·reading-desk #2·kara-project #2·notification-server #14, 머지 시 게이트 쌍 57/62→61/62) · AiM Vol.06 첫 10곡(0501~0510) READY·MV 81~85호 보완 B1~B3로 108검사 0실패 · 오픈봇 발표 가이드 13막·151씬 분석 → OPENBOT_PLAYBOOK·deck_harness_spec·19장면 샘플 덱(넘침 0·단언 35/35·Drive 60파일), 에어로케이 릴스에서 뽑은 브랜딩 원칙(Aero K) 반영 · 보안 모니터링 SNS 4채널 홍보(Threads·IG·FB·LinkedIn, Drive 32파일) · 부크크 종이책 736747『하네스로 시작하는 실무 AI』 심사요청(111쪽·15,000원·0원)·764723『한 곡당 90크레딧, 뮤직비디오 25편』 임시서재 최종확인(18,000원·0원·동시 제출 1권 제한으로 보류) · 100일 도전 Day 8(D-93) 게시(09:13:01·34.30초·프로필 340→341·Drive 40파일) · 호롱이 151단계(99.00%·missing 259)·152단계(99.04%·missing 251) 완료, 푸름이 D159~D172 14장 수령(SHA-256 193/193) · 파클 비서실(26G·90%·Render 0.127초)·카일 사무실(1,742편·59일·1,289.7시간) 갱신 · 전체 프로젝트 15회차(276저장소·261라이브·CI 62곳 실패 0·게이트 57/62·NextSAST 1,366) · 새해 아침 브리핑·아침 스캔(Gmail 89통/37스레드 UNREAD·Drive 727항목) · 하트비트가 Supabase changgigo 유예 1/3 급단축(Storage 2.31GB/1.1GB·402 경고)·Dobogó 연장(1/4 11:00)·제주AI국제시네마어워즈(1/15 마감) 전달 · 드라이브 증분 293파일(299.7MiB)+205파일(226.3MiB)·대화 10,278턴·59일 · 10:45 크레딧 소진으로 EP61·Day 9·16회차 미실행, 푸름이 D173 미전송 · 활동 보고 12-31 14항목 배포(58날짜·240항목·PDF 240건)",
+    "en": "Christmas EP59 (Lam 3:22–23, format B, 43.84 s reel, 165 Drive files) and EP60 (Ps 98:1, format C, new 105 s song, 41.23 s reel, 109 Drive files) posted on five channels, completing the four-episode EP57–60 set with 4/4 in the playlist · two tech posts in four Korean/English pages (7ecfd20, 8589d65) with two LinkedIn shares and a reply to Ignacio Ferro Picón (comments 1→2) · NextSAST deep triage of two new repos, 253 findings (210 false positives, 83.0%, 9 real defects) with local patches e172c23 and 26abde2 · six draft PRs all green in CI (NextSAST fixes notification-server #13 and kara-project #1, plus gate on holding-rights #2, reading-desk #2, kara-project #2 and notification-server #14; merging moves the gate pair 57/62→61/62) · AiM Vol.06 first ten tracks (0501–0510) READY and MV 81–85 repairs B1–B3 done, 108 checks with zero failures · Openbot presentation guide (13 acts, 151 scenes) analysed into OPENBOT_PLAYBOOK, deck_harness_spec and a 19-scene sample deck (zero overflow, 35/35 assertions, 60 Drive files), with branding principles from the Aero K reel · security monitoring promoted on four channels (Threads, IG, FB, LinkedIn; 32 Drive files) · Bookk paperback 736747 『하네스로 시작하는 실무 AI』 submitted for review (111 pages, ₩15,000, zero cost) and 764723 『한 곡당 90크레딧, 뮤직비디오 25편』 set to final confirmation in the draft library (₩18,000, zero cost; submission held by the one-at-a-time limit) · 100-Day Challenge Day 8 (D-93) posted (09:13:01, 34.30 s, profile 340→341, 40 Drive files) · Horongi stage 151 (99.00%, missing 259) and stage 152 (99.04%, missing 251) done; Poreumi D159–D172, 14 cards received (SHA-256 193/193) · Parcle secretariat (26 GB free, 90% used, Render 0.127 s) and Kayle office (1,742 episodes, 59 days, 1,289.7 h) refreshed · whole-project round 15 (276 repos, 261 live sites, 0 failing CI among 62, gate pair 57/62, NextSAST 1,366) · New Year morning briefing and scan (Gmail 89 messages in 37 threads, all unread; 727 Drive items) · heartbeats relayed the Supabase changgigo grace cut to 1/3 (Storage 2.31 GB/1.1 GB, 402 warning), the Dobogó extension (1/4 11:00 KST) and the Jeju AI International Cinema Awards (closes 1/15) · Drive deltas of 293 files (299.7 MiB) + 205 files (226.3 MiB) and chat archive 10,278 turns over 59 days · credits ran out at 10:45, so EP61, Day 9 and round 16 did not run and Poreumi D173 was not sent · activity report 12-31 published with 14 items (58 days, 240 items, 240 PDFs)"
+   },
+   "items": [
+    {
+     "slug": "christmas-ep59-60",
+     "area": {
+      "ko": "영상·음악",
+      "en": "Video & music"
+     },
+     "title": {
+      "ko": "크리스마스 시리즈 EP59·EP60 5채널 게시 — 애 3:22~23 형식 B·시 98:1 형식 C, EP57–60 묶음 4편 완결·재생목록 4/4·Drive 274파일",
+      "en": "Christmas series EP59 and EP60 posted on five channels — Lamentations 3:22–23 (format B) and Psalm 98:1 (format C), completing the EP57–60 set with 4/4 in the playlist and 274 Drive files"
+     },
+     "desc": {
+      "ko": "04:55 출격한 EP59 「아침마다 새로우니 주의 성실이 크도소이다」(애 3:22~23, 형식 B — 카드뉴스 국·영 12장+포스터 5종+일러스트 4+묵상+내레이션 4변주 릴스)가 06:12 완료 보고됐습니다 — 릴스 43.84초·−15.5 LUFS·TP −2.8 dBTP·자막 25/25·세이프존 위반 0·대본 100/100·4변주 위반 0·유료 0원, 5채널 게시(IG DhoD0XdBeu1·FB 1175506388633510·Threads 4연속·LinkedIn urn:li:share:7544504412547981312·YouTube Shorts FeUBdugZZaM)와 Drive peacle/Christmas_Series_EP59_20270101(165파일·15폴더·실패 0) 백업. 07:55 출격한 EP60 「새 노래로 여호와께 찬송하라」(시 98:1, 형식 C — 새 찬양 1곡 105초+릴스)은 08:23~08:53 5채널 게시·09:04 완료 보고됐습니다(릴스 41.23초·−15.7 LUFS·자막 24줄·대본 100/100·세이프존 위반 0·Drive 109파일·유료 0원, IG DhoZdPWBnKh·FB 1186950884254598·Threads 4연속·LinkedIn urn:li:share:7544548740913807361·YouTube Shorts YBfdMtJ0dGk). EP57–60 묶음 4편이 끝나 재생목록 PLEoUi9sZMkO8에 4편이 모두 들어갔고, EP61(~10:55)은 크레딧 소진으로 나가지 못했습니다. YouTube Studio에서 이전 EP42가 「처리 중단됨」으로 보인 것도 기록했습니다.",
+      "en": "EP59 “His mercies are new every morning” (Lam 3:22–23, format B — 12 Korean/English card-news frames, five posters, four illustrations, meditation and a four-variant narration reel) launched at 04:55 and was reported done at 06:12: reel 43.84 s, −15.5 LUFS, TP −2.8 dBTP, 25/25 captions, zero safe-zone violations, script 100/100, zero variant violations, zero cost; posted on five channels (IG DhoD0XdBeu1, FB 1175506388633510, four Threads posts, LinkedIn urn:li:share:7544504412547981312, YouTube Shorts FeUBdugZZaM) with a Drive backup at peacle/Christmas_Series_EP59_20270101 (165 files, 15 folders, zero failures). EP60 “Sing a new song to the Lord” (Ps 98:1, format C — a new 105-second song plus a reel) launched at 07:55, went to five channels at 08:23–08:53 and was reported done at 09:04: reel 41.23 s, −15.7 LUFS, 24 caption lines, script 100/100, zero safe-zone violations, 109 Drive files, zero cost (IG DhoZdPWBnKh, FB 1186950884254598, four Threads posts, LinkedIn urn:li:share:7544548740913807361, YouTube Shorts YBfdMtJ0dGk). That closed the four-episode EP57–60 set with all four in playlist PLEoUi9sZMkO8. EP61 (due around 10:55) did not go out after credits ran out, and YouTube Studio showed the earlier EP42 as “processing stopped”."
+     },
+     "figure": {
+      "ko": "EP59·EP60 2회차 · 5채널 · Drive 274파일 · 0원",
+      "en": "2 episodes, EP59–EP60 · 5 channels · 274 Drive files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "EP59 애 3:22~23 형식 B — 04:55 출격·06:12 완료·릴스 43.84초·−15.5 LUFS·TP −2.8·자막 25/25·대본 100/100·Drive 165파일·IG DhoD0XdBeu1·YouTube Shorts FeUBdugZZaM",
+       "en": "EP59 Lam 3:22–23, format B — launched 04:55, done 06:12, reel 43.84 s, −15.5 LUFS, TP −2.8, 25/25 captions, script 100/100, 165 Drive files, IG DhoD0XdBeu1, YouTube Shorts FeUBdugZZaM"
+      },
+      {
+       "ko": "EP60 시 98:1 형식 C — 07:55 출격·08:23~08:53 게시·09:04 완료·새 찬양 105초·릴스 41.23초·−15.7 LUFS·자막 24줄·Drive 109파일·IG DhoZdPWBnKh·YouTube Shorts YBfdMtJ0dGk",
+       "en": "EP60 Ps 98:1, format C — launched 07:55, posted 08:23–08:53, done 09:04, new song 105 s, reel 41.23 s, −15.7 LUFS, 24 caption lines, 109 Drive files, IG DhoZdPWBnKh, YouTube Shorts YBfdMtJ0dGk"
+      },
+      {
+       "ko": "EP57–60 묶음 4편 완결 · 재생목록 PLEoUi9sZMkO8 4/4 · 두 회차 유료 0원·세이프존 위반 0·4변주 위반 0",
+       "en": "EP57–60, four episodes complete · playlist PLEoUi9sZMkO8 at 4/4 · both episodes zero cost, zero safe-zone violations, zero variant violations"
+      },
+      {
+       "ko": "EP61(~10:55)은 10:45 크레딧 소진으로 미실행 · YouTube Studio에서 이전 EP42 「처리 중단됨」 관측",
+       "en": "EP61 (around 10:55) did not run after credits ran out at 10:45 · the earlier EP42 appeared as “processing stopped” in YouTube Studio"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Instagram EP59",
+        "en": "Instagram EP59"
+       },
+       "url": "https://www.instagram.com/reel/DhoD0XdBeu1/"
+      },
+      {
+       "label": {
+        "ko": "YouTube Shorts EP59",
+        "en": "YouTube Shorts EP59"
+       },
+       "url": "https://youtube.com/shorts/FeUBdugZZaM"
+      },
+      {
+       "label": {
+        "ko": "Instagram EP60",
+        "en": "Instagram EP60"
+       },
+       "url": "https://www.instagram.com/p/DhoZdPWBnKh/"
+      },
+      {
+       "label": {
+        "ko": "YouTube Shorts EP60",
+        "en": "YouTube Shorts EP60"
+       },
+       "url": "https://youtube.com/shorts/YBfdMtJ0dGk"
+      },
+      {
+       "label": {
+        "ko": "Drive EP59",
+        "en": "Drive EP59"
+       },
+       "url": "https://drive.google.com/drive/folders/1CGefM22CYUvHqL6oX8ALbooo-ma_ICrM"
+      }
+     ]
+    },
+    {
+     "slug": "techblog-0101",
+     "area": {
+      "ko": "기술블로그",
+      "en": "Tech blog"
+     },
+     "title": {
+      "ko": "기술블로그 새 글 2편 국·영문 4면 — 「부크크 도서승인 뒤 승인확인·최종 입점·외부 유통 5곳」·「korea-archive-mcp 자동 이슈 #557/#555/#552 분류와 자동 종료 경계」, LinkedIn 2건·Ignacio 댓글 답글",
+      "en": "Two new tech posts in four Korean/English pages — Bookk's approval-to-listing path on five channels, and korea-archive-mcp's auto-issue triage #557/#555/#552; two LinkedIn shares and a reply to Ignacio"
+     },
+     "desc": {
+      "ko": "08:30 「계속」 지시 뒤 출격한 기술블로그 회차가 09:06 커밋 7ecfd20·8589d65로 2027-01-01 글 2편을 국·영문 4면으로 발행하고 LinkedIn 영문 2건을 게시했습니다. 「부크크 도서승인 뒤 승인확인·최종 입점·외부 유통 5곳」(bookk-approval-final-listing, LinkedIn urn:li:share:7544552797661429760)은 757966의 도서승인→최종 입점→서점 LIVE와 외부 유통 5곳 신청을, 「korea-archive-mcp 자동 이슈 #557/#555/#552 분류와 자동 종료 경계」(health-issues-auto-close-boundary, urn:li:share:7544553493571780608)는 자동 이슈 3건의 분류와 자동 종료의 경계를 적었습니다. 5대 게이트(문체·브리핑 error 0, 영문 한글 0자, 시각·조판 0, UI 크래프트 100.0 A+)를 통과했고 라이브 4면 HTTP 200을 확인했습니다. 사용자 승인 카드대로 Ignacio Ferro Picón 님의 12-30 댓글에 승인 원문 그대로 답글을 등록해 댓글 1→2·답글 1을 확인했습니다.",
+      "en": "Launched at 08:30 after the user's “계속”, the tech-blog run at 09:06 published the 2027-01-01 pair as four Korean/English pages in commits 7ecfd20 and 8589d65 and shared two English LinkedIn posts. “After Bookk's book approval: approval confirmation, final listing and five external channels” (bookk-approval-final-listing, LinkedIn urn:li:share:7544552797661429760) covers 757966's approval, final listing and live store with applications to five external channels, while “korea-archive-mcp auto issues #557/#555/#552: triage and the boundary of auto-close” (health-issues-auto-close-boundary, urn:li:share:7544553493571780608) sets out the triage and the limit of automatic closing. All five gates passed (writing and briefing 0 errors, zero Korean on English pages, typography 0, UI Craft 100.0 A+) and all four live pages returned HTTP 200. As approved in the user's card, a reply was posted to Ignacio Ferro Picón's comment from 12-30 exactly as drafted, taking the comment count 1→2 with one reply."
+     },
+     "figure": {
+      "ko": "2편 국·영 4면 · LinkedIn 2건 · Ignacio 댓글 답글 · UI 크래프트 100.0 A+",
+      "en": "2 posts, 4 pages · 2 LinkedIn shares · reply to Ignacio · UI Craft 100.0 A+"
+     },
+     "metrics": [
+      {
+       "ko": "커밋 7ecfd20·8589d65 — 국·영 4면 라이브 HTTP 200 · 5대 게이트 통과(문체·브리핑 error 0·영문 한글 0자·시각·조판 0·UI 크래프트 100.0 A+)",
+       "en": "commits 7ecfd20, 8589d65 — four Korean/English pages live with HTTP 200 · five gates passed (writing and briefing 0 errors, zero Korean on English pages, typography 0, UI Craft 100.0 A+)"
+      },
+      {
+       "ko": "LinkedIn 영문 2건 — urn:li:share:7544552797661429760(부크크)·urn:li:share:7544553493571780608(korea-archive-mcp)",
+       "en": "two English LinkedIn shares — urn:li:share:7544552797661429760 (Bookk), urn:li:share:7544553493571780608 (korea-archive-mcp)"
+      },
+      {
+       "ko": "Ignacio Ferro Picón 댓글 답글 등록 — 댓글 1→2·답글 1 · 스크린샷 li_reply_ignacio_postext_2027-01-01.png",
+       "en": "reply posted to Ignacio Ferro Picón's comment — comments 1→2, one reply · screenshot li_reply_ignacio_postext_2027-01-01.png"
+      },
+      {
+       "ko": "Postext 표지 체크리스트 저장 — memory/topics/book-publishing/docs/2027-01-01-postext-cover-checklist.md",
+       "en": "Postext cover checklist saved — memory/topics/book-publishing/docs/2027-01-01-postext-cover-checklist.md"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "부크크 입점 회고 (국문)",
+        "en": "Bookk listing (Korean)"
+       },
+       "url": "blog/posts/bookk-approval-final-listing.html"
+      },
+      {
+       "label": {
+        "ko": "자동 이슈 경계 (국문)",
+        "en": "Auto-issue boundary (Korean)"
+       },
+       "url": "blog/posts/health-issues-auto-close-boundary.html"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 1",
+        "en": "LinkedIn 1"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7544552797661429760/"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn 2",
+        "en": "LinkedIn 2"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:share:7544553493571780608/"
+      }
+     ]
+    },
+    {
+     "slug": "nextsast-triage-0101",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "NextSAST 신규 2곳 정밀 분류·로컬 패치 — 253건 중 오탐 210건(83.0%)·실제 결함 9건, notification-server 236→실제 8·kara-project 16→실제 1",
+      "en": "NextSAST deep triage of two new repos with local patches — 210 of 253 findings were false positives (83.0%) and 9 were real; notification-server 236→8 real, kara-project 16→1"
+     },
+     "desc": {
+      "ko": "09:12:58 완료 보고. 15회차 추적에서 새로 잡힌 notification-server 236건(C50·H153)·kara-project 16건(+10)·changgi-portfolio 1건을 정밀 분류해 총 253건 중 오탐 210건(83.0%)·정보성 20건·조건부 14건·실제 결함 9건으로 나눴습니다(main 푸시·PR 조작 0, archive-tools 미접촉). notification-server는 실제 8건·오탐 201건으로 로컬 패치 e172c23을 만들어(수신거부 페이지 HTML 주입, 폼 렌더 XSS·javascript: 리디렉션·Host 헤더 주입, SendGrid/SENS JSON 배열 400 거절·rawBody, Math.random→crypto.randomBytes 2곳, SDK 예제 웹훅 비밀값 로그 제거, 마스터 키 timingSafeEqual) 재스캔 229건, 회귀 테스트 7 failed→7 passed·jest 689/692·check-syntax 229/229·check-sql 934/0이었습니다. kara-project는 실제 1건으로 ci.yml:13 공개 기본값을 kara_ci_${{ github.run_id }}로 바꾸는 로컬 패치 26abde2(재스캔 15)를 만들었고, changgi-portfolio 1건은 오탐이었습니다. 리포트는 deliverables/security-scans/2027-01-01-triage/TRIAGE_REPORT.md에 남겼습니다.",
+      "en": "Reported at 09:12:58. The round-15 tracking had picked up notification-server (236 findings, C50 and H153), kara-project (16, up 10) and one in changgi-portfolio; the triage sorted the 253 findings into 210 false positives (83.0%), 20 informational, 14 conditional and 9 real defects (no push to main, no PR action, archive-tools untouched). For notification-server, 8 were real and 201 false positives; the local patch e172c23 fixes HTML injection on the unsubscribe page, form-render XSS, a javascript: redirect and Host-header injection, the SendGrid/SENS JSON-array 400 and rawBody bug, two Math.random→crypto.randomBytes sites, webhook secrets logged in an SDK sample and the master-key comparison (timingSafeEqual), and a rescan returned 229 findings; regression tests went 7 failed→7 passed, jest 689/692, check-syntax 229/229, check-sql 934/0. For kara-project, one was real: local patch 26abde2 replaces the public default in ci.yml:13 with kara_ci_${{ github.run_id }} (rescan 15). The changgi-portfolio finding was a false positive. The report is at deliverables/security-scans/2027-01-01-triage/TRIAGE_REPORT.md."
+     },
+     "figure": {
+      "ko": "253건 → 오탐 210(83.0%)·실제 9건 · 패치 e172c23·26abde2 · 회귀 7 passed",
+      "en": "253 findings → 210 false positives (83.0%), 9 real · patches e172c23, 26abde2 · regression 7 passed"
+     },
+     "metrics": [
+      {
+       "ko": "253건 — 오탐 210(83.0%)·정보성 20·조건부 14·실제 결함 9 · main 푸시 0·PR 조작 0",
+       "en": "253 findings — 210 false positives (83.0%), 20 informational, 14 conditional, 9 real defects · zero pushes to main, zero PR actions"
+      },
+      {
+       "ko": "notification-server 236 → 실제 8·오탐 201 · 패치 e172c23 · 재스캔 229 · 회귀 7 failed→7 passed·jest 689/692·check-syntax 229/229·check-sql 934/0",
+       "en": "notification-server 236 → 8 real, 201 false positives · patch e172c23 · rescan 229 · regression 7 failed→7 passed · jest 689/692 · check-syntax 229/229 · check-sql 934/0"
+      },
+      {
+       "ko": "kara-project 16 → 실제 1 · 패치 26abde2 · 재스캔 15 · changgi-portfolio 1건 오탐",
+       "en": "kara-project 16 → 1 real · patch 26abde2 · rescan 15 · the changgi-portfolio finding was a false positive"
+      },
+      {
+       "ko": "리포트 deliverables/security-scans/2027-01-01-triage/TRIAGE_REPORT.md · 공개 웹훅 3종 송신자 인증 부재·trust proxy 미설정·auditMiddleware 미등록 등 스캐너 미탐 별도 보고",
+       "en": "report at deliverables/security-scans/2027-01-01-triage/TRIAGE_REPORT.md · separate report on scanner misses such as three public webhooks without sender authentication, unset trust proxy and auditMiddleware not registered"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "draft-pr-6-0101",
+     "area": {
+      "ko": "개발·보안",
+      "en": "Engineering & security"
+     },
+     "title": {
+      "ko": "Draft PR 6건 전원 CI 초록 — NextSAST 수정 2건(notification-server #13·kara-project #1) + 표준 게이트 셀프테스트 4곳(holding-rights #2·reading-desk #2·kara-project #2·notification-server #14), 머지 시 57→61/62",
+      "en": "Six draft PRs all green in CI — two NextSAST fixes (notification-server #13, kara-project #1) and the standard gate self-test on four repos (holding-rights #2, reading-desk #2, kara-project #2, notification-server #14); merging takes the gate pair 57→61/62"
+     },
+     "desc": {
+      "ko": "09:36 NextSAST 수정 Draft PR 2건이 CI 초록으로 올라갔습니다 — notification-server #13(e172c23, 11파일 +217/−31, Node 20/22·Security Audit·Coverage·Docker Build 통과)과 kara-project #1(웹 업로드 49f38c4 + README 6706ddf, 2파일 +6/−4, 트리 해시 로컬 26abde2 일치, CI kara_ci_${{ github.run_id }} 통과). 이어 09:58 표준 게이트 쌍이 없던 4곳(동결 archive-tools 제외 holding-rights·reading-desk·kara-project·notification-server)에 브랜치 feat/gate-selftest-20270101로 gate_selftest.py+JSON+워크플로 3줄을 올려 Draft PR 4건이 CI success였습니다 — holding-rights #2(4/4 PASS), reading-desk #2(4/4), kara-project #2(4/4), notification-server #14(6/6). 여섯 건 모두 아직 머지 전인 Draft이며, 머지되면 표준 게이트 쌍 점수는 57/62→61/62가 됩니다.",
+      "en": "At 09:36 the two NextSAST fix PRs opened with green CI — notification-server #13 (e172c23, 11 files, +217/−31; Node 20/22, Security Audit, Coverage and Docker Build passing) and kara-project #1 (web upload 49f38c4 plus README 6706ddf, 2 files, +6/−4, tree hash matching local 26abde2, CI kara_ci_${{ github.run_id }} passing). At 09:58 the four repos that lacked the standard gate pair (holding-rights, reading-desk, kara-project, notification-server; frozen archive-tools excluded) received gate_selftest.py, its JSON and a three-line workflow step on branch feat/gate-selftest-20270101, and all four draft PRs passed CI — holding-rights #2 (4/4 PASS), reading-desk #2 (4/4), kara-project #2 (4/4) and notification-server #14 (6/6). All six are still unmerged drafts; merging them moves the standard gate pair from 57/62 to 61/62."
+     },
+     "figure": {
+      "ko": "Draft PR 6건 CI 초록 · 게이트 57/62→61/62 · NextSAST 수정 2 + 게이트 4곳",
+      "en": "6 draft PRs green in CI · gate pair 57/62→61/62 · 2 NextSAST fixes + 4 gate PRs"
+     },
+     "metrics": [
+      {
+       "ko": "NextSAST 수정 — notification-server #13(e172c23·11파일 +217/−31·Node 20/22·Security Audit·Coverage·Docker Build) · kara-project #1(49f38c4·2파일 +6/−4)",
+       "en": "NextSAST fixes — notification-server #13 (e172c23, 11 files, +217/−31; Node 20/22, Security Audit, Coverage, Docker Build) · kara-project #1 (49f38c4, 2 files, +6/−4)"
+      },
+      {
+       "ko": "게이트 4곳 — holding-rights #2(4/4 PASS)·reading-desk #2(4/4)·kara-project #2(4/4)·notification-server #14(6/6) · 브랜치 feat/gate-selftest-20270101",
+       "en": "gate on four repos — holding-rights #2 (4/4 PASS), reading-desk #2 (4/4), kara-project #2 (4/4), notification-server #14 (6/6) · branch feat/gate-selftest-20270101"
+      },
+      {
+       "ko": "Draft PR 6건 전원 OPEN·isDraft·CI success · 머지 시 표준 게이트 쌍 57/62→61/62(archive-tools 동결 제외)",
+       "en": "all six OPEN, isDraft, CI success · merging moves the standard gate pair 57/62→61/62 (frozen archive-tools excluded)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "notification-server #13",
+        "en": "notification-server #13"
+       },
+       "url": "https://github.com/changgi/notification-server/pull/13"
+      },
+      {
+       "label": {
+        "ko": "kara-project #1",
+        "en": "kara-project #1"
+       },
+       "url": "https://github.com/changgi/kara-project/pull/1"
+      },
+      {
+       "label": {
+        "ko": "holding-rights #2",
+        "en": "holding-rights #2"
+       },
+       "url": "https://github.com/changgi/holding-rights/pull/2"
+      },
+      {
+       "label": {
+        "ko": "reading-desk #2",
+        "en": "reading-desk #2"
+       },
+       "url": "https://github.com/changgi/reading-desk/pull/2"
+      },
+      {
+       "label": {
+        "ko": "kara-project #2",
+        "en": "kara-project #2"
+       },
+       "url": "https://github.com/changgi/kara-project/pull/2"
+      },
+      {
+       "label": {
+        "ko": "notification-server #14",
+        "en": "notification-server #14"
+       },
+       "url": "https://github.com/changgi/notification-server/pull/14"
+      }
+     ]
+    },
+    {
+     "slug": "aim-mv-81-85-vol06",
+     "area": {
+      "ko": "음악·영상",
+      "en": "Music & video"
+     },
+     "title": {
+      "ko": "AiM 사전 검증 — Vol.06 첫 10곡(0501~0510) READY, MV 81~85호 보완 3건(B1~B3) 완료로 100% READY(108검사 0실패)",
+      "en": "AiM pre-upload check — Vol.06's first ten tracks (0501–0510) READY and the three MV 81–85 repairs (B1–B3) done, now 100% READY with 108 checks and zero failures"
+     },
+     "desc": {
+      "ko": "09:47 사전 검증 패키지 보고에서 Vol.06 첫 10곡(0501~0510)은 READY였습니다 — MP3 48kHz/192kbps, WAV 32kHz, 커버 1400×1400, LRC 10/10 56줄 오류 0·가사 1:1 일치, 장르 「트로트」 신규 매핑 확인(0501 「고향 가는 막차」는 타 크리에이터 동명 곡이 1건 있어 유지 권장). MV 81~85호는 보완 3건이었습니다 — 해시태그 # 누락 25곳(84호 EN LUFS 표기 오타 포함), sns_81_85/ 묶음 문안 미파일화, IG 캐러셀 카드 5장 없음(영상 4종·커버·세이프존 오류 0·−15.6~−15.7 LUFS·자막 56줄·Drive MV_81_85_20261228 233파일은 통과). 09:51~10:0x 무료 로컬 보완 빌드가 B1 해시태그 25곳·84호 EN LUFS −15.6→−15.7 교정, B2 묶음 문안(§4 27블록 1:1 일치·금지어 0), B3 IG 카드 5장(1080×1350)을 마쳐 verify_81_85.py 108 checks·0 fail로 MV 81~85호도 100% READY가 됐습니다. 실제 업로드·게시는 하지 않고 사용자 승인 대기입니다.",
+      "en": "The 09:47 pre-check report found Vol.06's first ten tracks (0501–0510) READY: MP3 48 kHz/192 kbps, WAV 32 kHz, 1400×1400 covers, LRC 10/10 with 56 lines and zero errors matching the lyrics 1:1, and the new genre mapping 「트로트」 confirmed (0501 “고향 가는 막차” shares a title with one track by another creator, so keeping it is advised). MV 81–85 had three repair items — hashtags missing # in 25 places (with an EN LUFS typo in 84), the sns_81_85/ bundle copy not written to files, and no five IG carousel cards — while the four videos, covers, zero safe-zone errors, −15.6 to −15.7 LUFS, 56 caption lines and 233 Drive files in MV_81_85_20261228 already passed. The free local rebuild that ran from 09:51 to 10:0x fixed 25 hashtags and the EN LUFS typo in 84 from −15.6 to −15.7 (B1), wrote the bundle copy matching §4's 27 blocks 1:1 with zero banned words (B2) and made five 1080×1350 IG cards (B3), so verify_81_85.py reported 108 checks with 0 failures and MV 81–85 are 100% READY. Nothing was uploaded or posted; that awaits the user's approval."
+     },
+     "figure": {
+      "ko": "Vol.06 0501~0510 READY · MV 81~85 100% READY · 108검사 0실패 · 0원",
+      "en": "Vol.06 0501–0510 READY · MV 81–85 100% READY · 108 checks, 0 failures · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "Vol.06 0501~0510 READY — MP3 48kHz/192kbps·WAV 32kHz·커버 1400×1400·LRC 10/10 56줄 오류 0·가사 1:1 일치·장르 트로트 신규 매핑",
+       "en": "Vol.06 0501–0510 READY — MP3 48 kHz/192 kbps, WAV 32 kHz, 1400×1400 covers, LRC 10/10 with 56 lines and zero errors matching lyrics 1:1, new genre mapping 트로트"
+      },
+      {
+       "ko": "MV 81~85호 보완 B1~B3 — 해시태그 # 25곳·84호 EN LUFS −15.6→−15.7 · 묶음 문안 27블록 1:1·금지어 0 · IG 캐러셀 카드 1080×1350 5장",
+       "en": "MV 81–85 repairs B1–B3 — 25 hashtags and the EN LUFS typo in 84 (−15.6→−15.7) · bundle copy matching 27 blocks 1:1, zero banned words · five 1080×1350 IG carousel cards"
+      },
+      {
+       "ko": "verify_81_85.py 108 checks·0 fail · MV 81~85 100% READY · 실제 업로드·게시 0·유료 0원",
+       "en": "verify_81_85.py 108 checks, 0 failures · MV 81–85 100% READY · zero uploads or posts, zero cost"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "AiM 크리에이터",
+        "en": "AiM creator"
+       },
+       "url": "https://www.aimchart.co.kr/creator/f54df4b3-bd6a-48a1-9824-4b898ec39786"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "openbot-deck-brand",
+     "area": {
+      "ko": "기술블로그·하네스",
+      "en": "Tech blog & harnesses"
+     },
+     "title": {
+      "ko": "오픈봇 발표 자료(openbot-guide.pages.dev) 분석·흡수 — 13막 151씬 → OPENBOT_PLAYBOOK·deck_harness_spec·19장면 샘플 덱, 에어로케이(Aero K) 브랜딩 원칙 반영, 넘침 0·단언 35/35·Drive 60파일",
+      "en": "Openbot presentation guide (openbot-guide.pages.dev) analysed and absorbed — 13 acts, 151 scenes into OPENBOT_PLAYBOOK, deck_harness_spec and a 19-scene sample deck with Aero K branding principles; zero overflows, 35/35 assertions, 60 Drive files"
+     },
+     "desc": {
+      "ko": "09:37 사용자가 보낸 https://openbot-guide.pages.dev 「묻지 말고, 맡기세요: 오픈봇 활용 가이드」를 13막(c0~c10, c4b·c5b 포함)·씬 ID 151개의 인터랙티브 웹 덱으로 풀어 핵심 3가지(단일 HTML+씬 모듈+키보드 엔진, 실패 공개→원칙 한 줄→분업 검증 문법, 특강·포트폴리오·책 덱 적용)를 전하고 「응 적용해줘」 승인 뒤 09:38~10:09 흡수 작업을 돌렸습니다. deliverables/reference/openbot-guide-20270101/에 OPENBOT_PLAYBOOK.md(31.5KB·5절)·deck_harness_spec.md(16.9KB)·단일 HTML sample-deck/index.html(75,711B·Act 0~6·19장면, 4탭·원칙 펼치기·앞/뒷면·7일 체크)을 만들었고 5개 뷰포트×19장면=95회 넘침 0·콘솔 오류 0·단언 35/35·금지어 0·외부 요청 0을 통과해 Drive에 60/60 파일을 백업했습니다. 09:41 사용자가 보낸 페이스북 릴스 — 박재현님 「[1분 브랜딩] 에어로케이(Aero K) — 구두 대신 운동화를 택한 항공사」 — 를 2줄 훅(흰색→노랑)·중앙 실사 사진·출처 칩과 대본 공식(관행 질문→역발상 선택→브랜딩 2대 법칙→독자 질문)으로 해부했고, 09:47 「그뿐만 아니라 내용도 우리 브랜딩에 반영해줘」 지시로 BRAND_PRINCIPLES_AERO_K_20270101.md(10.6KB)를 더해 핵심 질문과 2대 법칙을 15·16장면에 넣었습니다.",
+      "en": "The link the user sent at 09:37, https://openbot-guide.pages.dev — “묻지 말고, 맡기세요: 오픈봇 활용 가이드” — was unpacked as an interactive web deck of 13 acts (c0–c10 with c4b and c5b) and 151 scene IDs, and three takeaways were sent back (a single HTML with scene modules and a keyboard engine; the grammar of public failure → a one-line principle → divided verification; applying it to lecture, portfolio and book decks). After the user's “응 적용해줘” the absorption run worked from 09:38 to 10:09 and produced deliverables/reference/openbot-guide-20270101/ with OPENBOT_PLAYBOOK.md (31.5 KB, five sections), deck_harness_spec.md (16.9 KB) and a single-file sample-deck/index.html (75,711 B, Act 0–6, 19 scenes, four tabs, principle reveal, front/back, seven-day checklist). Five viewports × 19 scenes came to 95 renders with zero overflow, zero console errors, 35/35 assertions, zero banned terms and zero external requests, and 60/60 files were backed up to Drive. At 09:41 the user sent a Facebook reel, Park Jae-hyun's “[1분 브랜딩] 에어로케이(Aero K) — 구두 대신 운동화를 택한 항공사”; it was dissected into its two-line white-to-yellow hook, central photo and source chip, and the script formula of a practice question → a contrarian choice → two branding laws → one reader question. The reply at 09:47, “그뿐만 아니라 내용도 우리 브랜딩에 반영해줘”, added BRAND_PRINCIPLES_AERO_K_20270101.md (10.6 KB) with the core question and the two laws, woven into scenes 15 and 16."
+     },
+     "figure": {
+      "ko": "13막·151씬 → 19장면 샘플 덱 · 넘침 0·단언 35/35 · Drive 60파일 · Aero K 원칙",
+      "en": "13 acts, 151 scenes → 19-scene sample deck · zero overflow, 35/35 assertions · 60 Drive files · Aero K principles"
+     },
+     "metrics": [
+      {
+       "ko": "원문 13막(c0~c10·c4b/c5b)·씬 ID 151개 → OPENBOT_PLAYBOOK.md 31.5KB·deck_harness_spec.md 16.9KB·BRAND_PRINCIPLES_AERO_K_20270101.md 10.6KB",
+       "en": "source 13 acts (c0–c10, c4b/c5b) and 151 scene IDs → OPENBOT_PLAYBOOK.md 31.5 KB, deck_harness_spec.md 16.9 KB, BRAND_PRINCIPLES_AERO_K_20270101.md 10.6 KB"
+      },
+      {
+       "ko": "sample-deck/index.html 75,711B · Act 0~6·19장면 · 5뷰포트×19=95회 넘침 0·콘솔 오류 0·단언 35/35 · 금지어 0·외부 요청 0",
+       "en": "sample-deck/index.html 75,711 B · Act 0–6, 19 scenes · 5 viewports × 19 = 95 renders, zero overflow, zero console errors, 35/35 assertions · zero banned terms, zero external requests"
+      },
+      {
+       "ko": "Drive peacle/openbot-guide-reference-20270101 60/60 파일 · 대표 스크린샷 3장 · 에어로케이 릴스에서 뽑은 브랜딩 2대 법칙·핵심 질문 반영(15·16장면)",
+       "en": "Drive peacle/openbot-guide-reference-20270101, 60/60 files · three representative screenshots · two branding laws and the core question from the Aero K reel in scenes 15–16"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "오픈봇 활용 가이드",
+        "en": "Openbot guide"
+       },
+       "url": "https://openbot-guide.pages.dev"
+      },
+      {
+       "label": {
+        "ko": "Drive 백업",
+        "en": "Drive backup"
+       },
+       "url": "https://drive.google.com/drive/folders/15yKxQA9LUMFF9VuRTPtjHIBGpSi7EGV7"
+      },
+      {
+       "label": {
+        "ko": "에어로케이 릴스",
+        "en": "Aero K reel"
+       },
+       "url": "https://www.facebook.com/reel/1164779726282065/"
+      }
+     ]
+    },
+    {
+     "slug": "security-sns-4ch",
+     "area": {
+      "ko": "보안·홍보",
+      "en": "Security & promotion"
+     },
+     "title": {
+      "ko": "보안 모니터링 SNS 4채널 홍보 — 실캡처 다크 슬레이트 카드 4장+영문 1장, Threads 4연속·Instagram 캐러셀·Facebook 4장·LinkedIn 영문 게시, 유료 0원·Drive 32파일",
+      "en": "Security monitoring promoted on four channels — four dark-slate cards from real captures plus one English card; four Threads posts, an Instagram carousel, a four-photo Facebook post and an English LinkedIn post; zero cost, 32 Drive files"
+     },
+     "desc": {
+      "ko": "09:34 사용자가 NextSAST·Firewall Map+ 현황과 링크에 답장으로 「Sns 채널에 홍보해줘」라고 지시했고, 4슬롯이 다 차 있어 하나 비자마자 출격해 10:12:04 완료했습니다. 실캡처 기반 다크 슬레이트 4:5 카드 4장과 LinkedIn 영문 1장(한글 0자)을 만들어 4채널에 모두 게시했습니다 — Threads 4연속(DhojKgEHy4L~Dhoje8UnyNL), Instagram 4장 캐러셀+고정 댓글(Dhoj3dXk6zS), Facebook 사진 4장(changgi.song 게시물), LinkedIn 영문(urn:li:activity:7544569827470987264). 유료 0원·금지어 0·비밀값 0이며 Drive peacle/security-monitoring-sns-20270101에 32파일을 백업했습니다.",
+      "en": "At 09:34 the user replied “Sns 채널에 홍보해줘” to the NextSAST and Firewall Map+ status and links; with all four slots busy the run started as soon as one freed and finished at 10:12:04. Four dark-slate 4:5 cards from real captures plus one English LinkedIn card (no Korean) went out on all four channels — four Threads posts (DhojKgEHy4L to Dhoje8UnyNL), an Instagram four-card carousel with a pinned comment (Dhoj3dXk6zS), a Facebook four-photo post on changgi.song, and an English LinkedIn post (urn:li:activity:7544569827470987264). Zero cost, zero banned terms, zero secrets; 32 files were backed up to peacle/security-monitoring-sns-20270101 on Drive."
+     },
+     "figure": {
+      "ko": "4채널 게시 · 카드 4장+영문 1장 · Drive 32파일 · 유료 0원",
+      "en": "4 channels · 4 cards + 1 English card · 32 Drive files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "Threads 4연속 DhojKgEHy4L~Dhoje8UnyNL · Instagram 캐러셀 Dhoj3dXk6zS+고정 댓글 · Facebook 사진 4장 · LinkedIn 영문 urn:li:activity:7544569827470987264",
+       "en": "four Threads posts DhojKgEHy4L to Dhoje8UnyNL · Instagram carousel Dhoj3dXk6zS with pinned comment · four Facebook photos · English LinkedIn urn:li:activity:7544569827470987264"
+      },
+      {
+       "ko": "실캡처 다크 슬레이트 4:5 카드 4장+LinkedIn 영문 1장 · 유료 0원 · 금지어 0·비밀값 0",
+       "en": "four dark-slate 4:5 cards from real captures plus one English LinkedIn card · zero cost · zero banned terms, zero secrets"
+      },
+      {
+       "ko": "Drive peacle/security-monitoring-sns-20270101 32파일 · 완료 10:12:04",
+       "en": "Drive peacle/security-monitoring-sns-20270101, 32 files · finished 10:12:04"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Threads",
+        "en": "Threads"
+       },
+       "url": "https://www.threads.com/@changgi2021/post/DhojKgEHy4L"
+      },
+      {
+       "label": {
+        "ko": "Instagram",
+        "en": "Instagram"
+       },
+       "url": "https://www.instagram.com/p/Dhoj3dXk6zS/"
+      },
+      {
+       "label": {
+        "ko": "Facebook",
+        "en": "Facebook"
+       },
+       "url": "https://www.facebook.com/changgi.song/posts/pfbid0wqSX8aoxwopZPSKrmqa8Y7iXWuskpmNjwrG5RoyzeQHgFrx5esrGjHBoq9CP4WZkl"
+      },
+      {
+       "label": {
+        "ko": "LinkedIn",
+        "en": "LinkedIn"
+       },
+       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544569827470987264/"
+      },
+      {
+       "label": {
+        "ko": "Drive 백업",
+        "en": "Drive backup"
+       },
+       "url": "https://drive.google.com/drive/folders/1NBiwCEnOp2WApkIodQKen5Y25igCN5pa"
+      }
+     ]
+    },
+    {
+     "slug": "books-bookk-736747-764723",
+     "area": {
+      "ko": "저술·출판",
+      "en": "Books & publishing"
+     },
+     "title": {
+      "ko": "부크크 종이책 736747 『하네스로 시작하는 실무 AI』 심사요청(111쪽·15,000원·0원) · 764723 『한 곡당 90크레딧, 뮤직비디오 25편』 임시서재 최종확인(18,000원·0원), 동시 제출 1권 제한으로 제출 보류",
+      "en": "Bookk paperback 736747 『하네스로 시작하는 실무 AI』 submitted for review (111 pages, ₩15,000, zero cost) and 764723 『한 곡당 90크레딧, 뮤직비디오 25편』 set to final confirmation in the draft library (₩18,000, zero cost), submission held by the one-book-at-a-time limit"
+     },
+     "desc": {
+      "ko": "10:09 도래한 부크크 제출 회차(2027-01-01 종이책 한도 초기화)에서 10:25 종이책 736747을 심사요청했습니다 — 발행일을 2026-12-18→2027-01-01로 갱신해 재빌드하고 전 게이트(interior_gate 111쪽, cover_gate 309.71×216.0mm, proof_gate 66,462자, book_typeset 16/16, epubcheck EPUB3 0/0)를 통과한 111쪽·A5·책등 7.705mm·정가 15,000원·비용 0원입니다. /author/reviews에서 심사요청 2건(736747 종이, 726740 전자)을 확인했습니다. 이어 10:42 『한 곡당 90크레딧, 뮤직비디오 25편』 종이책 764723은 임시서재 최종확인(18,000원·0원)까지 등록했지만 동시 제출 1권 제한 모달로 제출은 보류됐습니다(실제 내지 94쪽, 표지 308.77×216.0mm·책등 6.77mm, 도련본 154×216mm 새 생성, bookkit.py 인라인 별표 오류 수정). 2027년 1월부터 최종 입점 도서의 파일 교체는 1종당 10,000원·매주 금요일 유료라는 새 공지도 확인했고, 표지 참고로 Postext 표지 체크리스트를 memory/topics/book-publishing/docs/2027-01-01-postext-cover-checklist.md에 저장했습니다.",
+      "en": "In the 10:09 run that opened with the 2027-01-01 paperback allowance, 736747 was submitted for review at 10:25 after its publication date moved from 2026-12-18 to 2027-01-01 and the book was rebuilt through every gate (interior_gate 111 pages, cover_gate 309.71×216.0 mm, proof_gate 66,462 characters, book_typeset 16/16, epubcheck EPUB3 0/0): 111 pages, A5, spine 7.705 mm, ₩15,000, zero cost. The /author/reviews page showed two submissions (736747 paperback and 726740 e-book). At 10:42 the paperback 764723 was registered to final confirmation in the draft library (₩18,000, zero cost) but the submission was held by a one-book-at-a-time modal (actual interior 94 pages, cover 308.77×216.0 mm, spine 6.77 mm, a new 154×216 mm bleed file, and an inline-asterisk bug in bookkit.py fixed). A new notice says that from January 2027 replacing files of a finally listed book costs ₩10,000 per title, Fridays only; for cover work the Postext cover checklist was saved at memory/topics/book-publishing/docs/2027-01-01-postext-cover-checklist.md."
+     },
+     "figure": {
+      "ko": "736747 심사요청 111쪽·15,000원·0원 · 764723 임시서재 18,000원·0원 · 제출 보류",
+      "en": "736747 submitted: 111 pages, ₩15,000, zero cost · 764723 in draft library: ₩18,000, zero cost · submission held"
+     },
+     "metrics": [
+      {
+       "ko": "736747 『하네스로 시작하는 실무 AI』 심사요청 10:25 — 111쪽·A5·책등 7.705mm·15,000원·0원 · 발행일 2027-01-01 · interior_gate 111쪽·cover_gate 309.71×216.0mm·proof_gate 66,462자·book_typeset 16/16·epubcheck 0/0",
+       "en": "736747 『하네스로 시작하는 실무 AI』 submitted 10:25 — 111 pages, A5, spine 7.705 mm, ₩15,000, zero cost · publication date 2027-01-01 · interior_gate 111 pages, cover_gate 309.71×216.0 mm, proof_gate 66,462 characters, book_typeset 16/16, epubcheck 0/0"
+      },
+      {
+       "ko": "764723 『한 곡당 90크레딧, 뮤직비디오 25편』 임시서재 최종확인 — 18,000원·0원·내지 94쪽·표지 308.77×216.0mm·책등 6.77mm · 동시 제출 1권 제한으로 제출 보류",
+       "en": "764723 『한 곡당 90크레딧, 뮤직비디오 25편』 at final confirmation in the draft library — ₩18,000, zero cost, 94 interior pages, cover 308.77×216.0 mm, spine 6.77 mm · submission held by the one-book-at-a-time limit"
+      },
+      {
+       "ko": "새 공지 — 2027년 1월부터 최종 입점 도서 파일 교체 1종 10,000원·금요일만 · 전자책 736723 11,900원은 대기 유지",
+       "en": "new notice — from January 2027, replacing files of a finally listed book costs ₩10,000 per title, Fridays only · e-book 736723 at ₩11,900 stays queued"
+      },
+      {
+       "ko": "Postext 표지 체크리스트 저장 — 2027-01-01-postext-cover-checklist.md(바코드 2×1.2in 보호·300 DPI 래스터 교정본 등)",
+       "en": "Postext cover checklist saved — 2027-01-01-postext-cover-checklist.md (2×1.2 in barcode zone, 300 dpi raster proofs and more)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "저서",
+        "en": "Books"
+       },
+       "url": "books.html"
+      }
+     ]
+    },
+    {
+     "slug": "100day-day8",
+     "area": {
+      "ko": "100일 도전",
+      "en": "100-day challenge"
+     },
+     "title": {
+      "ko": "100일 도전 Day 8(D-93) 릴스 게시 — 09:13:01, 34.30초, 프로필 340→341·Drive 40파일, Day 9는 크레딧 소진으로 다음 날로",
+      "en": "100-Day Challenge Day 8 (D-93) reel posted — 09:13:01, 34.30 s, profile 340→341, 40 Drive files; Day 9 slipped to the next day after credits ran out"
+     },
+     "desc": {
+      "ko": "어제 19:00 회차가 크레딧 소진으로 멈춰 오늘 08:44 출격한 Day 8(D-93) 릴스가 09:13:01 Instagram @changgi2021에 게시됐습니다(https://www.instagram.com/p/DhofCP1BQRA/). 핵심 문구는 「보안 경고 306건을 하루 만에 0건으로 만들었습니다. 그 사이 예약은 5시간 멈춰 있었습니다.」였고 프로필 340→341·커버 cover_day008.jpg·캡션 1,230자·고정 댓글 1,058자·AI 콘텐츠 배지·Facebook 교차 게시 끔이었습니다. QC는 34.30초·30fps·−15.5 LUFS(TP −1.5 dBFS·LRA 1.7)·black/freeze 0·자막 최대 CPS 9.02·금지어 0·대본 100/100·세이프존 17큐 위반 0·4변주 위반 0·유료 0원이었고, Drive peacle/100day-challenge_day008_D-93_20261231에 40파일(ok=40·fail=0)을 백업했습니다. 19:00 Day 9(D-92)는 10:45 크레딧 소진으로 실행되지 못했습니다.",
+      "en": "Launched at 08:44 to make up the 19:00 run that credits had stopped the night before, the Day 8 (D-93) reel was posted to Instagram @changgi2021 at 09:13:01 (https://www.instagram.com/p/DhofCP1BQRA/). Its key line was “We took 306 security warnings to zero in one day. In between, the scheduler was stopped for five hours.” The profile went 340→341, with cover_day008.jpg, a 1,230-character caption, a 1,058-character pinned comment, the AI-content label on and Facebook cross-posting off. QC: 34.30 s, 30 fps, −15.5 LUFS (TP −1.5 dBFS, LRA 1.7), black/freeze 0, max 9.02 CPS, zero banned words, script 100/100, zero safe-zone violations in 17 cues, zero variant violations, zero cost; Drive peacle/100day-challenge_day008_D-93_20261231 holds 40 files (ok=40, fail=0). Day 9 (D-92) at 19:00 did not run because credits ran out at 10:45."
+     },
+     "figure": {
+      "ko": "Day 8 게시 09:13:01 · 프로필 340→341 · 34.30초 · Drive 40파일 · 0원",
+      "en": "Day 8 posted 09:13:01 · profile 340→341 · 34.30 s · 40 Drive files · zero cost"
+     },
+     "metrics": [
+      {
+       "ko": "Instagram p/DhofCP1BQRA · 09:13:01 게시 · 프로필 340→341 · 커버 cover_day008.jpg · 캡션 1,230자·고정 댓글 1,058자 · AI 콘텐츠 배지",
+       "en": "Instagram p/DhofCP1BQRA · posted 09:13:01 · profile 340→341 · cover_day008.jpg · 1,230-character caption, 1,058-character pinned comment · AI-content label"
+      },
+      {
+       "ko": "34.30초·30fps·−15.5 LUFS(TP −1.5 dBFS·LRA 1.7) · black/freeze 0 · 최대 CPS 9.02 · 금지어 0 · 대본 100/100 · 세이프존 17큐 위반 0 · 4변주 위반 0 · 유료 0원",
+       "en": "34.30 s, 30 fps, −15.5 LUFS (TP −1.5 dBFS, LRA 1.7) · black/freeze 0 · max 9.02 CPS · zero banned words · script 100/100 · zero safe-zone violations in 17 cues · zero variant violations · zero cost"
+      },
+      {
+       "ko": "Drive peacle/100day-challenge_day008_D-93_20261231 40파일(ok=40·fail=0) · 다음 Day 9(D-92) 19:00은 크레딧 소진으로 미실행",
+       "en": "Drive peacle/100day-challenge_day008_D-93_20261231, 40 files (ok=40, fail=0) · Day 9 (D-92) at 19:00 did not run after credits ran out"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "Instagram Day 8",
+        "en": "Instagram Day 8"
+       },
+       "url": "https://www.instagram.com/p/DhofCP1BQRA/"
+      },
+      {
+       "label": {
+        "ko": "Drive 백업",
+        "en": "Drive backup"
+       },
+       "url": "https://drive.google.com/drive/folders/1qhQKGnoffFs_yx-qwJZneHr8i865m6p6"
+      }
+     ]
+    },
+    {
+     "slug": "horongi-poreumi",
+     "area": {
+      "ko": "도구·AI 비서",
+      "en": "Tools & AI assistant"
+     },
+     "title": {
+      "ko": "호롱이 151단계 완료(99.00% 돌파·missing 259)·152단계 완료(99.04%·missing 251) — 푸름이 D159~D172 14장 수령, D173은 크레딧 소진으로 미전송",
+      "en": "Horongi stage 151 done (99.00% crossed, missing 259) and stage 152 done (99.04%, missing 251) — Poreumi D159–D172, 14 cards received; D173 unsent after credits ran out"
+     },
+     "desc": {
+      "ko": "08:11 회차에서 07:02 완료된 151단계를 확인했습니다 — 최종 게이트 151/151 PASS, 정본 2,693 total·2,690 passed·3 skipped·435 files, 커버리지 99.00%(25,680/25,939줄·missing 259, 목표 260 이하 달성), 스키마 진화·계약 하위호환 26시나리오와 낙관적 동시성·펜싱 토큰 24시나리오 미탐 0·오탐 0, 후보 zip 14,677,895B·1,776파일, 재난 15회·기독교 0회. 곧바로 152단계(백업 복원 리허설·PITR, 멀티테넌트 파기, missing 259→252 이하)를 지시했고, 같은 날 09:41 보고·13:40 선제 대조로 152/152 PASS·2,709/2,706·437 files·99.04%·missing 251 완료를 확인했습니다(화면 확인은 다음 날 04:07). 푸름이는 04:11부터 10:45까지 D159~D172 14장을 내려받아 전했습니다 — 출품료·결제 실패·환불·예산 카드(D159), 실전 출품 툴킷 8종 통합 목차(D160), 1월 3개 창구 최종 결정(D161), 1월 통지·발표 대응(D162), 1분기 후반·2분기·3분기·4분기 사전 준비(D163~D166), 연간 통합 색인(D167), 감독 미결 결정 10개(D168), Chicago·Upstream STOP/GO(D169), 1월 상반기 4연속 실행 시트(D170), 제주·ION 권리 확인 메일(D171), 시드니·도쿄 결과별 회신(D172)이며 SHA-256은 180/180→193/193입니다. 10:45 D173은 energy_exhausted로 전송되지 못했습니다.",
+      "en": "The 08:11 run confirmed stage 151, finished at 07:02: gate 151/151 PASS, 2,693 total, 2,690 passed, 3 skipped, 435 files, coverage 99.00% (25,680/25,939 lines, missing 259, target of 260 or fewer met), 26 schema-evolution and 24 optimistic-concurrency/fencing scenarios with zero misses and zero false alarms, candidate zip 14,677,895 B with 1,776 files, disaster news 15 failures and Christian/church 0. Stage 152 (backup restore rehearsal and PITR, tenant erasure cascade, missing 259→252) was ordered at once and finished the same day, reported 09:41 and matched by the 13:40 pre-check at 152/152 PASS, 2,709/2,706, 437 files, 99.04%, missing 251 (seen on screen the next day at 04:07). From 04:11 to 10:45 Poreumi delivered 14 cards, D159–D172: fees, failed payments, refunds and budget cap (D159); the eight-tool submission toolkit index (D160); the three January windows decision card (D161); January notification responses (D162); Q1-late, Q2, Q3 and Q4 preparation cards (D163–D166); the annual index (D167); ten open director decisions (D168); the Chicago/Upstream stop-or-go card (D169); the 1–15 January four-step sheet (D170); the Jeju and ION rights-inquiry mails (D171); and the Sydney/Tokyo reply card (D172). SHA-256 rose 180/180→193/193, and D173 was not sent at 10:45 because of energy_exhausted."
+     },
+     "figure": {
+      "ko": "호롱이 151·152 완료 · 99.00→99.04% · missing 259→251 · 푸름이 D159~D172 14장",
+      "en": "Horongi 151 and 152 done · 99.00→99.04% · missing 259→251 · Poreumi D159–D172, 14 cards"
+     },
+     "metrics": [
+      {
+       "ko": "호롱이 151 완료 07:02(확인 08:11) — 151/151 PASS·2,693/2,690·435 files·99.00%·missing 259·zip 14,677,895B·1,776파일·재난 15회·기독교 0회",
+       "en": "Horongi 151 done 07:02 (confirmed 08:11) — 151/151 PASS, 2,693/2,690, 435 files, 99.00%, missing 259, zip 14,677,895 B, 1,776 files, disaster news 15, Christian/church 0"
+      },
+      {
+       "ko": "호롱이 152 완료 09:41 보고·13:40 선제 대조 — 152/152 PASS·2,709/2,706·437 files·99.04%·missing 251·zip 14,691,159B·1,783파일(확인은 01-02 04:07)",
+       "en": "Horongi 152 done, reported 09:41, matched 13:40 — 152/152 PASS, 2,709/2,706, 437 files, 99.04%, missing 251, zip 14,691,159 B, 1,783 files (seen 01-02 04:07)"
+      },
+      {
+       "ko": "푸름이 D159~D172 14장(85,368→77,166바이트·SHA-256 180/180→193/193) · D173은 10:45 energy_exhausted로 미전송",
+       "en": "Poreumi D159–D172, 14 cards (85,368→77,166 bytes, SHA-256 180/180→193/193) · D173 not sent at 10:45 after energy_exhausted"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "secretariat-0101",
+     "area": {
+      "ko": "도구·AI 비서",
+      "en": "Tools & AI assistant"
+     },
+     "title": {
+      "ko": "파클 비서실·카일 사무실 아침 갱신 — 파클 06:49 실측(디스크 26G 여유·90%, Render 200 0.127초, 실행 중 0건), 카일 사무실 1,742편·59일·1,289.7시간·8팀",
+      "en": "Parcle secretariat and Kayle office morning refresh — Parcle measured at 06:49 (26 GB free, 90% used; Render 200 in 0.127 s; zero running), Kayle office 1,742 episodes · 59 days · 1,289.7 hours · 8 teams"
+     },
+     "desc": {
+      "ko": "06:49 실측은 workspace 가동 11시간 27분, /workspace 254G 중 26G 여유(90%), Render https://twilio-voice-law-agent.onrender.com/health HTTP 200·0.126692초(세션 0), handoffs 2,376건 중 실행 중 0건이었습니다. 파클 비서실을 날짜 01.01 금·UPDATED_AT 2027-01-01 06:49 KST로 고치고 15곳(성탄 EP59 완료·EP60 대기, 푸름이 D164 수령·D165 작성 중, 호롱이 150단계 PASS→151 진행, 증분 293파일·299.7MiB, Render 200 0.127초, 디스크 26G 등)을 갱신했습니다. 06:59 카일 사무실은 1,742편·59일·1,289.7시간·8팀(일평균 21.9시간)으로 재집계했습니다 — 운영·행정 360건 382.4h, 콘텐츠 530건 370.9h, 개발·보안 285건 183.9h, 기록·공공 160건 124.7h, 학습·자격 106건 75.4h, 출판 131건 64.4h, 강의·행사 86건 56.2h, 커리어 84건 31.9h입니다.",
+      "en": "The 06:49 measurement found workspace up 11 h 27 min, 26 GB free of 254 GB on /workspace (90% used), Render https://twilio-voice-law-agent.onrender.com/health returning HTTP 200 in 0.126692 s (sessions 0) and zero of 2,376 handoffs running. Parcle secretariat was moved to 01.01 Fri with UPDATED_AT 2027-01-01 06:49 KST and 15 entries refreshed (EP59 done and EP60 pending, Poreumi D164 received with D165 being written, Horongi stage 150 PASS→151 running, the 293-file 299.7 MiB delta, Render 200 in 0.127 s, 26 GB free and more). At 06:59 Kayle office was recounted at 1,742 episodes, 59 days, 1,289.7 hours and 8 teams (21.9 h a day): operations and admin 360 episodes 382.4 h, content 530 and 370.9 h, engineering and security 285 and 183.9 h, records and public 160 and 124.7 h, learning and credentials 106 and 75.4 h, publishing 131 and 64.4 h, lectures and events 86 and 56.2 h, career 84 and 31.9 h."
+     },
+     "figure": {
+      "ko": "파클 26G·90%·Render 0.127초·실행 0건 · 카일 사무실 1,742편·59일·1,289.7시간",
+      "en": "Parcle 26 GB free, 90%, Render 0.127 s, 0 running · Kayle office 1,742 episodes, 59 days, 1,289.7 h"
+     },
+     "metrics": [
+      {
+       "ko": "파클 비서실 06:49 — 01.01 금·UPDATED_AT 2027-01-01 06:49 KST · 15곳 갱신 · 가동 11시간 27분·디스크 26G 여유(90%)·handoffs 2,376건 실행 중 0건",
+       "en": "Parcle secretariat 06:49 — 01.01 Fri, UPDATED_AT 2027-01-01 06:49 KST · 15 entries refreshed · up 11 h 27 min, 26 GB free (90%), 0 of 2,376 handoffs running"
+      },
+      {
+       "ko": "Render /health HTTP 200·0.126692초·세션 0 · 대기·예약 회차 다음 시각 일괄 확인",
+       "en": "Render /health HTTP 200 in 0.126692 s, sessions 0 · next run times checked across scheduled actions"
+      },
+      {
+       "ko": "카일 사무실 06:59 — 1,742편·59일·1,289.7시간·8팀·일평균 21.9시간(운영·행정 382.4h·콘텐츠 370.9h·개발·보안 183.9h·기록·공공 124.7h·학습·자격 75.4h·출판 64.4h·강의·행사 56.2h·커리어 31.9h)",
+       "en": "Kayle office 06:59 — 1,742 episodes, 59 days, 1,289.7 h, 8 teams, 21.9 h a day (operations and admin 382.4 h, content 370.9 h, engineering and security 183.9 h, records and public 124.7 h, learning and credentials 75.4 h, publishing 64.4 h, lectures and events 56.2 h, career 31.9 h)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "projects-15",
+     "area": {
+      "ko": "포트폴리오",
+      "en": "Portfolio"
+     },
+     "title": {
+      "ko": "전체 프로젝트 15회차 실측 — 저장소 276·라이브 261면·CI 62곳 실패 0·게이트 쌍 57/62·열린 PR 8건·NextSAST 1,426→1,366",
+      "en": "Whole-project round 15 measurement — 276 repositories, 261 live sites, 0 failing CI among 62, gate pair 57/62, 8 open PRs, NextSAST 1,426→1,366"
+     },
+     "desc": {
+      "ko": "08:49 완료 보고. 14회차 대비 저장소 275→276(공개 263·비공개 13, 신규 notification-server), 라이브 259→261면, CI 58→62곳(리포별 마지막 실행 실패 2→0), 표준 게이트 쌍 57/62(미보유 5곳: archive-tools·holding-rights·kara-project·notification-server·reading-desk), 열린 PR 8건 전부 MERGEABLE/CLEAN(archive-bm-tools #51~#55 — #53은 비-draft·CI 5/5 초록, clubfast #1, notification-server #5·#1), 열린 이슈 3건(korea-archive-mcp #557 종결·#552 ndl HTTP 503 지속·#555 ksm 48B 빈 응답, 다음 정기 수집 2027-01-06 02:41)이었습니다. 표적 NextSAST 스캔 2회로 최신-per-repo 합계 1,426→1,366건이었고 신규 notification-server 236건(C50·H153)·kara-project 6→16(+10)·changgi-portfolio 1건이 잡혀 정밀 분류로 넘겼습니다.",
+      "en": "Reported at 08:49. Against round 14: repositories 275→276 (263 public, 13 private; notification-server new), live sites 259→261, CI 58→62 repositories (per-repo last-run failures 2→0), the standard gate pair at 57/62 (missing on five: archive-tools, holding-rights, kara-project, notification-server, reading-desk), eight open PRs all MERGEABLE/CLEAN (archive-bm-tools #51–#55, with #53 non-draft and 5/5 CI green; clubfast #1; notification-server #5 and #1) and three open issues (korea-archive-mcp #557 closed, #552 ndl HTTP 503 persisting, #555 ksm 48 B empty response, next scheduled collection 2027-01-06 02:41). Two targeted NextSAST scans took the latest-per-repo total from 1,426 to 1,366 while surfacing notification-server (236, C50 and H153), kara-project (6→16, up 10) and one changgi-portfolio finding, which went on to deep triage."
+     },
+     "figure": {
+      "ko": "276저장소 · 261라이브 · CI 62곳 실패 0 · 게이트 57/62 · PR 8 · NextSAST 1,366",
+      "en": "276 repos · 261 live · 0 failing CI among 62 · gate 57/62 · 8 PRs · NextSAST 1,366"
+     },
+     "metrics": [
+      {
+       "ko": "14회차 대비 — 저장소 275→276(공개 263·비공개 13) · 라이브 259→261면 · CI 58→62곳(리포별 마지막 실패 2→0) · 게이트 쌍 57/62(미보유 5곳)",
+       "en": "vs round 14 — repos 275→276 (263 public, 13 private) · live 259→261 · CI 58→62 repos (per-repo last-run failures 2→0) · gate pair 57/62 (missing on five)"
+      },
+      {
+       "ko": "열린 PR 8건 전부 MERGEABLE/CLEAN(archive-bm-tools #51~#55·clubfast #1·notification-server #5·#1) · 열린 이슈 3건(korea-archive-mcp #557 종결·#552 ndl 503·#555 ksm 48B)",
+       "en": "eight open PRs all MERGEABLE/CLEAN (archive-bm-tools #51–#55, clubfast #1, notification-server #5 and #1) · three open issues (korea-archive-mcp #557 closed, #552 ndl 503, #555 ksm 48 B)"
+      },
+      {
+       "ko": "NextSAST 표적 스캔 2회 — 최신-per-repo 합계 1,426→1,366 · 신규 notification-server 236건·kara-project 6→16·changgi-portfolio 1건 → 정밀 분류로",
+       "en": "two targeted NextSAST scans — latest-per-repo total 1,426→1,366 · new notification-server 236, kara-project 6→16, changgi-portfolio 1 → sent to deep triage"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      },
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "morning-brief-0101",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "2027 새해 아침 브리핑·아침 스캔 — Gmail 89통/37스레드 전부 미읽음, Drive 727항목, korea-archive-mcp #552·#555 알림, 영어 연습 3세트",
+      "en": "New Year morning briefing and scan — Gmail 89 messages in 37 threads all unread, 727 Drive items, korea-archive-mcp #552 and #555 alerts, three English practice sets"
+     },
+     "desc": {
+      "ko": "06:03 출격한 아침 스캔이 06:13 보고됐습니다 — Gmail 89통/37스레드 전부 UNREAD(Google 알리미 74·GitHub 6·뉴스레터/광고 9·스팸 2·발신 0), GitHub 알림은 korea-archive-mcp #555(nrich-harvest 실패)·#552(health 실패 2회), 지난 7일 미답장 1건은 부크크 1a2ba643266128fd, Drive 727항목(폴더 62·파일 665·전부 본인 소유), Notion 변화 없음이었습니다. 이어 새해 아침 브리핑을 세 통으로 보냈습니다 — ① 오늘 결정할 것: Chicago 무료 마감 14:59 KST($0·상영 동의 HOLD), ONE CREDIT 엔드카드 합성·게시 준비(1/7 07:00), Kstory·Dobogó는 응답 없이 지남. ② 스캔 결과와 고칠 것(#552 헬스체크 2회 연속 실패, #555 ksm 경고, 열린 PR archive-bm-tools #51~#55·clubfast #1, 결제 실패·보안 경고 없음). ③ 끝난 일과 진행 중(EP59·D163·호롱이 151·증분 293파일)에 이어 12:30 화면 밖 EP03·1/3 KDP Kindle·1/4 음저협 일정, D163 PDF와 영어 연습 3세트(check/fix→take a look at·let me know→keep me posted·start calmly→take the new year slow)를 보냈습니다.",
+      "en": "The morning scan launched at 06:03 reported at 06:13: Gmail held 89 messages in 37 threads, all unread (74 Google Alerts, 6 GitHub, 9 newsletters and ads, 2 spam, 0 sent); GitHub alerts were korea-archive-mcp #555 (nrich-harvest failure) and #552 (two health failures); the one unanswered thread of the past seven days was Bookk 1a2ba643266128fd; Drive showed 727 items (62 folders, 665 files, all owned by the user) and Notion had no changes. The New Year briefing then went out in three messages — what needs a decision today (Chicago free deadline 14:59 KST, $0, screening consent on hold; ONE CREDIT end-card compositing and posting prep, deadline 1/7 07:00; Kstory and Dobogó passed without a reply), the scan results and what to fix (#552 two consecutive health failures, #555 ksm warning, open PRs archive-bm-tools #51–#55 and clubfast #1, no payment failures or security alerts), and what had finished or was running (EP59, D163, Horongi 151, the 293-file delta) followed by 12:30 OFFSCREEN EP03, 1/3 KDP Kindle and 1/4 music-rights dates, with the D163 PDF and three English practice sets (check/fix → take a look at, let me know → keep me posted, start calmly → take the new year slow)."
+     },
+     "figure": {
+      "ko": "Gmail 89통/37스레드 UNREAD · Drive 727항목 · 아침 브리핑 3통 · 영어 연습 3세트",
+      "en": "Gmail 89 messages in 37 threads, unread · 727 Drive items · 3 briefing messages · 3 English practice sets"
+     },
+     "metrics": [
+      {
+       "ko": "Gmail 89통/37스레드 전부 UNREAD — Google 알리미 74·GitHub 6·뉴스레터/광고 9·스팸 2·발신 0 · 미답장 1건 부크크 1a2ba643266128fd",
+       "en": "Gmail 89 messages in 37 threads, all unread — 74 Google Alerts, 6 GitHub, 9 newsletters and ads, 2 spam, 0 sent · one unanswered thread, Bookk 1a2ba643266128fd"
+      },
+      {
+       "ko": "GitHub 알림 korea-archive-mcp #555 nrich-harvest 실패·#552 health 실패 2회 · Drive 727항목(폴더 62·파일 665) · Notion 변화 없음",
+       "en": "GitHub alerts korea-archive-mcp #555 nrich-harvest failure and #552 two health failures · 727 Drive items (62 folders, 665 files) · no Notion changes"
+      },
+      {
+       "ko": "새해 아침 브리핑 3통 — Chicago 14:59 KST·ONE CREDIT 1/7 07:00·EP59·D163·호롱이 151 · 영어 연습 3세트(check/fix→take a look at·let me know→keep me posted·start calmly→take the new year slow)",
+       "en": "New Year briefing in three messages — Chicago 14:59 KST, ONE CREDIT 1/7 07:00, EP59, D163, Horongi 151 · three English practice sets (check/fix→take a look at, let me know→keep me posted, start calmly→take the new year slow)"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "heartbeat-0101",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "하트비트 2회 — Supabase changgigo 유예 2027-01-03 급단축(Storage 2.31GB/1.1GB·402 경고), Dobogó 마감 연장(1/4 11:00 KST), 제주AI국제시네마어워즈 안내",
+      "en": "Two heartbeats — Supabase changgigo grace cut to 2027-01-03 (Storage 2.31 GB/1.1 GB, 402 warning), Dobogó deadline extended (1/4 11:00 KST), Jeju AI International Cinema Awards notice"
+     },
+     "desc": {
+      "ko": "14:49 하트비트가 긴급 메일 2건을 잡았습니다 — ① Supabase changgigo(micjpdyaoovpornxwddm) 유예가 2027-01-28→2027-01-03으로 급단축, Storage 2.31GB/1.1GB 초과로 1월 3일 이후 402·서비스 중단 예고(06:23 메일 1a2cdfc981feb476). ② Dobogó AI Series Awards 2027은 62개국 1,651명·1,426편 접수에 마감이 2027-01-03 18:00 PT(한국 01-04 11:00)로 연장(1a2cf8898729fbec). 22:49 하트비트는 제1회 제주AI국제시네마어워즈 메일(1a2d046ca61b99e1)을 전했습니다 — 45개국·지역 600편 이상, 1/15 23:59 마감 → 1/18 수상 후보작 발표·19:00 상영 → 1/19 10:00 시상식(롯데시네마 제주연동), 심사용 스크리너는 1/19까지 유지 필수. 디스크 여유 25G(91%)였습니다.",
+      "en": "The 14:49 heartbeat caught two urgent mails — Supabase changgigo (micjpdyaoovpornxwddm) had its grace period cut from 2027-01-28 to 2027-01-03, with Storage at 2.31 GB against 1.1 GB and a 402 service stop warned after 3 January (06:23 mail 1a2cdfc981feb476); and the Dobogó AI Series Awards 2027, with 1,426 films from 1,651 directors in 62 countries, extended its deadline to 2027-01-03 18:00 PT (4 January 11:00 KST; mail 1a2cf8898729fbec). The 22:49 heartbeat relayed the first Jeju AI International Cinema Awards mail (1a2d046ca61b99e1) — more than 600 films from 45 countries and regions, closing 1/15 23:59, with nominees announced 1/18 and screened at 19:00, the awards at 10:00 on 1/19 at Lotte Cinema Jeju Yeondong, and the jury screener required to stay up until 1/19. Disk free space was 25 GB (91% used)."
+     },
+     "figure": {
+      "ko": "Supabase 유예 1/28→1/3 · Storage 2.31GB/1.1GB·402 · Dobogó 1/4 11:00 · 제주 1/15 23:59",
+      "en": "Supabase grace 1/28→1/3 · Storage 2.31 GB/1.1 GB, 402 · Dobogó 1/4 11:00 · Jeju closes 1/15 23:59"
+     },
+     "metrics": [
+      {
+       "ko": "Supabase changgigo(micjpdyaoovpornxwddm) 유예 2027-01-28→2027-01-03 급단축 · Storage 2.31GB/1.1GB · 1월 3일 이후 402 에러·서비스 중단 예고(메일 1a2cdfc981feb476·06:23)",
+       "en": "Supabase changgigo (micjpdyaoovpornxwddm) grace cut 2027-01-28→2027-01-03 · Storage 2.31 GB/1.1 GB · 402 errors and service stop warned after 3 January (mail 1a2cdfc981feb476, 06:23)"
+      },
+      {
+       "ko": "Dobogó AI Series Awards 2027 — 62개국 1,651명·1,426편 · 마감 2027-01-03 18:00 PT(한국 01-04 11:00) 연장 · 01-04 전 세계 런칭·예선 시작(메일 1a2cf8898729fbec·13:36)",
+       "en": "Dobogó AI Series Awards 2027 — 1,426 films from 1,651 directors in 62 countries · deadline extended to 2027-01-03 18:00 PT (4 January 11:00 KST) · worldwide launch and preliminaries 01-04 (mail 1a2cf8898729fbec, 13:36)"
+      },
+      {
+       "ko": "제1회 제주AI국제시네마어워즈 — 45개국·지역 600편 이상 · 1/15 23:59 마감 → 1/18 후보 발표·19:00 상영 → 1/19 10:00 시상식(롯데시네마 제주연동) · 스크리너 1/19까지 유지(메일 1a2d046ca61b99e1·17:03)",
+       "en": "1st Jeju AI International Cinema Awards — 600+ films from 45 countries and regions · closes 1/15 23:59 → nominees 1/18, screening 19:00 → awards 10:00 on 1/19 (Lotte Cinema Jeju Yeondong) · screener kept until 1/19 (mail 1a2d046ca61b99e1, 17:03)"
+      },
+      {
+       "ko": "하트비트 14:49·22:49 두 회차 · 디스크 25G 여유(91%) · Open Agentic Web Challenge Connections Map 안내(1a2cdf087f0cdf53) 확인",
+       "en": "heartbeats at 14:49 and 22:49 · 25 GB free (91% used) · Open Agentic Web Challenge Connections Map notice (1a2cdf087f0cdf53) noted"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "ops-backup-0101",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "드라이브 백업 — 워크스페이스 증분 293파일(299.7MiB)+205파일(226.3MiB) md5 불일치 0, 대화 기록 10,278턴·59일·썸네일 2,072장",
+      "en": "Drive backup — workspace deltas of 293 files (299.7 MiB) and 205 files (226.3 MiB) with zero md5 mismatches; chat archive 10,278 turns, 59 days, 2,072 thumbnails"
+     },
+     "desc": {
+      "ko": "05:44 증분 백업은 1·2차 스캔 시간 초과 뒤 3차에서 dtar-87c0515d70a3(291파일·298.9MiB)와 dtar-e262ae53e3f9(2파일·0.8MiB)로 합계 293파일·299.7MiB(tar 300.0MiB·md5_bad 0·failed [])를 03_delta_tars/20270101/에 올렸고, 08:44분은 dtar-66d8b568e8f0 205파일·226.3MiB(md5_mismatch 0)였습니다(1차 스냅샷 917단위·220.19GB·tracked_files 197,151·pending_units 0). 09:11 대화 기록 백업은 10,278턴·59일·썸네일 2,072장·Folder 16 6파일(신규 썸네일 2장·남은 0)을 마쳤습니다. 09:00 전화 회화 연습은 09:04 한 번 걸었으나 5초 만에 음성사서함으로 연결돼 재시도 없이 부재중 기록(call-20270101-0904-missed)만 남겼습니다.",
+      "en": "After the first two scans ran out of time, the 05:44 delta backup uploaded dtar-87c0515d70a3 (291 files, 298.9 MiB) and dtar-e262ae53e3f9 (2 files, 0.8 MiB) — 293 files and 299.7 MiB in all (tar 300.0 MiB, md5_bad 0, failed empty) — to 03_delta_tars/20270101/; the 08:44 run added dtar-66d8b568e8f0 with 205 files and 226.3 MiB (md5_mismatch 0). The first snapshot stands at 917 units, 220.19 GB, 197,151 tracked files and pending_units 0. The 09:11 chat-archive backup finished at 10,278 turns, 59 days, 2,072 thumbnails and six files in Folder 16 (two new thumbnails, none left). The 09:00 phone conversation practice was called once at 09:04 but reached voicemail within five seconds, so no retry was made and only the missed record call-20270101-0904-missed was saved."
+     },
+     "figure": {
+      "ko": "증분 293+205파일 · 대화 10,278턴·59일 · 썸네일 2,072장 · 전화 음성사서함",
+      "en": "Deltas 293 + 205 files · chat archive 10,278 turns, 59 days · 2,072 thumbnails · phone voicemail"
+     },
+     "metrics": [
+      {
+       "ko": "05:44 증분 293파일·299.7MiB(tar 300.0MiB·md5_bad 0) — dtar-87c0515d70a3 291파일·298.9MiB + dtar-e262ae53e3f9 2파일·0.8MiB · 1차 스냅샷 917단위·220.19GB·tracked_files 197,151",
+       "en": "05:44 delta 293 files, 299.7 MiB (tar 300.0 MiB, md5_bad 0) — dtar-87c0515d70a3 291 files, 298.9 MiB + dtar-e262ae53e3f9 2 files, 0.8 MiB · first snapshot 917 units, 220.19 GB, 197,151 tracked files"
+      },
+      {
+       "ko": "08:44 증분 205파일·226.3MiB(dtar-66d8b568e8f0·md5_mismatch 0·failed []) · 09:11 대화 기록 10,278턴·59일·썸네일 2,072장·Folder 16 6파일",
+       "en": "08:44 delta 205 files, 226.3 MiB (dtar-66d8b568e8f0, md5_mismatch 0, failed empty) · 09:11 chat archive 10,278 turns, 59 days, 2,072 thumbnails, six files in Folder 16"
+      },
+      {
+       "ko": "09:00 전화 회화 연습 — 09:04 한 번 걸어 5초 만에 음성사서함 · 재시도 없이 call-20270101-0904-missed 기록",
+       "en": "09:00 phone conversation practice — called once at 09:04 and reached voicemail in five seconds · no retry, record call-20270101-0904-missed saved"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    },
+    {
+     "slug": "ops-credit-stall-0101",
+     "area": {
+      "ko": "운영·구독",
+      "en": "Operations & subscriptions"
+     },
+     "title": {
+      "ko": "사용 크레딧 소진으로 10:45부터 정기 회차 중단 — 성탄 EP61(~10:55)·100일 Day 9(19:00)·전체 프로젝트 16회차·AiM 커뮤니티(20:00) 미실행, 푸름이 D173 energy_exhausted",
+      "en": "Usage credits ran out at 10:45 and stopped the scheduled runs — Christmas EP61 (~10:55), 100-day Day 9 (19:00), project round 16 and the AiM community run (20:00) did not go, and Poreumi D173 hit energy_exhausted"
+     },
+     "desc": {
+      "ko": "10:45:35 푸름이 D173 전송이 energy_exhausted(usage credits are used up)로 거부된 뒤 정기 회차가 멈췄고, 그 뒤로는 하트비트 두 번(14:49·22:49)만 돌았습니다. 이날 남아 있던 성탄 EP61(~10:55)·100일 도전 Day 9(19:00)·전체 프로젝트 16회차(20:00)·AiM 커뮤니티(20:00)가 나가지 못했고, 호롱이 152단계 완료(09:41 보고·13:40 선제 대조)도 화면 확인은 다음 날 04:07로 밀렸습니다. 사용자는 11:49·19:23·23:47 세 차례 앱을 잠깐 열었을 뿐 발화는 없었습니다.",
+      "en": "After Poreumi's D173 send was refused at 10:45:35 with energy_exhausted (usage credits are used up), the scheduled runs stopped and only two heartbeats (14:49 and 22:49) went out. That day's remaining runs — Christmas EP61 (around 10:55), 100-day Day 9 (19:00), project round 16 (20:00) and the AiM community run (20:00) — did not go, and the on-screen confirmation of Horongi stage 152 (reported 09:41, pre-checked 13:40) slipped to 04:07 the next day. The user opened the app briefly three times (11:49, 19:23, 23:47) without saying anything."
+     },
+     "figure": {
+      "ko": "10:45 크레딧 소진 · 정기 회차 중단 · EP61·Day 9·16회차·AiM 커뮤니티 미실행",
+      "en": "Credits out at 10:45 · scheduled runs stopped · EP61, Day 9, round 16, AiM community not run"
+     },
+     "metrics": [
+      {
+       "ko": "10:45:35 푸름이 D173 energy_exhausted(usage credits are used up)로 미전송 · 이후 정기 회차 중단, 하트비트 2회(14:49·22:49)만 실행",
+       "en": "10:45:35 Poreumi D173 refused with energy_exhausted (usage credits are used up) · scheduled runs stopped afterwards, only two heartbeats (14:49, 22:49) ran"
+      },
+      {
+       "ko": "미실행 — 성탄 EP61(~10:55)·100일 도전 Day 9(19:00)·전체 프로젝트 16회차(20:00)·AiM 커뮤니티(20:00)",
+       "en": "not run — Christmas EP61 (around 10:55), 100-day Day 9 (19:00), project round 16 (20:00), AiM community (20:00)"
+      },
+      {
+       "ko": "호롱이 152단계 완료(09:41 보고·13:40 선제 대조) 화면 확인은 다음 날 04:07로 · 사용자 앱 열림 11:49·19:23·23:47(발화 없음)",
+       "en": "Horongi stage 152 completion (reported 09:41, pre-checked 13:40) was seen on screen at 04:07 the next day · user opened the app at 11:49, 19:23 and 23:47 without speaking"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      }
+     ]
+    },
+    {
+     "slug": "portfolio-0101",
+     "area": {
+      "ko": "포트폴리오",
+      "en": "Portfolio"
+     },
+     "title": {
+      "ko": "활동 보고 타임라인 2026-12-31 14항목 배포 — 58날짜·240항목·PDF 240건, 커밋 8550fa6→eca4d31·CI success",
+      "en": "Activity report timeline adds 14 items for 2026-12-31 — 58 days, 240 items, 240 PDFs; commits 8550fa6→eca4d31, CI success"
+     },
+     "desc": {
+      "ko": "07:29 도래한 「활동 보고 타임라인 매일 갱신」이 어제(12-31) 항목 14건을 추가해 커밋 8550fa6(초기)→eca4d31(푸름이 D143 수령 누락 보완)로 58날짜·240항목·PDF 240건이 됐습니다. build.py --check exit 0, 로컬 게이트 verify_doc_sync.py --gate·test_gates_negative 10/0·gate_selftest 4/0 통과, GitHub Actions ci 53049957600·pages-build-deployment 53049956412 success, 라이브 report.html HTTP 200과 id d-2026-12-31·신규 PDF 14건 전부 HTTP 200을 확인했습니다. 금지 용어는 0건이었습니다.",
+      "en": "The 07:29 daily activity-report run added 14 items for 12-31 in commits 8550fa6 (initial) and eca4d31 (filling in Poreumi D143 received at 00:13), reaching 58 days, 240 items and 240 PDFs. build.py --check exited 0; local gates verify_doc_sync.py --gate, test_gates_negative 10/0 and gate_selftest 4/0 passed; GitHub Actions ci 53049957600 and pages-build-deployment 53049956412 succeeded; the live report.html returned HTTP 200 with the id d-2026-12-31 anchor and all 14 new PDFs answered HTTP 200. Zero restricted terms appeared."
+     },
+     "figure": {
+      "ko": "14항목 추가 · 58날짜·240항목·PDF 240건 · eca4d31 · CI success",
+      "en": "14 items added · 58 days, 240 items, 240 PDFs · eca4d31 · CI success"
+     },
+     "metrics": [
+      {
+       "ko": "커밋 8550fa6(초기)→eca4d31(D143 보완) — 2026-12-31 14항목 추가(christmas-ep56-58·techblog-1231·gate-selftest-21-repos·nextsast-10-repos-zero·korea-archive-mcp-fixes·secretariat-kayle-1231·one-credit-arena-zero·offscreen-ep02-posted·offscreen-ep05-made·career-seoul-1231·horongi-poreumi·ops-backup-1231·ops-credit-stall·portfolio-1231)",
+       "en": "commits 8550fa6 (initial) → eca4d31 (D143 filled in) — 14 items for 2026-12-31 added (christmas-ep56-58, techblog-1231, gate-selftest-21-repos, nextsast-10-repos-zero, korea-archive-mcp-fixes, secretariat-kayle-1231, one-credit-arena-zero, offscreen-ep02-posted, offscreen-ep05-made, career-seoul-1231, horongi-poreumi, ops-backup-1231, ops-credit-stall, portfolio-1231)"
+      },
+      {
+       "ko": "전체 58날짜·240항목·PDF 240건(신규 14건) · build.py --check exit 0 · verify_doc_sync.py --gate·test_gates_negative 10/0·gate_selftest 4/0 통과 · 금지 용어 0건",
+       "en": "totals 58 days, 240 items, 240 PDFs (14 new) · build.py --check exit 0 · verify_doc_sync.py --gate, test_gates_negative 10/0, gate_selftest 4/0 pass · zero restricted terms"
+      },
+      {
+       "ko": "CI ci 53049957600 success · pages-build-deployment 53049956412 success · 라이브 report.html 200·id d-2026-12-31·신규 PDF 14건 HTTP 200",
+       "en": "CI ci 53049957600 success · pages-build-deployment 53049956412 success · live report.html 200, id d-2026-12-31 present, 14 new PDFs HTTP 200"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "ko": "활동 보고 타임라인",
+        "en": "Activity report"
+       },
+       "url": "report.html"
+      },
+      {
+       "label": {
+        "ko": "포트폴리오",
+        "en": "Portfolio"
+       },
+       "url": "index.html"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-31",
    "md": "12.31",
